@@ -1,0 +1,106 @@
+"""Gate v2 tests. Browser tests skip if no Chromium is available."""
+import json
+from pathlib import Path
+
+import pytest
+
+from slopgate.gate import brief, calibrate, ledger, repo_claims, judge_qa, rules
+
+FIX = Path(__file__).parent / "fixtures" / "gate"
+
+
+def _gate(name):
+    pw = pytest.importorskip("playwright.sync_api")
+    from slopgate.gate import gate_page
+    try:
+        return gate_page(html=(FIX / f"{name}.html").read_text(encoding="utf8"))
+    except Exception as e:  # no browser installed
+        if "Executable doesn't exist" in str(e):
+            pytest.skip("no chromium")
+        raise
+
+
+def _rules(rep, sev=None):
+    return {f["rule"] for f in rep["findings"] if sev is None or f["severity"] == sev}
+
+
+def test_textbook_fails_on_template_and_stub_links():
+    rep = _gate("textbook")
+    assert rep["verdict"] == "FAIL"
+    assert {"layout-template-fingerprint", "stub-link"} <= _rules(rep, "error")
+
+
+def test_evasion_swap_still_fails_in_rendered_gate():
+    """Same template, font + colour + banned words swapped: regex score drops, gate still fails."""
+    rep = _gate("evaded")
+    assert rep["verdict"] == "FAIL"
+    assert "layout-template-fingerprint" in _rules(rep, "error")
+    assert "ai-color-palette" not in _rules(rep)  # colour evasion worked, structure still caught
+    assert rep["legacy_marker_score"] < 30        # the old detector alone would let it through
+
+
+def test_specific_handwritten_page_passes():
+    rep = _gate("human")
+    assert rep["verdict"] == "PASS", rep["blocking"]
+    assert "layout-template-fingerprint" not in _rules(rep)
+    assert "identical-card-grid" not in _rules(rep)
+
+
+def test_ledger_flags_unsourced_numbers_and_accepts_sourced():
+    text = "Trusted by 10,000+ teams. Median reply in 4 ms. “Nova changed everything for us overnight.” — Sarah Johnson"
+    assert ledger.check(text, None)["ledger_supplied"] is False
+    r = ledger.check(text, [{"value": "10,000+ teams", "source": "stripe dashboard 2026-12-01", "kind": "number"}])
+    keys = {c["text"] for c in r["unsourced"]}
+    assert any("4 ms" in k for k in keys) and not any("10,000" in k for k in keys)
+    assert any(c["kind"] == "quote" for c in r["unsourced"])
+
+
+def test_repo_claims_catches_ai_and_test_count_lies(tmp_path):
+    (tmp_path / "README.md").write_text("# Thing\nAn AI-powered assistant with 300 tests.\nRun: npm start\nhttps://x.dev\n")
+    (tmp_path / "app.py").write_text("def classify(t):\n    return 'spam' if 'free' in t else 'ham'\n")
+    (tmp_path / "tests").mkdir()
+    (tmp_path / "tests" / "test_a.py").write_text("def test_one():\n    assert True\n")
+    (tmp_path / "index.html").write_text('<a href="#">Buy</a>')
+    scan = repo_claims.scan(tmp_path)
+    got = {f["rule"] for f in scan["findings"] if f["severity"] == "error"}
+    assert {"claim-ai-no-model-call", "claim-tests-exceed-real", "stub-in-source"} <= got
+    qa = judge_qa.build(tmp_path, scan)
+    ai = next(q for q in qa["questions"] if q["question"].startswith("Is the AI real"))
+    assert ai["status"] == "UNBACKED"
+    assert qa["total"] == 10
+
+
+def test_repo_with_real_model_call_is_not_flagged(tmp_path):
+    (tmp_path / "README.md").write_text("# T\nAI-powered tagger. Run: pip install -r r.txt\n")
+    (tmp_path / "a.py").write_text("import anthropic\nc = anthropic.Anthropic()\nc.messages.create(model='x', messages=[])\n")
+    assert "claim-ai-no-model-call" not in {f["rule"] for f in repo_claims.scan(tmp_path)["findings"]}
+
+
+def test_brief_demands_real_facts_then_diverges():
+    assert brief.design_brief({"audience": "x"})["status"] == "needs_input"
+    a = brief.design_brief({"audience": "Cornish surfers", "job": "pick a surf window", "one_number": "14 beaches", "number_source": "cmd", "demo_path": "pick beach > see window > share"})
+    b = brief.design_brief({"audience": "night-shift nurses", "job": "swap shifts", "one_number": "38 s median swap", "number_source": "cmd", "demo_path": "open > pick shift > confirm"})
+    assert a["status"] == b["status"] == "ok" and len(a["directions"]) == 3
+    assert [d["layout"]["name"] for d in a["directions"]] != [d["layout"]["name"] for d in b["directions"]]
+    for d in a["directions"] + b["directions"]:
+        assert d["fonts"]["display"].lower() not in brief.BANNED_FONTS and d["fonts"]["body"].lower() not in brief.BANNED_FONTS
+        assert d["palette"]["ink_on_bg"] >= 4.5 and d["palette"]["accent_on_bg"] >= 4.5
+        assert not (255 <= d["palette"]["hue_deg"] <= 295)
+    assert len({d["layout"]["name"] for d in a["directions"]}) == 3
+
+
+def test_calibration_numbers_are_recorded_honestly():
+    m = json.loads(calibrate.OUT.read_text(encoding="utf8"))
+    assert m["holdout"]["auc"] >= 0.85
+    assert m["winner_vs_nonwinner_holdout_auc"] < 0.65, "if this rises, recheck for leakage before celebrating"
+    assert 0 <= calibrate.score(["identical-hero", "centred-template"], m) <= 1
+    assert calibrate.score(["identical-hero", "centred-template", "hype-superlative"], m) > calibrate.score([], m)
+
+
+def test_rule_modules_credit_every_source_and_flag_coverage():
+    a = rules.load_all()
+    ids = {s["id"] for s in a["sources"]}
+    assert {"impeccable", "web-design-guidelines"} <= ids
+    assert all(r["source"] in ids for r in a["rules"])
+    c = rules.coverage()
+    assert c["rules"] >= 62 and c["gate_measured"] >= 20

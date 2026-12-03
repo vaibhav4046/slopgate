@@ -1,0 +1,101 @@
+# MCP server — the SlopGate core exposed as MCP tools over SSE.
+#
+# Transport verified against mcp-server/server.py (main(), argparse):
+#   python server.py --transport sse --host 0.0.0.0 --port 8001
+# SSE endpoints: GET /sse (event stream), POST /messages/ (client -> server).
+# stdio remains the default for Claude Desktop / Claude Code; SSE is the
+# container transport. Probes are tcpSocket on 8001 (GET /sse is a
+# long-lived event stream, so an HTTP probe would hang).
+apiVersion: v1
+kind: Service
+metadata:
+  name: mcp-server
+  namespace: slopgate
+  labels:
+    app.kubernetes.io/name: slopgate
+    app.kubernetes.io/component: mcp-server
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: slopgate
+    app.kubernetes.io/component: mcp-server
+  ports:
+    - name: sse
+      port: 8001
+      targetPort: 8001
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mcp-server
+  namespace: slopgate
+  labels:
+    app.kubernetes.io/name: slopgate
+    app.kubernetes.io/component: mcp-server
+spec:
+  replicas: 1 # stateful local verdict ledger (data/verdicts.jsonl); do not scale
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: slopgate
+      app.kubernetes.io/component: mcp-server
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: slopgate
+        app.kubernetes.io/component: mcp-server
+    spec:
+      containers:
+        - name: mcp-server
+          # Image built from mcp-server/Dockerfile (exists in the repo);
+          # build and push it first (see k8s/README.md "Images").
+          image: slopgate/mcp-server:latest
+          imagePullPolicy: IfNotPresent
+          # Verified against server.py's argparse (see header). The file
+          # lives at /app/mcp-server/server.py, so the command must carry
+          # the directory — bare "server.py" crashes on start.
+          command: ["python", "mcp-server/server.py"]
+          args: ["--transport", "sse", "--host", "0.0.0.0", "--port", "8001"]
+          ports:
+            - name: sse
+              containerPort: 8001
+          env:
+            - name: DATABASE_URL
+              valueFrom:
+                secretKeyRef:
+                  name: slopgate-secrets
+                  key: DATABASE_URL
+                  optional: true
+            - name: OPENAI_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: slopgate-secrets
+                  key: OPENAI_API_KEY
+                  optional: true
+          volumeMounts:
+            - name: verdicts
+              mountPath: /app/mcp-server/data
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+          readinessProbe:
+            tcpSocket:
+              port: 8001
+            initialDelaySeconds: 5
+            periodSeconds: 5
+            failureThreshold: 3
+          livenessProbe:
+            tcpSocket:
+              port: 8001
+            initialDelaySeconds: 15
+            periodSeconds: 10
+            failureThreshold: 3
+      volumes:
+        - name: verdicts
+          emptyDir: {}
+          # NOTE: emptyDir means the local verdict ledger
+          # (data/verdicts.jsonl) is lost when the pod is rescheduled.
+          # Swap for a PVC if the MCP ledger must survive restarts.

@@ -1,0 +1,88 @@
+# Broker (FastAPI) non-secret configuration.
+#
+# Only env vars the code actually reads are listed as REQUIRED by the app:
+#   DATABASE_URL        — read by backend/slopgate/dedup.py (pgvector path)
+#   OPENAI_API_KEY      — read by backend/slopgate/parser.py (optional LLM pass)
+#   SLOPAGATE_LLM_PARSER — "1" enables the optional LLM pass in parser.py
+# REDIS_URL is PLANNED, not yet implemented: no backend code reads it today
+# (see k8s/README.md "Graceful degradation"). It is wired here so the
+# broker can pick Redis up the moment the cache layer lands, without a
+# manifest change.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: broker-config
+  namespace: slopgate
+  labels:
+    app.kubernetes.io/name: slopgate
+    app.kubernetes.io/component: broker
+data:
+  PORT: "8000"
+  LOG_LEVEL: "info"
+  # Postgres service DNS inside the cluster (see postgres.yaml).
+  DATABASE_URL: "postgresql://slopgate:CHANGE_ME_POSTGRES_PASSWORD@postgres:5432/slopgate"
+  # Redis service DNS inside the cluster (see redis.yaml). PLANNED use only.
+  REDIS_URL: "redis://redis:6379/0"
+  REDIS_CACHE_TTL_SECONDS: "3600"
+  # Keep the LLM parser OFF by default: the regex fallback in parser.py is
+  # the deterministic path and works with no API key. Set to "1" only when
+  # OPENAI_API_KEY is present in the secret (see secrets.yaml.example).
+  SLOPAGATE_LLM_PARSER: "0"
+  # Sandbox limits from docs/API.md / backend/slopgate/reproducer.py.
+  REPRODUCER_TIMEOUT_SECONDS: "20"
+---
+# Dashboard (Next.js) non-secret configuration.
+#
+# NEXT_PUBLIC_SLOPGATE_API_URL is the one env var web/src/lib/api.ts reads.
+# It is baked into the client bundle at BUILD time (NEXT_PUBLIC_*), so the
+# Docker image must be built with this exact value, or the dashboard must
+# be rebuilt after the broker address changes. In-cluster this points at
+# the broker Service; for the Vercel deployment it points at the public
+# broker URL instead.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: dashboard-config
+  namespace: slopgate
+  labels:
+    app.kubernetes.io/name: slopgate
+    app.kubernetes.io/component: dashboard
+data:
+  PORT: "3000"
+  NEXT_PUBLIC_SLOPGATE_API_URL: "http://broker:8000"
+---
+# Postgres init SQL, run once by the pgvector image on first boot
+# (files in /docker-entrypoint-initdb.d). Schema inferred from the query in
+# backend/slopgate/dedup.py (find_duplicates_pgvector): a `reports` table
+# with id, title, verdict and an `embedding vector` column. There are no
+# migrations in the repo yet — this file IS the schema until one lands.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: postgres-init
+  namespace: slopgate
+  labels:
+    app.kubernetes.io/name: slopgate
+    app.kubernetes.io/component: postgres
+data:
+  01-init.sql: |
+    -- Kept in sync with backend/db/init.sql (2 Dec 2026): embedding
+    -- vector(384) + hnsw, full report columns. Do not drift the two.
+    CREATE EXTENSION IF NOT EXISTS vector;
+    CREATE TABLE IF NOT EXISTS reports (
+      id        TEXT PRIMARY KEY,
+      title     TEXT NOT NULL,
+      report_text TEXT NOT NULL,
+      repo_url  TEXT NOT NULL,
+      commit    TEXT,
+      verdict   TEXT NOT NULL,
+      confidence REAL,
+      evidence  JSONB,
+      receipt   JSONB,
+      embedding vector(384),
+      created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    );
+    CREATE INDEX IF NOT EXISTS reports_embedding_idx
+      ON reports USING hnsw (embedding vector_cosine_ops);
+    CREATE INDEX IF NOT EXISTS reports_verdict_idx ON reports (verdict);
+    CREATE INDEX IF NOT EXISTS reports_created_idx ON reports (created_at DESC);

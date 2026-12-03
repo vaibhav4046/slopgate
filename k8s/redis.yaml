@@ -1,0 +1,103 @@
+# Redis — verdict/report cache (PLANNED use).
+#
+# No backend code reads Redis today: there is no Redis client anywhere in
+# backend/slopgate/ (the only cache is the EvidenceAgent's in-process +
+# temp-dir repo cache in evidence.py). This Deployment exists so the cache
+# layer is already running when the broker's Redis code lands, and so the
+# broker's REDIS_URL (broker-config) resolves from day one. Until then the
+# broker ignores Redis entirely — a Redis outage cannot take the broker
+# down, because nothing talks to it yet. See k8s/README.md.
+apiVersion: v1
+kind: Service
+metadata:
+  name: redis
+  namespace: slopgate
+  labels:
+    app.kubernetes.io/name: slopgate
+    app.kubernetes.io/component: redis
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: slopgate
+    app.kubernetes.io/component: redis
+  ports:
+    - name: redis
+      port: 6379
+      targetPort: 6379
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: redis-data
+  namespace: slopgate
+  labels:
+    app.kubernetes.io/name: slopgate
+    app.kubernetes.io/component: redis
+spec:
+  accessModes: ["ReadWriteOnce"]
+  resources:
+    requests:
+      storage: 2Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: redis
+  namespace: slopgate
+  labels:
+    app.kubernetes.io/name: slopgate
+    app.kubernetes.io/component: redis
+spec:
+  replicas: 1 # single instance: AOF persistence, no replication/sentinel
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: slopgate
+      app.kubernetes.io/component: redis
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: slopgate
+        app.kubernetes.io/component: redis
+    spec:
+      containers:
+        - name: redis
+          image: redis:7-alpine
+          imagePullPolicy: IfNotPresent
+          # --appendonly yes: AOF persistence to the PVC, so cached verdicts
+          # survive a pod restart. --maxmemory-policy allkeys-lru keeps the
+          # cache bounded instead of failing writes when full.
+          args:
+            - redis-server
+            - --appendonly
+            - "yes"
+            - --maxmemory-policy
+            - allkeys-lru
+            - --maxmemory
+            - 256mb
+          ports:
+            - name: redis
+              containerPort: 6379
+          volumeMounts:
+            - name: data
+              mountPath: /data
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+          readinessProbe:
+            exec:
+              command: ["redis-cli", "ping"]
+            initialDelaySeconds: 5
+            periodSeconds: 5
+          livenessProbe:
+            exec:
+              command: ["redis-cli", "ping"]
+            initialDelaySeconds: 15
+            periodSeconds: 10
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: redis-data

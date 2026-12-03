@@ -1,0 +1,9 @@
+# SlopGate MCP server — Python 3.12, stdio transport.
+# Official MCP Python SDK (modelcontextprotocol/python-sdk).
+# v2.x renamed FastMCP to MCPServer; server.py uses the v2 API.
+mcp>=2.0
+pydantic>=2.0
+# The core FixerAgent shells out to `pytest` to run regression tests, so
+# propose_fix needs a pytest on PATH (server.py prepends the venv's bin
+# dir). Also used by test_stdio.py.
+pytest>=8.0

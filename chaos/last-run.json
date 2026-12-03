@@ -1,0 +1,655 @@
+{
+  "tool": "slopgate-chaos",
+  "netflix_post": "https://netflixtechblog.com/the-netflix-simian-army-16e57fbab116",
+  "started_at": "2026-12-03T06:04:13+0000",
+  "scenarios": [
+    {
+      "scenario": "kill-server",
+      "netflix_ref": "Chaos Monkey \u2014 randomly disables production instances",
+      "fault": "SIGKILL to the uvicorn broker process",
+      "baseline": [
+        {
+          "endpoint": "GET /health/live",
+          "status": 200,
+          "latency_ms": 3.9,
+          "ok": true,
+          "error": null
+        },
+        {
+          "endpoint": "GET /api/v1/health",
+          "status": 200,
+          "latency_ms": 2.2,
+          "ok": true,
+          "error": null
+        },
+        {
+          "endpoint": "GET /health/ready",
+          "status": 200,
+          "latency_ms": 2.3,
+          "ok": true,
+          "error": null
+        },
+        {
+          "endpoint": "GET /api/v1/diagnose/patterns",
+          "status": 200,
+          "latency_ms": 6.3,
+          "ok": true,
+          "error": null
+        },
+        {
+          "endpoint": "GET /api/v1/corpus",
+          "status": 200,
+          "latency_ms": 12.5,
+          "ok": true,
+          "error": null
+        },
+        {
+          "endpoint": "POST /api/v1/diagnose",
+          "status": 200,
+          "latency_ms": 13.7,
+          "ok": true,
+          "error": null
+        }
+      ],
+      "after_fault": [
+        {
+          "endpoint": "GET /health/live",
+          "status": null,
+          "latency_ms": 0.8,
+          "ok": false,
+          "error": "ConnectError: [Errno 111] Connection refused"
+        },
+        {
+          "endpoint": "GET /api/v1/health",
+          "status": null,
+          "latency_ms": 0.4,
+          "ok": false,
+          "error": "ConnectError: [Errno 111] Connection refused"
+        },
+        {
+          "endpoint": "GET /health/ready",
+          "status": null,
+          "latency_ms": 0.5,
+          "ok": false,
+          "error": "ConnectError: [Errno 111] Connection refused"
+        },
+        {
+          "endpoint": "GET /api/v1/diagnose/patterns",
+          "status": null,
+          "latency_ms": 0.4,
+          "ok": false,
+          "error": "ConnectError: [Errno 111] Connection refused"
+        },
+        {
+          "endpoint": "GET /api/v1/corpus",
+          "status": null,
+          "latency_ms": 2.9,
+          "ok": false,
+          "error": "ConnectError: [Errno 111] Connection refused"
+        },
+        {
+          "endpoint": "POST /api/v1/diagnose",
+          "status": null,
+          "latency_ms": 0.6,
+          "ok": false,
+          "error": "ConnectError: [Errno 111] Connection refused"
+        }
+      ],
+      "broke_first": {
+        "endpoint": "GET /health/live",
+        "status": null,
+        "latency_ms": 0.8,
+        "ok": false,
+        "error": "ConnectError: [Errno 111] Connection refused"
+      },
+      "recovery": {
+        "recovered_in_s": 0.89,
+        "after_restart": [
+          {
+            "endpoint": "GET /health/live",
+            "status": 200,
+            "latency_ms": 3.1,
+            "ok": true,
+            "error": null
+          },
+          {
+            "endpoint": "GET /api/v1/health",
+            "status": 200,
+            "latency_ms": 2.0,
+            "ok": true,
+            "error": null
+          },
+          {
+            "endpoint": "GET /health/ready",
+            "status": 200,
+            "latency_ms": 1.8,
+            "ok": true,
+            "error": null
+          },
+          {
+            "endpoint": "GET /api/v1/diagnose/patterns",
+            "status": 200,
+            "latency_ms": 7.9,
+            "ok": true,
+            "error": null
+          },
+          {
+            "endpoint": "GET /api/v1/corpus",
+            "status": 200,
+            "latency_ms": 14.0,
+            "ok": true,
+            "error": null
+          },
+          {
+            "endpoint": "POST /api/v1/diagnose",
+            "status": 200,
+            "latency_ms": 11.5,
+            "ok": true,
+            "error": null
+          }
+        ],
+        "fully_recovered": true
+      },
+      "notes": [
+        "Every endpoint fails at once once the process is dead; the liveness probe is simply the first in line.",
+        "Recovery is a cold restart: uvicorn + module import + dedup seeding."
+      ]
+    },
+    {
+      "scenario": "latency",
+      "netflix_ref": "Latency Monkey \u2014 induces artificial delays and measures if upstream services respond appropriately",
+      "fault": "proxy adds 2.0s to every response",
+      "baseline": [
+        {
+          "endpoint": "GET /health/live",
+          "status": 200,
+          "latency_ms": 2.8,
+          "ok": true,
+          "error": null
+        },
+        {
+          "endpoint": "GET /api/v1/health",
+          "status": 200,
+          "latency_ms": 2.1,
+          "ok": true,
+          "error": null
+        },
+        {
+          "endpoint": "GET /health/ready",
+          "status": 200,
+          "latency_ms": 1.8,
+          "ok": true,
+          "error": null
+        },
+        {
+          "endpoint": "GET /api/v1/diagnose/patterns",
+          "status": 200,
+          "latency_ms": 5.9,
+          "ok": true,
+          "error": null
+        },
+        {
+          "endpoint": "GET /api/v1/corpus",
+          "status": 200,
+          "latency_ms": 7.8,
+          "ok": true,
+          "error": null
+        },
+        {
+          "endpoint": "POST /api/v1/diagnose",
+          "status": 200,
+          "latency_ms": 16.1,
+          "ok": true,
+          "error": null
+        }
+      ],
+      "after_fault": [
+        {
+          "endpoint": "GET /health/live",
+          "status": null,
+          "latency_ms": 1002.3,
+          "ok": false,
+          "error": "ReadTimeout: timed out"
+        },
+        {
+          "endpoint": "GET /api/v1/health",
+          "status": null,
+          "latency_ms": 1003.3,
+          "ok": false,
+          "error": "ReadTimeout: timed out"
+        },
+        {
+          "endpoint": "GET /health/ready",
+          "status": null,
+          "latency_ms": 1002.0,
+          "ok": false,
+          "error": "ReadTimeout: timed out"
+        },
+        {
+          "endpoint": "GET /api/v1/diagnose/patterns",
+          "status": null,
+          "latency_ms": 1001.7,
+          "ok": false,
+          "error": "ReadTimeout: timed out"
+        },
+        {
+          "endpoint": "GET /api/v1/corpus",
+          "status": null,
+          "latency_ms": 1003.0,
+          "ok": false,
+          "error": "ReadTimeout: timed out"
+        },
+        {
+          "endpoint": "POST /api/v1/diagnose",
+          "status": null,
+          "latency_ms": 1002.7,
+          "ok": false,
+          "error": "ReadTimeout: timed out"
+        }
+      ],
+      "broke_first": {
+        "endpoint": "GET /health/live",
+        "status": null,
+        "latency_ms": 1002.3,
+        "ok": false,
+        "error": "ReadTimeout: timed out"
+      },
+      "recovery": {
+        "with_timeout_5s": [
+          {
+            "endpoint": "GET /health/live",
+            "status": 200,
+            "latency_ms": 2010.1,
+            "ok": true,
+            "error": null
+          },
+          {
+            "endpoint": "GET /api/v1/health",
+            "status": 200,
+            "latency_ms": 2044.3,
+            "ok": true,
+            "error": null
+          },
+          {
+            "endpoint": "GET /health/ready",
+            "status": 200,
+            "latency_ms": 2043.9,
+            "ok": true,
+            "error": null
+          },
+          {
+            "endpoint": "GET /api/v1/diagnose/patterns",
+            "status": 200,
+            "latency_ms": 2008.4,
+            "ok": true,
+            "error": null
+          },
+          {
+            "endpoint": "GET /api/v1/corpus",
+            "status": 200,
+            "latency_ms": 2008.1,
+            "ok": true,
+            "error": null
+          },
+          {
+            "endpoint": "POST /api/v1/diagnose",
+            "status": 200,
+            "latency_ms": 2045.5,
+            "ok": true,
+            "error": null
+          }
+        ],
+        "broke_first_with_timeout_5s": null,
+        "median_latency_ms_with_timeout_5s": 2043.9
+      },
+      "notes": [
+        "With a 1s client timeout every probe times out; with a 5s timeout nothing breaks, it just takes ~2.0s per call. The breakage is a client-timeout property, not a server failure."
+      ]
+    },
+    {
+      "scenario": "drop-requests",
+      "netflix_ref": "Latency Monkey, big-delay variant \u2014 simulate a node/service downtime without bringing instances down",
+      "fault": "proxy drops every 2nd request (connection closed, no response)",
+      "baseline": [
+        {
+          "endpoint": "GET /health/live",
+          "status": 200,
+          "latency_ms": 2.9,
+          "ok": true,
+          "error": null
+        },
+        {
+          "endpoint": "GET /api/v1/health",
+          "status": 200,
+          "latency_ms": 1.8,
+          "ok": true,
+          "error": null
+        },
+        {
+          "endpoint": "GET /health/ready",
+          "status": 200,
+          "latency_ms": 1.9,
+          "ok": true,
+          "error": null
+        },
+        {
+          "endpoint": "GET /api/v1/diagnose/patterns",
+          "status": 200,
+          "latency_ms": 12.5,
+          "ok": true,
+          "error": null
+        },
+        {
+          "endpoint": "GET /api/v1/corpus",
+          "status": 200,
+          "latency_ms": 8.5,
+          "ok": true,
+          "error": null
+        },
+        {
+          "endpoint": "POST /api/v1/diagnose",
+          "status": 200,
+          "latency_ms": 13.4,
+          "ok": true,
+          "error": null
+        }
+      ],
+      "after_fault": [
+        {
+          "endpoint": "GET /health/live",
+          "status": 200,
+          "latency_ms": 4.8,
+          "ok": true,
+          "error": null
+        },
+        {
+          "endpoint": "GET /api/v1/health",
+          "status": null,
+          "latency_ms": 0.8,
+          "ok": false,
+          "error": "RemoteProtocolError: Server disconnected without sending a response."
+        },
+        {
+          "endpoint": "GET /health/ready",
+          "status": 200,
+          "latency_ms": 3.7,
+          "ok": true,
+          "error": null
+        },
+        {
+          "endpoint": "GET /api/v1/diagnose/patterns",
+          "status": null,
+          "latency_ms": 0.8,
+          "ok": false,
+          "error": "RemoteProtocolError: Server disconnected without sending a response."
+        },
+        {
+          "endpoint": "GET /api/v1/corpus",
+          "status": 200,
+          "latency_ms": 6.3,
+          "ok": true,
+          "error": null
+        },
+        {
+          "endpoint": "POST /api/v1/diagnose",
+          "status": null,
+          "latency_ms": 0.9,
+          "ok": false,
+          "error": "RemoteProtocolError: Server disconnected without sending a response."
+        },
+        {
+          "endpoint": "GET /health/live",
+          "status": 200,
+          "latency_ms": 4.4,
+          "ok": true,
+          "error": null
+        },
+        {
+          "endpoint": "GET /api/v1/health",
+          "status": null,
+          "latency_ms": 1.1,
+          "ok": false,
+          "error": "RemoteProtocolError: Server disconnected without sending a response."
+        },
+        {
+          "endpoint": "GET /health/ready",
+          "status": 200,
+          "latency_ms": 3.9,
+          "ok": true,
+          "error": null
+        },
+        {
+          "endpoint": "GET /api/v1/diagnose/patterns",
+          "status": null,
+          "latency_ms": 0.8,
+          "ok": false,
+          "error": "RemoteProtocolError: Server disconnected without sending a response."
+        },
+        {
+          "endpoint": "GET /api/v1/corpus",
+          "status": 200,
+          "latency_ms": 11.2,
+          "ok": true,
+          "error": null
+        },
+        {
+          "endpoint": "POST /api/v1/diagnose",
+          "status": null,
+          "latency_ms": 1.1,
+          "ok": false,
+          "error": "RemoteProtocolError: Server disconnected without sending a response."
+        },
+        {
+          "endpoint": "GET /health/live",
+          "status": 200,
+          "latency_ms": 4.5,
+          "ok": true,
+          "error": null
+        },
+        {
+          "endpoint": "GET /api/v1/health",
+          "status": null,
+          "latency_ms": 1.0,
+          "ok": false,
+          "error": "RemoteProtocolError: Server disconnected without sending a response."
+        },
+        {
+          "endpoint": "GET /health/ready",
+          "status": 200,
+          "latency_ms": 3.8,
+          "ok": true,
+          "error": null
+        },
+        {
+          "endpoint": "GET /api/v1/diagnose/patterns",
+          "status": null,
+          "latency_ms": 0.8,
+          "ok": false,
+          "error": "RemoteProtocolError: Server disconnected without sending a response."
+        },
+        {
+          "endpoint": "GET /api/v1/corpus",
+          "status": 200,
+          "latency_ms": 6.7,
+          "ok": true,
+          "error": null
+        },
+        {
+          "endpoint": "POST /api/v1/diagnose",
+          "status": null,
+          "latency_ms": 1.0,
+          "ok": false,
+          "error": "RemoteProtocolError: Server disconnected without sending a response."
+        },
+        {
+          "endpoint": "GET /health/live",
+          "status": 200,
+          "latency_ms": 5.6,
+          "ok": true,
+          "error": null
+        },
+        {
+          "endpoint": "GET /api/v1/health",
+          "status": null,
+          "latency_ms": 1.1,
+          "ok": false,
+          "error": "RemoteProtocolError: Server disconnected without sending a response."
+        },
+        {
+          "endpoint": "GET /health/ready",
+          "status": 200,
+          "latency_ms": 5.4,
+          "ok": true,
+          "error": null
+        },
+        {
+          "endpoint": "GET /api/v1/diagnose/patterns",
+          "status": null,
+          "latency_ms": 3.1,
+          "ok": false,
+          "error": "RemoteProtocolError: Server disconnected without sending a response."
+        },
+        {
+          "endpoint": "GET /api/v1/corpus",
+          "status": 200,
+          "latency_ms": 7.4,
+          "ok": true,
+          "error": null
+        },
+        {
+          "endpoint": "POST /api/v1/diagnose",
+          "status": null,
+          "latency_ms": 2.0,
+          "ok": false,
+          "error": "RemoteProtocolError: Server disconnected without sending a response."
+        }
+      ],
+      "broke_first": {
+        "endpoint": "GET /api/v1/health",
+        "status": null,
+        "latency_ms": 0.8,
+        "ok": false,
+        "error": "RemoteProtocolError: Server disconnected without sending a response."
+      },
+      "recovery": {
+        "probes_total": 24,
+        "probes_ok": 12,
+        "success_rate": 0.5
+      },
+      "notes": [
+        "Drops are deterministic (every Nth request), so the first failure is the 2nd probe and the success rate is exact, not sampled."
+      ]
+    },
+    {
+      "scenario": "kill-redis",
+      "netflix_ref": "Graceful degradation on dependency failure \u2014 a design goal stated in the same Netflix post, not a named simian",
+      "fault": "the cache connection dies mid-run (RESP stub killed; the stub is NOT real Redis \u2014 no real Redis exists in this VM, and the README says so)",
+      "baseline": [
+        {
+          "endpoint": "GET /health/live",
+          "status": 200,
+          "latency_ms": 6.5,
+          "ok": true,
+          "error": null
+        },
+        {
+          "endpoint": "GET /api/v1/health",
+          "status": 200,
+          "latency_ms": 5.6,
+          "ok": true,
+          "error": null
+        },
+        {
+          "endpoint": "GET /health/ready",
+          "status": 200,
+          "latency_ms": 2.5,
+          "ok": true,
+          "error": null
+        },
+        {
+          "endpoint": "GET /api/v1/diagnose/patterns",
+          "status": 200,
+          "latency_ms": 6.1,
+          "ok": true,
+          "error": null
+        },
+        {
+          "endpoint": "GET /api/v1/corpus",
+          "status": 200,
+          "latency_ms": 7.9,
+          "ok": true,
+          "error": null
+        },
+        {
+          "endpoint": "POST /api/v1/diagnose",
+          "status": 200,
+          "latency_ms": 19.5,
+          "ok": true,
+          "error": null
+        }
+      ],
+      "after_fault": [
+        {
+          "endpoint": "GET /health/live",
+          "status": 200,
+          "latency_ms": 2.9,
+          "ok": true,
+          "error": null
+        },
+        {
+          "endpoint": "GET /api/v1/health",
+          "status": 200,
+          "latency_ms": 1.8,
+          "ok": true,
+          "error": null
+        },
+        {
+          "endpoint": "GET /health/ready",
+          "status": 200,
+          "latency_ms": 2.3,
+          "ok": true,
+          "error": null
+        },
+        {
+          "endpoint": "GET /api/v1/diagnose/patterns",
+          "status": 200,
+          "latency_ms": 5.2,
+          "ok": true,
+          "error": null
+        },
+        {
+          "endpoint": "GET /api/v1/corpus",
+          "status": 200,
+          "latency_ms": 4.9,
+          "ok": true,
+          "error": null
+        },
+        {
+          "endpoint": "POST /api/v1/diagnose",
+          "status": 200,
+          "latency_ms": 4.0,
+          "ok": true,
+          "error": null
+        }
+      ],
+      "broke_first": null,
+      "recovery": {
+        "ready_redis_before": {
+          "status": "ok",
+          "detail": "redis ok (redis://127.0.0.1:35125/0)",
+          "backend": "redis"
+        },
+        "ready_redis_after": {
+          "status": "degraded",
+          "detail": "redis not connected (Error 111 connecting to 127.0.0.1:35125. Connection refused.); in-memory fallback active",
+          "backend": "memory"
+        },
+        "cache_keys_in_stub_before_kill": 1
+      },
+      "notes": [
+        "If broke_first is null, nothing user-visible broke: the cache fell back to memory and the broker kept serving. That is the design working, not a gap.",
+        "The cache keys the stub held are gone with it; the broker recomputes verdicts instead of serving stale ones \u2014 a verdict is always recomputable, per the broker's own docs."
+      ]
+    }
+  ]
+}

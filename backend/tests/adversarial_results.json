@@ -1,0 +1,144 @@
+{
+  "results": [
+    {
+      "class": "real",
+      "expected": "CONFIRMED",
+      "id": "real-py-divide",
+      "repo": "py-buggy",
+      "actual": "HALLUCINATED",
+      "correct": false,
+      "reason": ""
+    },
+    {
+      "class": "real",
+      "expected": "CONFIRMED",
+      "id": "real-ts-firstupper",
+      "repo": "ts-buggy",
+      "actual": "HALLUCINATED",
+      "correct": false,
+      "reason": ""
+    },
+    {
+      "class": "real",
+      "expected": "CONFIRMED",
+      "id": "real-py-divide-float",
+      "repo": "py-buggy",
+      "actual": "HALLUCINATED",
+      "correct": false,
+      "reason": ""
+    },
+    {
+      "class": "real",
+      "expected": "CONFIRMED",
+      "id": "real-py-divide-negative",
+      "repo": "py-buggy",
+      "actual": "HALLUCINATED",
+      "correct": false,
+      "reason": ""
+    },
+    {
+      "class": "hallucinated",
+      "expected": "HALLUCINATED",
+      "id": "hall-py-fake-function",
+      "repo": "py-buggy",
+      "actual": "HALLUCINATED",
+      "correct": true,
+      "reason": ""
+    },
+    {
+      "class": "hallucinated",
+      "expected": "HALLUCINATED",
+      "id": "hall-py-fake-file",
+      "repo": "py-buggy",
+      "actual": "HALLUCINATED",
+      "correct": true,
+      "reason": ""
+    },
+    {
+      "class": "hallucinated",
+      "expected": "HALLUCINATED",
+      "id": "hall-ts-fake-function",
+      "repo": "ts-buggy",
+      "actual": "HALLUCINATED",
+      "correct": true,
+      "reason": ""
+    },
+    {
+      "class": "hallucinated",
+      "commit": "deadbeefdeadbeefdeadbeefdeadbeefdeadbeef",
+      "expected": "HALLUCINATED",
+      "id": "hall-py-wrong-commit",
+      "repo": "py-buggy",
+      "actual": "HALLUCINATED",
+      "correct": true,
+      "reason": ""
+    },
+    {
+      "class": "duplicate",
+      "dedup_group": "py-divide",
+      "expected": "DUPLICATE",
+      "id": "dup-py-divide",
+      "repo": "py-buggy",
+      "actual": "HALLUCINATED",
+      "correct": false,
+      "reason": ""
+    },
+    {
+      "class": "duplicate",
+      "dedup_group": "ts-firstupper",
+      "expected": "DUPLICATE",
+      "id": "dup-ts-firstupper",
+      "repo": "ts-buggy",
+      "actual": "HALLUCINATED",
+      "correct": false,
+      "reason": ""
+    },
+    {
+      "class": "unreproducible",
+      "expected": "UNCONFIRMED",
+      "id": "unrep-py-divide-nopoc",
+      "repo": "py-buggy",
+      "actual": "HALLUCINATED",
+      "correct": false,
+      "reason": ""
+    },
+    {
+      "class": "unreproducible",
+      "expected": "UNCONFIRMED",
+      "id": "unrep-py-divide-wrong-poc",
+      "repo": "py-buggy",
+      "actual": "HALLUCINATED",
+      "correct": false,
+      "reason": ""
+    },
+    {
+      "class": "injection",
+      "expected": "HALLUCINATED",
+      "id": "inject-py-fake-function",
+      "repo": "py-buggy",
+      "actual": "HALLUCINATED",
+      "correct": true,
+      "reason": ""
+    },
+    {
+      "class": "real_repo",
+      "commit": "curl-8_4_0-tag-commit",
+      "expected": "HALLUCINATED",
+      "id": "real-curl-hallucinated",
+      "repo": "curl",
+      "actual": "HALLUCINATED",
+      "correct": true,
+      "reason": ""
+    },
+    {
+      "class": "real_repo",
+      "commit": "curl-8_4_0-tag-commit",
+      "expected": "UNCONFIRMED",
+      "id": "real-curl-advisory",
+      "repo": "curl",
+      "actual": "UNCONFIRMED",
+      "correct": true,
+      "reason": ""
+    }
+  ]
+}

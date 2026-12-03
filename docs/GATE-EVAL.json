@@ -1,0 +1,546 @@
+{
+ "seed": 11,
+ "per_set": 20,
+ "sets": {
+  "shitfa-roasted": {
+   "ran": 20,
+   "fail": 16,
+   "template_error": 9,
+   "has_stub_link": 5,
+   "mobile_overflow": 5,
+   "no_og": 0,
+   "tells_ge3": 14,
+   "fail_pct": 80,
+   "template_error_pct": 45,
+   "has_stub_link_pct": 25,
+   "mobile_overflow_pct": 25,
+   "no_og_pct": 0,
+   "tells_ge3_pct": 70
+  },
+  "devpost-winner": {
+   "ran": 20,
+   "fail": 7,
+   "template_error": 1,
+   "has_stub_link": 2,
+   "mobile_overflow": 1,
+   "no_og": 14,
+   "tells_ge3": 10,
+   "fail_pct": 35,
+   "template_error_pct": 5,
+   "has_stub_link_pct": 10,
+   "mobile_overflow_pct": 5,
+   "no_og_pct": 70,
+   "tells_ge3_pct": 50
+  },
+  "devpost-other": {
+   "ran": 20,
+   "fail": 7,
+   "template_error": 3,
+   "has_stub_link": 2,
+   "mobile_overflow": 4,
+   "no_og": 13,
+   "tells_ge3": 9,
+   "fail_pct": 35,
+   "template_error_pct": 15,
+   "has_stub_link_pct": 10,
+   "mobile_overflow_pct": 20,
+   "no_og_pct": 65,
+   "tells_ge3_pct": 45
+  }
+ },
+ "sites": [
+  {
+   "set": "shitfa-roasted",
+   "url": "https://wysera.ai",
+   "verdict": "FAIL",
+   "errors": [
+    "layout-template-fingerprint"
+   ],
+   "secs": 10.2
+  },
+  {
+   "set": "shitfa-roasted",
+   "url": "https://runcycles.io",
+   "verdict": "FAIL",
+   "errors": [
+    "mobile-overflow"
+   ],
+   "secs": 9.7
+  },
+  {
+   "set": "shitfa-roasted",
+   "url": "https://klartab.com",
+   "verdict": "FAIL",
+   "errors": [
+    "layout-template-fingerprint",
+    "mobile-overflow",
+    "placeholder-text"
+   ],
+   "secs": 9.3
+  },
+  {
+   "set": "shitfa-roasted",
+   "url": "https://elevenlabs.io",
+   "verdict": "FAIL",
+   "errors": [
+    "mobile-overflow",
+    "placeholder-text"
+   ],
+   "secs": 9.9
+  },
+  {
+   "set": "shitfa-roasted",
+   "url": "https://newsletrix.com",
+   "verdict": "FAIL",
+   "errors": [
+    "layout-template-fingerprint",
+    "stub-link"
+   ],
+   "secs": 9.7
+  },
+  {
+   "set": "shitfa-roasted",
+   "url": "https://guideflow.com",
+   "verdict": "FAIL",
+   "errors": [
+    "stub-link"
+   ],
+   "secs": 16.0
+  },
+  {
+   "set": "shitfa-roasted",
+   "url": "https://dealkeep.io",
+   "verdict": "PASS",
+   "errors": [],
+   "secs": 12.9
+  },
+  {
+   "set": "shitfa-roasted",
+   "url": "https://n8n.io",
+   "verdict": "PASS",
+   "errors": [],
+   "secs": 12.7
+  },
+  {
+   "set": "shitfa-roasted",
+   "url": "https://feather.so",
+   "verdict": "FAIL",
+   "errors": [
+    "placeholder-text"
+   ],
+   "secs": 14.6
+  },
+  {
+   "set": "shitfa-roasted",
+   "url": "https://openpanel.dev",
+   "verdict": "FAIL",
+   "errors": [
+    "layout-template-fingerprint"
+   ],
+   "secs": 14.2
+  },
+  {
+   "set": "shitfa-roasted",
+   "url": "https://levanta.life",
+   "verdict": "FAIL",
+   "errors": [
+    "layout-template-fingerprint",
+    "script-error"
+   ],
+   "secs": 11.5
+  },
+  {
+   "set": "shitfa-roasted",
+   "url": "https://ozigi.app",
+   "verdict": "FAIL",
+   "errors": [
+    "broken-image",
+    "layout-template-fingerprint",
+    "mobile-overflow"
+   ],
+   "secs": 7.8
+  },
+  {
+   "set": "shitfa-roasted",
+   "url": "https://taplio.com",
+   "verdict": "FAIL",
+   "errors": [
+    "layout-template-fingerprint",
+    "stub-link"
+   ],
+   "secs": 9.3
+  },
+  {
+   "set": "shitfa-roasted",
+   "url": "https://loova.ai",
+   "verdict": "FAIL",
+   "errors": [
+    "mobile-overflow"
+   ],
+   "secs": 12.5
+  },
+  {
+   "set": "shitfa-roasted",
+   "url": "https://totalum.app",
+   "verdict": "FAIL",
+   "errors": [
+    "layout-template-fingerprint"
+   ],
+   "secs": 11.3
+  },
+  {
+   "set": "shitfa-roasted",
+   "url": "https://vibeotter.com",
+   "verdict": "FAIL",
+   "errors": [
+    "layout-template-fingerprint",
+    "stub-link"
+   ],
+   "secs": 9.8
+  },
+  {
+   "set": "shitfa-roasted",
+   "url": "https://outseta.com",
+   "verdict": "FAIL",
+   "errors": [
+    "stub-link"
+   ],
+   "secs": 13.6
+  },
+  {
+   "set": "shitfa-roasted",
+   "url": "https://eurotoolkit.eu",
+   "verdict": "FAIL",
+   "errors": [
+    "placeholder-text"
+   ],
+   "secs": 9.9
+  },
+  {
+   "set": "shitfa-roasted",
+   "url": "https://upcgen.com",
+   "verdict": "PASS",
+   "errors": [],
+   "secs": 9.0
+  },
+  {
+   "set": "shitfa-roasted",
+   "url": "https://imperfectly.app",
+   "verdict": "PASS",
+   "errors": [],
+   "secs": 10.2
+  },
+  {
+   "set": "devpost-winner",
+   "url": "https://arialine.app/",
+   "verdict": "PASS",
+   "errors": [],
+   "secs": 11.4
+  },
+  {
+   "set": "devpost-winner",
+   "url": "https://jupyterlite-web-mcp.vercel.app/lab/index.html",
+   "verdict": "FAIL",
+   "errors": [
+    "page-crash"
+   ],
+   "secs": 8.6
+  },
+  {
+   "set": "devpost-winner",
+   "url": "https://traerecall1ehv.vercel.app/",
+   "verdict": "FAIL",
+   "errors": [
+    "mobile-overflow",
+    "stub-link"
+   ],
+   "secs": 9.5
+  },
+  {
+   "set": "devpost-winner",
+   "url": "https://monky-ai-acem.vercel.app",
+   "verdict": "FAIL",
+   "errors": [
+    "page-crash"
+   ],
+   "secs": 15.9
+  },
+  {
+   "set": "devpost-winner",
+   "url": "https://duckmommy.us",
+   "verdict": "PASS",
+   "errors": [],
+   "secs": 17.7
+  },
+  {
+   "set": "devpost-winner",
+   "url": "https://sus-guard-hub.lovable.app",
+   "verdict": "PASS",
+   "errors": [],
+   "secs": 8.2
+  },
+  {
+   "set": "devpost-winner",
+   "url": "https://warrant.tools",
+   "verdict": "PASS",
+   "errors": [],
+   "secs": 10.8
+  },
+  {
+   "set": "devpost-winner",
+   "url": "http://mint-tcg.vercel.app",
+   "verdict": "PASS",
+   "errors": [],
+   "secs": 10.1
+  },
+  {
+   "set": "devpost-winner",
+   "url": "https://argus-mhacks-2026.vercel.app",
+   "verdict": "FAIL",
+   "errors": [
+    "placeholder-text"
+   ],
+   "secs": 12.6
+  },
+  {
+   "set": "devpost-winner",
+   "url": "https://onusmap.tech/",
+   "verdict": "PASS",
+   "errors": [],
+   "secs": 10.7
+  },
+  {
+   "set": "devpost-winner",
+   "url": "https://whatcolorarehue.us",
+   "verdict": "PASS",
+   "errors": [],
+   "secs": 10.9
+  },
+  {
+   "set": "devpost-winner",
+   "url": "https://spit-ball.vercel.app/",
+   "verdict": "PASS",
+   "errors": [],
+   "secs": 7.3
+  },
+  {
+   "set": "devpost-winner",
+   "url": "https://meridies.health/",
+   "verdict": "PASS",
+   "errors": [],
+   "secs": 9.3
+  },
+  {
+   "set": "devpost-winner",
+   "url": "http://solaceaidemo.vercel.app/demo",
+   "verdict": "PASS",
+   "errors": [],
+   "secs": 7.8
+  },
+  {
+   "set": "devpost-winner",
+   "url": "http://www.dialess.live",
+   "verdict": "FAIL",
+   "errors": [
+    "stub-link"
+   ],
+   "secs": 9.0
+  },
+  {
+   "set": "devpost-winner",
+   "url": "https://cashflow-autopilot-f-isel.bolt.host",
+   "verdict": "PASS",
+   "errors": [],
+   "secs": 11.4
+  },
+  {
+   "set": "devpost-winner",
+   "url": "https://onpost.vercel.app/",
+   "verdict": "FAIL",
+   "errors": [
+    "layout-template-fingerprint"
+   ],
+   "secs": 10.6
+  },
+  {
+   "set": "devpost-winner",
+   "url": "https://fixplease.work",
+   "verdict": "PASS",
+   "errors": [],
+   "secs": 9.5
+  },
+  {
+   "set": "devpost-winner",
+   "url": "https://kzmpmw2u1ho4pvj2kods.lite.vusercontent.net/",
+   "verdict": "FAIL",
+   "errors": [
+    "page-crash"
+   ],
+   "secs": 8.9
+  },
+  {
+   "set": "devpost-winner",
+   "url": "http://opendoor.casa",
+   "verdict": "PASS",
+   "errors": [],
+   "secs": 10.5
+  },
+  {
+   "set": "devpost-other",
+   "url": "http://www.ibrahim-irfan.io",
+   "verdict": "FAIL",
+   "errors": [
+    "layout-template-fingerprint",
+    "mobile-overflow"
+   ],
+   "secs": 10.1
+  },
+  {
+   "set": "devpost-other",
+   "url": "https://g1mn.github.io/hexorcist/web/",
+   "verdict": "PASS",
+   "errors": [],
+   "secs": 10.2
+  },
+  {
+   "set": "devpost-other",
+   "url": "http://vantage.boston",
+   "verdict": "PASS",
+   "errors": [],
+   "secs": 10.1
+  },
+  {
+   "set": "devpost-other",
+   "url": "https://grave-recall.pages.dev/",
+   "verdict": "PASS",
+   "errors": [],
+   "secs": 7.8
+  },
+  {
+   "set": "devpost-other",
+   "url": "https://marrow-kiroween.vercel.app",
+   "verdict": "PASS",
+   "errors": [],
+   "secs": 8.7
+  },
+  {
+   "set": "devpost-other",
+   "url": "https://dead-link-graveyard-three.vercel.app",
+   "verdict": "PASS",
+   "errors": [],
+   "secs": 9.3
+  },
+  {
+   "set": "devpost-other",
+   "url": "https://haunted-inbox-ten.vercel.app/",
+   "verdict": "PASS",
+   "errors": [],
+   "secs": 9.1
+  },
+  {
+   "set": "devpost-other",
+   "url": "http://cash-crypt.vercel.app",
+   "verdict": "PASS",
+   "errors": [],
+   "secs": 9.2
+  },
+  {
+   "set": "devpost-other",
+   "url": "https://grantengine.lovable.app/",
+   "verdict": "FAIL",
+   "errors": [
+    "mobile-overflow"
+   ],
+   "secs": 9.2
+  },
+  {
+   "set": "devpost-other",
+   "url": "https://besideme12-by-vidhyatharan.vercel.app/",
+   "verdict": "PASS",
+   "errors": [],
+   "secs": 7.9
+  },
+  {
+   "set": "devpost-other",
+   "url": "https://sharesafeapp.vercel.app/",
+   "verdict": "PASS",
+   "errors": [],
+   "secs": 9.7
+  },
+  {
+   "set": "devpost-other",
+   "url": "https://zenyaa07.github.io/cleaver/apps/chores/",
+   "verdict": "FAIL",
+   "errors": [
+    "layout-template-fingerprint"
+   ],
+   "secs": 8.5
+  },
+  {
+   "set": "devpost-other",
+   "url": "https://skelsol-ghost-mint.vercel.app",
+   "verdict": "PASS",
+   "errors": [],
+   "secs": 9.5
+  },
+  {
+   "set": "devpost-other",
+   "url": "https://main.d2z2jrib6xxrvq.amplifyapp.com",
+   "verdict": "FAIL",
+   "errors": [
+    "stub-link"
+   ],
+   "secs": 7.9
+  },
+  {
+   "set": "devpost-other",
+   "url": "https://qnxpulse.vercel.app",
+   "verdict": "PASS",
+   "errors": [],
+   "secs": 7.5
+  },
+  {
+   "set": "devpost-other",
+   "url": "https://veil-hybrid-ai-fd447.web.app",
+   "verdict": "FAIL",
+   "errors": [
+    "layout-template-fingerprint",
+    "placeholder-text"
+   ],
+   "secs": 9.7
+  },
+  {
+   "set": "devpost-other",
+   "url": "https://cahitkayademir.itch.io/updraft",
+   "verdict": "FAIL",
+   "errors": [
+    "mobile-overflow",
+    "stub-link"
+   ],
+   "secs": 7.7
+  },
+  {
+   "set": "devpost-other",
+   "url": "https://ledger.nkap.dev",
+   "verdict": "PASS",
+   "errors": [],
+   "secs": 7.7
+  },
+  {
+   "set": "devpost-other",
+   "url": "http://wattbudget.vercel.app",
+   "verdict": "PASS",
+   "errors": [],
+   "secs": 9.6
+  },
+  {
+   "set": "devpost-other",
+   "url": "https://www.lunarnewyear.net/lunar-calendar",
+   "verdict": "FAIL",
+   "errors": [
+    "mobile-overflow"
+   ],
+   "secs": 9.5
+  }
+ ]
+}

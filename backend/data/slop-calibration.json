@@ -1,0 +1,50 @@
+{
+ "label": "roast-list template similarity",
+ "intercept": -1.529521969369497,
+ "weights": {
+  "ai-powered-headline": 0.168,
+  "ai-subtext-boxes": 0.175,
+  "catch-all-persona": 1.131,
+  "centred-template": 0.488,
+  "chatbot-leftover": 0.446,
+  "delve-emdash-copy": 0.364,
+  "emoji-bullets": -0.251,
+  "engagement-bait-closer": -0.21,
+  "fake-testimonials": 0.881,
+  "gradient-blobs": 0.486,
+  "hype-superlative": 1.253,
+  "identical-card-grids": 0.87,
+  "identical-hero": 2.063,
+  "link-listicle": 0.179,
+  "listicle-hook": 0.317,
+  "no-product-shown": -1.463,
+  "overused-fonts": 0.562,
+  "placeholder-testimonial": 0.025,
+  "purple-gradient": 0.159,
+  "roadmap-no-tradeoff": -0.014,
+  "scarcity-framing": 0.691,
+  "unitless-stats": 0.113,
+  "unresolved-sentence": 0.137,
+  "vague-stats": 0.507
+ },
+ "threshold": 0.58,
+ "holdout": {
+  "n": 139,
+  "positives": 24,
+  "auc": 0.94,
+  "precision": 0.773,
+  "recall": 0.708,
+  "f1": 0.739
+ },
+ "winner_vs_nonwinner_holdout_auc": 0.534,
+ "trained_on": {
+  "rows": 463,
+  "csv": "crawl-545-sites.csv",
+  "split": "70/30 stratified, seed 7"
+ },
+ "caveats": [
+  "Label is roast-list membership, not 'AI-made'.",
+  "Some markers were mined from roast-list sites: holdout AUC is optimistic.",
+  "Winner prediction AUC near 0.5 means these signals do not predict hackathon wins."
+ ]
+}

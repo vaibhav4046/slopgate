@@ -1,0 +1,36 @@
+[
+ {
+  "do": "goto",
+  "url": "/"
+ },
+ {
+  "do": "fill",
+  "target": "#email",
+  "value": "tester@example.test"
+ },
+ {
+  "do": "fill",
+  "target": "#password",
+  "value": "$ENV:APP_TEST_PASSWORD"
+ },
+ {
+  "do": "click",
+  "target": "text=Sign in"
+ },
+ {
+  "do": "expect_url",
+  "value": "/dashboard$"
+ },
+ {
+  "do": "click",
+  "target": "text=Upgrade (test mode)"
+ },
+ {
+  "do": "expect_text",
+  "value": "Payment received"
+ },
+ {
+  "do": "screenshot",
+  "name": "after-pay"
+ }
+]

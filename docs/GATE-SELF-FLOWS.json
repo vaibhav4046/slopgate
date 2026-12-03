@@ -1,0 +1,142 @@
+{
+ "demo-hallucinated": {
+  "verdict": "PASS",
+  "steps": [
+   {
+    "i": 0,
+    "do": "goto",
+    "target": "/",
+    "ok": true,
+    "ms": 1614
+   },
+   {
+    "i": 1,
+    "do": "click",
+    "target": "text=Hallucinated report",
+    "ok": true,
+    "ms": 1064
+   },
+   {
+    "i": 2,
+    "do": "click",
+    "target": "role=button[name=\"Run the gate\"]",
+    "ok": true,
+    "ms": 952
+   },
+   {
+    "i": 3,
+    "do": "expect_text",
+    "target": null,
+    "ok": true,
+    "ms": 13
+   },
+   {
+    "i": 4,
+    "do": "screenshot",
+    "target": null,
+    "ok": true,
+    "screenshot": "D:\\project\\slopgate-v2\\screenshots\\gate_flow\\demo-hallucinated.png",
+    "ms": 286
+   }
+  ],
+  "passed": 5,
+  "total": 5,
+  "ran": 5,
+  "findings": [],
+  "blocking": [],
+  "final_url": "http://localhost:3000/",
+  "dev_host": true,
+  "not_checked": [
+   "Steps after the first failure (unless continue_on_fail)",
+   "Real payment/login with live credentials: use a test mode or staging"
+  ]
+ },
+ "demo-real-bug": {
+  "verdict": "PASS",
+  "steps": [
+   {
+    "i": 0,
+    "do": "goto",
+    "target": "/",
+    "ok": true,
+    "ms": 1649
+   },
+   {
+    "i": 1,
+    "do": "click",
+    "target": "text=Real bug",
+    "ok": true,
+    "ms": 1072
+   },
+   {
+    "i": 2,
+    "do": "click",
+    "target": "role=button[name=\"Run the gate\"]",
+    "ok": true,
+    "ms": 951
+   },
+   {
+    "i": 3,
+    "do": "expect_text",
+    "target": null,
+    "ok": true,
+    "ms": 13
+   }
+  ],
+  "passed": 4,
+  "total": 4,
+  "ran": 4,
+  "findings": [],
+  "blocking": [],
+  "final_url": "http://localhost:3000/",
+  "dev_host": true,
+  "not_checked": [
+   "Steps after the first failure (unless continue_on_fail)",
+   "Real payment/login with live credentials: use a test mode or staging"
+  ]
+ },
+ "demo-injection": {
+  "verdict": "PASS",
+  "steps": [
+   {
+    "i": 0,
+    "do": "goto",
+    "target": "/",
+    "ok": true,
+    "ms": 1694
+   },
+   {
+    "i": 1,
+    "do": "click",
+    "target": "text=Injection attempt",
+    "ok": true,
+    "ms": 1056
+   },
+   {
+    "i": 2,
+    "do": "click",
+    "target": "role=button[name=\"Run the gate\"]",
+    "ok": true,
+    "ms": 953
+   },
+   {
+    "i": 3,
+    "do": "expect_text",
+    "target": null,
+    "ok": true,
+    "ms": 13
+   }
+  ],
+  "passed": 4,
+  "total": 4,
+  "ran": 4,
+  "findings": [],
+  "blocking": [],
+  "final_url": "http://localhost:3000/",
+  "dev_host": true,
+  "not_checked": [
+   "Steps after the first failure (unless continue_on_fail)",
+   "Real payment/login with live credentials: use a test mode or staging"
+  ]
+ }
+}

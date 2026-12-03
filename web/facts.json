@@ -1,0 +1,57 @@
+[
+ {
+  "kind": "number",
+  "value": "+388%",
+  "source": "https://www.bugcrowd.com/blog/evolving-our-submission-accuracy-and-throttling-controls-to-protect-triage-speed/ (Bugcrowd, 8 Oct 2026)"
+ },
+ {
+  "kind": "number",
+  "value": "99 private reports to 6 projects",
+  "source": "https://blog.github.com/open-source/maintainers/maintainers-dont-need-more-ai-bug-reports-they-need-fixes/ (GitHub MDASH pilot, Nov 2026)"
+ },
+ {
+  "kind": "number",
+  "value": "146 examples analysed",
+  "source": "docs/CORPUS-EXPANSION-2026-12-02.md (117 v1 + 29 v2)"
+ },
+ {
+  "kind": "number",
+  "value": "29,439 to 516",
+  "source": "https://venturebeat.com/security/anthropics-cyber-mission-starts-with-6-157-findings-reported-to-maintainers-and-516-patched (Anthropic CVD dashboard, 2 Oct 2026)"
+ },
+ {
+  "kind": "number",
+  "value": "<1 in 20",
+  "source": "https://daniel.haxx.se/blog/2026/01/26/the-end-of-the-curl-bug-bounty/ (Stenberg, 26 Jan 2026)"
+ },
+ {
+  "kind": "quote",
+  "value": "HackerNoon",
+  "source": "https://hackernoon.com/ai-is-finding-more-software-vulnerabilities-than-humans-can-verify (Stenberg, 20 Oct 2026, via HackerNoon 6 Nov 2026)"
+ },
+ {
+  "value": "109 sites gated of 110 sampled; 59 FAIL (54%); 50 PASS; 2 with no errors and no warnings",
+  "kind": "number",
+  "source": "docs/GATE-EVIDENCE: docs/SLOP100-BEFORE.json via scripts/export_evidence.py"
+ },
+ {
+  "value": "top blocking rules across sites: layout-template-fingerprint 37, stub-link 15, mobile-overflow 14, placeholder-text 13, broken-image 3",
+  "kind": "number",
+  "source": "docs/GATE-EVIDENCE: docs/SLOP100-BEFORE.json"
+ },
+ {
+  "value": "12 fictional pairs; before PASS 0; after premium 12; before errors [2] warnings [8] each",
+  "kind": "number",
+  "source": "docs/GATE-EVIDENCE: docs/SLOP-TO-PREMIUM.json via scripts/gate_pairs.py"
+ },
+ {
+  "value": "login flow broken page 3 of 5 steps FAIL dead-click; fixed page 5 of 5 steps PASS",
+  "kind": "number",
+  "source": "docs/GATE-EVIDENCE: docs/FLOW-BROKEN-VS-FIXED.json via examples/flows/run.py"
+ },
+ {
+  "value": "4 repositories audited for claims; 1 FAIL",
+  "kind": "number",
+  "source": "docs/GATE-EVIDENCE: docs/REPO-CLAIMS-RUN.json"
+ }
+]

@@ -1,0 +1,71 @@
+# SlopGate local dev stack: Postgres + pgvector, Redis, broker.
+# Run: docker compose up --build
+# Broker: http://localhost:8000  (docs: /docs, health: /api/v1/health)
+#
+# NOTE (2 Dec 2026): Docker 27.3.1 IS installed on the build machine and
+# dockerd runs (vfs storage driver, --bridge=none / --iptables=false /
+# --ip-forward=false in that VM, so container port publishing does not work
+# there). A `docker build` was attempted once and failed pulling
+# python:3.12-slim with a TLS handshake timeout to Docker Hub. This compose
+# file was written and reviewed carefully, but the full stack was NOT run
+# end-to-end on that machine. Run it on a machine with a normal Docker
+# install and Docker Hub access.
+# Known-good on a normal install: `docker compose up --build`, then
+# `curl localhost:8000/health/ready`.
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: slopgate
+      POSTGRES_PASSWORD: slopgate
+      POSTGRES_DB: slopgate
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./backend/db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U slopgate -d slopgate"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    ports:
+      - "6379:6379"
+    volumes:
+      - redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  broker:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    image: slopgate/broker:latest
+    environment:
+      REDIS_URL: redis://redis:6379/0
+      DATABASE_URL: postgresql://slopgate:slopgate@postgres:5432/slopgate
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c",
+             "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health/live', timeout=4)"]
+      interval: 10s
+      timeout: 5s
+      start_period: 15s
+      retries: 6
+
+volumes:
+  pgdata:
+  redisdata:

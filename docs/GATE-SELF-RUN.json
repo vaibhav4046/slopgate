@@ -1,0 +1,256 @@
+{
+ "/": {
+  "verdict": "PASS",
+  "errors": 0,
+  "warnings": 0,
+  "advisories": 1,
+  "by_category": {
+   "copy": 1
+  },
+  "blocking": [],
+  "target": "http://localhost:3000/",
+  "findings": [
+   {
+    "rule": "em-dash-overuse",
+    "source": "impeccable",
+    "category": "copy",
+    "severity": "advisory",
+    "message": "77 em-dashes in 2908 words (AI cadence).",
+    "evidence": [
+     77
+    ]
+   }
+  ],
+  "ledger": {
+   "claims": 8,
+   "unsourced": 0,
+   "supplied": true
+  },
+  "measured": {
+   "fonts": [
+    [
+     "Satoshi",
+     13977
+    ],
+    [
+     "JetBrains Mono",
+     2652
+    ],
+    [
+     "Clash Display",
+     948
+    ]
+   ],
+   "h1Count": 1,
+   "identicalCardGrids": 0,
+   "iconTileStacks": 0,
+   "hasProductVisual": true,
+   "fontSizeSteps": 14,
+   "lowContrastShare": 0.008
+  },
+  "overflow": {
+   "1440": false,
+   "768": false,
+   "390": false
+  },
+  "screenshots": [
+   "D:\\project\\slopgate-v2\\screenshots\\gate_\\w1440.png",
+   "D:\\project\\slopgate-v2\\screenshots\\gate_\\w768.png",
+   "D:\\project\\slopgate-v2\\screenshots\\gate_\\w390.png"
+  ],
+  "not_checked": [
+   "Flows behind login, payment or multi-step state (the gate renders one URL; script those with Playwright).",
+   "Whether the copy is true: only that numbers/quotes/logos have a source in the ledger.",
+   "Taste. The gate checks properties (works, consistent, sourced), not style.",
+   "Video/demo recordings."
+  ]
+ },
+ "/diagnose": {
+  "verdict": "PASS",
+  "errors": 0,
+  "warnings": 0,
+  "advisories": 4,
+  "by_category": {
+   "quality": 1,
+   "slop": 2,
+   "copy": 1
+  },
+  "blocking": [],
+  "target": "http://localhost:3000/diagnose",
+  "findings": [
+   {
+    "rule": "line-length",
+    "source": "impeccable",
+    "category": "quality",
+    "severity": "advisory",
+    "message": "Most paragraphs run past ~95 characters per line.",
+    "evidence": []
+   },
+   {
+    "rule": "hero-eyebrow-chip",
+    "source": "impeccable",
+    "category": "slop",
+    "severity": "advisory",
+    "message": "Tiny label/pill above the hero headline.",
+    "evidence": [
+     "SECOND FACE \u00b7 SLOP DIAGNOSIS"
+    ]
+   },
+   {
+    "rule": "no-product-visual",
+    "source": "slopgate",
+    "category": "slop",
+    "severity": "advisory",
+    "message": "No product screenshot, demo or large visual above or below the fold.",
+    "evidence": []
+   },
+   {
+    "rule": "em-dash-overuse",
+    "source": "impeccable",
+    "category": "copy",
+    "severity": "advisory",
+    "message": "15 em-dashes in 380 words (AI cadence).",
+    "evidence": [
+     15
+    ]
+   }
+  ],
+  "ledger": {
+   "claims": 2,
+   "unsourced": 0,
+   "supplied": true
+  },
+  "measured": {
+   "fonts": [
+    [
+     "Satoshi",
+     1720
+    ],
+    [
+     "JetBrains Mono",
+     373
+    ],
+    [
+     "Clash Display",
+     73
+    ]
+   ],
+   "h1Count": 1,
+   "identicalCardGrids": 0,
+   "iconTileStacks": 0,
+   "hasProductVisual": false,
+   "fontSizeSteps": 8,
+   "lowContrastShare": 0.027777777777777776
+  },
+  "overflow": {
+   "1440": false,
+   "768": false,
+   "390": false
+  },
+  "screenshots": [
+   "D:\\project\\slopgate-v2\\screenshots\\gate_diagnose\\w1440.png",
+   "D:\\project\\slopgate-v2\\screenshots\\gate_diagnose\\w768.png",
+   "D:\\project\\slopgate-v2\\screenshots\\gate_diagnose\\w390.png"
+  ],
+  "not_checked": [
+   "Flows behind login, payment or multi-step state (the gate renders one URL; script those with Playwright).",
+   "Whether the copy is true: only that numbers/quotes/logos have a source in the ledger.",
+   "Taste. The gate checks properties (works, consistent, sourced), not style.",
+   "Video/demo recordings."
+  ]
+ },
+ "/dashboard": {
+  "verdict": "PASS",
+  "errors": 0,
+  "warnings": 0,
+  "advisories": 4,
+  "by_category": {
+   "a11y": 1,
+   "slop": 2,
+   "copy": 1
+  },
+  "blocking": [],
+  "target": "http://localhost:3000/dashboard",
+  "findings": [
+   {
+    "rule": "tiny-text",
+    "source": "impeccable",
+    "category": "a11y",
+    "severity": "advisory",
+    "message": "19% of text is under 12px.",
+    "evidence": []
+   },
+   {
+    "rule": "hero-eyebrow-chip",
+    "source": "impeccable",
+    "category": "slop",
+    "severity": "advisory",
+    "message": "Tiny label/pill above the hero headline.",
+    "evidence": [
+     "INBOX QUEUE \u00c2\u00b7 SORTED BY VERDICT"
+    ]
+   },
+   {
+    "rule": "no-product-visual",
+    "source": "slopgate",
+    "category": "slop",
+    "severity": "advisory",
+    "message": "No product screenshot, demo or large visual above or below the fold.",
+    "evidence": []
+   },
+   {
+    "rule": "em-dash-overuse",
+    "source": "impeccable",
+    "category": "copy",
+    "severity": "advisory",
+    "message": "13 em-dashes in 487 words (AI cadence).",
+    "evidence": [
+     13
+    ]
+   }
+  ],
+  "ledger": {
+   "claims": 2,
+   "unsourced": 0,
+   "supplied": true
+  },
+  "measured": {
+   "fonts": [
+    [
+     "Satoshi",
+     2215
+    ],
+    [
+     "JetBrains Mono",
+     959
+    ],
+    [
+     "Clash Display",
+     51
+    ]
+   ],
+   "h1Count": 1,
+   "identicalCardGrids": 0,
+   "iconTileStacks": 0,
+   "hasProductVisual": false,
+   "fontSizeSteps": 6,
+   "lowContrastShare": 0.03636363636363636
+  },
+  "overflow": {
+   "1440": false,
+   "768": false,
+   "390": false
+  },
+  "screenshots": [
+   "D:\\project\\slopgate-v2\\screenshots\\gate_dashboard\\w1440.png",
+   "D:\\project\\slopgate-v2\\screenshots\\gate_dashboard\\w768.png",
+   "D:\\project\\slopgate-v2\\screenshots\\gate_dashboard\\w390.png"
+  ],
+  "not_checked": [
+   "Flows behind login, payment or multi-step state (the gate renders one URL; script those with Playwright).",
+   "Whether the copy is true: only that numbers/quotes/logos have a source in the ledger.",
+   "Taste. The gate checks properties (works, consistent, sourced), not style.",
+   "Video/demo recordings."
+  ]
+ }
+}

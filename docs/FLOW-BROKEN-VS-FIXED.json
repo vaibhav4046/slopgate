@@ -1,0 +1,45 @@
+{
+ "broken-login.html": {
+  "verdict": "FAIL",
+  "passed": 3,
+  "total": 5,
+  "findings": [
+   {
+    "severity": "error",
+    "rule": "dead-click"
+   },
+   {
+    "severity": "warn",
+    "rule": "console-errors"
+   },
+   {
+    "severity": "error",
+    "rule": "dead-click"
+   },
+   {
+    "severity": "error",
+    "rule": "step-failed"
+   }
+  ],
+  "failed_step": {
+   "i": 3,
+   "do": "click",
+   "target": "#go",
+   "ok": false,
+   "error": "DeadClick: no navigation, no DOM change, no network request after click",
+   "ms": 944
+  }
+ },
+ "fixed-login.html": {
+  "verdict": "PASS",
+  "passed": 5,
+  "total": 5,
+  "findings": [
+   {
+    "severity": "warn",
+    "rule": "console-errors"
+   }
+  ],
+  "failed_step": null
+ }
+}

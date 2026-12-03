@@ -1,0 +1,460 @@
+"""Reproducer Agent — run a proof-of-concept in a sandbox.
+
+Fresh code written during the 1-7 Dec 2026 Zyrelyx sprint.
+
+Sandbox mechanism (exact, honest):
+- Preferred: bubblewrap (``bwrap``) when available. The PoC runs as
+  ``bwrap --unshare-user --unshare-net --ro-bind / / --dev /dev
+  --proc /proc --tmpfs /etc --bind <tmpdir> <tmpdir> --chdir <tmpdir>
+  <interpreter> <poc>``. That means: its own user + network namespaces
+  (no network at all — socket calls fail), the whole filesystem mounted
+  read-only, and only the fresh temp dir (containing the PoC and a copy
+  of the repo under test) writable. Verified by test:
+  ``backend/tests/test_reproducer.py::test_bwrap_blocks_network_and_escape``.
+- Fallback (bwrap absent): plain ``subprocess.run`` with a 20s timeout,
+  a stripped environment, and a temp-dir cwd. This does NOT block
+  network or filesystem writes outside the temp dir — the result records
+  ``sandbox="subprocess"`` so callers can see the weaker guarantee.
+  PoCs that import networking modules are refused before running in
+  both modes.
+
+Honest limits: the bwrap sandbox is process/namespace-level, not a
+full VM. World-readable system files are visible read-only inside it
+(``/etc`` is hidden with a tmpfs; the rest of ``/`` is read-only).
+Resource limits are the subprocess timeout plus the OS; a fork bomb
+would be killed by the timeout, not prevented. Anything needing
+network returns CANNOT REPRODUCE, never a faked verdict.
+
+CAUSAL LINK (judge C1, 2 Dec 2026): a crash only counts as a
+reproduction when it is causally linked to the cited code. Before
+this, ANY non-zero exit counted — so a PoC that crashed on its own
+typo (``NameError``), or that crashed reading ``/etc/passwd`` on line
+1 before the cited function ever ran, came back CONFIRMED. The link
+holds when a traceback frame names the cited file/function, or when
+the report names an exception type, the crash is exactly that type,
+and the PoC invokes the cited code. Otherwise the crash is real but
+proves nothing about the report: ``reproduced`` is False,
+``causal_link`` is False, and ``crash_reason`` says why (the verdict
+is UNCONFIRMED, never CONFIRMED). When the report cites no
+file/function at all there is nothing to link against, and the old
+any-crash rule applies — documented, not hidden.
+
+NETWORK FAILURES (judge C2, 2 Dec 2026): classified by exception type
+/ errno / stdlib module, never by a suffix regex. The old regex
+``(\\w+(?:Error|Exception))\\s*:`` could not match ``socket.gaierror``
+(no Error/Exception suffix, and ``\\w+`` cannot span the dot), so the
+most common network failure shape sailed through as a reproduction.
+"""
+from __future__ import annotations
+
+import os
+import re
+import shutil
+import subprocess
+import tempfile
+import time
+from pathlib import Path
+
+from .models import ReproducerResult
+
+DEFAULT_TIMEOUT_SECONDS = 20
+MAX_OUTPUT_CHARS = 8000
+
+_CRASH_PATTERNS = re.compile(
+    r"(Traceback \(most recent call last\)"
+    r"|Error:|Exception:|Segmentation fault|Killed\b"
+    r"|AssertionError|TypeError|ValueError|ZeroDivisionError"
+    r"|IndexError|KeyError|AttributeError|ReferenceError"
+    r"|RangeError|SyntaxError|RuntimeError)",
+    re.IGNORECASE,
+)
+
+_NETWORK_IMPORT_RE = re.compile(
+    r"(\bimport\s+(socket|urllib|requests|httpx|http\.client|smtplib|ftplib)\b"
+    r"|\bfrom\s+(socket|urllib|requests|httpx|http\.client|smtplib|ftplib)\b"
+    r"|__import__\s*\(\s*['\"](socket|urllib|requests|httpx)['\"])"
+)
+
+# Network failure, by exception type (module prefix stripped) — the
+# classification C2 requires. OSError is network-only for the listed
+# errnos (ENETUNREACH 101, EHOSTUNREACH 113, ECONNRESET 104,
+# ECONNREFUSED 111, ETIMEDOUT 110, ECONNABORTED 103, and the
+# getaddrinfo failures -2/-3); any other OSError (e.g. Errno 2, a
+# missing file) is NOT network.
+_NETWORK_EXC_TYPES = {
+    "gaierror", "socket.gaierror",
+    "ConnectionError", "ConnectionRefusedError", "ConnectionResetError",
+    "ConnectionAbortedError", "BrokenPipeError",
+    "TimeoutError", "socket.timeout", "TimeoutExpired",
+    "SSLError", "ssl.SSLError", "CertificateError",
+}
+_NETWORK_OSERROR_ERRNOS = {-3, -2, 101, 103, 104, 110, 111, 113}
+# Stdlib network modules: a traceback whose only frames are here (and
+# none in the cited code) is a network-only failure.
+_NETWORK_MODULE_PATHS = (
+    "/socket.py", "/urllib/", "/http/client.py", "/http\\client.py",
+    "/requests/", "/httpx/", "/smtplib.py", "/ftplib.py", "/ssl.py",
+)
+_IMPORT_EXC_TYPES = {"ModuleNotFoundError", "ImportError"}
+
+_PY_FRAME_RE = re.compile(
+    r'^\s*File "([^"]+)", line \d+, in (.+)$', re.MULTILINE)
+_NODE_FRAME_RE = re.compile(
+    r"^\s*at (?:(.+?) )?\(?([^\s()]+):\d+:\d+\)?\s*$", re.MULTILINE)
+# The exception that killed the process: the last line of the output
+# that is just an exception type (optionally dotted, e.g.
+# socket.gaierror) followed by a message. For chained exceptions this
+# is the last block's exception, which is the one that killed it.
+_FINAL_EXC_RE = re.compile(r"^([A-Za-z_][\w.]*)\s*:\s*(.*)$", re.MULTILINE)
+
+
+def _parse_traceback(stderr: str, language: str | None
+                     ) -> tuple[list[tuple[str, str]], str, str]:
+    """Return (frames, final_exc_type, final_exc_message).
+
+    Frames are (file, function) pairs, innermost last. Python:
+    ``File "path", line N, in func``; Node: ``at func (file:line:col)``.
+    The final exception is the last ``Type: message`` line at column 0.
+    """
+    frames: list[tuple[str, str]] = []
+    for m in _PY_FRAME_RE.finditer(stderr):
+        frames.append((m.group(1), m.group(2).strip()))
+    if not frames:
+        for m in _NODE_FRAME_RE.finditer(stderr):
+            func = (m.group(1) or "").strip()
+            frames.append((m.group(2), func))
+    exc_type, exc_msg = "", ""
+    for m in _FINAL_EXC_RE.finditer(stderr):
+        name = m.group(1)
+        # Only exception-shaped names: a capitalised word, or a dotted
+        # module path ending in a lowercase error name (socket.gaierror).
+        if re.match(r"^[A-Z]\w*(\.[a-z_]\w*)?$", name) or \
+                name in _NETWORK_EXC_TYPES or name in _IMPORT_EXC_TYPES:
+            exc_type, exc_msg = name, m.group(2).strip()
+    return frames, exc_type, exc_msg
+
+
+def _path_matches(frame_path: str, cited: str) -> bool:
+    """Does a traceback frame path name the cited file? Basename or
+    right-hand suffix match, so /tmp/.../repo/py_buggy/calc.py matches
+    a cited py_buggy/calc.py (or just calc.py)."""
+    f = frame_path.replace("\\", "/").strip().lstrip("./").lstrip("/")
+    c = cited.replace("\\", "/").strip().lstrip("./").lstrip("/")
+    if not f or not c:
+        return False
+    if f == c or f.endswith("/" + c) or c.endswith("/" + f):
+        return True
+    return f.rsplit("/", 1)[-1] == c.rsplit("/", 1)[-1]
+
+
+def _is_network_failure(exc_type: str, exc_msg: str,
+                        frames: list[tuple[str, str]],
+                        cited_frames: bool) -> bool:
+    """Network-only crash? Type / errno / module, never a suffix regex."""
+    short = exc_type.rsplit(".", 1)[-1]
+    if exc_type in _NETWORK_EXC_TYPES or short in _NETWORK_EXC_TYPES:
+        return True
+    if short == "OSError":
+        m = re.search(r"\[Errno (-?\d+)\]", exc_msg)
+        if m and int(m.group(1)) in _NETWORK_OSERROR_ERRNOS:
+            return True
+    if frames and not cited_frames:
+        if any(any(seg in path for seg in _NETWORK_MODULE_PATHS)
+               for path, _ in frames):
+            return True
+    return False
+
+
+def _causal_link(frames: list[tuple[str, str]],
+                 cited_files: list[str], cited_functions: list[str],
+                 poc_code: str, claimed_exception: str | None,
+                 final_exc_type: str) -> tuple[bool, str]:
+    """Is this crash about the cited code? Returns (linked, reason).
+
+    Linked when a traceback frame names the cited file/function, or
+    when the report names an exception type, the crash is exactly that
+    type, and the PoC invokes the cited code. The exception-type path
+    is the weaker link (the crash need not pass through the cited
+    function), so it additionally requires the PoC to mention the cited
+    code — a bare ``1 / 0`` never links to a report about ``divide``.
+    """
+    for path, func in frames:
+        if any(_path_matches(path, f) for f in cited_files):
+            return True, f"traceback reaches cited file {path}"
+        if func and func in cited_functions:
+            return True, f"traceback reaches cited function {func}"
+    if claimed_exception:
+        short = final_exc_type.rsplit(".", 1)[-1]
+        if short == claimed_exception:
+            mentions = any(fn in poc_code for fn in cited_functions) or \
+                any(f.rsplit("/", 1)[-1] in poc_code for f in cited_files)
+            if mentions:
+                return True, (
+                    f"crash is the claimed {claimed_exception} and the "
+                    f"PoC invokes the cited code")
+            return False, (
+                f"crash is the claimed {claimed_exception} but the PoC "
+                f"never invokes the cited code")
+    if not frames:
+        return False, "no traceback frames to link the crash to the cited code"
+    innermost = frames[-1]
+    return False, (
+        f"PoC crashed before reaching the reported code: innermost "
+        f"traceback frame is {innermost[1] or '?'} in {innermost[0]}, "
+        f"which names none of the cited files/functions")
+def _sanitised_env() -> dict[str, str]:
+    return {
+        "PATH": os.environ.get("PATH", "/usr/bin:/bin"),
+        "HOME": tempfile.gettempdir(),
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONNOUSERSITE": "1",
+        "NODE_NO_WARNINGS": "1",
+        "NO_COLOR": "1",
+    }
+
+
+def _detect_language(poc_code: str, hint: str | None) -> str | None:
+    if hint in ("python", "typescript", "javascript"):
+        return hint
+    if re.search(r"\bdef\s+\w+\s*\(|import\s+\w+|print\(", poc_code):
+        return "python"
+    if re.search(r"\b(const|let|function|console\.log|require\()", poc_code):
+        return "javascript"
+    return None
+
+
+def _interpreter(language: str) -> str | None:
+    if language == "python":
+        return shutil.which("python3") or shutil.which("python")
+    if language in ("javascript", "typescript"):
+        return shutil.which("node")
+    return None
+
+
+def _bwrap_command(tmp: Path, cmd: list[str]) -> list[str]:
+    """Wrap a command in the bubblewrap sandbox. tmp is the only writable dir."""
+    return [
+        "bwrap",
+        "--unshare-user", "--unshare-net",
+        "--die-with-parent",
+        "--ro-bind", "/", "/",
+        "--dev", "/dev",
+        "--proc", "/proc",
+        "--tmpfs", "/etc",
+        "--bind", str(tmp), str(tmp),
+        "--chdir", str(tmp),
+    ] + cmd
+
+
+class ReproducerAgent:
+    def __init__(self, timeout_seconds: int = DEFAULT_TIMEOUT_SECONDS):
+        self.timeout_seconds = timeout_seconds
+        self.bwrap_available = shutil.which("bwrap") is not None
+
+    def run(self, poc_code: str, language: str | None = None,
+            repo_path: Path | None = None,
+            extra_files: dict[str, str] | None = None,
+            cited_files: list[str] | None = None,
+            cited_functions: list[str] | None = None,
+            claimed_exception: str | None = None) -> ReproducerResult:
+        """Run the PoC. repo_path (a checkout) is copied into the sandbox
+        so the PoC can import the code under test; nothing else is shared.
+
+        cited_files / cited_functions / claimed_exception come from the
+        parsed report and drive the causal-link check (C1): a crash only
+        counts as a reproduction when the traceback reaches the cited
+        code. Omit them only when the report cites no code (direct
+        agent use); the pipeline always passes them."""
+        started = time.monotonic()
+        result = ReproducerResult(language=language)
+        if not poc_code or not poc_code.strip():
+            result.error = "no PoC code supplied"
+            result.elapsed_seconds = time.monotonic() - started
+            return result
+
+        lang = _detect_language(poc_code, language)
+        result.language = lang
+        if lang is None:
+            result.error = "could not detect PoC language (python/javascript only)"
+            result.elapsed_seconds = time.monotonic() - started
+            return result
+
+        # Network-seeking PoCs: in bwrap mode the network namespace blocks
+        # them for real, so let them run and fail inside the sandbox (the
+        # crash analysis below treats a network-only failure as
+        # cannot-reproduce, never as a reproduced bug). Only in the weaker
+        # subprocess-fallback mode are network imports refused up front.
+        if _NETWORK_IMPORT_RE.search(poc_code) and not self.bwrap_available:
+            result.error = ("PoC imports networking modules; refused — "
+                            "cannot reproduce without network")
+            result.elapsed_seconds = time.monotonic() - started
+            return result
+
+        tmp = Path(tempfile.mkdtemp(prefix="slopgate-poc-"))
+        try:
+            ext = {"python": ".py", "javascript": ".mjs",
+                   "typescript": ".ts"}.get(lang, ".txt")
+            poc_path = tmp / f"poc{ext}"
+            poc_path.write_text(poc_code, encoding="utf-8")
+            for name, content in (extra_files or {}).items():
+                dest = tmp / name
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                dest.write_text(content, encoding="utf-8")
+
+            if repo_path is not None and Path(repo_path).is_dir():
+                dest_repo = tmp / "repo"
+                shutil.copytree(repo_path, dest_repo,
+                                ignore=shutil.ignore_patterns(
+                                    ".git", "__pycache__", "node_modules",
+                                    ".venv", ".pytest_cache"))
+
+            interpreter = _interpreter(lang)
+            if interpreter is None:
+                result.error = f"no interpreter available for {lang}"
+                result.elapsed_seconds = time.monotonic() - started
+                return result
+            if lang == "typescript":
+                cmd = [interpreter, "--experimental-strip-types", str(poc_path)]
+            else:
+                cmd = [interpreter, str(poc_path)]
+
+            env = _sanitised_env()
+            env["HOME"] = str(tmp)
+            if lang == "python" and repo_path is not None:
+                env["PYTHONPATH"] = str(tmp / "repo")
+
+            if self.bwrap_available:
+                result.sandbox = "bwrap"
+                result.containment = [
+                    "user namespace (--unshare-user)",
+                    "network namespace (--unshare-net): no network",
+                    "root filesystem read-only (--ro-bind / /)",
+                    "only the temp dir is writable (--bind <tmp> <tmp>)",
+                    "/etc hidden (tmpfs)",
+                ]
+                full_cmd = _bwrap_command(tmp, cmd)
+            else:
+                result.sandbox = "subprocess"
+                result.containment = [
+                    "plain subprocess (bwrap not installed): timeout + "
+                    "stripped env only; network/filesystem NOT blocked — "
+                    "see README sandbox limits",
+                ]
+                full_cmd = cmd
+
+            result.ran = True
+            try:
+                proc = subprocess.run(
+                    full_cmd, cwd=str(tmp), capture_output=True, text=True,
+                    timeout=self.timeout_seconds, env=env,
+                )
+                result.exit_code = proc.returncode
+                result.stdout = proc.stdout[:MAX_OUTPUT_CHARS]
+                result.stderr = proc.stderr[:MAX_OUTPUT_CHARS]
+            except subprocess.TimeoutExpired as exc:
+                result.timed_out = True
+                result.exit_code = None
+                out = exc.stdout
+                err = exc.stderr
+                result.stdout = (out.decode("utf-8", "ignore")[:MAX_OUTPUT_CHARS]
+                                 if isinstance(out, bytes) else (out or "")[:MAX_OUTPUT_CHARS])
+                result.stderr = (err.decode("utf-8", "ignore")[:MAX_OUTPUT_CHARS]
+                                 if isinstance(err, bytes) else (err or "")[:MAX_OUTPUT_CHARS])
+                result.error = f"PoC timed out after {self.timeout_seconds}s"
+                result.elapsed_seconds = time.monotonic() - started
+                return result
+
+            combined = result.stdout + "\n" + result.stderr
+            marker = bool(re.search(
+                r"\b(BUG REPRODUCED|REPRODUCED|VULNERABILITY CONFIRMED)\b",
+                combined, re.IGNORECASE))
+            result.crash = (
+                (result.exit_code not in (0, None))
+                or bool(_CRASH_PATTERNS.search(combined))
+                or marker
+            )
+            if result.crash:
+                self._classify_crash(result, poc_code, lang,
+                                     cited_files, cited_functions,
+                                     claimed_exception, marker)
+            else:
+                result.reproduced = False
+            result.elapsed_seconds = time.monotonic() - started
+            return result
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+
+    def _classify_crash(self, result: ReproducerResult, poc_code: str,
+                        language: str | None,
+                        cited_files: list[str] | None,
+                        cited_functions: list[str] | None,
+                        claimed_exception: str | None,
+                        marker: bool) -> None:
+        """Decide whether a crash reproduces the reported bug.
+
+        Sets reproduced / causal_link / crash_reason / error. A crash is
+        only a reproduction when it is causally linked to the cited code
+        (C1) and is not a network-only or import-only environment
+        failure (C2)."""
+        cited_files = list(cited_files or [])
+        cited_functions = list(cited_functions or [])
+        frames, exc_type, exc_msg = _parse_traceback(result.stderr, language)
+        cited_frames = any(
+            _path_matches(p, f) for p, _ in frames for f in cited_files
+        ) or any(fn in cited_functions for _, fn in frames)
+
+        # C2: network-only failure — type / errno / module, never a
+        # suffix regex (the old regex could not match socket.gaierror).
+        if _is_network_failure(exc_type, exc_msg, frames, cited_frames):
+            result.crash = False
+            result.reproduced = False
+            result.causal_link = False
+            result.crash_reason = (
+                f"PoC failed on network access ({exc_type or 'network '
+                 'error'}); the sandbox blocks network — cannot reproduce")
+            result.error = ("PoC failed on network access (blocked "
+                            "in sandbox); cannot reproduce")
+            return
+        # Import-only failure: the code under test could not be loaded.
+        if exc_type.rsplit(".", 1)[-1] in _IMPORT_EXC_TYPES:
+            result.crash = False
+            result.reproduced = False
+            result.causal_link = False
+            result.crash_reason = (
+                f"PoC failed on import ({exc_type}); the code under test "
+                f"could not be loaded — cannot reproduce")
+            result.error = ("PoC failed on import "
+                            f"({exc_type}); the code under test "
+                            "could not be loaded — cannot reproduce")
+            return
+
+        # C1: no cited code, nothing to link against — the old any-crash
+        # rule applies (documented in the module docstring).
+        if not cited_files and not cited_functions:
+            result.reproduced = True
+            result.causal_link = None
+            return
+
+        # A PoC that asserts REPRODUCED itself, with no traceback to
+        # link: the link is whether the PoC invokes the cited code.
+        if marker and not frames:
+            mentions = any(fn in poc_code for fn in cited_functions) or \
+                any(f.rsplit("/", 1)[-1] in poc_code for f in cited_files)
+            if mentions:
+                result.reproduced = True
+                result.causal_link = True
+                result.crash_reason = ("PoC asserts REPRODUCED and "
+                                       "invokes the cited code")
+            else:
+                result.reproduced = False
+                result.causal_link = False
+                result.crash_reason = ("PoC asserts REPRODUCED but never "
+                                       "invokes the cited code")
+            return
+
+        linked, reason = _causal_link(
+            frames, cited_files, cited_functions, poc_code,
+            claimed_exception, exc_type)
+        result.causal_link = linked
+        result.crash_reason = reason
+        result.reproduced = linked

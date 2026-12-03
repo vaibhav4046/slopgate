@@ -1,0 +1,344 @@
+{
+  "metadata": {
+    "examples_analysed": 29,
+    "exhibit_entries_read": 25,
+    "first_hand_fetches": 5,
+    "generated_at": "2026-12-02T18:00:00+00:00",
+    "k_floor": 2,
+    "method": "v2 expansion, 2 Dec 2026. 5 pages fetched and read first-hand (graph-maker.ai, yomio.app, backrun.co, rankspot.ai homepages; medicaloutline.com article page). 25 slop landing-page exhibits read in the shitfa.st archive (each entry quotes the live page's copy and shows a hero screenshot). 3 further AI content-farm sites documented in reporting (Gizmodo 27 Jun 2023 on NewsGuard's findings; Mediastreet; MIT Technology Review via nsaneforums/1worldsolutions). A marker is distilled when it recurs in at least 2 distinct sites (K>=2). All 9 patterns are NEW — none duplicates the 23 signatures in slop-patterns.json (v1); where a v2 pattern refines a v1 pattern, the relationship is stated in its precision note. Pages change: three homepages (yomio.app, backrun.co, rankspot.ai) had changed since their shitfa.st roasts at fetch time; roast evidence is cited as documented at roast time and the live-fetch difference is noted in the corpus report.",
+    "reporting_documented_sites": 3,
+    "signatures_distilled": 9,
+    "sources": [
+      "https://shitfa.st/archive?sort=worst (25 exhibits read: Exh 81, 77, 97, 18, 63, 34, 60, 74, 18, 22, 08, 15, 70, 66, 39, 75, 07, 45, 62, 92, 04, 99, 46, 71, 24)",
+      "https://graph-maker.ai/ (fetched first-hand 2 Dec 2026)",
+      "https://yomio.app/ (fetched first-hand 2 Dec 2026)",
+      "https://backrun.co/ (fetched first-hand 2 Dec 2026)",
+      "https://www.rankspot.ai/ (fetched first-hand 2 Dec 2026)",
+      "https://www.medicaloutline.com/faq/can-lemon-cure-skin-allergy/ (fetched first-hand 2 Dec 2026)",
+      "https://gizmodo.com/study-junk-news-sites-ad-systems-ai-generated-content-1850578259 (NewsGuard content-farm findings, 27 Jun 2023)",
+      "https://mediastreet.ie/tag/ai-generated-text/ (CountyLocalNews.com chatbot leftover)",
+      "https://nsaneforums.com/news/security-privacy-news/ads-for-major-brands-are-appearing-on-ai-generated-spam-sites-r16567/ (AlaskaCommons.com, World-Today-News.com chatbot leftovers)"
+    ],
+    "version": 2
+  },
+  "signatures": [
+    {
+      "category": "copy",
+      "example_sites": [
+        "medicaloutline.com",
+        "countylocalnews.com",
+        "alaskacommons.com",
+        "world-today-news.com"
+      ],
+      "example_urls": [
+        "https://www.medicaloutline.com/faq/can-lemon-cure-skin-allergy/"
+      ],
+      "examples_seen_in": 4,
+      "human_alternative": "A human-written article never contains a chatbot addressing its own limitations. If an AI draft is used, a human reads it before it goes live.",
+      "marker_id": "chatbot-leftover",
+      "markers": [
+        "\"As an AI language model\" appearing in published article body text",
+        "\"Sorry, I (cannot|am an AI language model)\" as an article opening or headline",
+        "A refusal/disclaimer that addresses a prompt instead of the reader"
+      ],
+      "name": "Chatbot leftover published as content",
+      "precision_note": "Very high precision. A chatbot refusal in published copy is near-proof of unreviewed AI generation; false positives are rare (it would require a human deliberately quoting a refusal as article text). Weight 3. Note: this pattern fires on article pages, not landing pages — check the corpus type before applying it to a SaaS homepage.",
+      "provenance": "First-hand fetch 2 Dec 2026: MedicalOutline article opens \"As an AI language model, I do not have the ability to provide medical advice or diagnose conditions.\" (published 2023-04-24). Reporting: CountyLocalNews.com — \"Sorry, I cannot fulfil this prompt as it goes against ethical and moral principles … As an AI language model, it is my responsibility to provide factual and trustworthy information.\" (Mediastreet, on NewsGuard findings); AlaskaCommons.com — \"As an AI language model, I cannot predict whether or not John Wick 4 is going to be a finale...\" (MIT Technology Review, quoted by nsaneforums); World-Today-News.com — headline \"Sorry, I am an AI language model and I cannot rewrite the given title...\" (same source).",
+      "recurrence_note": "Seen in 4 of 29 analysed sites. The only pattern in v2 from the content-farm (news) side rather than the SaaS-landing side.",
+      "share": 0.1379,
+      "weight": 3,
+      "what": "A chatbot refusal or disclaimer published verbatim as article text: \"As an AI language model, I do not have the ability to...\", \"Sorry, I cannot fulfil this prompt...\", \"Sorry, I am an AI language model and I cannot rewrite the given title...\".",
+      "why_slop": "This is unreviewed model output shipped as the article itself. No human read the page before publishing — the model is talking to its prompter, not to the reader.",
+      "root_cause": "AI-generated draft published without a human read — the chatbot's own refusal text shipped.",
+      "remediation": {
+        "kind": "automated",
+        "action": "Remove the leftover chatbot lines (they should not be there at all)."
+      }
+    },
+    {
+      "category": "copy",
+      "example_sites": [
+        "aiclonevoicefree.com",
+        "coursebox.ai",
+        "codeagent-mobile.com",
+        "fluenta.space",
+        "postel.app",
+        "chartsignal.io",
+        "loova.ai",
+        "wysera.ai"
+      ],
+      "example_urls": [
+        "https://aiclonevoicefree.com/",
+        "https://www.coursebox.ai/",
+        "https://www.codeagent-mobile.com/",
+        "https://fluenta.space/",
+        "https://postel.app/",
+        "https://chartsignal.io/",
+        "https://loova.ai/",
+        "https://wysera.ai/"
+      ],
+      "examples_seen_in": 8,
+      "human_alternative": "One set of numbers, used consistently. If a claim is made in the hero, the body proves it instead of contradicting it.",
+      "marker_id": "self-contradicting-copy",
+      "markers": [
+        "Two different user/customer counts on the same page (e.g. 18M+ in the hero, 1M+ two sections later)",
+        "\"Unlimited\" on the same page as a finite count of the same thing",
+        "A headline or claim the page's own body text contradicts",
+        "A negative number presented as a saving (e.g. save -$4,109)",
+        "A feature whose description states the opposite of its name"
+      ],
+      "name": "Self-contradicting copy on the same page",
+      "precision_note": "High precision when both halves are on the same page and quoted exactly; a single vague contradiction can be ordinary marketing puff, so require two concrete, checkable claims that disagree. Weight 2.",
+      "provenance": "shitfa.st archive exhibits, each quoting the live page: aiclonevoicefree.com Exh 66 (hero 18M+ users vs 1M+ two sections later); coursebox.ai Exh 45 (\"Unlimited Learners on any plan\" on the same page as \"300K+ Learners\"); codeagent-mobile.com Exh 46 (\"Your laptop is optional\" hero contains the terminal command that requires a laptop; page later admits it is a phone app connecting to Claude Code on a laptop); fluenta.space Exh 75 (\"Not AI slop. Real market signals.\" then a pipeline of 6 LLMs and 60+ steps); postel.app Exh 15 (feature \"No low effort AI content\" described as \"low effort AI created content\"); chartsignal.io Exh 70 (sells replacing gut-feeling trading; footer disclaims every investment decision remains the reader's own responsibility); loova.ai Exh 18 (Ultimate tier saving of \"-$4109\"); wysera.ai Exh 74 (\"On total Autopilot\" — autopilot is already 100%).",
+      "recurrence_note": "Seen in 8 of 29 analysed sites — the most recurrent new pattern in v2.",
+      "share": 0.2759,
+      "weight": 2,
+      "what": "Two claims on the same page that cannot both be true, or a claim the page itself immediately undermines: user counts that disagree, 'unlimited' next to a finite count, a headline the body contradicts, a feature that negates its own name.",
+      "why_slop": "No one read the page end to end. Each section was generated in isolation and nobody checked them against each other — the signature failure of assembly-line copy.",
+      "root_cause": "Copy assembled from multiple AI passes with no one checking the numbers agree.",
+      "remediation": {
+        "kind": "guidance",
+        "action": "One set of numbers, used consistently. If a claim is made in the hero, the body proves it instead of contradicting it."
+      }
+    },
+    {
+      "category": "trust",
+      "example_sites": [
+        "coursebox.ai",
+        "wysera.ai",
+        "latenode.com",
+        "newsletrix.com",
+        "aiclonevoicefree.com"
+      ],
+      "example_urls": [
+        "https://www.coursebox.ai/",
+        "https://wysera.ai/",
+        "https://latenode.com/",
+        "https://newsletrix.com/",
+        "https://aiclonevoicefree.com/"
+      ],
+      "examples_seen_in": 5,
+      "human_alternative": "One measured number with its unit and method ('median 4.2s per report, measured on 312 runs, Dec 2026') or no number at all.",
+      "marker_id": "unitless-stats",
+      "markers": [
+        "A bare number with a plus sign and no noun (\"180+\", \"100+\", \"10+\")",
+        "A percentage whose subject is undefined (\"75% fail due to this\")",
+        "A ratio or saving with no unit (\"8x\", \"1k+ cheaper\", \"-$4109\")",
+        "A money figure with no timeframe or basis (\"$6,352\")"
+      ],
+      "name": "Numbers with no unit, referent, or source",
+      "precision_note": "High precision when the number has literally no noun attached (\"180+\"). Medium when the unit is merely vague (\"1k+ cheaper\") — human pages do this too, so treat a single vague unit as supporting evidence only. Refines, but does not duplicate, v1 'vague-stats': that pattern is about unverifiable claims ('10x faster', '99% of users'); this one is about numbers with no referent at all.",
+      "provenance": "shitfa.st archive exhibits: coursebox.ai Exh 45 (\"300K+ Learners\", \"180+\" and \"100+\" with no source); wysera.ai Exh 74 (\"$6,352\", \"40-60%\", \"8x\" with unit unclear, \"$36k\", \"100%\"); latenode.com Exh 22 (\"1k+ cheaper than Zapier\" — unit unspecified); newsletrix.com Exh 62 (\"75% of newsletters fail due to this\" — 'this' not defined in the banner); aiclonevoicefree.com Exh 66 (\"18M+ users\" vs \"1M+\" — the counts themselves are the tell here too).",
+      "recurrence_note": "Seen in 5 of 29 analysed sites.",
+      "share": 0.1724,
+      "weight": 2,
+      "what": "Stat badges and figures that state a number and nothing else: \"180+\", \"100+\", \"8x\", \"1k+ cheaper\", \"75% of newsletters fail due to this\" where 'this' is never defined, \"$6,352\" with no unit or timeframe.",
+      "why_slop": "The number is decoration, not evidence. A real metric has a unit, a subject, and a measurement behind it; a generated stat row just needs digits to look credible.",
+      "root_cause": "Stats written to look big, with no unit, timeframe or source.",
+      "remediation": {
+        "kind": "guidance",
+        "action": "One measured number with its unit and method ('median 4.2s per report, measured on 312 runs, Dec 2026') or no number at all."
+      }
+    },
+    {
+      "category": "imagery",
+      "example_sites": [
+        "graph-maker.ai",
+        "alliai.com",
+        "meet-lea.com",
+        "tiun.io",
+        "outrank.so"
+      ],
+      "example_urls": [
+        "https://graph-maker.ai/",
+        "https://www.alliai.com/",
+        "https://meet-lea.com/",
+        "https://tiun.io/",
+        "https://outrank.so/"
+      ],
+      "examples_seen_in": 5,
+      "human_alternative": "A screenshot or recording of the actual product, even if it is ugly. Real beats pretty.",
+      "marker_id": "no-product-shown",
+      "markers": [
+        "No screenshot, recording, or interactive demo of the product anywhere on the page",
+        "Hero contains only stock illustration, abstract 3D shapes, or empty space",
+        "Floating decorative UI chips or mock widgets standing in for a real product screenshot"
+      ],
+      "name": "No product shown anywhere on the page",
+      "precision_note": "High precision for a product landing page (a real product page almost always shows the product). Lower precision for pre-launch/waitlist pages, where there may legitimately be nothing to show yet — check whether the page claims the product is live. Related to, but distinct from, the Python detector 'stock-hero' (a stock photo in the hero); this pattern is the absence of any product image at all.",
+      "provenance": "shitfa.st archive exhibits: graph-maker.ai Exh 81 (\"no product shots\"; first-hand fetch 2 Dec 2026 confirms only generic illustrations 001/002/003.webp, no product UI); alliai.com Exh 63 (\"no product shots\"); meet-lea.com Exh 39 (\"no product screenshots\"); tiun.io Exh 92 (\"no product screenshot, no illustration, no dashboard\" — hero is black space); outrank.so Exh 71 (\"floating UI widget decorations standing in for product screenshots\").",
+      "recurrence_note": "Seen in 5 of 29 analysed sites.",
+      "share": 0.1724,
+      "weight": 2,
+      "what": "A product landing page that never shows the product: no screenshot, no recording, no live demo — only stock illustrations, abstract graphics, decorative UI chips, or empty space where the product should be.",
+      "why_slop": "There is nothing real to show, or nobody bothered to capture it. A generated page can describe a product at length; it cannot screenshot one that does not exist yet.",
+      "root_cause": "No product imagery exists because the product was never screenshotted or demoed.",
+      "remediation": {
+        "kind": "guidance",
+        "action": "A screenshot or recording of the actual product, even if it is ugly. Real beats pretty."
+      }
+    },
+    {
+      "category": "trust",
+      "example_sites": [
+        "yomio.app",
+        "vibeotter.com"
+      ],
+      "example_urls": [
+        "https://yomio.app/",
+        "https://vibeotter.com/"
+      ],
+      "examples_seen_in": 2,
+      "human_alternative": "One real customer, full name and company, with a specific result and a link. Or no testimonials until they exist.",
+      "marker_id": "placeholder-testimonial",
+      "markers": [
+        "Testimonial attributed to a placeholder name (\"John Doe\", \"Sarah Doe\", \"Jane Smith\")",
+        "Testimonial attributed to a test/QA account name (\"Tali Tester\")",
+        "Copy that presents AI-generated testimonials as a selling point"
+      ],
+      "name": "Placeholder-name or admitted AI-generated testimonial",
+      "precision_note": "Very high precision when a placeholder name is present (\"Sarah Doe\", \"Tali Tester\") — no real product has a customer called that. Refines v1 'fake-testimonials' (generic praise, first-name-only attributions) rather than duplicating it: this pattern fires only on placeholder/test identities or openly AI-generated testimonials. Keep the K>=2 floor; do not lower it for this pattern.",
+      "provenance": "shitfa.st archive exhibits: yomio.app Exh 18 (testimonial from \"Sarah Doe\", a second from \"Tali Tester\", a QA test account that made it to production; note: first-hand fetch of yomio.app 2 Dec 2026 shows the page has since changed — no named testimonials appear in the fetched text, and \"Join 10,000+ smart shoppers\" is now \"Join 5,000+ smart shoppers\"; the roast evidence stands as documented at roast time); vibeotter.com Exh 60 (blog post lists as a Pro for Vibe Otter: \"AI-generated client testimonials with 'realistic, authentic-sounding language'\" — the site presents AI-generated testimonials as a feature). Backrun (Exh 08, \"three five-star reviews with first names only\") is supporting evidence, counted under v1 'fake-testimonials' rather than here.",
+      "recurrence_note": "Seen in 2 of 29 analysed sites — meets the K>=2 floor, but the smallest count in v2.",
+      "share": 0.069,
+      "weight": 3,
+      "what": "A testimonial attributed to an obvious placeholder or test identity (\"Sarah Doe\", \"Tali Tester\"), or a page that openly lists AI-generated testimonials as a feature.",
+      "why_slop": "Placeholder names are what a generator writes when it has no real customer. A testimonial from 'Sarah Doe' — the feminine form of the legal placeholder for unknown persons — is a template that was never filled in.",
+      "root_cause": "Testimonials needed for the template, so placeholder names were filled in.",
+      "remediation": {
+        "kind": "automated",
+        "action": "Remove the fake testimonial lines, then get real customers to quote."
+      }
+    },
+    {
+      "category": "copy",
+      "example_sites": [
+        "yomio.app",
+        "latenode.com",
+        "postel.app"
+      ],
+      "example_urls": [
+        "https://yomio.app/",
+        "https://latenode.com/",
+        "https://postel.app/"
+      ],
+      "examples_seen_in": 3,
+      "human_alternative": "Short, direct sentences in the founder's own words. Read the page aloud once before shipping.",
+      "marker_id": "unresolved-sentence",
+      "markers": [
+        "A heading or sentence that ends on an unresolved noun phrase (\"our wins and case\")",
+        "A pronoun switch mid-paragraph (the subject's 'he' becomes 'they' or vice versa with no new subject)",
+        "Feature copy that cannot be parsed into a grammatical sentence"
+      ],
+      "name": "Sentence that stops mid-thought, or pronoun collapse",
+      "precision_note": "Medium precision — grammar slips also occur in genuine human copy, especially from non-native writers, so this is a supporting marker only. Weight 1; never let it decide a verdict on its own. Its value is in combination: unresolved sentences plus two or three other markers is a strong slop signal.",
+      "provenance": "shitfa.st archive exhibits: yomio.app Exh 18 (\"a Chen family paragraph that switches pronoun mid-sentence\"); latenode.com Exh 22 (section heading \"Real results, not hopes, our wins and case\" — grammatically unresolved); postel.app Exh 15 (feature #4: \"Prove your formula: Use Postel content optimized using posts your personal account from the day follow\").",
+      "recurrence_note": "Seen in 3 of 29 analysed sites.",
+      "share": 0.1034,
+      "weight": 1,
+      "what": "A sentence that ends before it resolves (\"Real results, not hopes, our wins and case\"), a paragraph that switches pronoun mid-sentence, or feature copy that is grammatically unparseable (\"Use Postel content optimized using posts your personal account from the day follow\").",
+      "why_slop": "Generated text assembled from fragments, never read aloud by a human. A person writing their own product copy finishes their sentences.",
+      "root_cause": "A heading generated and never finished — the sentence stops mid-thought.",
+      "remediation": {
+        "kind": "guidance",
+        "action": "Short, direct sentences in the founder's own words. Read the page aloud once before shipping."
+      }
+    },
+    {
+      "category": "copy",
+      "example_sites": [
+        "anonisor.com",
+        "backrun.co"
+      ],
+      "example_urls": [
+        "https://anonisor.com/",
+        "https://backrun.co/"
+      ],
+      "examples_seen_in": 2,
+      "human_alternative": "Fewer, real personas — or none. A grid with two honest entries beats a grid of three where the third is 'everyone'.",
+      "marker_id": "catch-all-persona",
+      "markers": [
+        "A persona grid whose last slot is \"Others\" / \"Everyone\" / \"And more\"",
+        "A use-case grid whose last slot is \"Your Platform\" / \"Your use case\" — an invitation to imagine a use case, not one"
+      ],
+      "name": "Catch-all persona slot ('Others', 'Your Platform')",
+      "precision_note": "Medium-high precision. An 'Others' slot is common in honest software too (pricing tiers, integrations), so fire only when the slot sits in a persona/use-case grid — a list of who the product is for — not in a feature or integration list. Weight 2.",
+      "provenance": "shitfa.st archive exhibits: anonisor.com Exh 77 (\"the use case grid fills its sixth slot with 'Your Platform,' which is not a use case but an invitation to imagine one\"); backrun.co Exh 08 (\"Who Uses This HTML Publisher?\" — three personas: Freelancers, Agencies, Others. Note: first-hand fetch of backrun.co 2 Dec 2026 shows the homepage has since changed to a 'quiet automation' studio page; the persona grid was on the HTML Publisher product page as documented in the roast).",
+      "recurrence_note": "Seen in 2 of 29 analysed sites — meets the K>=2 floor.",
+      "share": 0.069,
+      "weight": 2,
+      "what": "A persona or use-case grid that covers everyone by including a slot that is not a persona at all: \"Others\", \"Your Platform\", \"Everyone else\".",
+      "why_slop": "The grid was filled by a template that needed N slots and only had N-1 ideas. A human who knows their users names them; a generator pads the grid.",
+      "root_cause": "A persona slot left generic ('your platform', 'your use case') because the actual user was never named.",
+      "remediation": {
+        "kind": "guidance",
+        "action": "Fewer, real personas — or none. A grid with two honest entries beats a grid of three where the third is 'everyone'."
+      }
+    },
+    {
+      "category": "copy",
+      "example_sites": [
+        "postsyncer.com",
+        "newsletrix.com"
+      ],
+      "example_urls": [
+        "https://postsyncer.com/",
+        "https://newsletrix.com/"
+      ],
+      "examples_seen_in": 2,
+      "human_alternative": "Headings that say what the section contains: the feature, the number, the outcome. One slogan on the page is plenty.",
+      "marker_id": "triple-slogan-headings",
+      "markers": [
+        "Two or more section headings on the same page that are each three short parallel slogans (\"X. Y. Z.\")",
+        "Alliterative triple slogans (\"Smarter. Simpler. Stronger.\") used as headings rather than as copy"
+      ],
+      "name": "Triple-slogan section headings",
+      "precision_note": "Lowest precision in v2 — alliterative triple slogans also appear in genuine human marketing. Weight 1, supporting evidence only; require at least two such headings on the same page before firing. Included because the shape recurred exactly across two independent sites, not because one instance proves anything.",
+      "provenance": "shitfa.st archive exhibits: postsyncer.com Exh 24 (four headings in the same shape: \"Smarter Tool. Simpler Workflow. Stronger Results.\", \"The AI Engine Behind Effortless Growth\", \"Invested in Growth. Not Just Tools.\", \"Ready To Grow Without The Guess Work?\"); newsletrix.com Exh 62 (hero: \"Stop Guessing. Start Winning. Convert.\").",
+      "recurrence_note": "Seen in 2 of 29 analysed sites — meets the K>=2 floor.",
+      "share": 0.069,
+      "weight": 1,
+      "what": "Section headings that are three parallel slogans with no content behind them: \"Smarter Tool. Simpler Workflow. Stronger Results.\", \"Stop Guessing. Start Winning. Convert.\" — every section gets the same three-beat treatment.",
+      "why_slop": "The slogan generator ran once per section. Three beats sound punchy, so the template repeats them — and the reader learns that no heading will ever say anything specific.",
+      "root_cause": "Three slogan headings generated to fill space, saying the same thing three ways.",
+      "remediation": {
+        "kind": "guidance",
+        "action": "Headings that say what the section contains: the feature, the number, the outcome. One slogan on the page is plenty."
+      }
+    },
+    {
+      "category": "structure",
+      "example_sites": [
+        "graph-maker.ai",
+        "meet-lea.com",
+        "rankspot.ai"
+      ],
+      "example_urls": [
+        "https://graph-maker.ai/",
+        "https://meet-lea.com/",
+        "https://www.rankspot.ai/"
+      ],
+      "examples_seen_in": 3,
+      "human_alternative": "Pages that answer one real question each, with distinct content per page. SEO follows from usefulness; it is not the structure.",
+      "marker_id": "seo-scaffolded-page",
+      "markers": [
+        "Many near-identical sections with keyword H2s (\"Line Graph Maker\", \"Pie Chart Maker\", \"Donut Chart Maker\"...) sharing one paragraph skeleton",
+        "A footer or blog that is a comparison/SEO content farm while the product itself is in closed beta",
+        "The product's core pitch is publishing SEO content at scale to the customer's own site"
+      ],
+      "name": "SEO-scaffolded page (structure serves search, not readers)",
+      "precision_note": "Medium-high precision. Keyword-structured pages also exist in legitimate programmatic SEO (Zapier's integration pages are the standard honest example), so the discriminator is whether each page carries distinct, useful content or only a swapped keyword — the graph-maker sections are the latter. Weight 2.",
+      "provenance": "graph-maker.ai Exh 81 (\"homepage is more confidently SEO-scaffolded than any chart it has ever produced\"); first-hand fetch 2 Dec 2026 confirms: 9 chart-type sections (Line, Pie, Donut, Bar, Horizontal Bar, Histogram, Scatter, Radar...) each with the same skeleton — \"Create X to visualize Y. Perfect for...\" plus three bullets. meet-lea.com Exh 39 (\"the footer has a full SEO content business comparing six competitor tools. The product is in closed beta. The SEO farm is not.\"). rankspot.ai Exh 97 and first-hand fetch 2 Dec 2026: a fully automated agent that \"researches, writes, and publishes SEO articles to your blog daily\" and drafts forum replies \"to post as yourself\"; example article \"Top 5 Strategic Separator Tools or Separators\". Supporting (not counted in K): aiclonevoicefree.com Exh 66 — domain reads like a black-hat SEO keyword from 2009.",
+      "recurrence_note": "Seen in 3 of 29 analysed sites (plus one supporting domain-name observation, not counted in K).",
+      "share": 0.1034,
+      "weight": 2,
+      "what": "The page's visible structure exists to rank, not to inform: keyword-stuffed H2s repeating the same skeleton for each item, a footer running a full SEO content business (comparison posts, 'best X' lists), or a product whose entire job is publishing SEO articles to other sites.",
+      "why_slop": "The page is a doorway, not a destination. When the structure is built for crawlers — one template per keyword, comparison posts in the footer — the reader is an afterthought, and the copy reads like it.",
+      "root_cause": "Pages generated for search terms (Maker/Generator/Tool variants) with no real content behind them.",
+      "remediation": {
+        "kind": "guidance",
+        "action": "Pages that answer one real question each, with distinct content per page. SEO follows from usefulness; it is not the structure."
+      }
+    }
+  ]
+}

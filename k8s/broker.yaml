@@ -1,0 +1,94 @@
+# Broker — FastAPI service fronting the SlopGate pipeline.
+#
+# backend/app.py EXISTS (FastAPI app, incl. POST /api/v1/reports,
+# GET /api/v1/reports, GET /api/v1/reports/{id}, GET /api/v1/health,
+# plus /health/ready and /health/live for the probes below), and
+# backend/Dockerfile EXISTS — build it and push slopgate/broker:latest
+# first (see k8s/README.md "Images"). The image tag is not a placeholder
+# for missing code; it is unbuilt until someone runs the build.
+# NOTE: NEXT_PUBLIC_SLOPGATE_API_URL is baked into the client bundle at
+# BUILD time — see dashboard.yaml.
+apiVersion: v1
+kind: Service
+metadata:
+  name: broker
+  namespace: slopgate
+  labels:
+    app.kubernetes.io/name: slopgate
+    app.kubernetes.io/component: broker
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: slopgate
+    app.kubernetes.io/component: broker
+  ports:
+    - name: http
+      port: 8000
+      targetPort: 8000
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: broker
+  namespace: slopgate
+  labels:
+    app.kubernetes.io/name: slopgate
+    app.kubernetes.io/component: broker
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: slopgate
+      app.kubernetes.io/component: broker
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: slopgate
+        app.kubernetes.io/component: broker
+    spec:
+      containers:
+        - name: broker
+          # Image built from backend/Dockerfile (exists in the repo);
+          # build and push it first (see k8s/README.md "Images").
+          image: slopgate/broker:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8000
+          envFrom:
+            - configMapRef:
+                name: broker-config
+          env:
+            # Secrets override the ConfigMap values of the same name.
+            - name: DATABASE_URL
+              valueFrom:
+                secretKeyRef:
+                  name: slopgate-secrets
+                  key: DATABASE_URL
+            - name: OPENAI_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: slopgate-secrets
+                  key: OPENAI_API_KEY
+                  optional: true
+          resources:
+            requests:
+              cpu: 250m
+              memory: 256Mi
+            limits:
+              cpu: 1000m
+              memory: 1Gi
+          readinessProbe:
+            httpGet:
+              path: /health/ready
+              port: 8000
+            initialDelaySeconds: 5
+            periodSeconds: 5
+            failureThreshold: 3
+          livenessProbe:
+            httpGet:
+              path: /health/live
+              port: 8000
+            initialDelaySeconds: 15
+            periodSeconds: 10
+            failureThreshold: 3

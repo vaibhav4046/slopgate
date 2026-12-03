@@ -1,0 +1,82 @@
+{
+ "sites": {
+  "sampled": 110,
+  "gated": 109,
+  "fail": 59,
+  "pass": 50,
+  "fail_pct": 54,
+  "clean": 2,
+  "top_errors": [
+   {
+    "rule": "layout-template-fingerprint",
+    "sites": 37
+   },
+   {
+    "rule": "stub-link",
+    "sites": 15
+   },
+   {
+    "rule": "mobile-overflow",
+    "sites": 14
+   },
+   {
+    "rule": "placeholder-text",
+    "sites": 13
+   },
+   {
+    "rule": "broken-image",
+    "sites": 3
+   }
+  ]
+ },
+ "pairs": {
+  "n": 12,
+  "before_pass": 0,
+  "after_premium": 12,
+  "before_errors_each": [
+   2
+  ],
+  "before_warnings_each": [
+   8
+  ]
+ },
+ "flows": {
+  "broken-login.html": {
+   "verdict": "FAIL",
+   "passed": 3,
+   "total": 5,
+   "rules": [
+    "dead-click",
+    "dead-click"
+   ]
+  },
+  "fixed-login.html": {
+   "verdict": "PASS",
+   "passed": 5,
+   "total": 5,
+   "rules": []
+  }
+ },
+ "repos": [
+  {
+   "verdict": "PASS",
+   "errors": 0,
+   "warnings": 1
+  },
+  {
+   "verdict": "PASS",
+   "errors": 0,
+   "warnings": 1
+  },
+  {
+   "verdict": "PASS",
+   "errors": 0,
+   "warnings": 0
+  },
+  {
+   "verdict": "FAIL",
+   "errors": 1,
+   "warnings": 2
+  }
+ ]
+}

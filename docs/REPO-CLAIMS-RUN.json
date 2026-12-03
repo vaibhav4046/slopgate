@@ -1,0 +1,79 @@
+{
+ "note": "counts only; repos are the owner's own",
+ "runs": [
+  {
+   "repo": "own-repo-1",
+   "verdict": "PASS",
+   "errors": 0,
+   "warnings": 1,
+   "advisories": 1,
+   "rules": {
+    "mocked-ui-data": 1,
+    "no-license": 1
+   },
+   "stats": {
+    "code_files": 127,
+    "real_tests": 291,
+    "model_call_files": 5,
+    "ai_claims": [],
+    "mocked_files": 3,
+    "commits": 56
+   }
+  },
+  {
+   "repo": "own-repo-2",
+   "verdict": "PASS",
+   "errors": 0,
+   "warnings": 1,
+   "advisories": 0,
+   "rules": {
+    "agent-config-leftover": 1
+   },
+   "stats": {
+    "code_files": 397,
+    "real_tests": 249,
+    "model_call_files": 9,
+    "ai_claims": [],
+    "mocked_files": 0,
+    "commits": 91
+   }
+  },
+  {
+   "repo": "own-repo-3",
+   "verdict": "PASS",
+   "errors": 0,
+   "warnings": 0,
+   "advisories": 1,
+   "rules": {
+    "no-license": 1
+   },
+   "stats": {
+    "code_files": 11,
+    "real_tests": 0,
+    "model_call_files": 0,
+    "ai_claims": [],
+    "mocked_files": 0,
+    "commits": null
+   }
+  },
+  {
+   "repo": "own-repo-4",
+   "verdict": "FAIL",
+   "errors": 1,
+   "warnings": 2,
+   "advisories": 0,
+   "rules": {
+    "stub-in-source": 2,
+    "agent-config-leftover": 1
+   },
+   "stats": {
+    "code_files": 514,
+    "real_tests": 318,
+    "model_call_files": 16,
+    "ai_claims": [],
+    "mocked_files": 0,
+    "commits": 30
+   }
+  }
+ ]
+}

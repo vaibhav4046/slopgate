@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Tidewatch — tide tables for Cornish surfers</title><meta name="description" content="Tide and swell times for 14 beaches between Bude and Penzance, read from the UKHO and Met Office feeds.">
+<meta property="og:image" content="/og.png"><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{font-family:Georgia,"Iowan Old Style",serif;margin:0;background:#f4efe6;color:#1d2a2f}
+header{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:end;padding:56px 48px 24px}
+h1{font-size:64px;line-height:1;margin:0;font-weight:700;letter-spacing:-.02em}h2{font-size:28px;margin:0 0 8px}h3{font-size:18px;margin:0}
+p{font-size:18px;line-height:1.55;max-width:60ch}aside{background:#1d2a2f;color:#f4efe6;padding:24px;font-family:ui-monospace,monospace;font-size:15px}
+main{display:grid;grid-template-columns:2fr 1fr;gap:32px;padding:24px 48px}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #c9bfae;padding:8px;text-align:left}
+@media(max-width:800px){header,main{grid-template-columns:1fr;padding:24px}h1{font-size:40px}}a{color:#0b5563}.note{font-size:14px;color:#42525a}</style></head><body>
+<header><div><h1>Is it worth the drive to Polzeath at 6am?</h1><p>Tidewatch reads the UKHO tide predictions and the Met Office swell forecast for 14 beaches and tells you the two-hour window that is actually surfable.</p><p><a href="/beaches/polzeath">See Polzeath today</a></p></div>
+<aside>Polzeath · Thu 3 Dec<br>High 06:42 (6.8 m)<br>Low 12:55 (1.2 m)<br>Swell 1.4 m @ 11 s<br>Window 09:30–11:30</aside></header>
+<main><section><h2>Today's windows</h2><table><tr><th>Beach</th><th>Window</th><th>Swell</th></tr><tr><td>Polzeath</td><td>09:30–11:30</td><td>1.4 m</td></tr><tr><td>Bude</td><td>10:00–12:00</td><td>1.1 m</td></tr><tr><td>Fistral</td><td>08:45–10:45</td><td>1.6 m</td></tr></table>
+<p class="note">Predictions can be 0.3 m off at the Camel estuary during spring tides. The app does not model wind yet.</p></section>
+<section><h3>How it works</h3><p>Every six hours a script pulls UKHO tide heights and Met Office swell, joins them per beach, and picks windows where swell is above 0.8 m and the tide is mid-push.</p><p><a href="/method">Read the method</a></p></section></main></body></html>

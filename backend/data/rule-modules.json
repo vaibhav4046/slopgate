@@ -1,0 +1,2700 @@
+{
+ "sources": [
+  {
+   "id": "taste-skill",
+   "repo": "https://github.com/Leonxlnx/taste-skill",
+   "licence": "MIT",
+   "copyright": "Copyright (c) 2026 Leonxlnx",
+   "commit": "952435f63acece7d2fcb4b4d3c1786c1c43603e0"
+  },
+  {
+   "id": "uncodixfy",
+   "repo": "https://github.com/cyxzdev/Uncodixfy",
+   "licence": "MIT",
+   "copyright": "Copyright (c) 2026 cyxzdev",
+   "commit": "e0e028058b5259debdd94b78147c6d6c77bf7da2"
+  },
+  {
+   "id": "antislop",
+   "repo": "https://github.com/miqdadbadjuber/anti-slop",
+   "licence": "MIT",
+   "copyright": "Copyright (c) 2026 Miqdad Badjuber (antislop)",
+   "commit": "6437589dbe16b664f2f4e09ec93d66ab3452b3b5"
+  },
+  {
+   "id": "no-slop-ui",
+   "repo": "https://github.com/LeoStehlik/no-slop-ui",
+   "licence": "MIT",
+   "copyright": "Copyright (c) 2026 Leo Stehlik",
+   "commit": "c5f80190f0a6cbd906b81d54e79e2756931077fb"
+  },
+  {
+   "id": "anti-slop-frontend",
+   "repo": "https://github.com/vijay2411/Anti-Slop-FrontEnd",
+   "licence": "MIT",
+   "copyright": "Copyright (c) 2026 anti-slop-frontend-pack contributors",
+   "commit": "b8e9f288cc4cd359f93ff98c89be8c2e1cc7bb9c"
+  },
+  {
+   "id": "emil-skills",
+   "repo": "https://github.com/emilkowalski/skills",
+   "licence": "MIT",
+   "copyright": "Copyright (c) 2026 Emil Kowalski",
+   "commit": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf"
+  },
+  {
+   "id": "ui-ux-pro-max",
+   "repo": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+   "licence": "MIT",
+   "copyright": "Copyright (c) 2024 Next Level Builder",
+   "commit": "eceaaca451febd5d6928f7edde90809ad20d7831"
+  },
+  {
+   "id": "awesome-design-md",
+   "repo": "https://github.com/VoltAgent/awesome-design-md",
+   "licence": "MIT",
+   "copyright": "Copyright (c) 2026 VoltAgent",
+   "commit": "dd50aa80080529ed23ef8e5a908e3fbd298ce625"
+  }
+ ],
+ "rules": [
+  {
+   "id": "antislop/ai-gradient-default",
+   "source": "antislop",
+   "category": "color",
+   "severity": "error",
+   "check": "dom",
+   "summary": "Do not make a blue-to-purple, blue-to-cyan or purple-to-pink gradient, or a full-page coloured glow, the main colour treatment.",
+   "avoid": "hero on linear-gradient(135deg,#6366f1,#a855f7) with a glow orb behind it",
+   "instead": "one brand colour on a flat ground; use a gradient only to separate one hierarchy level, with a stated reason",
+   "also_in": [
+    "uncodixfy",
+    "no-slop-ui",
+    "anti-slop-frontend"
+   ],
+   "conflicts_with": [
+    "anti-slop-frontend/jsx-background-required",
+    "ui-ux-pro-max/product-palette-mapping"
+   ]
+  },
+  {
+   "id": "taste-skill/no-violet-lavender",
+   "source": "taste-skill",
+   "category": "color",
+   "severity": "error",
+   "check": "dom",
+   "summary": "Keep violet and lavender (hue roughly 270 to 330) out of accents, grounds, gradients and effects; shift to blue or rose.",
+   "avoid": "indigo-500 or violet-500 accent, lavender tints",
+   "instead": "an accent taken from the client's product, photographs or logo",
+   "conflicts_with": [
+    "uncodixfy/predefined-palettes"
+   ]
+  },
+  {
+   "id": "antislop/accent-restraint",
+   "source": "antislop",
+   "category": "color",
+   "severity": "warn",
+   "check": "dom",
+   "summary": "Use one deliberate accent, sparingly: not on every button, icon, badge, link, rule, background and glow at once, and not absent either.",
+   "avoid": "the same accent on 8 different element types",
+   "instead": "accent on the primary action and one key moment per screen",
+   "also_in": [
+    "taste-skill"
+   ]
+  },
+  {
+   "id": "taste-skill/neutral-interface",
+   "source": "taste-skill",
+   "category": "color",
+   "severity": "warn",
+   "check": "dom",
+   "summary": "Keep the interface 90 to 95% neutral; colour comes from photos, product UI and real logos, one filled accent button per view.",
+   "avoid": "tinted surfaces, coloured borders and several filled buttons",
+   "instead": "neutral ink and grounds with one accent button"
+  },
+  {
+   "id": "antislop/palette-size-cap",
+   "source": "antislop",
+   "category": "color",
+   "severity": "warn",
+   "check": "dom",
+   "summary": "Cap the palette at 2-3 core colours plus one accent; neutrals do not count, five or more unrelated hues is a tell.",
+   "avoid": "5-7 different hues on one page with no system"
+  },
+  {
+   "id": "antislop/dark-mode-by-default",
+   "source": "antislop",
+   "category": "color",
+   "severity": "warn",
+   "check": "brief",
+   "summary": "Choose dark or light from brand, product and audience; dark just because it looks techy is a tell. If neither fits, ship a toggle that works in both modes.",
+   "avoid": "near-black page for a bakery or law firm",
+   "instead": "dark only for devtools, media or creative tools, with the reason written down",
+   "also_in": [
+    "taste-skill",
+    "uncodixfy"
+   ]
+  },
+  {
+   "id": "uncodixfy/blue-black-premium-dark",
+   "source": "uncodixfy",
+   "category": "color",
+   "severity": "warn",
+   "check": "dom",
+   "summary": "Avoid 'premium dark mode' built from blue-black gradients with cyan or teal accents and radial glows.",
+   "avoid": "radial blue-black background with cyan accent",
+   "instead": "a true dark neutral with one muted accent",
+   "also_in": [
+    "no-slop-ui"
+   ]
+  },
+  {
+   "id": "no-slop-ui/true-dark-slate",
+   "source": "no-slop-ui",
+   "category": "color",
+   "severity": "advisory",
+   "check": "dom",
+   "summary": "For dark themes use flat true darks such as #0f172a / #1e293b, not a blue-black gradient.",
+   "instead": "flat #0f172a ground with #1e293b surfaces"
+  },
+  {
+   "id": "uncodixfy/muted-gray-blue-text",
+   "source": "uncodixfy",
+   "category": "color",
+   "severity": "warn",
+   "check": "dom",
+   "summary": "Do not rely on pervasive muted gray-blue secondary text; it weakens contrast and clarity.",
+   "avoid": "slate-400 body copy on slate-900",
+   "instead": "a neutral secondary text that still passes 4.5:1",
+   "also_in": [
+    "antislop"
+   ]
+  },
+  {
+   "id": "uncodixfy/predefined-palettes",
+   "source": "uncodixfy",
+   "category": "color",
+   "severity": "advisory",
+   "check": "brief",
+   "summary": "When the project has no palette, pick one of the predefined named palettes (Void Space, Slate Noir, Sand Warm...) and keep it for the whole page.",
+   "also_in": [
+    "no-slop-ui"
+   ],
+   "conflicts_with": [
+    "taste-skill/no-violet-lavender"
+   ]
+  },
+  {
+   "id": "ui-ux-pro-max/product-palette-mapping",
+   "source": "ui-ux-pro-max",
+   "category": "color",
+   "severity": "advisory",
+   "check": "brief",
+   "summary": "Select the palette from a product-type table (e.g. SaaS: trust blue plus contrasting orange CTA) instead of improvising.",
+   "conflicts_with": [
+    "antislop/ai-gradient-default"
+   ]
+  },
+  {
+   "id": "uncodixfy/gradient-surfaces",
+   "source": "uncodixfy",
+   "category": "color",
+   "severity": "warn",
+   "check": "dom",
+   "summary": "No gradient buttons, brand marks, progress fills or gradient borders; use solid fills and 1px subtle borders.",
+   "avoid": "linear-gradient(90deg,var(--primary),#4fe0c0) on a pipeline bar",
+   "instead": "solid fill or outline",
+   "also_in": [
+    "no-slop-ui"
+   ],
+   "conflicts_with": [
+    "anti-slop-frontend/jsx-background-required"
+   ]
+  },
+  {
+   "id": "antislop/text-over-gradient-contrast",
+   "source": "antislop",
+   "category": "color",
+   "severity": "error",
+   "check": "dom",
+   "summary": "Test contrast over the whole area behind text on a gradient or photo, not one bright spot.",
+   "avoid": "white text over a gradient that is pale in one corner",
+   "instead": "solid box behind the text or a dark calm crop"
+  },
+  {
+   "id": "antislop/glow-everywhere",
+   "source": "antislop",
+   "category": "color",
+   "severity": "warn",
+   "check": "dom",
+   "summary": "Allow glow only as a focus accent on one or two elements, never on cards, buttons, badges, icons and borders together.",
+   "avoid": "box-shadow:0 0 40px rgba(99,102,241,.5) on every card",
+   "instead": "no glow; hierarchy from size and weight",
+   "also_in": [
+    "uncodixfy",
+    "no-slop-ui"
+   ]
+  },
+  {
+   "id": "anti-slop-frontend/jsx-background-required",
+   "source": "anti-slop-frontend",
+   "category": "color",
+   "severity": "advisory",
+   "check": "brief",
+   "summary": "Give every hero, landing and auth surface a background component (mesh, noise, grain, shader) rather than a plain solid colour.",
+   "avoid": "bg-slate-950 and done",
+   "instead": "gradient mesh with grain, paper texture or a shader",
+   "conflicts_with": [
+    "uncodixfy/gradient-surfaces",
+    "antislop/ai-gradient-default"
+   ]
+  },
+  {
+   "id": "taste-skill/banned-fonts",
+   "source": "taste-skill",
+   "category": "type",
+   "severity": "error",
+   "check": "dom",
+   "summary": "Do not set body or display text in Inter, Roboto, Open Sans, Lato, Montserrat, Poppins, Space Grotesk, Plus Jakarta Sans or the bare system stack.",
+   "avoid": "font-family: Inter, system-ui, sans-serif",
+   "instead": "a deliberately chosen face from a pairing with a stated reason",
+   "also_in": [
+    "anti-slop-frontend",
+    "uncodixfy",
+    "no-slop-ui"
+   ],
+   "conflicts_with": [
+    "no-slop-ui/inter-geist-stack"
+   ]
+  },
+  {
+   "id": "no-slop-ui/inter-geist-stack",
+   "source": "no-slop-ui",
+   "category": "stack",
+   "severity": "advisory",
+   "check": "brief",
+   "summary": "Interface copy in Inter, data and code in Geist Mono is the recommended restrained stack for product sites and dashboards.",
+   "conflicts_with": [
+    "taste-skill/banned-fonts",
+    "uncodixfy/banned-default-fonts",
+    "anti-slop-frontend/inter-banned"
+   ]
+  },
+  {
+   "id": "uncodixfy/banned-default-fonts",
+   "source": "uncodixfy",
+   "category": "type",
+   "severity": "warn",
+   "check": "dom",
+   "summary": "Avoid Segoe UI, Trebuchet MS, Arial, Inter and Roboto stacks unless the product already uses them.",
+   "avoid": "font-family: 'Segoe UI', Arial",
+   "instead": "the product's own face or a considered alternative",
+   "also_in": [
+    "no-slop-ui"
+   ],
+   "conflicts_with": [
+    "no-slop-ui/inter-geist-stack"
+   ]
+  },
+  {
+   "id": "anti-slop-frontend/inter-banned",
+   "source": "anti-slop-frontend",
+   "category": "type",
+   "severity": "warn",
+   "check": "dom",
+   "summary": "Do not ship Inter, Geist or the system font as the only font without an intentional pick; choose display plus body to match the vibe.",
+   "also_in": [
+    "taste-skill"
+   ],
+   "conflicts_with": [
+    "no-slop-ui/inter-geist-stack"
+   ]
+  },
+  {
+   "id": "uncodixfy/no-mixed-serif-sans",
+   "source": "uncodixfy",
+   "category": "type",
+   "severity": "warn",
+   "check": "dom",
+   "summary": "Do not mix a serif headline with a system sans body as a shortcut to premium; use one clean family.",
+   "avoid": "Playfair headline over system-ui body",
+   "instead": "single family, hierarchy from size and weight",
+   "also_in": [
+    "no-slop-ui"
+   ],
+   "conflicts_with": [
+    "anti-slop-frontend/display-body-pair",
+    "taste-skill/two-faces-max"
+   ]
+  },
+  {
+   "id": "anti-slop-frontend/display-body-pair",
+   "source": "anti-slop-frontend",
+   "category": "type",
+   "severity": "advisory",
+   "check": "brief",
+   "summary": "Pair a display face with a body face of a contrasting genre (serif vs sans, display vs neutral); never two similar grotesques.",
+   "avoid": "grotesque display over grotesque body",
+   "instead": "Fraunces over a neutral sans",
+   "conflicts_with": [
+    "uncodixfy/no-mixed-serif-sans",
+    "no-slop-ui/single-typeface-family"
+   ]
+  },
+  {
+   "id": "no-slop-ui/single-typeface-family",
+   "source": "no-slop-ui",
+   "category": "type",
+   "severity": "warn",
+   "check": "dom",
+   "summary": "Use a single typeface family; no mixed serif plus sans.",
+   "conflicts_with": [
+    "anti-slop-frontend/display-body-pair"
+   ]
+  },
+  {
+   "id": "taste-skill/two-faces-max",
+   "source": "taste-skill",
+   "category": "type",
+   "severity": "warn",
+   "check": "dom",
+   "summary": "One family, or a display plus a text face with fixed jobs; never three, at most four font files.",
+   "avoid": "three families and a mono on one page",
+   "instead": "two faces, variable fonts first",
+   "also_in": [
+    "anti-slop-frontend"
+   ],
+   "conflicts_with": [
+    "uncodixfy/no-mixed-serif-sans"
+   ]
+  },
+  {
+   "id": "taste-skill/heading-scale",
+   "source": "taste-skill",
+   "category": "type",
+   "severity": "warn",
+   "check": "dom",
+   "summary": "Use one heading scale: each level at least 1.3x the next (1.2x on mobile), no text under 13px, lines at most 62 characters.",
+   "avoid": "h2 and h3 within 2px of each other",
+   "instead": "72/48/28/20/16 stepped scale",
+   "also_in": [
+    "ui-ux-pro-max"
+   ]
+  },
+  {
+   "id": "emil-skills/line-length",
+   "source": "emil-skills",
+   "category": "type",
+   "severity": "warn",
+   "check": "dom",
+   "summary": "Cap prose lines at about 65 characters (max-width:65ch).",
+   "avoid": "paragraphs spanning 1400px",
+   "instead": "max-width:65ch",
+   "also_in": [
+    "taste-skill",
+    "ui-ux-pro-max"
+   ]
+  },
+  {
+   "id": "emil-skills/tabular-numbers",
+   "source": "emil-skills",
+   "category": "type",
+   "severity": "warn",
+   "check": "dom",
+   "summary": "Set changing numbers, prices, timers and counters in tabular figures so text does not jitter.",
+   "avoid": "proportional digits in a ticking price",
+   "instead": "font-variant-numeric:tabular-nums"
+  },
+  {
+   "id": "antislop/uppercase-tracked-labels",
+   "source": "antislop",
+   "category": "type",
+   "severity": "warn",
+   "check": "dom",
+   "summary": "Avoid small uppercase labels with wide letter-spacing as section labels and eyebrows; reserve them for truly categorical tags.",
+   "avoid": "HOW IT WORKS in 12px, 0.2em tracking",
+   "instead": "sentence-case label or none",
+   "also_in": [
+    "uncodixfy",
+    "no-slop-ui",
+    "taste-skill"
+   ]
+  },
+  {
+   "id": "no-slop-ui/gradient-text",
+   "source": "no-slop-ui",
+   "category": "type",
+   "severity": "warn",
+   "check": "dom",
+   "summary": "No gradient text on headings; use a solid colour.",
+   "avoid": "background-clip:text with from-X to-Y on every h2",
+   "instead": "solid ink",
+   "also_in": [
+    "anti-slop-frontend",
+    "uncodixfy"
+   ]
+  },
+  {
+   "id": "antislop/no-fixed-px-type",
+   "source": "antislop",
+   "category": "type",
+   "severity": "warn",
+   "check": "dom",
+   "summary": "Use fluid type (clamp) or a smaller step at the breakpoint; fixed px headlines stay oversized on phones.",
+   "avoid": "font-size:64px at every width",
+   "instead": "font-size:clamp(2.25rem,1rem+5vw,4.5rem)"
+  },
+  {
+   "id": "antislop/monotonous-landing-template",
+   "source": "antislop",
+   "category": "layout",
+   "severity": "warn",
+   "check": "brief",
+   "summary": "Do not default to hero, subtitle, two CTAs, screenshot, feature grid, testimonials, FAQ, CTA, footer in that order.",
+   "avoid": "the same nine-block landing page every time",
+   "instead": "section order driven by the product's actual content",
+   "also_in": [
+    "taste-skill",
+    "anti-slop-frontend"
+   ]
+  },
+  {
+   "id": "antislop/identical-feature-cards",
+   "source": "antislop",
+   "category": "layout",
+   "severity": "warn",
+   "check": "dom",
+   "summary": "Do not render every feature as an identical card (same size, icon, padding, layout); vary treatment by importance, or skip cards.",
+   "avoid": "three equal icon cards",
+   "instead": "one lead feature large, others as a list or inline",
+   "also_in": [
+    "anti-slop-frontend",
+    "taste-skill"
+   ],
+   "conflicts_with": [
+    "taste-skill/one-system-card-style"
+   ]
+  },
+  {
+   "id": "taste-skill/one-system-card-style",
+   "source": "taste-skill",
+   "category": "layout",
+   "severity": "warn",
+   "check": "dom",
+   "summary": "Keep one system: one button pair, one card family, one radius scale, one link look across the page.",
+   "avoid": "three card fills and four button styles",
+   "instead": "one card style repeated with content variation",
+   "conflicts_with": [
+    "antislop/identical-feature-cards"
+   ]
+  },
+  {
+   "id": "antislop/bento-grid-default",
+   "source": "antislop",
+   "category": "layout",
+   "severity": "warn",
+   "check": "dom",
+   "summary": "Do not make a bento mosaic of mixed-span cards the default section layout.",
+   "avoid": "grid with col-span-2 / row-span-2 tiles filling a features section",
+   "instead": "layout derived from content hierarchy",
+   "also_in": [
+    "anti-slop-frontend"
+   ],
+   "conflicts_with": [
+    "ui-ux-pro-max/bento-grid-style"
+   ]
+  },
+  {
+   "id": "ui-ux-pro-max/bento-grid-style",
+   "source": "ui-ux-pro-max",
+   "category": "layout",
+   "severity": "advisory",
+   "check": "brief",
+   "summary": "Bento box grid is offered as a catalogue style and landing pattern for feature showcases.",
+   "conflicts_with": [
+    "antislop/bento-grid-default"
+   ]
+  },
+  {
+   "id": "antislop/trusted-by-logo-bar",
+   "source": "antislop",
+   "category": "layout",
+   "severity": "warn",
+   "check": "brief",
+   "summary": "Do not put a generic company-logo bar under the hero; show only real customers you may name.",
+   "avoid": "greyscale logo row under hero",
+   "instead": "one named real customer or nothing"
+  },
+  {
+   "id": "antislop/pricing-template",
+   "source": "antislop",
+   "category": "layout",
+   "severity": "warn",
+   "check": "brief",
+   "summary": "Do not show pricing as three columns with the middle tier flagged by a Most Popular capsule unless the real plans are three.",
+   "avoid": "Starter / Pro / Enterprise with Most Popular pill",
+   "instead": "one column per real plan, highlight only for a stated reason",
+   "also_in": [
+    "taste-skill"
+   ]
+  },
+  {
+   "id": "antislop/uniform-section-rhythm",
+   "source": "antislop",
+   "category": "layout",
+   "severity": "warn",
+   "check": "dom",
+   "summary": "Do not build every section as centred title, subtitle and an identical card grid, or vary sections only by flipping the background colour.",
+   "avoid": "six sections with the same DOM skeleton",
+   "instead": "alternate compositions: split, full-bleed, list, quote, table",
+   "also_in": [
+    "taste-skill",
+    "anti-slop-frontend"
+   ]
+  },
+  {
+   "id": "antislop/uniform-spacing",
+   "source": "antislop",
+   "category": "layout",
+   "severity": "warn",
+   "check": "dom",
+   "summary": "Do not use identical padding, margin and gaps in every section; spacing rhythm should vary with the content hierarchy.",
+   "avoid": "py-24 on all sections",
+   "instead": "tighter proof rows, roomier statements",
+   "conflicts_with": [
+    "uncodixfy/spacing-scale"
+   ]
+  },
+  {
+   "id": "uncodixfy/spacing-scale",
+   "source": "uncodixfy",
+   "category": "layout",
+   "severity": "warn",
+   "check": "dom",
+   "summary": "Use one consistent spacing scale (4/8/12/16/24/32px); no random gaps and no overpadded dead space made to look expensive.",
+   "avoid": "gaps of 13px, 37px and 90px",
+   "instead": "4/8/12/16/24/32",
+   "also_in": [
+    "no-slop-ui"
+   ],
+   "conflicts_with": [
+    "antislop/uniform-spacing"
+   ]
+  },
+  {
+   "id": "antislop/fake-terminal-window",
+   "source": "antislop",
+   "category": "layout",
+   "severity": "warn",
+   "check": "dom",
+   "summary": "Do not use a styled terminal window with traffic-light dots and typed commands as the hero or feature visual.",
+   "avoid": "fake CLI box in the hero",
+   "instead": "a real screenshot or recorded session"
+  },
+  {
+   "id": "antislop/skeleton-as-product-shot",
+   "source": "antislop",
+   "category": "layout",
+   "severity": "warn",
+   "check": "dom",
+   "summary": "Do not use grey placeholder bars or skeleton blocks as the product screenshot.",
+   "avoid": "rounded grey bars in a window frame",
+   "instead": "real product UI",
+   "also_in": [
+    "taste-skill"
+   ]
+  },
+  {
+   "id": "antislop/demo-without-product",
+   "source": "antislop",
+   "category": "layout",
+   "severity": "warn",
+   "check": "brief",
+   "summary": "Do not sell a product that is never shown working: show a real demo, plus Terms and Privacy pages.",
+   "avoid": "marketing page with no product visible",
+   "instead": "real screen, short recording or live demo"
+  },
+  {
+   "id": "antislop/eyebrow-badge-above-h1",
+   "source": "antislop",
+   "category": "layout",
+   "severity": "warn",
+   "check": "dom",
+   "summary": "Do not park a small pill, often with a dot, above the h1 that repeats what the headline already says.",
+   "avoid": "pill 'The platform for teams' above the h1",
+   "instead": "just the headline",
+   "also_in": [
+    "uncodixfy",
+    "no-slop-ui",
+    "taste-skill"
+   ]
+  },
+  {
+   "id": "uncodixfy/small-label-plus-headline-block",
+   "source": "uncodixfy",
+   "category": "layout",
+   "severity": "warn",
+   "check": "dom",
+   "summary": "Ban the <small> label, heading and paragraph stack and the <small> label plus <strong> note card; use a plain h1/h2 with proper hierarchy.",
+   "avoid": "<small>Team Command</small><h2>One place to track what matters</h2>",
+   "instead": "h2 only",
+   "also_in": [
+    "no-slop-ui"
+   ]
+  },
+  {
+   "id": "antislop/colored-left-stripe",
+   "source": "antislop",
+   "category": "layout",
+   "severity": "warn",
+   "check": "dom",
+   "summary": "Do not decorate cards, rows or headers with a thin coloured left border stripe.",
+   "avoid": "border-left:3px solid accent on every card",
+   "instead": "plain border or background step"
+  },
+  {
+   "id": "antislop/pill-everything",
+   "source": "antislop",
+   "category": "layout",
+   "severity": "warn",
+   "check": "dom",
+   "summary": "Do not make every element pill-shaped (buttons, inputs, cards, badges, modals); vary radius with intent.",
+   "avoid": "border-radius:9999px on all controls",
+   "instead": "one radius scale, small radius on controls",
+   "also_in": [
+    "uncodixfy",
+    "no-slop-ui"
+   ]
+  },
+  {
+   "id": "uncodixfy/oversized-radius",
+   "source": "uncodixfy",
+   "category": "layout",
+   "severity": "warn",
+   "check": "dom",
+   "summary": "Avoid 20-32px radii used across everything and the same rounded rectangle repeated on sidebar, cards, buttons and panels; cap cards near 8-12px.",
+   "avoid": "border-radius:24px on all surfaces",
+   "instead": "8-12px cards, 6-10px buttons",
+   "also_in": [
+    "no-slop-ui"
+   ]
+  },
+  {
+   "id": "uncodixfy/shadow-cap",
+   "source": "uncodixfy",
+   "category": "layout",
+   "severity": "warn",
+   "check": "dom",
+   "summary": "Keep shadows subtle (about 0 2px 8px at low alpha); no dramatic, coloured or 'everything floats' shadows.",
+   "avoid": "0 24px 60px rgba(0,0,0,.35)",
+   "instead": "0 2px 8px rgba(0,0,0,.08)",
+   "also_in": [
+    "no-slop-ui",
+    "antislop"
+   ],
+   "conflicts_with": [
+    "ui-ux-pro-max/hover-lift-shadow"
+   ]
+  },
+  {
+   "id": "antislop/glassmorphism-dose",
+   "source": "antislop",
+   "category": "layout",
+   "severity": "warn",
+   "check": "dom",
+   "summary": "Use backdrop blur as an accent on one or two elements, never on navbar, cards, modals and sidebar together.",
+   "avoid": "backdrop-filter on nav, cards and modal",
+   "instead": "solid surfaces with a 1px border",
+   "also_in": [
+    "uncodixfy",
+    "taste-skill"
+   ],
+   "conflicts_with": [
+    "ui-ux-pro-max/glassmorphism-style",
+    "uncodixfy/no-glass-panels"
+   ]
+  },
+  {
+   "id": "uncodixfy/no-glass-panels",
+   "source": "uncodixfy",
+   "category": "layout",
+   "severity": "warn",
+   "check": "dom",
+   "summary": "Ban floating glassmorphism shells and frosted panels as the default visual language; use solid backgrounds.",
+   "also_in": [
+    "no-slop-ui"
+   ],
+   "conflicts_with": [
+    "antislop/glassmorphism-dose",
+    "ui-ux-pro-max/glassmorphism-style"
+   ]
+  },
+  {
+   "id": "ui-ux-pro-max/glassmorphism-style",
+   "source": "ui-ux-pro-max",
+   "category": "layout",
+   "severity": "advisory",
+   "check": "brief",
+   "summary": "Glassmorphism is offered as a catalogue style for modern SaaS and overlays on rich backgrounds.",
+   "conflicts_with": [
+    "antislop/glassmorphism-dose",
+    "uncodixfy/no-glass-panels"
+   ]
+  },
+  {
+   "id": "taste-skill/hero-fills-first-screen",
+   "source": "taste-skill",
+   "category": "layout",
+   "severity": "advisory",
+   "check": "dom",
+   "summary": "The hero fills the first screen at every width with its main button inside the fold.",
+   "conflicts_with": [
+    "antislop/vh-sections"
+   ]
+  },
+  {
+   "id": "taste-skill/every-visual-renders",
+   "source": "taste-skill",
+   "category": "layout",
+   "severity": "error",
+   "check": "dom",
+   "summary": "Every visual must draw at 1440, 1024, 768 and 390; no empty frames, and effects need a still fallback.",
+   "avoid": "blank rectangle where an image should be",
+   "instead": "image or still fallback"
+  },
+  {
+   "id": "taste-skill/photos-lead",
+   "source": "taste-skill",
+   "category": "layout",
+   "severity": "advisory",
+   "check": "brief",
+   "summary": "Where the trade allows, lead with real photographs of the product, people, rooms or work, and list any stand-ins in the report.",
+   "avoid": "abstract gradient blobs standing in for the product",
+   "instead": "real photograph"
+  },
+  {
+   "id": "taste-skill/real-logos-and-icons",
+   "source": "taste-skill",
+   "category": "layout",
+   "severity": "advisory",
+   "check": "brief",
+   "summary": "Use a known product's real icon in its own colours, never a redrawn look-alike or a recoloured tile.",
+   "avoid": "hand-drawn imitation of the Slack logo",
+   "instead": "official icon from the brand kit"
+  },
+  {
+   "id": "antislop/generic-ai-icons",
+   "source": "antislop",
+   "category": "layout",
+   "severity": "warn",
+   "check": "dom",
+   "summary": "Do not use sparkle, star, magic, lightning, diamond, cube, robot or orb icons as default feature icons.",
+   "avoid": "sparkles icon on the AI feature",
+   "instead": "icon relevant to the content, or none"
+  },
+  {
+   "id": "antislop/icon-library-look",
+   "source": "antislop",
+   "category": "layout",
+   "severity": "warn",
+   "check": "dom",
+   "summary": "Do not let every icon be the same thin-stroke Lucide look at default size and stroke; choose icons for relevance and give them hierarchy.",
+   "avoid": "lucide at stroke 2, 24px everywhere",
+   "instead": "mixed sizes by role, real product marks",
+   "also_in": [
+    "anti-slop-frontend"
+   ],
+   "conflicts_with": [
+    "no-slop-ui/lucide-recipe"
+   ]
+  },
+  {
+   "id": "no-slop-ui/lucide-recipe",
+   "source": "no-slop-ui",
+   "category": "stack",
+   "severity": "advisory",
+   "check": "brief",
+   "summary": "Use Lucide for restrained, consistent functional icons, never to decorate every heading.",
+   "conflicts_with": [
+    "antislop/icon-library-look"
+   ]
+  },
+  {
+   "id": "antislop/emoji-decoration",
+   "source": "antislop",
+   "category": "layout",
+   "severity": "warn",
+   "check": "dom",
+   "summary": "Do not use emoji as decoration in headings, bullets, buttons or badges.",
+   "avoid": "rocket emoji in the h1, checkmark emoji per bullet",
+   "instead": "plain text or a real icon",
+   "also_in": [
+    "taste-skill"
+   ]
+  },
+  {
+   "id": "antislop/clone-popular-products",
+   "source": "antislop",
+   "category": "layout",
+   "severity": "warn",
+   "check": "brief",
+   "summary": "Do not mimic Linear, Vercel, Stripe, Notion or Apple wholesale unless asked; take inspiration, keep your own identity.",
+   "avoid": "Linear clone for an unrelated product",
+   "instead": "own palette, type and composition",
+   "conflicts_with": [
+    "uncodixfy/linear-stripe-standard",
+    "awesome-design-md/seed-from-brand-design-md"
+   ]
+  },
+  {
+   "id": "uncodixfy/linear-stripe-standard",
+   "source": "uncodixfy",
+   "category": "layout",
+   "severity": "advisory",
+   "check": "brief",
+   "summary": "Aim for the normality of Linear, Raycast, Stripe or GitHub: replicate designer-made components, do not invent new layouts.",
+   "also_in": [
+    "no-slop-ui"
+   ],
+   "conflicts_with": [
+    "antislop/clone-popular-products",
+    "taste-skill/layout-archetypes-varied"
+   ]
+  },
+  {
+   "id": "awesome-design-md/seed-from-brand-design-md",
+   "source": "awesome-design-md",
+   "category": "process",
+   "severity": "advisory",
+   "check": "brief",
+   "summary": "Seed the design from a real brand's DESIGN.md (Stripe, Linear, Vercel, Notion...) for tokens, type and components, then adapt.",
+   "conflicts_with": [
+    "antislop/clone-popular-products"
+   ]
+  },
+  {
+   "id": "taste-skill/layout-archetypes-varied",
+   "source": "taste-skill",
+   "category": "layout",
+   "severity": "advisory",
+   "check": "brief",
+   "summary": "Deal the hero archetype instead of picking by taste, so pages differ (split, photo, product stage, editorial type, collage, statement, triptych, centred window).",
+   "conflicts_with": [
+    "uncodixfy/linear-stripe-standard"
+   ]
+  },
+  {
+   "id": "antislop/rhythm-dial",
+   "source": "antislop",
+   "category": "process",
+   "severity": "advisory",
+   "check": "brief",
+   "summary": "Declare ENERGY, RHYTHM and MOTION dials (1 calm, 3 bold) and hold them from first section to last; output must match the claim.",
+   "avoid": "RHYTHM 3 declared but uniform sections",
+   "instead": "declare dials from the brief or DESIGN.md"
+  },
+  {
+   "id": "uncodixfy/dashboard-hero-strip",
+   "source": "uncodixfy",
+   "category": "layout",
+   "severity": "warn",
+   "check": "dom",
+   "summary": "Do not put a hero block or decorative copy strip inside an internal dashboard; use a plain page header with h1 and subtitle.",
+   "avoid": "full hero banner above a table",
+   "instead": "h1 plus subtitle",
+   "also_in": [
+    "no-slop-ui"
+   ]
+  },
+  {
+   "id": "uncodixfy/kpi-card-grid-first",
+   "source": "uncodixfy",
+   "category": "layout",
+   "severity": "warn",
+   "check": "dom",
+   "summary": "Do not open a dashboard with a grid of KPI or metric cards by instinct; lead with the content users act on.",
+   "avoid": "3-column kpi-grid above everything",
+   "instead": "content-first layout, metrics only where they belong",
+   "also_in": [
+    "no-slop-ui",
+    "antislop"
+   ]
+  },
+  {
+   "id": "uncodixfy/floating-detached-sidebar",
+   "source": "uncodixfy",
+   "category": "layout",
+   "severity": "warn",
+   "check": "dom",
+   "summary": "Use a fixed 240-260px sidebar with a solid background and 1px right border; no floating rounded shell or brand-block-plus-links template.",
+   "avoid": "280px floating rounded sidebar with brand block",
+   "instead": "248px solid sidebar, border-right",
+   "also_in": [
+    "no-slop-ui"
+   ]
+  },
+  {
+   "id": "antislop/default-dashboard-shell",
+   "source": "antislop",
+   "category": "layout",
+   "severity": "warn",
+   "check": "brief",
+   "summary": "Do not choose sidebar, top bar, four stat cards, a chart and a table before asking what the screen is for.",
+   "instead": "design the screen around its task",
+   "also_in": [
+    "uncodixfy"
+   ]
+  },
+  {
+   "id": "antislop/charts-without-question",
+   "source": "antislop",
+   "category": "layout",
+   "severity": "warn",
+   "check": "brief",
+   "summary": "Do not place a chart because space looked bare; every chart needs a question the reader can act on and labelled axes.",
+   "avoid": "line chart titled 'Overview'",
+   "instead": "chart with a stated question and units",
+   "also_in": [
+    "uncodixfy",
+    "no-slop-ui"
+   ]
+  },
+  {
+   "id": "antislop/horizontal-overflow",
+   "source": "antislop",
+   "category": "layout",
+   "severity": "error",
+   "check": "dom",
+   "summary": "No horizontal scroll or text escaping its container at any width down to 320px; find the offending element.",
+   "avoid": "table, code block or absolute decoration wider than the viewport",
+   "instead": "wrap, reflow or contain it",
+   "also_in": [
+    "anti-slop-frontend",
+    "ui-ux-pro-max",
+    "taste-skill"
+   ]
+  },
+  {
+   "id": "anti-slop-frontend/overflow-hidden-bandaid",
+   "source": "anti-slop-frontend",
+   "category": "layout",
+   "severity": "warn",
+   "check": "dom",
+   "summary": "Do not hide a mobile overflow bug with overflow-x:hidden on body; fix the element.",
+   "avoid": "body{overflow-x:hidden}",
+   "instead": "find the wide element",
+   "also_in": [
+    "antislop"
+   ]
+  },
+  {
+   "id": "antislop/columns-dont-collapse",
+   "source": "antislop",
+   "category": "layout",
+   "severity": "warn",
+   "check": "dom",
+   "summary": "Collapse multi-column grids to one column (or two) at narrow widths; no sliver columns or colliding cards.",
+   "avoid": "four columns at 375px",
+   "instead": "single reflowing column"
+  },
+  {
+   "id": "antislop/vh-sections",
+   "source": "antislop",
+   "category": "layout",
+   "severity": "warn",
+   "check": "dom",
+   "summary": "Do not set hero or section heights to 100vh on mobile; use content height or dvh for a true full-height section.",
+   "avoid": "height:100vh hero on phones",
+   "instead": "min-height:100dvh or auto",
+   "also_in": [
+    "ui-ux-pro-max"
+   ],
+   "conflicts_with": [
+    "taste-skill/hero-fills-first-screen"
+   ]
+  },
+  {
+   "id": "antislop/mobile-scale-down",
+   "source": "antislop",
+   "category": "layout",
+   "severity": "warn",
+   "check": "dom",
+   "summary": "Give mobile its own size step: smaller section padding and gaps, not 96-128px desktop padding on a phone.",
+   "avoid": "py-32 at 375px",
+   "instead": "roughly half the desktop padding"
+  },
+  {
+   "id": "antislop/mobile-is-a-different-layout",
+   "source": "antislop",
+   "category": "layout",
+   "severity": "warn",
+   "check": "dom",
+   "summary": "Treat mobile as a designed reflow, not the desktop page squeezed narrower or everything stacked into one long column.",
+   "instead": "re-order and rescale with intent",
+   "also_in": [
+    "uncodixfy",
+    "no-slop-ui",
+    "anti-slop-frontend"
+   ]
+  },
+  {
+   "id": "antislop/nav-mobile-pattern",
+   "source": "antislop",
+   "category": "layout",
+   "severity": "warn",
+   "check": "dom",
+   "summary": "Collapse the nav into a real mobile pattern (labelled menu, drawer or bottom bar); do not squeeze a desktop link row or use a bare unlabelled hamburger.",
+   "avoid": "five links wrapping to two rows at 375px",
+   "instead": "labelled Menu button with drawer",
+   "also_in": [
+    "anti-slop-frontend"
+   ]
+  },
+  {
+   "id": "antislop/fixed-bar-covers-content",
+   "source": "antislop",
+   "category": "layout",
+   "severity": "warn",
+   "check": "dom",
+   "summary": "Reserve space for fixed or sticky bars so they never cover content, and keep them compact.",
+   "avoid": "bottom nav hiding the last form field",
+   "instead": "scroll-padding and safe-area insets",
+   "also_in": [
+    "ui-ux-pro-max"
+   ]
+  },
+  {
+   "id": "antislop/hover-only-interaction",
+   "source": "antislop",
+   "category": "layout",
+   "severity": "warn",
+   "check": "dom",
+   "summary": "Give every hover-only menu or reveal a tap equivalent with visible feedback.",
+   "avoid": "mega menu that only opens on hover",
+   "instead": "tap or click opens it too",
+   "also_in": [
+    "emil-skills",
+    "ui-ux-pro-max"
+   ]
+  },
+  {
+   "id": "emil-skills/layout-shift",
+   "source": "emil-skills",
+   "category": "layout",
+   "severity": "warn",
+   "check": "dom",
+   "summary": "Make layout stable: reserve space for images, fonts, async data and banners so nothing jumps, on load or after interaction; fix the cause, never mask it with a fade.",
+   "avoid": "banner appearing above the clicked button",
+   "instead": "reserved height, fixed-width labels",
+   "also_in": [
+    "ui-ux-pro-max",
+    "antislop",
+    "taste-skill"
+   ]
+  },
+  {
+   "id": "antislop/media-dimensions",
+   "source": "antislop",
+   "category": "layout",
+   "severity": "warn",
+   "check": "dom",
+   "summary": "Give every img, video and iframe width and height or an aspect-ratio, and reserve space for late embeds.",
+   "avoid": "<img src> with no dimensions",
+   "instead": "<img width height> or aspect-ratio",
+   "also_in": [
+    "anti-slop-frontend"
+   ]
+  },
+  {
+   "id": "antislop/hero-image-priority",
+   "source": "antislop",
+   "category": "layout",
+   "severity": "warn",
+   "check": "dom",
+   "summary": "Load the hero image as a real img, not lazy, with fetchpriority=high; lazy-load only below the fold.",
+   "avoid": "loading=lazy on the LCP image",
+   "instead": "fetchpriority=high",
+   "also_in": [
+    "ui-ux-pro-max"
+   ]
+  },
+  {
+   "id": "antislop/render-blocking-third-party",
+   "source": "antislop",
+   "category": "layout",
+   "severity": "warn",
+   "check": "dom",
+   "summary": "Do not put synchronous third-party scripts in the head; defer, async or load on interaction, and pin versions.",
+   "avoid": "tag manager blocking render",
+   "instead": "defer/async",
+   "also_in": [
+    "ui-ux-pro-max",
+    "anti-slop-frontend"
+   ]
+  },
+  {
+   "id": "emil-skills/break-ui-realistic-extremes",
+   "source": "emil-skills",
+   "category": "process",
+   "severity": "advisory",
+   "check": "brief",
+   "summary": "Stress test with plausible worst cases (long real names, one item, none, missing avatar, exactly 1 member), not random gibberish.",
+   "avoid": "'aaaaaaaa...' as a name",
+   "instead": "longest value the schema allows"
+  },
+  {
+   "id": "emil-skills/truncation-strategy",
+   "source": "emil-skills",
+   "category": "layout",
+   "severity": "advisory",
+   "check": "brief",
+   "summary": "Pick truncation by data: wrap names, truncate the middle of file names, clamp previews, never truncate numbers or dates.",
+   "avoid": "text-overflow ellipsis on an amount",
+   "instead": "wrap or line-clamp",
+   "also_in": [
+    "ui-ux-pro-max"
+   ]
+  },
+  {
+   "id": "emil-skills/motion-purpose-frequency",
+   "source": "emil-skills",
+   "category": "motion",
+   "severity": "advisory",
+   "check": "brief",
+   "summary": "Animate only with a purpose, and by how often the action happens: rarely-seen moments can have flair, high-frequency actions get none.",
+   "avoid": "animated command-palette toggle",
+   "instead": "instant open and close"
+  },
+  {
+   "id": "emil-skills/no-transition-all",
+   "source": "emil-skills",
+   "category": "motion",
+   "severity": "error",
+   "check": "dom",
+   "summary": "Never write transition: all; list the exact properties.",
+   "avoid": "transition: all 300ms",
+   "instead": "transition: transform 200ms var(--ease-out)",
+   "also_in": [
+    "anti-slop-frontend"
+   ]
+  },
+  {
+   "id": "emil-skills/no-ease-in",
+   "source": "emil-skills",
+   "category": "motion",
+   "severity": "warn",
+   "check": "dom",
+   "summary": "Do not use ease-in on UI motion; use ease-out or a strong custom curve such as cubic-bezier(0.23,1,0.32,1).",
+   "avoid": "ease-in dropdown at 300ms",
+   "instead": "cubic-bezier(0.23,1,0.32,1)"
+  },
+  {
+   "id": "emil-skills/animate-compositor-only",
+   "source": "emil-skills",
+   "category": "motion",
+   "severity": "warn",
+   "check": "dom",
+   "summary": "Animate transform and opacity (plus clip-path); do not animate width, height, top, left, margin, padding, box-shadow or border-radius.",
+   "avoid": "transition: height, top, left",
+   "instead": "transform and opacity",
+   "also_in": [
+    "anti-slop-frontend",
+    "ui-ux-pro-max",
+    "uncodixfy"
+   ]
+  },
+  {
+   "id": "emil-skills/ui-duration-300",
+   "source": "emil-skills",
+   "category": "motion",
+   "severity": "warn",
+   "check": "dom",
+   "summary": "Keep UI transitions under about 300ms (press 100-160ms, dropdown 150-250ms); modals, drawers and toasts are the exceptions up to 500ms.",
+   "avoid": "400ms dropdown",
+   "instead": "180ms ease-out",
+   "also_in": [
+    "uncodixfy",
+    "no-slop-ui"
+   ]
+  },
+  {
+   "id": "emil-skills/no-scale-zero-entrance",
+   "source": "emil-skills",
+   "category": "motion",
+   "severity": "warn",
+   "check": "dom",
+   "summary": "Do not animate entrances from scale(0); start from about 0.95 with opacity.",
+   "avoid": "transform:scale(0)",
+   "instead": "transform:scale(.95);opacity:0"
+  },
+  {
+   "id": "emil-skills/origin-aware-popovers",
+   "source": "emil-skills",
+   "category": "motion",
+   "severity": "advisory",
+   "check": "dom",
+   "summary": "Scale popovers and dropdowns from their trigger via transform-origin; modals stay centred.",
+   "avoid": "transform-origin:center on a dropdown",
+   "instead": "transform-origin: var(--transform-origin)"
+  },
+  {
+   "id": "emil-skills/press-feedback-scale",
+   "source": "emil-skills",
+   "category": "motion",
+   "severity": "advisory",
+   "check": "dom",
+   "summary": "Give pressable elements a subtle active state such as scale(0.97) so the UI feels like it hears the user.",
+   "avoid": "button with no :active state",
+   "instead": ".btn:active{transform:scale(.97)}",
+   "conflicts_with": [
+    "uncodixfy/no-transform-hover",
+    "no-slop-ui/colour-only-transitions"
+   ]
+  },
+  {
+   "id": "emil-skills/interruptible-transitions",
+   "source": "emil-skills",
+   "category": "motion",
+   "severity": "advisory",
+   "check": "dom",
+   "summary": "Use CSS transitions or springs, not keyframes, for rapidly triggered or gesture-driven UI so motion retargets instead of restarting.",
+   "avoid": "keyframe slide-in on toasts",
+   "instead": "transition on transform"
+  },
+  {
+   "id": "emil-skills/hover-media-gate",
+   "source": "emil-skills",
+   "category": "motion",
+   "severity": "warn",
+   "check": "dom",
+   "summary": "Wrap hover animations in @media (hover:hover) and (pointer:fine) so touch taps do not trigger them.",
+   "avoid": ".card:hover{transform:...} ungated",
+   "instead": "@media (hover:hover) and (pointer:fine)"
+  },
+  {
+   "id": "emil-skills/reduced-motion",
+   "source": "emil-skills",
+   "category": "motion",
+   "severity": "error",
+   "check": "dom",
+   "summary": "Honour prefers-reduced-motion: drop movement, parallax and auto-play but keep short opacity or colour changes.",
+   "avoid": "parallax still running under reduce",
+   "instead": "@media (prefers-reduced-motion:reduce) with a fade",
+   "also_in": [
+    "antislop",
+    "anti-slop-frontend",
+    "ui-ux-pro-max",
+    "taste-skill"
+   ]
+  },
+  {
+   "id": "emil-skills/asymmetric-enter-exit",
+   "source": "emil-skills",
+   "category": "motion",
+   "severity": "advisory",
+   "check": "dom",
+   "summary": "Make deliberate actions slow and system responses snappy; exits faster than enters.",
+   "avoid": "same 300ms in and out",
+   "instead": "enter 250ms, exit 180ms"
+  },
+  {
+   "id": "emil-skills/stagger-nonuniform",
+   "source": "emil-skills",
+   "category": "motion",
+   "severity": "advisory",
+   "check": "brief",
+   "summary": "Give each container one entrance; stagger groups by 30-80ms with non-uniform delays, never on high-frequency lists.",
+   "avoid": "identical 100ms stagger on every row",
+   "instead": "varied delays, parent and children not both animated",
+   "conflicts_with": [
+    "anti-slop-frontend/mandatory-motion-layer",
+    "ui-ux-pro-max/animate-one-or-two"
+   ]
+  },
+  {
+   "id": "taste-skill/hover-layer",
+   "source": "taste-skill",
+   "category": "motion",
+   "severity": "advisory",
+   "check": "dom",
+   "summary": "Every button, link and linked card visibly answers the pointer: card lifts 2px, photo zooms 1.02-1.03, buttons step and press, underlines draw.",
+   "conflicts_with": [
+    "uncodixfy/no-transform-hover",
+    "no-slop-ui/colour-only-transitions"
+   ]
+  },
+  {
+   "id": "taste-skill/hero-enters-once",
+   "source": "taste-skill",
+   "category": "motion",
+   "severity": "advisory",
+   "check": "dom",
+   "summary": "Enter the hero once on load and deal one or two bespoke moments per page.",
+   "conflicts_with": [
+    "no-slop-ui/no-entrance-animations"
+   ]
+  },
+  {
+   "id": "taste-skill/no-scroll-reveal",
+   "source": "taste-skill",
+   "category": "motion",
+   "severity": "warn",
+   "check": "dom",
+   "summary": "No cards or sections that fade in on scroll, no parallax on text, scroll-jacking, tilt, timed tabs or random blinking.",
+   "avoid": "whileInView fade-up on every section",
+   "instead": "content visible on load",
+   "also_in": [
+    "antislop"
+   ],
+   "conflicts_with": [
+    "anti-slop-frontend/mandatory-motion-layer"
+   ]
+  },
+  {
+   "id": "taste-skill/loop-pause-5s",
+   "source": "taste-skill",
+   "category": "motion",
+   "severity": "warn",
+   "check": "dom",
+   "summary": "Anything that moves longer than 5 seconds needs a pause control; card loops cycle in 2.5-4 s.",
+   "avoid": "endless marquee with no pause",
+   "instead": "pause button",
+   "also_in": [
+    "antislop",
+    "ui-ux-pro-max"
+   ]
+  },
+  {
+   "id": "antislop/endless-pulses",
+   "source": "antislop",
+   "category": "motion",
+   "severity": "warn",
+   "check": "dom",
+   "summary": "Do not let elements pulse, bounce or float forever with no user trigger; continuous motion is for loading indicators.",
+   "avoid": "floating hero orb animating infinitely",
+   "instead": "animate on interaction only",
+   "also_in": [
+    "ui-ux-pro-max"
+   ],
+   "conflicts_with": [
+    "anti-slop-frontend/animated-element-required"
+   ]
+  },
+  {
+   "id": "antislop/template-animations-stacked",
+   "source": "antislop",
+   "category": "motion",
+   "severity": "warn",
+   "check": "dom",
+   "summary": "Do not apply fade-up, float, scale and bounce to every element; each animation needs a UX purpose.",
+   "avoid": "hover:scale-105 as the only interaction",
+   "instead": "motion that guides attention",
+   "also_in": [
+    "anti-slop-frontend"
+   ]
+  },
+  {
+   "id": "uncodixfy/no-transform-hover",
+   "source": "uncodixfy",
+   "category": "motion",
+   "severity": "warn",
+   "check": "dom",
+   "summary": "No transform animations on hover or nav links and no bouncy transitions; use 100-200ms colour or opacity changes.",
+   "avoid": "nav a:hover{transform:translateX(2px)}",
+   "instead": "background-color change",
+   "also_in": [
+    "no-slop-ui"
+   ],
+   "conflicts_with": [
+    "emil-skills/press-feedback-scale",
+    "taste-skill/hover-layer",
+    "ui-ux-pro-max/hover-lift-shadow",
+    "anti-slop-frontend/animated-element-required"
+   ]
+  },
+  {
+   "id": "no-slop-ui/colour-only-transitions",
+   "source": "no-slop-ui",
+   "category": "motion",
+   "severity": "warn",
+   "check": "dom",
+   "summary": "Limit transitions to 100-200ms opacity or colour; no scale on card hover, bounce or spring.",
+   "conflicts_with": [
+    "emil-skills/press-feedback-scale",
+    "taste-skill/hover-layer"
+   ]
+  },
+  {
+   "id": "no-slop-ui/no-entrance-animations",
+   "source": "no-slop-ui",
+   "category": "motion",
+   "severity": "advisory",
+   "check": "dom",
+   "summary": "No entrance animations on page load or slide/scale modals and dropdowns; use none or a simple opacity fade.",
+   "conflicts_with": [
+    "taste-skill/hero-enters-once",
+    "anti-slop-frontend/mandatory-motion-layer"
+   ]
+  },
+  {
+   "id": "anti-slop-frontend/mandatory-motion-layer",
+   "source": "anti-slop-frontend",
+   "category": "motion",
+   "severity": "advisory",
+   "check": "brief",
+   "summary": "Require motion on every greenfield page: a scroll-triggered reveal, a staggered entrance, richer hovers and presence animations, plus an animate-ui element.",
+   "conflicts_with": [
+    "taste-skill/no-scroll-reveal",
+    "no-slop-ui/no-entrance-animations",
+    "emil-skills/stagger-nonuniform",
+    "ui-ux-pro-max/animate-one-or-two"
+   ]
+  },
+  {
+   "id": "ui-ux-pro-max/animate-one-or-two",
+   "source": "ui-ux-pro-max",
+   "category": "motion",
+   "severity": "advisory",
+   "check": "brief",
+   "summary": "Animate one or two key elements per view at most; do not animate everything that moves.",
+   "conflicts_with": [
+    "anti-slop-frontend/mandatory-motion-layer",
+    "emil-skills/stagger-nonuniform"
+   ]
+  },
+  {
+   "id": "ui-ux-pro-max/hover-lift-shadow",
+   "source": "ui-ux-pro-max",
+   "category": "motion",
+   "severity": "advisory",
+   "check": "dom",
+   "summary": "Standard card hover is a small lift with scale and a soft shadow (y -4px, scale 1.02) in 200-300ms.",
+   "conflicts_with": [
+    "uncodixfy/no-transform-hover",
+    "uncodixfy/shadow-cap"
+   ]
+  },
+  {
+   "id": "anti-slop-frontend/animated-element-required",
+   "source": "anti-slop-frontend",
+   "category": "motion",
+   "severity": "advisory",
+   "check": "brief",
+   "summary": "Include at least one animated element such as an animated counter, shimmer button or marquee on every page.",
+   "conflicts_with": [
+    "uncodixfy/no-transform-hover",
+    "antislop/endless-pulses"
+   ]
+  },
+  {
+   "id": "antislop/text-contrast",
+   "source": "antislop",
+   "category": "a11y",
+   "severity": "error",
+   "check": "dom",
+   "summary": "Text must meet WCAG AA: 4.5:1 normal, 3:1 large (18px+ or 14px bold), computed not assumed.",
+   "avoid": "light grey on white",
+   "instead": "measured ratio of 4.5:1 or more",
+   "also_in": [
+    "ui-ux-pro-max",
+    "anti-slop-frontend",
+    "taste-skill"
+   ]
+  },
+  {
+   "id": "antislop/non-text-contrast",
+   "source": "antislop",
+   "category": "a11y",
+   "severity": "warn",
+   "check": "dom",
+   "summary": "UI components, input borders, icons and focus indicators need at least 3:1 against their background.",
+   "avoid": "pale 1px input border",
+   "instead": "darker border or fill"
+  },
+  {
+   "id": "antislop/focus-outline-removed",
+   "source": "antislop",
+   "category": "a11y",
+   "severity": "error",
+   "check": "dom",
+   "summary": "Never set outline:none or 0 without a visible replacement focus style.",
+   "avoid": "button:focus{outline:none}",
+   "instead": ":focus-visible{outline:2px solid var(--ring)}",
+   "also_in": [
+    "anti-slop-frontend",
+    "ui-ux-pro-max"
+   ]
+  },
+  {
+   "id": "antislop/focus-indicator-weak",
+   "source": "antislop",
+   "category": "a11y",
+   "severity": "warn",
+   "check": "dom",
+   "summary": "Make focus rings visible: at least 2px, 3:1 against the surround, never hover-only, and never hidden under a sticky header.",
+   "avoid": "ring same colour as background",
+   "instead": "2px offset ring",
+   "also_in": [
+    "ui-ux-pro-max",
+    "taste-skill"
+   ]
+  },
+  {
+   "id": "antislop/color-only-state",
+   "source": "antislop",
+   "category": "a11y",
+   "severity": "warn",
+   "check": "dom",
+   "summary": "Do not communicate success, error or status by colour alone; add an icon or text.",
+   "avoid": "red border only on invalid input",
+   "instead": "message text plus icon",
+   "also_in": [
+    "ui-ux-pro-max"
+   ]
+  },
+  {
+   "id": "antislop/cursor-pointer",
+   "source": "antislop",
+   "category": "a11y",
+   "severity": "warn",
+   "check": "dom",
+   "summary": "Show cursor:pointer on enabled interactive elements (set in the base layer after a CSS reset) and not-allowed on disabled ones.",
+   "avoid": "button with default cursor after preflight",
+   "instead": "button,[role=button]{cursor:pointer}"
+  },
+  {
+   "id": "antislop/div-as-control",
+   "source": "antislop",
+   "category": "a11y",
+   "severity": "error",
+   "check": "dom",
+   "summary": "Use button for actions and a with a real href for navigation; no clickable div, span, or href-less a.",
+   "avoid": "<div onclick>",
+   "instead": "<button>",
+   "also_in": [
+    "anti-slop-frontend"
+   ]
+  },
+  {
+   "id": "antislop/icon-only-no-name",
+   "source": "antislop",
+   "category": "a11y",
+   "severity": "error",
+   "check": "dom",
+   "summary": "Give every icon-only control an accessible name (aria-label or visually hidden text) and hide the decorative icon.",
+   "avoid": "<button><svg/></button>",
+   "instead": "<button aria-label='Close'>",
+   "also_in": [
+    "anti-slop-frontend",
+    "ui-ux-pro-max",
+    "taste-skill"
+   ]
+  },
+  {
+   "id": "antislop/img-alt",
+   "source": "antislop",
+   "category": "a11y",
+   "severity": "error",
+   "check": "dom",
+   "summary": "Every image needs alt text (empty alt for decorative images).",
+   "avoid": "<img src>",
+   "instead": "<img alt=''> or descriptive alt",
+   "also_in": [
+    "anti-slop-frontend",
+    "ui-ux-pro-max",
+    "taste-skill"
+   ]
+  },
+  {
+   "id": "antislop/form-label",
+   "source": "antislop",
+   "category": "a11y",
+   "severity": "error",
+   "check": "dom",
+   "summary": "Every field needs a visible, associated label; a placeholder is not a label.",
+   "avoid": "placeholder-only input",
+   "instead": "<label for>",
+   "also_in": [
+    "anti-slop-frontend",
+    "ui-ux-pro-max",
+    "taste-skill"
+   ]
+  },
+  {
+   "id": "antislop/heading-order",
+   "source": "antislop",
+   "category": "a11y",
+   "severity": "warn",
+   "check": "dom",
+   "summary": "Use one h1 and do not skip heading levels; pick headings for order, not size.",
+   "avoid": "h1 then h4",
+   "instead": "h1 > h2 > h3",
+   "also_in": [
+    "anti-slop-frontend",
+    "ui-ux-pro-max",
+    "taste-skill"
+   ]
+  },
+  {
+   "id": "antislop/page-semantics",
+   "source": "antislop",
+   "category": "a11y",
+   "severity": "warn",
+   "check": "dom",
+   "summary": "Whole documents need html lang, a unique title, landmarks (header, nav, main, footer) and a viewport that does not block zoom.",
+   "avoid": "user-scalable=no",
+   "instead": "width=device-width, initial-scale=1",
+   "also_in": [
+    "ui-ux-pro-max"
+   ]
+  },
+  {
+   "id": "antislop/control-states",
+   "source": "antislop",
+   "category": "a11y",
+   "severity": "warn",
+   "check": "dom",
+   "summary": "Give controls distinct hover, active, focus and disabled states; a disabled button must not stay clickable.",
+   "avoid": "button identical at rest and hover",
+   "instead": "visible state changes beyond colour",
+   "also_in": [
+    "ui-ux-pro-max",
+    "taste-skill"
+   ]
+  },
+  {
+   "id": "antislop/dead-links",
+   "source": "antislop",
+   "category": "a11y",
+   "severity": "error",
+   "check": "dom",
+   "summary": "No href='#', empty hrefs or nav links to sections and pages that do not exist.",
+   "avoid": "<a href='#'>Pricing</a>",
+   "instead": "real anchor or remove the link",
+   "also_in": [
+    "anti-slop-frontend",
+    "taste-skill"
+   ]
+  },
+  {
+   "id": "antislop/dead-controls",
+   "source": "antislop",
+   "category": "process",
+   "severity": "error",
+   "check": "brief",
+   "summary": "Every button, dropdown and form must do something real, or be removed; a placeholder needs a TODO and a visible Coming soon label.",
+   "avoid": "submit button with no handler",
+   "instead": "working handler or no control",
+   "also_in": [
+    "anti-slop-frontend"
+   ]
+  },
+  {
+   "id": "antislop/modal-keyboard",
+   "source": "antislop",
+   "category": "a11y",
+   "severity": "warn",
+   "check": "dom",
+   "summary": "Dialogs move focus in, trap Tab, close on Escape and return focus on close.",
+   "also_in": [
+    "anti-slop-frontend",
+    "ui-ux-pro-max"
+   ]
+  },
+  {
+   "id": "antislop/text-reflow-zoom",
+   "source": "antislop",
+   "category": "a11y",
+   "severity": "warn",
+   "check": "dom",
+   "summary": "Text must reflow at 200% zoom and 320px width; no fixed-height boxes or overflow:hidden clipping it.",
+   "avoid": "height:48px card with overflow hidden",
+   "instead": "min-height and fluid sizes",
+   "also_in": [
+    "ui-ux-pro-max"
+   ]
+  },
+  {
+   "id": "antislop/missing-ui-states",
+   "source": "antislop",
+   "category": "a11y",
+   "severity": "warn",
+   "check": "brief",
+   "summary": "Any view that shows data needs empty, loading and error states that explain themselves.",
+   "avoid": "spinner with no text, blank screen",
+   "instead": "helpful message plus action",
+   "also_in": [
+    "anti-slop-frontend",
+    "ui-ux-pro-max"
+   ]
+  },
+  {
+   "id": "antislop/tap-target-44",
+   "source": "antislop",
+   "category": "a11y",
+   "severity": "warn",
+   "check": "dom",
+   "summary": "Make touch targets at least 44x44px with a gap between neighbours.",
+   "avoid": "16px icon button",
+   "instead": "44px hit area via padding",
+   "also_in": [
+    "anti-slop-frontend",
+    "taste-skill"
+   ],
+   "conflicts_with": [
+    "ui-ux-pro-max/target-size-24-min"
+   ]
+  },
+  {
+   "id": "ui-ux-pro-max/target-size-24-min",
+   "source": "ui-ux-pro-max",
+   "category": "a11y",
+   "severity": "advisory",
+   "check": "dom",
+   "summary": "WCAG 2.2 AA sets 24x24 CSS px as the minimum; treat 44px as guidance and do not claim it as conformance.",
+   "conflicts_with": [
+    "antislop/tap-target-44"
+   ]
+  },
+  {
+   "id": "ui-ux-pro-max/skip-link",
+   "source": "ui-ux-pro-max",
+   "category": "a11y",
+   "severity": "advisory",
+   "check": "dom",
+   "summary": "Provide a skip-to-main-content link on pages with heavy navigation.",
+   "instead": "<a href='#main' class='skip'>Skip to content</a>"
+  },
+  {
+   "id": "ui-ux-pro-max/focus-not-obscured",
+   "source": "ui-ux-pro-max",
+   "category": "a11y",
+   "severity": "warn",
+   "check": "dom",
+   "summary": "Offset sticky headers, footers and chat widgets with scroll-padding so a focused control is never covered.",
+   "instead": "scroll-padding-top equal to header height",
+   "also_in": [
+    "taste-skill"
+   ]
+  },
+  {
+   "id": "ui-ux-pro-max/aria-live-errors",
+   "source": "ui-ux-pro-max",
+   "category": "a11y",
+   "severity": "advisory",
+   "check": "dom",
+   "summary": "Announce form errors with aria-live or role=alert, place each error under its field, and move focus to an error summary after a failed submit.",
+   "avoid": "visual-only red text",
+   "instead": "role=alert text tied via aria-describedby",
+   "also_in": [
+    "anti-slop-frontend"
+   ]
+  },
+  {
+   "id": "ui-ux-pro-max/never-block-paste",
+   "source": "ui-ux-pro-max",
+   "category": "a11y",
+   "severity": "advisory",
+   "check": "dom",
+   "summary": "Allow paste in every input, including passwords and verification codes.",
+   "avoid": "onpaste=return false"
+  },
+  {
+   "id": "ui-ux-pro-max/destructive-confirm-or-undo",
+   "source": "ui-ux-pro-max",
+   "category": "a11y",
+   "severity": "advisory",
+   "check": "brief",
+   "summary": "Confirm irreversible actions and offer Undo for routine reversible ones; do not ask Are you sure before every routine action.",
+   "also_in": [
+    "anti-slop-frontend"
+   ]
+  },
+  {
+   "id": "ui-ux-pro-max/cta-contrast",
+   "source": "ui-ux-pro-max",
+   "category": "a11y",
+   "severity": "warn",
+   "check": "dom",
+   "summary": "Verify CTA label text against its fill at 4.5:1 and keep focus and component boundaries independently visible.",
+   "avoid": "white label on light accent",
+   "instead": "dark label or darker fill"
+  },
+  {
+   "id": "ui-ux-pro-max/carousel-controls",
+   "source": "ui-ux-pro-max",
+   "category": "a11y",
+   "severity": "warn",
+   "check": "dom",
+   "summary": "Auto-rotating carousels need previous, next and play/pause, must stop on focus, hover and reduced motion, and expose every slide without dragging.",
+   "avoid": "auto-advance with no stop",
+   "instead": "paused by default, explicit controls",
+   "also_in": [
+    "taste-skill"
+   ]
+  },
+  {
+   "id": "antislop/fabricated-statistics",
+   "source": "antislop",
+   "category": "content",
+   "severity": "error",
+   "check": "copy",
+   "summary": "Show no number or proof figure without a real source: no 10K+ users, 99.9% uptime, 3x faster, 98% satisfied; empty beats deceptive.",
+   "avoid": "Trusted by 10,000+ teams",
+   "instead": "a figure the brief gives, with its unit, inside a sentence",
+   "also_in": [
+    "taste-skill",
+    "anti-slop-frontend"
+   ]
+  },
+  {
+   "id": "antislop/fabricated-testimonials",
+   "source": "antislop",
+   "category": "content",
+   "severity": "error",
+   "check": "copy",
+   "summary": "No invented testimonials, avatars, names, job titles or customers; with no real quotes there is no testimonial section.",
+   "avoid": "\"Cut our review time in half\" - Sarah Chen, VP Engineering",
+   "instead": "verbatim real quotes or nothing",
+   "also_in": [
+    "taste-skill"
+   ]
+  },
+  {
+   "id": "antislop/fabricated-trust-claims",
+   "source": "antislop",
+   "category": "content",
+   "severity": "error",
+   "check": "copy",
+   "summary": "Do not claim SOC 2, ISO 27001, enterprise-grade security, or speed and compliance numbers you cannot evidence.",
+   "avoid": "SOC 2 compliant, 300% faster",
+   "instead": "state what is actually in place"
+  },
+  {
+   "id": "taste-skill/default-cast-names",
+   "source": "taste-skill",
+   "category": "content",
+   "severity": "warn",
+   "check": "copy",
+   "summary": "Avoid the model's default cast of names (Priya Raman, Sarah Chen, Marcus, Elara) and brands (Acme, Northwind, Lumen, Nimbus, Apex, Zenith).",
+   "avoid": "Priya Raman, CTO at Northwind",
+   "instead": "names from the brief, or coined and searched"
+  },
+  {
+   "id": "antislop/assumed-assets",
+   "source": "antislop",
+   "category": "content",
+   "severity": "warn",
+   "check": "brief",
+   "summary": "Do not invent logos, avatars, profile photos or statistics without instruction; use honest labelled placeholders.",
+   "avoid": "AI-generated founder portrait",
+   "instead": "initial avatar or a [LOGO] placeholder"
+  },
+  {
+   "id": "taste-skill/no-placeholders",
+   "source": "taste-skill",
+   "category": "content",
+   "severity": "error",
+   "check": "copy",
+   "summary": "No lorem ipsum, [Company Name], {{tokens}}, TODO, '(sample)' notes or empty links left on the page.",
+   "avoid": "Lorem ipsum dolor sit amet",
+   "instead": "write the real words or remove the element",
+   "also_in": [
+    "anti-slop-frontend",
+    "ui-ux-pro-max"
+   ]
+  },
+  {
+   "id": "taste-skill/copy-residue",
+   "source": "taste-skill",
+   "category": "content",
+   "severity": "error",
+   "check": "copy",
+   "summary": "Strip chatbot residue from the page: Certainly!, Great question!, I hope this helps, As of my last update, stray markdown asterisks or ## on rendered text.",
+   "avoid": "Great question! Here's an overview",
+   "instead": "just the content",
+   "also_in": [
+    "antislop"
+   ]
+  },
+  {
+   "id": "taste-skill/invented-specifics",
+   "source": "taste-skill",
+   "category": "content",
+   "severity": "error",
+   "check": "brief",
+   "summary": "Do not decorate copy with invented precise detail (a room number, batch number, timestamp, percentage) that the brief never gave.",
+   "avoid": "Batch No. 047, 6:12 a.m. from Room 9",
+   "instead": "plainer line from the brief's facts"
+  },
+  {
+   "id": "taste-skill/stat-strip",
+   "source": "taste-skill",
+   "category": "content",
+   "severity": "warn",
+   "check": "dom",
+   "summary": "Do not put a strip of three or four figures over one-word labels under the hero; place each number in the sentence that proves it.",
+   "avoid": "10K / 99.9% / 24/7 strip",
+   "instead": "numbers inside sentences",
+   "also_in": [
+    "antislop",
+    "uncodixfy"
+   ]
+  },
+  {
+   "id": "uncodixfy/decorative-copy",
+   "source": "uncodixfy",
+   "category": "content",
+   "severity": "warn",
+   "check": "copy",
+   "summary": "No decorative page headers, section notes or ornamental labels (live pulse, night shift, operator checklist) explaining the UI; headings are direct and functional.",
+   "avoid": "Operational clarity without the clutter",
+   "instead": "Projects",
+   "also_in": [
+    "no-slop-ui"
+   ]
+  },
+  {
+   "id": "taste-skill/footer-signoff",
+   "source": "taste-skill",
+   "category": "content",
+   "severity": "warn",
+   "check": "copy",
+   "summary": "Keep the footer to the legal row; no sign-off line, pun or meta line about the build.",
+   "avoid": "Made in Rotterdam, fired at 1,260 degrees; dark mode single-file HTML",
+   "instead": "brand, year, Privacy, Terms",
+   "also_in": [
+    "uncodixfy"
+   ]
+  },
+  {
+   "id": "emil-skills/relative-timestamps",
+   "source": "emil-skills",
+   "category": "content",
+   "severity": "advisory",
+   "check": "copy",
+   "summary": "Switch relative timestamps to an absolute date after about a week.",
+   "avoid": "340 days ago",
+   "instead": "12 Mar 2026"
+  },
+  {
+   "id": "emil-skills/pluralize-counts",
+   "source": "emil-skills",
+   "category": "content",
+   "severity": "advisory",
+   "check": "copy",
+   "summary": "Pluralise counts correctly, ideally with Intl.PluralRules.",
+   "avoid": "1 members",
+   "instead": "1 member"
+  },
+  {
+   "id": "ui-ux-pro-max/actionable-errors",
+   "source": "ui-ux-pro-max",
+   "category": "content",
+   "severity": "warn",
+   "check": "copy",
+   "summary": "Error text says what went wrong and how to fix it; never raw codes, stack traces, SQL or server messages.",
+   "avoid": "Error 500: NullPointerException at line 42",
+   "instead": "We could not save. Check your connection and try again.",
+   "also_in": [
+    "anti-slop-frontend"
+   ]
+  },
+  {
+   "id": "antislop/em-dash",
+   "source": "antislop",
+   "category": "copy",
+   "severity": "error",
+   "check": "copy",
+   "summary": "Write no em dashes (or spaced double hyphens); use a period, comma, colon or parentheses.",
+   "avoid": "Fast, secure — and built for developers",
+   "instead": "Fast and secure, built for developers",
+   "also_in": [
+    "taste-skill"
+   ]
+  },
+  {
+   "id": "taste-skill/slop-vocabulary",
+   "source": "taste-skill",
+   "category": "copy",
+   "severity": "error",
+   "check": "copy",
+   "summary": "Ban model vocabulary: delve, tapestry, realm, embark, seamless, effortless, cutting-edge, revolutionary, robust, unlock, elevate, empower, supercharge, leverage.",
+   "avoid": "Unlock seamless collaboration",
+   "instead": "the specific fact the word stood in for",
+   "also_in": [
+    "antislop"
+   ]
+  },
+  {
+   "id": "taste-skill/stock-phrases",
+   "source": "taste-skill",
+   "category": "copy",
+   "severity": "error",
+   "check": "copy",
+   "summary": "Ban stock openers: In today's fast-paced world, Unlock the power of, The future of X is here, Say goodbye to, Look no further, one-stop shop.",
+   "avoid": "In today's fast-paced digital landscape",
+   "instead": "start with the subject",
+   "also_in": [
+    "antislop"
+   ]
+  },
+  {
+   "id": "antislop/generic-ctas",
+   "source": "antislop",
+   "category": "copy",
+   "severity": "error",
+   "check": "copy",
+   "summary": "Do not use Get Started, Learn More, Read More, Try Now, Explore, Discover or Click here as button labels; name the action.",
+   "avoid": "Learn more",
+   "instead": "Start your free trial",
+   "also_in": [
+    "taste-skill"
+   ]
+  },
+  {
+   "id": "taste-skill/button-verb-object",
+   "source": "taste-skill",
+   "category": "copy",
+   "severity": "advisory",
+   "check": "copy",
+   "summary": "Write buttons as a verb plus what the visitor gets in 1-5 words, at most two hero actions, and one wording for the main action everywhere.",
+   "avoid": "Submit",
+   "instead": "Book a table"
+  },
+  {
+   "id": "taste-skill/h1-names-category",
+   "source": "taste-skill",
+   "category": "copy",
+   "severity": "warn",
+   "check": "copy",
+   "summary": "Make the h1 name the category and the buyer or place in 2-8 words, with one hard fact on the first screen; never a riddle, command or mood.",
+   "avoid": "Where the city climbs",
+   "instead": "Climbing gym with 180 routes in Leipzig-Plagwitz"
+  },
+  {
+   "id": "taste-skill/heading-names-a-thing",
+   "source": "taste-skill",
+   "category": "copy",
+   "severity": "warn",
+   "check": "copy",
+   "summary": "Each heading carries a noun naming a thing; no bare commands, question headlines, or colon-reveal titles such as The Silent Killer: Slow Builds.",
+   "avoid": "The Elephant in the Server Room: Why Latency Matters",
+   "instead": "Why your builds are slow",
+   "also_in": [
+    "antislop"
+   ]
+  },
+  {
+   "id": "taste-skill/two-fragment-headings",
+   "source": "taste-skill",
+   "category": "copy",
+   "severity": "warn",
+   "check": "copy",
+   "summary": "Use two-fragment or number-pair headings at most once a page.",
+   "avoid": "Twelve rooms. Three ways to stay. / Four projects, four problems.",
+   "instead": "name the section's contents"
+  },
+  {
+   "id": "taste-skill/contrast-frames",
+   "source": "taste-skill",
+   "category": "copy",
+   "severity": "warn",
+   "check": "copy",
+   "summary": "Cap contrast frames at two a page, including their substitutes: not X but Y, it's not just X it's Y, rather than, instead of.",
+   "avoid": "It's not just a dashboard, it's a command center",
+   "instead": "state the positive fact alone",
+   "also_in": [
+    "antislop"
+   ]
+  },
+  {
+   "id": "antislop/staccato-drama",
+   "source": "antislop",
+   "category": "copy",
+   "severity": "warn",
+   "check": "copy",
+   "summary": "Avoid runs of short fragments and negations built for drama; one short sentence is fine, a drumbeat is not.",
+   "avoid": "No templates. No defaults. No safety.",
+   "instead": "one plain sentence",
+   "also_in": [
+    "taste-skill"
+   ]
+  },
+  {
+   "id": "taste-skill/virtue-words",
+   "source": "taste-skill",
+   "category": "copy",
+   "severity": "warn",
+   "check": "copy",
+   "summary": "Do not have the page call itself honest, calm, quiet, thoughtful, intentional or genuine, or lean on actually, truly, simply, carefully; show it with a fact.",
+   "avoid": "We simply care, genuinely",
+   "instead": "an admission or a concrete detail"
+  },
+  {
+   "id": "taste-skill/ing-rider",
+   "source": "taste-skill",
+   "category": "copy",
+   "severity": "warn",
+   "check": "copy",
+   "summary": "Do not tack an -ing clause of praise onto a fact: ensuring peace of mind, highlighting our commitment, making it ideal for any team.",
+   "avoid": "The app encrypts files, ensuring peace of mind",
+   "instead": "The app encrypts files before upload.",
+   "also_in": [
+    "antislop"
+   ]
+  },
+  {
+   "id": "taste-skill/teaser-reveals",
+   "source": "taste-skill",
+   "category": "copy",
+   "severity": "warn",
+   "check": "copy",
+   "summary": "Do not stage a fact as a reveal: The result?, The kicker:, There's one thing X misses:, or a question answered in the next sentence.",
+   "avoid": "The result? Deploys under a minute.",
+   "instead": "Deploys finish in under a minute.",
+   "also_in": [
+    "antislop"
+   ]
+  },
+  {
+   "id": "taste-skill/puffery-copula",
+   "source": "taste-skill",
+   "category": "copy",
+   "severity": "warn",
+   "check": "copy",
+   "summary": "Use is and has instead of serves as, stands as, functions as, boasts, plays a key role.",
+   "avoid": "The dashboard serves as a hub and boasts filters",
+   "instead": "The dashboard has filters.",
+   "also_in": [
+    "antislop"
+   ]
+  },
+  {
+   "id": "taste-skill/dead-metaphors",
+   "source": "taste-skill",
+   "category": "copy",
+   "severity": "warn",
+   "check": "copy",
+   "summary": "Drop dead metaphors: landscape, ecosystem, journey, hub, in the heart of, the world of, where X meets Y; name the street or thing.",
+   "avoid": "where design meets engineering",
+   "instead": "the plain description"
+  },
+  {
+   "id": "taste-skill/exclamation-marks",
+   "source": "taste-skill",
+   "category": "copy",
+   "severity": "warn",
+   "check": "copy",
+   "summary": "Avoid exclamation marks in body copy; excitement belongs in the content, not the punctuation.",
+   "avoid": "We've shipped dark mode! Try it out!",
+   "instead": "Dark mode is live.",
+   "also_in": [
+    "antislop"
+   ]
+  },
+  {
+   "id": "antislop/theatrical-takeaways",
+   "source": "antislop",
+   "category": "copy",
+   "severity": "warn",
+   "check": "copy",
+   "summary": "Cut stage directions: Read that again., Let that sink in., The takeaway is simple:, Here's the bottom line:.",
+   "avoid": "40% less downtime. Read that again.",
+   "instead": "40% less downtime."
+  },
+  {
+   "id": "antislop/summary-and-bright-closers",
+   "source": "antislop",
+   "category": "copy",
+   "severity": "warn",
+   "check": "copy",
+   "summary": "Do not end on a recap or upbeat send-off: In summary, All in all, At the end of the day, The future looks bright, Exciting times ahead.",
+   "avoid": "The future looks bright for our customers",
+   "instead": "end on the last concrete fact",
+   "also_in": [
+    "taste-skill"
+   ]
+  },
+  {
+   "id": "antislop/anaphora-stacks",
+   "source": "antislop",
+   "category": "copy",
+   "severity": "warn",
+   "check": "copy",
+   "summary": "Avoid three or more consecutive sentences opening the same way (It's faster. It's cheaper. It's simpler.).",
+   "avoid": "It syncs. It works offline. It never loses a draft.",
+   "instead": "one sentence with a list"
+  },
+  {
+   "id": "antislop/filler-phrases",
+   "source": "antislop",
+   "category": "copy",
+   "severity": "warn",
+   "check": "copy",
+   "summary": "Remove filler: in order to, due to the fact that, at this point in time, it is important to note that.",
+   "avoid": "In order to achieve this",
+   "instead": "To do this"
+  },
+  {
+   "id": "antislop/faux-intimate-address",
+   "source": "antislop",
+   "category": "copy",
+   "severity": "warn",
+   "check": "copy",
+   "summary": "Do not claim to know what the reader thinks: You might be wondering, We've all been there, Sound familiar?, If you're like most people.",
+   "avoid": "Sound familiar?",
+   "instead": "answer the real question directly"
+  },
+  {
+   "id": "antislop/audience-sweep",
+   "source": "antislop",
+   "category": "copy",
+   "severity": "warn",
+   "check": "copy",
+   "summary": "Name the actual audience instead of Whether you're a seasoned pro or just starting out.",
+   "avoid": "Whether you run a startup or an enterprise",
+   "instead": "for developers who deploy daily",
+   "also_in": [
+    "taste-skill"
+   ]
+  },
+  {
+   "id": "antislop/authority-tropes",
+   "source": "antislop",
+   "category": "copy",
+   "severity": "warn",
+   "check": "copy",
+   "summary": "Avoid authority and straw-man setups: at its core, what really matters, experts say, many people think X but the truth is.",
+   "avoid": "Experts say this improves conversion",
+   "instead": "name a source or cut it"
+  },
+  {
+   "id": "antislop/significance-inflation",
+   "source": "antislop",
+   "category": "copy",
+   "severity": "warn",
+   "check": "copy",
+   "summary": "Avoid grand framing: a testament to, a pivotal moment, a new era of, X is the language of Y, from onboarding to scale and everything in between.",
+   "avoid": "ushering in a new era of work",
+   "instead": "say what changed",
+   "also_in": [
+    "taste-skill"
+   ]
+  },
+  {
+   "id": "antislop/vague-quantifiers",
+   "source": "antislop",
+   "category": "copy",
+   "severity": "warn",
+   "check": "copy",
+   "summary": "Replace countless, a myriad of, a plethora of, numerous, a wide range of with the real count or list.",
+   "avoid": "a myriad of integrations",
+   "instead": "Slack, GitHub and Google Drive"
+  },
+  {
+   "id": "antislop/fake-intimacy-openers",
+   "source": "antislop",
+   "category": "copy",
+   "severity": "warn",
+   "check": "copy",
+   "summary": "Cut fake-candid and scene-setting openers: Honestly?, Here's the thing, Real talk, Picture this:, Imagine a world where.",
+   "avoid": "Picture this: it's Monday morning...",
+   "instead": "start with the point",
+   "also_in": [
+    "taste-skill"
+   ]
+  },
+  {
+   "id": "antislop/signposting",
+   "source": "antislop",
+   "category": "copy",
+   "severity": "warn",
+   "check": "copy",
+   "summary": "Do not announce the page: Let's dive in, Here's what you need to know, This section shows, Below you'll find.",
+   "avoid": "Let's dive in",
+   "instead": "say it",
+   "also_in": [
+    "taste-skill"
+   ]
+  },
+  {
+   "id": "antislop/template-section-names",
+   "source": "antislop",
+   "category": "copy",
+   "severity": "warn",
+   "check": "copy",
+   "summary": "Do not name sections after essay scaffolding or template labels: Introduction, Overview, Key Takeaways, Final Thoughts, Kind words, numbered feature steps.",
+   "avoid": "Key Takeaways",
+   "instead": "cut it or name what the section holds",
+   "also_in": [
+    "taste-skill"
+   ]
+  },
+  {
+   "id": "anti-slop-frontend/brownfield-match",
+   "source": "anti-slop-frontend",
+   "category": "process",
+   "severity": "advisory",
+   "check": "brief",
+   "summary": "In an existing project read the tokens, fonts, components and motion library first, match them, and only add; never swap font, palette or library without permission.",
+   "avoid": "repainting the palette of a live product",
+   "instead": "use var(--accent) and existing components",
+   "also_in": [
+    "no-slop-ui",
+    "uncodixfy"
+   ],
+   "conflicts_with": [
+    "anti-slop-frontend/motion-not-framer"
+   ]
+  },
+  {
+   "id": "anti-slop-frontend/dependency-receipt",
+   "source": "anti-slop-frontend",
+   "category": "stack",
+   "severity": "advisory",
+   "check": "brief",
+   "summary": "Before writing code verify that every imported library, font, token and asset actually exists in package.json or the design tokens.",
+   "avoid": "import from a package that is not installed",
+   "instead": "install it or swap it",
+   "also_in": [
+    "taste-skill"
+   ]
+  },
+  {
+   "id": "anti-slop-frontend/motion-not-framer",
+   "source": "anti-slop-frontend",
+   "category": "stack",
+   "severity": "advisory",
+   "check": "brief",
+   "summary": "Import animation from motion / motion/react rather than the deprecated framer-motion name.",
+   "conflicts_with": [
+    "anti-slop-frontend/brownfield-match"
+   ]
+  },
+  {
+   "id": "anti-slop-frontend/shadcn-unmodified",
+   "source": "anti-slop-frontend",
+   "category": "stack",
+   "severity": "warn",
+   "check": "brief",
+   "summary": "Do not ship shadcn components pasted unmodified with default colours and tokens; that is shipping the template.",
+   "instead": "retheme tokens, radii and variants",
+   "conflicts_with": [
+    "no-slop-ui/shadcn-default-stack"
+   ]
+  },
+  {
+   "id": "no-slop-ui/shadcn-default-stack",
+   "source": "no-slop-ui",
+   "category": "stack",
+   "severity": "advisory",
+   "check": "brief",
+   "summary": "Start new React UI projects on shadcn/ui with Sonner for toasts, use components as-is and respect the CSS variable system.",
+   "conflicts_with": [
+    "anti-slop-frontend/shadcn-unmodified",
+    "emil-skills/curated-primitives"
+   ]
+  },
+  {
+   "id": "emil-skills/curated-primitives",
+   "source": "emil-skills",
+   "category": "stack",
+   "severity": "advisory",
+   "check": "brief",
+   "summary": "Use accessible primitives (Base UI, Sonner, cmdk, Virtuoso) instead of hand-built div dropdowns or modals; check package.json first.",
+   "avoid": "div dropdown with manual focus handling",
+   "instead": "Base UI",
+   "conflicts_with": [
+    "no-slop-ui/shadcn-default-stack"
+   ]
+  },
+  {
+   "id": "antislop/design-direction-required",
+   "source": "antislop",
+   "category": "process",
+   "severity": "advisory",
+   "check": "brief",
+   "summary": "Load a DESIGN.md or brand direction before building, and write one line of reason for each major decision; no direction means label it a draft.",
+   "also_in": [
+    "awesome-design-md"
+   ]
+  },
+  {
+   "id": "antislop/verify-before-deliver",
+   "source": "antislop",
+   "category": "process",
+   "severity": "advisory",
+   "check": "brief",
+   "summary": "Run it, check the console, click every control, and look at it at 320, 375, 768, 1024 and 1440 before saying done; report measured values only.",
+   "avoid": "claiming a Lighthouse score nobody measured",
+   "instead": "recorded click-through and screenshots",
+   "also_in": [
+    "anti-slop-frontend",
+    "emil-skills",
+    "taste-skill"
+   ]
+  },
+  {
+   "id": "anti-slop-frontend/console-clean",
+   "source": "anti-slop-frontend",
+   "category": "stack",
+   "severity": "warn",
+   "check": "dom",
+   "summary": "The rendered page produces no console errors and no 4xx/5xx for fonts, CSS, scripts or images.",
+   "avoid": "404 on the web font",
+   "instead": "fix the URL or remove the reference",
+   "also_in": [
+    "antislop"
+   ]
+  },
+  {
+   "id": "awesome-design-md/tokens-before-components",
+   "source": "awesome-design-md",
+   "category": "process",
+   "severity": "advisory",
+   "check": "brief",
+   "summary": "Define the design system as written tokens first (colour roles, type scale, spacing, radii, elevation) and build every component from them, not from ad hoc values.",
+   "avoid": "one-off hex values and pixel sizes per component",
+   "instead": "a DESIGN.md with named tokens",
+   "also_in": [
+    "antislop"
+   ]
+  },
+  {
+   "id": "awesome-design-md/document-dos-and-donts",
+   "source": "awesome-design-md",
+   "category": "process",
+   "severity": "advisory",
+   "check": "brief",
+   "summary": "Keep a short do and don't list with the design direction (what the brand never does) so later edits cannot drift back to generic defaults.",
+   "instead": "guardrails written beside the tokens"
+  },
+  {
+   "id": "awesome-design-md/component-state-matrix",
+   "source": "awesome-design-md",
+   "category": "a11y",
+   "severity": "advisory",
+   "check": "brief",
+   "summary": "Specify every component's default, hover, focus, active, disabled and loading looks in the design doc before coding it.",
+   "avoid": "styling only the default state",
+   "instead": "one state table per component",
+   "also_in": [
+    "anti-slop-frontend"
+   ]
+  }
+ ],
+ "design_dials": {
+  "fonts_overused": [
+   "Inter",
+   "Roboto",
+   "Open Sans",
+   "Lato",
+   "Montserrat",
+   "Poppins",
+   "Space Grotesk",
+   "Plus Jakarta Sans",
+   "Arial",
+   "Segoe UI",
+   "Trebuchet MS",
+   "system-ui",
+   "Geist",
+   "Geist Mono",
+   "JetBrains Mono",
+   "Fira Code",
+   "DM Sans",
+   "Outfit"
+  ],
+  "fonts_distinctive_pairs": [
+   [
+    "Instrument Serif",
+    "Instrument Sans"
+   ],
+   [
+    "Fraunces",
+    "Figtree"
+   ],
+   [
+    "Newsreader",
+    "Hanken Grotesk"
+   ],
+   [
+    "Source Serif 4",
+    "Libre Franklin"
+   ],
+   [
+    "EB Garamond",
+    "Jost"
+   ],
+   [
+    "Literata",
+    "Figtree"
+   ],
+   [
+    "Lora",
+    "Nunito Sans"
+   ],
+   [
+    "Besley",
+    "Albert Sans"
+   ],
+   [
+    "Vollkorn",
+    "Work Sans"
+   ],
+   [
+    "Zilla Slab",
+    "Rethink Sans"
+   ],
+   [
+    "Bricolage Grotesque",
+    "Figtree"
+   ],
+   [
+    "Funnel Display",
+    "Funnel Sans"
+   ],
+   [
+    "Sora",
+    "Figtree"
+   ],
+   [
+    "Anybody",
+    "Onest"
+   ],
+   [
+    "Red Hat Display",
+    "Red Hat Text"
+   ],
+   [
+    "Bodoni Moda",
+    "Jost"
+   ],
+   [
+    "Crimson Pro",
+    "Atkinson Hyperlegible"
+   ],
+   [
+    "Libre Bodoni",
+    "Public Sans"
+   ]
+  ],
+  "palettes_overused": [
+   "purple-to-pink gradient",
+   "blue-to-purple gradient",
+   "blue-to-cyan gradient",
+   "slate-900 background with blue-500 accent",
+   "blue-black with cyan accent as premium dark",
+   "purple and black neon",
+   "pastel blocks with radial orbs",
+   "rainbow gradient",
+   "mesh-gradient blobs on dark",
+   "indigo or violet-500 Tailwind default accent"
+  ],
+  "layout_archetypes": [
+   "full-bleed photograph with the words in a solid box on the calm side of the frame",
+   "editorial oversized type with small inline picture pills between words",
+   "product stage: one object centred, headline split into a heading and a lead on either side",
+   "UI collage of overlapping screens cropped by the frame edge",
+   "oversized headline with one live or highlighted word and a facts row beneath",
+   "cinema frame: poster image with a solid words box at lower left",
+   "quiet statement over a flat ground with four facts under a hairline",
+   "triptych: narrow headline column, central collage, button on the far side",
+   "centred headline above one large app window that is the proof",
+   "place hero: photograph directly under the header, words below it",
+   "pinned or horizontal-scroll chapters that replace the single hero",
+   "search-first or input-first hero where the tool itself is the first screen"
+  ],
+  "copy_banned_phrases": [
+   "delve",
+   "tapestry",
+   "testament to",
+   "realm",
+   "embark",
+   "seamless",
+   "seamlessly",
+   "effortless",
+   "effortlessly",
+   "cutting-edge",
+   "revolutionary",
+   "game-changer",
+   "game-changing",
+   "unlock",
+   "unlock the power of",
+   "elevate",
+   "empower",
+   "supercharge",
+   "leverage",
+   "robust",
+   "powerful",
+   "streamline",
+   "next-level",
+   "world-class",
+   "best-in-class",
+   "In today's fast-paced world",
+   "In today's digital landscape",
+   "Look no further",
+   "Say goodbye to",
+   "The future of",
+   "one-stop shop",
+   "at your fingertips",
+   "take it to the next level",
+   "Imagine a world where",
+   "Picture this",
+   "Let that sink in",
+   "Read that again",
+   "Let's dive in",
+   "Here's the thing",
+   "Real talk",
+   "But that's not all",
+   "And it gets better",
+   "At the end of the day",
+   "In summary",
+   "All in all",
+   "The future looks bright",
+   "Whether you're",
+   "Sound familiar",
+   "We've all been there",
+   "You might be wondering",
+   "It's important to note",
+   "Great question",
+   "I hope this helps",
+   "As of my last update",
+   "Learn more",
+   "Get started",
+   "Click here",
+   "Read more",
+   "Discover",
+   "Explore",
+   "a myriad of",
+   "a plethora of",
+   "countless",
+   "journey",
+   "ecosystem",
+   "landscape",
+   "Key Takeaways",
+   "Final Thoughts"
+  ],
+  "copy_banned_patterns": [
+   "em dash or spaced double hyphen used as a break",
+   "it's not just X, it's Y / not X but Y more than twice a page",
+   "'The result?' / 'The kicker:' / question answered in the next sentence",
+   "trailing -ing clause of praise after a fact (', ensuring ...', ', highlighting ...')",
+   "serves as / stands as / functions as / boasts instead of is / has",
+   "heading of two noun fragments or a number pair ('Four projects, four problems')",
+   "colon-reveal heading ('The Silent Killer: Slow Builds')",
+   "two or more exclamation marks, or any in body copy",
+   "emoji used as bullet or icon",
+   "three or more consecutive sentences opening with the same word",
+   "'Whether you're A or B' audience sweep",
+   "unsourced figure: N+ users, 99.9% uptime, 3x faster, 98% satisfied",
+   "default-cast person or company names (Sarah Chen, Priya Raman, Acme, Northwind, Nimbus)",
+   "button label that is a bare generic verb (Submit, Learn more, Get started)",
+   "lorem ipsum, [Company Name], {{token}} or TODO on the page",
+   "chatbot residue: 'Certainly!', 'Great question!', stray ## or ** markdown",
+   "rule-of-three adjective or noun lists used for rhythm",
+   "footer sign-off with a pun or build note"
+  ]
+ }
+}

@@ -1,0 +1,226 @@
+﻿"use client";
+
+import { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
+import { Check, Copy, FileCode, MagnifyingGlass } from "@phosphor-icons/react";
+import { getReport, listReports } from "@/lib/api";
+import type { Report, Verdict } from "@/lib/types";
+import { EvidenceChecklist, VerdictBadge, VerdictStamp } from "@/components/verdict";
+
+const ORDER: Record<Verdict, number> = {
+  CONFIRMED: 0,
+  HALLUCINATED: 1,
+  UNCONFIRMED: 2,
+  DUPLICATE: 3,
+  CANNOT_REPRODUCE: 2,
+};
+
+const FILTERS: (Verdict | "ALL")[] = ["ALL", "CONFIRMED", "HALLUCINATED", "UNCONFIRMED", "DUPLICATE"];
+
+/** ISO timestamp -> "2026-12-03 20:16 UTC"; unparseable input passes through. */
+function formatSigned(iso: string): string {
+  const d = new Date(iso);
+  return Number.isNaN(d.getTime()) ? iso : `${d.toISOString().slice(0, 16).replace("T", " ")} UTC`;
+}
+
+export default function Dashboard() {
+  const [reports, setReports] = useState<Report[]>([]);
+  const [source, setSource] = useState<"live" | "seeded">("seeded");
+  const [filter, setFilter] = useState<Verdict | "ALL">("ALL");
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [detail, setDetail] = useState<Report | null>(null);
+  const [copied, setCopied] = useState(false);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    listReports().then((r) => {
+      setReports(r.data);
+      setSource(r.source);
+      setLoading(false);
+      if (r.data.length > 0) setSelectedId(r.data[0].id);
+    });
+  }, []);
+
+  useEffect(() => {
+    if (!selectedId) return;
+    getReport(selectedId).then((r) => setDetail(r.data));
+  }, [selectedId]);
+
+  const visible = useMemo(
+    () =>
+      [...reports]
+        .filter((r) => filter === "ALL" || r.verdict === filter)
+        .sort((a, b) => ORDER[a.verdict] - ORDER[b.verdict] || a.id.localeCompare(b.id)),
+    [reports, filter]
+  );
+
+  const counts = useMemo(() => {
+    const c: Record<string, number> = { ALL: reports.length };
+    for (const r of reports) c[r.verdict] = (c[r.verdict] ?? 0) + 1;
+    return c;
+  }, [reports]);
+
+  const copyComment = async () => {
+    if (!detail) return;
+    const md = `## SlopGate verdict: ${detail.verdict}\n\n${detail.explanation}\n\n**Evidence**\n${detail.evidence.checks.map((c) => `- ${c.passed ? "âœ“" : "âœ—"} ${c.label} â€” ${c.detail}`).join("\n")}\n\n**Receipt:** \`${detail.receipt.reportHash}\` Â· signature \`${detail.receipt.signature.slice(0, 24)}â€¦\` Â· chain \`${detail.receipt.chainHash}\`\n\nVerify offline: \`slopgate verify ${detail.receipt.reportHash}\``;
+    await navigator.clipboard.writeText(md);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
+
+  return (
+    <div className="mx-auto max-w-7xl px-5 py-10 sm:px-8">
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted">
+            Inbox queue Â· sorted by verdict
+          </p>
+          <h1 className="mt-3 font-display text-4xl font-semibold tracking-tight sm:text-5xl">
+            The queue
+          </h1>
+          <p className="mt-2 max-w-xl text-[15px] leading-relaxed text-muted">
+            Every report that came in, with its verdict, its evidence and its receipt.
+            Confirmed first â€” those need a fix. Duplicates stay visible, linked to the
+            original, never deleted.
+          </p>
+        </div>
+        <span className="rounded-full border border-line bg-white/60 px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
+          {source === "live" ? "â— live backend" : "â—‹ seeded demo data"}
+        </span>
+      </div>
+
+      <div className="mt-8 flex flex-wrap gap-2" role="group" aria-label="Filter by verdict">
+        {FILTERS.map((f) => (
+          <button
+            key={f}
+            onClick={() => setFilter(f)}
+            className={`rounded-full border px-3.5 py-1.5 text-[13px] font-medium transition-all active:scale-[0.97] ${
+              filter === f ? "border-ink bg-ink text-paper" : "border-line bg-white/60 hover:border-ink"
+            }`}
+          >
+            {f === "ALL" ? "All" : f.charAt(0) + f.slice(1).toLowerCase()} Â· {counts[f] ?? 0}
+          </button>
+        ))}
+      </div>
+
+      {loading ? (
+        <p className="mt-10 font-mono text-[13px] text-muted">Loading queueâ€¦</p>
+      ) : reports.length === 0 ? (
+        <div className="mt-6 rounded-2xl border border-line bg-white/60 p-6">
+          <p className="text-[15px] font-medium">The queue is empty â€” the live backend is not connected.</p>
+          <p className="mt-2 max-w-xl text-[14px] leading-relaxed text-muted">
+            Reports only enter this queue from the live broker. Nothing here is invented:
+            the seeded demo fixtures are not a queue. Run a preset in the live demo to see
+            a static walkthrough, or connect the backend (docs/DEPLOY.md) to fill the queue
+            with real verdicts.
+          </p>
+        </div>
+      ) : (
+        <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
+          {/* queue */}
+          <div className="border-t border-ink">
+            {visible.map((r) => (
+              <button
+                key={r.id}
+                onClick={() => setSelectedId(r.id)}
+                className={`block w-full border-b border-line px-5 py-4 text-left transition-colors last:border-0 hover:bg-white ${
+                  selectedId === r.id ? "bg-white shadow-[inset_3px_0_0_var(--color-gate)]" : ""
+                }`}
+              >
+                <span className="flex items-center justify-between gap-3">
+                  <span className="min-w-0 truncate font-mono text-[11px] text-muted" title={`${r.repo}@${r.commit}`}>
+                    {r.id} Â· {r.repo.split("/").pop()}@{r.commit.slice(0, 8)}
+                  </span>
+                  <VerdictBadge verdict={r.verdict} size="sm" />
+                </span>
+                <span className="mt-1.5 block text-[15px] font-medium leading-snug">{r.title}</span>
+                <span className="mt-1 block font-mono text-[11px] text-muted">
+                  {r.severity} Â· {new Date(r.submittedAt).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}
+                </span>
+              </button>
+            ))}
+            {visible.length === 0 && (
+              <p className="px-5 py-8 text-[14px] text-muted">No reports with this verdict.</p>
+            )}
+          </div>
+
+          {/* detail */}
+          <div className="rounded-2xl bg-ink p-6 text-paper">
+            {!detail ? (
+              <p className="text-paper/70">Select a report from the queue.</p>
+            ) : (
+              <>
+                <div className="flex flex-wrap items-start justify-between gap-4">
+                  <div>
+                    <p className="break-all font-mono text-[11px] text-paper/70">
+                      {detail.id} Â· {detail.repo}@{detail.commit}
+                    </p>
+                    <h2 className="mt-2 max-w-lg font-display text-2xl font-semibold leading-tight">
+                      {detail.title}
+                    </h2>
+                  </div>
+                  <VerdictStamp verdict={detail.verdict} className="!text-lg" />
+                </div>
+
+                <p className="mt-4 text-[15px] leading-relaxed text-paper/80 [overflow-wrap:anywhere]">{detail.explanation}</p>
+
+                <div className="mt-5 rounded-xl bg-paper/5 p-4">
+                  <EvidenceChecklist checks={detail.evidence.checks} compact />
+                </div>
+
+                {detail.evidence.stdout && (
+                  <pre className="codeblock thin-scroll mt-4 max-h-32 overflow-auto rounded-xl bg-black/40 p-4 text-[12px] text-paper/70">
+                    {detail.evidence.stdout}
+                  </pre>
+                )}
+
+                {detail.fix && (
+                  <div className="mt-4 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-4">
+                    <p className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-emerald-300">
+                      <FileCode className="h-3.5 w-3.5" /> Fix drafted â€” {detail.fix.file}
+                    </p>
+                    <pre className="codeblock thin-scroll mt-3 overflow-auto whitespace-pre-wrap text-[12px] text-paper/80">
+                      {detail.fix.diff}
+                    </pre>
+                    <p className="mt-2 font-mono text-[11px] text-paper/70">
+                      {detail.fix.testCommand} â€” {detail.fix.testResult}
+                    </p>
+                  </div>
+                )}
+
+                <div className="rule-dark mt-5 pt-4">
+                  <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-paper/70">
+                    Receipt â€” Ed25519-signed, hash-chained
+                  </p>
+                  <dl className="mt-2 space-y-1 font-mono text-[12px] text-paper/75">
+                    <div className="flex gap-2"><dt className="w-24 shrink-0 text-paper/70">report</dt><dd className="min-w-0 break-all">{detail.receipt.reportHash}</dd></div>
+                    <div className="flex gap-2"><dt className="w-24 shrink-0 text-paper/70">signature</dt><dd className="min-w-0 break-all">{detail.receipt.signature}</dd></div>
+                    <div className="flex gap-2"><dt className="w-24 shrink-0 text-paper/70">chain</dt><dd className="min-w-0 break-all">{detail.receipt.chainHash}</dd></div>
+                    <div className="flex gap-2"><dt className="w-24 shrink-0 text-paper/70">signed</dt><dd>{formatSigned(detail.receipt.signedAt)}</dd></div>
+                  </dl>
+                  <p className="mt-3 flex items-start gap-2 text-[13px] text-paper/70">
+                    <MagnifyingGlass className="mt-0.5 h-4 w-4 shrink-0" />
+                    Verify offline: <code className="rounded bg-paper/10 px-1.5 py-0.5 font-mono text-[12px]">slopgate verify {detail.receipt.reportHash.slice(0, 12)}â€¦</code>
+                  </p>
+                </div>
+
+                <div className="mt-5 flex flex-wrap gap-3">
+                  <button
+                    onClick={copyComment}
+                    className="inline-flex items-center gap-2 rounded-full bg-paper px-4 py-2 text-[13px] font-medium text-ink transition-all hover:bg-white active:scale-[0.97]"
+                  >
+                    {copied ? <Check weight="bold" className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
+                    {copied ? "Copied" : "Export as GitHub comment"}
+                  </button>
+                  <Link href="/#demo" className="inline-flex items-center gap-2 rounded-full border border-paper/30 px-4 py-2 text-[13px] font-medium transition-all hover:bg-paper hover:text-ink active:scale-[0.97]">
+                    Run a new report
+                  </Link>
+                </div>
+              </>
+            )}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

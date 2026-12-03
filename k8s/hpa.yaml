@@ -1,0 +1,63 @@
+# HorizontalPodAutoscalers.
+#
+# Requires metrics-server in the cluster (kind/minikube ship it or install
+# it with one command — see k8s/README.md). Without metrics-server the HPAs
+# sit at Unknown and never scale; the Deployments still run at their base
+# replica counts.
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: broker
+  namespace: slopgate
+  labels:
+    app.kubernetes.io/name: slopgate
+    app.kubernetes.io/component: broker
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: broker
+  minReplicas: 2
+  maxReplicas: 10
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: 70
+    - type: Resource
+      resource:
+        name: memory
+        target:
+          type: Utilization
+          averageUtilization: 80
+  behavior:
+    scaleDown:
+      stabilizationWindowSeconds: 300 # don't flapping-scale down after a spike
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: dashboard
+  namespace: slopgate
+  labels:
+    app.kubernetes.io/name: slopgate
+    app.kubernetes.io/component: dashboard
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: dashboard
+  minReplicas: 2
+  maxReplicas: 6
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: 70
+  behavior:
+    scaleDown:
+      stabilizationWindowSeconds: 300

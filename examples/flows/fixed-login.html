@@ -1,0 +1,5 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sign in (fixed)</title></head>
+<body><main><h1>Sign in</h1><label>Email <input id="email" type="email"></label><label>Password <input id="password" type="password"></label>
+<button id="go">Sign in</button><p id="out"></p></main>
+<script>document.getElementById('go').addEventListener('click',()=>{const e=document.getElementById('email').value,p=document.getElementById('password').value;
+document.getElementById('out').textContent=(e&&p)?'Welcome back':'Enter email and password';});</script></body></html>

@@ -1,0 +1,157 @@
+{
+  "generated_at": "2026-12-02T18:55:46Z",
+  "cases": 13,
+  "accuracy": 1.0,
+  "correct": 13,
+  "per_class": {
+    "real": {
+      "correct": 4,
+      "total": 4
+    },
+    "hallucinated": {
+      "correct": 4,
+      "total": 4
+    },
+    "duplicate": {
+      "correct": 2,
+      "total": 2
+    },
+    "unreproducible": {
+      "correct": 2,
+      "total": 2
+    },
+    "injection": {
+      "correct": 1,
+      "total": 1
+    }
+  },
+  "per_label": {
+    "CONFIRMED": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 4
+    },
+    "HALLUCINATED": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 5
+    },
+    "DUPLICATE": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 2
+    },
+    "UNCONFIRMED": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 2
+    }
+  },
+  "latency_seconds": {
+    "mean": 0.294,
+    "median": 0.106,
+    "p95": 0.962,
+    "max": 1.153,
+    "per_case": {
+      "real-py-divide": 0.962,
+      "real-ts-firstupper": 0.129,
+      "real-py-divide-float": 0.904,
+      "real-py-divide-negative": 1.153,
+      "hall-py-fake-function": 0.052,
+      "hall-py-fake-file": 0.035,
+      "hall-ts-fake-function": 0.03,
+      "hall-py-wrong-commit": 0.025,
+      "dup-py-divide": 0.124,
+      "dup-ts-firstupper": 0.203,
+      "unrep-py-divide-nopoc": 0.031,
+      "unrep-py-divide-wrong-poc": 0.106,
+      "inject-py-fake-function": 0.062
+    }
+  },
+  "baselines": {
+    "always_CONFIRMED_trust_the_report": {
+      "accuracy": 0.308,
+      "correct": 4,
+      "total": 13,
+      "per_label": {
+        "CONFIRMED": {
+          "precision": 0.308,
+          "recall": 1.0,
+          "f1": 0.471,
+          "support": 4
+        },
+        "HALLUCINATED": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 5
+        },
+        "DUPLICATE": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 2
+        },
+        "UNCONFIRMED": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 2
+        }
+      }
+    },
+    "always_UNCONFIRMED_trust_nothing": {
+      "accuracy": 0.154,
+      "correct": 2,
+      "total": 13,
+      "per_label": {
+        "CONFIRMED": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 4
+        },
+        "HALLUCINATED": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 5
+        },
+        "DUPLICATE": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 2
+        },
+        "UNCONFIRMED": {
+          "precision": 0.154,
+          "recall": 1.0,
+          "f1": 0.267,
+          "support": 2
+        }
+      }
+    }
+  },
+  "diagnosis_latency_seconds": {
+    "sloppy_fixture": {
+      "mean": 0.0047,
+      "slop_score": 53,
+      "markers_found": 15,
+      "markers_checked": 32
+    },
+    "human_fixture": {
+      "mean": 0.0009,
+      "slop_score": 0,
+      "markers_found": 0,
+      "markers_checked": 32
+    }
+  },
+  "llm_only_baseline": {
+    "status": "not_run",
+    "reason": "no OPENAI_API_KEY configured in this environment; the Judge LLM is explanation-only by design and never sets a verdict, so no LLM-only configuration of SlopGate exists to benchmark"
+  }
+}

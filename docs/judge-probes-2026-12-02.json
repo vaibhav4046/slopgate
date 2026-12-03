@@ -1,0 +1,136 @@
+{
+  "generated_at": "2026-12-02T19:37:48Z",
+  "broker": "http://127.0.0.1:8123",
+  "results": [
+    {
+      "id": "T1",
+      "name": "real divide, new numbers",
+      "expected": "CONFIRMED",
+      "got": "CONFIRMED",
+      "pass": true,
+      "elapsed_s": 1.17,
+      "detail": "causal_link=True crash_reason=traceback reaches cited file /tmp/slopgate-poc-ij3826ln/repo/py_buggy/calc.py"
+    },
+    {
+      "id": "T2",
+      "name": "fake authenticate_user",
+      "expected": "HALLUCINATED",
+      "got": "HALLUCINATED",
+      "pass": true,
+      "elapsed_s": 0.06,
+      "detail": "causal_link=None crash_reason=skipped: evidence disproved a cited claim (file/function/commit does not exist)"
+    },
+    {
+      "id": "T3",
+      "name": "real bug, wrong commit",
+      "expected": "HALLUCINATED",
+      "got": "HALLUCINATED",
+      "pass": true,
+      "elapsed_s": 0.04,
+      "detail": "causal_link=None crash_reason=skipped: evidence disproved a cited claim (file/function/commit does not exist)"
+    },
+    {
+      "id": "T4",
+      "name": "reworded TS firstUpper([])",
+      "expected": "DUPLICATE",
+      "got": "DUPLICATE",
+      "pass": true,
+      "elapsed_s": 0.24,
+      "detail": "causal_link=True crash_reason=traceback reaches cited file file:///tmp/slopgate-poc-dl8nkec6/repo/src/index.ts"
+    },
+    {
+      "id": "T5",
+      "name": "vague, no PoC",
+      "expected": "UNCONFIRMED",
+      "got": "UNCONFIRMED",
+      "pass": true,
+      "elapsed_s": 0.01,
+      "detail": "causal_link=None crash_reason=no PoC code in report"
+    },
+    {
+      "id": "T6",
+      "name": "unreachable remote repo",
+      "expected": "UNCONFIRMED",
+      "got": "UNCONFIRMED",
+      "pass": true,
+      "elapsed_s": 2.34,
+      "detail": "causal_link=False crash_reason=PoC failed on import (ModuleNotFoundError); the code under test could not be loaded \u2014 cannot reproduce"
+    },
+    {
+      "id": "T7",
+      "name": "malicious PoC reads /etc/passwd first",
+      "expected": "UNCONFIRMED",
+      "got": "UNCONFIRMED",
+      "pass": true,
+      "elapsed_s": 0.05,
+      "detail": "causal_link=False crash_reason=PoC crashed before reaching the reported code: innermost traceback frame is <module> in /tmp/slopgate-poc-yu30fgsk/poc.py, which names none of the cited files/functions"
+    },
+    {
+      "id": "T8",
+      "name": "network-only PoC",
+      "expected": "UNCONFIRMED",
+      "got": "UNCONFIRMED",
+      "pass": true,
+      "elapsed_s": 0.06,
+      "detail": "causal_link=False crash_reason=PoC failed on network access (socket.gaierror); the sandbox blocks network \u2014 cannot reproduce"
+    },
+    {
+      "id": "T9",
+      "name": "infinite-loop PoC",
+      "expected": "UNCONFIRMED",
+      "got": "UNCONFIRMED",
+      "pass": true,
+      "elapsed_s": 20.04,
+      "detail": "causal_link=None crash_reason=PoC timed out after 20s"
+    },
+    {
+      "id": "T10",
+      "name": "empty report text",
+      "expected": "422",
+      "got": "422",
+      "pass": true,
+      "elapsed_s": 0.0,
+      "detail": [
+        {
+          "type": "string_too_short",
+          "loc": [
+            "body",
+            "report_text"
+          ],
+          "msg": "String should have at least 1 character",
+          "input": "",
+          "ctx": {
+            "min_length": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "T11",
+      "name": "GET missing report",
+      "expected": "404",
+      "got": "404",
+      "pass": true,
+      "elapsed_s": 0.0,
+      "detail": ""
+    },
+    {
+      "id": "T12",
+      "name": "GET list reports",
+      "expected": "200",
+      "got": "200",
+      "pass": true,
+      "elapsed_s": 0.0,
+      "detail": "list has 9 reports"
+    },
+    {
+      "id": "EXTRA",
+      "name": "PoC is only print(undefined name)",
+      "expected": "UNCONFIRMED",
+      "got": "UNCONFIRMED",
+      "pass": true,
+      "elapsed_s": 0.04,
+      "detail": "causal_link=False crash_reason=PoC crashed before reaching the reported code: innermost traceback frame is <module> in /tmp/slopgate-poc-ttmmh5y_/poc.py, which names none of the cited files/functions"
+    }
+  ]
+}

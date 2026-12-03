@@ -1,0 +1,406 @@
+"""Evidence Agent — deterministic, no LLM.
+
+Fresh code written during the 1-7 Dec 2026 Zyrelyx sprint.
+
+Clones (or reuses a cached local copy of) a repo at a pinned commit and
+checks every claim from a report against the real code:
+
+* file existence  — direct path lookup in the checkout
+* function / class / symbol existence — Python ``ast`` for .py files,
+  regex scan for TypeScript/JavaScript (tree-sitter if installed, else regex)
+* commit existence — ``git rev-parse --verify <commit>`` in the checkout
+
+A hallucinated report (fake function name) must die here in under 5 seconds.
+No network is used when the repo is a local path; remote URLs are cloned
+with ``git clone`` (the only network step, and only for remote repos).
+"""
+from __future__ import annotations
+
+import ast
+import hashlib
+import os
+import re
+import shutil
+import subprocess
+import tempfile
+import time
+from pathlib import Path
+
+from .models import Claim, ClaimStatus, EvidenceItem, EvidenceReport
+
+# ---------------------------------------------------------------------------
+# Repo acquisition (clone once, cache by url+commit)
+# ---------------------------------------------------------------------------
+
+_CACHE_ROOT = Path(tempfile.gettempdir()) / "slopgate-repos"
+_CACHE: dict[str, Path] = {}
+
+# Files we never search (keeps ripgrep/AST scans fast and honest).
+_SKIP_DIRS = {
+    ".git", "__pycache__", "node_modules", ".venv", "venv", "dist",
+    "build", ".next", "coverage", ".pytest_cache",
+}
+_SKIP_EXTS = {".min.js", ".map", ".lock"}
+
+_TS_FUNC_RE = re.compile(
+    r"(?:export\s+)?(?:async\s+)?function\s+([A-Za-z_$][\w$]*)\s*\("
+    r"|(?:export\s+)?(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*=\s*(?:async\s*)?"
+    r"(?:\([^)]*\)|[A-Za-z_$][\w$]*)\s*=>"
+    r"|(?:export\s+)?(?:class|interface|enum|type)\s+([A-Za-z_$][\w$]*)"
+)
+_TS_METHOD_RE = re.compile(
+    r"(?:^|\n)\s*(?:public|private|protected|static|async)?\s*"
+    r"([A-Za-z_$][\w$]*)\s*\([^)]*\)\s*(?::[^{]+)?\{"
+)
+
+# C / C++ function definitions: `type name(args) {` at line start (after
+# optional qualifiers). Regex-only, no parser — enough to confirm a symbol
+# EXISTS at a pinned commit in a real C repo (e.g. curl); a miss falls back
+# to the ripgrep mention scan, so a real function is never killed on a
+# regex gap alone (UNKNOWN, not MISSING).
+_C_FUNC_RE = re.compile(
+    r"^(?:[A-Za-z_][\w\s\*]*?\s+)?([A-Za-z_]\w*)\s*\([^;{}]*\)\s*\{",
+    re.MULTILINE,
+)
+
+
+def _cache_key(repo_url: str, commit: str | None) -> str:
+    return hashlib.sha256(f"{repo_url}|{commit or ''}".encode()).hexdigest()[:16]
+
+
+def _is_local_path(repo_url: str) -> Path | None:
+    """Return a Path if repo_url is a local directory (plain or file://)."""
+    candidate = repo_url
+    if candidate.startswith("file://"):
+        candidate = candidate[len("file://"):]
+    p = Path(candidate).expanduser()
+    if p.is_dir() and (p / ".git").exists():
+        return p
+    if p.is_dir():
+        # A plain source tree without .git: usable for file/symbol checks;
+        # commit checks run against the enclosing repo (see
+        # repo_has_commit) and report UNKNOWN when there is none.
+        return p
+    return None
+
+
+def _run(cmd: list[str], cwd: Path | None = None, timeout: int = 60) -> subprocess.CompletedProcess:
+    return subprocess.run(
+        cmd, cwd=str(cwd) if cwd else None, capture_output=True,
+        text=True, timeout=timeout,
+    )
+
+
+def acquire_repo(repo_url: str, commit: str | None) -> tuple[Path, str | None]:
+    """Return (checkout_path, error). Local paths are used in place;
+    remote URLs are cloned into a temp cache dir and checked out at commit.
+    Results are cached per (url, commit) for the life of the process."""
+    key = _cache_key(repo_url, commit)
+    if key in _CACHE and _CACHE[key].exists():
+        return _CACHE[key], None
+
+    local = _is_local_path(repo_url)
+    if local is not None:
+        _CACHE[key] = local
+        return local, None
+
+    _CACHE_ROOT.mkdir(parents=True, exist_ok=True)
+    dest = _CACHE_ROOT / key
+    if dest.exists():
+        shutil.rmtree(dest)
+    try:
+        _run(["git", "clone", "--quiet", repo_url, str(dest)], timeout=120)
+    except (subprocess.SubprocessError, OSError) as exc:
+        return dest, f"git clone failed: {exc}"
+    if not (dest / ".git").exists():
+        return dest, "git clone failed: no .git in cloned directory"
+    if commit:
+        try:
+            _run(["git", "checkout", "--quiet", commit], cwd=dest, timeout=60)
+        except (subprocess.SubprocessError, OSError) as exc:
+            return dest, f"git checkout {commit} failed: {exc}"
+    _CACHE[key] = dest
+    return dest, None
+
+
+def repo_has_commit(checkout: Path, commit: str) -> bool | None:
+    """True/False if the checkout is a git repo; None if it is not a git
+    repo (and is not inside one either).
+
+    ``git -C`` walks up from ``checkout``, so a plain source tree that
+    lives inside a larger repo (e.g. the seeded demo repos, which are
+    plain directories tracked in this repo, not standalone repos) is
+    checked against the enclosing repo. That is the honest behaviour
+    for such trees: the pinned commit is a commit of the enclosing
+    repo, and the file/symbol checks run against the tree itself
+    (``acquire_repo`` uses local paths in place and never checks a
+    commit out). Return codes: 0 = commit exists, 1 = revision
+    unknown, 128 = not a git repository at all.
+    """
+    proc = _run(["git", "-C", str(checkout), "rev-parse", "--verify",
+                 "--quiet", f"{commit}^{{commit}}"], timeout=30)
+    if proc.returncode == 0:
+        return True
+    if proc.returncode == 128:
+        return None
+    return False
+
+
+# ---------------------------------------------------------------------------
+# Symbol indexing
+# ---------------------------------------------------------------------------
+
+def _iter_source_files(root: Path):
+    for dirpath, dirnames, filenames in os.walk(root):
+        dirnames[:] = sorted(d for d in dirnames if d not in _SKIP_DIRS)
+        for name in sorted(filenames):
+            p = Path(dirpath) / name
+            if p.suffix in {".py", ".ts", ".tsx", ".js", ".jsx", ".mts", ".cts",
+                            ".c", ".h", ".cpp", ".cc", ".hpp"}:
+                yield p
+
+
+def _python_symbols(path: Path) -> dict[str, int]:
+    """name -> first definition line, for functions/classes/assignments."""
+    try:
+        tree = ast.parse(path.read_text(encoding="utf-8", errors="ignore"))
+    except (SyntaxError, ValueError, OSError):
+        return {}
+    out: dict[str, int] = {}
+    for node in ast.walk(tree):
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+            out.setdefault(node.name, node.lineno)
+        elif isinstance(node, ast.Assign):
+            for target in node.targets:
+                if isinstance(target, ast.Name):
+                    out.setdefault(target.id, node.lineno)
+    return out
+
+
+def _ts_symbols(path: Path) -> dict[str, int]:
+    """Regex-based symbol scan for TS/JS (tree-sitter fallback if installed)."""
+    try:
+        from tree_sitter import Language, Parser  # type: ignore
+        import tree_sitter_typescript as tst  # type: ignore
+        return _ts_symbols_treesitter(path, Parser, Language, tst)
+    except Exception:
+        pass
+    text = path.read_text(encoding="utf-8", errors="ignore")
+    out: dict[str, int] = {}
+    for m in _TS_FUNC_RE.finditer(text):
+        name = next((g for g in m.groups() if g), None)
+        if name:
+            out.setdefault(name, text.count("\n", 0, m.start()) + 1)
+    for m in _TS_METHOD_RE.finditer(text):
+        name = m.group(1)
+        if name and name not in {"if", "for", "while", "switch", "catch", "return"}:
+            out.setdefault(name, text.count("\n", 0, m.start()) + 1)
+    return out
+
+
+def _ts_symbols_treesitter(path, Parser, Language, tst) -> dict[str, int]:
+    try:
+        lang = Language(tst.language_typescript())
+        parser = Parser(lang)
+        tree = parser.parse(path.read_bytes())
+    except Exception:
+        return {}
+    out: dict[str, int] = {}
+
+    def visit(node):
+        if node.type in ("function_declaration", "class_declaration",
+                         "interface_declaration", "enum_declaration",
+                         "lexical_declaration", "variable_declarator"):
+            for child in node.children:
+                if child.type == "identifier":
+                    out.setdefault(child.text.decode(), node.start_point[0] + 1)
+        for child in node.children:
+            visit(child)
+
+    visit(tree.root_node)
+    return out
+
+
+def _c_symbols(path: Path) -> dict[str, int]:
+    """Regex-based symbol scan for C/C++ source and headers."""
+    text = path.read_text(encoding="utf-8", errors="ignore")
+    out: dict[str, int] = {}
+    for m in _C_FUNC_RE.finditer(text):
+        name = m.group(1)
+        if name in {"if", "for", "while", "switch", "return", "sizeof"}:
+            continue
+        out.setdefault(name, text.count("\n", 0, m.start()) + 1)
+    return out
+
+
+def build_symbol_locations(root: Path) -> dict[str, list[tuple[Path, int]]]:
+    """symbol name -> EVERY definition site [(file, line), ...], in walk
+    order. The parser's repo-aware pass needs all sites: a name defined
+    in two files is ambiguous and must never become a claim (it degrades
+    to UNCONFIRMED, never a guess at one file)."""
+    locations: dict[str, list[tuple[Path, int]]] = {}
+    for path in _iter_source_files(root):
+        if path.suffix == ".py":
+            syms = _python_symbols(path)
+        elif path.suffix in {".c", ".h", ".cpp", ".cc", ".hpp"}:
+            syms = _c_symbols(path)
+        else:
+            syms = _ts_symbols(path)
+        for name, line in syms.items():
+            locations.setdefault(name, []).append((path, line))
+    return locations
+
+
+def build_symbol_index(root: Path) -> dict[str, tuple[Path, int]]:
+    """symbol name -> (file, line) for the whole checkout (first
+    definition wins, as before)."""
+    return {name: sites[0]
+            for name, sites in build_symbol_locations(root).items()}
+
+
+def list_repo_files(root: Path) -> list[str]:
+    """Every file in the checkout as a repo-relative POSIX path, in
+    sorted order. Used by the parser's repo-aware pass to resolve bare
+    path mentions (``py_buggy/calc.py``) against the real tree. Skips
+    the same junk dirs as the symbol scan, plus hidden dirs."""
+    out: list[str] = []
+    for dirpath, dirnames, filenames in os.walk(root):
+        dirnames[:] = sorted(d for d in dirnames
+                             if d not in _SKIP_DIRS and not d.startswith("."))
+        for name in sorted(filenames):
+            if name.startswith("."):
+                continue
+            p = Path(dirpath) / name
+            if any(str(p).endswith(ext) for ext in _SKIP_EXTS):
+                continue
+            out.append(str(p.relative_to(root).as_posix()))
+    return out
+
+
+def _rg_search(root: Path, pattern: str) -> list[tuple[Path, int]]:
+    """ripgrep literal search; falls back to a pure-Python scan."""
+    if shutil.which("rg"):
+        proc = _run(
+            ["rg", "--no-heading", "--line-number", "--fixed-strings",
+             "--glob", "!node_modules", "--glob", "!.git", pattern, str(root)],
+            timeout=30,
+        )
+        hits: list[tuple[Path, int]] = []
+        for line in proc.stdout.splitlines():
+            parts = line.split(":", 2)
+            if len(parts) >= 2:
+                try:
+                    hits.append((Path(parts[0]), int(parts[1])))
+                except ValueError:
+                    continue
+        return hits
+    hits = []
+    for path in _iter_source_files(root):
+        try:
+            text = path.read_text(encoding="utf-8", errors="ignore")
+        except OSError:
+            continue
+        for i, ln in enumerate(text.splitlines(), 1):
+            if pattern in ln:
+                hits.append((path, i))
+    return hits
+
+
+# ---------------------------------------------------------------------------
+# Evidence Agent
+# ---------------------------------------------------------------------------
+
+class EvidenceAgent:
+    """Deterministic checker. No LLM, no network for local repos."""
+
+    def __init__(self, cache_root: Path | None = None):
+        if cache_root is not None:
+            global _CACHE_ROOT
+            _CACHE_ROOT = cache_root
+
+    def check(self, repo_url: str, commit: str | None,
+              claims: list[Claim]) -> EvidenceReport:
+        started = time.monotonic()
+        report = EvidenceReport(repo_url=repo_url, commit=commit)
+        checkout, error = acquire_repo(repo_url, commit)
+        if error:
+            report.error = error
+            report.elapsed_seconds = time.monotonic() - started
+            return report
+        if not checkout.exists():
+            report.error = f"repo not available: {repo_url}"
+            report.elapsed_seconds = time.monotonic() - started
+            return report
+
+        # Commit existence (only meaningful for git checkouts).
+        if commit:
+            exists = repo_has_commit(checkout, commit)
+            report.commit_exists = exists
+            report.items.append(EvidenceItem(
+                claim_kind="commit", claim_value=commit,
+                status=(ClaimStatus.EXISTS if exists else
+                        ClaimStatus.MISSING if exists is False else
+                        ClaimStatus.UNKNOWN),
+                detail=("commit found in repo" if exists else
+                        "commit not found in repo" if exists is False else
+                        "not a git checkout; commit cannot be verified"),
+            ))
+
+        # Build the symbol index lazily — only if a function/symbol claim exists.
+        need_index = any(c.kind in ("function", "symbol") for c in claims)
+        index: dict[str, tuple[Path, int]] = {}
+        if need_index:
+            index = build_symbol_index(checkout)
+
+        for claim in claims:
+            if claim.kind == "commit":
+                continue  # already handled above
+            report.items.append(self._check_one(checkout, index, claim))
+
+        report.elapsed_seconds = time.monotonic() - started
+        return report
+
+    def _check_one(self, checkout: Path, index: dict, claim: Claim) -> EvidenceItem:
+        if claim.kind == "file":
+            target = checkout / claim.value
+            if target.is_file():
+                return EvidenceItem("file", claim.value, ClaimStatus.EXISTS,
+                                    "file exists in checkout", claim.value)
+            # Maybe the path was given without a leading dir, or a basename.
+            hits = _rg_search(checkout, claim.value) if "/" not in claim.value else []
+            if hits:
+                return EvidenceItem("file", claim.value, ClaimStatus.EXISTS,
+                                    f"path fragment found in {hits[0][0].relative_to(checkout)}",
+                                    claim.value, hits[0][1])
+            return EvidenceItem("file", claim.value, ClaimStatus.MISSING,
+                                "file not found in checkout", claim.value)
+
+        if claim.kind in ("function", "symbol"):
+            hit = index.get(claim.value)
+            if hit:
+                path, line = hit
+                return EvidenceItem(claim.kind, claim.value, ClaimStatus.EXISTS,
+                                    f"defined in {path.relative_to(checkout)}",
+                                    str(path.relative_to(checkout)), line)
+            # Fallback: literal mention anywhere (a call site, not a definition).
+            hits = _rg_search(checkout, claim.value)
+            if hits:
+                path, line = hits[0]
+                return EvidenceItem(claim.kind, claim.value, ClaimStatus.UNKNOWN,
+                                    f"mentioned but not defined (first hit {path.relative_to(checkout)}:{line})",
+                                    str(path.relative_to(checkout)), line)
+            return EvidenceItem(claim.kind, claim.value, ClaimStatus.MISSING,
+                                "no definition or mention found in repo")
+
+        if claim.kind == "version":
+            hits = _rg_search(checkout, claim.value)
+            if hits:
+                path, line = hits[0]
+                return EvidenceItem("version", claim.value, ClaimStatus.EXISTS,
+                                    f"version string found in {path.relative_to(checkout)}",
+                                    str(path.relative_to(checkout)), line)
+            return EvidenceItem("version", claim.value, ClaimStatus.MISSING,
+                                "version string not found in repo")
+
+        return EvidenceItem(claim.kind, claim.value, ClaimStatus.UNKNOWN,
+                            "unsupported claim kind")

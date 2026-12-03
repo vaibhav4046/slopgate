@@ -1,0 +1,528 @@
+{
+  "metadata": {
+    "examples_analysed": 117,
+    "mined_examples": 95,
+    "live_examples": 22,
+    "signatures_distilled": 23,
+    "k_floor": 2,
+    "method": "mined corpus (95 saved posts, docs/slop-markers-mined.md) + live crawl counts; a marker is distilled when counted K>=2 or named in a saved anti-slop source AND corroborated by a skill repo",
+    "generated_at": "2026-12-02T15:27:14.794789+00:00",
+    "sources": [
+      "docs/slop-markers-mined.md (N=95)",
+      "scripts/build-corpus.py live crawl (N=22)"
+    ]
+  },
+  "signatures": [
+    {
+      "marker_id": "comment-bait-cta",
+      "name": "Comment-bait CTA",
+      "category": "copy",
+      "what": "\"Comment X and I'll send you the Y\" — value held hostage behind an engagement transaction.",
+      "why_slop": "The pattern exists to farm comments for the algorithm. Readers have learned to read it as a funnel, not a favour.",
+      "human_alternative": "Put the link, the list, or the file in the post itself.",
+      "weight": 3,
+      "examples_seen_in": 13,
+      "mined_k": 13,
+      "live_k": 0,
+      "share": 0.1111,
+      "example_urls": [],
+      "provenance": "mined: docs/slop-markers-mined.md §A1 (13 of 95 saved posts)",
+      "recurrence_note": null,
+      "root_cause": "Value held hostage behind an engagement transaction — the author optimized for comments, not for helping the reader.",
+      "remediation": {
+        "kind": "automated",
+        "action": "Remove the bait line; put the link, list or file in the page itself."
+      }
+    },
+    {
+      "marker_id": "engagement-bait-closer",
+      "name": "Engagement-bait closer",
+      "category": "copy",
+      "what": "\"Save this\", \"Save this now\", \"Follow for more\" before the content has earned it.",
+      "why_slop": "A growth instruction pasted onto content, not part of the content.",
+      "human_alternative": "End on the useful thing itself. If it is worth saving, the reader will save it.",
+      "weight": 2,
+      "examples_seen_in": 12,
+      "mined_k": 12,
+      "live_k": 0,
+      "share": 0.1026,
+      "example_urls": [],
+      "provenance": "mined: docs/slop-markers-mined.md §A3 (12 of 95 saved posts)",
+      "recurrence_note": null,
+      "root_cause": "Closing lines written for the algorithm (saves/follows), not for the reader.",
+      "remediation": {
+        "kind": "automated",
+        "action": "Remove the bait line; end with a real next step."
+      }
+    },
+    {
+      "marker_id": "fake-testimonials",
+      "name": "Fake / generic testimonials",
+      "category": "trust",
+      "what": "A testimonial section with interchangeable praise ('Game changer!'), first-name-only attributions and star ratings.",
+      "why_slop": "Indistinguishable from invented quotes, because often they are. No verifiable person, no specific outcome.",
+      "human_alternative": "One real customer, full name and company, with a specific result and a link. Or no testimonials until they exist.",
+      "weight": 3,
+      "examples_seen_in": 11,
+      "mined_k": 2,
+      "live_k": 9,
+      "share": 0.094,
+      "example_urls": [
+        "https://sohu.com",
+        "https://media.net",
+        "https://oup.com"
+      ],
+      "provenance": "mined: docs/slop-markers-mined.md §B5 (named in 2 saved posts / skill rules)",
+      "recurrence_note": null,
+      "root_cause": "No real customers to quote, so testimonials were invented or templated.",
+      "remediation": {
+        "kind": "guidance",
+        "action": "One real customer, full name and company, with a specific result and a link. Or no testimonials until they exist."
+      }
+    },
+    {
+      "marker_id": "emoji-opener",
+      "name": "Emoji opener",
+      "category": "copy",
+      "what": "An emoji (🚀 🔥 💡 ✨ 🤯) as the first thing on the page.",
+      "why_slop": "An emoji is doing the job a first sentence should do. Models default to it because it reads as energy without saying anything.",
+      "human_alternative": "First line is the concrete claim, no emoji needed.",
+      "weight": 2,
+      "examples_seen_in": 9,
+      "mined_k": 9,
+      "live_k": 0,
+      "share": 0.0769,
+      "example_urls": [],
+      "provenance": "mined: docs/slop-markers-mined.md §A2 (9 of 95 saved posts)",
+      "recurrence_note": null,
+      "root_cause": "An emoji used as a substitute for a real opening line.",
+      "remediation": {
+        "kind": "automated",
+        "action": "Strip the leading emoji; the opening line must stand on its own."
+      }
+    },
+    {
+      "marker_id": "emoji-bullets",
+      "name": "Emoji bullet lists",
+      "category": "copy",
+      "what": "Feature or benefit lists where every bullet starts with an emoji.",
+      "why_slop": "A generator's cheapest way to look friendly. Real products use real icons (e.g. Phosphor) or plain text.",
+      "human_alternative": "Real SVG icons with a consistent stroke, or no icons at all — let the words carry it.",
+      "weight": 3,
+      "examples_seen_in": 7,
+      "mined_k": 6,
+      "live_k": 1,
+      "share": 0.0598,
+      "example_urls": [
+        "https://deviantart.com"
+      ],
+      "provenance": "mined: docs/slop-markers-mined.md §B7 (emoji bullets in 6 of 95 saved posts)",
+      "recurrence_note": null,
+      "root_cause": "Emojis used as UI icons in place of structure.",
+      "remediation": {
+        "kind": "automated",
+        "action": "Strip the leading emojis and keep the text; use real structure instead."
+      }
+    },
+    {
+      "marker_id": "hype-superlative",
+      "name": "Hype superlative with nothing behind it",
+      "category": "copy",
+      "what": "\"hidden gem\", \"insane\", \"instantly\", \"secret\" — superlatives that promise a transformation the page cannot deliver.",
+      "why_slop": "Superlatives are cheap. Readers discount the whole page when the first line overpromises.",
+      "human_alternative": "Name the specific effect and let the reader judge.",
+      "weight": 2,
+      "examples_seen_in": 7,
+      "mined_k": 6,
+      "live_k": 1,
+      "share": 0.0598,
+      "example_urls": [
+        "https://vercel.app"
+      ],
+      "provenance": "mined: docs/slop-markers-mined.md §A5 (strong form 2 of 95; phrasing in 6)",
+      "recurrence_note": null,
+      "root_cause": "Superlatives used to create excitement the product cannot back up.",
+      "remediation": {
+        "kind": "guidance",
+        "action": "Name the specific effect and let the reader judge."
+      }
+    },
+    {
+      "marker_id": "link-listicle",
+      "name": "\"AI tools\" listicle with no verdict",
+      "category": "copy",
+      "what": "A list where every item is a link and no verdict — curation without a judgement.",
+      "why_slop": "Curation without a verdict is a search result with better formatting. The reader still has to do all the work.",
+      "human_alternative": "One sentence per item with a verdict — what it is good for, what it is bad at, who should skip it.",
+      "weight": 2,
+      "examples_seen_in": 7,
+      "mined_k": 3,
+      "live_k": 4,
+      "share": 0.0598,
+      "example_urls": [
+        "https://ntp.org",
+        "https://ca.gov",
+        "https://ezvizlife.com"
+      ],
+      "provenance": "mined: docs/slop-markers-mined.md §A10 (3 of 95 saved posts)",
+      "recurrence_note": null,
+      "root_cause": "A list of links with no verdict — curation without judgment.",
+      "remediation": {
+        "kind": "guidance",
+        "action": "One sentence per item with a verdict — what it is good for, what it is bad at, who should skip it."
+      }
+    },
+    {
+      "marker_id": "purple-gradient",
+      "name": "Generic purple gradient",
+      "category": "colour",
+      "what": "A purple/violet linear gradient used as the hero or page background.",
+      "why_slop": "The default gradient every AI site generator reaches for. It signals 'generated landing page' before a word is read.",
+      "human_alternative": "A colour chosen from the product itself — a real photo, a brand colour with a reason, or plain neutrals with one deliberate accent.",
+      "weight": 3,
+      "examples_seen_in": 5,
+      "mined_k": 4,
+      "live_k": 1,
+      "share": 0.0427,
+      "example_urls": [
+        "https://slideshare.net"
+      ],
+      "provenance": "mined: docs/slop-markers-mined.md §B1 (named in 4 saved posts)",
+      "recurrence_note": null,
+      "root_cause": "The default AI gradient (violet/purple) used because no brand colour was ever chosen.",
+      "remediation": {
+        "kind": "guidance",
+        "action": "A colour chosen from the product itself — a real photo, a brand colour with a reason, or plain neutrals with one deliberate accent."
+      }
+    },
+    {
+      "marker_id": "overused-fonts",
+      "name": "The same three fonts everywhere",
+      "category": "typography",
+      "what": "Body/headings set in Inter, Poppins, Roboto, Montserrat or Open Sans with no other typographic voice.",
+      "why_slop": "These are the defaults in every generator template. Identical type makes unrelated products look like the same site.",
+      "human_alternative": "One distinctive display face (e.g. from Fontshare) paired with a readable text face, chosen for the product's character.",
+      "weight": 2,
+      "examples_seen_in": 5,
+      "mined_k": 0,
+      "live_k": 5,
+      "share": 0.0427,
+      "example_urls": [
+        "https://issuu.com",
+        "https://maricopa.gov",
+        "https://google.com.hk"
+      ],
+      "provenance": "live crawl only (promoted by recurrence)",
+      "recurrence_note": null,
+      "root_cause": "The default AI font stack used because no typeface was ever chosen.",
+      "remediation": {
+        "kind": "guidance",
+        "action": "One distinctive display face (e.g. from Fontshare) paired with a readable text face, chosen for the product's character."
+      }
+    },
+    {
+      "marker_id": "delve-emdash-copy",
+      "name": "'Delve' and em-dash-heavy copy",
+      "category": "copy",
+      "what": "Copy full of LLM tell-words (delve, tapestry, moreover, furthermore) and em-dashes doing the work of real sentences.",
+      "why_slop": "These words are rare in human writing and everywhere in model output. Readers now pattern-match them instantly.",
+      "human_alternative": "Short, direct sentences in the founder's own words. Say what the product does, in plain verbs.",
+      "weight": 3,
+      "examples_seen_in": 5,
+      "mined_k": 0,
+      "live_k": 5,
+      "share": 0.0427,
+      "example_urls": [
+        "https://ntp.org",
+        "https://issuu.com",
+        "https://ezvizlife.com"
+      ],
+      "provenance": "mined: docs/slop-markers-mined.md §B6 (0 of 95 captions contain the exact phrases; named in Taste Skill copy-tells.md + osp.fyi)",
+      "recurrence_note": null,
+      "root_cause": "AI-draft copy published unedited — stock phrases and em-dash chains left in.",
+      "remediation": {
+        "kind": "guidance",
+        "action": "Short, direct sentences in the founder's own words. Say what the product does, in plain verbs."
+      }
+    },
+    {
+      "marker_id": "identical-hero",
+      "name": "Identical hero layout",
+      "category": "layout",
+      "what": "Centred hero: small pill badge ('Introducing…'), big headline, grey subtext, two buttons ('Get Started' + 'Learn More').",
+      "why_slop": "The same skeleton on thousands of generated pages. A visitor has seen this exact hero a hundred times this week.",
+      "human_alternative": "Lead with the product itself — a screenshot, a live demo, a real number — instead of a headline about it.",
+      "weight": 3,
+      "examples_seen_in": 4,
+      "mined_k": 0,
+      "live_k": 4,
+      "share": 0.0342,
+      "example_urls": [
+        "https://ca.gov",
+        "https://media.net",
+        "https://adsrvr.org"
+      ],
+      "provenance": "live crawl only (promoted by recurrence)",
+      "recurrence_note": null,
+      "root_cause": "The template hero (badge + centred headline + two generic CTAs) used unchanged.",
+      "remediation": {
+        "kind": "guidance",
+        "action": "Lead with the product itself — a screenshot, a live demo, a real number — instead of a headline about it."
+      }
+    },
+    {
+      "marker_id": "listicle-hook",
+      "name": "Listicle hook, round number, no substance",
+      "category": "copy",
+      "what": "\"7 free videos\", \"5 secret sites\", \"12 Claude animations\" — the number is the whole promise.",
+      "why_slop": "The hook contains no claim that can be checked — only a count and a superlative.",
+      "human_alternative": "Lead with the one item that is actually surprising, and say why.",
+      "weight": 2,
+      "examples_seen_in": 4,
+      "mined_k": 4,
+      "live_k": 0,
+      "share": 0.0342,
+      "example_urls": [],
+      "provenance": "mined: docs/slop-markers-mined.md §A4 (4 of 95 with the exact hook shape)",
+      "recurrence_note": null,
+      "root_cause": "A round-number hook promising a list, with no substance behind it.",
+      "remediation": {
+        "kind": "guidance",
+        "action": "Lead with the one item that is actually surprising, and say why."
+      }
+    },
+    {
+      "marker_id": "vague-authority",
+      "name": "Vague authority claim with no receipt",
+      "category": "copy",
+      "what": "\"I spent the past year… $9M in contracted ARR\" — a big number with no verifiable anchor.",
+      "why_slop": "A credential the reader cannot check, and therefore discounts — along with everything else on the page.",
+      "human_alternative": "Link the thing. One verifiable artefact beats any revenue figure.",
+      "weight": 2,
+      "examples_seen_in": 4,
+      "mined_k": 4,
+      "live_k": 0,
+      "share": 0.0342,
+      "example_urls": [],
+      "provenance": "mined: docs/slop-markers-mined.md §A9 (1 exact form + 3 more unverifiable claims)",
+      "recurrence_note": null,
+      "root_cause": "An authority claim with no receipt — experience asserted, never shown.",
+      "remediation": {
+        "kind": "guidance",
+        "action": "Link the thing. One verifiable artefact beats any revenue figure."
+      }
+    },
+    {
+      "marker_id": "ai-subtext-boxes",
+      "name": "Meaningless AI subtext boxes",
+      "category": "copy",
+      "what": "Small muted subtext under headings that says nothing ('Powered by AI', 'AI-powered solutions for modern teams').",
+      "why_slop": "Filler copy generators add under every heading. It describes no feature and promises no outcome.",
+      "human_alternative": "Delete it, or replace it with one concrete fact: what it does, for whom, by when.",
+      "weight": 2,
+      "examples_seen_in": 3,
+      "mined_k": 2,
+      "live_k": 1,
+      "share": 0.0256,
+      "example_urls": [
+        "https://eset.com"
+      ],
+      "provenance": "mined: docs/slop-markers-mined.md §B2 (named in 2 saved posts)",
+      "recurrence_note": null,
+      "root_cause": "A soft grey subtext box under the hero carrying a generic AI sentence.",
+      "remediation": {
+        "kind": "guidance",
+        "action": "Delete it, or replace it with one concrete fact: what it does, for whom, by when."
+      }
+    },
+    {
+      "marker_id": "gradient-blobs",
+      "name": "Gradient mesh blobs / glassmorphism",
+      "category": "colour",
+      "what": "Blurred coloured blobs behind content and frosted-glass cards, with no relation to the product.",
+      "why_slop": "Decorative noise generators add to fill space. It reads as 'we had nothing to show, so we added glow'.",
+      "human_alternative": "Real product imagery, or honest whitespace. Decoration should come from the product, not a blur filter.",
+      "weight": 2,
+      "examples_seen_in": 3,
+      "mined_k": 3,
+      "live_k": 0,
+      "share": 0.0256,
+      "example_urls": [],
+      "provenance": "mined: docs/slop-markers-mined.md §B8 (named in 3 saved posts)",
+      "recurrence_note": null,
+      "root_cause": "Glassmorphism/gradient blobs used as decoration because the page has no real visual.",
+      "remediation": {
+        "kind": "guidance",
+        "action": "Real product imagery, or honest whitespace. Decoration should come from the product, not a blur filter."
+      }
+    },
+    {
+      "marker_id": "roadmap-no-tradeoff",
+      "name": "Roadmap with no trade-off stated",
+      "category": "copy",
+      "what": "\"Learn RAG, LLMs, prompting… in the right order\" — a list of topics in an order, never saying what to skip or what is hard.",
+      "why_slop": "A list of topics in an order is not a plan. Any model can order the same ten nouns.",
+      "human_alternative": "Name the hard part and the skip list.",
+      "weight": 1,
+      "examples_seen_in": 3,
+      "mined_k": 3,
+      "live_k": 0,
+      "share": 0.0256,
+      "example_urls": [],
+      "provenance": "mined: docs/slop-markers-mined.md §A8 (3 of 95 saved posts)",
+      "recurrence_note": null,
+      "root_cause": "A learning path with no trade-off stated — every option presented as equally good.",
+      "remediation": {
+        "kind": "guidance",
+        "action": "Name the hard part and the skip list."
+      }
+    },
+    {
+      "marker_id": "vague-stats",
+      "name": "Vague unverifiable stats",
+      "category": "trust",
+      "what": "'10x faster', '99% of users', 'Join 10,000+ happy teams' with no source, method or date.",
+      "why_slop": "Numbers invented to fill a stats row. A real number has a source; a slop number has a plus sign.",
+      "human_alternative": "One measured number with its method ('median 4.2s per report, measured on 312 runs, Dec 2026') or none at all.",
+      "weight": 2,
+      "examples_seen_in": 2,
+      "mined_k": 2,
+      "live_k": 0,
+      "share": 0.0171,
+      "example_urls": [],
+      "provenance": "mined: docs/slop-markers-mined.md §B5 (named in 2 saved posts / skill rules)",
+      "recurrence_note": null,
+      "root_cause": "Numbers invented or rounded to look impressive, with no source.",
+      "remediation": {
+        "kind": "guidance",
+        "action": "One measured number with its method ('median 4.2s per report, measured on 312 runs, Dec 2026') or none at all."
+      }
+    },
+    {
+      "marker_id": "day-serial",
+      "name": "Numbered 'Day N' / 'Step N' serial with no arc",
+      "category": "copy",
+      "what": "\"Tools You Need to Know (Day 346)\" — the serial number doing the work of a reason to read.",
+      "why_slop": "Day 346 of anything is a treadmill, not a story. It signals content produced on schedule, not because something was worth saying.",
+      "human_alternative": "Publish when there is something to say; number a series only when the parts build on each other.",
+      "weight": 1,
+      "examples_seen_in": 2,
+      "mined_k": 2,
+      "live_k": 0,
+      "share": 0.0171,
+      "example_urls": [],
+      "provenance": "mined: docs/slop-markers-mined.md §A6 (2 of 95 saved posts)",
+      "recurrence_note": null,
+      "root_cause": "A numbered serial with no arc — content scheduled, not written.",
+      "remediation": {
+        "kind": "guidance",
+        "action": "Publish when there is something to say; number a series only when the parts build on each other."
+      }
+    },
+    {
+      "marker_id": "scarcity-framing",
+      "name": "Scarcity framing",
+      "category": "copy",
+      "what": "\"Anthropic won't send you this list\", \"before it's gone\", \"don't miss this\" — manufactured insider status.",
+      "why_slop": "The list is public knowledge dressed as a leak; the framing asks the reader to feel chosen instead of informed.",
+      "human_alternative": "Say where the list came from and what you actually tested.",
+      "weight": 2,
+      "examples_seen_in": 2,
+      "mined_k": 2,
+      "live_k": 0,
+      "share": 0.0171,
+      "example_urls": [],
+      "provenance": "mined: docs/slop-markers-mined.md §A7 (1 exact form + 1 phrasing in 95)",
+      "recurrence_note": null,
+      "root_cause": "Artificial scarcity used to push action ('won't send you this list').",
+      "remediation": {
+        "kind": "guidance",
+        "action": "Say where the list came from and what you actually tested."
+      }
+    },
+    {
+      "marker_id": "centred-template",
+      "name": "Centred-everything template",
+      "category": "layout",
+      "what": "Centred hero → three feature cards → testimonial → CTA, all centred, one column.",
+      "why_slop": "A template wearing a product's name. The same skeleton fits a SaaS, a bakery, and a crypto wallet.",
+      "human_alternative": "An editorial layout with a reason: numbered sections, hairline rules, asymmetry that follows the content.",
+      "weight": 2,
+      "examples_seen_in": 2,
+      "mined_k": 2,
+      "live_k": 0,
+      "share": 0.0171,
+      "example_urls": [],
+      "provenance": "mined: docs/slop-markers-mined.md §B4 (named in 2 saved posts)",
+      "recurrence_note": null,
+      "root_cause": "The whole page built from the one-column centred template: hero, cards, testimonial, CTA.",
+      "remediation": {
+        "kind": "guidance",
+        "action": "An editorial layout with a reason: numbered sections, hairline rules, asymmetry that follows the content."
+      }
+    },
+    {
+      "marker_id": "identical-card-grids",
+      "name": "Identical card grids",
+      "category": "layout",
+      "what": "Every card has the same icon, the same two lines and the same button — the grid chose itself.",
+      "why_slop": "Sameness is the tell. When nothing varies, the reader knows no one chose anything.",
+      "human_alternative": "Vary the composition by the content: a wide evidence panel, a narrow receipt card, a full-width diagram.",
+      "weight": 2,
+      "examples_seen_in": 2,
+      "mined_k": 2,
+      "live_k": 0,
+      "share": 0.0171,
+      "example_urls": [],
+      "provenance": "mined: docs/slop-markers-mined.md §B10 (named in both skills)",
+      "recurrence_note": null,
+      "root_cause": "Feature cards generated from the same template with identical rhythm.",
+      "remediation": {
+        "kind": "guidance",
+        "action": "Vary the composition by the content: a wide evidence panel, a narrow receipt card, a full-width diagram."
+      }
+    },
+    {
+      "marker_id": "sparkle-logo",
+      "name": "Sparkle / magic-wand logo",
+      "category": "imagery",
+      "what": "A sparkle or magic-wand icon as the product's mark, or a letter in a coloured square as the logo.",
+      "why_slop": "The sparkle is the visual equivalent of saying 'AI' — it describes the tool, not the product.",
+      "human_alternative": "A real wordmark in a characterful typeface, or a mark that means something about the product.",
+      "weight": 2,
+      "examples_seen_in": 1,
+      "mined_k": 1,
+      "live_k": 0,
+      "share": 0.0085,
+      "example_urls": [],
+      "provenance": "mined: docs/slop-markers-mined.md §B3 (named in Stageshow fault list + saved post)",
+      "recurrence_note": null,
+      "root_cause": "A sparkle/magic-wand icon used as the product's mark because no real logo exists.",
+      "remediation": {
+        "kind": "guidance",
+        "action": "A real wordmark in a characterful typeface, or a mark that means something about the product."
+      }
+    },
+    {
+      "marker_id": "ai-powered-headline",
+      "name": "'AI-powered' as the headline",
+      "category": "copy",
+      "what": "The H1 is 'AI-powered …' with the product unnamed.",
+      "why_slop": "\"AI-powered\" describes how it was built, not what it does or for whom. It is the headline a generator writes when it does not know the user.",
+      "human_alternative": "Name the user and the job.",
+      "weight": 2,
+      "examples_seen_in": 1,
+      "mined_k": 1,
+      "live_k": 0,
+      "share": 0.0085,
+      "example_urls": [],
+      "provenance": "mined: docs/slop-markers-mined.md §B9 (named in 1 saved post; 0 of 95 lead with it)",
+      "recurrence_note": null,
+      "root_cause": "'AI-powered' used as the headline because the product itself is unnamed.",
+      "remediation": {
+        "kind": "guidance",
+        "action": "Name the user and the job."
+      }
+    }
+  ]
+}

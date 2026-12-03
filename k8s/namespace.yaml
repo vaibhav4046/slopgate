@@ -1,0 +1,8 @@
+# SlopGate namespace — all SlopGate workloads live here.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: slopgate
+  labels:
+    app.kubernetes.io/name: slopgate
+    app.kubernetes.io/part-of: slopgate
