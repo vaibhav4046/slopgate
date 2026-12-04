@@ -4,18 +4,18 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowUpRight, GithubLogo } from "@phosphor-icons/react";
 
-export function Wordmark({ dark = false }: { dark?: boolean }) {
+export function Wordmark({ dark = false, symbolOnly = false }: { dark?: boolean; symbolOnly?: boolean }) {
   return (
-    <Link href="/" className="flex items-baseline gap-2" aria-label="SlopGate home">
+    <Link href="/" className="flex items-center gap-2.5" aria-label="SlopGate home">
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden className={dark ? "text-paper" : "text-ink"}>
+        <path d="M4 2v20M20 2v20M4 12h16" stroke="currentColor" strokeWidth="2.6" fill="none" strokeLinecap="round" />
+      </svg>
       <span
-        className={`font-display text-[22px] font-semibold leading-none tracking-tight ${
+        className={`font-display text-[19px] font-semibold leading-none tracking-tight ${
           dark ? "text-paper" : "text-ink"
-        }`}
+        } ${symbolOnly ? "sr-only" : ""}`}
       >
         SlopGate
-      </span>
-      <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-gate">
-        MCP-first
       </span>
     </Link>
   );
@@ -35,7 +35,7 @@ export function Nav() {
   return (
     <header className="sticky top-0 z-50 border-b border-line bg-paper/90 backdrop-blur-sm">
       <div className="mx-auto flex h-14 max-w-7xl items-center justify-between px-5 sm:px-8">
-        <Wordmark />
+        <Wordmark symbolOnly />
         <nav className="hidden items-center gap-6 md:flex" aria-label="Main">
           {LINKS.map((l) => (
             <Link
@@ -117,7 +117,7 @@ export function Footer() {
             presented as SlopGate&rsquo;s own measurements.
           </p>
           <a
-            href="https://github.com"
+            href="https://github.com/vaibhav4046/slopgate"
             className="inline-flex shrink-0 items-center gap-1.5 font-medium text-paper/70 hover:text-paper"
           >
             <GithubLogo className="h-4 w-4" /> Repo <ArrowUpRight className="h-3.5 w-3.5" />

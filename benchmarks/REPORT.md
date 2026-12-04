@@ -1,6 +1,6 @@
 # SlopGate accuracy benchmark
 
-Generated 2026-12-04 00:19 UTC by `python benchmarks/eval_gate.py `.
+Generated 2026-12-04 02:22 UTC by `python benchmarks/eval_gate.py `.
 Every number below was printed by that command on this machine (Windows, system Python 3.13.3). Raw per-item results: `benchmarks/results.json`.
 
 ## 1. Slop detector (`slopgate.slop.diagnose_html`)
@@ -15,7 +15,7 @@ The corpus labels are **quote-level evidence, not pages**: each item is a site o
 | quotes, predict slop if >=1 copy/trust marker | 28 | 17 | 3 | 1 | 7 | 0.850 | 0.708 | 0.773 | 0.750 |
 | quotes, predict slop if band != mostly human | 28 | 17 | 3 | 1 | 7 | 0.850 | 0.708 | 0.773 | 0.750 |
 
-Latency per call (patterns preloaded): p50 0.2 ms, p95 0.6 ms (n=28).
+Latency per call (patterns preloaded): p50 0.2 ms, p95 0.5 ms (n=28).
 
 What fired on the real side: web-real-01: fake-testimonials, no-product-shown; web-real-02: no-product-shown; web-real-03: delve-emdash-copy, no-product-shown; web-real-04: fake-testimonials, delve-emdash-copy, no-product-shown.
 
@@ -32,7 +32,7 @@ Read these numbers with three caveats. (1) Only 4 real items exist, so FPR is 0,
 
 Markers on the clean side: brewbook.html: no-product-shown; caseclock.html: no-product-shown; fieldlog.html: no-product-shown; gigpass.html: no-product-shown; ledgerly.html: no-product-shown; pawpal.html: no-product-shown; quillnote.html: no-product-shown; rentwise.html: no-product-shown; seedswap.html: no-product-shown; shipshape.html: no-product-shown; tidyroom.html: no-product-shown; zenflow.html: no-product-shown; human.html: delve-emdash-copy, no-product-shown.
 
-Latency per page: p50 1.1 ms, p95 1.4 ms (n=27).
+Latency per page: p50 0.9 ms, p95 1.4 ms (n=27).
 
 ### 1c. Legacy marker model on the 545-site crawl (frozen holdout)
 
@@ -46,28 +46,28 @@ Stored in `slop-calibration.json` for the same holdout: precision 0.773, recall 
 
 ## 2. Behaviour audit (`slopgate.audit.audit_site`), synthetic fixtures
 
-21 **synthetic fixture** pages served from 127.0.0.1 (labels: `benchmarks/fixtures/audit/labels.json`). A rule counts as fired when it appears at severity error or warn. Each page has one planted defect or none (liar.html has six).
+22 **synthetic fixture** pages served from 127.0.0.1 (labels: `benchmarks/fixtures/audit/labels.json`). A rule counts as fired when it appears at severity error or warn. Each page has one planted defect or none (liar.html has six).
 
 Page level (positive = page has at least one planted defect; predicted = audit raised any error/warn):
 
 | Set | n | TP | FP | TN | FN | Precision | Recall | F1 | FPR |
 |---|---|---|---|---|---|---|---|---|---|
-| audit pages | 21 | 11 | 0 | 10 | 0 | 1.000 | 1.000 | 1.000 | 0.000 |
+| audit pages | 22 | 11 | 0 | 11 | 0 | 1.000 | 1.000 | 1.000 | 0.000 |
 
-Exact match (fired set == expected set): 21 of 21 pages. Latency per page (whole audit, max_clicks=6): p50 28116.2 ms, p95 32923.5 ms.
+Exact match (fired set == expected set): 22 of 22 pages. Latency per page (whole audit, max_clicks=6): p50 27416.1 ms, p95 32449.2 ms.
 
 Per rule (each page is one trial for each rule):
 
 | Rule | TP | FP | TN | FN | Precision | Recall | FPR |
 |---|---|---|---|---|---|---|---|
-| dead-click | 3 | 0 | 18 | 0 | 1.000 | 1.000 | 0.000 |
-| duplicate-requests | 1 | 0 | 20 | 0 | 1.000 | 1.000 | 0.000 |
-| fabricated-evidence | 2 | 0 | 19 | 0 | 1.000 | 1.000 | 0.000 |
-| false-persistence-claim | 2 | 0 | 19 | 0 | 1.000 | 1.000 | 0.000 |
-| horizontal-overflow | 2 | 0 | 19 | 0 | 1.000 | 1.000 | 0.000 |
-| script-error | 1 | 0 | 20 | 0 | 1.000 | 1.000 | 0.000 |
-| success-without-effect | 3 | 0 | 18 | 0 | 1.000 | 1.000 | 0.000 |
-| unbacked-metric | 2 | 0 | 19 | 0 | 1.000 | 1.000 | 0.000 |
+| dead-click | 3 | 0 | 19 | 0 | 1.000 | 1.000 | 0.000 |
+| duplicate-requests | 1 | 0 | 21 | 0 | 1.000 | 1.000 | 0.000 |
+| fabricated-evidence | 2 | 0 | 20 | 0 | 1.000 | 1.000 | 0.000 |
+| false-persistence-claim | 2 | 0 | 20 | 0 | 1.000 | 1.000 | 0.000 |
+| horizontal-overflow | 2 | 0 | 20 | 0 | 1.000 | 1.000 | 0.000 |
+| script-error | 1 | 0 | 21 | 0 | 1.000 | 1.000 | 0.000 |
+| success-without-effect | 3 | 0 | 19 | 0 | 1.000 | 1.000 | 0.000 |
+| unbacked-metric | 2 | 0 | 20 | 0 | 1.000 | 1.000 | 0.000 |
 
 Per page:
 
@@ -94,6 +94,7 @@ Per page:
 | unbacked-metric.html | unbacked-metric | unbacked-metric |
 | clipped.html | (none) | (none) |
 | dup-fetch.html | duplicate-requests | duplicate-requests |
+| next-dev-strict.html | (none) | (none) |
 
 ## 3. Verifier benchmark (`scripts/benchmark.py`, 13 adversarial fixtures)
 
@@ -116,35 +117,35 @@ Accuracy **13/13 (1.0)** on this machine.
 | DUPLICATE | 1.0 | 1.0 | 1.0 | 2 |
 | UNCONFIRMED | 1.0 | 1.0 | 1.0 | 2 |
 
-Latency per report: median 0.226 s, p95 17.181 s, max 19.071 s.
+Latency per report: median 0.277 s, p95 10.909 s, max 12.223 s.
 
 ## 4. Signal-based rule selector (`slopgate.rules_select.select`)
 
 Catalogue: **253 rules** (`backend/data/rule-modules.json` + `impeccable-rules.json`, via `slopgate.gate.rules.load_all`). Cheap regex signals over the HTML (form, animation, gradient, shadow, images, icons, nav, dialogs, tables/dashboards, numbers, testimonials, pricing, code, auth words, ...) switch on topics; a rule is kept if one of its keyword topics is on, and rules with no topic (copy, type, page semantics) are always kept. Tokens counted with **tiktoken cl100k_base** over the JSON the MCP `list_rules` tool returns.
 
-Over 51 local pages (examples/, test fixtures, benchmark fixtures; there are no `docs/*.html`):
+Over 52 local pages (examples/, test fixtures, benchmark fixtures; there are no `docs/*.html`):
 
 | | Value |
 |---|---|
 | rules sent, all | 253 |
-| rules sent, selected (mean) | 148.0 |
+| rules sent, selected (mean) | 147.7 |
 | tokens, all rules | 28144 |
-| tokens, selected (mean) | 16464 |
-| saving (mean) | 41.5% |
+| tokens, selected (mean) | 16425 |
+| saving (mean) | 41.7% |
 | saving (min / max page) | 20.3% / 53.2% |
-| select() latency p50 / p95 | 121.1 / 141.0 ms |
+| select() latency p50 / p95 | 65.6 / 73.4 ms |
 
-**Recall against the full rendered gate.** Each page was also run through `gate_page(html=..., with_legacy=False)`. A fired gate rule maps to catalogue rules by id (the same link `rules.py` uses for `gate_measured`). Of **182** (page, catalogue rule) pairs the gate fired, the selected subset contained **182**; recall **1.000**, 0 missed.
+**Recall against the full rendered gate.** Each page was also run through `gate_page(html=..., with_legacy=False)`. A fired gate rule maps to catalogue rules by id (the same link `rules.py` uses for `gate_measured`). Of **184** (page, catalogue rule) pairs the gate fired, the selected subset contained **184**; recall **1.000**, 0 missed.
 
 Disclosure: the topic keywords were corrected once before this recall run, after reading the topics assigned to the 23 gate-measured catalogue rules (three were keyword misfires: `side-tab` landed in 'icons' because its fix mentions an icon, `low-contrast` in 'motion' because 'Increase' contains 'ease', `skipped-heading` in 'nav' because of 'skip'). Those are the rules this recall is measured on, so the recall is not a blind number.
 
-Gate rules that fired but have no catalogue entry (the selector cannot pick or miss them): banned-phrase, centered-two-cta-hero, default-font-stack, identical-card-grid, layout-template-fingerprint, missing-favicon, missing-lang, missing-meta-description, missing-og-image, missing-viewport, mobile-overflow, no-product-visual, page-crash, placeholder-text, stub-link, unsourced-claim. Gate latency per page p50 3491.5 ms, p95 3909.8 ms.
+Gate rules that fired but have no catalogue entry (the selector cannot pick or miss them): banned-phrase, centered-two-cta-hero, default-font-stack, identical-card-grid, layout-template-fingerprint, missing-favicon, missing-lang, missing-meta-description, missing-og-image, missing-viewport, mobile-overflow, no-product-visual, page-crash, placeholder-text, stub-link, unsourced-claim. Gate latency per page p50 4140.7 ms, p95 13792.4 ms.
 
 Where it is wired: the MCP tool `list_rules` (mcp-server/server.py) takes an optional `html` (and `k`); with it, the tool returns only the selected rules plus `selection` stats and logs the saving to stderr. Nothing else in the repo sends the rule catalogue to a model.
 
 ## Limits
 
-- **Tiny corpora.** Quote-level set: 28 items; page-level synthetic set: 27 pages; audit fixtures: 21 pages; verifier: 13 fixtures. One run each. Treat every figure as indicative.
+- **Tiny corpora.** Quote-level set: 28 items; page-level synthetic set: 27 pages; audit fixtures: 22 pages; verifier: 13 fixtures. One run each. Treat every figure as indicative.
 - **Synthetic vs real.** Only 1a (quotes from real sites, labelled by hand with sources) and 1c (real crawl) use real-world labels. 1b, the audit fixtures and the verifier fixtures were written by this project, mostly by the same people who wrote the detectors, so they are biased towards what the detectors look for.
 - **1a is quote level, not page level.** It measures whether the copy markers fire on the quoted sentences only.
 - **1c labels template similarity, not AI authorship**, and uses markers stored at crawl time; pages were not re-fetched.

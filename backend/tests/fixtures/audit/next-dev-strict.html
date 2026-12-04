@@ -1,0 +1,12 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Next dev</title></head>
+<body>
+<h1>Dashboard</h1>
+<div id="out"></div>
+<!-- what a Next.js App Router dev server (Turbopack) injects: the dev overlay element, no __NEXT_DATA__ -->
+<nextjs-portal></nextjs-portal>
+<script>
+  // React StrictMode runs effects twice in development: two identical requests per load, harmless
+  for (let i = 0; i < 2; i++) fetch("geo.json").then(r => r.json()).then(g => { document.getElementById("out").textContent = g.country; });
+</script>
+</body></html>

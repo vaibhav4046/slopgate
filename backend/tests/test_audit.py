@@ -95,6 +95,7 @@ def reports():
         out["readonly_posts"] = _Handler.posts[posts_before:]
         out["clipped"] = audit_site([f"{base}/clipped.html"], read_only=True)
         out["dup"] = audit_site([f"{base}/dup-fetch.html"], read_only=True)
+        out["next_dev"] = audit_site([f"{base}/next-dev-strict.html"], read_only=True)
         yield out
     finally:
         srv.shutdown()
@@ -160,3 +161,8 @@ def test_gate_uses_the_same_real_scroll_check(reports):  # `reports` only to sha
     loose = render(html=f'<body style="margin:0">{wide}</body>', widths=(390,))
     assert clipped["overflow"] == {390: False}
     assert loose["overflow"] == {390: True}
+
+
+def test_react_dev_double_fetch_on_next_app_router_is_not_flagged(reports):
+    # Next App Router dev has no __NEXT_DATA__; the dev overlay element marks it. StrictMode's 2x is expected there.
+    assert not any(f["rule"] == "duplicate-requests" for f in reports["next_dev"]["findings"])

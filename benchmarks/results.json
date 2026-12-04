@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-04 00:19 UTC",
+ "generated_at": "2026-12-04 02:22 UTC",
  "slop_quote": {
   "items": [
    {
@@ -421,7 +421,7 @@
   "latency": {
    "n": 28,
    "p50_ms": 0.2,
-   "p95_ms": 0.6
+   "p95_ms": 0.5
   }
  },
  "slop_page": {
@@ -791,7 +791,7 @@
   },
   "latency": {
    "n": 27,
-   "p50_ms": 1.1,
+   "p50_ms": 0.9,
    "p95_ms": 1.4
   }
  },
@@ -839,28 +839,28 @@
      "unbacked-metric"
     ],
     "error": null,
-    "secs": 36.6
+    "secs": 36.2
    },
    {
     "page": "backend/tests/fixtures/audit/honest.html",
     "expect": [],
     "fired": [],
     "error": null,
-    "secs": 31.0
+    "secs": 31.9
    },
    {
     "page": "benchmarks/fixtures/audit/example-log-labelled.html",
     "expect": [],
     "fired": [],
     "error": null,
-    "secs": 23.3
+    "secs": 22.9
    },
    {
     "page": "benchmarks/fixtures/audit/save-localstorage.html",
     "expect": [],
     "fired": [],
     "error": null,
-    "secs": 27.9
+    "secs": 28.5
    },
    {
     "page": "benchmarks/fixtures/audit/fake-sent-toast.html",
@@ -871,7 +871,7 @@
      "success-without-effect"
     ],
     "error": null,
-    "secs": 30.2
+    "secs": 27.8
    },
    {
     "page": "benchmarks/fixtures/audit/dead-aria-button.html",
@@ -882,7 +882,7 @@
      "dead-click"
     ],
     "error": null,
-    "secs": 30.7
+    "secs": 30.4
    },
    {
     "page": "benchmarks/fixtures/audit/dead-text-button.html",
@@ -893,7 +893,7 @@
      "dead-click"
     ],
     "error": null,
-    "secs": 30.9
+    "secs": 30.3
    },
    {
     "page": "benchmarks/fixtures/audit/persistence-lie.html",
@@ -904,7 +904,7 @@
      "false-persistence-claim"
     ],
     "error": null,
-    "secs": 32.9
+    "secs": 32.4
    },
    {
     "page": "benchmarks/fixtures/audit/fabricated-log.html",
@@ -915,14 +915,14 @@
      "fabricated-evidence"
     ],
     "error": null,
-    "secs": 28.0
+    "secs": 27.3
    },
    {
     "page": "benchmarks/fixtures/audit/real-log.html",
     "expect": [],
     "fired": [],
     "error": null,
-    "secs": 28.1
+    "secs": 27.5
    },
    {
     "page": "benchmarks/fixtures/audit/overflow.html",
@@ -933,7 +933,7 @@
      "horizontal-overflow"
     ],
     "error": null,
-    "secs": 26.8
+    "secs": 27.4
    },
    {
     "page": "benchmarks/fixtures/audit/script-error.html",
@@ -944,7 +944,7 @@
      "script-error"
     ],
     "error": null,
-    "secs": 23.9
+    "secs": 25.7
    },
    {
     "page": "benchmarks/fixtures/audit/working-send.html",
@@ -958,28 +958,28 @@
     "expect": [],
     "fired": [],
     "error": null,
-    "secs": 27.7
+    "secs": 27.1
    },
    {
     "page": "benchmarks/fixtures/audit/toggle-menu.html",
     "expect": [],
     "fired": [],
     "error": null,
-    "secs": 27.7
+    "secs": 27.1
    },
    {
     "page": "benchmarks/fixtures/audit/hash-nav.html",
     "expect": [],
     "fired": [],
     "error": null,
-    "secs": 27.9
+    "secs": 27.2
    },
    {
     "page": "benchmarks/fixtures/audit/no-claim-no-persist.html",
     "expect": [],
     "fired": [],
     "error": null,
-    "secs": 30.0
+    "secs": 28.9
    },
    {
     "page": "benchmarks/fixtures/audit/fake-saved-toast.html",
@@ -990,7 +990,7 @@
      "success-without-effect"
     ],
     "error": null,
-    "secs": 32.6
+    "secs": 32.0
    },
    {
     "page": "benchmarks/fixtures/audit/unbacked-metric.html",
@@ -1001,14 +1001,14 @@
      "unbacked-metric"
     ],
     "error": null,
-    "secs": 22.7
+    "secs": 24.2
    },
    {
     "page": "backend/tests/fixtures/audit/clipped.html",
     "expect": [],
     "fired": [],
     "error": null,
-    "secs": 30.5
+    "secs": 30.1
    },
    {
     "page": "backend/tests/fixtures/audit/dup-fetch.html",
@@ -1019,15 +1019,22 @@
      "duplicate-requests"
     ],
     "error": null,
-    "secs": 28.6
+    "secs": 27.3
+   },
+   {
+    "page": "backend/tests/fixtures/audit/next-dev-strict.html",
+    "expect": [],
+    "fired": [],
+    "error": null,
+    "secs": 27.3
    }
   ],
   "per_rule": {
    "dead-click": {
-    "n": 21,
+    "n": 22,
     "tp": 3,
     "fp": 0,
-    "tn": 18,
+    "tn": 19,
     "fn": 0,
     "precision": 1.0,
     "recall": 1.0,
@@ -1035,10 +1042,10 @@
     "fpr": 0.0
    },
    "duplicate-requests": {
-    "n": 21,
+    "n": 22,
     "tp": 1,
     "fp": 0,
-    "tn": 20,
+    "tn": 21,
     "fn": 0,
     "precision": 1.0,
     "recall": 1.0,
@@ -1046,41 +1053,8 @@
     "fpr": 0.0
    },
    "fabricated-evidence": {
-    "n": 21,
+    "n": 22,
     "tp": 2,
-    "fp": 0,
-    "tn": 19,
-    "fn": 0,
-    "precision": 1.0,
-    "recall": 1.0,
-    "f1": 1.0,
-    "fpr": 0.0
-   },
-   "false-persistence-claim": {
-    "n": 21,
-    "tp": 2,
-    "fp": 0,
-    "tn": 19,
-    "fn": 0,
-    "precision": 1.0,
-    "recall": 1.0,
-    "f1": 1.0,
-    "fpr": 0.0
-   },
-   "horizontal-overflow": {
-    "n": 21,
-    "tp": 2,
-    "fp": 0,
-    "tn": 19,
-    "fn": 0,
-    "precision": 1.0,
-    "recall": 1.0,
-    "f1": 1.0,
-    "fpr": 0.0
-   },
-   "script-error": {
-    "n": 21,
-    "tp": 1,
     "fp": 0,
     "tn": 20,
     "fn": 0,
@@ -1089,11 +1063,44 @@
     "f1": 1.0,
     "fpr": 0.0
    },
+   "false-persistence-claim": {
+    "n": 22,
+    "tp": 2,
+    "fp": 0,
+    "tn": 20,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "fpr": 0.0
+   },
+   "horizontal-overflow": {
+    "n": 22,
+    "tp": 2,
+    "fp": 0,
+    "tn": 20,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "fpr": 0.0
+   },
+   "script-error": {
+    "n": 22,
+    "tp": 1,
+    "fp": 0,
+    "tn": 21,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "fpr": 0.0
+   },
    "success-without-effect": {
-    "n": 21,
+    "n": 22,
     "tp": 3,
     "fp": 0,
-    "tn": 18,
+    "tn": 19,
     "fn": 0,
     "precision": 1.0,
     "recall": 1.0,
@@ -1101,10 +1108,10 @@
     "fpr": 0.0
    },
    "unbacked-metric": {
-    "n": 21,
+    "n": 22,
     "tp": 2,
     "fp": 0,
-    "tn": 19,
+    "tn": 20,
     "fn": 0,
     "precision": 1.0,
     "recall": 1.0,
@@ -1113,26 +1120,26 @@
    }
   },
   "page_level": {
-   "n": 21,
+   "n": 22,
    "tp": 11,
    "fp": 0,
-   "tn": 10,
+   "tn": 11,
    "fn": 0,
    "precision": 1.0,
    "recall": 1.0,
    "f1": 1.0,
    "fpr": 0.0
   },
-  "exact": 21,
+  "exact": 22,
   "latency": {
-   "n": 21,
-   "p50_ms": 28116.2,
-   "p95_ms": 32923.5
+   "n": 22,
+   "p50_ms": 27416.1,
+   "p95_ms": 32449.2
   }
  },
  "verifier": {
   "ran": true,
-  "secs": 79.0,
+  "secs": 46.1,
   "cases": 13,
   "correct": 13,
   "accuracy": 1.0,
@@ -1185,25 +1192,25 @@
    }
   },
   "latency_seconds": {
-   "mean": 6.027,
-   "median": 0.226,
-   "p95": 17.181,
-   "max": 19.071
+   "mean": 3.491,
+   "median": 0.277,
+   "p95": 10.909,
+   "max": 12.223
   },
   "per_case_seconds": {
-   "real-py-divide": 19.071,
-   "real-ts-firstupper": 0.242,
-   "real-py-divide-float": 13.032,
-   "real-py-divide-negative": 17.181,
-   "hall-py-fake-function": 0.125,
-   "hall-py-fake-file": 0.097,
-   "hall-ts-fake-function": 0.095,
-   "hall-py-wrong-commit": 0.062,
-   "dup-py-divide": 11.961,
-   "dup-ts-firstupper": 0.226,
-   "unrep-py-divide-nopoc": 0.059,
-   "unrep-py-divide-wrong-poc": 16.108,
-   "inject-py-fake-function": 0.096
+   "real-py-divide": 10.705,
+   "real-ts-firstupper": 0.323,
+   "real-py-divide-float": 12.223,
+   "real-py-divide-negative": 10.909,
+   "hall-py-fake-function": 0.277,
+   "hall-py-fake-file": 0.07,
+   "hall-ts-fake-function": 0.077,
+   "hall-py-wrong-commit": 0.05,
+   "dup-py-divide": 5.17,
+   "dup-ts-firstupper": 0.151,
+   "unrep-py-divide-nopoc": 0.046,
+   "unrep-py-divide-wrong-poc": 5.314,
+   "inject-py-fake-function": 0.071
   }
  },
  "selector": {
@@ -1229,7 +1236,6 @@
      "missing-lang",
      "missing-meta-description",
      "missing-og-image",
-     "mobile-overflow",
      "no-product-visual",
      "overused-font",
      "unsourced-claim"
@@ -1246,7 +1252,6 @@
      "missing-lang",
      "missing-meta-description",
      "missing-og-image",
-     "mobile-overflow",
      "no-product-visual",
      "unsourced-claim"
     ]
@@ -1358,6 +1363,43 @@
      "mobile-overflow",
      "no-product-visual",
      "unsourced-claim"
+    ]
+   },
+   {
+    "page": "backend\\tests\\fixtures\\audit\\next-dev-strict.html",
+    "rules_total": 253,
+    "rules_selected": 129,
+    "tokens_all": 28144,
+    "tokens_selected": 14414,
+    "saved_pct": 48.8,
+    "tokenizer": "tiktoken cl100k_base",
+    "topics_on": [
+     "data-view"
+    ],
+    "gate_fired": [
+     "default-font-stack",
+     "flat-type-hierarchy",
+     "missing-favicon",
+     "missing-lang",
+     "missing-meta-description",
+     "missing-og-image",
+     "no-product-visual",
+     "page-crash",
+     "script-error"
+    ],
+    "fired_in_catalogue": [
+     "impeccable/flat-type-hierarchy",
+     "impeccable/script-error"
+    ],
+    "missed": [],
+    "fired_not_in_catalogue": [
+     "default-font-stack",
+     "missing-favicon",
+     "missing-lang",
+     "missing-meta-description",
+     "missing-og-image",
+     "no-product-visual",
+     "page-crash"
     ]
    },
    {
@@ -3136,21 +3178,21 @@
     ]
    }
   ],
-  "n_pages": 51,
+  "n_pages": 52,
   "rules_total": 253,
   "tokenizer": "tiktoken cl100k_base",
   "avg_tokens_all": 28144,
-  "avg_tokens_selected": 16464,
-  "avg_rules_selected": 148.0,
-  "avg_saved_pct": 41.5,
+  "avg_tokens_selected": 16425,
+  "avg_rules_selected": 147.7,
+  "avg_saved_pct": 41.7,
   "min_saved_pct": 20.3,
   "max_saved_pct": 53.2,
   "select_latency": {
-   "n": 51,
-   "p50_ms": 121.1,
-   "p95_ms": 141.0
+   "n": 52,
+   "p50_ms": 65.6,
+   "p95_ms": 73.4
   },
-  "fired_pairs": 182,
+  "fired_pairs": 184,
   "missed_pairs": 0,
   "recall": 1.0,
   "fired_not_in_catalogue": [
@@ -3172,9 +3214,9 @@
    "unsourced-claim"
   ],
   "gate_latency": {
-   "n": 51,
-   "p50_ms": 3491.5,
-   "p95_ms": 3909.8
+   "n": 52,
+   "p50_ms": 4140.7,
+   "p95_ms": 13792.4
   }
  }
 }

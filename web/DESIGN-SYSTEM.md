@@ -1,5 +1,13 @@
 # SlopGate Design System — one coherent system, built from the anti-slop library
 
+> **4 Dec 2026: direction 09 "Minimal" replaced the paper/vermilion look.** Chosen by the
+> owner from 10 first-screen directions. Tokens now: paper `#FBFBFD`, paper-dim `#F5F5F7`,
+> ink `#1D1D1F` (16.3:1), muted `#6E6E73` (4.9:1), line `#E5E5EA`, gate/link blue
+> `#0066CC` (5.4:1; white on it 5.6:1), verdict colours unchanged (all 5.1:1 or more); every text colour passes WCAG AA 4.5:1. Type: Inter Tight
+> (next/font) for display and body, JetBrains Mono for evidence. Film grain removed; the
+> hero uses a 1px dot grid (`.dots`). Logo is the symbol mark only in the nav. The sections
+> below describe the earlier system and stay as the record of how it was built.
+
 **Thesis:** the frontend is the visible proof that SlopGate kills slop. Every choice
 below was read from the source — the skill files were fetched live and read
 on 2 Dec 2026 (each section names its file and line count), the sites were

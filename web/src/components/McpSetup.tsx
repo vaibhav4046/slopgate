@@ -16,16 +16,18 @@ const DESKTOP_CONFIG = `{
   }
 }`;
 
-const CLAUDE_CODE_CONFIG = `claude mcp add slopgate -- python mcp-server/server.py
-# run from the slopgate repo root; the server reads SLOPGATE_API_URL
-# (default: http://localhost:8000)`;
+const CLAUDE_CODE_CONFIG = `/plugin marketplace add vaibhav4046/slopgate
+/plugin install slopgate@slopgate
+# needs uv on PATH; the server's Python packages install on first start
+# then: /slopgate:audit <url>   /slopgate:verify <report>   /slopgate:gate <url|folder>`;
 
 const TOOLS = [
-  { name: "audit_report", desc: "Full pipeline on a pasted report — verdict + receipt." },
+  { name: "audit_site", desc: "Does the product do what its pages say? Reload, send, click, scroll at 375/768/1440 px." },
+  { name: "audit_report", desc: "Full pipeline on a pasted bug report: verdict + receipt." },
   { name: "verify_claims", desc: "Evidence only: does each cited file, function and commit exist?" },
   { name: "reproduce_poc", desc: "Run the PoC in the sandbox and report the exit code." },
-  { name: "propose_fix", desc: "Minimal patch + regression test for a confirmed bug." },
-  { name: "list_verdicts", desc: "The queue, sorted by verdict, with receipts." },
+  { name: "gate_page", desc: "Ship gate for a running page: broken links, errors, sideways scroll, missing basics." },
+  { name: "gate_repo", desc: "README claims versus the code: tests that exist, models that are really called." },
 ];
 
 function CopyButton({ text, label }: { text: string; label: string }) {
@@ -47,7 +49,7 @@ function CopyButton({ text, label }: { text: string; label: string }) {
 }
 
 export default function McpSetup() {
-  const [tab, setTab] = useState<"desktop" | "code">("desktop");
+  const [tab, setTab] = useState<"desktop" | "code">("code");
   const config = tab === "desktop" ? DESKTOP_CONFIG : CLAUDE_CODE_CONFIG;
   return (
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
@@ -68,9 +70,9 @@ export default function McpSetup() {
           ))}
         </ul>
         <p className="mt-5 text-[13px] leading-relaxed text-paper/45">
-          Config shape follows the API contract (docs/API.md). The full setup guide
-          (docs/mcp-client-setup.md) lands with the backend — verify the server path
-          there before you paste.
+          13 tools in all. The rest (propose_fix, gate_flow, design_brief, list_rules,
+          diagnose_slop, remediate_slop, list_verdicts) are listed by the server itself.
+          Full guide: docs/mcp-client-setup.md.
         </p>
       </div>
       <div className="rounded-2xl border border-line-dark bg-black/40 p-5">

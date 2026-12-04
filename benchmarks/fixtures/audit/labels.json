@@ -132,6 +132,11 @@
     "duplicate-requests"
    ],
    "note": "from a live production dashboard: three widgets each fetch the visitor's location on load (3 identical requests)."
+  },
+  {
+   "path": "backend/tests/fixtures/audit/next-dev-strict.html",
+   "expect": [],
+   "note": "found auditing SlopGate's own site on a Next.js App Router dev server: React StrictMode fetches twice in development. Not a bug; flagging it was a false positive."
   }
  ]
 }

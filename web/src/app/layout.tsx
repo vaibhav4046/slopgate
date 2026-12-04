@@ -1,15 +1,18 @@
 import type { Metadata, Viewport } from "next";
+import { Inter_Tight } from "next/font/google";
 import "./globals.css";
 import { Nav, Footer } from "@/components/chrome";
 import SmoothScroll from "@/components/SmoothScroll";
 
+const interTight = Inter_Tight({ subsets: ["latin"], variable: "--font-inter-tight", display: "swap" });
+
 export const viewport: Viewport = {
-  themeColor: "#17130e",
+  themeColor: "#fbfbfd",
 };
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
-  title: "SlopGate — AI writes the bug reports now. Somebody has to check them.",
+  title: "SlopGate — Does it do what it says?",
   description:
     "SlopGate is an autonomous verifier that proves or kills AI-generated vulnerability and bug reports against the actual code — before a human wastes 30 minutes on a fake. MCP first, SaaS second.",
   openGraph: {
@@ -24,8 +27,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
-      <body className="grain min-h-screen">
+    <html lang="en" className={interTight.variable}>
+      <body className="min-h-screen">
         <SmoothScroll />
         <Nav />
         <main>{children}</main>

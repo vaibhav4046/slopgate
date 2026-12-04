@@ -118,7 +118,9 @@ _PERF = """() => { const r = performance.getEntriesByType('resource'); const n =
   const dup = Object.entries(calls).filter(([, k]) => k > 1).map(([u, k]) => ({url: u.slice(0, 120), times: k}));
   return {requests: r.length + 1, transfer_bytes: total, by_type: by, largest: big, duplicate_calls: dup,
     dom_content_loaded_ms: n ? Math.round(n.domContentLoadedEventEnd) : null, load_ms: n ? Math.round(n.loadEventEnd) : null,
-    dev_server: !!document.querySelector('script[src*="@vite/client"]') || !!(window.__NEXT_DATA__ && window.__NEXT_DATA__.buildId === 'development')}; }"""
+    dev_server: !!document.querySelector('script[src*="@vite/client"]') || !!(window.__NEXT_DATA__ && window.__NEXT_DATA__.buildId === 'development')
+      || !!document.querySelector('nextjs-portal') || !!window.TURBOPACK
+      || [...document.scripts].some(s => /react-dom[^/]*[._-]development[._-]|react-refresh/.test(s.src))}; }"""
 _LCP = """() => new Promise(res => { let v = null;
   try { new PerformanceObserver(l => { const e = l.getEntries(); if (e.length) v = e[e.length - 1].startTime; })
     .observe({type: 'largest-contentful-paint', buffered: true}); } catch (e) {}

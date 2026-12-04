@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { motion } from "framer-motion";
 import {
-  ArrowDown,
   ArrowRight,
   ArrowUpRight,
   FileCode,
@@ -20,28 +19,13 @@ import EvalSection from "@/components/EvalSection";
 import { GateEvidence } from "@/components/GateEvidence";
 import { SectionHead } from "@/components/chrome";
 import { VerdictBadge } from "@/components/verdict";
-import { SEEDED_REPORTS } from "@/lib/mock";
 
 const EASE = [0.23, 1, 0.32, 1] as const;
 
-function HeroWords({ words, delay = 0 }: { words: string[]; delay?: number }) {
-  return (
-    <span>
-      {words.map((w, i) => (
-        <motion.span
-          key={i}
-          className="inline-block will-change-transform"
-          initial={{ opacity: 0, y: "0.55em", rotate: 2 }}
-          animate={{ opacity: 1, y: 0, rotate: 0 }}
-          transition={{ duration: 0.7, delay: delay + i * 0.045, ease: EASE }}
-        >
-          {w}
-          {i < words.length - 1 ? "\u00A0" : ""}
-        </motion.span>
-      ))}
-    </span>
-  );
-}
+const HERO_FINDINGS = [
+  { said: "Reload the tab and they are still here.", found: "Gone after one reload." },
+  { said: "It sends every note to your inbox.", found: "0 requests left the browser." },
+];
 
 const PAIN = [
   {
@@ -90,78 +74,75 @@ export default function Home() {
   return (
     <div>
       {/* ============ HERO ============ */}
-      <section className="mx-auto max-w-7xl px-5 pb-16 pt-14 sm:px-8 sm:pt-20">
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, ease: EASE }}
-          className="flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em]"
-        >
-          <span className="rounded-full border border-gate/60 bg-gate/10 px-3 py-1 text-gate">
-            MCP server first · SaaS second
-          </span>
-          <span className="text-muted">Zyrelyx Global AI Hackathon · 1–7 Dec 2026</span>
-        </motion.div>
-
-        <h1 className="mt-8 max-w-5xl font-display text-[52px] font-semibold leading-[0.98] tracking-tight text-balance sm:text-[84px]">
-          <HeroWords words={["AI", "writes", "the", "bug", "reports", "now."]} />
-          <br />
-          <HeroWords words={["Somebody", "has", "to", "check", "them."]} delay={0.3} />
-          <br />
-          <span className="text-gate">
-            <HeroWords words={["This", "is", "the", "checker."]} delay={0.55} />
-          </span>
-        </h1>
-
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.85, ease: EASE }}
-          className="mt-8 flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between"
-        >
-          <p className="max-w-xl text-[18px] leading-relaxed text-muted">
-            SlopGate is an autonomous verifier that proves or kills AI-generated
-            vulnerability and bug reports against the actual code — before a human
-            wastes their time on a fake. Paste a report. Get a verdict with the
-            evidence and a signed receipt.
-          </p>
-          <div className="flex flex-wrap gap-3">
-            <Link
-              href="/#demo"
-              className="inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3 text-[15px] font-medium text-paper transition-all hover:bg-gate active:scale-[0.97]"
-            >
-              Kill a fake report <ArrowDown className="h-4 w-4" />
-            </Link>
+      <section className="dots border-b border-line">
+        <div className="mx-auto flex max-w-7xl flex-col items-center px-5 pb-20 pt-16 text-center sm:px-8 sm:pt-24">
+          <motion.h1
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, ease: EASE }}
+            className="font-display text-[46px] font-semibold leading-[1.02] tracking-[-0.045em] text-balance sm:text-[76px]"
+          >
+            Does it do
+            <br />
+            what it says?
+          </motion.h1>
+          <motion.p
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.12, ease: EASE }}
+            className="mt-5 max-w-xl text-[18px] leading-relaxed text-muted sm:text-[20px]"
+          >
+            SlopGate reads every claim, in a bug report or on a page, then checks it
+            against the code and the running product.
+          </motion.p>
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.2, ease: EASE }}
+            className="mt-7 flex flex-wrap items-center justify-center gap-3"
+          >
             <Link
               href="/#mcp"
-              className="inline-flex items-center gap-2 rounded-full border border-ink px-6 py-3 text-[15px] font-medium transition-all hover:bg-ink hover:text-paper active:scale-[0.97]"
+              className="inline-flex items-center rounded-full bg-ink px-6 py-3 text-[15px] font-medium text-paper transition-all hover:bg-gate active:scale-[0.97]"
             >
-              Connect to Claude
+              Install the plugin
             </Link>
-          </div>
-        </motion.div>
+            <Link
+              href="/#demo"
+              className="inline-flex items-center gap-1 rounded-full px-3 py-3 text-[15px] font-medium text-gate transition-colors hover:text-gate-deep hover:underline"
+            >
+              Try the live demo <ArrowRight className="h-4 w-4" />
+            </Link>
+          </motion.div>
 
-        {/* verdict ticker */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.6, delay: 1.05 }}
-          className="rule mt-14 overflow-hidden pt-4"
-          aria-label="Recent seeded verdicts"
-        >
-          <div className="flex flex-wrap gap-x-10 gap-y-3">
-            {SEEDED_REPORTS.slice(0, 5).map((r) => (
-              <span key={r.id} className="flex min-w-0 items-center gap-2.5">
-                <VerdictBadge verdict={r.verdict} size="sm" />
-                <span className="font-mono text-[12px] text-muted">{r.id}</span>
-                <span className="max-w-56 truncate text-[13px] text-ink-soft">{r.title}</span>
-              </span>
-            ))}
-          </div>
-          <p className="mt-3 font-mono text-[11px] text-muted">
-            Seeded demo queue — 12 adversarial reports. Live verdicts appear here when the backend is connected.
-          </p>
-        </motion.div>
+          {/* one real finding card */}
+          <motion.figure
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.3, ease: EASE }}
+            className="mt-14 w-full max-w-[620px] rounded-[22px] border border-line bg-white/90 p-5 text-left shadow-[0_30px_60px_rgba(0,0,0,0.08),0_2px_6px_rgba(0,0,0,0.04)] sm:p-6"
+          >
+            <div className="flex flex-wrap items-center justify-between gap-2 text-[13px] text-muted">
+              <span>notes.html · 375 / 768 / 1440 px</span>
+              <span className="font-semibold text-verdict-hallucinated">4 broken promises</span>
+            </div>
+            <ul className="mt-4 space-y-3 text-[16px] leading-snug">
+              {HERO_FINDINGS.map((f) => (
+                <li key={f.said} className="flex items-baseline gap-3">
+                  <span aria-hidden className="h-2 w-2 shrink-0 -translate-y-0.5 rounded-full bg-verdict-hallucinated" />
+                  <span>
+                    &ldquo;{f.said}&rdquo; <span className="text-muted">{f.found}</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+            <figcaption className="mt-4 border-t border-line pt-3 text-[12px] text-muted">
+              From a real GitHub Actions run on a test page built to lie.
+            </figcaption>
+          </motion.figure>
+
+          <p className="mt-10 text-[12px] text-muted">GitHub Action · CLI · MCP server · Claude Code plugin</p>
+        </div>
       </section>
 
       {/* ============ THE PROBLEM ============ */}
@@ -400,7 +381,7 @@ export default function Home() {
             index="06"
             eyebrow="MCP first"
             title="Plug it into Claude. It audits and fixes code whenever you ship."
-            intro="The dashboard is the second face. The first is the MCP server: five tools, stdio transport, the same core package as the broker."
+            intro="The dashboard is the second face. The first is the MCP server: 13 tools over stdio, the same core package as the broker. In Claude Code it installs as a plugin in two lines."
             dark
           />
           <McpSetup />

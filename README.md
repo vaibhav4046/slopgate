@@ -19,7 +19,7 @@ Needs [uv](https://docs.astral.sh/uv/) on PATH; the MCP server's Python packages
 | `/slopgate:verify <report>` | Is this AI-written bug report real? Checks it against the code; a fixed decision table sets the verdict. |
 | `/slopgate:gate <url\|folder>` | Ship gate: broken links, script errors, sideways scroll, missing basics, unbacked numbers. |
 
-**Measured, not claimed** (`benchmarks/REPORT.md`, 4 Dec 2026, synthetic labelled pages): audit 21/21 pages judged exactly, verifier 13/13 verdicts correct, 253 rules from 10 credited libraries, 0 verdicts set by a language model.
+**Measured, not claimed** (`benchmarks/REPORT.md`, 4 Dec 2026, synthetic labelled pages): audit 22/22 pages judged exactly, verifier 13/13 verdicts correct, 253 rules from 10 credited libraries, 0 verdicts set by a language model.
 
 **When not to use it:** taste reviews (style notes never block), load testing, or security testing of systems you are not authorised to test. Read-only mode exists so you never write to someone else's site.
 
