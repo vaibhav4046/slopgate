@@ -29,6 +29,7 @@ const LINKS = [
   { href: "/#mcp", label: "MCP setup" },
   { href: "/#eval", label: "Eval" },
   { href: "/diagnose", label: "Slop Diagnosis" },
+  { href: "/rebuild", label: "Slop to Product" },
 ];
 
 export function Nav() {
@@ -129,6 +130,7 @@ export function Footer() {
               <li><Link className="hover:text-gate" href="/#demo">Live demo</Link></li>
               <li><Link className="hover:text-gate" href="/dashboard">Dashboard</Link></li>
               <li><Link className="hover:text-gate" href="/diagnose">Slop Diagnosis</Link></li>
+              <li><Link className="hover:text-gate" href="/rebuild">Slop to Product</Link></li>
               <li><Link className="hover:text-gate" href="/#mcp">MCP setup</Link></li>
               <li><Link className="hover:text-gate" href="/#eval">Eval &amp; honesty</Link></li>
             </ul>

@@ -11,6 +11,7 @@ Endpoints (docs/API.md):
 - GET  /health/ready -> per-dependency readiness (readiness probe)
 - POST /api/v1/diagnose {url} or {html} -> slop diagnosis
 - GET  /api/v1/diagnose/patterns -> distilled signatures + corpus summary
+- POST /api/v1/rebuild {url} or {html} -> rebuilt page + SVG brand + before/after
 
 CORS open for the dashboard. In-memory report store for the demo;
 Postgres+pgvector via docker-compose.yml for the real run. The dedup
@@ -47,6 +48,7 @@ from slopgate.eval_report import build_eval_report
 from slopgate.judge import JudgeAgent
 from slopgate.pipeline import run_pipeline, verdict_from_cache
 from slopgate.store import make_store
+from slopgate.rebuild import rebuild_html
 from slopgate.slop import (diagnose_html, load_labeled_corpus,
                             load_patterns, remediate_html)
 
@@ -213,6 +215,24 @@ def get_report(report_id: str):
     return data
 
 
+def _fetch(url: str) -> tuple[str, str]:
+    """Fetch a public page through the SSRF guards (400 on a guard, 502 on a fetch failure)."""
+    try:
+        kwargs: dict = {"trust_env": False}
+        proxy = os.environ.get("HTTPS_PROXY") or os.environ.get("HTTP_PROXY")
+        if proxy:
+            kwargs["proxy"] = proxy
+        cafile = os.environ.get("SSL_CERT_FILE")
+        if cafile:
+            kwargs["verify"] = cafile
+        return fetch_html(url, public_only=public_mode(), client_kwargs=kwargs)
+    except GuardError as exc:
+        raise HTTPException(status_code=400, detail=str(exc))
+    except Exception as exc:
+        raise HTTPException(status_code=502, detail=(
+            f"could not fetch url ({type(exc).__name__})"))
+
+
 @app.post("/api/v1/diagnose")
 def diagnose(body: DiagnoseIn, request: Request):
     # html="" IS a supplied input (an empty page) — it reaches the
@@ -232,21 +252,7 @@ def diagnose(body: DiagnoseIn, request: Request):
             cached["cached"] = True
             return cached
         _rate_limit(request)
-        try:
-            kwargs: dict = {"trust_env": False}
-            proxy = os.environ.get("HTTPS_PROXY") or os.environ.get("HTTP_PROXY")
-            if proxy:
-                kwargs["proxy"] = proxy
-            cafile = os.environ.get("SSL_CERT_FILE")
-            if cafile:
-                kwargs["verify"] = cafile
-            html, target = fetch_html(body.url, public_only=public_mode(),
-                                      client_kwargs=kwargs)
-        except GuardError as exc:
-            raise HTTPException(status_code=400, detail=str(exc))
-        except Exception as exc:
-            raise HTTPException(status_code=502, detail=(
-                f"could not fetch url ({type(exc).__name__})"))
+        html, target = _fetch(body.url)
     elif body.html:
         cache_key = _cache.diagnose_key("html:" + body.html[:2000])
         cached = _cache.get_json(cache_key)
@@ -290,6 +296,19 @@ def remediate(body: DiagnoseIn):
                             detail="supply html to remediate")
     result = remediate_html(body.html, patterns=load_patterns())
     return result
+
+
+@app.post("/api/v1/rebuild")
+def rebuild(body: DiagnoseIn, request: Request):
+    """Slop -> product: rebuild a page from only the concrete text it
+    already has, with an original SVG mark, fixed basics, and before/after
+    slop scores. Never invents copy, numbers, logos or quotes; what it
+    cannot fill goes to needs_human. See docs/REBUILD.md."""
+    if not body.url and not body.html:
+        raise HTTPException(status_code=400, detail="supply url or html")
+    _rate_limit(request)
+    html, target = _fetch(body.url) if body.url else (body.html, None)
+    return rebuild_html(html, source_url=target or None)
 
 
 @app.get("/api/v1/corpus")

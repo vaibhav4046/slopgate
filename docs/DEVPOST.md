@@ -54,6 +54,12 @@ removes what is safe to remove: a slop-stuffed fixture goes from 34/100
 "reads as slop" to 15/100 "some slop markers", and the rest is reported
 as human work, never pretended fixed.
 
+Slop to Product goes one step further. It rebuilds a slop page from only the concrete sentences it
+already has. It adds an original SVG mark and fixes the basics, and every removed claim comes with a
+reason. On 109 real slop sites the browser gate went from 53 to 108 PASS (errors 78 → 1) and the
+median slop score from 15 to 3. It never invents copy, numbers or logos, and lists what a human must
+add.
+
 ## What it does (measured)
 
 - Live end to end against the hosted broker (4 Dec 2026): the
@@ -67,7 +73,7 @@ as human work, never pretended fixed.
 - Adversarial suite: **15/15** (12 seeded + 1 injection + 2 real-repo
   curl cases at pinned tag `curl-8_4_0`),
   `backend/tests/adversarial_results.json`.
-- Backend suite in an isolated env with pinned deps: **318 passed,
+- Backend suite in an isolated env with pinned deps: **349 passed,
   5 skipped, 0 failed** (4 Dec 2026).
 - Verifier benchmark: **13/13**, per-label precision/recall/F1 all
   1.000; verdict latency median 0.287 s, p95 8.856 s on a Windows laptop

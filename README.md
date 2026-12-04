@@ -216,6 +216,20 @@ anti-slop-skill corroboration instead of a sample count, and are labelled
 as such. I do not claim a billion: a real verifiable corpus beats a fake
 one.
 
+## Slop to Product — the third face
+
+`POST /api/v1/rebuild {url}` or `{html}`, page `/rebuild`. It rebuilds a slop page from only the
+concrete sentences it already has:
+- drops unsourced stats, social proof, fake quotes, superlatives, buzzwords and dead links, using the
+  gate's own patterns;
+- draws an original deterministic SVG mark, wordmark and share card;
+- fixes the basics (meta, og, favicon, one h1, no sideways scroll, alt text);
+- returns before/after slop scores and a `needs_human` list.
+
+It never writes new claims. On 109 real slop sites the browser gate went from **53 → 108 PASS**
+(errors 78 → 1), median slop score 15 → 3, and no page got worse
+(`docs/REBUILD.md`, `docs/REBUILD-RESULTS.json`).
+
 ## Infrastructure notes
 
 - **Redis client: `redis` (redis-py 8.2.0).** The package `radish` on PyPI is
@@ -253,7 +267,7 @@ All core code, prompts and creative work were developed during the 1–7 Dec 202
 ## Status
 Deployed: site at https://slopgate-ten.vercel.app, broker at
 https://slopgate-api.vercel.app. Backend suite in an isolated env with
-pinned deps: **318 passed, 5 skipped, 0 failed** (4 Dec 2026). Adversarial
+pinned deps: **349 passed, 5 skipped, 0 failed** (4 Dec 2026; the 5 skips need bwrap, Redis or a test database). Adversarial
 suite 15/15; verifier benchmark 13/13; behaviour audit 23/23 synthetic
 fixture pages. Against the hosted broker on 4 Dec 2026: the hallucinated
 preset returned HALLUCINATED, the real-bug presets (Python and TypeScript)

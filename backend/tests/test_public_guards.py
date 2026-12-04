@@ -132,3 +132,16 @@ def test_concurrent_acquire_of_same_repo_clones_once(monkeypatch, tmp_path):
         t.join()
     assert len(calls) == 1
     assert len({str(p) for p, _ in results}) == 1 and all(e is None for _, e in results)
+
+
+def test_rebuild_endpoint_guards_and_returns_brand(monkeypatch):
+    monkeypatch.setenv("SLOPGATE_PUBLIC", "1")
+    r = client.post("/api/v1/rebuild", json={"url": "http://127.0.0.1:8000/"})
+    assert r.status_code == 400 and "non-public" in r.json()["detail"]
+    assert client.post("/api/v1/rebuild", json={}).status_code == 400
+    r = client.post("/api/v1/rebuild", json={"html": "<h1>Acme turns meeting notes into tasks</h1>"
+                                                     "<p>Trusted by 10,000+ teams.</p>"})
+    assert r.status_code == 200
+    body = r.json()
+    assert body["kept"]["headline"] == "Acme turns meeting notes into tasks"
+    assert "10,000" not in body["html"] and body["assets"]["mark.svg"].startswith("<svg")
