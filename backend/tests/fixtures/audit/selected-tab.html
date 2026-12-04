@@ -1,0 +1,9 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tabs</title></head>
+<body>
+<h1>Check a page</h1>
+<!-- the active tab and the pressed filter do nothing when clicked again: that is correct, not a dead button -->
+<div role="tablist"><button role="tab" aria-selected="true">URL</button><button role="tab" aria-selected="false" onclick="document.getElementById('in').placeholder='<html>'">HTML</button></div>
+<input id="in" placeholder="https://">
+<div role="group"><button aria-pressed="true">All · 3</button><button aria-pressed="false" onclick="document.querySelector('h1').textContent='Confirmed only'">Confirmed · 1</button></div>
+</body></html>

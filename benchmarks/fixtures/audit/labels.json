@@ -137,6 +137,11 @@
    "path": "backend/tests/fixtures/audit/next-dev-strict.html",
    "expect": [],
    "note": "found auditing SlopGate's own site on a Next.js App Router dev server: React StrictMode fetches twice in development. Not a bug; flagging it was a false positive."
+  },
+  {
+   "path": "backend/tests/fixtures/audit/selected-tab.html",
+   "expect": [],
+   "note": "found auditing SlopGate's own live site: clicking the tab or filter that is already selected changes nothing, by design. Flagging it as dead was a false positive."
   }
  ]
 }

@@ -13,6 +13,8 @@ _WATCH = """() => { if (window.__sga) return; window.__sga = {m: 0, clip: 0};
   const ex = document.execCommand.bind(document); document.execCommand = (c, ...a) => { if (c === 'copy') window.__sga.clip++; return ex(c, ...a); }; }"""
 _LABELS = """() => [...document.querySelectorAll('button, [role=button]')]
   .filter(e => e.offsetParent !== null && !e.disabled)
+  // the control that is already the current choice (selected tab, pressed filter) does nothing on click by design
+  .filter(e => !['aria-selected', 'aria-pressed'].some(a => e.getAttribute(a) === 'true') && (e.getAttribute('aria-current') || 'false') === 'false')
   .map(e => (e.innerText || e.getAttribute('aria-label') || '').trim().replace(/\\s+/g, ' ')).filter(Boolean)"""
 
 

@@ -96,6 +96,7 @@ def reports():
         out["clipped"] = audit_site([f"{base}/clipped.html"], read_only=True)
         out["dup"] = audit_site([f"{base}/dup-fetch.html"], read_only=True)
         out["next_dev"] = audit_site([f"{base}/next-dev-strict.html"], read_only=True)
+        out["selected_tab"] = audit_site([f"{base}/selected-tab.html"])
         yield out
     finally:
         srv.shutdown()
@@ -166,3 +167,8 @@ def test_gate_uses_the_same_real_scroll_check(reports):  # `reports` only to sha
 def test_react_dev_double_fetch_on_next_app_router_is_not_flagged(reports):
     # Next App Router dev has no __NEXT_DATA__; the dev overlay element marks it. StrictMode's 2x is expected there.
     assert not any(f["rule"] == "duplicate-requests" for f in reports["next_dev"]["findings"])
+
+
+def test_clicking_the_already_selected_tab_or_filter_is_not_a_dead_click(reports):
+    # found on SlopGate's own live site: the active "URL" tab and the pressed "All" filter were reported as dead
+    assert not any(f["rule"] == "dead-click" for f in reports["selected_tab"]["findings"])
