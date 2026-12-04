@@ -83,7 +83,7 @@ is exactly that work, end to end:
    proof. `docs/EVIDENCE.md` is the numbers index; `README.md` has
    the novelty claim + disclosure.
 2. **Demo video** `video/slopgate-demo.mp4` — recorded against
-   the live site and hosted broker (2:05, real verdicts, captions).
+   the live site and hosted broker (2:35, real verdicts, captions).
 3. **Koda** (research agent, 240/240 tests, 9/9 trap pack) and
    **Yuzu** (446 tests, Ed25519 receipts) — supporting proof, after
    SlopGate, not before it.

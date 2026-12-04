@@ -14,6 +14,7 @@ HERE = Path(__file__).parent
 TMP = HERE / "build"
 END_CARD = 4.0
 AUDIO_DELAY = 0.3
+MAX_TAIL = {"rebuild": 2.0}
 
 
 def dur(path: Path) -> float:
@@ -41,6 +42,8 @@ def build():
         content = dur(clip) - lead
         alen = dur(audio)
         length = max(content, alen + AUDIO_DELAY + 0.5)
+        if name in MAX_TAIL:  # no long silent footage after the voice ends
+            length = min(length, alen + AUDIO_DELAY + MAX_TAIL[name])
         out = TMP / f"{name}.mp4"
         ff("-ss", f"{lead:.2f}", "-i", str(clip), "-i", str(audio),
            "-filter_complex",

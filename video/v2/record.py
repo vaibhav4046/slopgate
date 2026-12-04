@@ -111,6 +111,26 @@ def seg_dashboard(page):
     page.evaluate("el => el.scrollIntoView({behavior:'smooth',block:'center'})", receipt.element_handle())
 
 
+def seg_rebuild(page):
+    page.goto(SITE + "/rebuild", wait_until="networkidle")
+    page.evaluate(CURSOR_JS)
+    page.mouse.move(720, 300)
+    time.sleep(1.0)
+    mark(page)
+    time.sleep(6.0)  # "a fictional page with real facts buried in it" over the sample
+    with page.expect_response(lambda r: "/api/v1/rebuild" in r.url and r.request.method == "POST", timeout=60_000):
+        glide_click(page, page.get_by_role("button", name="Rebuild this page"))
+    page.locator("section[aria-label='Rebuild result']").wait_for(timeout=30_000)
+    _MARK["verdict"] = time.time()
+    time.sleep(0.4)
+    # keep the score row clear of the sticky nav
+    page.evaluate("const r=document.querySelector(\"section[aria-label='Rebuild result']\").getBoundingClientRect();"
+                  "scrollBy({top:r.top-96,behavior:'smooth'})")
+    time.sleep(1.2)
+    time.sleep(9)
+    page.mouse.wheel(0, 380)
+
+
 def seg_close(page):
     page.goto(SITE + "/", wait_until="networkidle")
     page.evaluate(CURSOR_JS)
@@ -123,7 +143,7 @@ def seg_close(page):
 
 SEGMENTS = {"intro": seg_intro, "hallucinated": seg_hallucinated, "real": seg_real,
             "duplicate": seg_duplicate, "injection": seg_injection,
-            "dashboard": seg_dashboard, "close": seg_close}
+            "dashboard": seg_dashboard, "rebuild": seg_rebuild, "close": seg_close}
 
 
 _MARK: dict = {}
