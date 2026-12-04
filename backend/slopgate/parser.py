@@ -51,7 +51,8 @@ _SEVERITY_RE = re.compile(
     r"\b(critical|high|medium|moderate|low|info(?:rmational)?)\b", re.IGNORECASE)
 _EXCEPTION_RE = re.compile(r"\b([A-Z][A-Za-z]*?(?:Error|Exception))\b")
 _CODE_BLOCK_RE = re.compile(r"```(\w+)?\n(.*?)```", re.DOTALL)
-_STEP_RE = re.compile(r"^\s*(?:\d+[.)]|[-*])\s+(.+)$", re.MULTILINE)
+# [ \t]* not \s*: \s also eats newlines, which made 50 KB of blank lines take 26 s.
+_STEP_RE = re.compile(r"^[ \t]*(?:\d+[.)]|[-*])[ \t]+(.+)$", re.MULTILINE)
 
 # Words that look like function calls but are ordinary English / keywords.
 # Also Python/JS builtins that appear as `name(` in prose or PoC text.
@@ -106,7 +107,7 @@ def _name_first_before(prose: str, match_start: int) -> bool:
     called "crashes" from that sentence, and the evidence agent kills
     a real report as HALLUCINATED on the phantom claim.
     """
-    before = prose[:match_start].rstrip()
+    before = prose[max(0, match_start - 200):match_start].rstrip()  # the word before is near; no full rescan
     if not before or before[-1] in _CLAUSE_END:
         return False
     m = re.search(r"([A-Za-z_][A-Za-z0-9_]*)[^A-Za-z0-9_]*$", before)

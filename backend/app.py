@@ -35,6 +35,9 @@ import os
 import time
 from pathlib import Path
 
+from fastapi.exceptions import RequestValidationError
+from pydantic import field_validator
+import re
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import JSONResponse
 from fastapi.middleware.cors import CORSMiddleware
@@ -70,6 +73,14 @@ _log = logging.getLogger("slopgate.broker")
 _limiter = RateLimiter(int(env("RATE_LIMIT_PER_HOUR") or 30))
 
 
+@app.exception_handler(RequestValidationError)
+async def _invalid(request: Request, exc: RequestValidationError):
+    # No echo of the input: NaN or a lone surrogate in it cannot be sent back as JSON (was a 500).
+    return JSONResponse(status_code=422, content={"detail": [
+        {"loc": [str(x) for x in e.get("loc", ())], "msg": str(e.get("msg", "")), "type": str(e.get("type", ""))}
+        for e in exc.errors()]})
+
+
 @app.exception_handler(Exception)
 async def _unhandled(request: Request, exc: Exception):
     # One JSON shape for unexpected failures; details go to the log only.
@@ -82,7 +93,8 @@ async def _unhandled(request: Request, exc: Exception):
 def _rate_limit(request: Request) -> None:
     if not public_mode():
         return
-    fwd = request.headers.get("x-forwarded-for", "")
+    # x-real-ip is set by the platform proxy; x-forwarded-for can carry client-supplied entries.
+    fwd = request.headers.get("x-real-ip") or request.headers.get("x-forwarded-for", "")
     ip = fwd.split(",")[0].strip() or (request.client.host if request.client else "?")
     if not _limiter.allow(ip):
         raise HTTPException(status_code=429, detail=(
@@ -117,6 +129,13 @@ class ReportIn(BaseModel):
     # public remote to clone). Relative paths resolve against the
     # SlopGate project root. When omitted, repo_url is cloned.
     repo_path: str | None = Field(default=None, max_length=300)
+
+    @field_validator("repo_url", "commit", "repo_path")
+    @classmethod
+    def _plain(cls, v):
+        if v and re.search(r"[<>\x00-\x1f]", v):
+            raise ValueError("must not contain control characters or angle brackets")
+        return v
 
 
 class DiagnoseIn(BaseModel):
@@ -293,7 +312,7 @@ def diagnose(body: DiagnoseIn, request: Request):
         _rate_limit(request)
         html, target = _fetch(body.url)
     elif body.html:
-        cache_key = _cache.diagnose_key("html:" + body.html[:2000])
+        cache_key = _cache.diagnose_key("html:" + body.html)
         cached = _cache.get_json(cache_key)
         if cached:
             cached["cached"] = True

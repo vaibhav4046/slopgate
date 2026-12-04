@@ -27,9 +27,9 @@ SEGMENTS = [
      "SlopGate can also turn a slop site into a real page. This is a fictional page with real facts buried in it. "
      "Rebuild. It keeps only the sentences the page already had, drops the unsourced stats, the fake quote and the dead links, "
      "and draws an original logo. Slop score: twenty two down to three. "
-     "On one hundred nine real slop sites, gate passes went from fifty three to one hundred eight. Nothing invented."),
+     "On one hundred eight real slop sites, gate passes went from fifty two to one hundred seven. Nothing invented."),
     ("close",
      "The same gate runs as an M C P server with thirteen tools, so a coding agent can check a report before it files it. "
-     "Measured: fifteen of fifteen adversarial cases correct, and three hundred forty nine backend tests passing. "
+     "Measured: fifteen of fifteen adversarial cases correct, and three hundred sixty four backend tests passing. "
      "No model decides a verdict. The evidence does. SlopGate."),
 ]

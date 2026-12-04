@@ -2,35 +2,35 @@
  "generated_by": "python scripts/rebuild_bench.py",
  "summary": {
   "pages": 121,
-  "rebuilt_and_gated": 121,
-  "errors": 0,
+  "rebuilt_and_gated": 120,
+  "errors": 1,
   "fictional": {
    "n": 12,
    "before_pass": 0,
-   "after_pass": 12,
+   "after_pass": 0,
    "before_errors_total": 24,
-   "after_errors_total": 0,
+   "after_errors_total": 12,
    "before_warns_total": 84,
    "after_warns_total": 0,
    "after_with_needs_human": 12
   },
   "real": {
-   "n": 109,
-   "before_pass": 53,
-   "after_pass": 108,
-   "before_errors_total": 78,
+   "n": 108,
+   "before_pass": 52,
+   "after_pass": 107,
+   "before_errors_total": 79,
    "after_errors_total": 1,
-   "before_warns_total": 388,
+   "before_warns_total": 384,
    "after_warns_total": 0,
    "after_with_needs_human": 43
   },
   "all": {
-   "n": 121,
-   "before_pass": 53,
-   "after_pass": 120,
-   "before_errors_total": 102,
-   "after_errors_total": 1,
-   "before_warns_total": 472,
+   "n": 120,
+   "before_pass": 52,
+   "after_pass": 107,
+   "before_errors_total": 103,
+   "after_errors_total": 13,
+   "before_warns_total": 468,
    "after_warns_total": 0,
    "after_with_needs_human": 55
   }
@@ -59,11 +59,13 @@
     ]
    },
    "after": {
-    "verdict": "PASS",
-    "errors": 0,
+    "verdict": "FAIL",
+    "errors": 1,
     "warns": 0,
     "advisories": 2,
-    "rules": []
+    "rules": [
+     "page-crash"
+    ]
    },
    "slop_score": {
     "before": 22,
@@ -71,13 +73,13 @@
    },
    "kept": {
     "headline": false,
-    "sections": 1,
+    "sections": 0,
     "links": 0,
     "visual": false
    },
-   "removed": 23,
-   "needs_human": 3,
-   "secs": 7.6
+   "removed": 25,
+   "needs_human": 4,
+   "secs": 17.2
   },
   {
    "kind": "fictional",
@@ -102,11 +104,13 @@
     ]
    },
    "after": {
-    "verdict": "PASS",
-    "errors": 0,
+    "verdict": "FAIL",
+    "errors": 1,
     "warns": 0,
     "advisories": 2,
-    "rules": []
+    "rules": [
+     "page-crash"
+    ]
    },
    "slop_score": {
     "before": 22,
@@ -114,13 +118,13 @@
    },
    "kept": {
     "headline": false,
-    "sections": 1,
+    "sections": 0,
     "links": 0,
     "visual": false
    },
-   "removed": 23,
-   "needs_human": 3,
-   "secs": 8.0
+   "removed": 25,
+   "needs_human": 4,
+   "secs": 17.0
   },
   {
    "kind": "fictional",
@@ -145,11 +149,13 @@
     ]
    },
    "after": {
-    "verdict": "PASS",
-    "errors": 0,
+    "verdict": "FAIL",
+    "errors": 1,
     "warns": 0,
     "advisories": 2,
-    "rules": []
+    "rules": [
+     "page-crash"
+    ]
    },
    "slop_score": {
     "before": 22,
@@ -157,13 +163,13 @@
    },
    "kept": {
     "headline": false,
-    "sections": 1,
+    "sections": 0,
     "links": 0,
     "visual": false
    },
-   "removed": 23,
-   "needs_human": 3,
-   "secs": 7.8
+   "removed": 25,
+   "needs_human": 4,
+   "secs": 17.3
   },
   {
    "kind": "fictional",
@@ -188,11 +194,13 @@
     ]
    },
    "after": {
-    "verdict": "PASS",
-    "errors": 0,
+    "verdict": "FAIL",
+    "errors": 1,
     "warns": 0,
     "advisories": 2,
-    "rules": []
+    "rules": [
+     "page-crash"
+    ]
    },
    "slop_score": {
     "before": 22,
@@ -200,13 +208,13 @@
    },
    "kept": {
     "headline": false,
-    "sections": 1,
+    "sections": 0,
     "links": 0,
     "visual": false
    },
-   "removed": 23,
-   "needs_human": 3,
-   "secs": 8.0
+   "removed": 25,
+   "needs_human": 4,
+   "secs": 16.7
   },
   {
    "kind": "fictional",
@@ -231,11 +239,13 @@
     ]
    },
    "after": {
-    "verdict": "PASS",
-    "errors": 0,
+    "verdict": "FAIL",
+    "errors": 1,
     "warns": 0,
     "advisories": 2,
-    "rules": []
+    "rules": [
+     "page-crash"
+    ]
    },
    "slop_score": {
     "before": 22,
@@ -243,13 +253,13 @@
    },
    "kept": {
     "headline": false,
-    "sections": 1,
+    "sections": 0,
     "links": 0,
     "visual": false
    },
-   "removed": 23,
-   "needs_human": 3,
-   "secs": 7.8
+   "removed": 25,
+   "needs_human": 4,
+   "secs": 7.1
   },
   {
    "kind": "fictional",
@@ -274,11 +284,13 @@
     ]
    },
    "after": {
-    "verdict": "PASS",
-    "errors": 0,
+    "verdict": "FAIL",
+    "errors": 1,
     "warns": 0,
     "advisories": 2,
-    "rules": []
+    "rules": [
+     "page-crash"
+    ]
    },
    "slop_score": {
     "before": 22,
@@ -286,13 +298,13 @@
    },
    "kept": {
     "headline": false,
-    "sections": 1,
+    "sections": 0,
     "links": 0,
     "visual": false
    },
-   "removed": 23,
-   "needs_human": 3,
-   "secs": 7.6
+   "removed": 25,
+   "needs_human": 4,
+   "secs": 7.0
   },
   {
    "kind": "fictional",
@@ -317,11 +329,13 @@
     ]
    },
    "after": {
-    "verdict": "PASS",
-    "errors": 0,
+    "verdict": "FAIL",
+    "errors": 1,
     "warns": 0,
     "advisories": 2,
-    "rules": []
+    "rules": [
+     "page-crash"
+    ]
    },
    "slop_score": {
     "before": 22,
@@ -329,13 +343,13 @@
    },
    "kept": {
     "headline": false,
-    "sections": 1,
+    "sections": 0,
     "links": 0,
     "visual": false
    },
-   "removed": 23,
-   "needs_human": 3,
-   "secs": 7.4
+   "removed": 25,
+   "needs_human": 4,
+   "secs": 7.3
   },
   {
    "kind": "fictional",
@@ -360,11 +374,13 @@
     ]
    },
    "after": {
-    "verdict": "PASS",
-    "errors": 0,
+    "verdict": "FAIL",
+    "errors": 1,
     "warns": 0,
     "advisories": 2,
-    "rules": []
+    "rules": [
+     "page-crash"
+    ]
    },
    "slop_score": {
     "before": 22,
@@ -372,13 +388,13 @@
    },
    "kept": {
     "headline": false,
-    "sections": 1,
+    "sections": 0,
     "links": 0,
     "visual": false
    },
-   "removed": 23,
-   "needs_human": 3,
-   "secs": 7.4
+   "removed": 25,
+   "needs_human": 4,
+   "secs": 6.6
   },
   {
    "kind": "fictional",
@@ -403,11 +419,13 @@
     ]
    },
    "after": {
-    "verdict": "PASS",
-    "errors": 0,
+    "verdict": "FAIL",
+    "errors": 1,
     "warns": 0,
     "advisories": 2,
-    "rules": []
+    "rules": [
+     "page-crash"
+    ]
    },
    "slop_score": {
     "before": 22,
@@ -415,13 +433,13 @@
    },
    "kept": {
     "headline": false,
-    "sections": 1,
+    "sections": 0,
     "links": 0,
     "visual": false
    },
-   "removed": 23,
-   "needs_human": 3,
-   "secs": 8.5
+   "removed": 25,
+   "needs_human": 4,
+   "secs": 8.1
   },
   {
    "kind": "fictional",
@@ -446,11 +464,13 @@
     ]
    },
    "after": {
-    "verdict": "PASS",
-    "errors": 0,
+    "verdict": "FAIL",
+    "errors": 1,
     "warns": 0,
     "advisories": 2,
-    "rules": []
+    "rules": [
+     "page-crash"
+    ]
    },
    "slop_score": {
     "before": 22,
@@ -458,13 +478,13 @@
    },
    "kept": {
     "headline": false,
-    "sections": 1,
+    "sections": 0,
     "links": 0,
     "visual": false
    },
-   "removed": 23,
-   "needs_human": 3,
-   "secs": 8.4
+   "removed": 25,
+   "needs_human": 4,
+   "secs": 9.1
   },
   {
    "kind": "fictional",
@@ -489,11 +509,13 @@
     ]
    },
    "after": {
-    "verdict": "PASS",
-    "errors": 0,
+    "verdict": "FAIL",
+    "errors": 1,
     "warns": 0,
     "advisories": 2,
-    "rules": []
+    "rules": [
+     "page-crash"
+    ]
    },
    "slop_score": {
     "before": 22,
@@ -501,13 +523,13 @@
    },
    "kept": {
     "headline": false,
-    "sections": 1,
+    "sections": 0,
     "links": 0,
     "visual": false
    },
-   "removed": 23,
-   "needs_human": 3,
-   "secs": 8.4
+   "removed": 25,
+   "needs_human": 4,
+   "secs": 8.1
   },
   {
    "kind": "fictional",
@@ -532,11 +554,13 @@
     ]
    },
    "after": {
-    "verdict": "PASS",
-    "errors": 0,
+    "verdict": "FAIL",
+    "errors": 1,
     "warns": 0,
     "advisories": 2,
-    "rules": []
+    "rules": [
+     "page-crash"
+    ]
    },
    "slop_score": {
     "before": 22,
@@ -544,13 +568,13 @@
    },
    "kept": {
     "headline": false,
-    "sections": 1,
+    "sections": 0,
     "links": 0,
     "visual": false
    },
-   "removed": 23,
-   "needs_human": 3,
-   "secs": 8.4
+   "removed": 25,
+   "needs_human": 4,
+   "secs": 9.0
   },
   {
    "kind": "real",
@@ -583,9 +607,9 @@
     "links": 8,
     "visual": true
    },
-   "removed": 17,
+   "removed": 33,
    "needs_human": 0,
-   "secs": 16.3
+   "secs": 14.5
   },
   {
    "kind": "real",
@@ -621,9 +645,9 @@
     "links": 0,
     "visual": false
    },
-   "removed": 41,
+   "removed": 42,
    "needs_human": 1,
-   "secs": 13.2
+   "secs": 12.0
   },
   {
    "kind": "real",
@@ -661,9 +685,9 @@
     "links": 0,
     "visual": false
    },
-   "removed": 11,
+   "removed": 10,
    "needs_human": 2,
-   "secs": 10.9
+   "secs": 10.0
   },
   {
    "kind": "real",
@@ -681,7 +705,7 @@
     "verdict": "PASS",
     "errors": 0,
     "warns": 0,
-    "advisories": 0,
+    "advisories": 1,
     "rules": []
    },
    "slop_score": {
@@ -694,9 +718,9 @@
     "links": 6,
     "visual": true
    },
-   "removed": 16,
+   "removed": 18,
    "needs_human": 0,
-   "secs": 14.3
+   "secs": 13.4
   },
   {
    "kind": "real",
@@ -730,9 +754,9 @@
     "links": 0,
     "visual": true
    },
-   "removed": 34,
+   "removed": 37,
    "needs_human": 1,
-   "secs": 12.6
+   "secs": 12.7
   },
   {
    "kind": "real",
@@ -766,9 +790,9 @@
     "links": 0,
     "visual": true
    },
-   "removed": 34,
+   "removed": 37,
    "needs_human": 1,
-   "secs": 12.4
+   "secs": 11.0
   },
   {
    "kind": "real",
@@ -802,9 +826,9 @@
     "links": 0,
     "visual": false
    },
-   "removed": 2,
+   "removed": 1,
    "needs_human": 1,
-   "secs": 18.8
+   "secs": 11.6
   },
   {
    "kind": "real",
@@ -834,13 +858,13 @@
    },
    "kept": {
     "headline": true,
-    "sections": 6,
+    "sections": 5,
     "links": 0,
     "visual": true
    },
-   "removed": 32,
+   "removed": 34,
    "needs_human": 0,
-   "secs": 18.5
+   "secs": 15.4
   },
   {
    "kind": "real",
@@ -880,7 +904,7 @@
    },
    "removed": 18,
    "needs_human": 2,
-   "secs": 12.6
+   "secs": 10.3
   },
   {
    "kind": "real",
@@ -916,9 +940,9 @@
     "links": 1,
     "visual": false
    },
-   "removed": 6,
+   "removed": 7,
    "needs_human": 2,
-   "secs": 13.1
+   "secs": 10.9
   },
   {
    "kind": "real",
@@ -953,9 +977,9 @@
     "links": 2,
     "visual": false
    },
-   "removed": 12,
+   "removed": 30,
    "needs_human": 1,
-   "secs": 11.6
+   "secs": 11.9
   },
   {
    "kind": "real",
@@ -979,7 +1003,7 @@
     "verdict": "PASS",
     "errors": 0,
     "warns": 0,
-    "advisories": 0,
+    "advisories": 1,
     "rules": []
    },
    "slop_score": {
@@ -992,9 +1016,9 @@
     "links": 3,
     "visual": true
    },
-   "removed": 26,
+   "removed": 44,
    "needs_human": 0,
-   "secs": 12.4
+   "secs": 11.0
   },
   {
    "kind": "real",
@@ -1030,7 +1054,7 @@
    },
    "removed": 11,
    "needs_human": 1,
-   "secs": 13.0
+   "secs": 10.7
   },
   {
    "kind": "real",
@@ -1048,7 +1072,7 @@
     "verdict": "PASS",
     "errors": 0,
     "warns": 0,
-    "advisories": 0,
+    "advisories": 1,
     "rules": []
    },
    "slop_score": {
@@ -1061,9 +1085,9 @@
     "links": 6,
     "visual": true
    },
-   "removed": 16,
+   "removed": 18,
    "needs_human": 0,
-   "secs": 12.8
+   "secs": 14.1
   },
   {
    "kind": "real",
@@ -1093,12 +1117,12 @@
    "kept": {
     "headline": true,
     "sections": 1,
-    "links": 5,
+    "links": 4,
     "visual": false
    },
-   "removed": 5,
+   "removed": 6,
    "needs_human": 1,
-   "secs": 12.5
+   "secs": 11.2
   },
   {
    "kind": "real",
@@ -1134,9 +1158,9 @@
     "links": 8,
     "visual": true
    },
-   "removed": 517,
+   "removed": 540,
    "needs_human": 0,
-   "secs": 16.7
+   "secs": 15.1
   },
   {
    "kind": "real",
@@ -1144,10 +1168,10 @@
    "url": "https://ocean-spark-sim.lovable.app",
    "layout": "document",
    "before": {
-    "verdict": "PASS",
-    "errors": 0,
-    "warns": 2,
-    "advisories": 5,
+    "verdict": "FAIL",
+    "errors": 1,
+    "warns": 1,
+    "advisories": 6,
     "rules": [
      "layout-template-fingerprint",
      "unsourced-claim"
@@ -1170,9 +1194,9 @@
     "links": 0,
     "visual": false
    },
-   "removed": 25,
+   "removed": 34,
    "needs_human": 1,
-   "secs": 13.9
+   "secs": 12.7
   },
   {
    "kind": "real",
@@ -1212,7 +1236,7 @@
    },
    "removed": 7,
    "needs_human": 2,
-   "secs": 11.5
+   "secs": 11.4
   },
   {
    "kind": "real",
@@ -1252,7 +1276,7 @@
     "links": 8,
     "visual": false
    },
-   "removed": 27,
+   "removed": 35,
    "needs_human": 2,
    "secs": 12.0
   },
@@ -1290,9 +1314,9 @@
     "links": 2,
     "visual": false
    },
-   "removed": 28,
+   "removed": 24,
    "needs_human": 2,
-   "secs": 11.4
+   "secs": 10.4
   },
   {
    "kind": "real",
@@ -1328,9 +1352,9 @@
     "links": 4,
     "visual": false
    },
-   "removed": 18,
+   "removed": 17,
    "needs_human": 1,
-   "secs": 12.5
+   "secs": 10.9
   },
   {
    "kind": "real",
@@ -1366,9 +1390,9 @@
     "links": 3,
     "visual": false
    },
-   "removed": 357,
+   "removed": 403,
    "needs_human": 2,
-   "secs": 12.4
+   "secs": 10.7
   },
   {
    "kind": "real",
@@ -1404,9 +1428,9 @@
     "links": 2,
     "visual": false
    },
-   "removed": 22,
+   "removed": 30,
    "needs_human": 1,
-   "secs": 15.7
+   "secs": 14.2
   },
   {
    "kind": "real",
@@ -1440,9 +1464,9 @@
     "links": 0,
     "visual": false
    },
-   "removed": 6,
+   "removed": 7,
    "needs_human": 1,
-   "secs": 13.1
+   "secs": 12.0
   },
   {
    "kind": "real",
@@ -1478,7 +1502,7 @@
    },
    "removed": 1,
    "needs_human": 1,
-   "secs": 12.6
+   "secs": 11.7
   },
   {
    "kind": "real",
@@ -1513,9 +1537,9 @@
     "links": 8,
     "visual": false
    },
-   "removed": 41,
+   "removed": 60,
    "needs_human": 1,
-   "secs": 11.1
+   "secs": 10.4
   },
   {
    "kind": "real",
@@ -1557,7 +1581,7 @@
    },
    "removed": 4,
    "needs_human": 3,
-   "secs": 12.3
+   "secs": 11.4
   },
   {
    "kind": "real",
@@ -1591,9 +1615,9 @@
     "links": 0,
     "visual": false
    },
-   "removed": 173,
+   "removed": 160,
    "needs_human": 2,
-   "secs": 15.1
+   "secs": 12.8
   },
   {
    "kind": "real",
@@ -1604,7 +1628,7 @@
     "verdict": "FAIL",
     "errors": 1,
     "warns": 7,
-    "advisories": 8,
+    "advisories": 7,
     "rules": [
      "console-errors",
      "failed-requests",
@@ -1633,9 +1657,9 @@
     "links": 8,
     "visual": true
    },
-   "removed": 414,
+   "removed": 487,
    "needs_human": 0,
-   "secs": 17.6
+   "secs": 14.1
   },
   {
    "kind": "real",
@@ -1670,9 +1694,9 @@
     "links": 8,
     "visual": true
    },
-   "removed": 172,
+   "removed": 190,
    "needs_human": 0,
-   "secs": 25.2
+   "secs": 25.7
   },
   {
    "kind": "real",
@@ -1708,47 +1732,15 @@
     "links": 8,
     "visual": true
    },
-   "removed": 71,
+   "removed": 103,
    "needs_human": 0,
-   "secs": 13.2
+   "secs": 12.5
   },
   {
    "kind": "real",
    "name": "aiaware.io",
    "url": "https://aiaware.io",
-   "layout": "product-first",
-   "before": {
-    "verdict": "FAIL",
-    "errors": 1,
-    "warns": 3,
-    "advisories": 2,
-    "rules": [
-     "stub-link",
-     "empty-button",
-     "overused-font",
-     "unsourced-claim"
-    ]
-   },
-   "after": {
-    "verdict": "PASS",
-    "errors": 0,
-    "warns": 0,
-    "advisories": 1,
-    "rules": []
-   },
-   "slop_score": {
-    "before": 16,
-    "after": 0
-   },
-   "kept": {
-    "headline": true,
-    "sections": 6,
-    "links": 8,
-    "visual": true
-   },
-   "removed": 36,
-   "needs_human": 0,
-   "secs": 14.2
+   "error": "TimeoutError: Page.goto: Timeout 25000ms exceeded.\nCall log:\n  - navigating to \"https://aiaware.io/\", waiting until \"load\"\n"
   },
   {
    "kind": "real",
@@ -1782,12 +1774,12 @@
    "kept": {
     "headline": true,
     "sections": 6,
-    "links": 8,
+    "links": 7,
     "visual": true
    },
-   "removed": 152,
+   "removed": 178,
    "needs_human": 1,
-   "secs": 16.8
+   "secs": 15.3
   },
   {
    "kind": "real",
@@ -1824,9 +1816,9 @@
     "links": 7,
     "visual": true
    },
-   "removed": 103,
+   "removed": 129,
    "needs_human": 0,
-   "secs": 11.7
+   "secs": 11.9
   },
   {
    "kind": "real",
@@ -1865,9 +1857,9 @@
     "links": 8,
     "visual": true
    },
-   "removed": 267,
+   "removed": 276,
    "needs_human": 0,
-   "secs": 16.6
+   "secs": 14.5
   },
   {
    "kind": "real",
@@ -1904,9 +1896,9 @@
     "links": 2,
     "visual": false
    },
-   "removed": 48,
+   "removed": 64,
    "needs_human": 1,
-   "secs": 15.5
+   "secs": 12.7
   },
   {
    "kind": "real",
@@ -1940,9 +1932,9 @@
     "links": 8,
     "visual": true
    },
-   "removed": 35,
+   "removed": 50,
    "needs_human": 0,
-   "secs": 27.2
+   "secs": 34.7
   },
   {
    "kind": "real",
@@ -1974,12 +1966,12 @@
    "kept": {
     "headline": true,
     "sections": 6,
-    "links": 5,
+    "links": 4,
     "visual": false
    },
-   "removed": 218,
+   "removed": 245,
    "needs_human": 1,
-   "secs": 23.4
+   "secs": 22.6
   },
   {
    "kind": "real",
@@ -2003,7 +1995,7 @@
     "verdict": "PASS",
     "errors": 0,
     "warns": 0,
-    "advisories": 0,
+    "advisories": 1,
     "rules": []
    },
    "slop_score": {
@@ -2016,9 +2008,9 @@
     "links": 8,
     "visual": true
    },
-   "removed": 187,
+   "removed": 273,
    "needs_human": 0,
-   "secs": 21.1
+   "secs": 23.2
   },
   {
    "kind": "real",
@@ -2053,9 +2045,9 @@
     "links": 8,
     "visual": true
    },
-   "removed": 84,
+   "removed": 101,
    "needs_human": 0,
-   "secs": 18.7
+   "secs": 15.5
   },
   {
    "kind": "real",
@@ -2088,9 +2080,9 @@
     "links": 0,
     "visual": true
    },
-   "removed": 32,
+   "removed": 42,
    "needs_human": 0,
-   "secs": 12.9
+   "secs": 11.2
   },
   {
    "kind": "real",
@@ -2126,9 +2118,9 @@
     "links": 8,
     "visual": true
    },
-   "removed": 138,
+   "removed": 184,
    "needs_human": 0,
-   "secs": 17.1
+   "secs": 15.6
   },
   {
    "kind": "real",
@@ -2171,9 +2163,9 @@
     "links": 8,
     "visual": true
    },
-   "removed": 499,
+   "removed": 509,
    "needs_human": 1,
-   "secs": 21.0
+   "secs": 24.7
   },
   {
    "kind": "real",
@@ -2210,9 +2202,9 @@
     "links": 8,
     "visual": true
    },
-   "removed": 129,
+   "removed": 155,
    "needs_human": 0,
-   "secs": 13.8
+   "secs": 24.1
   },
   {
    "kind": "real",
@@ -2251,9 +2243,9 @@
     "links": 8,
     "visual": true
    },
-   "removed": 398,
+   "removed": 423,
    "needs_human": 0,
-   "secs": 16.0
+   "secs": 21.1
   },
   {
    "kind": "real",
@@ -2289,9 +2281,9 @@
     "links": 8,
     "visual": true
    },
-   "removed": 127,
+   "removed": 167,
    "needs_human": 0,
-   "secs": 16.4
+   "secs": 13.2
   },
   {
    "kind": "real",
@@ -2327,7 +2319,7 @@
     "links": 8,
     "visual": true
    },
-   "removed": 173,
+   "removed": 242,
    "needs_human": 0,
    "secs": 14.8
   },
@@ -2368,9 +2360,9 @@
     "links": 8,
     "visual": true
    },
-   "removed": 863,
+   "removed": 939,
    "needs_human": 0,
-   "secs": 17.5
+   "secs": 16.3
   },
   {
    "kind": "real",
@@ -2403,9 +2395,9 @@
     "links": 8,
     "visual": true
    },
-   "removed": 124,
+   "removed": 157,
    "needs_human": 0,
-   "secs": 14.0
+   "secs": 15.5
   },
   {
    "kind": "real",
@@ -2441,9 +2433,9 @@
     "links": 2,
     "visual": false
    },
-   "removed": 54,
+   "removed": 87,
    "needs_human": 1,
-   "secs": 14.4
+   "secs": 13.1
   },
   {
    "kind": "real",
@@ -2478,9 +2470,9 @@
     "links": 8,
     "visual": true
    },
-   "removed": 53,
+   "removed": 66,
    "needs_human": 0,
-   "secs": 21.1
+   "secs": 18.1
   },
   {
    "kind": "real",
@@ -2489,10 +2481,11 @@
    "layout": "product-first",
    "before": {
     "verdict": "FAIL",
-    "errors": 1,
+    "errors": 2,
     "warns": 6,
     "advisories": 8,
     "rules": [
+     "script-error",
      "empty-button",
      "low-contrast",
      "overused-font",
@@ -2519,9 +2512,9 @@
     "links": 8,
     "visual": true
    },
-   "removed": 369,
+   "removed": 397,
    "needs_human": 0,
-   "secs": 17.2
+   "secs": 26.0
   },
   {
    "kind": "real",
@@ -2559,9 +2552,9 @@
     "links": 8,
     "visual": true
    },
-   "removed": 113,
+   "removed": 132,
    "needs_human": 0,
-   "secs": 15.4
+   "secs": 14.3
   },
   {
    "kind": "real",
@@ -2600,9 +2593,9 @@
     "links": 8,
     "visual": true
    },
-   "removed": 55,
+   "removed": 84,
    "needs_human": 0,
-   "secs": 18.7
+   "secs": 15.1
   },
   {
    "kind": "real",
@@ -2640,9 +2633,9 @@
     "links": 8,
     "visual": true
    },
-   "removed": 174,
+   "removed": 201,
    "needs_human": 0,
-   "secs": 20.6
+   "secs": 19.6
   },
   {
    "kind": "real",
@@ -2679,9 +2672,9 @@
     "links": 8,
     "visual": true
    },
-   "removed": 245,
+   "removed": 253,
    "needs_human": 0,
-   "secs": 14.0
+   "secs": 11.1
   },
   {
    "kind": "real",
@@ -2717,9 +2710,9 @@
     "links": 8,
     "visual": false
    },
-   "removed": 107,
+   "removed": 129,
    "needs_human": 1,
-   "secs": 13.0
+   "secs": 14.2
   },
   {
    "kind": "real",
@@ -2752,9 +2745,9 @@
     "links": 6,
     "visual": true
    },
-   "removed": 31,
+   "removed": 40,
    "needs_human": 0,
-   "secs": 15.1
+   "secs": 21.2
   },
   {
    "kind": "real",
@@ -2790,9 +2783,9 @@
     "links": 8,
     "visual": true
    },
-   "removed": 41,
+   "removed": 48,
    "needs_human": 0,
-   "secs": 15.0
+   "secs": 13.0
   },
   {
    "kind": "real",
@@ -2828,9 +2821,9 @@
     "links": 6,
     "visual": true
    },
-   "removed": 197,
+   "removed": 209,
    "needs_human": 0,
-   "secs": 30.2
+   "secs": 18.7
   },
   {
    "kind": "real",
@@ -2866,9 +2859,9 @@
     "links": 8,
     "visual": false
    },
-   "removed": 97,
+   "removed": 122,
    "needs_human": 1,
-   "secs": 20.6
+   "secs": 22.5
   },
   {
    "kind": "real",
@@ -2905,9 +2898,9 @@
     "links": 8,
     "visual": false
    },
-   "removed": 106,
+   "removed": 129,
    "needs_human": 1,
-   "secs": 15.7
+   "secs": 11.0
   },
   {
    "kind": "real",
@@ -2917,9 +2910,10 @@
    "before": {
     "verdict": "PASS",
     "errors": 0,
-    "warns": 1,
+    "warns": 2,
     "advisories": 1,
     "rules": [
+     "default-font-stack",
      "unsourced-claim"
     ]
    },
@@ -2940,9 +2934,9 @@
     "links": 8,
     "visual": true
    },
-   "removed": 54,
+   "removed": 76,
    "needs_human": 0,
-   "secs": 13.7
+   "secs": 11.4
   },
   {
    "kind": "real",
@@ -2955,7 +2949,7 @@
     "warns": 3,
     "advisories": 6,
     "rules": [
-     "console-errors",
+     "empty-button",
      "layout-template-fingerprint",
      "unsourced-claim"
     ]
@@ -2964,12 +2958,12 @@
     "verdict": "PASS",
     "errors": 0,
     "warns": 0,
-    "advisories": 2,
+    "advisories": 3,
     "rules": []
    },
    "slop_score": {
     "before": 19,
-    "after": 3
+    "after": 7
    },
    "kept": {
     "headline": true,
@@ -2977,9 +2971,9 @@
     "links": 8,
     "visual": false
    },
-   "removed": 109,
+   "removed": 119,
    "needs_human": 1,
-   "secs": 15.3
+   "secs": 18.8
   },
   {
    "kind": "real",
@@ -3019,9 +3013,9 @@
     "links": 4,
     "visual": false
    },
-   "removed": 60,
+   "removed": 73,
    "needs_human": 2,
-   "secs": 13.8
+   "secs": 17.2
   },
   {
    "kind": "real",
@@ -3059,9 +3053,9 @@
     "links": 6,
     "visual": true
    },
-   "removed": 76,
+   "removed": 107,
    "needs_human": 0,
-   "secs": 19.3
+   "secs": 17.7
   },
   {
    "kind": "real",
@@ -3099,9 +3093,9 @@
     "links": 8,
     "visual": true
    },
-   "removed": 15,
+   "removed": 18,
    "needs_human": 0,
-   "secs": 18.2
+   "secs": 19.1
   },
   {
    "kind": "real",
@@ -3124,7 +3118,7 @@
     "verdict": "PASS",
     "errors": 0,
     "warns": 0,
-    "advisories": 1,
+    "advisories": 0,
     "rules": []
    },
    "slop_score": {
@@ -3137,9 +3131,9 @@
     "links": 8,
     "visual": true
    },
-   "removed": 125,
+   "removed": 175,
    "needs_human": 0,
-   "secs": 17.3
+   "secs": 15.7
   },
   {
    "kind": "real",
@@ -3176,9 +3170,9 @@
     "links": 8,
     "visual": true
    },
-   "removed": 146,
+   "removed": 153,
    "needs_human": 0,
-   "secs": 16.8
+   "secs": 19.1
   },
   {
    "kind": "real",
@@ -3216,9 +3210,9 @@
     "links": 8,
     "visual": true
    },
-   "removed": 753,
+   "removed": 772,
    "needs_human": 0,
-   "secs": 18.6
+   "secs": 14.5
   },
   {
    "kind": "real",
@@ -3252,9 +3246,9 @@
     "links": 8,
     "visual": false
    },
-   "removed": 15,
+   "removed": 17,
    "needs_human": 1,
-   "secs": 12.8
+   "secs": 10.8
   },
   {
    "kind": "real",
@@ -3290,9 +3284,9 @@
     "links": 8,
     "visual": false
    },
-   "removed": 97,
+   "removed": 112,
    "needs_human": 1,
-   "secs": 14.0
+   "secs": 16.0
   },
   {
    "kind": "real",
@@ -3328,9 +3322,9 @@
     "links": 8,
     "visual": true
    },
-   "removed": 101,
+   "removed": 132,
    "needs_human": 0,
-   "secs": 12.2
+   "secs": 11.6
   },
   {
    "kind": "real",
@@ -3365,9 +3359,9 @@
     "links": 8,
     "visual": true
    },
-   "removed": 56,
+   "removed": 75,
    "needs_human": 0,
-   "secs": 15.5
+   "secs": 16.9
   },
   {
    "kind": "real",
@@ -3403,9 +3397,9 @@
     "links": 8,
     "visual": true
    },
-   "removed": 50,
+   "removed": 55,
    "needs_human": 0,
-   "secs": 13.5
+   "secs": 13.0
   },
   {
    "kind": "real",
@@ -3416,7 +3410,7 @@
     "verdict": "FAIL",
     "errors": 2,
     "warns": 4,
-    "advisories": 11,
+    "advisories": 12,
     "rules": [
      "stub-link",
      "empty-button",
@@ -3443,9 +3437,9 @@
     "links": 8,
     "visual": true
    },
-   "removed": 191,
+   "removed": 235,
    "needs_human": 0,
-   "secs": 16.3
+   "secs": 12.4
   },
   {
    "kind": "real",
@@ -3491,7 +3485,7 @@
    },
    "removed": 0,
    "needs_human": 4,
-   "secs": 12.9
+   "secs": 10.2
   },
   {
    "kind": "real",
@@ -3502,7 +3496,7 @@
     "verdict": "FAIL",
     "errors": 1,
     "warns": 4,
-    "advisories": 7,
+    "advisories": 6,
     "rules": [
      "empty-button",
      "low-contrast",
@@ -3528,9 +3522,9 @@
     "links": 8,
     "visual": false
    },
-   "removed": 163,
+   "removed": 196,
    "needs_human": 1,
-   "secs": 19.4
+   "secs": 16.6
   },
   {
    "kind": "real",
@@ -3541,7 +3535,7 @@
     "verdict": "FAIL",
     "errors": 1,
     "warns": 5,
-    "advisories": 10,
+    "advisories": 9,
     "rules": [
      "empty-button",
      "low-contrast",
@@ -3555,7 +3549,7 @@
     "verdict": "PASS",
     "errors": 0,
     "warns": 0,
-    "advisories": 0,
+    "advisories": 1,
     "rules": []
    },
    "slop_score": {
@@ -3568,9 +3562,9 @@
     "links": 8,
     "visual": true
    },
-   "removed": 383,
+   "removed": 445,
    "needs_human": 0,
-   "secs": 15.7
+   "secs": 13.4
   },
   {
    "kind": "real",
@@ -3609,9 +3603,9 @@
     "links": 8,
     "visual": true
    },
-   "removed": 354,
+   "removed": 364,
    "needs_human": 0,
-   "secs": 31.7
+   "secs": 42.7
   },
   {
    "kind": "real",
@@ -3651,9 +3645,9 @@
     "links": 8,
     "visual": false
    },
-   "removed": 154,
+   "removed": 175,
    "needs_human": 1,
-   "secs": 24.5
+   "secs": 36.1
   },
   {
    "kind": "real",
@@ -3689,9 +3683,9 @@
     "links": 8,
     "visual": true
    },
-   "removed": 114,
+   "removed": 138,
    "needs_human": 0,
-   "secs": 20.1
+   "secs": 19.9
   },
   {
    "kind": "real",
@@ -3730,9 +3724,9 @@
     "links": 3,
     "visual": true
    },
-   "removed": 33,
+   "removed": 45,
    "needs_human": 0,
-   "secs": 19.0
+   "secs": 22.1
   },
   {
    "kind": "real",
@@ -3770,9 +3764,9 @@
     "links": 8,
     "visual": false
    },
-   "removed": 192,
+   "removed": 216,
    "needs_human": 1,
-   "secs": 25.6
+   "secs": 47.6
   },
   {
    "kind": "real",
@@ -3806,9 +3800,9 @@
     "links": 8,
     "visual": true
    },
-   "removed": 152,
+   "removed": 221,
    "needs_human": 0,
-   "secs": 16.1
+   "secs": 13.1
   },
   {
    "kind": "real",
@@ -3819,7 +3813,7 @@
     "verdict": "FAIL",
     "errors": 1,
     "warns": 3,
-    "advisories": 5,
+    "advisories": 4,
     "rules": [
      "mobile-overflow",
      "empty-button",
@@ -3844,9 +3838,9 @@
     "links": 8,
     "visual": true
    },
-   "removed": 11,
+   "removed": 12,
    "needs_human": 0,
-   "secs": 11.5
+   "secs": 13.2
   },
   {
    "kind": "real",
@@ -3883,9 +3877,9 @@
     "links": 8,
     "visual": false
    },
-   "removed": 129,
+   "removed": 159,
    "needs_human": 1,
-   "secs": 14.3
+   "secs": 13.8
   },
   {
    "kind": "real",
@@ -3919,9 +3913,9 @@
     "links": 8,
     "visual": true
    },
-   "removed": 109,
+   "removed": 133,
    "needs_human": 0,
-   "secs": 19.2
+   "secs": 15.5
   },
   {
    "kind": "real",
@@ -3957,9 +3951,9 @@
     "links": 3,
     "visual": true
    },
-   "removed": 20,
+   "removed": 26,
    "needs_human": 0,
-   "secs": 20.1
+   "secs": 14.4
   },
   {
    "kind": "real",
@@ -3994,9 +3988,9 @@
     "links": 8,
     "visual": true
    },
-   "removed": 116,
+   "removed": 174,
    "needs_human": 0,
-   "secs": 13.8
+   "secs": 13.0
   },
   {
    "kind": "real",
@@ -4031,9 +4025,9 @@
     "links": 8,
     "visual": true
    },
-   "removed": 39,
+   "removed": 46,
    "needs_human": 0,
-   "secs": 25.7
+   "secs": 25.0
   },
   {
    "kind": "real",
@@ -4070,9 +4064,9 @@
     "links": 8,
     "visual": true
    },
-   "removed": 64,
+   "removed": 91,
    "needs_human": 0,
-   "secs": 18.6
+   "secs": 15.4
   },
   {
    "kind": "real",
@@ -4110,9 +4104,9 @@
     "links": 8,
     "visual": true
    },
-   "removed": 77,
+   "removed": 103,
    "needs_human": 0,
-   "secs": 17.5
+   "secs": 15.2
   },
   {
    "kind": "real",
@@ -4147,7 +4141,7 @@
    },
    "removed": 2,
    "needs_human": 1,
-   "secs": 16.6
+   "secs": 13.4
   },
   {
    "kind": "real",
@@ -4184,9 +4178,9 @@
     "links": 2,
     "visual": true
    },
-   "removed": 93,
+   "removed": 111,
    "needs_human": 0,
-   "secs": 14.0
+   "secs": 13.3
   },
   {
    "kind": "real",
@@ -4223,9 +4217,9 @@
     "links": 8,
     "visual": true
    },
-   "removed": 52,
+   "removed": 90,
    "needs_human": 0,
-   "secs": 13.9
+   "secs": 21.4
   },
   {
    "kind": "real",
@@ -4264,9 +4258,9 @@
     "links": 8,
     "visual": true
    },
-   "removed": 305,
+   "removed": 355,
    "needs_human": 0,
-   "secs": 18.9
+   "secs": 20.5
   },
   {
    "kind": "real",
@@ -4291,7 +4285,7 @@
     "verdict": "PASS",
     "errors": 0,
     "warns": 0,
-    "advisories": 1,
+    "advisories": 2,
     "rules": []
    },
    "slop_score": {
@@ -4304,9 +4298,9 @@
     "links": 8,
     "visual": true
    },
-   "removed": 85,
+   "removed": 109,
    "needs_human": 0,
-   "secs": 15.6
+   "secs": 12.9
   },
   {
    "kind": "real",
@@ -4341,9 +4335,9 @@
     "links": 1,
     "visual": false
    },
-   "removed": 50,
+   "removed": 57,
    "needs_human": 1,
-   "secs": 11.7
+   "secs": 11.1
   },
   {
    "kind": "real",
@@ -4353,10 +4347,9 @@
    "before": {
     "verdict": "FAIL",
     "errors": 1,
-    "warns": 6,
+    "warns": 5,
     "advisories": 5,
     "rules": [
-     "failed-requests",
      "mobile-overflow",
      "missing-meta-description",
      "missing-og-image",
@@ -4384,7 +4377,7 @@
    },
    "removed": 8,
    "needs_human": 2,
-   "secs": 15.4
+   "secs": 12.9
   },
   {
    "kind": "real",
@@ -4419,9 +4412,9 @@
     "links": 8,
     "visual": true
    },
-   "removed": 84,
+   "removed": 90,
    "needs_human": 0,
-   "secs": 15.9
+   "secs": 18.5
   },
   {
    "kind": "real",
@@ -4455,9 +4448,9 @@
     "links": 8,
     "visual": false
    },
-   "removed": 44,
+   "removed": 45,
    "needs_human": 1,
-   "secs": 11.6
+   "secs": 11.7
   },
   {
    "kind": "real",
@@ -4493,9 +4486,9 @@
     "links": 8,
     "visual": true
    },
-   "removed": 146,
+   "removed": 198,
    "needs_human": 0,
-   "secs": 17.5
+   "secs": 18.8
   },
   {
    "kind": "real",
@@ -4531,9 +4524,9 @@
     "links": 8,
     "visual": true
    },
-   "removed": 76,
+   "removed": 100,
    "needs_human": 0,
-   "secs": 65.3
+   "secs": 75.1
   },
   {
    "kind": "real",
@@ -4568,9 +4561,9 @@
     "links": 3,
     "visual": true
    },
-   "removed": 24,
+   "removed": 28,
    "needs_human": 0,
-   "secs": 13.9
+   "secs": 11.7
   },
   {
    "kind": "real",
@@ -4604,9 +4597,9 @@
     "links": 8,
     "visual": true
    },
-   "removed": 116,
+   "removed": 150,
    "needs_human": 0,
-   "secs": 15.9
+   "secs": 12.7
   },
   {
    "kind": "real",
@@ -4644,9 +4637,9 @@
     "links": 8,
     "visual": true
    },
-   "removed": 88,
+   "removed": 111,
    "needs_human": 0,
-   "secs": 13.9
+   "secs": 22.1
   },
   {
    "kind": "real",
@@ -4682,9 +4675,9 @@
     "links": 8,
     "visual": true
    },
-   "removed": 157,
+   "removed": 184,
    "needs_human": 0,
-   "secs": 12.4
+   "secs": 10.5
   },
   {
    "kind": "real",
@@ -4720,9 +4713,9 @@
     "links": 8,
     "visual": true
    },
-   "removed": 75,
+   "removed": 104,
    "needs_human": 0,
-   "secs": 13.1
+   "secs": 11.1
   }
  ]
 }

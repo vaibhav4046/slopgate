@@ -167,3 +167,11 @@ def test_claimed_exception_extracted():
 
 def test_claimed_exception_none_when_not_named():
     assert parse_report("# divide is slow\n\nIn `src/calc.py`, divide is slow.\n").claimed_exception is None
+
+
+def test_blank_lines_and_repeated_defs_parse_in_linear_time():
+    import time
+    start = time.monotonic()
+    parse_report("\n" * 50_000)
+    parse_report("def " * 12_500)
+    assert time.monotonic() - start < 3  # was 26 s and 7 s

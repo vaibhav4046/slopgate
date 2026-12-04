@@ -17,7 +17,7 @@ import socket
 import threading
 import time
 from pathlib import Path
-from urllib.parse import urljoin, urlparse
+from urllib.parse import urljoin, urlparse, urlunparse
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
 DEMO_ROOT = (PROJECT_ROOT / "demo-repos").resolve()
@@ -28,6 +28,9 @@ _GIT_URL = re.compile(r"^https://[A-Za-z0-9.-]+(:\d+)?/[A-Za-z0-9._~/-]+$")
 
 class GuardError(ValueError):
     """Input refused; the message is safe to show to the caller."""
+
+
+FETCH_DEADLINE_SECONDS = 20
 
 
 def check_repo_path(repo_path: str) -> None:
@@ -45,7 +48,8 @@ def check_repo_url(repo_url: str) -> None:
     check_public_host(urlparse(repo_url).hostname or "")
 
 
-def check_public_host(host: str) -> None:
+def check_public_host(host: str) -> str:
+    """Refuse a host with any non-public address; return one checked address."""
     try:
         infos = socket.getaddrinfo(host, None)
     except (socket.gaierror, UnicodeError) as exc:
@@ -55,6 +59,9 @@ def check_public_host(host: str) -> None:
         if not addr.is_global:
             raise GuardError(f"host {host!r} resolves to a non-public "
                              f"address; refused")
+    if not infos:
+        raise GuardError(f"cannot resolve host {host!r}")
+    return infos[0][4][0].split("%")[0]
 
 
 def fetch_html(url: str, *, public_only: bool, client_kwargs: dict) -> tuple[str, str]:
@@ -64,15 +71,25 @@ def fetch_html(url: str, *, public_only: bool, client_kwargs: dict) -> tuple[str
     httpx errors for network failures."""
     import httpx
 
+    deadline = time.monotonic() + FETCH_DEADLINE_SECONDS
     with httpx.Client(timeout=15, follow_redirects=False, **client_kwargs,
                       headers={"User-Agent": "SlopGate-diagnose/0.1"}) as client:
         for _ in range(FETCH_MAX_REDIRECTS + 1):
             parsed = urlparse(url)
             if parsed.scheme not in ("http", "https") or not parsed.hostname:
                 raise GuardError("url must be http(s) with a host")
+            target, headers, ext = url, {}, {}
             if public_only:
-                check_public_host(parsed.hostname)
-            with client.stream("GET", url) as resp:
+                ip = check_public_host(parsed.hostname)
+                if "proxy" not in client_kwargs:
+                    # Connect to the address that was checked. Resolving again here
+                    # would let a rebinding DNS answer swap in 127.0.0.1.
+                    host_ip = f"[{ip}]" if ":" in ip else ip
+                    port = f":{parsed.port}" if parsed.port else ""
+                    target = urlunparse(parsed._replace(netloc=host_ip + port))
+                    headers = {"Host": parsed.hostname + port}
+                    ext = {"sni_hostname": parsed.hostname}
+            with client.stream("GET", target, headers=headers, extensions=ext) as resp:
                 if resp.is_redirect and "location" in resp.headers:
                     url = urljoin(url, resp.headers["location"])
                     continue
@@ -82,7 +99,9 @@ def fetch_html(url: str, *, public_only: bool, client_kwargs: dict) -> tuple[str
                     body.extend(chunk)
                     if len(body) > FETCH_MAX_BYTES:
                         raise GuardError(f"page larger than {FETCH_MAX_BYTES} bytes")
-                return body.decode(resp.encoding or "utf-8", "replace"), str(resp.url)
+                    if time.monotonic() > deadline:
+                        raise GuardError(f"page took longer than {FETCH_DEADLINE_SECONDS} s to download")
+                return body.decode(resp.encoding or "utf-8", "replace"), url
     raise GuardError(f"more than {FETCH_MAX_REDIRECTS} redirects")
 
 

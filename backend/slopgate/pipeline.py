@@ -92,7 +92,8 @@ def run_pipeline(report_text: str, repo_url: str, commit: str | None = None,
     # (see below), so a cache hit always has evidence behind it.
     cache_key = None
     if cache is not None:
-        cache_key = cache.verdict_key(report_text, repo_url, commit or "")
+        # repo_ref, not just the label: the same text against another checkout is another verdict
+        cache_key = cache.verdict_key(report_text, f"{repo_url}|{repo_ref}", commit or "")
         cached = cache.get_json(cache_key)
         if cached:
             try:

@@ -41,35 +41,41 @@ The rebuild takes a slop page and returns a cleaner page built only from what th
   - no numbers that are not in the source;
   - no stub links;
   - valid, deterministic SVG;
-  - the slop score drops on all 12 fictional pages.
+  - the slop score drops on all 12 fictional pages;
+  - clauses are kept verbatim: no trimmed endings, no changed casing, no split abbreviations.
 - `backend/tests/test_public_guards.py`: the endpoint refuses private URLs in public mode.
 - `scripts/rebuild_bench.py` rebuilds the 12 fictional slop pages and every reachable real site in `docs/SLOP100-BEFORE.json`. It gates both versions in a real browser at 1440/768/390 px and writes `docs/REBUILD-RESULTS.json`. Rebuilt HTML of real sites stays local in `build/rebuild/` because it is their copy; only the measurements are published.
 
 ## Results (`docs/REBUILD-RESULTS.json`, 4 Dec 2026)
 
-`python scripts/rebuild_bench.py 4 110`: 121 pages rebuilt and gated, 0 run errors.
+`python scripts/rebuild_bench.py 4 110`: 121 pages, 120 rebuilt and gated, 1 run error (aiaware.io did not load within 25 s).
 
 | | pages | gate PASS before → after | gate errors before → after | gate warnings before → after |
 |---|---|---|---|---|
-| Fictional slop pages | 12 | 0 → 12 | 24 → 0 | 84 → 0 |
-| Real slop sites | 109 | 53 → 108 | 78 → 1 | 388 → 0 |
+| Real slop sites | 108 | 52 → 107 | 79 → 1 | 384 → 0 |
+| Fictional slop pages | 12 | 0 → 0 | 24 → 12 | 84 → 0 |
 
-- Median diagnose slop score (real sites): 15 → 3.
+- Median diagnose slop score (real sites): 15 → 3. Fictional pages: 22 → 3.
 - No page scored worse after the rebuild, and no page went from PASS to FAIL.
-- The one real failure is `page-crash` on openclawdir.com. That rule fires when fewer than 40 characters render. The rebuilt page has 1,743 visible characters and no scripts, and it passed 3 of 3 times when gated on its own. The failure only happens with 4 browsers running in parallel. The table keeps the measured result.
-- 43 of 109 real rebuilds and all 12 fictional ones list `needs_human` items, mostly "no product screenshot on the page". The rebuild says so instead of faking one.
-- The benchmark exposed real bugs, which were fixed before the measured run:
-  - cookie keys, tracker ids, consent-template tokens and escaped SVG were kept as copy. A machine-text filter now drops them, with tests.
-  - a grid track let an image overflow 390 px.
-  - "Used by" headings survived. The rebuild now uses the gate's ledger patterns.
-- A code review then found and fixed three more problems; the numbers above were measured after these fixes:
-  - a quadratic regex on quote-heavy input (40 KB took 25 s; now 0.7 s live, with a test);
-  - splitting on ":", which turned "Pro plan: unlimited projects" into a claim about the whole product;
-  - an invented "What it does" heading.
+- **The 12 fictional pages are all slop, so nothing concrete survives.** Each rebuild is the brand, an empty page and a `needs_human` list ("write what it does, for whom, in one sentence"). The gate fails each with `page-crash`, the rule for fewer than 40 visible characters. That is the correct answer: there is nothing true to publish yet. An earlier run showed 12 of 12 passing; that was a bug (see below), not a better result.
+- The one real failure is `page-crash` on openclawdir.com. In the previous run the rebuilt page had 1,743 visible characters and passed 3 of 3 times when gated on its own; it failed only with 4 browsers in parallel. It failed again in this run and was not re-checked alone.
+- 43 of 108 real rebuilds and all 12 fictional ones list `needs_human` items, mostly "no product screenshot on the page". The rebuild says so instead of faking one.
+
+### Bugs found and fixed before this run
+
+- **Two filters were dead.** The superlative and machine-text patterns held literal backspace bytes where `\b` was meant, so "the best", "#1" and `session_id_token` were kept as copy. An odd-input stress test found it. The earlier published numbers (109 sites, 53 → 108, fictional 0 → 12) were measured with those filters dead and are replaced by the table above.
+- The rebuild edited text instead of only selecting it: "This tool is not for everyone" became "This tool is not.", "So far we support" became "Far we support", "iOS" became "IOS", "Dr. Smith's clinic" lost "Dr.", and `H<sub>2</sub>O` became "H 2 O". Clauses are now kept verbatim or dropped whole.
+- Half of a fake testimonial and a marquee of repeated words ("Fast Secure Scalable Beautiful…") were published from the repo's own example pages.
+- `lang="en"` was hardcoded and pages in scripts without spaces (Japanese) lost all body text. The source `lang` is kept and such text is counted by characters.
+- Sections past the sixth vanished without a trace. They are now listed in `removed`.
+- An image with no alt text got an invented "… screenshot" alt. It now gets the product name.
+- Earlier: cookie keys and escaped SVG kept as copy, a grid track overflowing 390 px, "Used by" headings surviving, a quadratic regex on quote-heavy input, splitting on ":", and an invented "What it does" heading.
+
+Each has a test in `backend/tests/test_rebuild.py`.
 
 ## Limits
 
 - The hosted endpoint fetches raw HTML; it does not run JavaScript. A page that builds itself in JS gives less to keep. The benchmark renders in a browser first.
 - The 6 marks are simple geometry, so two products can share a shape. Colour and wordmark still differ.
 - It rebuilds one page, not a whole site.
-- The filters are patterns, not understanding. Some slop gets through: "Top 1 AI Web Builder" survived on one site. Clause splitting can also leave an odd fragment. Read the result before you ship it.
+- The filters are patterns, not understanding. Some slop gets through: "Top 1 AI Web Builder" survived on one site. Adjacent inline elements with no space between them in the source are joined ("AcmeGlobex"). Read the result before you ship it.

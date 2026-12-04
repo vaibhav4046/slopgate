@@ -44,9 +44,14 @@ class _Page(HTMLParser):
         self._buf_tag = ""
         self._link: list | None = None
         self._in_title = False
+        self.lang = ""
 
     def handle_starttag(self, tag, attrs):
         a = {k: (v or "") for k, v in attrs}
+        if tag == "html" and not self.lang:
+            self.lang = a.get("lang", "").strip()
+        if tag == "br" and self._buf is not None:
+            self._buf.append(" ")
         if (tag in _SKIP and tag != "head") or tag in _SKIP_TEXT:
             self._skip += 1
             return
@@ -72,7 +77,7 @@ class _Page(HTMLParser):
         if tag == "title":
             self._in_title = False
         elif tag == "a" and self._link is not None:
-            self.links.append((self._link[0], _clean_ws(" ".join(self._link[1]))))
+            self.links.append((self._link[0], _clean_ws("".join(self._link[1]))))
             self._link = None
         if tag == self._buf_tag:
             self._flush()
@@ -90,7 +95,7 @@ class _Page(HTMLParser):
 
     def _flush(self):
         if self._buf is not None:
-            text = _clean_ws(" ".join(self._buf))
+            text = _clean_ws("".join(self._buf))
             if text:
                 self.blocks.append((self._buf_tag, text))
         self._buf, self._buf_tag = None, ""
@@ -113,13 +118,15 @@ _EMOJI = re.compile("[\U0001F000-\U0001FAFF☀-➿⭐✨️‍]+")
 _STAT = re.compile(r"\d[\d,.]*\s*(?:\+|%|k\b|m\b|x\b|★|stars?\b)|\b(?:users|customers|teams|companies|uptime|"
                    r"rating|reviews|downloads|trusted by|loved by|join(?:ed)? (?:over|more than))\b", re.I)
 _QUOTE = re.compile(r"[“\"].{8,300}?[”\"]\s*[—–-]\s*\w")
-_SUPERLATIVE = re.compile(r"(?:the (?:most|best|only|leading|ultimate|first)|#1|number one|world'?s|"
+_SUPERLATIVE = re.compile(r"(?<!\w)(?:the (?:most|best|only|leading|ultimate|first)\b|#1\b|number one|world'?s|"
                           r"industry[- ]leading|top[- ]rated|award[- ]winning|all[- ]in[- ]one|intuitive|effortless(?:ly)?|"
                           r"powerful|magic(?:al)?|10x)", re.I)
-_FILLER_TAIL = re.compile(r"\s*(?:,?\s*and (?:more|beyond|everything in between|so much more)|"
-                          r"for everyone|like never before|in one place|and much more)\s*[.!]*$", re.I)
-_LEAD_JOIN = re.compile(r"^(?:and|but|so|or|then|plus|with)\s+", re.I)
-_CLAUSE_SPLIT = re.compile(r"\s+[—–]\s+|;\s+|(?<=[.!?])\s+")
+_FILLER_TAIL = re.compile(r"(?:,?\s*and (?:more|beyond|everything in between|so much more|much more)|"
+                          r"like never before)\s*[.!]*$", re.I)
+# A sentence ends at .!? unless the next word is lowercase ("the U.S. and Canada")
+# or the dot belongs to a title ("Dr. Smith").
+_CLAUSE_SPLIT = re.compile(r"\s+[—–]\s+|;\s+|(?<=[.!?])(?<!\bDr\.)(?<!\bMr\.)(?<!\bMs\.)(?<!\bSt\.)"
+                           r"(?<!\bMrs\.)(?<!\bvs\.)(?<!\bNo\.)(?<!\bInc\.)(?<!\bLtd\.)\s+(?![a-z])")
 _GENERIC = re.compile(r"^(?:get started|sign up|learn more|watch demo|book a demo|try (?:it )?free|"
                       r"start (?:your )?free trial|contact us|all rights reserved|privacy|terms)\b", re.I)
 
@@ -130,7 +137,7 @@ def _banned() -> list[re.Pattern]:
 
 
 # Cookie keys, tracker ids, template tokens, escaped markup, hashes: not copy.
-_MACHINE = re.compile(r"[<>{}]|#\w+#|\w*_\w*_\w*|\S{28,}|(?=\w*\d)(?=\w*[a-z])\w{20,}")
+_MACHINE = re.compile(r"[<>{}]|#\w+#|\b\w*_\w*_\w*\b|\S{28,}|\b(?=\w*\d)(?=\w*[a-z])\w{20,}\b")
 
 
 def _why_dropped(clause: str, banned: list[re.Pattern], min_words: int = 3) -> str | None:
@@ -139,7 +146,7 @@ def _why_dropped(clause: str, banned: list[re.Pattern], min_words: int = 3) -> s
         return "machine text (code, ids, tokens), not copy"
     if PLACEHOLDER.search(clause):
         return "placeholder copy"
-    if _QUOTE.search(clause) or CLAIM_QUOTE.search(clause) or (clause[:1] in "“\"" and clause.rstrip()[-1:] in "”\""):
+    if _QUOTE.search(clause) or CLAIM_QUOTE.search(clause) or clause[:1] in "“\"" or "“" in clause or "”" in clause:
         return "unattributed testimonial"
     if _STAT.search(clause) or CLAIM_NUM.search(clause) or CLAIM_TRUST.search(clause):
         return "unsourced stat or social proof"
@@ -152,11 +159,18 @@ def _why_dropped(clause: str, banned: list[re.Pattern], min_words: int = 3) -> s
         return "AI punchline cadence"
     if _GENERIC.match(clause):
         return "generic call to action"
-    if len(re.findall(r"[A-Za-z]{2,}", clause)) < min_words:
+    if _FILLER_TAIL.search(clause):
+        return "filler ending (\"and more\")"
+    words = re.findall(r"[^\W\d_]{2,}", clause)  # letters in any script
+    if len(words) >= 6 and len({w.lower() for w in words}) * 2 <= len(words):
+        return "repeated words, not a sentence"
+    # Scripts written without spaces (Japanese, Chinese) are one "word": count characters instead.
+    if len(words) < min_words and len(re.findall(r"[^\W\d_a-zA-Z]", clause)) < 6:
         return "too short to say anything"
     return None
 
 
+_MAX_SECTIONS = 6
 _MAX_CLAUSE = 400  # also bounds regex work per clause on 2 MB inputs
 
 
@@ -165,7 +179,7 @@ def clean_clauses(text: str, banned: list[re.Pattern], min_words: int = 3) -> tu
     kept, dropped = [], []
     prev_dropped = False
     for raw in _CLAUSE_SPLIT.split(_EMOJI.sub("", text)):
-        clause = _LEAD_JOIN.sub("", _FILLER_TAIL.sub("", raw.strip(" ,.!—–-")))
+        clause = raw.strip(" ,.!—–-")
         if not clause:
             continue
         if len(clause) > _MAX_CLAUSE:
@@ -180,7 +194,8 @@ def clean_clauses(text: str, banned: list[re.Pattern], min_words: int = 3) -> tu
 
 
 def _sentence(c: str) -> str:
-    c = c[0].upper() + c[1:]
+    if c.split()[0].islower():  # not "iOS", "eBay", "npm-check" stays as written apart from the capital
+        c = c[0].upper() + c[1:]
     return c if c[-1] in ".!?" else c + "."
 
 
@@ -330,12 +345,15 @@ def extract(html: str, source_url: str | None = None) -> dict:
         src = urljoin(source_url, im["src"]) if source_url else im["src"]
         big = max(im["w"], im["h"]) >= 400 or (not im["w"] and "logo" not in src.lower() and "icon" not in src.lower())
         if urlparse(src).scheme == "https" and big:
-            visual = {"src": src, "alt": im["alt"].strip() or f"{name} screenshot"}
+            visual = {"src": src, "alt": im["alt"].strip() or name}
             break
 
-    return {"name": name, "headline": headline, "sections": dedup[:6], "links": links[:8], "visual": visual,
+    for s in dedup[_MAX_SECTIONS:]:
+        removed.append({"text": s["title"] or s["items"][0][:80],
+                        "reason": f"section left out: the rebuilt page holds {_MAX_SECTIONS} sections"})
+    return {"name": name, "headline": headline, "sections": dedup[:_MAX_SECTIONS], "links": links[:8], "visual": visual,
             "og_image": p.meta.get("og:image") if urlparse(p.meta.get("og:image", "")).scheme == "https" else None,
-            "removed": removed, "lang": "en"}
+            "removed": removed, "lang": p.lang if re.fullmatch(r"[A-Za-z]{2,3}(?:-[A-Za-z0-9]{2,8})*", p.lang) else "en"}
 
 
 # ---------------------------------------------------------------- render

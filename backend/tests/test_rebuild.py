@@ -111,7 +111,7 @@ def test_labelled_clause_keeps_its_subject():
 
 
 def test_rest_of_a_removed_sentence_is_dropped_not_orphaned():
-    kept, dropped = clean_clauses("Lorem ipsum dolor. makes invoicing tools for agencies.", _banned())
+    kept, dropped = clean_clauses("Lorem ipsum dolor; makes invoicing tools for agencies.", _banned())
     assert kept == [] and dropped[-1]["reason"] == "rest of a removed sentence"
 
 
@@ -120,3 +120,56 @@ def test_svg_title_cannot_name_the_product_and_no_invented_heading():
                       "<h1>Ledgerly matches bank lines to invoices</h1><p>Unmatched lines wait in a review queue.</p>")
     assert rb["name"] == "Ledgerly"
     assert "What it does" not in rb["html"]
+
+
+# ---- found by the odd-input stress test (4 Dec 2026) ----
+
+def _kept(text):
+    return clean_clauses(text, _banned())[0]
+
+
+def test_superlative_and_machine_filters_are_alive():
+    # both regexes once held literal backspace bytes where a word boundary was meant, so they matched nothing
+    assert _kept("The #1 invoicing tool for plumbers") == []
+    assert _kept("We are the best invoicing tool for plumbers") == []
+    assert _kept("The session_id_token is stored locally on disk") == []
+
+
+def test_clauses_are_kept_verbatim_never_trimmed():
+    assert _kept("This tool is not for everyone") == ["This tool is not for everyone"]
+    assert _kept("Never store all your keys in one place") == ["Never store all your keys in one place"]
+    assert _kept("So far we support three export formats") == ["So far we support three export formats"]
+    assert _kept("Invoices, reminders, and so much more") == []
+
+
+def test_abbreviations_do_not_split_a_sentence():
+    assert _kept("Dr. Smith's clinic books patients online") == ["Dr. Smith's clinic books patients online"]
+    assert _kept("Works in the U.S. and Canada only") == ["Works in the U.S. and Canada only"]
+
+
+def test_half_a_testimonial_and_marquee_filler_are_dropped():
+    html = ("<title>BrewBook</title><h1>BrewBook books brewery tours</h1>"
+            "<div>⚡ Fast ⚡ Secure ⚡ Scalable ⚡ Beautiful ⚡ Fast ⚡ Secure ⚡ Scalable ⚡ Beautiful</div>"
+            "<p>“BrewBook changed the way we work — a total game-changer for our whole team.” — Sarah J., CEO</p>")
+    page = rebuild_html(html)["html"]
+    assert "changed the way" not in page and "Scalable" not in page
+
+
+def test_inline_tags_casing_lang_and_alt_are_not_altered():
+    page = rebuild_html('<html lang="ja"><title>Mizu</title><h1>Mizu tracks water use</h1>'
+                        "<h2>Details</h2><p>H<sub>2</sub>O readings sync hourly to the app.</p>"
+                        "<p>iOS and Android apps are both free to download.</p>"
+                        "<p>水の使用量を毎時間記録して家庭の節水に役立てます。</p>"
+                        '<img src="https://mizu.example/shot.png" width="800" height="500">')["html"]
+    assert '<html lang="ja"' in page
+    assert "H2O readings" in page and "iOS and Android" in page and "IOS" not in page
+    assert "水の使用量" in page
+    assert "Mizu screenshot" not in page
+
+
+def test_sections_over_the_cap_are_reported_not_silently_lost():
+    html = "<title>Acme</title><h1>Acme exports your files</h1>" + "".join(
+        f"<h2>Part {w}</h2><p>The {w} module exports plain CSV files.</p>"
+        for w in ("alpha", "bravo", "charlie", "delta", "echo", "foxtrot", "golf", "hotel"))
+    removed = rebuild_html(html)["removed"]
+    assert sum("section left out" in r["reason"] for r in removed) == 2

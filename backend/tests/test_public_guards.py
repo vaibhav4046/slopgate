@@ -145,3 +145,52 @@ def test_rebuild_endpoint_guards_and_returns_brand(monkeypatch):
     body = r.json()
     assert body["kept"]["headline"] == "Acme turns meeting notes into tasks"
     assert "10,000" not in body["html"] and body["assets"]["mark.svg"].startswith("<svg")
+
+
+# ---- found by the odd-input stress test (4 Dec 2026) ----
+
+def test_diagnose_cache_does_not_mix_pages_sharing_a_prefix():
+    pad = "<p>" + "plain words about invoices " * 100 + "</p>"
+    clean = client.post("/api/v1/diagnose", json={"html": "<html><body>" + pad + "</body></html>"}).json()
+    slop = client.post("/api/v1/diagnose", json={
+        "html": "<html><body>" + pad + "<h1>Unlock the power of synergy</h1></body></html>"}).json()
+    assert not slop.get("cached")
+    assert (slop["slop_score"], slop["markers_found"]) != (clean["slop_score"], clean["markers_found"])
+
+
+def test_bad_json_values_and_control_characters_are_4xx_not_500():
+    r = client.post("/api/v1/diagnose", content=b'{"html": NaN}', headers={"content-type": "application/json"})
+    assert r.status_code == 422 and "input" not in r.text
+    for extra in ({"repo_path": "demo-repos/py-buggy\u0000"}, {"commit": "a\u0000b"},
+                  {"repo_url": "https://github.com/a/b <script>alert(1)</script>"}):
+        body = {"report_text": "x crashes", "repo_url": "https://github.com/a/b", **extra}
+        assert client.post("/api/v1/reports", json=body).status_code == 422
+
+
+def test_fetch_connects_to_the_address_that_was_checked(monkeypatch):
+    import httpx
+    from slopgate import guard
+
+    answers = iter(["93.184.216.34", "127.0.0.1"])  # a rebinding resolver: public first, loopback after
+    monkeypatch.setattr(guard.socket, "getaddrinfo",
+                        lambda *a, **k: [(2, 1, 6, "", (next(answers), 0))])
+    seen = []
+
+    def handler(request):
+        seen.append((request.url.host, request.headers["host"]))
+        return httpx.Response(200, text="<title>ok</title>")
+
+    html, final = guard.fetch_html("http://rebind.example/page", public_only=True,
+                                   client_kwargs={"transport": httpx.MockTransport(handler)})
+    assert seen == [("93.184.216.34", "rebind.example")] and final == "http://rebind.example/page"
+
+
+def test_same_report_against_another_checkout_is_not_served_from_cache():
+    from slopgate.cache import Cache
+    from slopgate.pipeline import run_pipeline
+
+    cache = Cache()
+    text = "The `divide()` function in `py_buggy/calc.py` crashes on zero."
+    a = run_pipeline(text, "github.com/x/y", None, cache=cache, repo_path="demo-repos/py-buggy")
+    b = run_pipeline(text, "github.com/x/y", None, cache=cache, repo_path="demo-repos/ts-buggy")
+    assert a.label != b.label

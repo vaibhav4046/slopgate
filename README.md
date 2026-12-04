@@ -226,8 +226,9 @@ concrete sentences it already has:
 - fixes the basics (meta, og, favicon, one h1, no sideways scroll, alt text);
 - returns before/after slop scores and a `needs_human` list.
 
-It never writes new claims. On 109 real slop sites the browser gate went from **53 → 108 PASS**
-(errors 78 → 1), median slop score 15 → 3, and no page got worse
+It never writes new claims. On 108 real slop sites the browser gate went from **52 → 107 PASS**
+(errors 79 → 1), median slop score 15 → 3, and no page got worse. A page that is all slop comes back
+nearly empty with a list of what to write, and the gate still fails it
 (`docs/REBUILD.md`, `docs/REBUILD-RESULTS.json`).
 
 ## Infrastructure notes
@@ -267,7 +268,7 @@ All core code, prompts and creative work were developed during the 1–7 Dec 202
 ## Status
 Deployed: site at https://slopgate-ten.vercel.app, broker at
 https://slopgate-api.vercel.app. Backend suite in an isolated env with
-pinned deps: **349 passed, 5 skipped, 0 failed** (4 Dec 2026; the 5 skips need bwrap, Redis or a test database). Adversarial
+pinned deps: **364 passed, 6 skipped, 0 failed** (4 Dec 2026; the 6 skips need bwrap, Redis or a test database). Adversarial
 suite 15/15; verifier benchmark 13/13; behaviour audit 23/23 synthetic
 fixture pages. Against the hosted broker on 4 Dec 2026: the hallucinated
 preset returned HALLUCINATED, the real-bug presets (Python and TypeScript)
