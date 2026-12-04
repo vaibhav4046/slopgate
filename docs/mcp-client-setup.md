@@ -40,20 +40,46 @@ Claude Desktop, Codex, or a Claude Code install without the plugin.
 
 ## 1. Install (once)
 
+`<path-to-slopgate>` below is the folder you cloned this repo into, for
+example `/home/you/slopgate` or `C:/Users/you/slopgate` (forward slashes
+work on Windows too, and need no escaping in JSON).
+
+**With [uv](https://docs.astral.sh/uv/) (recommended, same on every OS):**
+nothing to install. The configs below start the server with `uv run`,
+which fetches the Python packages on first start.
+
+**With a plain venv:**
+
 ```bash
-cd ~/workspace/slopgate/mcp-server
-python3 -m venv .venv
-.venv/bin/pip install -r requirements.txt
+cd <path-to-slopgate>/mcp-server
+python -m venv .venv
+# macOS / Linux
+.venv/bin/pip install -r requirements.txt -r ../backend/requirements.txt
+# Windows
+.venv\Scripts\pip install -r requirements.txt -r ..\backend\requirements.txt
 ```
 
-Check it answers:
+The venv's Python is `.venv/bin/python` on macOS/Linux and
+`.venv\Scripts\python.exe` on Windows. Use that path as `command` (and
+`server.py` as the only arg) in place of the `uv` lines below.
+
+**Browser tools** (`gate_page`, `gate_flow`, `audit_site`) drive a real
+Chromium. Install it once, or those three tools return an error telling
+you to:
 
 ```bash
-.venv/bin/python server.py --core-status   # JSON: what of the core has landed
-.venv/bin/python test_stdio.py             # full stdio smoke test (should PASS)
+uv run --with playwright playwright install chromium   # or: .venv/bin/playwright install chromium
 ```
 
-## 2. Claude Desktop — config
+Check the server answers (run from `mcp-server/` with the venv Python, or
+prefix with `uv run --with-requirements requirements.txt --with-requirements ../backend/requirements.txt`):
+
+```bash
+python server.py --core-status   # JSON: which parts of the core loaded
+python test_stdio.py             # stdio smoke test, should end "SMOKE TEST: PASS"
+```
+
+## 2. Claude Desktop config
 
 Edit your Claude Desktop config file:
 
@@ -61,33 +87,34 @@ Edit your Claude Desktop config file:
 - Linux: `~/.config/Claude/claude_desktop_config.json`
 - Windows: `%APPDATA%\Claude\claude_desktop_config.json`
 
-Add SlopGate under `mcpServers` (copy-paste; **replace `/home/hatch`
-with your own home directory** — the paths below are from the dev VM):
+Add SlopGate under `mcpServers`, replacing `<path-to-slopgate>`:
 
 ```json
 {
   "mcpServers": {
     "slopgate": {
-      "command": "/home/hatch/workspace/slopgate/mcp-server/.venv/bin/python",
-      "args": ["/home/hatch/workspace/slopgate/mcp-server/server.py"],
-      "env": {}
+      "command": "uv",
+      "args": ["run", "--quiet",
+               "--with-requirements", "<path-to-slopgate>/mcp-server/requirements.txt",
+               "--with-requirements", "<path-to-slopgate>/backend/requirements.txt",
+               "python", "<path-to-slopgate>/mcp-server/server.py"]
     }
   }
 }
 ```
 
 Then **fully quit and restart Claude Desktop** (not just close the
-window). Open a chat and check it connected: ask "What tools does
-SlopGate have?" — Claude should list the 13 tools below. If it does
-not appear, check the paths exist and restart again; Claude logs MCP
-errors to its app logs.
+window). Open a chat and ask "What tools does SlopGate have?". Claude
+should list the 13 tools below. If it does not, check the path and that
+`uv` is on PATH, then restart again; Claude logs MCP errors to its app
+logs.
 
-## 3. Claude Code — config
+## 3. Claude Code config
 
-From a terminal (same replacement of `/home/hatch` with your home):
+From a terminal:
 
 ```bash
-claude mcp add slopgate -- /home/hatch/workspace/slopgate/mcp-server/.venv/bin/python /home/hatch/workspace/slopgate/mcp-server/server.py
+claude mcp add slopgate -- uv run --quiet --with-requirements <path-to-slopgate>/mcp-server/requirements.txt --with-requirements <path-to-slopgate>/backend/requirements.txt python <path-to-slopgate>/mcp-server/server.py
 ```
 
 Or add it to the project's `.mcp.json` so the whole team gets it:
@@ -96,8 +123,11 @@ Or add it to the project's `.mcp.json` so the whole team gets it:
 {
   "mcpServers": {
     "slopgate": {
-      "command": "/home/hatch/workspace/slopgate/mcp-server/.venv/bin/python",
-      "args": ["/home/hatch/workspace/slopgate/mcp-server/server.py"]
+      "command": "uv",
+      "args": ["run", "--quiet",
+               "--with-requirements", "<path-to-slopgate>/mcp-server/requirements.txt",
+               "--with-requirements", "<path-to-slopgate>/backend/requirements.txt",
+               "python", "<path-to-slopgate>/mcp-server/server.py"]
     }
   }
 }
@@ -105,48 +135,50 @@ Or add it to the project's `.mcp.json` so the whole team gets it:
 
 Then in Claude Code run `/mcp` and check `slopgate` shows as connected.
 
-## 4. Codex — config
+## 4. Codex config
 
-Codex takes the same stdio server. Two ways in (same replacement of
-`/home/hatch` with your home):
+Codex takes the same stdio server.
 
 **CLI:**
 
 ```bash
-codex mcp add slopgate -- /home/hatch/workspace/slopgate/mcp-server/.venv/bin/python /home/hatch/workspace/slopgate/mcp-server/server.py
+codex mcp add slopgate -- uv run --quiet --with-requirements <path-to-slopgate>/mcp-server/requirements.txt --with-requirements <path-to-slopgate>/backend/requirements.txt python <path-to-slopgate>/mcp-server/server.py
 ```
 
-**Config file** — `~/.codex/config.toml` (user scope) or
+**Config file**: `~/.codex/config.toml` (user scope) or
 `.codex/config.toml` in the project (project scope):
 
 ```toml
 [mcp_servers.slopgate]
-command = "/home/hatch/workspace/slopgate/mcp-server/.venv/bin/python"
-args = ["/home/hatch/workspace/slopgate/mcp-server/server.py"]
-startup_timeout_sec = 30
+command = "uv"
+args = ["run", "--quiet",
+        "--with-requirements", "<path-to-slopgate>/mcp-server/requirements.txt",
+        "--with-requirements", "<path-to-slopgate>/backend/requirements.txt",
+        "python", "<path-to-slopgate>/mcp-server/server.py"]
+startup_timeout_sec = 60
 tool_timeout_sec = 300
 ```
 
-The `audit_report` tool can take over a minute on a real repo (clone +
-sandbox reproduction), so the 300s tool timeout matters — the Codex
-default is shorter. Check it connected with:
+`audit_report` can take over a minute on a real repo (clone plus
+reproduction), so the 300s tool timeout matters; the Codex default is
+shorter. Check it connected with:
 
 ```bash
 codex mcp list   # slopgate should appear, with its 13 tools
 ```
 
-Then ask Codex to audit a report the same way as in §5 below — the
-tool names and behaviour are identical in Claude Code and Codex.
+Then ask Codex to audit a report the same way as in §6 below. The tool
+names and behaviour are the same in Claude Code and Codex.
 
 ## 5. The tools
 
 | Tool | What it does |
 |---|---|
-| `audit_report` | **The main one.** Takes a report + repo URL + commit, runs the full pipeline (parse → deterministic evidence → sandboxed reproduction → dedup → fixer → judge) and returns `CONFIRMED` / `UNCONFIRMED` / `HALLUCINATED` / `DUPLICATE`, with an evidence summary, reproduction result, the proposed fix (if reproduced) and the Ed25519-signed receipt. |
+| `audit_report` | **The main one.** Takes a report + repo (git URL, local path, or a bundled demo such as `demo-repos/py-buggy`) + commit, runs the full pipeline (parse → deterministic evidence → reproduction → dedup → fixer → judge) and returns `CONFIRMED` / `UNCONFIRMED` / `HALLUCINATED` / `DUPLICATE`, with an evidence summary, reproduction result, the proposed fix (if reproduced) and the Ed25519-signed receipt. `CONFIRMED` needs a runnable PoC in a fenced code block; a report with no PoC can be at best `UNCONFIRMED`. The dedup store lives for the server session, so a reworded resubmission of a confirmed report comes back `DUPLICATE`. |
 | `verify_claims` | Deterministic evidence check only — no LLM. Checks file / function / commit / version claims against the repo at the pinned commit: `EXISTS` or `MISSING`, with paths and line numbers. A report citing a function that does not exist dies here in seconds. |
-| `reproduce_poc` | Runs a proof-of-concept in the sandbox (20s timeout, no network, temp dir only). Returns exit code, stdout/stderr and whether it crashed. |
+| `reproduce_poc` | Runs a proof-of-concept in a subprocess with a 20s timeout, in a temp copy of the repo. On Linux with bubblewrap it also has no network and cannot write outside the temp dir. On Windows and macOS the network and filesystem are **not** blocked (the result's `containment` field says which applied), so only run PoCs you would run by hand. Returns exit code, stdout/stderr and whether it crashed. |
 | `propose_fix` | For a reproduced bug: drafts a minimal patch + regression test, runs the test suite on the changed files, reports whether it passes. Draft only — never applied to the repo by the tool. |
-| `list_verdicts` | Past verdicts with receipts from the server's local ledger (newest last; optional verdict filter). |
+| `list_verdicts` | Past verdicts from the server's local ledger as short summaries (id, time, verdict, title, confidence, record hash; newest last; optional verdict filter). Pass `verdict_id` to get one full record with its evidence and signed receipt. |
 | `diagnose_slop` | Diagnoses why a page reads as AI slop, marker by marker. Input: a URL or raw HTML. Each finding has the marker, the exact evidence, why it reads as slop, and the fix at the root — plus the **quality summary** (see §7). |
 | `remediate_slop` | Removes what can be removed safely from a slop page (chatbot leftovers, fake testimonials, comment/engagement bait, leading emojis) and re-scores it. Everything else is reported as `still_needs_human` with the action each marker needs — never pretended fixed, never replaced with invented copy. See `docs/REMEDIATION.md` and §8. |
 | `audit_site` | Claim-vs-behaviour audit in a real browser: reads what each page promises and does it (reload, send, click, scroll at 375/768/1440 px). `read_only` never types, submits or clicks. |
@@ -154,7 +186,7 @@ tool names and behaviour are identical in Claude Code and Codex.
 | `gate_flow` | Runs scripted steps (for example login or checkout) in a browser and reports failed steps and dead clicks. |
 | `gate_repo` | Checks a repo's README claims against its code. |
 | `design_brief` | Turns real facts (audience, job, one sourced number) into three divergent design directions. |
-| `list_rules` | The 253-rule catalogue; with `html`, returns only the rules that page can break (`slopgate/rules_select.py`). |
+| `list_rules` | The 253-rule catalogue, errors first, capped per call (default 40, max 120 via `k`); `total` says how many matched, so narrow with `source` / `category`. With `html`, returns only the rules that page can break (`slopgate/rules_select.py`). |
 
 Also available: resource `slopgate://verdicts` (the verdict ledger) and
 prompt `audit_report_prompt` (a fill-in audit template).
@@ -163,48 +195,53 @@ prompt `audit_report_prompt` (a fill-in audit template).
 package has not landed yet for a tool, that tool returns
 `status: "core_unavailable"` and says so plainly.
 
-## 6. Example session — auditing a report
+## 6. Example session: auditing a report
 
-Real output from the stdio smoke test (`mcp-server/test_stdio.py
---full`, 2 Dec 2026): the seeded demo repo `demo-repos/py-buggy` at
-the pinned commit `393209fa839db43fb88263b689a10e903e029846` (one real
-planted bug: `divide()` with no zero guard). You paste a report;
-Claude calls `audit_report`.
+Real output over MCP stdio, 4 Dec 2026, on Windows: the seeded demo repo
+`demo-repos/py-buggy` at the pinned commit
+`393209fa839db43fb88263b689a10e903e029846` (one real planted bug:
+`divide()` with no zero guard). You paste a report **with its PoC in a
+fenced code block**; Claude calls `audit_report`.
 
 **You:**
-> Audit this report against the py-buggy demo repo at commit
-> 393209fa…:
-> "The `divide()` function in `py_buggy/calc.py` crashes with
-> ZeroDivisionError when the divisor is zero."
+> Audit this report against demo-repos/py-buggy at commit 393209fa…:
+>
+> The `divide()` function in `py_buggy/calc.py` crashes with
+> ZeroDivisionError when the divisor is zero.
+>
+> ````
+> ```python
+> from py_buggy.calc import divide
+> divide(1, 0)
+> ```
+> ````
 
 **Claude (via `audit_report`):**
-> **Verdict: CONFIRMED** (confidence 1.0 — 4/4 checks passed)
+> **Verdict: CONFIRMED** (confidence 1.0: 4 of 4 checks passed)
 > - Evidence: commit exists, `py_buggy/calc.py` exists, `divide`
->   defined in `py_buggy/calc.py:20`.
-> - Reproduction: the PoC crashed in the sandbox — `ZeroDivisionError:
->   division by zero`, exit code 1, traceback reaches the cited file
->   (causal link, not just any crash).
-> - Fix (draft, tests pass — 7 passed): a guard raising
->   `ValueError("division by zero")`, plus a regression test asserting
->   the raise.
-> ```diff
->  def divide(a, b):
-> +    if b == 0:
-> +        raise ValueError("division by zero")
->      return a / b
-> ```
-> - Receipt: Ed25519-signed, hash-chained (`signature_hex` in the
->   receipt; verify offline).
+>   defined at line 20.
+> - Reproduction: the PoC exited with code 1 (`ZeroDivisionError`) and
+>   the traceback reaches the cited file, so the crash is linked to
+>   the cited code, not just any crash.
+> - Fix: a draft patch with a regression test (`fix_applied: true`).
+> - Receipt: Ed25519-signed, hash-chained; verify offline.
+
+Confidence is evidence completeness (checks passed / checks run), not a
+calibrated probability; the output says so in `basis`.
+
+Without the fenced PoC the same sentence returns **UNCONFIRMED**: the
+claims check out, but nothing was reproduced. Sending the same bug again
+in different words returns **DUPLICATE**.
 
 **You (same repo, a fake report):**
 > "The `verify_token_v2()` function in `buggy.py` does not validate
 > token expiry."
 
 **Claude (via `audit_report`):**
-> **Verdict: HALLUCINATED** — `verify_token_v2` does not exist at the
-> pinned commit (no definition or mention found in the repo). No human
-> time needed; the reproducer was not even run, because the evidence
-> already disproved the report.
+> **Verdict: HALLUCINATED** (1 of 3 checks passed): file `buggy.py` and
+> function `verify_token_v2` do not exist at the pinned commit. The
+> reproducer was skipped, because the evidence already disproved the
+> report.
 
 ## 7. Example session — diagnosing slop
 
@@ -236,8 +273,8 @@ Claude calls `audit_report`.
 **How the quality summary works:** the engine scores against
 **distilled recurring-pattern signatures**, not raw examples — a pattern
 only enters the corpus when it recurs across independent examples
-(threshold: at least max(3, 2%) of analysed examples within its own
-sample). The tool reports the true numbers the engine gives it — never
+(the summary states the real floor it measured: at least 2 independent
+examples within its own sample). The tool reports the true numbers the engine gives it — never
 a billion, never invented. If a count is not reported, the tool says so
 instead of claiming a number. Every finding also carries its
 per-marker recurrence ("seen in X of Y analysed examples") and, where
@@ -282,7 +319,7 @@ docker run --rm -p 8001:8001 slopgate-mcp
 Or without Docker:
 
 ```bash
-.venv/bin/python server.py --transport sse --host 0.0.0.0 --port 8001
+python server.py --transport sse --host 0.0.0.0 --port 8001
 ```
 
 The Dockerfile uses `python:3.12-slim`, a non-root `slopgate` user, and
@@ -294,10 +331,11 @@ context stays small (~1MB, not ~700MB).
 
 | Symptom | Fix |
 |---|---|
-| Claude Desktop shows no `slopgate` tools | Paths in the JSON are wrong, or Claude was not fully restarted. Run `.venv/bin/python server.py --core-status` in a terminal to check the server starts. |
+| Claude Desktop shows no `slopgate` tools | Paths in the JSON are wrong, or Claude was not fully restarted. Run `python server.py --core-status` (§1) in a terminal to check the server starts. |
 | `status: "core_unavailable"` | That part of the core has not landed yet in this checkout. `server.py --core-status` lists exactly what is missing. Nothing was faked. |
 | `audit_report` says HALLUCINATED on a real bug | Check the report text: the parser treats every `name(` in the text — including inside the pasted PoC — as a function claim. A PoC that calls a stdlib helper (e.g. `Path(...)`) will be read as a claim that helper exists in the repo. Keep PoC calls to repo functions, or paste the PoC via `reproduce_poc` instead. |
 | `diagnose_slop` finds nothing | The page genuinely has none of the 32 distilled markers. The quality summary will still show the real corpus numbers (146/32) — if it shows 0 signatures instead, the corpus files are missing from this checkout; `diagnose_slop` then falls back to the engine's 15 seed markers and says so. |
+| `gate_page` / `gate_flow` / `audit_site` say the browser is not installed | Run `playwright install chromium` once (§1). |
 | SSE port already in use | Pick another port: `--port 8002`. |
 | Codex times out on `audit_report` | Raise `tool_timeout_sec` in `~/.codex/config.toml` (see §4) — a real audit clones a repo and runs a sandboxed reproduction, which can take over a minute. |
 

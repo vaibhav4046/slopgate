@@ -24,24 +24,28 @@ repo is used here so the test runs standalone from /tmp.
 from __future__ import annotations
 
 import json
+import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 SERVER = HERE / "server.py"
-PYTHON = HERE / ".venv" / "bin" / "python"
+_VENV_PY = HERE / ".venv" / ("Scripts/python.exe" if sys.platform == "win32" else "bin/python")
+PYTHON = _VENV_PY if _VENV_PY.exists() else Path(sys.executable)  # also works under `uv run`
 
 # Stand-in demo repo (the seeded demo-repos/ exist in the repo as real
 # files; this throwaway repo is used so the test runs standalone from
 # /tmp): a tiny git repo in /tmp with one real planted bug — divide()
 # with no zero guard.
-TEST_REPO = Path("/tmp/slopgate-test-repo")
+# Fresh folder per run: git objects are read-only on Windows, so a stale one cannot always be removed.
+TEST_REPO = Path(tempfile.mkdtemp(prefix="slopgate-test-repo-")) / "repo"
 
 
 def make_test_repo() -> str:
     """Create the throwaway repo; return its HEAD commit sha."""
-    subprocess.run(["rm", "-rf", str(TEST_REPO)], check=True)
+    shutil.rmtree(TEST_REPO, ignore_errors=True)
     TEST_REPO.mkdir(parents=True)
     (TEST_REPO / "buggy.py").write_text(
         '"""Tiny demo repo: one real planted bug (divide by zero)."""\n'

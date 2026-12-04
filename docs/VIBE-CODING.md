@@ -39,7 +39,7 @@ ship proceeds.
    `claude-code/skills/` so it travels with the project).
 3. Hook: copy `claude-code/settings.json` into your Claude Code
    settings (project `.claude/settings.json` or `~/.claude/settings.json`)
-   and **replace `/home/hatch` with your home directory**. Verify with
+   and **replace `<path-to-slopgate>` with the folder you cloned the repo into**. Verify with
    `/hooks` in Claude Code.
 
 ## Demo — real output, 2 Dec 2026
@@ -111,6 +111,6 @@ What each part proves:
 | `claude-code/skills/slopgate-verify/SKILL.md` | The Skill: the verify-before-ship loop, when to run each tool, the verdict meanings, ship/stop rules. |
 | `claude-code/hooks/verify-on-ship.py` | The hook: PreToolUse payload in, MCP `diagnose_slop` per changed HTML file, advisory to stderr, always exit 0. |
 | `claude-code/hooks/verify-on-ship.sh` | Wrapper: resolves the MCP venv python. |
-| `claude-code/settings.json` | Claude Code hooks config snippet (replace `/home/hatch`). |
+| `claude-code/settings.json` | Claude Code hooks config snippet (replace `<path-to-slopgate>`). |
 | `claude-code/demo-verify-on-ship.sh` | The demo above; leaves its temp repo in `/tmp/slopgate-ship-demo-<pid>`. |
 | `docs/mcp-client-setup.md` | MCP setup for Claude Desktop, Claude Code and Codex, including the 7th tool `remediate_slop`. |

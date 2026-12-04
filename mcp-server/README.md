@@ -10,16 +10,23 @@ a page reads as AI slop, marker by marker.
 ## Setup
 
 ```bash
-python3 -m venv .venv
-.venv/bin/pip install -r requirements.txt
+python -m venv .venv
+.venv/bin/pip install -r requirements.txt -r ../backend/requirements.txt          # macOS / Linux
+.venv\Scripts\pip install -r requirements.txt -r ..\backend\requirements.txt      # Windows
+playwright install chromium    # once, for gate_page / gate_flow / audit_site
 ```
+
+Or skip the venv and let [uv](https://docs.astral.sh/uv/) do it; see
+`../docs/mcp-client-setup.md`.
 
 ## Run
 
+With the venv's Python (`.venv/bin/python`, or `.venv\Scripts\python.exe` on Windows):
+
 ```bash
-.venv/bin/python server.py                                  # stdio — what Claude launches
-.venv/bin/python server.py --transport sse --port 8001       # HTTP/SSE — Docker/Kubernetes
-.venv/bin/python server.py --core-status                     # check whether the core has landed
+python server.py                                  # stdio, what Claude launches
+python server.py --transport sse --port 8001      # HTTP/SSE, Docker/Kubernetes
+python server.py --core-status                    # which parts of the core loaded
 ```
 
 ## Claude config
@@ -58,8 +65,8 @@ A `.dockerignore` at the repo root keeps the build context small.
 ## Tests
 
 ```bash
-.venv/bin/python test_stdio.py   # initialize, tools/list, all 6 tools, resources, prompts
-.venv/bin/python test_sse.py     # SSE transport: GET /sse answers with the endpoint event
+python test_stdio.py   # initialize, tools/list (13 tools), tool calls, resources, prompts
+python test_sse.py     # SSE transport: GET /sse answers with the endpoint event
 ```
 
 ## Notes

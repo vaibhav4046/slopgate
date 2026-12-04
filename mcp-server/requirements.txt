@@ -7,3 +7,6 @@ pydantic>=2.0
 # propose_fix needs a pytest on PATH (server.py prepends the venv's bin
 # dir). Also used by test_stdio.py.
 pytest>=8.0
+# gate_page, gate_flow and audit_site drive a real browser. After installing,
+# run once: playwright install chromium
+playwright>=1.40

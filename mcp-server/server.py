@@ -66,8 +66,8 @@ log = logging.getLogger("slopgate-mcp")
 # findable. sys.prefix is the venv dir itself (sys.executable may be a
 # symlink to /usr/bin, so do not resolve it). This only prepends a PATH
 # entry; it does not install or download anything.
-_venv_bin = Path(sys.prefix) / "bin"
-if (_venv_bin / "pytest").exists():
+_venv_bin = Path(sys.prefix) / ("Scripts" if os.name == "nt" else "bin")
+if (_venv_bin / "pytest").exists() or (_venv_bin / "pytest.exe").exists():
     os.environ["PATH"] = str(_venv_bin) + os.pathsep + os.environ.get("PATH", "")
 
 # ---------------------------------------------------------------------------
@@ -158,7 +158,8 @@ def _try_import(module: str, names: list[str]) -> dict[str, Any]:
     return found
 
 
-_pipeline = _try_import("slopgate.pipeline", ["run_pipeline"])
+_pipeline = _try_import("slopgate.pipeline", ["run_pipeline", "_resolve_repo_path"])
+_dedup_mod = _try_import("slopgate.dedup", ["DedupAgent", "seed_adversarial_reports"])
 _evidence = _try_import(
     "slopgate.evidence", ["EvidenceAgent", "acquire_repo"]
 )
@@ -377,6 +378,27 @@ class ClaimInput(BaseModel):
     )
 
 
+# One dedup store for the life of the server (seeded like the broker), so a
+# reworded resubmission in the same session comes back DUPLICATE.
+_DEDUP = None
+if _dedup_mod.get("DedupAgent"):
+    _DEDUP = _dedup_mod["DedupAgent"]()
+    try:
+        _dedup_mod["seed_adversarial_reports"](_DEDUP)
+    except Exception:  # seeding is a convenience, never a startup failure
+        log.exception("dedup seeding failed")
+
+
+def _local_repo(ref: str) -> str:
+    """'demo-repos/py-buggy' -> absolute path under the project root; URLs and
+    absolute paths pass through."""
+    if "://" in ref or ref.startswith("git@") or Path(ref).is_absolute():
+        return ref
+    resolve = _pipeline.get("_resolve_repo_path")
+    cand = resolve(ref) if resolve else None
+    return cand if cand and Path(cand).exists() else ref
+
+
 @server.tool()
 def audit_report(
     report_text: str,
@@ -402,7 +424,7 @@ def audit_report(
         return _core_unavailable("audit_report", "slopgate.pipeline.run_pipeline")
     try:
         verdict = run_pipeline(report_text, repo_url, commit,
-                               repo_path=repo_path or None)
+                               dedup_agent=_DEDUP, repo_path=repo_path or None)
     except Exception as exc:  # pipeline failure is a failure, not a verdict
         log.exception("audit_report pipeline failed")
         return json.dumps(
@@ -458,6 +480,10 @@ def verify_claims(
     """
     if EvidenceAgent is None or CoreClaim is None:
         return _core_unavailable("verify_claims", "slopgate.evidence.EvidenceAgent")
+    if not repo_url.strip():
+        return json.dumps({"status": "error", "tool": "verify_claims",
+                           "detail": "repo_url is empty: pass a git URL or a local path such as demo-repos/py-buggy"}, indent=2)
+    repo_url = _local_repo(repo_url.strip())
     # Map the MCP claim shape onto the core's Claim(kind, value, path):
     # file -> value is the repo-relative path; function/symbol -> value is
     # the name; commit/version -> value is the hash or version string.
@@ -499,8 +525,11 @@ def reproduce_poc(
 ) -> str:
     """Run a proof-of-concept in the sandbox and report what happened.
 
-    The PoC runs in a sandboxed subprocess: 20 second timeout, no network,
-    temp directory only, no writes outside it. Returns the exit code,
+    The PoC runs in a subprocess with a 20 second timeout, in a temp copy of
+    the repo. With bubblewrap (Linux) it also has no network and cannot write
+    outside the temp dir. Without bubblewrap (Windows, macOS) the network and
+    filesystem are NOT blocked: the result says so in `containment`, so only
+    run PoCs you would run by hand. Returns the exit code,
     stdout (truncated) and whether it crashed. A crash / non-zero exit
     matching the report's claim is a reproduction; anything needing network
     comes back as cannot-reproduce, never as a faked success.
@@ -514,6 +543,7 @@ def reproduce_poc(
     # checkout with the core's own acquire_repo (local paths used in place,
     # remote URLs cloned) and hand the checkout to the sandbox, which copies
     # it into the temp dir — the original repo is never written to.
+    repo_url = _local_repo(repo_url.strip())
     repo_path = None
     if acquire_repo is not None:
         try:
@@ -622,6 +652,7 @@ def propose_fix(
             },
             indent=2,
         )
+    repo_url = _local_repo(repo_url.strip())
     repo_path = None
     if acquire_repo is not None:
         try:
@@ -756,11 +787,19 @@ def _fetch_url_html(url: str) -> tuple[str | None, str | None]:
     import urllib.error
     import urllib.request
 
-    req = urllib.request.Request(
-        url, headers={"User-Agent": "SlopGate/0.1 (Slop Diagnosis)"}
-    )
+    from urllib.parse import urlparse
+
+    parts = urlparse(url)
+    if parts.scheme not in ("http", "https") or not parts.netloc:
+        return None, (f"url must start with http:// or https:// (got {url[:80]!r}); "
+                      "for a local file pass its contents as html")
     try:
+        req = urllib.request.Request(
+            url, headers={"User-Agent": "SlopGate/0.1 (Slop Diagnosis)"}
+        )
         with urllib.request.urlopen(req, timeout=SLOP_FETCH_TIMEOUT_SECONDS) as resp:
+            if urlparse(resp.geturl()).scheme not in ("http", "https"):
+                return None, f"{url} redirected to a non-http address; refused"
             raw = resp.read(SLOP_FETCH_MAX_BYTES + 1)
     except urllib.error.HTTPError as exc:
         return None, f"HTTP {exc.code} fetching {url}"
@@ -1101,8 +1140,12 @@ def remediate_slop(url: str = "", html: str = "") -> str:
 
 
 @server.tool()
-def list_verdicts(limit: int = 20, verdict: str = "") -> str:
-    """List past verdicts with their receipts.
+def list_verdicts(limit: int = 20, verdict: str = "", verdict_id: str = "") -> str:
+    """List past verdicts (newest last) as short summaries.
+
+    Each summary has id, time, verdict, title, confidence and record hash.
+    Pass `verdict_id` (an id from the list) to get that one full record with
+    its evidence and signed receipt.
 
     Reads the server's local verdict ledger (mcp-server/data/verdicts.jsonl).
     Optional `verdict` filters to one of CONFIRMED / UNCONFIRMED /
@@ -1110,6 +1153,12 @@ def list_verdicts(limit: int = 20, verdict: str = "") -> str:
     (returns an empty list until the first audit runs).
     """
     records = _read_verdicts()
+    if verdict_id.strip():
+        for rec in records:
+            if rec.get("id") == verdict_id.strip():
+                return _ok("list_verdicts", count=1, verdicts=[rec])
+        return json.dumps({"status": "error", "tool": "list_verdicts",
+                           "detail": f"no verdict with id {verdict_id.strip()!r}"}, indent=2)
     if verdict:
         wanted = verdict.strip().upper()
 
@@ -1123,8 +1172,19 @@ def list_verdicts(limit: int = 20, verdict: str = "") -> str:
             return str(v).upper()
 
         records = [r for r in records if _label_of(r) == wanted]
-    records = records[-max(1, limit):]
-    return _ok("list_verdicts", count=len(records), verdicts=records)
+    total = len(records)
+    records = records[-max(1, min(limit, 100)):]
+
+    def _summary(rec: dict[str, Any]) -> dict[str, Any]:
+        v = rec.get("verdict") if isinstance(rec.get("verdict"), dict) else {}
+        return {"id": rec.get("id"), "created_at": rec.get("created_at"),
+                "verdict": v.get("verdict", v.get("label")) if v else rec.get("verdict"),
+                "title": str(v.get("title", ""))[:120], "confidence": v.get("confidence"),
+                "repo_url": v.get("repo_url"), "record_hash": rec.get("record_hash")}
+
+    return _ok("list_verdicts", count=len(records), total=total,
+               note="summaries only; pass verdict_id for one full record with its receipt",
+               verdicts=[_summary(r) for r in records])
 
 
 # ---------------------------------------------------------------------------
@@ -1148,7 +1208,12 @@ def _gate_thread(fn, *a, _timeout: int = 120, **kw):
 
 def _gate_err(tool: str, exc: Exception) -> str:
     log.exception("%s failed", tool)
-    return json.dumps({"status": "error", "tool": tool, "detail": f"{type(exc).__name__}: {exc}"}, indent=2)
+    detail = f"{type(exc).__name__}: {exc}"
+    if "playwright" in detail.lower() or "Executable doesn't exist" in detail:
+        detail = ("This tool drives a real browser, which is not installed yet. Run once: "
+                  "`pip install playwright` then `playwright install chromium`. ("
+                  + detail.splitlines()[0][:160] + ")")
+    return json.dumps({"status": "error", "tool": tool, "detail": detail}, indent=2)
 
 
 @server.tool()
@@ -1223,6 +1288,10 @@ def gate_repo(path: str, facts_path: str = "") -> str:
     try:
         from pathlib import Path as _P
 
+        if not path.strip():
+            return json.dumps({"status": "error", "tool": "gate_repo",
+                               "detail": "path is empty: pass the project folder to check"}, indent=2)
+        path = _local_repo(path.strip())
         if not _P(path).is_dir():
             return json.dumps({"status": "error", "tool": "gate_repo", "detail": f"Not a folder: {path}"}, indent=2)
         from slopgate.gate import gate_repo as _gr
@@ -1289,8 +1358,9 @@ def list_rules(source: str = "", category: str = "", html: str = "", k: int = 0)
     motion/copy/content/a11y/process/stack). Each rule says whether the gate
     can measure it (dom/copy) or it only guides generation (brief).
     Pass the page's html to get only the rules its signals trigger (no form ->
-    no form rules, no animation -> no motion rules) plus the token saving;
-    k > 0 caps the list, errors first.
+    no form rules, no animation -> no motion rules) plus the token saving.
+    Returns at most k rules, errors first (default 40, max 120); `total` says
+    how many matched, so narrow with source/category to see the rest.
     """
     try:
         from slopgate.gate.rules import load_all
@@ -1305,11 +1375,13 @@ def list_rules(source: str = "", category: str = "", html: str = "", k: int = 0)
     if html.strip():
         from slopgate.rules_select import select
 
-        sel = select(html, k or None, rules["rules"])
+        sel = select(html, min(k, 120) if k > 0 else 40, rules["rules"])
         log.info("list_rules selector: %s", json.dumps(sel["stats"]))
         return _ok("list_rules", count=len(sel["rules"]), sources=rules["sources"], rules=sel["rules"],
                    selection={"signals": sel["signals"], "topics_on": sel["topics_on"], **sel["stats"]})
-    return _ok("list_rules", count=len(rules["rules"]), sources=rules["sources"], rules=rules["rules"])
+    matched = sorted(rules["rules"], key=lambda x: {"error": 0, "warn": 1}.get(x.get("severity"), 2))
+    shown = matched[:min(k, 120) if k > 0 else 40]
+    return _ok("list_rules", count=len(shown), total=len(matched), sources=rules["sources"], rules=shown)
 
 
 @server.resource(

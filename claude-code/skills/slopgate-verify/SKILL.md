@@ -17,8 +17,11 @@ returns `core_unavailable` or an error, say so and stop.
 
 The MCP server must be connected first — see
 `docs/mcp-client-setup.md` §3 (Claude Code) or §4 (Codex). The tools
-are `audit_report`, `verify_claims`, `reproduce_poc`, `propose_fix`,
-`list_verdicts`, `diagnose_slop`, `remediate_slop`.
+this skill uses are `audit_report`, `verify_claims`, `reproduce_poc`,
+`propose_fix`, `list_verdicts`, `diagnose_slop`, `remediate_slop`. The
+server has 13 in all; the other six (`gate_page`, `gate_flow`,
+`gate_repo`, `audit_site`, `design_brief`, `list_rules`) belong to the
+`slopgate-gate` skill.
 
 ## The loop
 
@@ -95,4 +98,4 @@ via the hook in `claude-code/hooks/verify-on-ship.sh` (PreToolUse on
 Bash). It is **advisory only**: it prints the diagnosis to stderr and
 never blocks the commit. Install it by copying
 `claude-code/settings.json` into your Claude Code settings (replace
-`/home/hatch` with your home). See `docs/VIBE-CODING.md` for the demo.
+the repo path in it with your own). See `docs/VIBE-CODING.md` for the demo.
