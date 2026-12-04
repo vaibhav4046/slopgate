@@ -30,6 +30,7 @@ Degradation (by design, not accident):
 from __future__ import annotations
 
 import logging
+import hashlib
 import os
 import time
 from pathlib import Path
@@ -44,6 +45,7 @@ from slopgate.config import env, public_mode
 from slopgate.guard import (GuardError, RateLimiter, check_repo_path,
                             check_repo_url, fetch_html)
 from slopgate.dedup import DedupAgent, seed_adversarial_reports
+from slopgate.parser import _extract_poc
 from slopgate.eval_report import build_eval_report
 from slopgate.judge import JudgeAgent
 from slopgate.pipeline import run_pipeline, verdict_from_cache
@@ -180,6 +182,32 @@ def health():
     return {"status": "ok", "service": "slopgate-broker"}
 
 
+def _content_id(report_text: str, repo_url: str | None, commit: str | None) -> str:
+    """Same report + repo + commit -> same id on every instance, so a
+    resubmission updates its queue row instead of adding a copy."""
+    key = "\x00".join((report_text, repo_url or "", commit or ""))
+    return hashlib.sha256(key.encode("utf-8")).hexdigest()[:12]
+
+
+_synced_ids: set[str] = set()
+
+
+def _sync_dedup() -> None:
+    """Teach this instance the confirmed reports other instances stored,
+    so a reworded duplicate is caught wherever it lands. Entries are keyed
+    by content id: the report being judged never matches its own row."""
+    if _store.backend != "postgres":
+        return  # one process: the pipeline already records its own
+    for row in _store.list():
+        if row.get("verdict") != "CONFIRMED":
+            continue
+        cid = _content_id(row.get("report_text") or "", row.get("repo_url"), row.get("commit"))
+        if cid not in _synced_ids:
+            text = row.get("report_text") or ""
+            _dedup.add(cid, row.get("title") or "", text, "CONFIRMED", poc=_extract_poc(text)[0])
+            _synced_ids.add(cid)
+
+
 @app.post("/api/v1/reports", status_code=201)
 def create_report(body: ReportIn, request: Request):
     if public_mode():
@@ -191,8 +219,10 @@ def create_report(body: ReportIn, request: Request):
         except GuardError as exc:
             raise HTTPException(status_code=400, detail=str(exc))
     _rate_limit(request)
+    _sync_dedup()
     verdict = run_pipeline(body.report_text, body.repo_url, body.commit,
                            dedup_agent=_dedup, judge=_judge, cache=_cache,
+                           report_id=_content_id(body.report_text, body.repo_url, body.commit),
                            repo_path=body.repo_path)
     data = verdict.to_dict()
     _store.put(data)
@@ -201,10 +231,19 @@ def create_report(body: ReportIn, request: Request):
 
 @app.get("/api/v1/reports")
 def list_reports():
-    return [{"id": v["id"], "title": v["title"], "verdict": v["verdict"],
-             "repo_url": v.get("repo_url"), "commit": v.get("commit"),
-             "severity": v.get("severity"), "created_at": v["created_at"]}
-            for v in _store.list()]
+    # Rows are newest first: keep the newest of identical submissions
+    # (rows stored before ids were content hashes can repeat).
+    seen: set[str] = set()
+    out = []
+    for v in _store.list():
+        cid = _content_id(v.get("report_text") or "", v.get("repo_url"), v.get("commit"))
+        if cid in seen:
+            continue
+        seen.add(cid)
+        out.append({"id": v["id"], "title": v["title"], "verdict": v["verdict"],
+                    "repo_url": v.get("repo_url"), "commit": v.get("commit"),
+                    "severity": v.get("severity"), "created_at": v["created_at"]})
+    return out
 
 
 @app.get("/api/v1/reports/{report_id}")

@@ -138,7 +138,11 @@ export async function diagnose(input: { url?: string; html?: string }): Promise<
   }
   clearTimeout(t);
   if (!res.ok) {
-    throw new Error(`Diagnosis failed: backend returned ${res.status}.`);
+    // Show the backend's own reason (e.g. "resolves to a non-public address; refused").
+    const detail: unknown = await res.json().then((j) => j?.detail).catch(() => null);
+    throw new Error(
+      typeof detail === "string" ? `Diagnosis refused: ${detail}` : `Diagnosis failed: backend returned ${res.status}.`
+    );
   }
   return normalizeDiagnose(await res.json(), target);
 }
