@@ -51,7 +51,7 @@ export const SEEDED_DIAGNOSIS: DiagnoseResult = {
     },
     {
       "id": "delve-emdash-copy",
-      "marker": "'Delve' and em-dash-heavy copy",
+      "marker": "Stock AI phrases and em-dash-heavy copy",
       "severity": "high",
       "seenIn": 5,
       "seenOutOf": 117,

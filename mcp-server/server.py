@@ -426,7 +426,7 @@ def _local_repo(ref: str) -> str:
 @server.tool()
 def audit_report(
     report_text: str,
-    repo_url: str,
+    repo_url: str = "",
     commit: str = "HEAD",
     repo_path: str = "",
 ) -> str:
@@ -442,6 +442,9 @@ def audit_report(
     Ed25519-signed receipt. This is the main tool: paste a report, get a
     verdict a maintainer can act on without reading the report first.
 
+    Give ``repo_url`` (a git URL), ``repo_path`` (a local folder), or either
+    one alone: a local folder passed as ``repo_url`` is treated as ``repo_path``.
+
     ``repo_path`` is an optional local checkout to check against instead
     of cloning ``repo_url`` — e.g. ``demo-repos/py-buggy`` for the seeded
     demo repos, which have no public remote to clone. Relative paths are
@@ -449,6 +452,13 @@ def audit_report(
     """
     if run_pipeline is None:
         return _core_unavailable("audit_report", "slopgate.pipeline.run_pipeline")
+    repo_url, repo_path = repo_url.strip(), repo_path.strip()
+    if not repo_url and not repo_path:
+        return json.dumps({"status": "error", "tool": "audit_report",
+                           "detail": "pass repo_url (a git URL) or repo_path (a local folder such as demo-repos/py-buggy)"}, indent=2)
+    if repo_url and not repo_path and "://" not in repo_url and not repo_url.startswith("git@")             and _local_repo(repo_url) != repo_url:
+        repo_path = repo_url  # a local folder given as repo_url
+    repo_url = repo_url or repo_path  # the receipt records this label
     try:
         verdict = run_pipeline(report_text, repo_url, commit,
                                dedup_agent=_DEDUP, judge=_judge(), repo_path=repo_path or None)

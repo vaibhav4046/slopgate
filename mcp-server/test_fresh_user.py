@@ -66,6 +66,11 @@ async def main():
             lab2 = v2.get("verdict", {}).get("verdict") if isinstance(v2.get("verdict"), dict) else v2.get("verdict")
             check("reworded resubmission is DUPLICATE", lab2 == "DUPLICATE", str(lab2))
 
+            _, t = await call(s, "audit_report", {"report_text": REPORT, "repo_path": "demo-repos/py-buggy"})
+            lab3 = json.loads(t).get("verdict", {}).get("verdict")
+            check("audit_report with only repo_path works", lab3 in ("CONFIRMED", "DUPLICATE"), str(lab3))
+            _, t = await call(s, "audit_report", {"report_text": REPORT})
+            check("audit_report with no repo says what to pass", "repo_path" in t and "error" in t, t[:80])
             _, t = await call(s, "remediate_slop", {"url": "file:///C:/Windows/win.ini"})
             check("file:// refused", "http://" in t and "for 16-bit" not in t, t[:120].replace("\n", " "))
             err, t = await call(s, "diagnose_slop", {"url": "example.com"})

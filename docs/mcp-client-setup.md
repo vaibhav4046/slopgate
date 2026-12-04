@@ -269,7 +269,7 @@ in different words returns **DUPLICATE**.
 > items (31 slop / 16 real, checked 2026-12-02); a re-labeling of
 > overlapping sources, not added to the 146.
 >
-> **1. 'Delve' and em-dash-heavy copy** — evidence: `phrase: 'unlock
+> **1. Stock AI phrases and em-dash-heavy copy** — evidence: `phrase: 'unlock
 > the power'`. Seen in 5 of 117 analysed examples. Why it reads as
 > slop: these words are rare in human writing and everywhere in model
 > output. Fix at the root: short, direct sentences in the founder's
