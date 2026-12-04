@@ -150,6 +150,7 @@ def run_pipeline(report_text: str, repo_url: str, commit: str | None = None,
     reproducer = ReproducerResult()
     fix = None
     if disproved:
+        reproducer.sandbox = "none"  # nothing was executed
         reproducer.error = ("skipped: evidence disproved a cited claim "
                             "(file/function/commit does not exist)")
     else:

@@ -10,18 +10,33 @@ Desktop/Code and Codex). An HTTP/SSE transport exists for
 Docker/Kubernetes — see "Running in Docker" below; Claude Desktop/Code
 and Codex do not need it.
 
-> **Build state, 2 Dec 2026 (honest, measured):** the audit pipeline is
-> fully live (parser → evidence → reproducer → fixer → judge) and
-> verified end to end — see the example sessions. `diagnose_slop` is
-> live against the real corpus: **146 examples analysed, 32 recurring
-> patterns distilled** (v1: 117 examples / 23 patterns; v2: 29 / 9),
-> plus a labeled corpus of **47 items (31 slop / 16 real)**, checked
-> 2 Dec 2026 — the two counts are never added together (the labeled
-> items re-examine overlapping sources). The seeded demo repos
-> (`demo-repos/py-buggy`, `demo-repos/ts-buggy`) have landed; the
-> examples below use the real py-buggy repo at the pinned commit
-> `393209fa839db43fb88263b689a10e903e029846`. Smoke test:
-> `mcp-server/test_stdio.py --full` — 9/9 PASS (7 tools).
+> **State at HEAD (4 Dec 2026):** the server registers **13 tools**
+> (counted from the `@server.tool()` decorators in
+> `mcp-server/server.py`), 1 resource and 1 prompt. The audit pipeline
+> (parser → evidence → reproducer → fixer → judge) runs locally through
+> these tools; the hosted broker at https://slopgate-api.vercel.app is
+> a separate front door to the same core. `diagnose_slop` uses the real
+> corpus: **146 examples analysed, 32 recurring patterns** (v1: 117 / 23;
+> v2: 29 / 9), plus a labeled corpus of **47 items (31 slop / 16 real)**
+> checked 2 Dec 2026; the two counts are never added together. The
+> example sessions below use the seeded `demo-repos/py-buggy` at commit
+> `393209fa839db43fb88263b689a10e903e029846` and are dated 2 Dec 2026.
+
+## 0. Claude Code plugin (easiest)
+
+The repo is a Claude Code plugin marketplace (`.claude-plugin/plugin.json`,
+`.claude-plugin/marketplace.json`):
+
+```
+/plugin marketplace add vaibhav4046/slopgate
+/plugin install slopgate@slopgate
+```
+
+It needs [uv](https://docs.astral.sh/uv/) on PATH: the plugin starts the
+MCP server with `uv run`, which installs the Python packages on first
+start. You get the 13 tools plus the skills in `claude-code/skills/`
+(`slopgate-verify`, `slopgate-gate`). The manual setups below are for
+Claude Desktop, Codex, or a Claude Code install without the plugin.
 
 ## 1. Install (once)
 
@@ -63,7 +78,7 @@ with your own home directory** — the paths below are from the dev VM):
 
 Then **fully quit and restart Claude Desktop** (not just close the
 window). Open a chat and check it connected: ask "What tools does
-SlopGate have?" — Claude should list the seven tools below. If it does
+SlopGate have?" — Claude should list the 13 tools below. If it does
 not appear, check the paths exist and restart again; Claude logs MCP
 errors to its app logs.
 
@@ -117,7 +132,7 @@ sandbox reproduction), so the 300s tool timeout matters — the Codex
 default is shorter. Check it connected with:
 
 ```bash
-codex mcp list   # slopgate should appear, with its 7 tools
+codex mcp list   # slopgate should appear, with its 13 tools
 ```
 
 Then ask Codex to audit a report the same way as in §5 below — the
@@ -134,6 +149,12 @@ tool names and behaviour are identical in Claude Code and Codex.
 | `list_verdicts` | Past verdicts with receipts from the server's local ledger (newest last; optional verdict filter). |
 | `diagnose_slop` | Diagnoses why a page reads as AI slop, marker by marker. Input: a URL or raw HTML. Each finding has the marker, the exact evidence, why it reads as slop, and the fix at the root — plus the **quality summary** (see §7). |
 | `remediate_slop` | Removes what can be removed safely from a slop page (chatbot leftovers, fake testimonials, comment/engagement bait, leading emojis) and re-scores it. Everything else is reported as `still_needs_human` with the action each marker needs — never pretended fixed, never replaced with invented copy. See `docs/REMEDIATION.md` and §8. |
+| `audit_site` | Claim-vs-behaviour audit in a real browser: reads what each page promises and does it (reload, send, click, scroll at 375/768/1440 px). `read_only` never types, submits or clicks. |
+| `gate_page` | Ship gate for one page (URL or HTML) at 3 widths: dead links, script errors, sideways scroll, missing basics, template fingerprints, unbacked numbers. |
+| `gate_flow` | Runs scripted steps (for example login or checkout) in a browser and reports failed steps and dead clicks. |
+| `gate_repo` | Checks a repo's README claims against its code. |
+| `design_brief` | Turns real facts (audience, job, one sourced number) into three divergent design directions. |
+| `list_rules` | The 253-rule catalogue; with `html`, returns only the rules that page can break (`slopgate/rules_select.py`). |
 
 Also available: resource `slopgate://verdicts` (the verdict ledger) and
 prompt `audit_report_prompt` (a fill-in audit template).

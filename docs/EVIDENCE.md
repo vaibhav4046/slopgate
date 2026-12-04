@@ -1,16 +1,17 @@
 # Evidence — every number in SlopGate, with its source
 
 This is the index for the submission's claims. Every number below was
-measured by running the code in this repo on 2 Dec 2026; each entry
-names the artefact and the command that reproduces it. Nothing here is
+measured by running the code in this repo, on 2 or 4 Dec 2026 as each
+section states; each entry names the artefact and the command that
+reproduces it. Nothing here is
 a projection, a vendor claim, or a number from another project's
 marketing page. Where a number was **not** measured, this file says so
 instead of printing one.
 
-All dates are 2 Dec 2026 (UTC) unless stated. Current HEAD at time of
-writing: `560db08` (item 6 disposition). The backend code has not
-changed since `26684f7`; the numbers below were re-measured at this
-HEAD.
+Dates are UTC. HEAD at time of writing: `8009892` (4 Dec 2026, hosted
+broker on Vercel). Sections 2 (backend suite), 3, 5 and 5c were
+re-measured on 4 Dec 2026; the rest are 2 Dec 2026 measurements and say
+so.
 
 ## 1. Corpus — what slop is, measured
 
@@ -18,7 +19,7 @@ HEAD.
 |---|---|---|---|
 | Examples analysed, v1 (live crawl) | 117 | `backend/data/slop-patterns.json` (23 signatures) + `docs/slop-markers-mined.md` | `python -c "import json; print(len(json.load(open('backend/data/slop-patterns.json'))['signatures']))"` → 23 |
 | Examples analysed, v2 | 29 | `backend/data/slop-patterns-v2.json` (9 signatures) | same, v2 file → 9 |
-| Total analysed / patterns distilled | **146 / 32** | Merged in `backend/slopgate/slop.py` (`load_patterns`); `docs/slop-markers-mined.md` | `GET /api/v1/patterns` or `diagnose_html(...)["corpus"]["summary"]` |
+| Total analysed / patterns distilled | **146 / 32** | Merged in `backend/slopgate/slop.py` (`load_patterns`); `docs/slop-markers-mined.md` | `GET /api/v1/diagnose/patterns` or `diagnose_html(...)["corpus"]["summary"]` |
 | Labeled corpus | **47 items: 31 slop / 16 real** | `backend/data/slop-corpus-labeled.json`; `docs/CORPUS-LABELED-REPORT.md` | `len(json.load(...)['items'])` → 47; 31/16 by label |
 | Candidates examined / excluded (labeled) | 70 / 23 | same file, `metadata.counts` | `metadata.counts` |
 | Labeled confidence | 36 high / 10 medium / 1 low | same file | count by `confidence` |
@@ -42,11 +43,11 @@ Two dated findings that shape every corpus claim:
 
 | Claim | Number | Source | Reproduces with |
 |---|---|---|---|
-| Seeded cases | **12/12** | `backend/tests/adversarial_results.json` (15 results total) | `SLOPAGATE_RUN_REAL_REPO=1 .venv/bin/python -m pytest tests/test_adversarial.py -q` |
+| Seeded cases | **12/12** | `backend/tests/adversarial_results.json` (15 results total, as committed in `8009892`) | from `backend/`: `SLOPGATE_RUN_REAL_REPO=1 python -m pytest tests/test_adversarial.py -q` (the legacy `SLOPAGATE_` spelling also works) |
 | Injection case | **1/1** (HALLUCINATED) | same artefact, `inject-py-fake-function` | same command |
 | Real-repo curl cases | **2/2** (`real-curl-hallucinated` → HALLUCINATED, `real-curl-advisory` → UNCONFIRMED, pinned tag `curl-8_4_0`) | same artefact | same command (needs the env flag; without it the two cases are recorded SKIPPED — see the trap below) |
 | **Total** | **15/15** | same artefact | same command |
-| Backend suite | **252 passed, 1 skipped** | `pytest tests/ -q`, 2 Dec 2026, 32.75s | `cd backend && .venv/bin/python -m pytest tests/ -q` |
+| Backend suite | **318 passed, 5 skipped, 0 failed** | isolated env with pinned deps, 4 Dec 2026, 6m26s | from `backend/`: `SLOPGATE_RUN_REAL_REPO=1 uv run --no-project --python 3.12 --with-requirements requirements.txt --with vercel==0.13.4 --with playwright python -m pytest -q`. The run that produced this count set `SLOPAGATE_RUN_REAL_REPO=1` (legacy spelling, still accepted), so the curl cases ran |
 | Judge novel probes T1–T12 + extra | **13/13 match expectation** | `docs/judge-probes-2026-12-02.json`, 2 Dec 2026 | `backend/.venv/bin/python scripts/judge-probes.py` |
 | Failure taxonomy | F1–F10 | `docs/EVAL.md` + `backend/slopgate/eval_report.py` | — |
 | Language scope | Python + TypeScript reproduction; C/C++ evidence checks only | `docs/EVAL.md`, README | — |
@@ -54,7 +55,7 @@ Two dated findings that shape every corpus claim:
 **Trap (documented, not hidden):** a plain `pytest tests/` rewrites
 `adversarial_results.json` with the real-repo cases as SKIPPED (no env
 flag). The committed artefact is the measured one — regenerate it
-with `SLOPAGATE_RUN_REAL_REPO=1` before any final commit, or restore
+with `SLOPGATE_RUN_REAL_REPO=1` before any final commit, or restore
 it with `git checkout -- backend/tests/adversarial_results.json`.
 
 **Judge probes, re-run 2 Dec 2026 — 13/13 match expectation**
@@ -73,7 +74,7 @@ T6 first returned **DUPLICATE** (text similarity to T1's demo-repo
 report, against a repo that does not exist). Fixed the same day in
 `judge.py decide_label`: DUPLICATE now requires evidence actually
 checked (no repo error), with a regression test in
-`backend/tests/test_judge.py` — suite is 252 passed after the fix.
+`backend/tests/test_judge.py`.
 
 **Diagnose probes D1–D6, re-run 2 Dec 2026** (via the live API):
 D1 slop-stuffed page 34/100 "reads as slop", 9 markers; D2 clean
@@ -88,18 +89,24 @@ answers "nothing to diagnose") with a regression test in
 
 ## 3. Benchmarks — measured, with baselines
 
-Source: `scripts/benchmark.py`, `docs/BENCHMARKS.md`,
-`docs/benchmark-results.json` (generated **2026-12-02T18:55:46Z**).
+Source: `scripts/benchmark.py`, `benchmarks/REPORT.md` §3,
+`docs/benchmark-results.json` (generated **2026-12-04T14:43:04Z**, Windows
+laptop, one run).
 
 | Metric | Measured |
 |---|---|
 | Accuracy, 13 cases (12 seeded + 1 injection) | **1.000 (13/13)** |
 | Per-label precision / recall / F1 | **1.000 / 1.000 / 1.000** for CONFIRMED (4), HALLUCINATED (5), DUPLICATE (2), UNCONFIRMED (2) |
-| Latency (verdict) | mean **0.294s**, median **0.106s**, p95 **0.962s**, max **1.153s** |
-| Diagnosis latency | sloppy fixture 0.0047s (53/100, 15/32 markers); human fixture 0.0009s (0/100, 0 markers) |
+| Latency (verdict) | mean **2.882s**, median **0.287s**, p95 **8.856s**, max **18.888s** (the slow cases are the real bugs, which run the PoC and the fixer) |
+| Diagnosis latency | sloppy fixture 0.0055s (53/100, 15/32 markers); human fixture 0.0024s (0/100, 0 markers) |
 | Baseline: always-CONFIRMED ("trust the report") | 4/13, accuracy 0.308 |
 | Baseline: always-UNCONFIRMED ("trust nothing") | 2/13, accuracy 0.154 |
 | LLM-only baseline | **NOT RUN** — no `OPENAI_API_KEY` in this environment; the Judge LLM is explanation-only by design and never sets a verdict, so no LLM-only configuration of SlopGate exists to benchmark. |
+
+**Behaviour audit** (`benchmarks/REPORT.md` §2, 4 Dec 2026): 23 synthetic
+fixture pages, page-level precision 1.000, recall 1.000, FPR 0.000;
+exact rule match on 23 of 23. The pages were written by this project, so
+treat the figure as indicative.
 
 ## 4. End-to-end autonomous run — proved, not asserted
 
@@ -118,28 +125,28 @@ Source: `scripts/e2e-autonomous.py`, `docs/E2E-AUTONOMOUS.md`,
 - Known wart (recorded, not fixed): the parser extracts `"The"` as a
   mentioned function in the dup-py-divide report (UNKNOWN, does not
   affect the verdict).
-- Latent bug (recorded, not fixed): `judge.py verify_receipt` raises
-  `UnboundLocalError` when the `cryptography` package is missing,
-  instead of returning `(False, ...)`. Only triggers without
-  cryptography installed.
+- Fixed since: `judge.py verify_receipt` used to raise when the
+  `cryptography` package was missing; it now returns `(False,
+  "verification unavailable: cryptography not installed")`.
 
-## 5. MCP — the server, measured
+## 5. MCP: the server
 
-Source: `mcp-server/test_stdio.py --full`, run 2 Dec 2026.
+Source: `mcp-server/server.py` (counted from the `@server.tool()`
+decorators at HEAD).
 
-- **9/9 PASS** (was 8/8; the 7th tool `remediate_slop` was added this
-  session): audit_report HALLUCINATED, audit_report CONFIRMED + fix +
-  receipt, verify_claims 3 EXISTS / 1 MISSING, reproduce_poc crash
-  (exit 1) and clean (exit 0), propose_fix patch + tests pass,
-  diagnose_slop 2 real markers + 146/32 corpus, remediate_slop
-  34 → 15, audit_report seeded demo repo via `repo_path` CONFIRMED.
-- Tools: `audit_report`, `verify_claims`, `reproduce_poc`,
-  `propose_fix`, `list_verdicts`, `diagnose_slop`,
-  `remediate_slop` + resource `slopgate://verdicts` + prompt
+- **13 tools:** `audit_report`, `verify_claims`, `reproduce_poc`,
+  `propose_fix`, `diagnose_slop`, `remediate_slop`, `list_verdicts`,
+  `audit_site`, `gate_page`, `gate_repo`, `gate_flow`, `design_brief`,
+  `list_rules`; plus resource `slopgate://verdicts` and prompt
   `audit_report_prompt`.
-- Configs shipped for Claude Desktop, Claude Code **and** Codex
-  (`docs/mcp-client-setup.md` §2–§4); the verify-on-ship loop is
-  `claude-code/` + `docs/VIBE-CODING.md`.
+- The stdio smoke test (`mcp-server/test_stdio.py --full`) was last
+  recorded on 2 Dec 2026, when the server had 7 tools; it has not been
+  re-recorded for the 13-tool server, so no current pass count is
+  claimed here.
+- Claude Code plugin: `.claude-plugin/plugin.json` and
+  `.claude-plugin/marketplace.json` (`/plugin marketplace add
+  vaibhav4046/slopgate`, `/plugin install slopgate@slopgate`). Configs
+  for Claude Desktop, Claude Code and Codex: `docs/mcp-client-setup.md`.
 
 ## 5b. Live frontend ↔ broker — measured, no browser
 
@@ -156,6 +163,25 @@ localhost HTTP, so a browser drive was not possible.
   28/100, 8 markers, corpus 146/32. Down mode: free-text submission
   throws, the queue is empty, diagnose throws (C5 — nothing invented
   without a backend).
+
+## 5c. Hosted broker, end to end (4 Dec 2026)
+
+Against https://slopgate-api.vercel.app (Vercel Python Function, PoCs in
+Vercel Sandbox, `SLOPGATE_PUBLIC=1`):
+
+| Input | Result |
+|---|---|
+| Hallucinated preset | HALLUCINATED (0.8s) |
+| Real-bug Python preset | CONFIRMED in Vercel Sandbox (2.5s) |
+| Duplicate preset | DUPLICATE |
+| Prompt-injection preset | HALLUCINATED |
+| `ts-buggy` real bug | CONFIRMED (2.1s) |
+| Real GitHub repo, invented function | HALLUCINATED (3.0s) |
+| `repo_path` outside `demo-repos/`, local `repo_url`, `169.254.169.254`, `localhost` | HTTP 400 (4 of 4 refused) |
+
+The website's preset run shows 5/5 evidence checks. Guards are covered
+by `backend/tests/test_public_guards.py`, including a 16-thread
+concurrent receipt-append test.
 
 ## 6. Slop Diagnosis + remediation — measured
 
@@ -192,12 +218,12 @@ invented to replace what was removed.
 - **No LLM-only baseline.** Not run (see §3). No claim that SlopGate
   beats an LLM reviewer — only that it beats the two naive baselines
   that were actually run.
-- **No deployment.** No live deployment exists; the broker host is
-  TBD (Fly.io recommended, `docs/DEPLOY.md`). Screenshots are from
-  the locally running app, not a production URL.
-- **No submission.** Nothing has been pushed to GitHub, deployed to
-  Vercel, or submitted to Devpost. Those need Vaibhav (gh login,
-  Vercel auth).
+- **No durable hosted queue.** The hosted report queue is in memory
+  per function instance: not durable, not shared across instances.
+- **No pgvector on the hosted broker.** It dedups with the in-memory
+  TF-IDF fallback; pgvector is used only when `DATABASE_URL` is set.
+- **No commit checks for non-GitHub hosts** on the hosted broker.
+- **No LLM verdicts.** The LLM never sets a verdict.
 - **No degree classification.** Not in this repo's scope — but the
   README does not claim one for its author either.
 - **External statistics** (curl bounty, Bugcrowd +388%, Anthropic
@@ -214,10 +240,12 @@ invented to replace what was removed.
 | 146 examples / 32 patterns | §1 above; `backend/data/slop-patterns*.json` |
 | 47 labeled (31 slop / 16 real) | §1; `backend/data/slop-corpus-labeled.json` |
 | 15/15 eval | §2; `backend/tests/adversarial_results.json` |
-| 235 passed / 1 skipped | §2; run `pytest tests/ -q` |
+| 318 passed / 5 skipped / 0 failed | §2; isolated-env command in §2 |
 | 13/13 judge probes | §2; `docs/judge-probes-2026-12-02.json` |
-| 13/13 benchmark, 0.294s mean | §3; `docs/benchmark-results.json` |
+| 13/13 benchmark, 0.287s median | §3; `docs/benchmark-results.json` |
+| 23/23 audit fixture pages | §3; `benchmarks/REPORT.md` §2 |
 | 15/15 E2E, 15 receipts verified | §4; `docs/e2e-run-2026-12-02.json` |
-| 9/9 MCP smoke | §5; `mcp-server/test_stdio.py --full` |
+| 13 MCP tools | §5; `mcp-server/server.py` |
+| Hosted broker live run | §5c |
 | 34 → 15 remediation | §6; `docs/REMEDIATION.md` |
 | 7/100 diagnose probe | §6; `diagnose_html` |

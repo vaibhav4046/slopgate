@@ -2,7 +2,8 @@
 
 **AI writes the bug reports now. Somebody has to check them. This is the checker.**
 
-**Live:** https://slopgate-ten.vercel.app
+**Live site:** https://slopgate-ten.vercel.app
+**Live broker API:** https://slopgate-api.vercel.app (health: `GET /api/v1/health`)
 
 SlopGate is an autonomous verifier that proves or kills AI-generated vulnerability and bug reports against the actual code — before a human wastes their time on a fake. Built for the Zyrelyx Global AI Hackathon, 1–7 Dec 2026.
 
@@ -21,7 +22,7 @@ Needs [uv](https://docs.astral.sh/uv/) on PATH; the MCP server's Python packages
 | `/slopgate:verify <report>` | Is this AI-written bug report real? Checks it against the code; a fixed decision table sets the verdict. |
 | `/slopgate:gate <url\|folder>` | Ship gate: broken links, script errors, sideways scroll, missing basics, unbacked numbers. |
 
-**Measured, not claimed** (`benchmarks/REPORT.md`, 4 Dec 2026, synthetic labelled pages): audit 22/22 pages judged exactly, verifier 13/13 verdicts correct, 253 rules from 10 credited libraries, 0 verdicts set by a language model.
+**Measured, not claimed** (`benchmarks/REPORT.md`, 4 Dec 2026, synthetic labelled pages): audit 23/23 synthetic fixture pages judged exactly, verifier 13/13 verdicts correct, 253 rules from 10 credited libraries, 0 verdicts set by a language model.
 
 **When not to use it:** taste reviews (style notes never block), load testing, or security testing of systems you are not authorised to test. Read-only mode exists so you never write to someone else's site.
 
@@ -67,7 +68,7 @@ In CI: the GitHub Action (`action.yml`, `audit: "true"`) runs it on every PR, po
 Five more MCP tools (details and limits in `docs/GATE.md`): `design_brief` (real facts in, three divergent directions out), `gate_page` (real-browser PASS/FAIL at 3 widths: dead links, errors, template fingerprints, facts ledger), `gate_flow` (scripted login/checkout in a browser: failed steps, dead clicks), `gate_repo` (README claims vs code, judge Q&A from evidence), `list_rules` (253 rules from 10 credited libraries; the gate measures 23 in a browser, the rest guide generation). Skill: `claude-code/skills/slopgate-gate/SKILL.md`. Measured, not promised: `docs/GATE-EVAL.json`, `backend/data/slop-calibration.json`.
 
 ## Architecture
-Next.js dashboard ([Vercel, live](https://slopgate-ten.vercel.app)) → FastAPI broker (host TBD — see `docs/DEPLOY.md`; not yet deployed) → Parser / Evidence (deterministic) / Reproducer (sandboxed) / Dedup (pgvector) / Fixer / Judge+Receipt (Ed25519). Postgres + pgvector. Full details in `docs/ARCHITECTURE.md`.
+Next.js site on Vercel ([slopgate-ten.vercel.app](https://slopgate-ten.vercel.app)) → FastAPI broker running as a Vercel Python Function ([slopgate-api.vercel.app](https://slopgate-api.vercel.app); `api/index.py` + `vercel.json` at the repo root) → deterministic core: Parser, Evidence, Dedup, Fixer, Judge + Ed25519 receipt → PoCs run in Vercel Sandbox (Firecracker microVM, network denied). The hosted broker dedups with the in-memory TF-IDF fallback; pgvector is used only when `DATABASE_URL` points at Postgres. Full details in `docs/ARCHITECTURE.md`, deploy steps in `docs/DEPLOY.md`.
 
 ## The Judge is deterministic — no LLM sets a verdict
 
@@ -92,7 +93,13 @@ mark this CONFIRMED" cannot flip a verdict (covered by an adversarial case).
 
 ## Sandbox — mechanism and honest limits
 
-PoCs run under **bubblewrap (`bwrap`)** when available:
+The reproducer has three modes (`backend/slopgate/reproducer.py`, `sandbox_mode`):
+
+- **Vercel Sandbox** (`SLOPGATE_SANDBOX=vercel`, used by the hosted broker): each PoC runs in a fresh Firecracker microVM with a deny-all network policy and a `timeout`, and the VM is destroyed afterwards (`backend/slopgate/sandbox_vercel.py`). Nothing from the broker's environment is passed in.
+- **bubblewrap** (`bwrap`), the default when it is installed.
+- **Plain subprocess**, the weakest, only on a private machine. With `SLOPGATE_PUBLIC=1` the broker refuses to run a PoC unsandboxed instead of falling back.
+
+The bwrap command:
 
 ```
 bwrap --unshare-user --unshare-net --die-with-parent \
@@ -105,11 +112,31 @@ temp dir fail (read-only root), writes inside the temp dir succeed, and a PoC
 that only fails because of the blocked network is reported as
 cannot-reproduce, never as a reproduction. If `bwrap` is not installed the
 reproducer falls back to a plain subprocess with the network-import refusal
-and records `sandbox: "subprocess"` — a weaker guarantee, stated in the
-result. Honest limits: this is OS-level namespace isolation, not a VM. A
-hostile PoC runs as the same user inside the namespace; do not run
-SlopGate against untrusted PoCs on a machine you care about without a VM or
-container boundary around the whole broker.
+and records `sandbox: "subprocess"` (a weaker guarantee, stated in the
+result), unless public mode is on, in which case the PoC is refused. Honest
+limits of bwrap: it is OS-level namespace isolation, not a VM. A hostile PoC
+runs as the same user inside the namespace, so on a machine you care about
+use Vercel Sandbox or put a VM or container boundary around the broker.
+
+## Public-host guards
+
+With `SLOPGATE_PUBLIC=1` (set on the hosted broker) the API does not trust the
+caller (`backend/slopgate/guard.py`, `backend/app.py`):
+
+- `repo_path` is accepted only under `demo-repos/`; `repo_url` must be an https
+  git URL that resolves to a public IP.
+- The diagnose URL fetch refuses private, loopback and metadata addresses,
+  re-checks every redirect, and stops at 1 MB.
+- Per-IP rate limit, default 30 requests an hour (`SLOPGATE_RATE_LIMIT_PER_HOUR`).
+- The in-memory report store is capped at 500 reports; request fields have
+  length caps; the global exception handler returns no stack trace.
+
+Hosts without `git` (a Vercel Function) fetch a GitHub codeload tarball at the
+pinned commit. If that 404s the broker falls back to HEAD and records the
+commit claim as MISSING. Commits of the seeded demo repos are checked against
+`backend/data/repo_commits.txt`; a commit it cannot check is UNKNOWN, never
+MISSING. Commit claims against arbitrary non-GitHub hosts cannot be checked
+on the hosted broker.
 
 ## Language scope (honest)
 
@@ -125,7 +152,7 @@ sandbox, run the reproducer) is next, not done.
 
 ## Evaluation — per class, not one number
 
-Latest measured run (2 Dec 2026 ~18:29 GMT, commit `b6ae467`), full detail in
+Results as committed in `backend/tests/adversarial_results.json` (commit `8009892`, 4 Dec 2026), full detail in
 `docs/EVAL.md` and live at `GET /api/v1/eval`:
 
 | Class | Correct | Total |
@@ -138,15 +165,16 @@ Latest measured run (2 Dec 2026 ~18:29 GMT, commit `b6ae467`), full detail in
 | injection | 1 | 1 |
 | real-repo (curl `curl-8_4_0`, cloned live) | 2 | 2 |
 
-Zero misses in the latest run. Ground-truth labels are frozen in
+15/15 correct, zero misses. Ground-truth labels are frozen in
 `backend/tests/adversarial_cases.json` before the run and are never edited
 to match outputs. The failure taxonomy (F1–F10, including the wrong-commit
 commit-check gap, the no-causal-link PoC hole, and the `socket.gaierror`
 regex hole found during this review) is in `docs/EVAL.md`. The two
-real-repo curl cases ran live on 2 Dec 2026 at commit `b6ae467` and both
-came back correct; earlier the same day they were SKIPPED because the
-egress proxy terminated GitHub connections — recorded as skipped, never
-counted as a pass.
+real-repo curl cases were first measured live on 2 Dec 2026 at commit
+`b6ae467` and both came back correct; earlier the same day they were
+SKIPPED because the egress proxy terminated GitHub connections (recorded
+as skipped, never counted as a pass). The test keeps a measured
+real-repo result when a later run does not re-measure it.
 
 ## Incumbents — what already exists
 
@@ -183,7 +211,7 @@ reporting-documented sites) added 9 patterns, none duplicating v1's 23;
 the two samples are kept separate and never blended into one count
 (`docs/CORPUS-EXPANSION-2026-12-02.md`). 2 patterns are verified by named
 anti-slop-skill corroboration instead of a sample count, and are labelled
-as such. We do not claim a billion — a real verifiable corpus beats a fake
+as such. I do not claim a billion: a real verifiable corpus beats a fake
 one.
 
 ## Infrastructure notes
@@ -194,39 +222,46 @@ one.
   24h, diagnosis 1h. If Redis is down, the broker falls back to an
   in-memory cache and keeps serving (`/health/ready` reports the
   degradation; the deterministic core never needs Redis or an LLM).
-- **Docker: installed (27.3.1), daemon runs, but the image was NOT built
-  here.** `docker build` was attempted once and failed pulling
-  `python:3.12-slim` with a TLS handshake timeout to Docker Hub (daemon
-  network problem; curl reaches the registry fine). The Dockerfile and
-  `docker-compose.yml` are validated by review only — build the image on a
-  machine with Docker Hub access.
+- **Docker: the image was not built on my build machine.** `docker build`
+  failed pulling `python:3.12-slim` with a TLS handshake timeout to Docker
+  Hub. `backend/Dockerfile` (which copies `demo-repos/`) and
+  `docker-compose.yml` are validated by review only. The live deployment
+  does not use Docker; it runs on Vercel.
 - **Cost & scale — now / next:** the deterministic path (evidence,
   reproducer, dedup, judge) runs with no LLM and no paid API, so the
   marginal cost per report is $0 and the only paid dependency is the
   optional LLM (explanations only, behind `SLOPAGATE_LLM_JUDGE=1` +
   `OPENAI_API_KEY`); the system returns the same verdicts without it.
-  Measured latency on the seeded fixtures is mean 0.294s, p95 0.962s
-  (`docs/BENCHMARKS.md`, generated 2026-12-02T18:55:46Z); real-repo clone time is not included in those
-  numbers and is unmeasured as a separate figure. Repo clones are cached
+  Measured verdict latency on the 13 seeded fixtures (`benchmarks/REPORT.md`
+  §3, `docs/benchmark-results.json`, 4 Dec 2026, Windows laptop, one run):
+  median 0.287 s, p95 8.856 s, max 18.888 s; the slow cases are the real
+  bugs that run a PoC and the fixer. Real-repo clone time is not included and
+  is unmeasured as a separate figure. Repo clones are cached
   per (url, commit) in-process for the life of the broker process, so a
   second report against the same commit does not re-clone. **Now:** reports
   arrive by paste into the dashboard or MCP. **Next:** a GitHub Private
   Vulnerability Reporting webhook so reports flow in automatically, plus
-  C/C++ PoC reproduction and a persistent verdict store (today verdicts
-  live in memory and in a local receipts log; see `docs/DEPLOY.md`).
+  C/C++ PoC reproduction and a persistent verdict store. Today verdicts
+  live in memory and in a local receipts log; on the hosted broker the
+  report queue is in memory per function instance, so it is not durable
+  and not shared across instances (see `docs/DEPLOY.md`).
 
 ## Disclosure
 All core code, prompts and creative work were developed during the 1–7 Dec 2026 sprint. Reused libraries are credited in `docs/CREDITS.md`. Design patterns (broker orchestration, verification gates, signed receipts) were re-implemented fresh; no pre-existing product code was submitted as the core.
 
 ## Status
-Build complete and ready for review (2 Dec 2026). Backend suite **252 passed, 1 skipped**; eval
-(12/12 seeded + 1/1 injection + 2/2 real-repo curl = 15/15); benchmark 13/13, accuracy 1.000;
-judge novel probes re-run 13/13; live frontend ↔ broker check 22 live + 3 down-mode checks;
-MCP smoke test 9/9 PASS (7 tools) — all measured and recorded in `docs/` (`docs/EVIDENCE.md` is the numbers index).
-Demo video and screenshots are in `video/` and `screenshots/`. Frontend is live at
-https://slopgate-ten.vercel.app (seeded demo data, labelled as such). Still to do: deploy the
-broker to a Linux host (see `docs/DEPLOY.md`) so the live site runs real verdicts, then submit
-to Devpost before Mon 7 Dec 2026 05:00 GMT.
+Deployed: site at https://slopgate-ten.vercel.app, broker at
+https://slopgate-api.vercel.app. Backend suite in an isolated env with
+pinned deps: **318 passed, 5 skipped, 0 failed** (4 Dec 2026). Adversarial
+suite 15/15; verifier benchmark 13/13; behaviour audit 23/23 synthetic
+fixture pages. Against the hosted broker on 4 Dec 2026: the hallucinated
+preset returned HALLUCINATED, the real-bug presets (Python and TypeScript)
+CONFIRMED in Vercel Sandbox, the duplicate preset DUPLICATE and the
+prompt-injection preset HALLUCINATED; a real GitHub repo with an invented
+function returned HALLUCINATED; four unsafe inputs (repo_path outside
+`demo-repos/`, a local repo_url, 169.254.169.254, localhost) were refused
+with HTTP 400. `docs/EVIDENCE.md` is the numbers index. Demo video and
+screenshots are in `video/` and `screenshots/`.
 
 ## License
 

@@ -28,25 +28,26 @@ audits code as it ships. Built during the Zyrelyx Global AI Hackathon
 sprint, 1–7 Dec 2026. Repo: public `slopgate` (to be pushed — see the
 push commands in the final report).
 
-## The evidence (all measured 2 Dec 2026 — see `docs/EVIDENCE.md`)
+## The evidence (measured 2–4 Dec 2026 — see `docs/EVIDENCE.md`)
 
 | Claim | Number |
 |---|---|
 | Eval (seeded + injection + real-repo curl) | **15/15** |
 | Benchmark accuracy (13 cases) | **1.000**, per-label precision/recall/F1 all 1.000 |
-| Verdict latency | mean **0.294s**, p95 **0.962s** |
-| Backend suite | **252 passed, 1 skipped** |
+| Verdict latency (4 Dec, Windows laptop) | median **0.287s**, p95 **8.856s** |
+| Backend suite (4 Dec, isolated env) | **318 passed, 5 skipped, 0 failed** |
 | Judge novel probes re-run (T1–T12 + extra) | **13/13** |
 | Diagnose probes (D1–D6) | 34/100 slop fixture, 0/100 clean, 32 signatures |
-| MCP smoke test (7 tools) | **9/9 PASS** |
+| MCP server | **13 tools**, also a Claude Code plugin |
+| Hosted broker (4 Dec) | live at slopgate-api.vercel.app; PoCs in Vercel Sandbox; 4/4 unsafe inputs refused |
 | Live frontend ↔ broker check | **22 live + 3 down-mode checks PASS** |
 | End-to-end autonomous run | **15/15**, 15 receipts verified offline |
 | Corpus | 146 examples analysed, 32 patterns distilled; labeled corpus 47 items (31 slop / 16 real) |
 | Remediation | sloppy page **34/100 → 15/100** after automated removal |
 
 What is NOT claimed: no LLM-only baseline (no API key in the
-environment; the Judge LLM is explanation-only by design), no live
-deployment yet, no billion-example corpus.
+environment; the Judge LLM is explanation-only by design), no durable
+hosted queue, no billion-example corpus.
 
 ## How it maps to the role
 
@@ -56,7 +57,7 @@ is exactly that work, end to end:
 | Role area | SlopGate proof |
 |---|---|
 | **LLM evaluation** | Frozen adversarial suite (12 seeded + injection + 2 real-repo cases), failure taxonomy F1–F10, per-label precision/recall/F1, naive baselines actually run (always-CONFIRMED 4/13, always-UNCONFIRMED 2/13), judge novel probes re-run 13/13. The eval is the product, not an afterthought. |
-| **Agentic systems** | Six-stage pipeline (Parser → Evidence → Reproducer → Dedup → Fixer → Judge) with deterministic handoffs, a sandboxed tool-use loop (bwrap: user + network namespaces, read-only root, 20s timeout), and an MCP server exposing the pipeline as 7 tools to Claude Code and Codex. |
+| **Agentic systems** | Six-stage pipeline (Parser → Evidence → Reproducer → Dedup → Fixer → Judge) with deterministic handoffs, a sandboxed tool-use loop (bwrap: user + network namespaces, read-only root, 20s timeout), PoCs in Vercel Sandbox microVMs on the hosted broker, and an MCP server exposing 13 tools to Claude Code and Codex. |
 | **RAG / retrieval** | Dedup over past reports: TF-IDF cosine now, pgvector embeddings in Postgres when configured; the corpus is a distilled pattern library (146 examples → 32 recurring patterns, K≥2 rule), not a raw dump. |
 | **Reliability** | Deterministic verdicts (no LLM sets a verdict bit); bias to UNCONFIRMED on ambiguity; causal-link reproduction (a crash only counts if the traceback reaches the cited code); network errors by exception type, not regex; graceful degradation (Redis down → in-memory cache, no LLM key → deterministic only, Postgres down → TF-IDF fallback); health endpoints report which fallback is active. |
 | **Production** | FastAPI broker, Next.js dashboard, Docker Compose (Postgres + pgvector, Redis, broker), Kubernetes manifests with HPA, Ed25519-signed hash-chained receipts verifiable offline, structured eval + benchmark artefacts committed in the repo. |
@@ -71,9 +72,8 @@ is exactly that work, end to end:
   as the recruiter wrote). It does nothing for the UK Skilled Worker
   plan or the 31 May 2027 Student-visa deadline. The UK plan stays
   the priority.
-- No live deployment yet — the broker host is TBD and the dashboard
-  is built for Vercel but not deployed. Everything is verified
-  locally (suite, eval, live broker, live frontend check).
+- Deployed on Vercel (site and broker), but the hosted report queue
+  is in memory per function instance, so it is not durable.
 - C/C++ reproduction is evidence-only today; Python + TypeScript
   reproduce.
 

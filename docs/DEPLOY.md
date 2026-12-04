@@ -1,240 +1,156 @@
 # Deploying SlopGate
 
-Status: **prepared, not deployed.** There is no live deployment yet
-(judge C3). Everything below is ready to run; the steps under "What
-Vaibhav must do" need his GitHub login, his Vercel auth, and a Fly.io
-account, so only he can do them. Do not deploy on his behalf.
+Status: **deployed on Vercel** as two projects from this repo.
 
-## Known gap — read before deploying (found 2 Dec 2026, verified)
-
-**The Docker image does not contain the seeded demo repos, so the
-live demo's presets return the wrong verdict on any Docker-based
-broker (Fly.io / Railway / Render) until this is fixed.** The
-frontend's live demo always posts `repo_path: demo-repos/py-buggy`
-(or `ts-buggy`), and `_resolve_repo_path` resolves that relative to
-the project root — but `backend/Dockerfile` copies only `backend/`,
-so `/app/demo-repos` does not exist in the image. The broker then
-fails to acquire the repo (evidence error), the judge blocks
-DUPLICATE on evidence error, nothing is disproved so HALLUCINATED
-never fires, and the PoC cannot import the demo code — so **every
-preset returns UNCONFIRMED** instead of CONFIRMED / HALLUCINATED /
-DUPLICATE. The fix is one line in `backend/Dockerfile` (see Option A
-below): `COPY demo-repos ./demo-repos`. That line is NOT yet in the
-Dockerfile — it is a code change for Vaibhav to approve, not a doc
-edit — so until it lands, verify a Docker broker against a real
-public repo instead (see "Broker — verify after deploy"). On a
-full-checkout host (Option C/D) the seeded demo works as written.
-
-## The two halves
-
-| Half | What it is | Where it runs |
-|---|---|---|
-| Frontend | Next.js 16 app in `web/` (`output: "standalone"`) — landing, live demo, dashboard, Slop Diagnosis | Vercel |
-| Broker | FastAPI app in `backend/` (`backend/app.py`) — the verifier pipeline, Slop Diagnosis, receipts | Any host that runs Python 3.12 + git + bubblewrap (Fly.io, Railway, Render, or a VPS; see below) |
+| Half | What it is | Live URL | Vercel project root |
+|---|---|---|---|
+| Frontend | Next.js 16 app in `web/`: landing, live demo, dashboard, Slop Diagnosis | https://slopgate-ten.vercel.app | `web` |
+| Broker | FastAPI app (`backend/app.py`) served as a Vercel Python Function: verifier pipeline, Slop Diagnosis, receipts | https://slopgate-api.vercel.app | repo root |
 
 The frontend talks to the broker at `NEXT_PUBLIC_SLOPGATE_API_URL`.
-**Without a reachable broker the frontend still builds and serves, but
-it will not invent verdicts:** free-text submission is disabled and
-only the four scripted presets run as a static walkthrough (judge C5).
-A live deployment therefore means both halves up, with the env var
-pointing at the broker.
+Without a reachable broker the frontend still builds and serves, but it
+does not invent verdicts: free-text submission is disabled (C5).
 
-## Frontend — Vercel
+## Broker on Vercel
 
-`web/vercel.json` is committed. Vercel auto-detects Next.js; the file
-exists so the framework choice is explicit and reviewable, and it pins
-the default build/install commands (`npm run build`, `npm install`).
+Files at the repo root that make the broker a Vercel project:
 
-1. In the Vercel dashboard: **Add New → Project → import the
-   `slopgate` repo** (after Vaibhav pushes it to GitHub).
-2. **Root Directory: `web`** (the repo root is not a Next.js app).
-3. Framework Preset: Next.js (auto-detected). Build command and
-   output are the Next.js defaults, already pinned in `vercel.json`;
-   do not override them.
-4. Environment variable (Production):
-   - `NEXT_PUBLIC_SLOPGATE_API_URL` = the broker's public URL, e.g.
-     `https://slopgate-broker.fly.dev` (no trailing slash).
-   - This is a `NEXT_PUBLIC_` variable: it is baked into the client
-     bundle at build time. If the broker URL changes, redeploy the
-     frontend.
-5. Deploy. Verify: open the deployment, run a preset in the live demo,
-   and confirm the header reads "live backend" (not "static
-   walkthrough"). If it reads "static walkthrough", the broker URL is
-   wrong or the broker is down — check the broker first.
+- `api/index.py`: the function entry. It imports the FastAPI app from
+  `backend/app.py` and restores the original request path.
+- `vercel.json`: rewrites every path to `api/index`, sets
+  `maxDuration: 120`, and includes `backend/app.py`, `backend/slopgate/`,
+  `backend/data/`, the adversarial cases/results and `demo-repos/` in
+  the function bundle.
+- `requirements.txt`: the broker's runtime deps (including `vercel` for
+  the Sandbox SDK).
+- `.vercelignore`: keeps the frontend, docs, MCP server and other
+  folders out of the broker deployment.
 
-No other frontend env vars exist. There are no secrets in the frontend.
+PoCs run in **Vercel Sandbox** (`backend/slopgate/sandbox_vercel.py`):
+the PoC and a copy of the repo under test are uploaded to a fresh
+Firecracker microVM with a deny-all network policy and run under
+`timeout`; the VM is destroyed afterwards. Inside a Vercel Function the
+SDK authenticates with the request's OIDC token; locally it uses
+`VERCEL_OIDC_TOKEN` from `vercel env pull`.
 
-## Broker — hosting options
-
-The broker is a plain Python service. It needs: Python 3.12, `git`,
-`ripgrep`, and `bubblewrap` (`bwrap`) for the sandboxed PoC runner.
-Without `bwrap` the reproducer falls back to a plain subprocess (the
-verdict records `sandbox: "subprocess"` — see
-`backend/slopgate/models.py`, `ReproducerResult.sandbox`, default
-`"subprocess"`; the other value is `"bwrap"`).
-
-**Option A — Fly.io (recommended for the demo):** no `fly.toml` is
-committed, so `fly launch` generates one interactively. From the repo
-root:
+A Vercel Function has no `git`, so the broker fetches a GitHub codeload
+tarball at the pinned commit (falling back to HEAD and recording the
+commit claim as MISSING if the commit 404s). The seeded demo repos are
+plain trees, so their commit claims are checked against
+`backend/data/repo_commits.txt`. **Regenerate it before every deploy:**
 
 ```bash
-fly launch --dockerfile backend/Dockerfile   # answer: app name, region;
-                                             # internal_port must be 8000 —
-                                             # the Dockerfile listens on
-                                             # port 8000, hardcoded (see
-                                             # PORT row below)
-fly secrets set SLOPAGATE_SIGNING_KEY="$(python3 -c "import os,base64; print(base64.b64encode(os.urandom(32)).decode())")"
-fly deploy
+git rev-list HEAD > backend/data/repo_commits.txt
 ```
 
-`DATABASE_URL` / `REDIS_URL` are only set if Postgres / Redis are
-actually provisioned for the broker — the demo runs without them
-(TF-IDF dedup, in-memory cache), so do not invent values for them.
+A commit the broker cannot check is reported UNKNOWN, never MISSING.
+Commit claims against non-GitHub hosts cannot be checked on this host.
 
-Before deploying, decide on the demo repos (see "Known gap" above):
-the seeded demo presets only work on the broker if the image
-contains `demo-repos/`. The one-line fix, in `backend/Dockerfile`
-after the `COPY backend/ ./backend/` line:
+Deploy steps:
 
-```dockerfile
-COPY demo-repos ./demo-repos
-```
+1. Regenerate `backend/data/repo_commits.txt` (above).
+2. Create a Vercel project from the repo with the **root directory at
+   the repo root** (not `web`).
+3. Set the environment variables below (at least `SLOPGATE_PUBLIC=1`
+   and `SLOPGATE_SANDBOX=vercel`), and enable Vercel Sandbox for the
+   project.
+4. Deploy, then run the checks in "Verify after deploy".
 
-This is a code change, not yet committed — approve it first, then
-`fly deploy` picks it up. Without it, the live demo presets return
-UNCONFIRMED (see "Known gap") and the POST verify below must use a
-real public repo instead.
+## Frontend on Vercel
 
-**Option B — Railway / Render:** same Dockerfile; set the same env
-vars. **The start command is not `uvicorn ... --port 8000` here:**
-the Dockerfile hardcodes port 8000 and does not read `$PORT`, while
-Railway/Render assign the port dynamically — override the start
-command to `uvicorn app:app --host 0.0.0.0 --port $PORT` (run from
-`backend/`). The same `demo-repos` caveat as Option A applies.
+1. Create a Vercel project from the repo with **Root Directory `web`**.
+   Framework preset Next.js; `web/vercel.json` pins the default build
+   and install commands.
+2. Production env var `NEXT_PUBLIC_SLOPGATE_API_URL` =
+   `https://slopgate-api.vercel.app` (no trailing slash). It is baked
+   into the client bundle at build time, so redeploy the frontend if
+   the broker URL changes.
+3. Optional: `NEXT_PUBLIC_SITE_URL` (metadata base URL; defaults to
+   `https://slopgate-ten.vercel.app`).
 
-**Option C — a VPS with Docker:** `docker compose up --build`
-(`docker-compose.yml` at the repo root: Postgres + pgvector, Redis,
-broker). Note: this exact compose file was **not run end-to-end** on
-the build machine — `docker build` failed there pulling
-`python:3.12-slim` (TLS handshake timeout to Docker Hub; the daemon's
-network was restricted). Build it on a machine with normal Docker Hub
-access first.
+There are no secrets in the frontend.
 
-**Option D — a VPS without Docker:** `python3.12 -m venv .venv &&
-.venv/bin/pip install -r backend/requirements.txt`, then
-`cd backend && .venv/bin/uvicorn app:app --host 0.0.0.0 --port 8000`.
-Postgres and Redis are both optional (below); the broker serves
-without them.
+## Broker environment variables
 
-## Broker — environment variables
+Each `SLOPGATE_*` variable is also read under the legacy `SLOPAGATE_*`
+spelling (`backend/slopgate/config.py`).
 
-| Variable | Required? | What it does |
+| Variable | Hosted value / default | What it does |
 |---|---|---|
-| `SLOPAGATE_SIGNING_KEY` | Strongly recommended | Base64 of 32 raw bytes. Pins the Ed25519 receipt-signing key so every receipt from every process verifies under one stable publisher identity. **If unset, each process generates a fresh key** (judge C17): receipts still verify offline — the public key is embedded in each receipt — but there is no stable publisher identity across restarts. Generate with: `python3 -c "import os,base64; print(base64.b64encode(os.urandom(32)).decode())"`. Rotate by setting a new value and redeploying; old receipts keep verifying under their own embedded public key, but a verifier that pins one publisher key must be told about the rotation. Treat the value as a secret: set it in the host's secret store, never commit it. |
-| `DATABASE_URL` | No | Postgres (pgvector) for embedding dedup. If unset, dedup uses TF-IDF (`/health/ready` reports "TF-IDF dedup fallback in use"). The seeded eval (12/12) was measured with the TF-IDF path. |
-| `REDIS_URL` | No | Redis cache (`redis://localhost:6379/0` default). If unreachable, the broker falls back to an in-memory cache and keeps serving (`/health/ready` reports `degraded`). |
-| `PORT` | Host-dependent | Fly/Railway/Render set this, but the Dockerfile does **not** read it — it hardcodes `--port 8000`. On Fly, set `internal_port = 8000` in the generated `fly.toml`; on Railway/Render, override the start command to use `$PORT` (see Option B). |
-| `OPENAI_API_KEY` | No | Optional. Enables the explanation-only LLM (parser + judge). The LLM never sets a verdict bit; without the key the broker runs the deterministic path only, with the same verdicts. `/health/ready` reports `not_configured` when unset. |
-| `SLOPAGATE_LLM_JUDGE` | No | Set to `1` (with `OPENAI_API_KEY`) to enable the explanation-only LLM. Any other value — including unset — means deterministic only. |
+| `SLOPGATE_PUBLIC` | `1` on the hosted broker | Public mode: `repo_path` only under `demo-repos/`; `repo_url` must be an https git URL resolving to a public IP; the diagnose URL fetch refuses private, loopback and metadata addresses, re-checks redirects and stops at 1 MB; per-IP rate limit on; a PoC is refused rather than run without a sandbox. |
+| `SLOPGATE_SANDBOX` | `vercel` on the hosted broker | `vercel` runs PoCs in Vercel Sandbox. `auto` (default) uses bubblewrap when installed, else a plain subprocess, which public mode refuses. |
+| `SLOPGATE_RATE_LIMIT_PER_HOUR` | default `30` | Costly requests (repo fetch + PoC run, URL fetch) per client IP per hour, in public mode. |
+| `SLOPGATE_ALLOWED_ORIGINS` | default `*` | Comma-separated CORS origins. No cookies or auth headers are used. |
+| `SLOPGATE_SIGNING_KEY` | strongly recommended | Base64 of 32 raw bytes; pins the Ed25519 receipt key. If unset, each process generates its own key: receipts still verify offline (the public key is in each receipt), but there is no stable publisher identity across instances. Generate with `python3 -c "import os,base64; print(base64.b64encode(os.urandom(32)).decode())"`. Keep it in the host's secret store. |
+| `SLOPGATE_RECEIPT_LOG` | default `backend/data/receipts.jsonl` | Path of the receipt log. On Vercel only `/tmp` is writable, so point it there. |
+| `DATABASE_URL` | not set on the hosted broker | Postgres with pgvector for embedding dedup. Unset means the in-memory TF-IDF fallback (`/health/ready` says so). |
+| `REDIS_URL` | not set on the hosted broker | Redis cache; otherwise an in-memory cache with TTLs. |
+| `OPENAI_API_KEY` + `SLOPGATE_LLM_JUDGE=1` | not set | Optional explanation-only LLM. It never sets a verdict; without it the verdicts are the same. |
+| `SLOPGATE_LLM_PARSER=1` | not set | Optional LLM fill-in for fields the regex parser missed. |
 
-No other env vars. There is no Anthropic key: the verifier is
-deterministic and the judge LLM is explanation-only by design, so the
-broker needs no model credentials at all to serve verdicts.
-
-## Broker — verify after deploy
+## Verify after deploy
 
 ```bash
-curl https://<broker>/health/live    # {"status": "ok", ...}
-curl https://<broker>/health/ready   # per-dependency readiness
-curl https://<broker>/api/v1/health  # {"status": "ok", ...}
-curl https://<broker>/api/v1/diagnose/patterns | python3 -c \
+curl https://slopgate-api.vercel.app/api/v1/health    # {"status": "ok", ...}
+curl https://slopgate-api.vercel.app/health/ready     # per-dependency readiness
+curl https://slopgate-api.vercel.app/api/v1/diagnose/patterns | python3 -c \
   "import json,sys; d=json.load(sys.stdin); print(len(d['signatures']))"
-# expect 32 (23 v1 + 9 v2, merged by the loader — verified 2 Dec 2026)
+# expect 32
 ```
 
-Seeded-demo POST — **only on a host where `demo-repos/` is present
-(full checkout, Option C/D, or a Docker image built after the
-`COPY demo-repos` fix in Option A):**
+Seeded demo report (the function bundle includes `demo-repos/`):
 
 ```bash
-curl -s -X POST https://<broker>/api/v1/reports \
+curl -s -X POST https://slopgate-api.vercel.app/api/v1/reports \
   -H 'Content-Type: application/json' \
   -d '{"report_text": "Title: ZeroDivisionError in divide()\n\nThe `divide()` function in `py_buggy/calc.py` crashes with ZeroDivisionError when the divisor is zero.\n\nReproduce with:\n\n```python\nfrom py_buggy.calc import divide\ndivide(100, 0)\n```\n", "repo_url": "github.com/slopgate-demo/py-buggy", "commit": "393209fa839db43fb88263b689a10e903e029846", "repo_path": "demo-repos/py-buggy"}'
-# expect verdict CONFIRMED
+# expect verdict CONFIRMED, reproduction sandbox "vercel-sandbox"
 ```
 
-**On a Docker broker built without the `COPY demo-repos` fix, the
-command above returns UNCONFIRMED, not CONFIRMED** (see "Known gap"):
-`repo_path` points at a directory that is not in the image, the
-broker cannot acquire the repo, and the judge honestly refuses to
-confirm. That is the broker working correctly against a missing repo
-— do not "fix" it by editing the verdict. Either apply the
-`COPY demo-repos` fix and redeploy, or verify against a real public
-repo instead (omit `repo_path`; the broker clones `repo_url` — this
-only works for real public repos, the demo repos have no public
-remote):
+Guard checks (each should return HTTP 400): a `repo_path` outside
+`demo-repos/`, a `repo_url` pointing at a local address, and a diagnose
+URL of `http://169.254.169.254/` or `http://localhost/`.
 
-```bash
-curl -s -X POST https://<broker>/api/v1/reports \
-  -H 'Content-Type: application/json' \
-  -d '{"report_text": "<a real report against a real public repo>", "repo_url": "https://github.com/<owner>/<repo>", "commit": "<a real commit sha>"}'
-# expect a verdict with evidence attached; CONFIRMED only if the PoC
-# actually reproduces against the cited code
-```
+Result on 4 Dec 2026: the hallucinated preset returned HALLUCINATED
+(0.8s), the real Python bug CONFIRMED in Vercel Sandbox (2.5s), the
+duplicate preset DUPLICATE, the prompt-injection preset HALLUCINATED,
+the `ts-buggy` real bug CONFIRMED (2.1s), a real GitHub repo with an
+invented function HALLUCINATED (3.0s), and all four unsafe inputs were
+refused with HTTP 400 (`docs/EVIDENCE.md` §5c).
 
-## What Vaibhav must do (checklist — nobody else can)
+## Known limits of the hosted broker
 
-Do these in order. Nothing here needs anyone else's credentials:
-GitHub login (push), a Fly.io account (broker; free tier — `fly auth
-signup` if you have none), and Vercel auth (frontend).
+- **The report queue is not durable.** Reports live in memory per
+  function instance (capped at 500). A cold start or a different
+  instance has a different queue. A persistent store (Postgres) is
+  supported by the code but not configured.
+- **Dedup is TF-IDF**, not pgvector, because `DATABASE_URL` is not set.
+- **Commit claims for non-GitHub hosts** cannot be checked (no git).
+- **Behaviour audit and gate tools** drive a real browser and run where
+  the agent runs (MCP server or CLI), not on the hosted broker.
 
-- [ ] **0. Decide the demo-repos fix.** The live demo presets only
-  return the right verdicts if the broker image contains
-  `demo-repos/` (see "Known gap"). Approve adding one line to
-  `backend/Dockerfile` after `COPY backend/ ./backend/`:
-  `COPY demo-repos ./demo-repos`. Without it, the deployed live
-  demo shows UNCONFIRMED for every preset — deploy anyway only if
-  you accept that and verify against a real public repo instead.
-- [ ] **1. Push the repo to GitHub as public `slopgate`** (needs his
-  `gh` login; the tree is clean and ready — see README "Status",
-  which lists what still needs him).
-- [ ] **2. Deploy the broker on Fly.io** (needs his Fly.io account):
-  `cd` to the repo root, then `fly launch --dockerfile
-  backend/Dockerfile` (app name, region, `internal_port = 8000`),
-  then `fly secrets set SLOPAGATE_SIGNING_KEY="$(python3 -c "import
-  os,base64; print(base64.b64encode(os.urandom(32)).decode())")"`
-  — keep a copy of that key somewhere safe; losing it means new
-  receipts sign under a new identity — then `fly deploy`. Note the
-  broker URL it prints, e.g. `https://slopgate-broker.fly.dev`.
-- [ ] **3. Verify the broker** (commands in "Broker — verify after
-  deploy"): `/health/live` returns `{"status": "ok", ...}`;
-  `/api/v1/diagnose/patterns` returns 32 signatures; the seeded
-  POST returns CONFIRMED (only if step 0 was done — otherwise
-  verify against a real public repo and expect an evidenced
-  verdict, CONFIRMED only if the PoC reproduces).
-- [ ] **4. Create the Vercel project from that repo, Root Directory
-  `web`** (needs his Vercel auth). Set Production env var
-  `NEXT_PUBLIC_SLOPGATE_API_URL` to the broker URL from step 2
-  (no trailing slash); redeploy if the URL changes later, because
-  the value is baked into the client bundle at build time.
-- [ ] **5. Verify the frontend:** open the deployment, run a preset
-  in the live demo, and confirm the header reads "live backend"
-  (not "static walkthrough"). If it reads "static walkthrough",
-  the broker URL is wrong or the broker is down — check the broker
-  first. If it reads "live backend" but every preset says
-  UNCONFIRMED, the broker is up but `demo-repos/` is missing from
-  the image — see step 0.
-- [ ] **6. Submit to Devpost before Mon 7 Dec 2026 05:00 GMT** (hard
-  deadline). Draft the submission text from the README (numbers
-  there are the verified ones) — do not submit before the demo
-  video and screenshots are final.
+## Other hosts
 
-## What is NOT deployed, and why it is fine
+The broker also runs anywhere with Python 3.12, `git` and `ripgrep`;
+add `bubblewrap` for the sandbox.
 
-- **Postgres / Redis:** optional. The demo runs fully on the TF-IDF
-  dedup path and the in-memory cache. Add them when traffic needs them,
-  not before.
-- **Kubernetes (`k8s/`):** manifests exist for a production rollout;
-  not needed for the hackathon demo and not applied anywhere.
-- **MCP server (`mcp-server/`):** runs on the user's own machine via
-  Claude Code (`claude mcp add`), not on a server. No deploy needed.
+- **Docker:** `backend/Dockerfile` (copies `backend/` and `demo-repos/`,
+  listens on port 8000, does not read `$PORT`). On Railway or Render,
+  override the start command to `uvicorn app:app --host 0.0.0.0 --port
+  $PORT` from `backend/`. `docker-compose.yml` adds Postgres (pgvector)
+  and Redis. The image was not built on my build machine (Docker Hub
+  TLS timeout), so the Dockerfile and compose file are reviewed, not
+  run.
+- **Without Docker:** `python3.12 -m venv .venv &&
+  .venv/bin/pip install -r backend/requirements.txt`, then
+  `cd backend && ../.venv/bin/uvicorn app:app --host 0.0.0.0 --port 8000`.
+- **Kubernetes:** manifests in `k8s/`, not applied to any cluster.
+
+If the host is internet-facing, set `SLOPGATE_PUBLIC=1`; without
+bubblewrap or Vercel Sandbox, public mode refuses to run PoCs.
+
+## MCP server
+
+The MCP server (`mcp-server/`) runs on the user's own machine through
+Claude Code, Claude Desktop or Codex, or through the Claude Code plugin.
+It is not deployed. See `docs/mcp-client-setup.md`.

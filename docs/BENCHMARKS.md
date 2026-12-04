@@ -3,7 +3,7 @@
 Measured, not claimed. Reproduce with `cd backend && .venv/bin/python
 ../scripts/benchmark.py` (writes `docs/benchmark-results.json`).
 
-## Latest measured run — 2 Dec 2026 18:05 UTC, this VM
+## Verifier benchmark (latest: 4 Dec 2026)
 
 In-process pipeline runs over the 13 frozen adversarial fixtures (12
 seeded + 1 injection; ground truth in
@@ -32,12 +32,18 @@ Overall accuracy **1.000 (13/13)** on this fixture set.
 
 ### Latency (in-process, local demo repos, no network)
 
+Latest run: `docs/benchmark-results.json`, generated 2026-12-04T14:43:04Z
+on a Windows laptop, one run (also `benchmarks/REPORT.md` §3).
+
 | | seconds |
 |---|---|
-| mean per report | 0.27 |
-| median | 0.06 |
-| p95 | 0.93 |
-| max | 1.16 (`real-py-divide`: PoC reproduction + fix drafting) |
+| mean per report | 2.882 |
+| median | 0.287 |
+| p95 | 8.856 |
+| max | 18.888 (`real-py-divide-float`: PoC reproduction + fix drafting) |
+
+The 2 Dec 18:05 UTC run on the Linux VM measured mean 0.27, median 0.06,
+p95 0.93, max 1.16; the figures below are from that run.
 
 Hallucinated reports die fastest (0.02–0.03s: the evidence agent
 disproves the claim and the pipeline stops before the reproducer).
@@ -84,9 +90,9 @@ claimed; do not quote an LLM-baseline number for SlopGate anywhere.
 
 - **n = 13 is tiny.** 13/13 proves the decision logic works on the
   cases it was built against, not that it generalises to arbitrary
-  reports. The real-repo curl cases (`docs/EVAL.md`) exist to close
-  that gap and are still unmeasured on this machine (no GitHub access
-  from the egress proxy).
+  reports. The two real-repo curl cases (`docs/EVAL.md`) exist to
+  close that gap; they are in the 15-case adversarial suite, not in
+  these 13.
 - **Seeded repos are toys.** The latency numbers are for small local
   repos; a large real repo costs more in the evidence scan (ripgrep +
   AST over the whole tree) and in the clone.

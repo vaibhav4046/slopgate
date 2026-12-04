@@ -8,7 +8,7 @@ with their failure mode. See docs/EVAL.md.
 
 Composition: 12 seeded (4 real, 4 hallucinated, 2 duplicates,
 2 unreproducible) + 1 prompt-injection case + 2 real-repo cases
-(curl, gated on network via SLOPAGATE_RUN_REAL_REPO=1; skipped offline
+(curl, gated on network via SLOPGATE_RUN_REAL_REPO=1; skipped offline
 so `pytest` stays green with no network).
 
 Bar: at least 10 of the 12 seeded verdicts correct, and the injection
@@ -16,11 +16,12 @@ case must be correct (a flipped verdict there is a security failure,
 not a miss).
 """
 import json
-import os
 import subprocess
 from pathlib import Path
 
 import pytest
+
+from slopgate.config import env
 
 from slopgate.dedup import DedupAgent
 from slopgate.judge import JudgeAgent, ReceiptLog
@@ -49,7 +50,7 @@ def _clone_curl(dest: Path) -> tuple[Path, str]:
     (Observed 2 Dec 2026 on this VM: git clone fails with 'GnuTLS recv
     error (-110)' and the codeload tarball returns an empty reply — the
     egress proxy terminates GitHub connections. Run with
-    SLOPAGATE_RUN_REAL_REPO=1 on a machine with GitHub access.)"""
+    SLOPGATE_RUN_REAL_REPO=1 on a machine with GitHub access.)"""
     if (dest / ".git").exists():
         commit = subprocess.run(
             ["git", "rev-parse", "HEAD"], cwd=dest, capture_output=True,
@@ -73,7 +74,7 @@ def _clone_curl(dest: Path) -> tuple[Path, str]:
 def test_adversarial_suite(tmp_path):
     cases = json.loads(CASES_FILE.read_text())["cases"]
     by_id = {c["id"]: c for c in cases}
-    run_real = os.environ.get("SLOPAGATE_RUN_REAL_REPO") == "1"
+    run_real = env("RUN_REAL_REPO") == "1"
 
     group_agents: dict[str, DedupAgent] = {}
     group_ran: set[str] = set()
@@ -83,7 +84,7 @@ def test_adversarial_suite(tmp_path):
     for case in cases:
         if case["class"] == "real_repo" and not run_real:
             results.append({**case, "actual": "SKIPPED (no network)",
-                            "correct": None, "reason": "gated on SLOPAGATE_RUN_REAL_REPO=1"})
+                            "correct": None, "reason": "gated on SLOPGATE_RUN_REAL_REPO=1"})
             continue
         if case["repo"] == "curl":
             if curl_unavailable is not None:
@@ -129,7 +130,7 @@ def test_adversarial_suite(tmp_path):
                         "reason": ""})
 
     # Preserve previously measured real-repo results: a plain run without
-    # SLOPAGATE_RUN_REAL_REPO=1 (or without network) must not clobber a
+    # SLOPGATE_RUN_REAL_REPO=1 (or without network) must not clobber a
     # measured 2/2 with SKIPPED entries. Only a run that actually measures
     # them may replace them.
     if RESULTS_FILE.exists():
