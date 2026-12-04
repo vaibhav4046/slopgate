@@ -228,7 +228,7 @@ def _sync_dedup() -> None:
 
 
 # Temp work folders and the install folder, in either slash style: not for callers to see.
-_SERVER_PATH = re.compile(r"(?:[A-Za-z]:)?[\\/][^\s\"'<>|]*?slopgate-(?:poc|fix)-\w+(?:[\\/]repo)?[\\/]?")
+_SERVER_PATH = re.compile(r"(?:[A-Za-z]:)?[\\/][^\s\"'<>|]*?slopgate-(?:poc|fix)(?:-\w+)?(?:[\\/]repo)?[\\/]?")
 
 
 def _scrub(obj):

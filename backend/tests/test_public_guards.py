@@ -213,6 +213,7 @@ def test_demo_repo_label_must_match_and_output_has_no_server_paths(monkeypatch):
     win = r'File "C:\Users\x\AppData\Local\Temp\slopgate-poc-ab12\repo\py_buggy\calc.py", line 20'
     assert _scrub({"e": [win]}) == {"e": [r'File "py_buggy\calc.py", line 20']}
     assert _scrub("at /tmp/slopgate-fix-9z/repo/a.py") == "at a.py"
+    assert _scrub('File "/tmp/slopgate-poc/repo/py_buggy/calc.py"') == 'File "py_buggy/calc.py"'
     out = json.dumps(ok.json())
     assert str(PROJECT_ROOT).replace("\\", "\\\\") not in out and "slopgate-poc-" not in out
     assert ok.json()["evidence"]["repo_url"] == "github.com/slopgate-demo/py-buggy"
