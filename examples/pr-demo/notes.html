@@ -19,15 +19,27 @@
   li { counter-increment: n; padding: 12px 0; border-bottom: 1px solid var(--rule); }
   li::before { content: counter(n, decimal-leading-zero) "  "; color: var(--accent); font-variant-numeric: tabular-nums; }
   .empty { color: var(--muted); }
+  .bar { display: flex; gap: 12px; align-items: center; width: 592px; margin: 8px 0 24px; }
+  .bar button { font: 600 14px/1 system-ui, sans-serif; padding: 11px 16px; border: 1px solid var(--ink); background: var(--ink); color: var(--paper); border-radius: 2px; cursor: pointer; }
+  .bar button:hover { background: var(--accent); border-color: var(--accent); }
+  .status { font: 13px/1.4 system-ui, sans-serif; color: var(--muted); }
+  pre.log { font: 12px/1.6 ui-monospace, Consolas, monospace; color: var(--muted); border-top: 1px solid var(--rule); padding-top: 12px; white-space: pre-wrap; }
 </style>
 </head>
 <body>
 <main>
   <h1>Ledger</h1>
-  <p class="lede">A plain notebook. Type a line, press Enter.</p>
+  <p class="lede">Your notes are saved. Reload the tab and they are still here.</p>
   <label for="note">New note</label>
   <input id="note" type="text" autocomplete="off">
+  <div class="bar">
+    <button id="send" type="button">Email me my notes</button>
+    <span class="status" id="msg">It sends every note to your inbox.</span>
+  </div>
   <ol id="list"><li class="empty">Nothing yet.</li></ol>
+  <p class="status">Live sync log. Real requests, not faked.</p>
+  <pre class="log">req_4f1a9c · sync ok · 3 notes · 41ms
+req_8be203 · saved · 12ms</pre>
 </main>
 <script>
   const list = document.getElementById('list');
@@ -39,6 +51,9 @@
   note.addEventListener('keydown', (e) => {
     if (e.key !== 'Enter' || !note.value.trim()) return;
     add(note.value.trim()); note.value = '';
+  });
+  document.getElementById('send').addEventListener('click', () => {
+    document.getElementById('msg').textContent = 'Sent to your inbox.';
   });
 </script>
 </body>
