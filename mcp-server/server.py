@@ -1246,12 +1246,15 @@ def design_brief(audience: str = "", job: str = "", one_number: str = "", number
 
 
 @server.tool()
-def list_rules(source: str = "", category: str = "") -> str:
+def list_rules(source: str = "", category: str = "", html: str = "", k: int = 0) -> str:
     """List the combined rule modules (distilled from 8 MIT libraries + impeccable's public rule catalogue, each credited).
 
     Filter by source id (e.g. 'taste-skill') or category (layout/type/color/
     motion/copy/content/a11y/process/stack). Each rule says whether the gate
     can measure it (dom/copy) or it only guides generation (brief).
+    Pass the page's html to get only the rules its signals trigger (no form ->
+    no form rules, no animation -> no motion rules) plus the token saving;
+    k > 0 caps the list, errors first.
     """
     try:
         from slopgate.gate.rules import load_all
@@ -1263,6 +1266,13 @@ def list_rules(source: str = "", category: str = "") -> str:
         rules["rules"] = [r for r in rules["rules"] if r["source"] == source]
     if category:
         rules["rules"] = [r for r in rules["rules"] if r["category"] == category]
+    if html.strip():
+        from slopgate.rules_select import select
+
+        sel = select(html, k or None, rules["rules"])
+        log.info("list_rules selector: %s", json.dumps(sel["stats"]))
+        return _ok("list_rules", count=len(sel["rules"]), sources=rules["sources"], rules=sel["rules"],
+                   selection={"signals": sel["signals"], "topics_on": sel["topics_on"], **sel["stats"]})
     return _ok("list_rules", count=len(rules["rules"]), sources=rules["sources"], rules=rules["rules"])
 
 

@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Letter</title><link rel="icon" href="data:,"></head>
+<body>
+<h1>Cover letter</h1>
+<p>Draft your cover letter here.</p>
+<textarea id="body" aria-label="Letter"></textarea>
+<button id="save">Save draft</button>
+<p id="msg"></p>
+<script>
+  // planted defect: says saved, stores nothing and sends nothing
+  save.addEventListener('click', () => { msg.textContent = 'Draft saved.'; });
+</script>
+</body></html>

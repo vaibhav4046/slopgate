@@ -142,7 +142,7 @@ def build_eval_report() -> dict:
                         "checkout — no numbers are claimed.")
         return base
     try:
-        results = json.loads(results_path.read_text())["results"]
+        results = json.loads(results_path.read_text(encoding="utf-8"))["results"]
     except Exception as exc:
         base["status"] = "pending"
         base["note"] = f"results file unreadable: {exc}"

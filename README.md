@@ -15,6 +15,33 @@ Everyone else generates more reports. SlopGate verifies the ones that already ex
 ## MCP first
 SlopGate is an MCP server first, SaaS second. Connect it to Claude (Claude Desktop / Claude Code) and it audits and fixes code whenever you ship. See `docs/mcp-client-setup.md`.
 
+## Claim-vs-reality audit: does the product do what it says?
+
+AI-built sites often look finished while the wiring is faked: "saved" that vanishes on reload, "sent" with no request, a "live log" that is a string in the bundle, a "~96%" nobody measured. The audit reads what each page promises, does it in a real browser like a tester would, and compares. **It never judges or changes the design.**
+
+```
+cd backend
+python -m slopgate.audit http://localhost:5173/ http://localhost:5173/#app --repo ../path/to/site --out out/
+```
+
+| Probe | What it does | Blocks when |
+|---|---|---|
+| Persistence | types a unique note, submits, reloads | the page promises it survives a reload and it does not |
+| Send | clicks every button (two levels, risky ones skipped), watches the network | a click says "sent/saved" and no request leaves the browser |
+| Evidence | loads twice, diffs log-like lines, searches the shipped JS | request ids and latencies are identical every load and hard-coded in the bundle, while the page says "real" |
+| Layout | 375 / 768 / 1440 px, then tries to scroll sideways | the page really scrolls sideways (objective break, not taste); a wide carousel inside a page that clips overflow is not a bug and is not flagged |
+| Errors | console, uncaught exceptions, hydration warnings | uncaught exceptions block; the rest warn |
+| Requests | counts fetch/XHR calls per load | warns when the same request goes out more than once (two in a dev build, where React runs effects twice) |
+| Numbers | finds "~96%", "10x", "10,000+" in the copy | warns when the number is not in the repo's tests, benchmarks or docs |
+
+**Sites you do not own: `--read-only`.** Loads pages only (claims, shipped-code evidence, requests, speed, layout) and never types, submits or clicks, so it cannot change anyone's data. A test proves the honest fixture's `/api/send` is never called in this mode. Customer testimonials in quote marks and button labels are not read as the product's promises.
+
+Each finding quotes the page's own sentence and attaches the proof (typed text, screenshots before and after reload, request count, the bundle file the "log" came from). Example on an untouched site: `docs/audit-continuity-original/audit.md` (4 errors, 1 warning; each one checked against the site's source).
+
+In CI: the GitHub Action (`action.yml`, `audit: "true"`) runs it on every PR, posts one comment that updates in place, uploads SARIF for inline annotations, and fails the check on broken promises. Demo workflow: `.github/workflows/slopgate-audit-demo.yml` over `examples/pr-demo/`.
+
+**Not checked (said in every report):** flows behind login or payment; server code no button reaches; whether a claim becomes true once an absent API key is configured; design and taste. A restyle is opt-in only (`examples/restyle-mode/`), never how a finding is fixed.
+
 ## Gate v2: ship pages and repos that hold up
 Five more MCP tools (details and limits in `docs/GATE.md`): `design_brief` (real facts in, three divergent directions out), `gate_page` (real-browser PASS/FAIL at 3 widths: dead links, errors, template fingerprints, facts ledger), `gate_flow` (scripted login/checkout in a browser: failed steps, dead clicks), `gate_repo` (README claims vs code, judge Q&A from evidence), `list_rules` (253 rules from 10 credited libraries; the gate measures 23 in a browser, the rest guide generation). Skill: `claude-code/skills/slopgate-gate/SKILL.md`. Measured, not promised: `docs/GATE-EVAL.json`, `backend/data/slop-calibration.json`.
 

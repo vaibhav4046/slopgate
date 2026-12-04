@@ -1,0 +1,52 @@
+{
+ "pages": {
+  "landing": {
+   "verdict": "FAIL",
+   "errors": 1,
+   "warnings": 6,
+   "advisories": 5,
+   "rules": [
+    "advisory:dark-glow",
+    "advisory:em-dash-overuse",
+    "advisory:hero-eyebrow-chip",
+    "advisory:identical-card-grid",
+    "advisory:pulsing-dot",
+    "error:layout-template-fingerprint",
+    "warn:console-errors",
+    "warn:low-contrast",
+    "warn:missing-favicon",
+    "warn:missing-og-image",
+    "warn:overused-font",
+    "warn:unsourced-claim"
+   ]
+  },
+  "app": {
+   "verdict": "FAIL",
+   "errors": 2,
+   "warnings": 5,
+   "advisories": 5,
+   "rules": [
+    "advisory:flat-type-hierarchy",
+    "advisory:no-loading-or-error-state",
+    "advisory:no-product-visual",
+    "advisory:pulsing-dot",
+    "advisory:radial-halo",
+    "error:layout-template-fingerprint",
+    "error:mobile-overflow",
+    "warn:console-errors",
+    "warn:missing-favicon",
+    "warn:missing-h1",
+    "warn:missing-og-image",
+    "warn:overused-font"
+   ]
+  }
+ },
+ "flow": {
+  "verdict": "PASS",
+  "passed": 4,
+  "total": 4,
+  "rules": [
+   "console-errors"
+  ]
+ }
+}

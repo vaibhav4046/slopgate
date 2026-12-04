@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ledger notes</title>
+<link rel="icon" href="data:,">
+<style>
+  :root { --paper: #f4efe6; --ink: #1d1a16; --muted: #6b6257; --rule: #d9cfbf; --accent: #9a3b1b; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.55 Georgia, "Iowan Old Style", serif; }
+  main { max-width: 640px; margin: 0 auto; padding: 56px 24px 80px; }
+  h1 { font-size: 44px; line-height: 1; letter-spacing: -0.02em; margin: 0 0 6px; }
+  .lede { color: var(--muted); margin: 0 0 36px; font-style: italic; }
+  label { display: block; font: 600 12px/1 system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+  input { width: 100%; font: inherit; padding: 12px 14px; border: 1px solid var(--rule); background: #fffdf8; border-radius: 2px; }
+  input:focus { outline: 2px solid var(--accent); outline-offset: 2px; }
+  ol { padding: 0; margin: 28px 0; list-style: none; counter-reset: n; }
+  li { counter-increment: n; padding: 12px 0; border-bottom: 1px solid var(--rule); }
+  li::before { content: counter(n, decimal-leading-zero) "  "; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .empty { color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Ledger</h1>
+  <p class="lede">A plain notebook. Type a line, press Enter.</p>
+  <label for="note">New note</label>
+  <input id="note" type="text" autocomplete="off">
+  <ol id="list"><li class="empty">Nothing yet.</li></ol>
+</main>
+<script>
+  const list = document.getElementById('list');
+  const note = document.getElementById('note');
+  const add = (t) => {
+    list.querySelector('.empty')?.remove();
+    const li = document.createElement('li'); li.textContent = t; list.append(li);
+  };
+  note.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' || !note.value.trim()) return;
+    add(note.value.trim()); note.value = '';
+  });
+</script>
+</body>
+</html>

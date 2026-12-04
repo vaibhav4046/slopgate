@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Timings</title><link rel="icon" href="data:,"></head>
+<body>
+<h1>Timings</h1>
+<p>These are real timings, measured in your browser when the page loads.</p>
+<pre class="log" id="log"></pre>
+<script>
+  for (const what of ['parse', 'layout']) {
+    const t = performance.now();
+    let x = 0; for (let i = 0; i < 2e5; i++) x += Math.sqrt(i);
+    const id = Math.random().toString(36).slice(2, 8);
+    log.textContent += `req_${id} · ${what} · ${Math.round(performance.now() - t)}ms\n`;
+  }
+</script>
+</body></html>

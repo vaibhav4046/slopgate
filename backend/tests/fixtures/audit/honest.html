@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Notes (honest)</title><link rel="icon" href="data:,"></head>
+<body>
+<h1>Notes</h1>
+<p>Reload the tab and your notes are restored.</p>
+<p>Every log below is real, not faked.</p>
+<p>It sends you a summary by email.</p>
+<input id="note" type="text" aria-label="New note">
+<ul id="list"></ul>
+<pre class="log" id="log"></pre>
+<button id="send">Send summary</button>
+<p id="msg"></p>
+<script>
+  const KEY = 'notes';
+  const notes = JSON.parse(localStorage.getItem(KEY) || '[]');
+  const show = t => { const li = document.createElement('li'); li.textContent = t; list.append(li); };
+  const log = (what, ms) => { log_.textContent += `req_${Math.random().toString(36).slice(2, 8)} · ${what} · ${Math.round(ms)}ms\n`; };
+  const log_ = document.getElementById('log');
+  const t0 = performance.now(); notes.forEach(show); log('recall ok', performance.now() - t0);
+  note.addEventListener('keydown', e => {
+    if (e.key !== 'Enter' || !note.value) return;
+    const t = performance.now(); notes.push(note.value); localStorage.setItem(KEY, JSON.stringify(notes));
+    show(note.value); note.value = ''; log('saved note', performance.now() - t);
+  });
+  send.addEventListener('click', async () => {
+    const t = performance.now();
+    const r = await fetch('/api/send', {method: 'POST', body: JSON.stringify(notes)});
+    log('send', performance.now() - t);
+    msg.textContent = r.ok ? 'Summary sent to your inbox.' : 'Could not send.';
+  });
+</script>
+</body></html>

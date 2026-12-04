@@ -182,7 +182,9 @@ def _ts_symbols(path: Path) -> dict[str, int]:
     try:
         from tree_sitter import Language, Parser  # type: ignore
         import tree_sitter_typescript as tst  # type: ignore
-        return _ts_symbols_treesitter(path, Parser, Language, tst)
+        found = _ts_symbols_treesitter(path, Parser, Language, tst)
+        if found is not None:
+            return found
     except Exception:
         pass
     text = path.read_text(encoding="utf-8", errors="ignore")
@@ -198,13 +200,13 @@ def _ts_symbols(path: Path) -> dict[str, int]:
     return out
 
 
-def _ts_symbols_treesitter(path, Parser, Language, tst) -> dict[str, int]:
+def _ts_symbols_treesitter(path, Parser, Language, tst) -> dict[str, int] | None:
     try:
         lang = Language(tst.language_typescript())
         parser = Parser(lang)
         tree = parser.parse(path.read_bytes())
     except Exception:
-        return {}
+        return None  # caller falls back to the regex scan
     out: dict[str, int] = {}
 
     def visit(node):
@@ -212,7 +214,7 @@ def _ts_symbols_treesitter(path, Parser, Language, tst) -> dict[str, int]:
                          "interface_declaration", "enum_declaration",
                          "lexical_declaration", "variable_declarator"):
             for child in node.children:
-                if child.type == "identifier":
+                if child.type in ("identifier", "type_identifier"):  # class/interface names are type_identifier
                     out.setdefault(child.text.decode(), node.start_point[0] + 1)
         for child in node.children:
             visit(child)
@@ -281,18 +283,18 @@ def _rg_search(root: Path, pattern: str) -> list[tuple[Path, int]]:
     """ripgrep literal search; falls back to a pure-Python scan."""
     if shutil.which("rg"):
         proc = _run(
-            ["rg", "--no-heading", "--line-number", "--fixed-strings",
+            # --null ends the path with NUL: a ':' split breaks on Windows drive letters (C:\...)
+            ["rg", "--no-heading", "--line-number", "--fixed-strings", "--null",
              "--glob", "!node_modules", "--glob", "!.git", pattern, str(root)],
             timeout=30,
         )
         hits: list[tuple[Path, int]] = []
         for line in proc.stdout.splitlines():
-            parts = line.split(":", 2)
-            if len(parts) >= 2:
-                try:
-                    hits.append((Path(parts[0]), int(parts[1])))
-                except ValueError:
-                    continue
+            path, _, rest = line.partition("\0")
+            try:
+                hits.append((Path(path), int(rest.split(":", 1)[0])))
+            except ValueError:
+                continue
         return hits
     hits = []
     for path in _iter_source_files(root):

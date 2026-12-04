@@ -1,0 +1,43 @@
+{
+ "pages": {
+  "/": {
+   "verdict": "PASS",
+   "errors": 0,
+   "warnings": 5,
+   "advisories": 2,
+   "rules": [
+    "advisory:flat-type-hierarchy",
+    "advisory:no-product-visual",
+    "warn:console-errors",
+    "warn:default-font-stack",
+    "warn:missing-favicon",
+    "warn:missing-meta-description",
+    "warn:missing-og-image"
+   ]
+  },
+  "/replay.html": {
+   "verdict": "FAIL",
+   "errors": 1,
+   "warnings": 4,
+   "advisories": 3,
+   "rules": [
+    "advisory:flat-type-hierarchy",
+    "advisory:line-length",
+    "advisory:no-product-visual",
+    "error:placeholder-text",
+    "warn:console-errors",
+    "warn:missing-favicon",
+    "warn:missing-meta-description",
+    "warn:missing-og-image"
+   ]
+  }
+ },
+ "flow": {
+  "verdict": "PASS",
+  "passed": 4,
+  "total": 4,
+  "rules": [
+   "console-errors"
+  ]
+ }
+}

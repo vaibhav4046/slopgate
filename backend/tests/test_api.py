@@ -1,4 +1,6 @@
 """Broker API tests — TestClient, no network, no API key."""
+from pathlib import Path
+
 from fastapi.testclient import TestClient
 
 from app import app
@@ -101,7 +103,7 @@ Severity: high
     body = r.json()
     assert body["verdict"] == "CONFIRMED"
     assert body["repo_url"] == "github.com/slopgate-demo/ts-buggy"
-    assert body["evidence"]["repo_url"].endswith("demo-repos/ts-buggy")
+    assert Path(body["evidence"]["repo_url"]).as_posix().endswith("demo-repos/ts-buggy")
     assert body["severity"] == "High"
     # The Python-only fixer drafts no patch for TypeScript.
     assert body["fix"]["patch"] is None

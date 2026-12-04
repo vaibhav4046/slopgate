@@ -104,3 +104,27 @@ def test_rule_modules_credit_every_source_and_flag_coverage():
     assert all(r["source"] in ids for r in a["rules"])
     c = rules.coverage()
     assert c["rules"] >= 62 and c["gate_measured"] >= 20
+
+
+def _ui_repo(tmp_path, readme):
+    (tmp_path / "README.md").write_text(readme)
+    (tmp_path / "web" / "src").mkdir(parents=True)
+    (tmp_path / "web" / "src" / "Page.tsx").write_text("import { rows } from './mockRows';\nexport const P = () => rows;\n")
+    (tmp_path / "web" / "voice-lab").mkdir()
+    (tmp_path / "web" / "voice-lab" / "main.tsx").write_text("import { installFakeMic } from './fakeMic';\n")
+    return {f["rule"] for f in repo_claims.scan(tmp_path)["findings"]}
+
+
+def test_mocked_ui_data_warns_when_readme_is_silent(tmp_path):
+    assert "mocked-ui-data" in _ui_repo(tmp_path, "# T\nA dashboard. Run: npm start\n")
+
+
+def test_mocked_ui_data_is_quiet_when_readme_discloses(tmp_path):
+    assert "mocked-ui-data" not in _ui_repo(tmp_path, "# T\nA dashboard. The sample rows are synthetic demo data. Run: npm start\n")
+
+
+def test_dev_harness_dirs_are_not_the_shipped_ui(tmp_path):
+    (tmp_path / "README.md").write_text("# T\nRun: npm start\n")
+    (tmp_path / "web" / "voice-lab").mkdir(parents=True)
+    (tmp_path / "web" / "voice-lab" / "main.tsx").write_text("import { installFakeMic } from './fakeMic';\n")
+    assert "mocked-ui-data" not in {f["rule"] for f in repo_claims.scan(tmp_path)["findings"]}

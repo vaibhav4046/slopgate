@@ -13,7 +13,7 @@ const mode = process.argv[2] || "live";
 const api = await import("./api.js");
 const { diagnose, SAMPLE_HTML } = await import("./diagnose.js");
 
-const PINNED = "25092aac068db03cb45bc7df8645ac7b4db5bbe6";
+const PINNED = "393209fa839db43fb88263b689a10e903e029846";
 let pass = 0;
 function check(name, cond, detail = "") {
   assert.ok(cond, `${name} FAILED ${detail}`);

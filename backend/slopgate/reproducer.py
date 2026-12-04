@@ -202,8 +202,13 @@ def _causal_link(frames: list[tuple[str, str]],
         f"PoC crashed before reaching the reported code: innermost "
         f"traceback frame is {innermost[1] or '?'} in {innermost[0]}, "
         f"which names none of the cited files/functions")
+# Windows processes cannot seed their crypto RNG without SYSTEMROOT (node aborts with
+# "ncrypto::CSPRNG", Python with "failed to get random numbers"). Not secrets.
+_WINDOWS_ENV = ("SYSTEMROOT", "WINDIR", "TEMP", "TMP", "PATHEXT", "COMSPEC")
+
+
 def _sanitised_env() -> dict[str, str]:
-    return {
+    env = {
         "PATH": os.environ.get("PATH", "/usr/bin:/bin"),
         "HOME": tempfile.gettempdir(),
         "PYTHONDONTWRITEBYTECODE": "1",
@@ -211,6 +216,9 @@ def _sanitised_env() -> dict[str, str]:
         "NODE_NO_WARNINGS": "1",
         "NO_COLOR": "1",
     }
+    if os.name == "nt":
+        env.update({k: os.environ[k] for k in _WINDOWS_ENV if k in os.environ})
+    return env
 
 
 def _detect_language(poc_code: str, hint: str | None) -> str | None:

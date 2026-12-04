@@ -225,7 +225,11 @@ def test_network_gaierror_is_cannot_reproduce():
             "print('connected')\n")
     r = AGENT.run(code, language="python",
                   cited_files=["mypkg/calc.py"], cited_functions=["divide"])
-    assert r.ran and not r.reproduced and not r.crash
+    assert not r.reproduced  # the property C2 protects: never CONFIRMED
+    if not AGENT.bwrap_available:  # no network namespace (e.g. Windows): refused before running
+        assert not r.ran and "refused" in (r.error or "")
+        return
+    assert r.ran and not r.crash
     assert r.causal_link is False
     assert "network" in (r.error or "").lower()
 

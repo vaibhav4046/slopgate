@@ -1,0 +1,128 @@
+[
+ {
+  "verdict": "PASS",
+  "errors": 0,
+  "warnings": 0,
+  "advisories": 0,
+  "by_category": {},
+  "blocking": [],
+  "target": "http://localhost:5174/",
+  "findings": [],
+  "ledger": {
+   "claims": 0,
+   "unsourced": 0,
+   "supplied": false
+  },
+  "measured": {
+   "fonts": [
+    [
+     "Candara",
+     2739
+    ],
+    [
+     "Constantia",
+     492
+    ]
+   ],
+   "h1Count": 1,
+   "identicalCardGrids": 0,
+   "iconTileStacks": 0,
+   "hasProductVisual": true,
+   "fontSizeSteps": 6,
+   "lowContrastShare": 0
+  },
+  "overflow": {
+   "1440": false,
+   "768": false,
+   "390": false
+  },
+  "screenshots": [
+   "D:\\project\\slopgate-v2\\docs\\pr-gate-demo\\shots\\page0\\w1440.png",
+   "D:\\project\\slopgate-v2\\docs\\pr-gate-demo\\shots\\page0\\w768.png",
+   "D:\\project\\slopgate-v2\\docs\\pr-gate-demo\\shots\\page0\\w390.png"
+  ],
+  "not_checked": [
+   "Flows behind login, payment or multi-step state (the gate renders one URL; script those with Playwright).",
+   "Whether the copy is true: only that numbers/quotes/logos have a source in the ledger.",
+   "Taste. The gate checks properties (works, consistent, sourced), not style.",
+   "Video/demo recordings."
+  ]
+ },
+ {
+  "verdict": "PASS",
+  "errors": 0,
+  "warnings": 0,
+  "advisories": 3,
+  "by_category": {
+   "slop": 2,
+   "quality": 1
+  },
+  "blocking": [],
+  "target": "http://localhost:5174/#app",
+  "findings": [
+   {
+    "rule": "no-product-visual",
+    "source": "slopgate",
+    "category": "slop",
+    "severity": "advisory",
+    "message": "No product screenshot, demo or large visual above or below the fold.",
+    "evidence": []
+   },
+   {
+    "rule": "flat-type-hierarchy",
+    "source": "impeccable",
+    "category": "slop",
+    "severity": "advisory",
+    "message": "Three or fewer distinct text sizes: no real type scale.",
+    "evidence": []
+   },
+   {
+    "rule": "no-loading-or-error-state",
+    "source": "slopgate",
+    "category": "quality",
+    "severity": "advisory",
+    "message": "Form present but no loading/error state visible in the page.",
+    "evidence": []
+   }
+  ],
+  "ledger": {
+   "claims": 0,
+   "unsourced": 0,
+   "supplied": false
+  },
+  "measured": {
+   "fonts": [
+    [
+     "Candara",
+     1198
+    ],
+    [
+     "Constantia",
+     37
+    ]
+   ],
+   "h1Count": 1,
+   "identicalCardGrids": 0,
+   "iconTileStacks": 0,
+   "hasProductVisual": false,
+   "fontSizeSteps": 3,
+   "lowContrastShare": 0
+  },
+  "overflow": {
+   "1440": false,
+   "768": false,
+   "390": false
+  },
+  "screenshots": [
+   "D:\\project\\slopgate-v2\\docs\\pr-gate-demo\\shots\\page1\\w1440.png",
+   "D:\\project\\slopgate-v2\\docs\\pr-gate-demo\\shots\\page1\\w768.png",
+   "D:\\project\\slopgate-v2\\docs\\pr-gate-demo\\shots\\page1\\w390.png"
+  ],
+  "not_checked": [
+   "Flows behind login, payment or multi-step state (the gate renders one URL; script those with Playwright).",
+   "Whether the copy is true: only that numbers/quotes/logos have a source in the ledger.",
+   "Taste. The gate checks properties (works, consistent, sourced), not style.",
+   "Video/demo recordings."
+  ]
+ }
+]

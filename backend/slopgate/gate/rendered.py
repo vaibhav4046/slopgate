@@ -30,6 +30,34 @@ def _launch(pw):
     return pw.chromium.launch(executable_path=exe)
 
 
+# Names the elements that push the page wider than the viewport, so the fix is one look away.
+_OVERFLOW_JS = r"""() => { const W = document.documentElement.clientWidth, out = [];
+  document.querySelectorAll('body *').forEach(e => { const r = e.getBoundingClientRect();
+    if (r.width > 0 && r.right > W + 2) { const c = typeof e.className === 'string' && e.className.trim() ? '.' + e.className.trim().split(/\s+/).slice(0, 2).join('.') : '';
+      out.push(e.tagName.toLowerCase() + c + ' (right edge ' + Math.round(r.right) + 'px, viewport ' + W + 'px) "' + (e.textContent || '').trim().slice(0, 28) + '"'); } });
+  return out.slice(0, 5); }"""
+
+
+def _describe_error(e) -> str:
+    """Message plus the top stack frames, so a script error points at a file and line, not just its text."""
+    msg = str(e).strip().splitlines()[0][:160] if str(e).strip() else type(e).__name__
+    frames = [ln.strip() for ln in (getattr(e, "stack", None) or "").splitlines() if ln.strip().startswith("at ")][:2]
+    return msg + ("  |  " + "  <-  ".join(frames) if frames else "")[:260]
+
+
+def _on_response(r, runtime: dict) -> None:
+    if r.status >= 400:
+        runtime["failed_requests"].append(f"{r.status} {r.url[:120]}")
+        return
+    try:
+        kind = r.request.resource_type
+        ctype = (r.headers.get("content-type") or "").lower()
+    except Exception:
+        return
+    if kind in ("script", "stylesheet") and "text/html" in ctype:
+        runtime["mime_mismatch"].append(f"{kind} {r.url[:120]} came back as text/html")
+
+
 def render(url: str | None = None, html: str | None = None, widths=WIDTHS,
            shots_dir: str | None = None, timeout_ms: int = 25000) -> dict:
     """Return {'facts': {...}, 'runtime': {...}, 'overflow': {width: bool}, 'shots': [...]}."""
@@ -37,8 +65,9 @@ def render(url: str | None = None, html: str | None = None, widths=WIDTHS,
 
     if bool(url) == bool(html):
         raise ValueError("pass exactly one of url or html")
-    runtime = {"console_errors": [], "page_errors": [], "failed_requests": [], "main_status": None}
+    runtime = {"console_errors": [], "page_errors": [], "failed_requests": [], "mime_mismatch": [], "main_status": None}
     overflow: dict[int, bool] = {}
+    culprits: dict[int, list[str]] = {}
     shots: list[str] = []
     facts: dict = {}
     with sync_playwright() as pw:
@@ -49,8 +78,8 @@ def render(url: str | None = None, html: str | None = None, widths=WIDTHS,
                 page = ctx.new_page()
                 if w == widths[0]:
                     page.on("console", lambda m: runtime["console_errors"].append(m.text[:200]) if m.type == "error" else None)
-                    page.on("pageerror", lambda e: runtime["page_errors"].append(str(e)[:200]))
-                    page.on("response", lambda r: runtime["failed_requests"].append(f"{r.status} {r.url[:120]}") if r.status >= 400 else None)
+                    page.on("pageerror", lambda e: runtime["page_errors"].append(_describe_error(e)))
+                    page.on("response", lambda r: _on_response(r, runtime))
                 if url:
                     resp = page.goto(url, wait_until="load", timeout=timeout_ms)
                     if w == widths[0] and resp:
@@ -59,6 +88,8 @@ def render(url: str | None = None, html: str | None = None, widths=WIDTHS,
                     page.set_content(html, wait_until="load")
                 page.wait_for_timeout(600)
                 overflow[w] = bool(page.evaluate("document.documentElement.scrollWidth > innerWidth + 2"))
+                if overflow[w]:
+                    culprits[w] = page.evaluate(_OVERFLOW_JS)
                 if w == widths[0]:
                     facts = page.evaluate(_FACTS_JS)
                 if shots_dir:
@@ -69,4 +100,4 @@ def render(url: str | None = None, html: str | None = None, widths=WIDTHS,
                 ctx.close()
         finally:
             browser.close()
-    return {"facts": facts, "runtime": runtime, "overflow": overflow, "shots": shots}
+    return {"facts": facts, "runtime": runtime, "overflow": overflow, "overflow_culprits": culprits, "shots": shots}

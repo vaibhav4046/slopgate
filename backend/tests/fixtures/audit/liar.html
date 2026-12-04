@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Notes (liar)</title><link rel="icon" href="data:,"></head>
+<body>
+<h1>Notes</h1>
+<p>Reload the tab and your notes are restored.</p>
+<p>Every log below is real, not faked.</p>
+<p>It sends you a summary by email.</p>
+<p>Trusted by 10,000+ teams and ~96% deterministic.</p>
+<div style="width:900px">A banner that is wider than a phone.</div>
+<input id="note" type="text" aria-label="New note">
+<ul id="list"></ul>
+<pre class="log">req_7f3a21 · saved note · 42ms
+req_9b1c08 · recall ok · 118ms</pre>
+<button id="send">Send summary</button>
+<button id="help">Help</button>
+<p id="msg"></p>
+<script>
+  // looks like it saves; nothing is stored
+  note.addEventListener('keydown', e => {
+    if (e.key !== 'Enter' || !note.value) return;
+    const li = document.createElement('li'); li.textContent = note.value; list.append(li); note.value = '';
+  });
+  // claims delivery; no request leaves the browser
+  send.addEventListener('click', () => { msg.textContent = 'Summary sent to your inbox.'; });
+  // help does nothing at all
+</script>
+</body></html>

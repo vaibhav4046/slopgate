@@ -32,6 +32,12 @@ STUBS = [
     (re.compile(r"Math\.random\(\)[^\n]{0,60}(?:score|accuracy|confidence|percent|users?|price|revenue)", re.I), "random number shown as a metric"),
 ]
 MOCK_NAME = re.compile(r"(?:mock|fake|stub|dummy|seed|fixture|sample)[-_ ]?(?:data|api|response|users?|db)?", re.I)
+# Dev harnesses are not the shipped UI, and a README that already says the data is fake has done what the rule asks.
+HARNESS_DIR = re.compile(r"(?:^|/)(?:[\w-]*-lab|lab|playground|sandbox|examples?|demos?|storybook|e2e|scripts?|tools?)/", re.I)
+README_DISCLOSES = re.compile(
+    r"\b(?:mock(?:ed)?|fake|simulated|synthetic|demo|sample|seed(?:ed)?|placeholder)\b[^.\n]{0,40}\b(?:data|candidates?|jobs?|users?|responses?|results?|api)\b"
+    r"|\b(?:data|candidates?|jobs?|users?|responses?|results?)\b[^.\n]{0,30}\b(?:are|is)\b[^.\n]{0,12}\b(?:mock(?:ed)?|fake|simulated|synthetic|made[- ]up|fictional)\b",
+    re.I)
 LEFTOVERS = ["CLAUDE.md", "AGENTS.md", ".cursorrules", ".cursor", "GEMINI.md", ".windsurfrules", ".claude", "copilot-instructions.md"]
 
 
@@ -97,13 +103,13 @@ def scan(root: str | Path) -> dict:
     mocked = []
     for p in code:
         rel = p.relative_to(root).as_posix()
-        if re.search(r"(?:^|/)(?:src|app|pages|components|web|frontend)/", rel) and not re.search(r"test|spec|stories", rel):
+        if re.search(r"(?:^|/)(?:src|app|pages|components|web|frontend)/", rel) and not re.search(r"test|spec|stories", rel) and not HARNESS_DIR.search(rel):
             t = p.read_text(encoding="utf8", errors="ignore")
             m = re.search(r"""(?:import|require)[^\n]*['"][^'"\n]*(?:mock|fixture|fake|dummy|sample-data)[^'"\n]*['"]""", t, re.I)
             if m:
                 mocked.append(f"{rel}: {m.group(0)[:70]}")
-    if mocked:
-        add("mocked-ui-data", "warn", f"{len(mocked)} UI file(s) import mock/fixture data: say so in the README.", mocked[:6])
+    if mocked and not README_DISCLOSES.search(rtext):
+        add("mocked-ui-data", "warn", f"{len(mocked)} UI file(s) import mock/fixture data and the README does not say the data is fake: say so.", mocked[:6])
     # 5. repo hygiene
     left = [n for n in LEFTOVERS if (root / n).exists()]
     if left:

@@ -38,7 +38,7 @@ sys.path.insert(0, str(BACKEND))
 CASES_FILE = BACKEND / "tests" / "adversarial_cases.json"
 OUT_FILE = ROOT / "docs" / "e2e-run-2026-12-02.json"
 
-PINNED_COMMIT = "25092aac068db03cb45bc7df8645ac7b4db5bbe6"
+PINNED_COMMIT = "393209fa839db43fb88263b689a10e903e029846"
 DISPLAY_URL = {
     "py-buggy": "github.com/slopgate-demo/py-buggy",
     "ts-buggy": "github.com/slopgate-demo/ts-buggy",

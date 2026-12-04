@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Invite</title><link rel="icon" href="data:,"></head>
+<body>
+<h1>Invite a friend</h1>
+<p>Share this link with someone you want on your team.</p>
+<code id="link">https://example.org/join/7f3a</code>
+<button id="copy">Copy link</button>
+<script>
+  copy.addEventListener('click', () => { navigator.clipboard.writeText(link.textContent).catch(() => {}); });
+</script>
+</body></html>

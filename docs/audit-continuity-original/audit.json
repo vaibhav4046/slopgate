@@ -1,0 +1,630 @@
+{
+ "verdict": "FAIL",
+ "errors": 4,
+ "warnings": 1,
+ "advisories": 0,
+ "targets": [
+  "http://localhost:5183/",
+  "http://localhost:5183/#app"
+ ],
+ "claims": [
+  {
+   "kind": "realness",
+   "text": "7-stage engine // live",
+   "source": "http://localhost:5183/",
+   "status": "UNTESTED"
+  },
+  {
+   "kind": "delivery",
+   "text": "no context \u00b7 same reply every other bot sends",
+   "source": "http://localhost:5183/",
+   "status": "UNTESTED"
+  },
+  {
+   "kind": "realness",
+   "text": "Enter the app to run this live.",
+   "source": "http://localhost:5183/",
+   "status": "UNTESTED"
+  },
+  {
+   "kind": "metric",
+   "text": "~96% deterministic code, ~4% AI.",
+   "source": "http://localhost:5183/",
+   "backed_by": null,
+   "status": "UNBACKED"
+  },
+  {
+   "kind": "realness",
+   "text": "Live memory + a real knowledge graph",
+   "source": "http://localhost:5183/",
+   "status": "UNTESTED"
+  },
+  {
+   "kind": "persistence",
+   "text": "Real writes, real recall, real cross-session restore, proven on HydraDB, not faked.",
+   "source": "http://localhost:5183/",
+   "status": "UNTESTED"
+  },
+  {
+   "kind": "realness",
+   "text": "Real writes, real recall, real cross-session restore, proven on HydraDB, not faked.",
+   "source": "http://localhost:5183/",
+   "status": "CONTRADICTED"
+  },
+  {
+   "kind": "delivery",
+   "text": "> SEND & CLOSE LOOP \u2713",
+   "source": "http://localhost:5183/",
+   "status": "UNTESTED"
+  },
+  {
+   "kind": "delivery",
+   "text": "It drafts, you approve, it sends.",
+   "source": "http://localhost:5183/",
+   "status": "CONTRADICTED"
+  },
+  {
+   "kind": "realness",
+   "text": "built for agents you love \u00b7 live on hydradb",
+   "source": "http://localhost:5183/",
+   "status": "UNTESTED"
+  },
+  {
+   "kind": "persistence",
+   "text": "Reload the tab and your memory restores from HydraDB.",
+   "source": "http://localhost:5183/#app",
+   "status": "CONTRADICTED"
+  }
+ ],
+ "findings": [
+  {
+   "rule": "fabricated-evidence",
+   "severity": "error",
+   "message": "Log-style lines are hard-coded in the shipped code while the site says 'Real writes, real recall, real cross-session restore, proven on HydraDB, not faked.'.",
+   "evidence": [
+    "QUERY  hydradb ok  restored 5 memories \u00b7 278ms \u00b7 req_8576  (found verbatim in http://localhost:5183/src/components.jsx)",
+    "WRITE  hydradb ok  ingest \"interview with Katie\" \u00b7 req_c1d2  (found verbatim in http://localhost:5183/src/components.jsx)"
+   ],
+   "fix": "Build the log from real operations, or label the block clearly as example output.",
+   "claims": [
+    {
+     "kind": "realness",
+     "text": "Real writes, real recall, real cross-session restore, proven on HydraDB, not faked.",
+     "source": "http://localhost:5183/"
+    }
+   ],
+   "url": "http://localhost:5183/"
+  },
+  {
+   "rule": "false-persistence-claim",
+   "severity": "error",
+   "message": "The site says 'Reload the tab and your memory restores from HydraDB.', but what was typed was gone after one reload.",
+   "evidence": [
+    "typed and sent: 'My locker code is d52815'",
+    "visible before reload: yes",
+    "visible after reload: no",
+    "D:\\project\\slopgate-v2\\docs\\audit-continuity-original\\shots\\page1\\persistence-before-reload.png",
+    "D:\\project\\slopgate-v2\\docs\\audit-continuity-original\\shots\\page1\\persistence-after-reload.png"
+   ],
+   "fix": "Make it true (save to the store the page names, or local storage), or change the sentence to say what happens without it.",
+   "claims": [
+    {
+     "kind": "persistence",
+     "text": "Reload the tab and your memory restores from HydraDB.",
+     "source": "http://localhost:5183/#app"
+    }
+   ],
+   "url": "http://localhost:5183/#app"
+  },
+  {
+   "rule": "success-without-effect",
+   "severity": "error",
+   "message": "'Draft a follow-up to Katie > SEND & CLOSE LOOP' reports success but nothing left the browser.",
+   "evidence": [
+    "clicked: Draft a follow-up to Katie > SEND & CLOSE LOOP",
+    "page then said: 'SENT'",
+    "requests leaving the browser: 0"
+   ],
+   "fix": "Send a real request, or relabel the control so it does not claim delivery (for example 'Mark as done').",
+   "claims": [
+    {
+     "kind": "delivery",
+     "text": "It drafts, you approve, it sends.",
+     "source": "http://localhost:5183/"
+    }
+   ],
+   "url": "http://localhost:5183/#app"
+  },
+  {
+   "rule": "horizontal-overflow",
+   "severity": "error",
+   "message": "Page scrolls sideways at 375px.",
+   "evidence": [
+    "375px: page scrolls sideways by 133px; widest: div.header-right, button.btn-new, button.btn-new"
+   ],
+   "fix": "Constrain the widest element listed (max-width: 100%, wrap, or scroll inside its own box); keep the design otherwise.",
+   "url": "http://localhost:5183/#app"
+  },
+  {
+   "rule": "unbacked-metric",
+   "severity": "warn",
+   "message": "1 number(s) on the page are not backed anywhere in the repo's tests, benchmarks or docs.",
+   "evidence": [
+    "~96% deterministic code, ~4% AI."
+   ],
+   "fix": "Link each number to the test or benchmark that measured it, or remove the number.",
+   "claims": [
+    {
+     "kind": "metric",
+     "text": "~96% deterministic code, ~4% AI.",
+     "source": "http://localhost:5183/",
+     "backed_by": null
+    }
+   ],
+   "url": "http://localhost:5183/, http://localhost:5183/#app"
+  }
+ ],
+ "probes": [
+  {
+   "probe": "persistence",
+   "ran": false,
+   "why": "no visible text input on this page",
+   "url": "http://localhost:5183/"
+  },
+  {
+   "probe": "static-evidence",
+   "ran": true,
+   "evidence_lines": 2,
+   "identical_across_loads": 2,
+   "hardcoded": [
+    {
+     "line": "QUERY  hydradb ok  restored 5 memories \u00b7 278ms \u00b7 req_8576",
+     "found_in": "http://localhost:5183/src/components.jsx"
+    },
+    {
+     "line": "WRITE  hydradb ok  ingest \"interview with Katie\" \u00b7 req_c1d2",
+     "found_in": "http://localhost:5183/src/components.jsx"
+    }
+   ],
+   "url": "http://localhost:5183/"
+  },
+  {
+   "probe": "explore",
+   "ran": true,
+   "buttons_seen": 3,
+   "clicks": [
+    {
+     "path": [
+      "> enter_app"
+     ],
+     "clicked": true,
+     "url_changed": true,
+     "dom_mutations": 4,
+     "clipboard_writes": 0,
+     "app_requests": [],
+     "console_errors": [],
+     "success_text": []
+    },
+    {
+     "path": [
+      "ENTER CONTINUITY"
+     ],
+     "clicked": true,
+     "url_changed": true,
+     "dom_mutations": 4,
+     "clipboard_writes": 0,
+     "app_requests": [],
+     "console_errors": [],
+     "success_text": []
+    },
+    {
+     "path": [
+      "ENTER CONTINUITY \u2192"
+     ],
+     "clicked": true,
+     "url_changed": true,
+     "dom_mutations": 6,
+     "clipboard_writes": 0,
+     "app_requests": [],
+     "console_errors": [],
+     "success_text": []
+    }
+   ],
+   "skipped_risky": [],
+   "url": "http://localhost:5183/"
+  },
+  {
+   "requests": 23,
+   "transfer_bytes": 4062121,
+   "by_type": {
+    "script": 1803129,
+    "link": 1205,
+    "video": 2256497
+   },
+   "largest": [
+    {
+     "url": "http://localhost:5183/continuity-intro.mp4",
+     "bytes": 2256497
+    },
+    {
+     "url": "http://localhost:5183/node_modules/.vite/deps/chunk-N62JTSAL.js?v=a53d8fed",
+     "bytes": 928531
+    },
+    {
+     "url": "http://localhost:5183/src/components.jsx",
+     "bytes": 148263
+    },
+    {
+     "url": "http://localhost:5183/@vite/client",
+     "bytes": 138003
+    },
+    {
+     "url": "http://localhost:5183/@react-refresh",
+     "bytes": 117848
+    }
+   ],
+   "dom_content_loaded_ms": 1495,
+   "load_ms": 1704,
+   "dev_server": true,
+   "lcp_ms": 1744,
+   "probe": "perf",
+   "ran": true,
+   "console_errors": [],
+   "page_errors": [],
+   "failed_responses": [],
+   "url": "http://localhost:5183/"
+  },
+  {
+   "probe": "viewports",
+   "ran": true,
+   "results": [
+    {
+     "width": 375,
+     "overflow_px": 0,
+     "wide": [],
+     "page_errors": [],
+     "console_errors": [],
+     "hydration": []
+    },
+    {
+     "width": 768,
+     "overflow_px": 0,
+     "wide": [],
+     "page_errors": [],
+     "console_errors": [],
+     "hydration": []
+    },
+    {
+     "width": 1440,
+     "overflow_px": 0,
+     "wide": [],
+     "page_errors": [],
+     "console_errors": [],
+     "hydration": []
+    }
+   ],
+   "url": "http://localhost:5183/"
+  },
+  {
+   "probe": "persistence",
+   "ran": true,
+   "typed": "My locker code is d52815",
+   "shown_before_reload": true,
+   "shown_after_reload": false,
+   "screenshots": [
+    "D:\\project\\slopgate-v2\\docs\\audit-continuity-original\\shots\\page1\\persistence-before-reload.png",
+    "D:\\project\\slopgate-v2\\docs\\audit-continuity-original\\shots\\page1\\persistence-after-reload.png"
+   ],
+   "url": "http://localhost:5183/#app"
+  },
+  {
+   "probe": "static-evidence",
+   "ran": true,
+   "evidence_lines": 0,
+   "identical_across_loads": 0,
+   "hardcoded": [],
+   "url": "http://localhost:5183/#app"
+  },
+  {
+   "probe": "explore",
+   "ran": true,
+   "buttons_seen": 8,
+   "clicks": [
+    {
+     "path": [
+      "LOGS"
+     ],
+     "clicked": true,
+     "url_changed": false,
+     "dom_mutations": 6,
+     "clipboard_writes": 0,
+     "app_requests": [],
+     "console_errors": [],
+     "success_text": []
+    },
+    {
+     "path": [
+      "LOGS",
+      "HYDRADB EXECUTION LOG COPY LOGS3 ops \u00b7 show"
+     ],
+     "clicked": false,
+     "error": "TimeoutError: Locator.click: Timeout 4000ms exceeded.",
+     "url_changed": false,
+     "dom_mutations": 0,
+     "clipboard_writes": 0,
+     "app_requests": [],
+     "console_errors": [],
+     "success_text": []
+    },
+    {
+     "path": [
+      "NEW SESSION"
+     ],
+     "clicked": true,
+     "url_changed": false,
+     "dom_mutations": 8,
+     "clipboard_writes": 0,
+     "app_requests": [],
+     "console_errors": [],
+     "success_text": []
+    },
+    {
+     "path": [
+      "NEW SESSION",
+      "HYDRADB EXECUTION LOG COPY LOGS4 ops \u00b7 hide"
+     ],
+     "clicked": false,
+     "error": "TimeoutError: Locator.click: Timeout 4000ms exceeded.",
+     "url_changed": false,
+     "dom_mutations": 0,
+     "clipboard_writes": 0,
+     "app_requests": [],
+     "console_errors": [],
+     "success_text": []
+    },
+    {
+     "path": [
+      "My doctor wants to prescribe amoxicillin"
+     ],
+     "clicked": true,
+     "url_changed": false,
+     "dom_mutations": 29,
+     "clipboard_writes": 0,
+     "app_requests": [],
+     "console_errors": [],
+     "success_text": []
+    },
+    {
+     "path": [
+      "My doctor wants to prescribe amoxicillin",
+      "HYDRADB EXECUTION LOG COPY LOGS5 ops \u00b7 hide"
+     ],
+     "clicked": false,
+     "error": "TimeoutError: Locator.click: Timeout 4000ms exceeded.",
+     "url_changed": false,
+     "dom_mutations": 0,
+     "clipboard_writes": 0,
+     "app_requests": [],
+     "console_errors": [],
+     "success_text": []
+    },
+    {
+     "path": [
+      "Actually, I prefer afternoon meetings now"
+     ],
+     "clicked": true,
+     "url_changed": false,
+     "dom_mutations": 30,
+     "clipboard_writes": 0,
+     "app_requests": [],
+     "console_errors": [],
+     "success_text": []
+    },
+    {
+     "path": [
+      "Actually, I prefer afternoon meetings now",
+      "HYDRADB EXECUTION LOG COPY LOGS6 ops \u00b7 hide"
+     ],
+     "clicked": false,
+     "error": "TimeoutError: Locator.click: Timeout 4000ms exceeded.",
+     "url_changed": false,
+     "dom_mutations": 0,
+     "clipboard_writes": 0,
+     "app_requests": [],
+     "console_errors": [],
+     "success_text": []
+    },
+    {
+     "path": [
+      "Draft a follow-up to Katie"
+     ],
+     "clicked": true,
+     "url_changed": false,
+     "dom_mutations": 23,
+     "clipboard_writes": 0,
+     "app_requests": [],
+     "console_errors": [],
+     "success_text": []
+    },
+    {
+     "path": [
+      "Draft a follow-up to Katie",
+      "SEND & CLOSE LOOP"
+     ],
+     "clicked": true,
+     "url_changed": false,
+     "dom_mutations": 20,
+     "clipboard_writes": 0,
+     "app_requests": [],
+     "console_errors": [],
+     "success_text": [
+      "SENT",
+      "Sent \u2014 open loop closed"
+     ]
+    },
+    {
+     "path": [
+      "Draft a follow-up to Katie",
+      "HYDRADB EXECUTION LOG COPY LOGS4 ops \u00b7 hide"
+     ],
+     "clicked": false,
+     "error": "TimeoutError: Locator.click: Timeout 4000ms exceeded.",
+     "url_changed": false,
+     "dom_mutations": 0,
+     "clipboard_writes": 0,
+     "app_requests": [],
+     "console_errors": [],
+     "success_text": []
+    },
+    {
+     "path": [
+      "I am waiting to hear back from Daniel"
+     ],
+     "clicked": true,
+     "url_changed": false,
+     "dom_mutations": 30,
+     "clipboard_writes": 0,
+     "app_requests": [],
+     "console_errors": [],
+     "success_text": []
+    },
+    {
+     "path": [
+      "I am waiting to hear back from Daniel",
+      "HYDRADB EXECUTION LOG COPY LOGS6 ops \u00b7 hide"
+     ],
+     "clicked": false,
+     "error": "TimeoutError: Locator.click: Timeout 4000ms exceeded.",
+     "url_changed": false,
+     "dom_mutations": 0,
+     "clipboard_writes": 0,
+     "app_requests": [],
+     "console_errors": [],
+     "success_text": []
+    },
+    {
+     "path": [
+      "HYDRADB EXECUTION LOG COPY LOGS3 ops \u00b7 hide"
+     ],
+     "clicked": false,
+     "error": "TimeoutError: Locator.click: Timeout 4000ms exceeded.",
+     "url_changed": false,
+     "dom_mutations": 0,
+     "clipboard_writes": 0,
+     "app_requests": [],
+     "console_errors": [],
+     "success_text": []
+    },
+    {
+     "path": [
+      "COPY LOGS"
+     ],
+     "clicked": true,
+     "url_changed": false,
+     "dom_mutations": 6,
+     "clipboard_writes": 0,
+     "app_requests": [],
+     "console_errors": [],
+     "success_text": []
+    },
+    {
+     "path": [
+      "COPY LOGS",
+      "HYDRADB EXECUTION LOG COPY LOGS3 ops \u00b7 show"
+     ],
+     "clicked": false,
+     "error": "TimeoutError: Locator.click: Timeout 4000ms exceeded.",
+     "url_changed": false,
+     "dom_mutations": 0,
+     "clipboard_writes": 0,
+     "app_requests": [],
+     "console_errors": [],
+     "success_text": []
+    }
+   ],
+   "skipped_risky": [],
+   "url": "http://localhost:5183/#app"
+  },
+  {
+   "requests": 22,
+   "transfer_bytes": 1805624,
+   "by_type": {
+    "script": 1803129,
+    "link": 1205
+   },
+   "largest": [
+    {
+     "url": "http://localhost:5183/node_modules/.vite/deps/chunk-N62JTSAL.js?v=a53d8fed",
+     "bytes": 928531
+    },
+    {
+     "url": "http://localhost:5183/src/components.jsx",
+     "bytes": 148263
+    },
+    {
+     "url": "http://localhost:5183/@vite/client",
+     "bytes": 138003
+    },
+    {
+     "url": "http://localhost:5183/@react-refresh",
+     "bytes": 117848
+    },
+    {
+     "url": "http://localhost:5183/node_modules/.vite/deps/chunk-SPFMRZU7.js?v=a53d8fed",
+     "bytes": 78360
+    }
+   ],
+   "dom_content_loaded_ms": 1661,
+   "load_ms": 1956,
+   "dev_server": true,
+   "lcp_ms": 1968,
+   "probe": "perf",
+   "ran": true,
+   "console_errors": [],
+   "page_errors": [],
+   "failed_responses": [],
+   "url": "http://localhost:5183/#app"
+  },
+  {
+   "probe": "viewports",
+   "ran": true,
+   "results": [
+    {
+     "width": 375,
+     "overflow_px": 133,
+     "wide": [
+      "div.header-right",
+      "button.btn-new",
+      "button.btn-new"
+     ],
+     "page_errors": [],
+     "console_errors": [],
+     "hydration": []
+    },
+    {
+     "width": 768,
+     "overflow_px": 0,
+     "wide": [],
+     "page_errors": [],
+     "console_errors": [],
+     "hydration": []
+    },
+    {
+     "width": 1440,
+     "overflow_px": 0,
+     "wide": [],
+     "page_errors": [],
+     "console_errors": [],
+     "hydration": []
+    }
+   ],
+   "url": "http://localhost:5183/#app"
+  }
+ ],
+ "not_checked": [
+  "Flows behind login or payment (use scripted flows on a test host).",
+  "Server-side code paths no button reaches.",
+  "Whether a claim is true when an API key or backend that is absent here is configured.",
+  "Design and taste: this audit only checks behaviour, claims and evidence."
+ ]
+}

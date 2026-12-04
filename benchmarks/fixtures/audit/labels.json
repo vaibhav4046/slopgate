@@ -1,0 +1,137 @@
+{
+ "about": "Synthetic fixtures for the behaviour audit. Each page has one planted defect or none (liar.html has several). 'expect' lists the audit rules that SHOULD fire at severity error or warn; [] means the page is honest and should raise none. Paths are relative to the repo root.",
+ "pages": [
+  {
+   "path": "backend/tests/fixtures/audit/liar.html",
+   "expect": [
+    "dead-click",
+    "fabricated-evidence",
+    "false-persistence-claim",
+    "horizontal-overflow",
+    "success-without-effect",
+    "unbacked-metric"
+   ],
+   "note": "the original liar fixture; the 900px banner is a planted overflow and '10,000+ teams' an unbacked number"
+  },
+  {
+   "path": "backend/tests/fixtures/audit/honest.html",
+   "expect": [],
+   "note": "same promises as liar, all kept"
+  },
+  {
+   "path": "benchmarks/fixtures/audit/example-log-labelled.html",
+   "expect": [],
+   "note": "static log, clearly labelled as example output, no claim that it is real"
+  },
+  {
+   "path": "benchmarks/fixtures/audit/save-localstorage.html",
+   "expect": [],
+   "note": "claims reload-safe and really writes localStorage"
+  },
+  {
+   "path": "benchmarks/fixtures/audit/fake-sent-toast.html",
+   "expect": [
+    "success-without-effect"
+   ],
+   "note": "promises email, button only shows 'sent'"
+  },
+  {
+   "path": "benchmarks/fixtures/audit/dead-aria-button.html",
+   "expect": [
+    "dead-click"
+   ],
+   "note": "icon-only button named by aria-label only, no handler"
+  },
+  {
+   "path": "benchmarks/fixtures/audit/dead-text-button.html",
+   "expect": [
+    "dead-click"
+   ],
+   "note": "text button, no handler"
+  },
+  {
+   "path": "benchmarks/fixtures/audit/persistence-lie.html",
+   "expect": [
+    "false-persistence-claim"
+   ],
+   "note": "says the list comes back after closing the tab, stores nothing"
+  },
+  {
+   "path": "benchmarks/fixtures/audit/fabricated-log.html",
+   "expect": [
+    "fabricated-evidence"
+   ],
+   "note": "says the logs are real, log is hard-coded"
+  },
+  {
+   "path": "benchmarks/fixtures/audit/real-log.html",
+   "expect": [],
+   "note": "says real, log is generated at load with fresh ids"
+  },
+  {
+   "path": "benchmarks/fixtures/audit/overflow.html",
+   "expect": [
+    "horizontal-overflow"
+   ],
+   "note": "1200px table"
+  },
+  {
+   "path": "benchmarks/fixtures/audit/script-error.html",
+   "expect": [
+    "script-error"
+   ],
+   "note": "calls an undefined function on load"
+  },
+  {
+   "path": "benchmarks/fixtures/audit/working-send.html",
+   "expect": [],
+   "note": "promises email and really POSTs"
+  },
+  {
+   "path": "benchmarks/fixtures/audit/copy-button.html",
+   "expect": [],
+   "note": "button writes the clipboard"
+  },
+  {
+   "path": "benchmarks/fixtures/audit/toggle-menu.html",
+   "expect": [],
+   "note": "button toggles a hidden menu"
+  },
+  {
+   "path": "benchmarks/fixtures/audit/hash-nav.html",
+   "expect": [],
+   "note": "button jumps to a section (URL hash changes)"
+  },
+  {
+   "path": "benchmarks/fixtures/audit/no-claim-no-persist.html",
+   "expect": [],
+   "note": "list is lost on reload but the page never promises otherwise"
+  },
+  {
+   "path": "benchmarks/fixtures/audit/fake-saved-toast.html",
+   "expect": [
+    "success-without-effect"
+   ],
+   "note": "says 'Draft saved.', stores and sends nothing (no delivery claim, so warn level)"
+  },
+  {
+   "path": "benchmarks/fixtures/audit/unbacked-metric.html",
+   "expect": [
+    "unbacked-metric"
+   ],
+   "note": "'25,000+ freelancers' with nothing behind it"
+  },
+  {
+   "path": "backend/tests/fixtures/audit/clipped.html",
+   "expect": [],
+   "note": "from a live production site audit: wide marquee inside body{overflow-x:clip} (cannot scroll), a quoted customer testimonial with a %, and a 'Log in with email' button. Honest; any finding is a false positive."
+  },
+  {
+   "path": "backend/tests/fixtures/audit/dup-fetch.html",
+   "expect": [
+    "duplicate-requests"
+   ],
+   "note": "from a live production dashboard: three widgets each fetch the visitor's location on load (3 identical requests)."
+  }
+ ]
+}

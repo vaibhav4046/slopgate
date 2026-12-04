@@ -87,7 +87,7 @@ real = call("audit_report", {
                     "ZeroDivisionError when the divisor is zero. Reproduce with:\n\n"
                     "```python\nfrom py_buggy.calc import divide\ndivide(100, 0)\n```\n"),
     "repo_url": "github.com/slopgate-demo/py-buggy",
-    "commit": "25092aac068db03cb45bc7df8645ac7b4db5bbe6",
+    "commit": "393209fa839db43fb88263b689a10e903e029846",
     "repo_path": "demo-repos/py-buggy",
 })
 v = real["verdict"]
@@ -98,7 +98,7 @@ print(f"  receipt: signature present={bool(v['receipt'].get('signature_hex'))}")
 fake = call("audit_report", {
     "report_text": "The `verify_token_v2()` function in `buggy.py` does not validate token expiry.",
     "repo_url": "github.com/slopgate-demo/py-buggy",
-    "commit": "25092aac068db03cb45bc7df8645ac7b4db5bbe6",
+    "commit": "393209fa839db43fb88263b689a10e903e029846",
     "repo_path": "demo-repos/py-buggy",
 })
 print(f"verify_token_v2 report -> {fake['verdict']['verdict']}")

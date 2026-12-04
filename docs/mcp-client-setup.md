@@ -20,7 +20,7 @@ and Codex do not need it.
 > items re-examine overlapping sources). The seeded demo repos
 > (`demo-repos/py-buggy`, `demo-repos/ts-buggy`) have landed; the
 > examples below use the real py-buggy repo at the pinned commit
-> `25092aac068db03cb45bc7df8645ac7b4db5bbe6`. Smoke test:
+> `393209fa839db43fb88263b689a10e903e029846`. Smoke test:
 > `mcp-server/test_stdio.py --full` — 9/9 PASS (7 tools).
 
 ## 1. Install (once)
@@ -146,13 +146,13 @@ package has not landed yet for a tool, that tool returns
 
 Real output from the stdio smoke test (`mcp-server/test_stdio.py
 --full`, 2 Dec 2026): the seeded demo repo `demo-repos/py-buggy` at
-the pinned commit `25092aac068db03cb45bc7df8645ac7b4db5bbe6` (one real
+the pinned commit `393209fa839db43fb88263b689a10e903e029846` (one real
 planted bug: `divide()` with no zero guard). You paste a report;
 Claude calls `audit_report`.
 
 **You:**
 > Audit this report against the py-buggy demo repo at commit
-> 25092aac…:
+> 393209fa…:
 > "The `divide()` function in `py_buggy/calc.py` crashes with
 > ZeroDivisionError when the divisor is zero."
 

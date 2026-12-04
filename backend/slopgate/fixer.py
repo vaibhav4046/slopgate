@@ -84,7 +84,7 @@ def _infer_exception(repo_path: Path, function_name: str | None,
             if "tests" in py.parts:
                 continue
             try:
-                if function_name in py.read_text(errors="ignore"):
+                if function_name in py.read_text(encoding="utf-8", errors="ignore"):
                     candidates.append(py)
             except OSError:
                 continue
@@ -311,12 +311,6 @@ def _run_pytest(repo_copy: Path, timeout: int = 60) -> tuple[bool | None, str]:
     # divide`); without it they fail with ModuleNotFoundError.
     env = {**os.environ, "PYTHONDONTWRITEBYTECODE": "1",
            "PYTHONPATH": str(repo_copy)}
-    import sys
-    # PYTHONPATH=repo root: the repo's own tests and the generated
-    # regression test import repo modules (e.g. `from py_buggy.calc import
-    # divide`); without it they fail with ModuleNotFoundError.
-    env = {**os.environ, "PYTHONDONTWRITEBYTECODE": "1",
-           "PYTHONPATH": str(repo_copy)}
     try:
         proc = subprocess.run(
             [sys.executable, "-m", "pytest", "-q", "tests"], cwd=str(repo_copy),
@@ -378,8 +372,8 @@ class FixerAgent:
             # 1. Write regression test + PoC; confirm the test FAILS pre-fix.
             tests_dir = copy / "tests"
             tests_dir.mkdir(parents=True, exist_ok=True)
-            (tests_dir / "test_slopgate_regression.py").write_text(regression_test)
-            (tests_dir / "poc_repro.py").write_text(poc_code)
+            (tests_dir / "test_slopgate_regression.py").write_text(regression_test, encoding="utf-8")
+            (tests_dir / "poc_repro.py").write_text(poc_code, encoding="utf-8")
             passed, out = _run_pytest(copy)
             if passed:
                 result.note = ("regression test passed before any fix — "
@@ -413,7 +407,7 @@ class FixerAgent:
                 for py in sorted(copy.rglob("*.py")):
                     if "tests" in py.parts:
                         continue
-                    if function_name and function_name in py.read_text(errors="ignore"):
+                    if function_name and function_name in py.read_text(encoding="utf-8", errors="ignore"):
                         target_file = py
                         break
             if target_file is None or target_file.suffix != ".py":

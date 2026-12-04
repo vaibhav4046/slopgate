@@ -159,7 +159,7 @@ Seeded-demo POST — **only on a host where `demo-repos/` is present
 ```bash
 curl -s -X POST https://<broker>/api/v1/reports \
   -H 'Content-Type: application/json' \
-  -d '{"report_text": "Title: ZeroDivisionError in divide()\n\nThe `divide()` function in `py_buggy/calc.py` crashes with ZeroDivisionError when the divisor is zero.\n\nReproduce with:\n\n```python\nfrom py_buggy.calc import divide\ndivide(100, 0)\n```\n", "repo_url": "github.com/slopgate-demo/py-buggy", "commit": "25092aac068db03cb45bc7df8645ac7b4db5bbe6", "repo_path": "demo-repos/py-buggy"}'
+  -d '{"report_text": "Title: ZeroDivisionError in divide()\n\nThe `divide()` function in `py_buggy/calc.py` crashes with ZeroDivisionError when the divisor is zero.\n\nReproduce with:\n\n```python\nfrom py_buggy.calc import divide\ndivide(100, 0)\n```\n", "repo_url": "github.com/slopgate-demo/py-buggy", "commit": "393209fa839db43fb88263b689a10e903e029846", "repo_path": "demo-repos/py-buggy"}'
 # expect verdict CONFIRMED
 ```
 

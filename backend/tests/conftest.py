@@ -22,9 +22,18 @@ TS_BUGGY = DEMO_ROOT / "ts-buggy"
 # fresh clone). The pinned commit is therefore the SlopGate commit that
 # introduced the demo trees, verified against the enclosing repo by
 # evidence.repo_has_commit. Both trees were added in the same commit.
-_DEMO_PINNED_COMMIT = "25092aac068db03cb45bc7df8645ac7b4db5bbe6"
-PY_BUGGY_COMMIT = _DEMO_PINNED_COMMIT
-TS_BUGGY_COMMIT = _DEMO_PINNED_COMMIT
+# Looked up from history, not hard-coded: a hard-coded SHA went stale when the
+# public repo's history was squashed (3 Dec 2026) and every CONFIRMED test broke.
+def _added_in(path: str) -> str:
+    out = subprocess.run(["git", "-C", str(BACKEND.parent), "log", "--diff-filter=A", "--format=%H", "--", path],
+                         capture_output=True, text=True, check=True).stdout.split()
+    assert out, f"{path} is not committed; demo trees must be tracked in this repo"
+    return out[-1]  # oldest commit that added it
+
+
+PY_BUGGY_COMMIT = _added_in("demo-repos/py-buggy/py_buggy/calc.py")
+TS_BUGGY_COMMIT = _added_in("demo-repos/ts-buggy/src/index.ts")
+_DEMO_PINNED_COMMIT = PY_BUGGY_COMMIT
 
 
 def _git(repo: Path, *args: str) -> str:

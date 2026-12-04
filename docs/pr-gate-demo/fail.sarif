@@ -1,0 +1,522 @@
+{
+ "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+ "version": "2.1.0",
+ "runs": [
+  {
+   "tool": {
+    "driver": {
+     "name": "SlopGate",
+     "version": "gate-v2",
+     "rules": [
+      {
+       "id": "console-errors",
+       "name": "console-errors",
+       "shortDescription": {
+        "text": "1 console error(s)."
+       },
+       "defaultConfiguration": {
+        "level": "warning"
+       },
+       "properties": {
+        "category": "integrity",
+        "source": "slopgate"
+       }
+      },
+      {
+       "id": "missing-og-image",
+       "name": "missing-og-image",
+       "shortDescription": {
+        "text": "No og:image: shared links show a blank card."
+       },
+       "defaultConfiguration": {
+        "level": "warning"
+       },
+       "properties": {
+        "category": "hygiene",
+        "source": "slopgate"
+       }
+      },
+      {
+       "id": "missing-favicon",
+       "name": "missing-favicon",
+       "shortDescription": {
+        "text": "No favicon link."
+       },
+       "defaultConfiguration": {
+        "level": "warning"
+       },
+       "properties": {
+        "category": "hygiene",
+        "source": "slopgate"
+       }
+      },
+      {
+       "id": "low-contrast",
+       "name": "low-contrast",
+       "shortDescription": {
+        "text": "15% of sampled text fails WCAG AA contrast."
+       },
+       "defaultConfiguration": {
+        "level": "warning"
+       },
+       "properties": {
+        "category": "a11y",
+        "source": "impeccable"
+       }
+      },
+      {
+       "id": "overused-font",
+       "name": "overused-font",
+       "shortDescription": {
+        "text": "Top font(s) are the generation defaults: inter."
+       },
+       "defaultConfiguration": {
+        "level": "warning"
+       },
+       "properties": {
+        "category": "slop",
+        "source": "impeccable"
+       }
+      },
+      {
+       "id": "identical-card-grid",
+       "name": "identical-card-grid",
+       "shortDescription": {
+        "text": "3+ same-shaped cards in a row (the three-feature-cards template)."
+       },
+       "defaultConfiguration": {
+        "level": "note"
+       },
+       "properties": {
+        "category": "slop",
+        "source": "slopgate"
+       }
+      },
+      {
+       "id": "hero-eyebrow-chip",
+       "name": "hero-eyebrow-chip",
+       "shortDescription": {
+        "text": "Tiny label/pill above the hero headline."
+       },
+       "defaultConfiguration": {
+        "level": "note"
+       },
+       "properties": {
+        "category": "slop",
+        "source": "impeccable"
+       }
+      },
+      {
+       "id": "dark-glow",
+       "name": "dark-glow",
+       "shortDescription": {
+        "text": "Coloured glow shadows."
+       },
+       "defaultConfiguration": {
+        "level": "note"
+       },
+       "properties": {
+        "category": "slop",
+        "source": "impeccable"
+       }
+      },
+      {
+       "id": "pulsing-dot",
+       "name": "pulsing-dot",
+       "shortDescription": {
+        "text": "Decorative pulsing dot."
+       },
+       "defaultConfiguration": {
+        "level": "note"
+       },
+       "properties": {
+        "category": "slop",
+        "source": "impeccable"
+       }
+      },
+      {
+       "id": "layout-template-fingerprint",
+       "name": "layout-template-fingerprint",
+       "shortDescription": {
+        "text": "5 template tells together (identical-card-grid, hero-eyebrow-chip, dark-glow, pulsing-dot, inter): reads as the default generated page."
+       },
+       "defaultConfiguration": {
+        "level": "error"
+       },
+       "properties": {
+        "category": "slop",
+        "source": "slopgate"
+       }
+      },
+      {
+       "id": "em-dash-overuse",
+       "name": "em-dash-overuse",
+       "shortDescription": {
+        "text": "6 em-dashes in 404 words (AI cadence)."
+       },
+       "defaultConfiguration": {
+        "level": "note"
+       },
+       "properties": {
+        "category": "copy",
+        "source": "impeccable"
+       }
+      },
+      {
+       "id": "unsourced-claim",
+       "name": "unsourced-claim",
+       "shortDescription": {
+        "text": "2 number/quote/logo claim(s) have no source in the facts ledger (no facts.json supplied, so all are unchecked)."
+       },
+       "defaultConfiguration": {
+        "level": "warning"
+       },
+       "properties": {
+        "category": "claims",
+        "source": "slopgate"
+       }
+      }
+     ]
+    }
+   },
+   "results": [
+    {
+     "ruleId": "console-errors",
+     "ruleIndex": 0,
+     "level": "warning",
+     "message": {
+      "text": "[http://localhost:5173/] 1 console error(s). Evidence: Failed to load resource: the server responded with a status of 404 (Not Found)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "http://localhost:5173/"
+        },
+        "region": {
+         "startLine": 1
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "slopgate/v1": "f60f9473421609fd62192b7ec6231799"
+     },
+     "properties": {
+      "target": "http://localhost:5173/",
+      "category": "integrity",
+      "source": "slopgate"
+     }
+    },
+    {
+     "ruleId": "missing-og-image",
+     "ruleIndex": 1,
+     "level": "warning",
+     "message": {
+      "text": "[http://localhost:5173/] No og:image: shared links show a blank card."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "http://localhost:5173/"
+        },
+        "region": {
+         "startLine": 1
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "slopgate/v1": "38c5b0f7229fba53bf475ec2725a2677"
+     },
+     "properties": {
+      "target": "http://localhost:5173/",
+      "category": "hygiene",
+      "source": "slopgate"
+     }
+    },
+    {
+     "ruleId": "missing-favicon",
+     "ruleIndex": 2,
+     "level": "warning",
+     "message": {
+      "text": "[http://localhost:5173/] No favicon link."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "http://localhost:5173/"
+        },
+        "region": {
+         "startLine": 1
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "slopgate/v1": "9d7291ef7fa1685647dcdd1fe0593cc2"
+     },
+     "properties": {
+      "target": "http://localhost:5173/",
+      "category": "hygiene",
+      "source": "slopgate"
+     }
+    },
+    {
+     "ruleId": "low-contrast",
+     "ruleIndex": 3,
+     "level": "warning",
+     "message": {
+      "text": "[http://localhost:5173/] 15% of sampled text fails WCAG AA contrast."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "http://localhost:5173/"
+        },
+        "region": {
+         "startLine": 1
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "slopgate/v1": "1eaf6be59ef61b9e4a2a2d793c7fc756"
+     },
+     "properties": {
+      "target": "http://localhost:5173/",
+      "category": "a11y",
+      "source": "impeccable"
+     }
+    },
+    {
+     "ruleId": "overused-font",
+     "ruleIndex": 4,
+     "level": "warning",
+     "message": {
+      "text": "[http://localhost:5173/] Top font(s) are the generation defaults: inter. Evidence: inter"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "http://localhost:5173/"
+        },
+        "region": {
+         "startLine": 1
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "slopgate/v1": "20fe91cf3faa542c7157f41e09c7750a"
+     },
+     "properties": {
+      "target": "http://localhost:5173/",
+      "category": "slop",
+      "source": "impeccable"
+     }
+    },
+    {
+     "ruleId": "identical-card-grid",
+     "ruleIndex": 5,
+     "level": "note",
+     "message": {
+      "text": "[http://localhost:5173/] 3+ same-shaped cards in a row (the three-feature-cards template). Evidence: 4 x DIV[B,SPAN]"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "http://localhost:5173/"
+        },
+        "region": {
+         "startLine": 1
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "slopgate/v1": "4bc7fcb945a82511e73006325dcce48e"
+     },
+     "properties": {
+      "target": "http://localhost:5173/",
+      "category": "slop",
+      "source": "slopgate"
+     }
+    },
+    {
+     "ruleId": "hero-eyebrow-chip",
+     "ruleIndex": 6,
+     "level": "note",
+     "message": {
+      "text": "[http://localhost:5173/] Tiny label/pill above the hero headline. Evidence: self-evolving // context-aware"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "http://localhost:5173/"
+        },
+        "region": {
+         "startLine": 1
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "slopgate/v1": "ecfdc395ae39263d0370b5e2771de0fa"
+     },
+     "properties": {
+      "target": "http://localhost:5173/",
+      "category": "slop",
+      "source": "impeccable"
+     }
+    },
+    {
+     "ruleId": "dark-glow",
+     "ruleIndex": 7,
+     "level": "note",
+     "message": {
+      "text": "[http://localhost:5173/] Coloured glow shadows."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "http://localhost:5173/"
+        },
+        "region": {
+         "startLine": 1
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "slopgate/v1": "b0654007d24ea1f296dc7e9c78333bf4"
+     },
+     "properties": {
+      "target": "http://localhost:5173/",
+      "category": "slop",
+      "source": "impeccable"
+     }
+    },
+    {
+     "ruleId": "pulsing-dot",
+     "ruleIndex": 8,
+     "level": "note",
+     "message": {
+      "text": "[http://localhost:5173/] Decorative pulsing dot."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "http://localhost:5173/"
+        },
+        "region": {
+         "startLine": 1
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "slopgate/v1": "53f8ee7f3841d2f9901ba5c9c2fe82fd"
+     },
+     "properties": {
+      "target": "http://localhost:5173/",
+      "category": "slop",
+      "source": "impeccable"
+     }
+    },
+    {
+     "ruleId": "layout-template-fingerprint",
+     "ruleIndex": 9,
+     "level": "error",
+     "message": {
+      "text": "[http://localhost:5173/] 5 template tells together (identical-card-grid, hero-eyebrow-chip, dark-glow, pulsing-dot, inter): reads as the default generated page. Evidence: identical-card-grid; hero-eyebrow-chip; dark-glow"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "http://localhost:5173/"
+        },
+        "region": {
+         "startLine": 1
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "slopgate/v1": "1fc6799516c7663834bfc098dfd728c7"
+     },
+     "properties": {
+      "target": "http://localhost:5173/",
+      "category": "slop",
+      "source": "slopgate"
+     }
+    },
+    {
+     "ruleId": "em-dash-overuse",
+     "ruleIndex": 10,
+     "level": "note",
+     "message": {
+      "text": "[http://localhost:5173/] 6 em-dashes in 404 words (AI cadence). Evidence: 6"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "http://localhost:5173/"
+        },
+        "region": {
+         "startLine": 1
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "slopgate/v1": "b2d8198daf027f2a95e2ce6e3f4b61b1"
+     },
+     "properties": {
+      "target": "http://localhost:5173/",
+      "category": "copy",
+      "source": "impeccable"
+     }
+    },
+    {
+     "ruleId": "unsourced-claim",
+     "ruleIndex": 11,
+     "level": "warning",
+     "message": {
+      "text": "[http://localhost:5173/] 2 number/quote/logo claim(s) have no source in the facts ledger (no facts.json supplied, so all are unchecked). Evidence: 96%; 4%"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "http://localhost:5173/"
+        },
+        "region": {
+         "startLine": 1
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "slopgate/v1": "05ae210bfde6ef5469ccf582443f7be4"
+     },
+     "properties": {
+      "target": "http://localhost:5173/",
+      "category": "claims",
+      "source": "slopgate"
+     }
+    }
+   ]
+  }
+ ]
+}

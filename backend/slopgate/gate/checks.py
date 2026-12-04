@@ -33,6 +33,7 @@ META = {
     "missing-og-image": ("slopgate", "hygiene"), "missing-favicon": ("slopgate", "hygiene"),
     "missing-lang": ("web-design-guidelines", "hygiene"), "missing-viewport": ("slopgate", "hygiene"),
     "console-errors": ("slopgate", "integrity"), "failed-requests": ("slopgate", "integrity"),
+    "asset-mime-mismatch": ("slopgate", "integrity"),
     "missing-alt": ("web-design-guidelines", "a11y"), "unlabeled-input": ("web-design-guidelines", "a11y"),
     "empty-button": ("web-design-guidelines", "a11y"), "low-contrast": ("impeccable", "a11y"),
     "tiny-text": ("impeccable", "a11y"), "skipped-heading": ("impeccable", "a11y"),
@@ -94,6 +95,8 @@ def check_rendered(r: dict, strict_tells: int = 5) -> list[dict]:
     st = rt.get("main_status")
     if st and st >= 400: out.append(F("http-error", "error", f"Main document returned HTTP {st}.", [st]))
     if rt["page_errors"]: out.append(F("script-error", "error", "Uncaught script exception while loading.", rt["page_errors"][:3]))
+    if rt.get("mime_mismatch"):
+        out.append(F("asset-mime-mismatch", "error", "A script or stylesheet URL returned HTML. The server's catch-all route (SPA fallback or a wrong static root) is swallowing real files, so the app ships blank.", rt["mime_mismatch"][:4]))
     if rt["console_errors"]: out.append(F("console-errors", "warn", f"{len(rt['console_errors'])} console error(s).", rt["console_errors"][:3]))
     if rt["failed_requests"]: out.append(F("failed-requests", "warn", f"{len(rt['failed_requests'])} request(s) failed (4xx/5xx).", rt["failed_requests"][:4]))
     if f.get("textChars", 0) < 40: out.append(F("page-crash", "error", "Page rendered almost no visible text (blank, crashed, or login-walled).", [f.get("textChars", 0)]))
@@ -101,7 +104,7 @@ def check_rendered(r: dict, strict_tells: int = 5) -> list[dict]:
     if f.get("stubLinks"): out.append(F("stub-link", "error", f"{len(f['stubLinks'])} visible link(s) go nowhere (href=\"#\" / empty).", f["stubLinks"][:6]))
     m = PLACEHOLDER.search(f.get("text", ""))
     if m: out.append(F("placeholder-text", "error", "Placeholder or unfinished copy on the page.", [m.group(0)]))
-    if ov.get(390) or ov.get(768): out.append(F("mobile-overflow", "error", "Page scrolls sideways at phone/tablet width.", [w for w, v in ov.items() if v]))
+    if ov.get(390) or ov.get(768): out.append(F("mobile-overflow", "error", "Page scrolls sideways at phone/tablet width.", [f"{w}px wide" for w, v in ov.items() if v] + [c for w in sorted(r.get("overflow_culprits", {})) for c in r["overflow_culprits"][w][:3]]))
     if not f.get("h1Count"): out.append(F("missing-h1", "warn", "No visible <h1>: first sentence of who-it-is-for has no anchor.", []))
     if not f.get("title"): out.append(F("missing-title", "warn", "Empty <title>.", []))
     if not f.get("metaDescription"): out.append(F("missing-meta-description", "warn", "No meta description.", []))

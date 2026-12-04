@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Scratch list</title><link rel="icon" href="data:,"></head>
+<body>
+<h1>Scratch list</h1>
+<p>Type an item and press Enter to add it to a throwaway list for this visit.</p>
+<input id="item" type="text" aria-label="Item">
+<ul id="list"></ul>
+<script>
+  item.addEventListener('keydown', e => {
+    if (e.key !== 'Enter' || !item.value) return;
+    const li = document.createElement('li'); li.textContent = item.value; list.append(li); item.value = '';
+  });
+</script>
+</body></html>

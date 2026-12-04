@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Digest</title><link rel="icon" href="data:,"></head>
+<body>
+<h1>Digest</h1>
+<p>It sends you a summary of the week by email.</p>
+<button id="send">Send summary</button>
+<p id="msg"></p>
+<script>
+  send.addEventListener('click', async () => {
+    const r = await fetch('/api/send', {method: 'POST', body: '{"week": 49}'});
+    msg.textContent = r.ok ? 'Summary sent to your inbox.' : 'Could not send.';
+  });
+</script>
+</body></html>

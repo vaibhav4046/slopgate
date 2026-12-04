@@ -1,0 +1,12 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Jobs</title></head>
+<body>
+<h1>Roles near you</h1>
+<div id="banner"></div><div id="salary"></div><div id="list"></div>
+<script>
+  // each widget looks up the visitor's country on its own: three identical requests per load
+  for (const id of ["banner", "salary", "list"]) {
+    fetch("geo.json").then(r => r.json()).then(g => { document.getElementById(id).textContent = id + ": " + g.country; });
+  }
+</script>
+</body></html>

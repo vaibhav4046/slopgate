@@ -1,0 +1,32 @@
+name: SlopGate
+
+# Gates the rendered landing page of this repo on every pull request that touches it.
+on:
+  pull_request:
+    paths: ["web/**", "backend/slopgate/gate/**", "action.yml"]
+
+permissions:
+  contents: read
+  pull-requests: write
+  security-events: write
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build the site
+        working-directory: web
+        run: |
+          npm ci
+          npm run build
+      - uses: ./
+        with:
+          urls: http://localhost:3000/
+          start-command: npm --prefix web run start -- --port 3000
+          facts: web/facts.json
+          anchor: web/src/app/page.tsx
+          fail-on: error

@@ -1,0 +1,26 @@
+{
+ "gate": {
+  "verdict": "FAIL",
+  "errors": 1,
+  "warnings": 6,
+  "advisories": 4
+ },
+ "rules": [
+  "advisory:flat-type-hierarchy",
+  "advisory:identical-card-grid",
+  "advisory:nested-cards",
+  "advisory:no-product-visual",
+  "error:layout-template-fingerprint",
+  "warn:console-errors",
+  "warn:missing-favicon",
+  "warn:missing-meta-description",
+  "warn:missing-og-image",
+  "warn:overused-font",
+  "warn:unlabeled-input"
+ ],
+ "flow": {
+  "verdict": "PASS",
+  "passed": 4,
+  "total": 4
+ }
+}

@@ -1,0 +1,25 @@
+name: SlopGate claim-vs-reality
+
+# Audits the demo notes page on every pull request that touches it: reads what the
+# page promises, does it in a real browser, and blocks promises that do not hold.
+on:
+  pull_request:
+    paths: ["examples/pr-demo/**", "backend/slopgate/audit/**", "action.yml", ".github/workflows/slopgate-audit-demo.yml"]
+
+permissions:
+  contents: read
+  pull-requests: write
+  security-events: write
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./
+        with:
+          urls: http://127.0.0.1:8080/notes.html
+          start-command: python examples/pr-demo/serve.py 8080
+          anchor: examples/pr-demo/notes.html
+          audit: "true"
+          fail-on: error

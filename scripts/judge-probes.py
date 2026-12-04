@@ -37,7 +37,7 @@ import urllib.request
 import urllib.error
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PINNED = "25092aac068db03cb45bc7df8645ac7b4db5bbe6"
+PINNED = "393209fa839db43fb88263b689a10e903e029846"
 DEAD = "deadbeefdeadbeefdeadbeefdeadbeefdeadbeef"
 
 

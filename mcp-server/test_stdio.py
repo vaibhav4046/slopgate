@@ -354,7 +354,7 @@ def main() -> int:
                         "```python\nfrom py_buggy.calc import divide\ndivide(100, 0)\n```\n"
                     ),
                     "repo_url": "github.com/slopgate-demo/py-buggy",
-                    "commit": "25092aac068db03cb45bc7df8645ac7b4db5bbe6",
+                    "commit": "393209fa839db43fb88263b689a10e903e029846",
                     "repo_path": "demo-repos/py-buggy",
                 },
             },

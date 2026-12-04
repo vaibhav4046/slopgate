@@ -196,7 +196,7 @@ is in `claude-code/` and `docs/VIBE-CODING.md`.
 | Core | `backend/slopgate/{parser,evidence,reproducer,dedup,fixer,judge,pipeline,slop,cache,eval_report,models}.py` |
 | Corpus | `backend/data/slop-patterns.json`, `slop-patterns-v2.json`, `slop-corpus-labeled.json` |
 | Tests/fixtures | `backend/tests/` (252 passed, 1 skipped), `backend/tests/adversarial_cases.json`, `backend/tests/adversarial_results.json` |
-| Demo repos | `demo-repos/py-buggy`, `demo-repos/ts-buggy` (plain trees; pinned commit `25092aac068db03cb45bc7df8645ac7b4db5bbe6`) |
+| Demo repos | `demo-repos/py-buggy`, `demo-repos/ts-buggy` (plain trees; pinned commit `393209fa839db43fb88263b689a10e903e029846`) |
 | MCP | `mcp-server/server.py`, `mcp-server/test_stdio.py` (9/9 PASS), `mcp-server/Dockerfile` |
 | Frontend | `web/src/app/{page,dashboard,diagnose}`, `web/src/components/`, `web/src/lib/`, `web/vercel.json` |
 | Claude loop | `claude-code/skills/slopgate-verify/SKILL.md`, `claude-code/hooks/verify-on-ship.py`, `claude-code/demo-verify-on-ship.sh` |

@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Bakery</title><link rel="icon" href="data:,"></head>
+<body>
+<h1>Corner Bakery</h1>
+<button id="menu" aria-expanded="false">Menu</button>
+<ul id="items" hidden><li><a href="#bread">Bread</a></li><li><a href="#cakes">Cakes</a></li></ul>
+<p>Sourdough from 7am, cakes from 10am.</p>
+<script>
+  menu.addEventListener('click', () => {
+    items.hidden = !items.hidden; menu.setAttribute('aria-expanded', String(!items.hidden));
+  });
+</script>
+</body></html>

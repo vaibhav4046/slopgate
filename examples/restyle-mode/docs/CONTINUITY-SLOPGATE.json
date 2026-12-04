@@ -1,0 +1,28 @@
+{
+ "pages": {
+  "landing": {
+   "verdict": "PASS",
+   "errors": 0,
+   "warnings": 0,
+   "advisories": 0,
+   "rules": []
+  },
+  "app": {
+   "verdict": "PASS",
+   "errors": 0,
+   "warnings": 0,
+   "advisories": 3,
+   "rules": [
+    "advisory:flat-type-hierarchy",
+    "advisory:no-loading-or-error-state",
+    "advisory:no-product-visual"
+   ]
+  }
+ },
+ "flow": {
+  "verdict": "PASS",
+  "passed": 4,
+  "total": 4,
+  "rules": []
+ }
+}

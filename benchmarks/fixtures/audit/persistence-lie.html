@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Todo</title><link rel="icon" href="data:,"></head>
+<body>
+<h1>Todo</h1>
+<p>Close the tab and your list comes back exactly as you left it.</p>
+<input id="item" type="text" aria-label="New task">
+<ul id="list"></ul>
+<script>
+  // planted defect: nothing is stored anywhere
+  item.addEventListener('keydown', e => {
+    if (e.key !== 'Enter' || !item.value) return;
+    const li = document.createElement('li'); li.textContent = item.value; list.append(li); item.value = '';
+  });
+</script>
+</body></html>

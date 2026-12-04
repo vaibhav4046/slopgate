@@ -1,0 +1,144 @@
+{
+ "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+ "version": "2.1.0",
+ "runs": [
+  {
+   "tool": {
+    "driver": {
+     "name": "SlopGate",
+     "version": "gate-v2",
+     "rules": [
+      {
+       "id": "no-product-visual",
+       "name": "no-product-visual",
+       "shortDescription": {
+        "text": "No product screenshot, demo or large visual above or below the fold."
+       },
+       "defaultConfiguration": {
+        "level": "note"
+       },
+       "properties": {
+        "category": "slop",
+        "source": "slopgate"
+       }
+      },
+      {
+       "id": "flat-type-hierarchy",
+       "name": "flat-type-hierarchy",
+       "shortDescription": {
+        "text": "Three or fewer distinct text sizes: no real type scale."
+       },
+       "defaultConfiguration": {
+        "level": "note"
+       },
+       "properties": {
+        "category": "slop",
+        "source": "impeccable"
+       }
+      },
+      {
+       "id": "no-loading-or-error-state",
+       "name": "no-loading-or-error-state",
+       "shortDescription": {
+        "text": "Form present but no loading/error state visible in the page."
+       },
+       "defaultConfiguration": {
+        "level": "note"
+       },
+       "properties": {
+        "category": "quality",
+        "source": "slopgate"
+       }
+      }
+     ]
+    }
+   },
+   "results": [
+    {
+     "ruleId": "no-product-visual",
+     "ruleIndex": 0,
+     "level": "note",
+     "message": {
+      "text": "[http://localhost:5174/#app] No product screenshot, demo or large visual above or below the fold."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "index.html"
+        },
+        "region": {
+         "startLine": 1
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "slopgate/v1": "d04e548503166dadb83a519b603fde5e"
+     },
+     "properties": {
+      "target": "http://localhost:5174/#app",
+      "category": "slop",
+      "source": "slopgate"
+     }
+    },
+    {
+     "ruleId": "flat-type-hierarchy",
+     "ruleIndex": 1,
+     "level": "note",
+     "message": {
+      "text": "[http://localhost:5174/#app] Three or fewer distinct text sizes: no real type scale."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "index.html"
+        },
+        "region": {
+         "startLine": 1
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "slopgate/v1": "438d5138b4039ecd110d889b45526702"
+     },
+     "properties": {
+      "target": "http://localhost:5174/#app",
+      "category": "slop",
+      "source": "impeccable"
+     }
+    },
+    {
+     "ruleId": "no-loading-or-error-state",
+     "ruleIndex": 2,
+     "level": "note",
+     "message": {
+      "text": "[http://localhost:5174/#app] Form present but no loading/error state visible in the page."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "index.html"
+        },
+        "region": {
+         "startLine": 1
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "slopgate/v1": "0208f4514295fdb861916662505d09ae"
+     },
+     "properties": {
+      "target": "http://localhost:5174/#app",
+      "category": "quality",
+      "source": "slopgate"
+     }
+    }
+   ]
+  }
+ ]
+}

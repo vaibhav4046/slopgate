@@ -1,0 +1,377 @@
+﻿[
+ {
+  "verdict": "FAIL",
+  "errors": 1,
+  "warnings": 6,
+  "advisories": 5,
+  "by_category": {
+   "integrity": 1,
+   "hygiene": 2,
+   "a11y": 1,
+   "slop": 6,
+   "copy": 1,
+   "claims": 1
+  },
+  "blocking": [
+   {
+    "rule": "layout-template-fingerprint",
+    "source": "slopgate",
+    "category": "slop",
+    "severity": "error",
+    "message": "5 template tells together (identical-card-grid, hero-eyebrow-chip, dark-glow, pulsing-dot, inter): reads as the default generated page.",
+    "evidence": [
+     "identical-card-grid",
+     "hero-eyebrow-chip",
+     "dark-glow",
+     "pulsing-dot",
+     "inter"
+    ]
+   }
+  ],
+  "target": "http://localhost:5174/",
+  "findings": [
+   {
+    "rule": "console-errors",
+    "source": "slopgate",
+    "category": "integrity",
+    "severity": "warn",
+    "message": "1 console error(s).",
+    "evidence": [
+     "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ]
+   },
+   {
+    "rule": "missing-og-image",
+    "source": "slopgate",
+    "category": "hygiene",
+    "severity": "warn",
+    "message": "No og:image: shared links show a blank card.",
+    "evidence": []
+   },
+   {
+    "rule": "missing-favicon",
+    "source": "slopgate",
+    "category": "hygiene",
+    "severity": "warn",
+    "message": "No favicon link.",
+    "evidence": []
+   },
+   {
+    "rule": "low-contrast",
+    "source": "impeccable",
+    "category": "a11y",
+    "severity": "warn",
+    "message": "15% of sampled text fails WCAG AA contrast.",
+    "evidence": []
+   },
+   {
+    "rule": "overused-font",
+    "source": "impeccable",
+    "category": "slop",
+    "severity": "warn",
+    "message": "Top font(s) are the generation defaults: inter.",
+    "evidence": [
+     "inter"
+    ]
+   },
+   {
+    "rule": "identical-card-grid",
+    "source": "slopgate",
+    "category": "slop",
+    "severity": "advisory",
+    "message": "3+ same-shaped cards in a row (the three-feature-cards template).",
+    "evidence": [
+     "4 x DIV[B,SPAN]"
+    ]
+   },
+   {
+    "rule": "hero-eyebrow-chip",
+    "source": "impeccable",
+    "category": "slop",
+    "severity": "advisory",
+    "message": "Tiny label/pill above the hero headline.",
+    "evidence": [
+     "self-evolving // context-aware"
+    ]
+   },
+   {
+    "rule": "dark-glow",
+    "source": "impeccable",
+    "category": "slop",
+    "severity": "advisory",
+    "message": "Coloured glow shadows.",
+    "evidence": []
+   },
+   {
+    "rule": "pulsing-dot",
+    "source": "impeccable",
+    "category": "slop",
+    "severity": "advisory",
+    "message": "Decorative pulsing dot.",
+    "evidence": []
+   },
+   {
+    "rule": "layout-template-fingerprint",
+    "source": "slopgate",
+    "category": "slop",
+    "severity": "error",
+    "message": "5 template tells together (identical-card-grid, hero-eyebrow-chip, dark-glow, pulsing-dot, inter): reads as the default generated page.",
+    "evidence": [
+     "identical-card-grid",
+     "hero-eyebrow-chip",
+     "dark-glow",
+     "pulsing-dot",
+     "inter"
+    ]
+   },
+   {
+    "rule": "em-dash-overuse",
+    "source": "impeccable",
+    "category": "copy",
+    "severity": "advisory",
+    "message": "6 em-dashes in 404 words (AI cadence).",
+    "evidence": [
+     6
+    ]
+   },
+   {
+    "rule": "unsourced-claim",
+    "source": "slopgate",
+    "category": "claims",
+    "severity": "warn",
+    "message": "2 number/quote/logo claim(s) have no source in the facts ledger (no facts.json supplied, so all are unchecked).",
+    "evidence": [
+     "96%",
+     "4%"
+    ]
+   }
+  ],
+  "ledger": {
+   "claims": 2,
+   "unsourced": 2,
+   "supplied": false
+  },
+  "measured": {
+   "fonts": [
+    [
+     "Inter",
+     1244
+    ],
+    [
+     "VT323",
+     1227
+    ],
+    [
+     "Press Start 2P",
+     40
+    ]
+   ],
+   "h1Count": 1,
+   "identicalCardGrids": 1,
+   "iconTileStacks": 0,
+   "hasProductVisual": true,
+   "fontSizeSteps": 7,
+   "lowContrastShare": 0.15217391304347827
+  },
+  "overflow": {
+   "1440": false,
+   "768": false,
+   "390": false
+  },
+  "screenshots": [],
+  "not_checked": [
+   "Flows behind login, payment or multi-step state (the gate renders one URL; script those with Playwright).",
+   "Whether the copy is true: only that numbers/quotes/logos have a source in the ledger.",
+   "Taste. The gate checks properties (works, consistent, sourced), not style.",
+   "Video/demo recordings."
+  ]
+ },
+ {
+  "verdict": "FAIL",
+  "errors": 2,
+  "warnings": 5,
+  "advisories": 5,
+  "by_category": {
+   "integrity": 1,
+   "hygiene": 4,
+   "slop": 6,
+   "quality": 1
+  },
+  "blocking": [
+   {
+    "rule": "mobile-overflow",
+    "source": "impeccable",
+    "category": "hygiene",
+    "severity": "error",
+    "message": "Page scrolls sideways at phone/tablet width.",
+    "evidence": [
+     390
+    ]
+   },
+   {
+    "rule": "layout-template-fingerprint",
+    "source": "slopgate",
+    "category": "slop",
+    "severity": "error",
+    "message": "5 template tells together (no-product-visual, flat-type-hierarchy, radial-halo, pulsing-dot, inter): reads as the default generated page.",
+    "evidence": [
+     "no-product-visual",
+     "flat-type-hierarchy",
+     "radial-halo",
+     "pulsing-dot",
+     "inter"
+    ]
+   }
+  ],
+  "target": "http://localhost:5174/#app",
+  "findings": [
+   {
+    "rule": "console-errors",
+    "source": "slopgate",
+    "category": "integrity",
+    "severity": "warn",
+    "message": "1 console error(s).",
+    "evidence": [
+     "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ]
+   },
+   {
+    "rule": "mobile-overflow",
+    "source": "impeccable",
+    "category": "hygiene",
+    "severity": "error",
+    "message": "Page scrolls sideways at phone/tablet width.",
+    "evidence": [
+     390
+    ]
+   },
+   {
+    "rule": "missing-h1",
+    "source": "slopgate",
+    "category": "hygiene",
+    "severity": "warn",
+    "message": "No visible <h1>: first sentence of who-it-is-for has no anchor.",
+    "evidence": []
+   },
+   {
+    "rule": "missing-og-image",
+    "source": "slopgate",
+    "category": "hygiene",
+    "severity": "warn",
+    "message": "No og:image: shared links show a blank card.",
+    "evidence": []
+   },
+   {
+    "rule": "missing-favicon",
+    "source": "slopgate",
+    "category": "hygiene",
+    "severity": "warn",
+    "message": "No favicon link.",
+    "evidence": []
+   },
+   {
+    "rule": "overused-font",
+    "source": "impeccable",
+    "category": "slop",
+    "severity": "warn",
+    "message": "Top font(s) are the generation defaults: inter.",
+    "evidence": [
+     "inter"
+    ]
+   },
+   {
+    "rule": "no-product-visual",
+    "source": "slopgate",
+    "category": "slop",
+    "severity": "advisory",
+    "message": "No product screenshot, demo or large visual above or below the fold.",
+    "evidence": []
+   },
+   {
+    "rule": "flat-type-hierarchy",
+    "source": "impeccable",
+    "category": "slop",
+    "severity": "advisory",
+    "message": "Three or fewer distinct text sizes: no real type scale.",
+    "evidence": []
+   },
+   {
+    "rule": "radial-halo",
+    "source": "impeccable",
+    "category": "slop",
+    "severity": "advisory",
+    "message": "Radial gradient halo behind content.",
+    "evidence": []
+   },
+   {
+    "rule": "pulsing-dot",
+    "source": "impeccable",
+    "category": "slop",
+    "severity": "advisory",
+    "message": "Decorative pulsing dot.",
+    "evidence": []
+   },
+   {
+    "rule": "layout-template-fingerprint",
+    "source": "slopgate",
+    "category": "slop",
+    "severity": "error",
+    "message": "5 template tells together (no-product-visual, flat-type-hierarchy, radial-halo, pulsing-dot, inter): reads as the default generated page.",
+    "evidence": [
+     "no-product-visual",
+     "flat-type-hierarchy",
+     "radial-halo",
+     "pulsing-dot",
+     "inter"
+    ]
+   },
+   {
+    "rule": "no-loading-or-error-state",
+    "source": "slopgate",
+    "category": "quality",
+    "severity": "advisory",
+    "message": "Form present but no loading/error state visible in the page.",
+    "evidence": []
+   }
+  ],
+  "ledger": {
+   "claims": 0,
+   "unsourced": 0,
+   "supplied": false
+  },
+  "measured": {
+   "fonts": [
+    [
+     "VT323",
+     653
+    ],
+    [
+     "Inter",
+     518
+    ],
+    [
+     "Press Start 2P",
+     23
+    ]
+   ],
+   "h1Count": 0,
+   "identicalCardGrids": 0,
+   "iconTileStacks": 0,
+   "hasProductVisual": false,
+   "fontSizeSteps": 0,
+   "lowContrastShare": 0.10909090909090909
+  },
+  "overflow": {
+   "1440": false,
+   "768": false,
+   "390": true
+  },
+  "screenshots": [],
+  "not_checked": [
+   "Flows behind login, payment or multi-step state (the gate renders one URL; script those with Playwright).",
+   "Whether the copy is true: only that numbers/quotes/logos have a source in the ledger.",
+   "Taste. The gate checks properties (works, consistent, sourced), not style.",
+   "Video/demo recordings."
+  ]
+ }
+]
