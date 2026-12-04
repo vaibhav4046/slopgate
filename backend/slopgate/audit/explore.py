@@ -2,6 +2,7 @@
 what each click really did; plus a page-weight and speed reading."""
 from __future__ import annotations
 
+from ..gate.rendered import SIDEWAYS_PX_JS
 from .probes import RISKY, SUCCESS, is_app_request
 
 # counts DOM mutations and clipboard writes so "nothing visible happened" can be told apart from "it copied"
@@ -82,15 +83,9 @@ def explore(browser, url: str, max_clicks: int = 16, depth2: int = 4, settle_ms:
 
 WIDTHS = (375, 768, 1440)  # phone, tablet, desktop
 HYDRATION = r"hydrat|did not match|server rendered|text content does not match"
-# Measure whether the page really scrolls sideways, not whether something is wider than the
-# viewport: a page that clips (overflow-x: hidden/clip on html or body) has wide children and no bug.
-# ponytail: iOS Safari can still pan a body-only overflow-x: hidden page; add a WebKit run if that matters.
-_OVERFLOW = """() => { const d = document.documentElement, cw = d.clientWidth, y = window.scrollY;
-  const clips = e => e && ['hidden', 'clip'].includes(getComputedStyle(e).overflowX);
-  window.scrollTo(1e6, y); const moved = Math.round(window.scrollX); window.scrollTo(0, y);
-  const wide = [...document.querySelectorAll('body *')].filter(e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.right > cw + 1; })
-    .slice(0, 3).map(e => e.tagName.toLowerCase() + (typeof e.className === 'string' && e.className ? '.' + e.className.trim().split(/\\s+/)[0] : ''));
-  return {overflow_px: (clips(d) || clips(document.body)) ? 0 : moved, wide}; }"""
+_WIDE = """() => { const cw = document.documentElement.clientWidth;
+  return [...document.querySelectorAll('body *')].filter(e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.right > cw + 1; })
+    .slice(0, 3).map(e => e.tagName.toLowerCase() + (typeof e.className === 'string' && e.className ? '.' + e.className.trim().split(/\\s+/)[0] : '')); }"""
 
 
 def viewports(browser, url: str, widths=WIDTHS) -> dict:
@@ -106,7 +101,7 @@ def viewports(browser, url: str, widths=WIDTHS) -> dict:
         try:
             page.goto(url, wait_until="load")
             page.wait_for_timeout(1500)
-            o = page.evaluate(_OVERFLOW)
+            o = {"overflow_px": page.evaluate(SIDEWAYS_PX_JS), "wide": page.evaluate(_WIDE)}  # same measure as the gate
         finally:
             ctx.close()
         out.append({"width": w, **o, "page_errors": errs,

@@ -117,7 +117,9 @@ runs:
         AUDIT: ${{ steps.audit.outputs.code || '0' }}
         FAIL_ON: ${{ inputs.fail-on }}
       run: |
-        [ "$GATE" != "0" ] && { echo "::error::design gate exit $GATE"; exit "$GATE"; }
-        [ "$AUDIT" = "2" ] && { echo "::error::audit could not run"; exit 2; }
-        [ "$AUDIT" != "0" ] && [ "$FAIL_ON" != "never" ] && { echo "::error::claim-vs-reality audit found broken promises"; exit 1; }
-        exit 0
+        # say every reason the check failed, not only the first one
+        code=0
+        [ "$GATE" != "0" ] && { echo "::error::page gate failed (exit $GATE): see the PR comment"; code=$GATE; }
+        [ "$AUDIT" = "2" ] && { echo "::error::claim-vs-reality audit could not run"; code=2; }
+        [ "$AUDIT" = "1" ] && [ "$FAIL_ON" != "never" ] && { echo "::error::claim-vs-reality audit found broken promises: see the PR comment"; [ "$code" = "0" ] && code=1; }
+        exit $code
