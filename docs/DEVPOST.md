@@ -161,5 +161,5 @@ FastMCP, Ed25519, bubblewrap, PostgreSQL + pgvector (optional), Redis
 - GitHub repo: https://github.com/vaibhav4046/slopgate
 - Live site: https://slopgate-ten.vercel.app
 - Live broker API: https://slopgate-api.vercel.app (`GET /api/v1/health`)
-- Demo video: `video/slopgate-demo.mp4` in the repo.
+- Demo video: `video/slopgate-demo.mp4` in the repo (2:05, recorded against the live site; every verdict shown is a real run).
 - Screenshots: `screenshots/` in the repo.

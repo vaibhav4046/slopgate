@@ -74,7 +74,7 @@ training copy or submission text that presents the Jan 2026 flood as
 the current state is out of date. The README, the landing page and the
 demo narration all carry this correction with dates (see
 `README.md` "The problem", `web/src/app/page.tsx` "The problem",
-`video/narration.md` Segment 1). The verifier's job is unchanged by
+the v1 video narration, Segment 1, in git history). The verifier's job is unchanged by
 the correction — check the evidence, claim by claim — but its
 justification is: volume is still up and every AI-assisted report
 still needs checking, not "AI wrote it, therefore fake".
