@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { Check, Copy, FileCode, MagnifyingGlass } from "@phosphor-icons/react";
-import { getReport, listReports } from "@/lib/api";
+import { displayRepo, getReport, listReports } from "@/lib/api";
 import type { Report, Verdict } from "@/lib/types";
 import { EvidenceChecklist, VerdictBadge, VerdictStamp } from "@/components/verdict";
 
@@ -85,7 +85,7 @@ export default function Dashboard() {
           </p>
         </div>
         <span className="rounded-full border border-line bg-white/60 px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
-          {source === "live" ? "● live backend" : "○ seeded demo data"}
+          {loading ? "○ connecting…" : source === "live" ? "● live backend" : "○ backend not connected"}
         </span>
       </div>
 
@@ -110,10 +110,13 @@ export default function Dashboard() {
         <div className="mt-6 rounded-2xl border border-line bg-white/60 p-6">
           <p className="text-[15px] font-medium">The queue is empty — the live backend is not connected.</p>
           <p className="mt-2 max-w-xl text-[14px] leading-relaxed text-muted">
-            Reports only enter this queue from the live broker. Nothing here is invented:
-            the seeded demo fixtures are not a queue. Run a preset in the live demo to see
-            a static walkthrough, or connect the backend (docs/DEPLOY.md) to fill the queue
-            with real verdicts.
+            Reports only enter this queue from the live broker, so nothing is shown
+            rather than invented.{" "}
+            <Link href="/#demo" className="text-gate hover:underline">
+              Run a preset in the live demo
+            </Link>{" "}
+            to see a scripted walkthrough, or connect the backend (docs/DEPLOY.md) to fill
+            the queue with real verdicts.
           </p>
         </div>
       ) : (
@@ -154,7 +157,7 @@ export default function Dashboard() {
                 <div className="flex flex-wrap items-start justify-between gap-4">
                   <div>
                     <p className="break-all font-mono text-[11px] text-paper/70">
-                      {detail.id} · {detail.repo}@{detail.commit}
+                      {detail.id} · {displayRepo(detail.repo).label}@{detail.commit}
                     </p>
                     <h2 className="mt-2 max-w-lg font-display text-2xl font-semibold leading-tight">
                       {detail.title}

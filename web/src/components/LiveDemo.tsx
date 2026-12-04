@@ -17,7 +17,7 @@ import {
   ShieldCheck,
   Wrench,
 } from "@phosphor-icons/react";
-import { health, submitReport } from "@/lib/api";
+import { displayRepo, health, submitReport } from "@/lib/api";
 import { DEMO_PRESETS } from "@/lib/mock";
 import type { Report } from "@/lib/types";
 import { EvidenceChecklist, VerdictStamp } from "./verdict";
@@ -26,7 +26,7 @@ const AGENTS = [
   { key: "parser", name: "Parser", icon: FileCode, note: "Extracts claims, files, functions, PoC code", llm: true },
   { key: "evidence", name: "Evidence", icon: MagnifyingGlass, note: "Clones repo at pinned commit · ripgrep + AST — deterministic, no LLM", llm: false },
   { key: "reproducer", name: "Reproducer", icon: Flask, note: "Runs the PoC in a sandbox · 20s timeout · no network", llm: false },
-  { key: "dedup", name: "Dedup", icon: GitBranch, note: "pgvector similarity over past reports", llm: false },
+  { key: "dedup", name: "Dedup", icon: GitBranch, note: "TF-IDF similarity over past reports (pgvector when Postgres is set)", llm: false },
   { key: "fixer", name: "Fixer", icon: Wrench, note: "Minimal patch + regression test — only if reproduced", llm: true },
   { key: "judge", name: "Judge + Receipt", icon: Scales, note: "Decision table over evidence → verdict · Ed25519-signed receipt", llm: false },
 ] as const;
@@ -39,14 +39,13 @@ const AGENTS = [
  * conftest.py); a fake commit would fail the commit-existence check.
  */
 const REPOS = [
-  { id: "py-buggy", label: "py-buggy", url: "github.com/slopgate-demo/py-buggy", localPath: "demo-repos/py-buggy", commit: "25092aac068db03cb45bc7df8645ac7b4db5bbe6", lang: "Python" },
-  { id: "ts-buggy", label: "ts-buggy", url: "github.com/slopgate-demo/ts-buggy", localPath: "demo-repos/ts-buggy", commit: "25092aac068db03cb45bc7df8645ac7b4db5bbe6", lang: "TypeScript" },
+  { id: "py-buggy", label: "py-buggy", url: "github.com/slopgate-demo/py-buggy", localPath: "demo-repos/py-buggy", commit: "393209fa839db43fb88263b689a10e903e029846", lang: "Python" },
+  { id: "ts-buggy", label: "ts-buggy", url: "github.com/slopgate-demo/ts-buggy", localPath: "demo-repos/ts-buggy", commit: "393209fa839db43fb88263b689a10e903e029846", lang: "TypeScript" },
 ] as const;
 
 type Stage = "idle" | "running" | "done";
 
 export default function LiveDemo() {
-  const [preset, setPreset] = useState("hallucinated");
   const [text, setText] = useState(DEMO_PRESETS[0].reportText);
   const [repoId, setRepoId] = useState<"py-buggy" | "ts-buggy">("py-buggy");
   const [customUrl, setCustomUrl] = useState("");
@@ -74,9 +73,12 @@ export default function LiveDemo() {
 
   /** Is this run one of the four fixed presets against its demo repo —
    *  the only submissions the static walkthrough serves? */
-  const isWalkthroughRun =
-    customUrl.trim().length === 0 &&
-    DEMO_PRESETS.some((p) => p.reportText === text && p.repo === repoId);
+  const activePreset =
+    customUrl.trim().length === 0
+      ? DEMO_PRESETS.find((p) => p.reportText === text && p.repo === repoId)?.key ?? null
+      : null;
+  const isWalkthroughRun = activePreset !== null;
+  const needsBackend = backendDown === true && !isWalkthroughRun && text.trim().length > 0;
   const runDisabled =
     stage === "running" || !text.trim() || (backendDown === true && !isWalkthroughRun);
 
@@ -88,9 +90,17 @@ export default function LiveDemo() {
   const pickPreset = (key: string) => {
     const p = DEMO_PRESETS.find((d) => d.key === key);
     if (!p) return;
-    setPreset(key);
     setText(p.reportText);
     setRepoId(p.repo);
+    setReport(null);
+    setSubmitError(null);
+    setStage("idle");
+    setAgentIdx(-1);
+  };
+
+  /** Input changed: a result shown for the old input would be stale. */
+  const clearResult = () => {
+    if (stage === "running") return;
     setReport(null);
     setSubmitError(null);
     setStage("idle");
@@ -142,6 +152,8 @@ export default function LiveDemo() {
     setTimeout(() => setCopied(false), 2000);
   };
 
+  const repoView = report ? displayRepo(report.repo) : null;
+
   return (
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
       {/* ---- input side ---- */}
@@ -151,8 +163,9 @@ export default function LiveDemo() {
             <button
               key={p.key}
               onClick={() => pickPreset(p.key)}
+              aria-pressed={activePreset === p.key}
               className={`rounded-full border px-3 py-1.5 text-[13px] font-medium transition-all active:scale-[0.97] ${
-                preset === p.key
+                activePreset === p.key
                   ? "border-ink bg-ink text-paper"
                   : "border-line bg-paper text-ink-soft hover:border-ink"
               }`}
@@ -168,7 +181,10 @@ export default function LiveDemo() {
         <textarea
           id="demo-report"
           value={text}
-          onChange={(e) => setText(e.target.value)}
+          onChange={(e) => {
+            setText(e.target.value);
+            clearResult();
+          }}
           rows={11}
           spellCheck={false}
           className="codeblock thin-scroll mt-2 w-full resize-y rounded-xl border border-line bg-paper p-4 text-ink outline-none focus:border-ink"
@@ -181,7 +197,10 @@ export default function LiveDemo() {
           <select
             id="demo-repo"
             value={repoId}
-            onChange={(e) => setRepoId(e.target.value as "py-buggy" | "ts-buggy")}
+            onChange={(e) => {
+              setRepoId(e.target.value as "py-buggy" | "ts-buggy");
+              clearResult();
+            }}
             disabled={customUrl.trim().length > 0}
             className="max-w-full rounded-lg border border-line bg-paper px-3 py-2 font-mono text-[13px] outline-none focus:border-ink disabled:opacity-50"
           >
@@ -194,6 +213,7 @@ export default function LiveDemo() {
           <button
             onClick={run}
             disabled={runDisabled}
+            aria-describedby={needsBackend ? "run-disabled-reason" : undefined}
             className="ml-auto inline-flex items-center gap-2 rounded-full bg-gate px-5 py-2.5 text-[14px] font-medium text-paper transition-all hover:bg-gate-deep active:scale-[0.97] disabled:opacity-50"
           >
             {stage === "running" ? (
@@ -207,10 +227,15 @@ export default function LiveDemo() {
             )}
           </button>
         </div>
+        {needsBackend && (
+          <p id="run-disabled-reason" className="mt-2 text-right text-[13px] leading-relaxed text-ink-soft">
+            Free text needs the live backend; presets run as scripted walkthroughs.
+          </p>
+        )}
         {backendDown === true && (
           <p className="mt-3 rounded-lg border border-verdict-unconfirmed/40 bg-verdict-unconfirmed/10 px-3 py-2 text-[13px] leading-relaxed text-ink-soft">
             Live backend not reachable — paste your own report only with the backend up
-            (see docs/DEPLOY.md). The four presets above still run as a static walkthrough.
+            (see docs/DEPLOY.md). The four presets above still run as a scripted walkthrough.
           </p>
         )}
         {submitError && (
@@ -226,15 +251,18 @@ export default function LiveDemo() {
             id="demo-custom-url"
             type="text"
             value={customUrl}
-            onChange={(e) => setCustomUrl(e.target.value)}
+            onChange={(e) => {
+              setCustomUrl(e.target.value);
+              clearResult();
+            }}
             placeholder="https://github.com/owner/repo"
             spellCheck={false}
             className="mt-1.5 w-full rounded-lg border border-line bg-paper px-3 py-2 font-mono text-[13px] outline-none focus:border-ink"
           />
         </div>
         <p className="mt-3 text-[13px] leading-relaxed text-muted">
-          The seeded repos are local demo repos — checked against a checkout on
-          the demo machine, since they have no public remote to clone. The
+          The seeded repos live in this project&rsquo;s repo under demo-repos/ and
+          are checked against a local checkout, not cloned. The
           hallucinated preset cites a function that does not exist. Watch the Evidence
           Agent kill it in seconds — no model decides the verdict, the checks do.
         </p>
@@ -247,7 +275,7 @@ export default function LiveDemo() {
             Pipeline · six agents, one deterministic core
           </p>
           <span className="font-mono text-[11px] text-paper/50">
-            {source === "live" ? "● live backend" : "○ static walkthrough"}
+            {source === "live" ? "● live backend" : "○ scripted walkthrough"}
           </span>
         </div>
 
@@ -318,9 +346,17 @@ export default function LiveDemo() {
                     <VerdictStamp verdict={report.verdict} />
                   </motion.div>
                   <p className="font-mono text-[11px] text-paper/50">
-                    {report.id} · {(report.durationMs / 1000).toFixed(1)}s
+                    {report.id}
+                    {source === "live" && ` · ${(report.durationMs / 1000).toFixed(1)}s`}
                     <br />
-                    {report.repo}@{report.commit}
+                    {repoView?.href ? (
+                      <a href={repoView.href} target="_blank" rel="noopener noreferrer" className="underline hover:text-paper">
+                        {repoView.label}
+                      </a>
+                    ) : (
+                      repoView?.label
+                    )}
+                    @{report.commit.slice(0, 7)}
                   </p>
                 </div>
 
@@ -362,7 +398,7 @@ export default function LiveDemo() {
                     receipt {report.receipt.reportHash.slice(0, 16)}… ·{" "}
                     {source === "live"
                       ? "live verdict"
-                      : "static walkthrough — scripted example, not computed by the pipeline"}
+                      : "scripted walkthrough — not computed by the pipeline"}
                   </span>
                   <a href="/dashboard" className="ml-auto inline-flex items-center gap-1 text-[13px] font-medium text-paper/80 hover:text-paper">
                     Open in dashboard <ArrowRight className="h-3.5 w-3.5" />

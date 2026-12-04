@@ -71,6 +71,10 @@ export default function DiagnosePage() {
 
   const canRun = mode === "url" ? url.trim().length > 3 : html.trim().length > 10;
   const s = result?.summary;
+  // Defaults are the true corpus numbers from backend/data (load_patterns):
+  // 146 examples (117 v1 + 29 v2), 32 patterns, 2 of them seen only once.
+  const patterns = s ? s.patternsDistilled : 32;
+  const namedOnly = s ? s.namedOnlyPatterns : 2;
 
   return (
     <div className="mx-auto max-w-7xl px-5 py-10 sm:px-8">
@@ -92,7 +96,6 @@ export default function DiagnosePage() {
         <div className="bg-paper p-6">
           <p className="font-display text-[40px] font-semibold leading-none">
             {s ? s.examplesAnalysed : 146}
-            <span className="text-gate">+</span>
           </p>
           <p className="mt-2 text-[14px] leading-relaxed text-muted">
             examples analysed in total across two same-day samples — 117 (v1) + 29 (v2).
@@ -113,11 +116,12 @@ export default function DiagnosePage() {
         </div>
         <div className="bg-paper p-6">
           <p className="font-display text-[40px] font-semibold leading-none">
-            ≥{s ? s.minVerificationExamples : 2}
+            {patterns - namedOnly} of {patterns}
           </p>
           <p className="mt-2 text-[14px] leading-relaxed text-muted">
-            independent examples every pattern was verified across before it entered the
-            corpus. A finding always shows its recurrence count.
+            patterns seen in at least {s ? s.minVerificationExamples : 2} independent examples
+            within their own sample. The other {namedOnly} were seen once and are kept on
+            named-source corroboration. Every finding shows its own recurrence count.
           </p>
         </div>
       </div>
@@ -175,7 +179,7 @@ export default function DiagnosePage() {
           />
         )}
 
-        <div className="mt-4 flex items-center gap-3">
+        <div className="mt-4 flex flex-wrap items-center gap-3">
           <button
             onClick={run}
             disabled={running || !canRun}
@@ -256,6 +260,7 @@ export default function DiagnosePage() {
                   <MagnifyingGlass className="h-3.5 w-3.5 text-orange-300" />
                   Seen in {f.seenIn} of {f.seenOutOf} analysed examples
                   {f.seenIn === 0 && " in the sample — corroborated by the skill repos instead"}
+                  {f.seenIn === 1 && " — a single example; kept on named-source corroboration"}
                 </p>
 
                 <dl className="mt-4 grid gap-4 md:grid-cols-3">

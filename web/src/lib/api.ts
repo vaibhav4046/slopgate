@@ -326,8 +326,22 @@ export async function submitReport(input: SubmitInput): Promise<Sourced<Report>>
   throw new Error(
     "SlopGate backend is not reachable. Connect the live backend to run the gate — " +
       "free-text reports cannot be verified without it. The four demo presets still " +
-      "run as a static walkthrough. See docs/DEPLOY.md."
+      "run as a scripted walkthrough. See docs/DEPLOY.md."
   );
+}
+
+/** Seeded demo repos have no public remote of their own; their source
+ *  lives in this project's repo under demo-repos/. The repo_url posted
+ *  to the backend is unchanged — this is display only. */
+const DEMO_REPO_PREFIX = "github.com/slopgate-demo/";
+export const DEMO_REPO_SOURCE = "https://github.com/vaibhav4046/slopgate/tree/main/demo-repos/";
+
+export function displayRepo(repo: string): { label: string; href: string | null } {
+  if (repo.startsWith(DEMO_REPO_PREFIX)) {
+    const name = repo.slice(DEMO_REPO_PREFIX.length);
+    return { label: `demo-repos/${name} (seeded, in this repo)`, href: DEMO_REPO_SOURCE + name };
+  }
+  return { label: repo, href: null };
 }
 
 /** The four fixed demo presets, by repo. The walkthrough serves these

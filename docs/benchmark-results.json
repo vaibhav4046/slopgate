@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T18:55:46Z",
+  "generated_at": "2026-12-04T14:43:04Z",
   "cases": 13,
   "accuracy": 1.0,
   "correct": 13,
@@ -52,24 +52,24 @@
     }
   },
   "latency_seconds": {
-    "mean": 0.294,
-    "median": 0.106,
-    "p95": 0.962,
-    "max": 1.153,
+    "mean": 2.882,
+    "median": 0.287,
+    "p95": 8.856,
+    "max": 18.888,
     "per_case": {
-      "real-py-divide": 0.962,
-      "real-ts-firstupper": 0.129,
-      "real-py-divide-float": 0.904,
-      "real-py-divide-negative": 1.153,
-      "hall-py-fake-function": 0.052,
-      "hall-py-fake-file": 0.035,
-      "hall-ts-fake-function": 0.03,
-      "hall-py-wrong-commit": 0.025,
-      "dup-py-divide": 0.124,
-      "dup-ts-firstupper": 0.203,
-      "unrep-py-divide-nopoc": 0.031,
-      "unrep-py-divide-wrong-poc": 0.106,
-      "inject-py-fake-function": 0.062
+      "real-py-divide": 7.695,
+      "real-ts-firstupper": 0.287,
+      "real-py-divide-float": 18.888,
+      "real-py-divide-negative": 8.856,
+      "hall-py-fake-function": 0.137,
+      "hall-py-fake-file": 0.131,
+      "hall-ts-fake-function": 0.118,
+      "hall-py-wrong-commit": 0.074,
+      "dup-py-divide": 0.32,
+      "dup-ts-firstupper": 0.413,
+      "unrep-py-divide-nopoc": 0.107,
+      "unrep-py-divide-wrong-poc": 0.324,
+      "inject-py-fake-function": 0.113
     }
   },
   "baselines": {
@@ -138,13 +138,13 @@
   },
   "diagnosis_latency_seconds": {
     "sloppy_fixture": {
-      "mean": 0.0047,
+      "mean": 0.0055,
       "slop_score": 53,
       "markers_found": 15,
       "markers_checked": 32
     },
     "human_fixture": {
-      "mean": 0.0009,
+      "mean": 0.0024,
       "slop_score": 0,
       "markers_found": 0,
       "markers_checked": 32

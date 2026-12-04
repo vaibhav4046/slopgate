@@ -142,7 +142,7 @@ export default function EvalSection() {
         <li>
           · Source of this section&rsquo;s wiring:{" "}
           <code className="rounded bg-paper-dim px-1.5 py-0.5 font-mono text-[12px]">GET /api/v1/eval</code>{" "}
-          {source === "live" ? "(live backend)" : "(placeholder — backend run not yet published)"}.
+          {source === "live" ? "(live backend)" : "— no measured run reachable from this page, so results show as pending"}.
         </li>
       </ul>
     </div>

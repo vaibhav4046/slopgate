@@ -51,11 +51,13 @@ import os
 import re
 import shutil
 import subprocess
+import sys
 import tempfile
 import time
 from pathlib import Path
 
 from .models import ReproducerResult
+from .config import env, public_mode
 
 DEFAULT_TIMEOUT_SECONDS = 20
 MAX_OUTPUT_CHARS = 8000
@@ -233,7 +235,10 @@ def _detect_language(poc_code: str, hint: str | None) -> str | None:
 
 def _interpreter(language: str) -> str | None:
     if language == "python":
-        return shutil.which("python3") or shutil.which("python")
+        # The broker's own interpreter, not PATH lookup: on Windows
+        # "python3" can resolve to the Python Install Manager shim, which
+        # self-updates or installs a new Python instead of running the PoC.
+        return sys.executable or shutil.which("python3") or shutil.which("python")
     if language in ("javascript", "typescript"):
         return shutil.which("node")
     return None
@@ -243,7 +248,7 @@ def _bwrap_command(tmp: Path, cmd: list[str]) -> list[str]:
     """Wrap a command in the bubblewrap sandbox. tmp is the only writable dir."""
     return [
         "bwrap",
-        "--unshare-user", "--unshare-net",
+        "--unshare-user", "--unshare-net", "--unshare-pid", "--unshare-ipc",
         "--die-with-parent",
         "--ro-bind", "/", "/",
         "--dev", "/dev",
@@ -292,7 +297,7 @@ class ReproducerAgent:
         # crash analysis below treats a network-only failure as
         # cannot-reproduce, never as a reproduced bug). Only in the weaker
         # subprocess-fallback mode are network imports refused up front.
-        if _NETWORK_IMPORT_RE.search(poc_code) and not self.bwrap_available:
+        if _NETWORK_IMPORT_RE.search(poc_code) and self.sandbox_mode == "subprocess":
             result.error = ("PoC imports networking modules; refused — "
                             "cannot reproduce without network")
             result.elapsed_seconds = time.monotonic() - started
@@ -316,6 +321,19 @@ class ReproducerAgent:
                                     ".git", "__pycache__", "node_modules",
                                     ".venv", ".pytest_cache"))
 
+            mode = self.sandbox_mode
+            if mode == "refuse":
+                result.error = ("PoC not executed: this is a public host and "
+                                "no isolating sandbox (bwrap or Vercel "
+                                "Sandbox) is configured")
+                result.elapsed_seconds = time.monotonic() - started
+                return result
+            if mode == "vercel":
+                return self._run_vercel(result, tmp, poc_path.name, lang,
+                                        repo_path is not None, poc_code,
+                                        cited_files, cited_functions,
+                                        claimed_exception, started)
+
             interpreter = _interpreter(lang)
             if interpreter is None:
                 result.error = f"no interpreter available for {lang}"
@@ -331,11 +349,12 @@ class ReproducerAgent:
             if lang == "python" and repo_path is not None:
                 env["PYTHONPATH"] = str(tmp / "repo")
 
-            if self.bwrap_available:
+            if mode == "bwrap":
                 result.sandbox = "bwrap"
                 result.containment = [
                     "user namespace (--unshare-user)",
                     "network namespace (--unshare-net): no network",
+                    "pid + ipc namespaces: broker processes invisible",
                     "root filesystem read-only (--ro-bind / /)",
                     "only the temp dir is writable (--bind <tmp> <tmp>)",
                     "/etc hidden (tmpfs)",
@@ -372,25 +391,86 @@ class ReproducerAgent:
                 result.elapsed_seconds = time.monotonic() - started
                 return result
 
-            combined = result.stdout + "\n" + result.stderr
-            marker = bool(re.search(
-                r"\b(BUG REPRODUCED|REPRODUCED|VULNERABILITY CONFIRMED)\b",
-                combined, re.IGNORECASE))
-            result.crash = (
-                (result.exit_code not in (0, None))
-                or bool(_CRASH_PATTERNS.search(combined))
-                or marker
-            )
-            if result.crash:
-                self._classify_crash(result, poc_code, lang,
-                                     cited_files, cited_functions,
-                                     claimed_exception, marker)
-            else:
-                result.reproduced = False
-            result.elapsed_seconds = time.monotonic() - started
-            return result
+            return self._analyse(result, poc_code, lang, cited_files,
+                                 cited_functions, claimed_exception, started)
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
+
+    @property
+    def sandbox_mode(self) -> str:
+        """bwrap | vercel | subprocess | refuse.
+
+        SLOPGATE_SANDBOX picks explicitly; the default prefers bwrap. On a
+        public host (SLOPGATE_PUBLIC=1) the unisolated subprocess fallback
+        is never used: the PoC is refused instead."""
+        wanted = env("SANDBOX", "auto")
+        if wanted == "vercel":
+            return "vercel"
+        if wanted in ("auto", "bwrap") and self.bwrap_available:
+            return "bwrap"
+        return "refuse" if public_mode() else "subprocess"
+
+    def _run_vercel(self, result: ReproducerResult, tmp: Path,
+                    poc_name: str, lang: str, has_repo: bool,
+                    poc_code: str, cited_files, cited_functions,
+                    claimed_exception, started: float) -> ReproducerResult:
+        from .sandbox_vercel import REMOTE_DIR, run_in_vercel_sandbox
+        argv = (["node", "--experimental-strip-types", poc_name]
+                if lang == "typescript"
+                else ["node", poc_name] if lang == "javascript"
+                else ["python3", poc_name])
+        remote_env = {"PATH": "/usr/local/bin:/usr/bin:/bin",
+                      "HOME": REMOTE_DIR, "PYTHONDONTWRITEBYTECODE": "1",
+                      "PYTHONNOUSERSITE": "1", "NODE_NO_WARNINGS": "1",
+                      "NO_COLOR": "1"}
+        if lang == "python" and has_repo:
+            remote_env["PYTHONPATH"] = f"{REMOTE_DIR}/repo"
+        result.sandbox = "vercel-sandbox"
+        result.containment = [
+            "Vercel Sandbox: fresh Firecracker microVM per PoC, destroyed after",
+            "network policy deny-all: no network",
+            "only the PoC and a copy of the repo are uploaded; no broker env",
+        ]
+        result.ran = True
+        try:
+            run = run_in_vercel_sandbox(tmp, argv, remote_env,
+                                        self.timeout_seconds)
+        except Exception as exc:  # SDK, auth, quota or upload failure
+            result.ran = False
+            result.error = f"sandbox unavailable: {type(exc).__name__}: {exc}"[:500]
+            result.elapsed_seconds = time.monotonic() - started
+            return result
+        result.exit_code = run.exit_code
+        result.stdout = run.stdout[:MAX_OUTPUT_CHARS]
+        result.stderr = run.stderr[:MAX_OUTPUT_CHARS]
+        if run.timed_out:
+            result.timed_out = True
+            result.error = f"PoC timed out after {self.timeout_seconds}s"
+            result.elapsed_seconds = time.monotonic() - started
+            return result
+        return self._analyse(result, poc_code, lang, cited_files,
+                             cited_functions, claimed_exception, started)
+
+    def _analyse(self, result: ReproducerResult, poc_code: str, lang: str,
+                 cited_files, cited_functions, claimed_exception,
+                 started: float) -> ReproducerResult:
+        combined = result.stdout + "\n" + result.stderr
+        marker = bool(re.search(
+            r"\b(BUG REPRODUCED|REPRODUCED|VULNERABILITY CONFIRMED)\b",
+            combined, re.IGNORECASE))
+        result.crash = (
+            (result.exit_code not in (0, None))
+            or bool(_CRASH_PATTERNS.search(combined))
+            or marker
+        )
+        if result.crash:
+            self._classify_crash(result, poc_code, lang,
+                                 cited_files, cited_functions,
+                                 claimed_exception, marker)
+        else:
+            result.reproduced = False
+        result.elapsed_seconds = time.monotonic() - started
+        return result
 
     def _classify_crash(self, result: ReproducerResult, poc_code: str,
                         language: str | None,

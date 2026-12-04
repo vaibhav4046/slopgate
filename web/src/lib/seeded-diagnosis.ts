@@ -19,6 +19,7 @@ export const SEEDED_DIAGNOSIS: DiagnoseResult = {
     "examplesAnalysed": 146,
     "patternsDistilled": 32,
     "minVerificationExamples": 2,
+    "namedOnlyPatterns": 2,
     "corpus": "146 examples analysed in total across two same-day samples (117 (v1) + 29 (v2)), 32 recurring patterns distilled; each counted pattern verified across at least 2 independent examples within its own sample; 2 pattern(s) verified by named skill corroboration instead of a sample count. Labeled corpus: 47 items (31 slop / 16 real, checked 2026-12-02); a re-labeling of overlapping sources, not added to the 146.",
     "status": "measured"
   },

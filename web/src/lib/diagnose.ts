@@ -13,6 +13,8 @@ export interface DiagnoseSummary {
   patternsDistilled: number;
   /** minimum independent examples any reported pattern was verified across */
   minVerificationExamples: number;
+  /** patterns kept on named-source corroboration rather than a K>=2 sample count */
+  namedOnlyPatterns: number;
   corpus: string;
   status: "pending" | "measured";
 }
@@ -88,6 +90,7 @@ function normalizeDiagnose(raw: any, target: string): DiagnoseResult {
       examplesAnalysed: typeof corpus.examples_analysed === "number" ? corpus.examples_analysed : 0,
       patternsDistilled: typeof corpus.signatures_distilled === "number" ? corpus.signatures_distilled : 0,
       minVerificationExamples: typeof corpus.k_floor === "number" ? corpus.k_floor : 0,
+      namedOnlyPatterns: typeof corpus.named_only_patterns === "number" ? corpus.named_only_patterns : 0,
       corpus: String(corpus.summary ?? ""),
       status: "measured",
     },

@@ -108,19 +108,107 @@ def acquire_repo(repo_url: str, commit: str | None) -> tuple[Path, str | None]:
     dest = _CACHE_ROOT / key
     if dest.exists():
         shutil.rmtree(dest)
+    if shutil.which("git") is None:
+        # Serverless hosts (e.g. a Vercel Function) ship no git binary.
+        error = _download_github_tarball(repo_url, commit, dest)
+        if error is None:
+            _CACHE[key] = dest
+        return dest, error
     try:
-        _run(["git", "clone", "--quiet", repo_url, str(dest)], timeout=120)
+        proc = _run(["git", "clone", "--quiet", repo_url, str(dest)], timeout=120)
     except (subprocess.SubprocessError, OSError) as exc:
         return dest, f"git clone failed: {exc}"
-    if not (dest / ".git").exists():
-        return dest, "git clone failed: no .git in cloned directory"
+    if proc.returncode != 0 or not (dest / ".git").exists():
+        return dest, f"git clone failed: {proc.stderr.strip()[:300]}"
     if commit:
         try:
-            _run(["git", "checkout", "--quiet", commit], cwd=dest, timeout=60)
+            proc = _run(["git", "checkout", "--quiet", commit], cwd=dest, timeout=60)
         except (subprocess.SubprocessError, OSError) as exc:
             return dest, f"git checkout {commit} failed: {exc}"
+        if proc.returncode != 0 and repo_has_commit(dest, commit) is not False:
+            # The commit exists but could not be checked out: checking HEAD
+            # instead would be silently wrong. (A commit that does not exist
+            # at all is not an error: the commit claim is then MISSING.)
+            return dest, f"git checkout {commit} failed: {proc.stderr.strip()[:300]}"
     _CACHE[key] = dest
     return dest, None
+
+
+# Snapshot checkouts have no .git: path -> (commit, exists on GitHub).
+_SNAPSHOT_COMMITS: dict[str, tuple[str, bool]] = {}
+_GITHUB_REPO = re.compile(r"^https://github\.com/([\w.-]+)/([\w.-]+?)(?:\.git)?/?$")
+_TARBALL_MAX_BYTES = 200_000_000
+
+
+def _download_github_tarball(repo_url: str, commit: str | None,
+                             dest: Path) -> str | None:
+    """Fetch a GitHub repo snapshot (at commit, else default branch) without
+    git. Returns an error string, or None on success. The snapshot has no
+    .git, so commit checks report UNKNOWN rather than pass."""
+    import tarfile
+
+    import httpx
+
+    m = _GITHUB_REPO.match(repo_url)
+    if not m:
+        return "git is not installed on this host and only github.com repos can be fetched without it"
+    base = f"https://codeload.github.com/{m.group(1)}/{m.group(2)}/tar.gz/"
+    archive = dest.with_suffix(".tgz")
+    try:
+        with httpx.Client(timeout=120, follow_redirects=True) as client:
+            resp = client.send(client.build_request("GET", base + (commit or "HEAD")), stream=True)
+            if resp.status_code == 404 and commit:
+                # The cited commit does not exist: check the default branch
+                # so file/symbol claims still get checked, and record the
+                # commit as missing for repo_has_commit.
+                resp.close()
+                resp = client.send(client.build_request("GET", base + "HEAD"), stream=True)
+                _SNAPSHOT_COMMITS[str(dest)] = (commit, False)
+            elif commit:
+                _SNAPSHOT_COMMITS[str(dest)] = (commit, True)
+            try:
+                if resp.status_code == 404:
+                    return f"github has no repo {m.group(1)}/{m.group(2)}"
+                resp.raise_for_status()
+                size = 0
+                with archive.open("wb") as fh:
+                    for chunk in resp.iter_bytes():
+                        size += len(chunk)
+                        if size > _TARBALL_MAX_BYTES:
+                            return f"repo snapshot larger than {_TARBALL_MAX_BYTES} bytes"
+                        fh.write(chunk)
+            finally:
+                resp.close()
+        with tarfile.open(archive) as tar:
+            tar.extractall(dest.parent / (dest.name + ".x"), filter="data")
+        top = next((dest.parent / (dest.name + ".x")).iterdir())
+        top.rename(dest)
+        return None
+    except (httpx.HTTPError, tarfile.TarError, OSError, StopIteration) as exc:
+        return f"github snapshot download failed: {type(exc).__name__}: {exc}"[:300]
+    finally:
+        archive.unlink(missing_ok=True)
+        shutil.rmtree(dest.parent / (dest.name + ".x"), ignore_errors=True)
+
+
+_PROJECT_ROOT = Path(__file__).resolve().parents[2]
+_HISTORY_FILE = Path(__file__).resolve().parents[1] / "data" / "repo_commits.txt"
+
+
+def _shipped_history_has(checkout: Path, commit: str) -> bool | None:
+    """No git on this host (e.g. a Vercel Function). Trees inside this
+    project (the seeded demo repos) are checked against the commit list
+    shipped with the deploy (``git rev-list HEAD > backend/data/repo_commits.txt``).
+    Found -> True. Not found -> None (unknown, the list may predate the
+    commit), never False: absence from a snapshot is not proof."""
+    try:
+        checkout.resolve().relative_to(_PROJECT_ROOT)
+    except ValueError:
+        return None
+    sha = commit.strip().lower()
+    if len(sha) < 7 or not re.fullmatch(r"[0-9a-f]+", sha) or not _HISTORY_FILE.is_file():
+        return None
+    return True if any(line.startswith(sha) for line in _HISTORY_FILE.read_text().split()) else None
 
 
 def repo_has_commit(checkout: Path, commit: str) -> bool | None:
@@ -137,6 +225,11 @@ def repo_has_commit(checkout: Path, commit: str) -> bool | None:
     commit out). Return codes: 0 = commit exists, 1 = revision
     unknown, 128 = not a git repository at all.
     """
+    snap = _SNAPSHOT_COMMITS.get(str(checkout))
+    if snap is not None and snap[0] == commit:
+        return snap[1]
+    if shutil.which("git") is None:
+        return _shipped_history_has(checkout, commit)
     proc = _run(["git", "-C", str(checkout), "rev-parse", "--verify",
                  "--quiet", f"{commit}^{{commit}}"], timeout=30)
     if proc.returncode == 0:

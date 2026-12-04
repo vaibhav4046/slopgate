@@ -29,6 +29,7 @@ import os
 import re
 from pathlib import Path
 
+from .config import env
 from .models import ParsedReport
 
 _FILE_RE = re.compile(
@@ -468,7 +469,7 @@ def parse_report(text: str, repo_path: str | Path | None = None
         claimed_exception=claimed_exception,
         steps=steps, poc_code=poc_code, poc_language=poc_lang, raw_text=text,
     )
-    if os.environ.get("SLOPAGATE_LLM_PARSER") == "1":
+    if env("LLM_PARSER") == "1":
         _llm_fill(parsed)
     return parsed
 

@@ -28,15 +28,21 @@ Degradation (by design, not accident):
 """
 from __future__ import annotations
 
+import logging
 import os
 import time
+from collections import OrderedDict
 from pathlib import Path
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
+from fastapi.responses import JSONResponse
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
 from slopgate.cache import Cache
+from slopgate.config import env, public_mode
+from slopgate.guard import (GuardError, RateLimiter, check_repo_path,
+                            check_repo_url, fetch_html)
 from slopgate.dedup import DedupAgent, seed_adversarial_reports
 from slopgate.eval_report import build_eval_report
 from slopgate.judge import JudgeAgent
@@ -47,9 +53,38 @@ from slopgate.slop import (diagnose_html, load_labeled_corpus,
 app = FastAPI(title="SlopGate broker", version="0.1.0")
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"], allow_credentials=True,
-    allow_methods=["*"], allow_headers=["*"],
+    # No cookies or auth headers are used, so credentials stay off and
+    # any origin may read the (public) verdicts. SLOPGATE_ALLOWED_ORIGINS
+    # narrows it to a comma-separated list.
+    allow_origins=(env("ALLOWED_ORIGINS") or "*").split(","),
+    allow_credentials=False,
+    allow_methods=["GET", "POST"], allow_headers=["*"],
 )
+_log = logging.getLogger("slopgate.broker")
+# Costly endpoints (clone + sandboxed PoC run, URL fetch) per client IP
+# per hour, on a public host only.
+_limiter = RateLimiter(int(env("RATE_LIMIT_PER_HOUR") or 30))
+_STORE_MAX = 500
+
+
+@app.exception_handler(Exception)
+async def _unhandled(request: Request, exc: Exception):
+    # One JSON shape for unexpected failures; details go to the log only.
+    _log.exception("unhandled error on %s %s", request.method, request.url.path)
+    return JSONResponse(status_code=500, content={
+        "detail": "internal error; the request was not processed",
+        "error": type(exc).__name__})
+
+
+def _rate_limit(request: Request) -> None:
+    if not public_mode():
+        return
+    fwd = request.headers.get("x-forwarded-for", "")
+    ip = fwd.split(",")[0].strip() or (request.client.host if request.client else "?")
+    if not _limiter.allow(ip):
+        raise HTTPException(status_code=429, detail=(
+            f"rate limit: {_limiter.limit} verifications per hour per client "
+            "on this public demo; run SlopGate locally (MCP/plugin) for more"))
 
 _STARTED = time.monotonic()
 _cache = Cache()
@@ -67,23 +102,23 @@ _dedup = DedupAgent()
 # an empty store.
 _SEEDED_DEDUP_COUNT = seed_adversarial_reports(_dedup)
 _judge = JudgeAgent()
-_store: dict[str, dict] = {}  # id -> verdict dict (demo store)
+_store: OrderedDict[str, dict] = OrderedDict()  # id -> verdict, newest last, capped
 
 
 class ReportIn(BaseModel):
-    report_text: str = Field(min_length=1)
-    repo_url: str = Field(min_length=1)
-    commit: str | None = None
+    report_text: str = Field(min_length=1, max_length=50_000)
+    repo_url: str = Field(min_length=1, max_length=500)
+    commit: str | None = Field(default=None, max_length=80)
     # Optional local checkout to check against (e.g.
     # "demo-repos/py-buggy" for the seeded demo repos, which have no
     # public remote to clone). Relative paths resolve against the
     # SlopGate project root. When omitted, repo_url is cloned.
-    repo_path: str | None = None
+    repo_path: str | None = Field(default=None, max_length=300)
 
 
 class DiagnoseIn(BaseModel):
-    url: str | None = None
-    html: str | None = None
+    url: str | None = Field(default=None, max_length=2048)
+    html: str | None = Field(default=None, max_length=2_000_000)
 
 
 def _dependency_status() -> dict:
@@ -142,12 +177,23 @@ def health():
 
 
 @app.post("/api/v1/reports", status_code=201)
-def create_report(body: ReportIn):
+def create_report(body: ReportIn, request: Request):
+    if public_mode():
+        try:
+            if body.repo_path:
+                check_repo_path(body.repo_path)
+            else:
+                check_repo_url(body.repo_url)
+        except GuardError as exc:
+            raise HTTPException(status_code=400, detail=str(exc))
+    _rate_limit(request)
     verdict = run_pipeline(body.report_text, body.repo_url, body.commit,
                            dedup_agent=_dedup, judge=_judge, cache=_cache,
                            repo_path=body.repo_path)
     data = verdict.to_dict()
     _store[verdict.id] = data
+    while len(_store) > _STORE_MAX:
+        _store.popitem(last=False)
     return data
 
 
@@ -168,7 +214,7 @@ def get_report(report_id: str):
 
 
 @app.post("/api/v1/diagnose")
-def diagnose(body: DiagnoseIn):
+def diagnose(body: DiagnoseIn, request: Request):
     # html="" IS a supplied input (an empty page) — it reaches the
     # engine, which answers 0 "nothing to diagnose" (C6). Only a
     # wholly absent input is a 400. Previously `not body.html` treated
@@ -178,14 +224,15 @@ def diagnose(body: DiagnoseIn):
                             detail="supply url or html")
     target = body.url or ""
     html = body.html
+    cache_key = None
     if body.url:
         cache_key = _cache.diagnose_key(body.url)
         cached = _cache.get_json(cache_key)
         if cached:
             cached["cached"] = True
             return cached
+        _rate_limit(request)
         try:
-            import httpx
             kwargs: dict = {"trust_env": False}
             proxy = os.environ.get("HTTPS_PROXY") or os.environ.get("HTTP_PROXY")
             if proxy:
@@ -193,15 +240,13 @@ def diagnose(body: DiagnoseIn):
             cafile = os.environ.get("SSL_CERT_FILE")
             if cafile:
                 kwargs["verify"] = cafile
-            with httpx.Client(timeout=15, follow_redirects=True, **kwargs,
-                              headers={"User-Agent": "SlopGate-diagnose/0.1"}) as client:
-                resp = client.get(body.url)
-                resp.raise_for_status()
-                html = resp.text
-                target = str(resp.url)
+            html, target = fetch_html(body.url, public_only=public_mode(),
+                                      client_kwargs=kwargs)
+        except GuardError as exc:
+            raise HTTPException(status_code=400, detail=str(exc))
         except Exception as exc:
-            raise HTTPException(status_code=502,
-                                detail=f"could not fetch url: {exc}")
+            raise HTTPException(status_code=502, detail=(
+                f"could not fetch url ({type(exc).__name__})"))
     elif body.html:
         cache_key = _cache.diagnose_key("html:" + body.html[:2000])
         cached = _cache.get_json(cache_key)
@@ -211,10 +256,11 @@ def diagnose(body: DiagnoseIn):
     result = diagnose_html(html or "", url=target or None,
                            patterns=load_patterns())
     result["cached"] = False
-    try:
-        _cache.set_json(cache_key, result, ttl=_cache.TTL_DIAGNOSE)
-    except Exception:
-        pass
+    if cache_key:
+        try:
+            _cache.set_json(cache_key, result, ttl=_cache.TTL_DIAGNOSE)
+        except Exception:
+            _log.warning("diagnose cache write failed", exc_info=True)
     return result
 
 

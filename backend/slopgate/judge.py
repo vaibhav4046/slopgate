@@ -53,7 +53,10 @@ import base64
 import hashlib
 import json
 import os
+import threading
 from pathlib import Path
+
+from .config import env
 
 from .models import (
     ClaimStatus, DuplicateMatch, EvidenceReport, Receipt, ReproducerResult,
@@ -170,7 +173,7 @@ def _template_explanation(label: VerdictLabel, evidence, reproducer,
 def _llm_explanation(label: VerdictLabel, evidence, reproducer, duplicates,
                      report_text: str) -> str | None:
     """LLM prose only. Returns None on any failure; never affects verdict."""
-    if os.environ.get("SLOPAGATE_LLM_JUDGE") != "1":
+    if env("LLM_JUDGE") != "1":
         return None
     api_key = os.environ.get("OPENAI_API_KEY")
     if not api_key:
@@ -205,10 +208,12 @@ def _llm_explanation(label: VerdictLabel, evidence, reproducer, duplicates,
 class ReceiptLog:
     """Append-only, hash-chained log of receipts (JSONL)."""
 
+    lock = threading.Lock()
+
     def __init__(self, path: Path | None = None):
         default = Path(__file__).resolve().parent.parent / "data" / "receipts.jsonl"
         self.path = Path(path) if path else Path(
-            os.environ.get("SLOPAGATE_RECEIPT_LOG", str(default)))
+            env("RECEIPT_LOG") or str(default))
         self.path.parent.mkdir(parents=True, exist_ok=True)
 
     def prev_hash(self) -> str:
@@ -257,10 +262,10 @@ class JudgeAgent:
         )
         raw = seed
         if raw is None:
-            env = os.environ.get("SLOPAGATE_SIGNING_KEY")
-            if env:
+            key_b64 = env("SIGNING_KEY")
+            if key_b64:
                 try:
-                    raw = base64.b64decode(env)
+                    raw = base64.b64decode(key_b64)
                 except Exception:
                     raw = None
         if raw and len(raw) == 32:
@@ -339,6 +344,13 @@ class JudgeAgent:
             sort_keys=True)
         evidence_hash = hashlib.sha256(evidence_payload.encode()).hexdigest()
         report_hash = hashlib.sha256(verdict.report_text.encode()).hexdigest()
+        with self.receipt_log.lock:
+            return self._sign_locked(verdict, evidence_hash, report_hash)
+
+    def _sign_locked(self, verdict: Verdict, evidence_hash: str,
+                     report_hash: str) -> Receipt:
+        # Read prev + append must be atomic: concurrent requests would
+        # otherwise chain off the same prev hash and break verify_chain.
         prev = self.receipt_log.prev_hash()
         receipt = Receipt(
             report_id=verdict.id, report_hash=report_hash,

@@ -1,0 +1,10 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "api/index.py": {
+      "maxDuration": 120,
+      "includeFiles": "{backend/app.py,backend/slopgate/**,backend/data/**,backend/tests/adversarial_cases.json,backend/tests/adversarial_results.json,demo-repos/**}"
+    }
+  },
+  "rewrites": [{ "source": "/(.*)", "destination": "/api/index?__path=$1" }]
+}

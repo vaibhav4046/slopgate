@@ -58,7 +58,7 @@ const PIPELINE = [
   { icon: FileCode, name: "Parser", role: "Reads the report, extracts structured claims: files, functions, version, steps, severity, PoC.", kind: "LLM · contained", det: false },
   { icon: MagnifyingGlass, name: "Evidence", role: "Clones the repo at the pinned commit. Checks every claim with ripgrep + AST. This is the kill step — and it uses no LLM at all.", kind: "Deterministic", det: true },
   { icon: Flask, name: "Reproducer", role: "Runs the PoC in a sandbox: 20s timeout, no network, temp dir only. Records exit code and stdout.", kind: "Deterministic", det: true },
-  { icon: GitBranch, name: "Dedup", role: "pgvector embeddings over past reports. Flags near-duplicates and already-fixed issues.", kind: "Deterministic", det: true },
+  { icon: GitBranch, name: "Dedup", role: "Similarity over past reports: TF-IDF by default, pgvector when Postgres is configured. Flags near-duplicates and already-fixed issues.", kind: "Deterministic", det: true },
   { icon: Wrench, name: "Fixer", role: "Only if reproduced: drafts a minimal patch + regression test, runs the suite on the changed files.", kind: "LLM · contained", det: false },
   { icon: Scales, name: "Judge + Receipt", role: "Combines the evidence into a verdict with a decision table — then signs it. Ed25519 receipt, hash-chained log.", kind: "Deterministic", det: true },
 ];
@@ -160,7 +160,7 @@ export default function Home() {
                 key={p.stat}
                 href={p.href}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="group bg-paper p-6 transition-colors hover:bg-white"
               >
                 <p className="font-display text-[40px] font-semibold leading-none tracking-tight text-ink">
@@ -174,10 +174,10 @@ export default function Home() {
             ))}
           </div>
           <p className="mt-6 max-w-3xl text-[15px] leading-relaxed text-muted">
-            <a className="text-gate hover:underline" href="http://thehackernews.com/2026/10/google-pauses-oss-product-bug-bounty.html">Google paused new product-vulnerability submissions to its OSS Vulnerability Reward Program on 1 Oct 2026.</a>{" "}
-            <a className="text-gate hover:underline" href="https://daniel.haxx.se/blog/2026/06/15/curl-summer-of-bliss/">curl refused all vulnerability reports for July 2026</a>{" "}
+            <a className="text-gate hover:underline" target="_blank" rel="noopener noreferrer" href="http://thehackernews.com/2026/10/google-pauses-oss-product-bug-bounty.html">Google paused new product-vulnerability submissions to its OSS Vulnerability Reward Program on 1 Oct 2026.</a>{" "}
+            <a className="text-gate hover:underline" target="_blank" rel="noopener noreferrer" href="https://daniel.haxx.se/blog/2026/06/15/curl-summer-of-bliss/">curl refused all vulnerability reports for July 2026</a>{" "}
             and pushed a release back two weeks.{" "}
-            <a className="text-gate hover:underline" href="https://www-cs-faculty.stanford.edu/~knuth/moratorium.html">Donald Knuth stopped accepting new error reports for his books after 25 Nov 2026</a>,
+            <a className="text-gate hover:underline" target="_blank" rel="noopener noreferrer" href="https://www-cs-faculty.stanford.edu/~knuth/moratorium.html">Donald Knuth stopped accepting new error reports for his books after 25 Nov 2026</a>,
             writing that LLM-boosted submissions now arrive faster than he can read them and his available time is &ldquo;less than zero&rdquo;. The bottleneck
             is human validation — not finding.
           </p>
@@ -186,7 +186,7 @@ export default function Home() {
             picture above is history: on 20 Oct 2026 Stenberg wrote that &ldquo;since spring 2026
             the slop reports are practically gone&rdquo; and the reports arriving now are
             &ldquo;typically accurate and correct, even if much too wordy&rdquo; —{" "}
-            <a className="text-gate hover:underline" href="https://hackernoon.com/ai-is-finding-more-software-vulnerabilities-than-humans-can-verify">HackerNoon, 6 Nov 2026, quoting Stenberg</a>.
+            <a className="text-gate hover:underline" target="_blank" rel="noopener noreferrer" href="https://hackernoon.com/ai-is-finding-more-software-vulnerabilities-than-humans-can-verify">HackerNoon, 6 Nov 2026, quoting Stenberg</a>.
             So the problem SlopGate solves today is not &ldquo;AI wrote it, therefore slop&rdquo; —
             AI involvement is not a slop signal. It is that every AI-assisted report still has
             to be checked claim by claim before a human trusts it, and triage volume is still
@@ -206,7 +206,7 @@ export default function Home() {
           <div className="space-y-5 text-[17px] leading-relaxed text-ink-soft">
             <p>
               GitHub and Microsoft&rsquo;s{" "}
-              <a className="text-gate hover:underline" href="https://blog.github.com/open-source/maintainers/maintainers-dont-need-more-ai-bug-reports-they-need-fixes/"><strong className="text-ink">MDASH</strong></a>{" "}
+              <a className="text-gate hover:underline" target="_blank" rel="noopener noreferrer" href="https://blog.github.com/open-source/maintainers/maintainers-dont-need-more-ai-bug-reports-they-need-fixes/"><strong className="text-ink">MDASH</strong></a>{" "}
               pilot (Nov 2026) proved the need and proved nobody has productised it: an AI triage agent
               removed duplicates and checked validity, sending 99 private reports to 6 projects
               — but it took 7 Microsoft researchers spending about 2 days per project by hand.
@@ -258,9 +258,10 @@ export default function Home() {
           />
           <LiveDemo />
           <p className="mt-5 font-mono text-[12px] leading-relaxed text-muted">
-            Demo runs against the seeded repos (py-buggy / ts-buggy, one planted bug each) until
-            the live backend is connected — the page says which one it is using, at the top of
-            the pipeline panel. Nothing here is faked: a seeded verdict is labelled seeded.
+            Presets run on the live backend against the seeded repos (py-buggy / ts-buggy, one
+            planted bug each); PoCs execute in an isolated sandbox with no network. If the backend
+            is unreachable, the panel says so and the four presets fall back to a labelled
+            &ldquo;scripted walkthrough&rdquo; — never a fake live verdict.
           </p>
         </div>
       </section>
@@ -339,11 +340,11 @@ export default function Home() {
             <div className="flex flex-col items-stretch gap-3 font-mono text-[12.5px] lg:flex-row lg:items-center">
               <span className="rounded-lg border border-paper/25 px-4 py-3 text-center">Next.js dashboard<br /><span className="text-paper/50">Vercel</span></span>
               <span className="text-center text-paper/40">── REST ──▶</span>
-              <span className="rounded-lg border border-gate/70 bg-gate/10 px-4 py-3 text-center">FastAPI broker<br /><span className="text-paper/50">job queue · orchestration</span></span>
+              <span className="rounded-lg border border-gate/70 bg-gate/10 px-4 py-3 text-center">FastAPI broker<br /><span className="text-paper/50">orchestration · rate limits · guards</span></span>
               <span className="text-center text-paper/40">──▶</span>
               <span className="rounded-lg border border-emerald-500/50 bg-emerald-500/10 px-4 py-3 text-center">Evidence · Reproducer · Dedup<br /><span className="text-emerald-300/80">deterministic core — no LLM</span></span>
               <span className="text-center text-paper/40">──▶</span>
-              <span className="rounded-lg border border-paper/25 px-4 py-3 text-center">Postgres + pgvector<br /><span className="text-paper/50">reports · evidence · receipts</span></span>
+              <span className="rounded-lg border border-paper/25 px-4 py-3 text-center">Vercel Sandbox<br /><span className="text-paper/50">PoC runs · isolated · no network</span></span>
             </div>
             <div className="rule-dark mt-6 flex flex-wrap gap-x-8 gap-y-2 pt-5 font-mono text-[11.5px] text-paper/55">
               <span>Parser / Fixer — LLM, contained</span>
@@ -394,7 +395,7 @@ export default function Home() {
           index="07"
           eyebrow="Second face"
           title="SlopGate also diagnoses slop — marker by marker."
-          intro="Paste a URL or HTML and get a diagnosis: each slop marker found, the evidence, why it reads as slop, and how to fix it at the root. Built on a real pattern corpus mined from saved posts — 95 examples analysed, 20 recurring patterns distilled, each verified across independent examples. Quality over quantity: slop is highly repetitive, so the shared pattern is the signal."
+          intro="Paste a URL or HTML and get a diagnosis: each slop marker found, the evidence, why it reads as slop, and how to fix it at the root. Built on a real pattern corpus: 146 examples analysed across two same-day samples (117 + 29), 32 recurring patterns distilled. 30 of the 32 were seen in at least 2 independent examples within their own sample; the other 2 were seen once and are kept on named-source corroboration, and say so. Quality over quantity: slop is highly repetitive, so the shared pattern is the signal."
         />
         <div className="flex flex-wrap items-center gap-4">
           <Link
@@ -404,7 +405,7 @@ export default function Home() {
             Diagnose a site <ArrowRight className="h-4 w-4" />
           </Link>
           <p className="font-mono text-[12px] text-muted">
-            Corpus: docs/slop-markers-mined.md — marker, source, recurrence, human alternative.
+            Corpus: docs/slop-markers-mined.md and docs/CORPUS-EXPANSION-2026-12-02.md — marker, source, recurrence, human alternative.
           </p>
         </div>
       </section>
@@ -416,7 +417,7 @@ export default function Home() {
             index="08"
             eyebrow="Honest numbers"
             title="The eval, per class — not a single number."
-            intro="Judging is asynchronous (8–12 Dec, artefacts only, no live pitch) and no judges are named yet — Devpost says the panel will be finalized soon. So this page and the video have to prove everything alone. These are the numbers a judge can check."
+            intro="Per-class results from the adversarial suite, with every miss named. These are numbers you can check by re-running the suite."
           />
           <EvalSection />
         </div>
@@ -459,7 +460,6 @@ export default function Home() {
           </div>
           <p className="mx-auto mt-8 max-w-xl text-[13.5px] leading-relaxed text-muted">
             Built solo during the 1–7 Dec 2026 sprint for the Zyrelyx Global AI Hackathon.
-            Submission due Sun 6 Dec evening; hard deadline Mon 7 Dec 05:00 GMT.
           </p>
         </div>
       </section>
