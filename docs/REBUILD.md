@@ -58,7 +58,7 @@ The rebuild takes a slop page and returns a cleaner page built only from what th
 - Median diagnose slop score (real sites): 15 → 3. Fictional pages: 22 → 3.
 - No page scored worse after the rebuild, and no page went from PASS to FAIL.
 - **The 12 fictional pages are all slop, so nothing concrete survives.** Each rebuild is the brand, an empty page and a `needs_human` list ("write what it does, for whom, in one sentence"). The gate fails each with `page-crash`, the rule for fewer than 40 visible characters. That is the correct answer: there is nothing true to publish yet. An earlier run showed 12 of 12 passing; that was a bug (see below), not a better result.
-- The one real failure is `page-crash` on openclawdir.com. In the previous run the rebuilt page had 1,743 visible characters and passed 3 of 3 times when gated on its own; it failed only with 4 browsers in parallel. It failed again in this run and was not re-checked alone.
+- The one real failure is openclawdir.com, and it is the correct answer. Re-checked alone three times: the site answers the headless browser with an error page (`http-error`, fewer than 40 visible characters; plain `curl` gets a 200), so the "before" page is already empty and the rebuild has nothing to keep. It returns the brand and a `needs_human` list, and the gate fails it with `page-crash`.
 - 43 of 108 real rebuilds and all 12 fictional ones list `needs_human` items, mostly "no product screenshot on the page". The rebuild says so instead of faking one.
 
 ### Bugs found and fixed before this run

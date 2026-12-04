@@ -47,7 +47,7 @@ Two dated findings that shape every corpus claim:
 | Injection case | **1/1** (HALLUCINATED) | same artefact, `inject-py-fake-function` | same command |
 | Real-repo curl cases | **2/2** (`real-curl-hallucinated` → HALLUCINATED, `real-curl-advisory` → UNCONFIRMED, pinned tag `curl-8_4_0`) | same artefact | same command (needs the env flag; without it the two cases are recorded SKIPPED — see the trap below) |
 | **Total** | **15/15** | same artefact | same command |
-| Backend suite | **364 passed, 6 skipped, 0 failed** | isolated env with pinned deps, 4 Dec 2026, in two runs: the full suite without the network flag gave 362 passed / 8 skipped (4m54s); the 2 network-gated tests in `test_no_git_snapshot.py` then passed with `SLOPGATE_RUN_REAL_REPO=1`. The 6 remaining skips need bwrap (4), Redis (1) or a test database (1) | from `backend/`: `SLOPGATE_RUN_REAL_REPO=1 uv run --no-project --python 3.12 --with-requirements requirements.txt --with vercel==0.13.4 --with playwright python -m pytest -q`. The run that produced this count set `SLOPAGATE_RUN_REAL_REPO=1` (legacy spelling, still accepted), so the curl cases ran |
+| Backend suite | **365 passed, 6 skipped, 0 failed** | isolated env with pinned deps, 4 Dec 2026, in two runs: the full suite without the network flag gave 363 passed / 8 skipped; the 2 network-gated tests in `test_no_git_snapshot.py` then passed with `SLOPGATE_RUN_REAL_REPO=1`. The 6 remaining skips need bwrap (4), Redis (1) or a test database (1) | from `backend/`: `SLOPGATE_RUN_REAL_REPO=1 uv run --no-project --python 3.12 --with-requirements requirements.txt --with vercel==0.13.4 --with playwright python -m pytest -q`. The run that produced this count set `SLOPAGATE_RUN_REAL_REPO=1` (legacy spelling, still accepted), so the curl cases ran |
 | Judge novel probes T1–T12 + extra | **13/13 match expectation** | `docs/judge-probes-2026-12-02.json`, 2 Dec 2026 | `backend/.venv/bin/python scripts/judge-probes.py` |
 | Failure taxonomy | F1–F10 | `docs/EVAL.md` + `backend/slopgate/eval_report.py` | — |
 | Language scope | Python + TypeScript reproduction; C/C++ evidence checks only | `docs/EVAL.md`, README | — |
@@ -241,7 +241,7 @@ invented to replace what was removed.
 | 146 examples / 32 patterns | §1 above; `backend/data/slop-patterns*.json` |
 | 47 labeled (31 slop / 16 real) | §1; `backend/data/slop-corpus-labeled.json` |
 | 15/15 eval | §2; `backend/tests/adversarial_results.json` |
-| 364 passed / 6 skipped / 0 failed | §2; isolated-env command in §2 |
+| 365 passed / 6 skipped / 0 failed | §2; isolated-env command in §2 |
 | 13/13 judge probes | §2; `docs/judge-probes-2026-12-02.json` |
 | 13/13 benchmark, 0.287s median | §3; `docs/benchmark-results.json` |
 | 23/23 audit fixture pages | §3; `benchmarks/REPORT.md` §2 |

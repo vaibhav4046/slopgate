@@ -138,6 +138,12 @@ def run_pipeline(report_text: str, repo_url: str, commit: str | None = None,
             except Exception:
                 pass
 
+    if repo_path and evidence is not None:
+        # Show the label the caller gave, never the server's folder path.
+        evidence.repo_url = repo_url
+        if evidence.error:
+            evidence.error = evidence.error.replace(str(repo_ref), repo_url)
+
     disproved = bool(evidence.missing) if evidence else False
 
     # --- TERMINAL HALLUCINATED ----------------------------------------

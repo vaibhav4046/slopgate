@@ -181,8 +181,9 @@ def _causal_link(frames: list[tuple[str, str]],
     code — a bare ``1 / 0`` never links to a report about ``divide``.
     """
     for path, func in frames:
-        if any(_path_matches(path, f) for f in cited_files):
-            return True, f"traceback reaches cited file {path}"
+        hit = next((f for f in cited_files if _path_matches(path, f)), None)
+        if hit:  # name the cited file, not the server's temp path
+            return True, f"traceback reaches cited file {hit}"
         if func and func in cited_functions:
             return True, f"traceback reaches cited function {func}"
     if claimed_exception:

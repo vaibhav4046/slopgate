@@ -268,7 +268,7 @@ All core code, prompts and creative work were developed during the 1–7 Dec 202
 ## Status
 Deployed: site at https://slopgate-ten.vercel.app, broker at
 https://slopgate-api.vercel.app. Backend suite in an isolated env with
-pinned deps: **364 passed, 6 skipped, 0 failed** (4 Dec 2026; the 6 skips need bwrap, Redis or a test database). Adversarial
+pinned deps: **365 passed, 6 skipped, 0 failed** (4 Dec 2026; the 6 skips need bwrap, Redis or a test database). Adversarial
 suite 15/15; verifier benchmark 13/13; behaviour audit 23/23 synthetic
 fixture pages. Against the hosted broker on 4 Dec 2026: the hallucinated
 preset returned HALLUCINATED, the real-bug presets (Python and TypeScript)

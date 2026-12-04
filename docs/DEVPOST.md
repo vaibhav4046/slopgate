@@ -73,7 +73,7 @@ add.
 - Adversarial suite: **15/15** (12 seeded + 1 injection + 2 real-repo
   curl cases at pinned tag `curl-8_4_0`),
   `backend/tests/adversarial_results.json`.
-- Backend suite in an isolated env with pinned deps: **364 passed,
+- Backend suite in an isolated env with pinned deps: **365 passed,
   6 skipped, 0 failed** (4 Dec 2026).
 - Verifier benchmark: **13/13**, per-label precision/recall/F1 all
   1.000; verdict latency median 0.287 s, p95 8.856 s on a Windows laptop

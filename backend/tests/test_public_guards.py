@@ -194,3 +194,25 @@ def test_same_report_against_another_checkout_is_not_served_from_cache():
     a = run_pipeline(text, "github.com/x/y", None, cache=cache, repo_path="demo-repos/py-buggy")
     b = run_pipeline(text, "github.com/x/y", None, cache=cache, repo_path="demo-repos/ts-buggy")
     assert a.label != b.label
+
+
+def test_demo_repo_label_must_match_and_output_has_no_server_paths(monkeypatch):
+    import json
+    from slopgate.guard import PROJECT_ROOT
+
+    monkeypatch.setenv("SLOPGATE_PUBLIC", "1")
+    text = ("The `divide()` function in `py_buggy/calc.py` crashes on zero.\n\n"
+            "```python\nfrom py_buggy.calc import divide\ndivide(1, 0)\n```\n")
+    bad = client.post("/api/v1/reports", json={"report_text": text, "repo_path": "demo-repos/py-buggy",
+                                               "repo_url": "https://github.com/torvalds/linux"})
+    assert bad.status_code == 400 and "py-buggy" in bad.json()["detail"]
+    ok = client.post("/api/v1/reports", json={"report_text": text, "repo_path": "demo-repos/py-buggy",
+                                              "repo_url": "github.com/slopgate-demo/py-buggy"})
+    assert ok.status_code == 201
+    from app import _scrub
+    win = r'File "C:\Users\x\AppData\Local\Temp\slopgate-poc-ab12\repo\py_buggy\calc.py", line 20'
+    assert _scrub({"e": [win]}) == {"e": [r'File "py_buggy\calc.py", line 20']}
+    assert _scrub("at /tmp/slopgate-fix-9z/repo/a.py") == "at a.py"
+    out = json.dumps(ok.json())
+    assert str(PROJECT_ROOT).replace("\\", "\\\\") not in out and "slopgate-poc-" not in out
+    assert ok.json()["evidence"]["repo_url"] == "github.com/slopgate-demo/py-buggy"

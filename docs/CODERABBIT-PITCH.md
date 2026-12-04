@@ -35,7 +35,7 @@ push commands in the final report).
 | Eval (seeded + injection + real-repo curl) | **15/15** |
 | Benchmark accuracy (13 cases) | **1.000**, per-label precision/recall/F1 all 1.000 |
 | Verdict latency (4 Dec, Windows laptop) | median **0.287s**, p95 **8.856s** |
-| Backend suite (4 Dec, isolated env) | **364 passed, 6 skipped, 0 failed** |
+| Backend suite (4 Dec, isolated env) | **365 passed, 6 skipped, 0 failed** |
 | Judge novel probes re-run (T1–T12 + extra) | **13/13** |
 | Diagnose probes (D1–D6) | 34/100 slop fixture, 0/100 clean, 32 signatures |
 | MCP server | **13 tools**, also a Claude Code plugin |

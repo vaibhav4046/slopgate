@@ -45,7 +45,7 @@ from pydantic import BaseModel, Field
 
 from slopgate.cache import Cache
 from slopgate.config import env, public_mode
-from slopgate.guard import (GuardError, RateLimiter, check_repo_path,
+from slopgate.guard import (PROJECT_ROOT, GuardError, RateLimiter, check_repo_path,
                             check_repo_url, fetch_html)
 from slopgate.dedup import DedupAgent, seed_adversarial_reports
 from slopgate.parser import _extract_poc
@@ -227,12 +227,33 @@ def _sync_dedup() -> None:
             _synced_ids.add(cid)
 
 
+# Temp work folders and the install folder, in either slash style: not for callers to see.
+_SERVER_PATH = re.compile(r"(?:[A-Za-z]:)?[\\/][^\s\"'<>|]*?slopgate-(?:poc|fix)-\w+(?:[\\/]repo)?[\\/]?")
+
+
+def _scrub(obj):
+    if isinstance(obj, dict):
+        return {k: _scrub(v) for k, v in obj.items()}
+    if isinstance(obj, list):
+        return [_scrub(v) for v in obj]
+    if isinstance(obj, str):
+        out = _SERVER_PATH.sub("", obj)
+        for root in (str(PROJECT_ROOT), PROJECT_ROOT.as_posix()):
+            out = out.replace(root + os.sep, "").replace(root + "/", "").replace(root, "")
+        return out
+    return obj
+
+
 @app.post("/api/v1/reports", status_code=201)
 def create_report(body: ReportIn, request: Request):
     if public_mode():
         try:
             if body.repo_path:
                 check_repo_path(body.repo_path)
+                # The label must name the same demo repo, or the queue could show any repo name.
+                name = body.repo_path.replace("\\", "/").rstrip("/").rsplit("/", 1)[-1]
+                if body.repo_url.rstrip("/").rsplit("/", 1)[-1] != name:
+                    raise GuardError(f"repo_url must end with /{name} to match repo_path on this public host")
             else:
                 check_repo_url(body.repo_url)
         except GuardError as exc:
@@ -243,7 +264,7 @@ def create_report(body: ReportIn, request: Request):
                            dedup_agent=_dedup, judge=_judge, cache=_cache,
                            report_id=_content_id(body.report_text, body.repo_url, body.commit),
                            repo_path=body.repo_path)
-    data = verdict.to_dict()
+    data = _scrub(verdict.to_dict())
     _store.put(data)
     return data
 

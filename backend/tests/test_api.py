@@ -103,7 +103,8 @@ Severity: high
     body = r.json()
     assert body["verdict"] == "CONFIRMED"
     assert body["repo_url"] == "github.com/slopgate-demo/ts-buggy"
-    assert Path(body["evidence"]["repo_url"]).as_posix().endswith("demo-repos/ts-buggy")
+    # the label, never the server's folder path
+    assert body["evidence"]["repo_url"] == "github.com/slopgate-demo/ts-buggy"
     assert body["severity"] == "High"
     # The Python-only fixer drafts no patch for TypeScript.
     assert body["fix"]["patch"] is None
