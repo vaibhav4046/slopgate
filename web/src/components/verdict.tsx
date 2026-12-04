@@ -24,7 +24,7 @@ export const VERDICT_META: Record<
     color: "text-verdict-hallucinated",
     bg: "bg-verdict-hallucinated/10",
     border: "border-verdict-hallucinated",
-    blurb: "Deterministically disproved â€” cited code or commit does not exist.",
+    blurb: "Deterministically disproved — cited code or commit does not exist.",
   },
   DUPLICATE: {
     label: "Duplicate",
@@ -56,7 +56,7 @@ export function VerdictBadge({ verdict, size = "md" }: { verdict: Verdict; size?
   );
 }
 
-/** Rubber-stamp verdict â€” the visual centrepiece of the demo. */
+/** Rubber-stamp verdict — the visual centrepiece of the demo. */
 export function VerdictStamp({ verdict, className = "" }: { verdict: Verdict; className?: string }) {
   const m = VERDICT_META[verdict];
   return (
@@ -89,7 +89,7 @@ export function EvidenceChecklist({ checks, compact = false }: { checks: ClaimCh
             )}
             <span className="min-w-0 [overflow-wrap:anywhere]">
               <span className="font-medium">{c.label}</span>
-              <span className="text-paper/70"> â€” {c.detail}</span>
+              <span className="text-paper/70"> — {c.detail}</span>
             </span>
           </li>
         ))}
