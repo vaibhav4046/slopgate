@@ -23,6 +23,7 @@ import re
 import shutil
 import subprocess
 import tempfile
+import threading
 import time
 from pathlib import Path
 
@@ -91,10 +92,21 @@ def _run(cmd: list[str], cwd: Path | None = None, timeout: int = 60) -> subproce
     )
 
 
+_KEY_LOCKS: dict[str, threading.Lock] = {}
+_KEY_LOCKS_GUARD = threading.Lock()
+
+
+def _key_lock(key: str) -> threading.Lock:
+    with _KEY_LOCKS_GUARD:
+        return _KEY_LOCKS.setdefault(key, threading.Lock())
+
+
 def acquire_repo(repo_url: str, commit: str | None) -> tuple[Path, str | None]:
     """Return (checkout_path, error). Local paths are used in place;
     remote URLs are cloned into a temp cache dir and checked out at commit.
-    Results are cached per (url, commit) for the life of the process."""
+    Results are cached per (url, commit) for the life of the process.
+    Concurrent requests for the same (url, commit) share one clone: the
+    second waits instead of deleting the first one's half-made checkout."""
     key = _cache_key(repo_url, commit)
     if key in _CACHE and _CACHE[key].exists():
         return _CACHE[key], None
@@ -104,16 +116,24 @@ def acquire_repo(repo_url: str, commit: str | None) -> tuple[Path, str | None]:
         _CACHE[key] = local
         return local, None
 
+    with _key_lock(key):
+        if key in _CACHE and _CACHE[key].exists():
+            return _CACHE[key], None
+        dest, error = _fetch_remote(repo_url, commit)
+        if error is None:
+            _CACHE[key] = dest
+        return dest, error
+
+
+def _fetch_remote(repo_url: str, commit: str | None) -> tuple[Path, str | None]:
+    key = _cache_key(repo_url, commit)
     _CACHE_ROOT.mkdir(parents=True, exist_ok=True)
     dest = _CACHE_ROOT / key
     if dest.exists():
         shutil.rmtree(dest)
     if shutil.which("git") is None:
         # Serverless hosts (e.g. a Vercel Function) ship no git binary.
-        error = _download_github_tarball(repo_url, commit, dest)
-        if error is None:
-            _CACHE[key] = dest
-        return dest, error
+        return dest, _download_github_tarball(repo_url, commit, dest)
     try:
         proc = _run(["git", "clone", "--quiet", repo_url, str(dest)], timeout=120)
     except (subprocess.SubprocessError, OSError) as exc:
@@ -130,7 +150,6 @@ def acquire_repo(repo_url: str, commit: str | None) -> tuple[Path, str | None]:
             # instead would be silently wrong. (A commit that does not exist
             # at all is not an error: the commit claim is then MISSING.)
             return dest, f"git checkout {commit} failed: {proc.stderr.strip()[:300]}"
-    _CACHE[key] = dest
     return dest, None
 
 

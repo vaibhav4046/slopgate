@@ -1136,8 +1136,14 @@ def list_verdicts(limit: int = 20, verdict: str = "") -> str:
 def _gate_thread(fn, *a, _timeout: int = 120, **kw):
     from concurrent.futures import ThreadPoolExecutor
 
-    with ThreadPoolExecutor(max_workers=1) as ex:
+    # Not a `with` block: its exit waits for the worker, which would make
+    # the timeout a no-op. ponytail: a timed-out worker keeps running in the
+    # background until it finishes; use a subprocess if it must be killed.
+    ex = ThreadPoolExecutor(max_workers=1)
+    try:
         return ex.submit(fn, *a, **kw).result(timeout=_timeout)
+    finally:
+        ex.shutdown(wait=False, cancel_futures=True)
 
 
 def _gate_err(tool: str, exc: Exception) -> str:

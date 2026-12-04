@@ -102,3 +102,33 @@ def test_no_git_host_verifies_seeded_commit_from_shipped_history(monkeypatch):
     assert evidence.repo_has_commit(demo, shipped[-1]) is True
     assert evidence.repo_has_commit(demo, "deadbeef" * 5) is None
     assert evidence.repo_has_commit(Path("/tmp"), shipped[-1]) is None
+
+
+def test_concurrent_acquire_of_same_repo_clones_once(monkeypatch, tmp_path):
+    """Two requests for the same repo used to rmtree each other's clone."""
+    import threading
+    import time
+
+    from slopgate import evidence
+
+    calls = []
+
+    def fake_fetch(repo_url, commit):
+        calls.append(commit)
+        dest = tmp_path / "clone"
+        time.sleep(0.2)  # widen the race window
+        dest.mkdir()
+        return dest, None
+
+    monkeypatch.setattr(evidence, "_fetch_remote", fake_fetch)
+    evidence._CACHE.clear()
+    results = []
+    threads = [threading.Thread(target=lambda: results.append(
+        evidence.acquire_repo("https://github.com/example/repo", "abc1234")))
+        for _ in range(8)]
+    for t in threads:
+        t.start()
+    for t in threads:
+        t.join()
+    assert len(calls) == 1
+    assert len({str(p) for p, _ in results}) == 1 and all(e is None for _, e in results)
