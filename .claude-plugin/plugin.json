@@ -1,0 +1,22 @@
+{
+  "name": "slopgate",
+  "description": "Checks AI-built work against reality. Verifies AI-written bug reports against the real code with a fixed decision table, and audits web products by doing what the page promises: reload, send, click, scroll at 375/768/1440 px. Every finding comes with proof.",
+  "version": "0.3.0",
+  "author": { "name": "Vaibhav Lalwani", "url": "https://github.com/vaibhav4046" },
+  "repository": "https://github.com/vaibhav4046/slopgate",
+  "license": "MIT",
+  "keywords": ["verification", "bug-reports", "ai-slop", "audit", "playwright", "mcp", "pull-request"],
+  "skills": "./claude-code/skills/",
+  "mcpServers": {
+    "slopgate": {
+      "command": "uv",
+      "args": [
+        "run", "--quiet",
+        "--with-requirements", "${CLAUDE_PLUGIN_ROOT}/mcp-server/requirements.txt",
+        "--with-requirements", "${CLAUDE_PLUGIN_ROOT}/backend/requirements.txt",
+        "--with", "playwright",
+        "python", "${CLAUDE_PLUGIN_ROOT}/mcp-server/server.py"
+      ]
+    }
+  }
+}

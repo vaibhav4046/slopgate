@@ -4,6 +4,25 @@
 
 SlopGate is an autonomous verifier that proves or kills AI-generated vulnerability and bug reports against the actual code — before a human wastes their time on a fake. Built for the Zyrelyx Global AI Hackathon, 1–7 Dec 2026.
 
+## Install (Claude Code)
+
+```
+/plugin marketplace add vaibhav4046/slopgate
+/plugin install slopgate@slopgate
+```
+
+Needs [uv](https://docs.astral.sh/uv/) on PATH; the MCP server's Python packages install on first start. You get 13 MCP tools, 2 skills, and 3 commands:
+
+| Command | What it does |
+|---|---|
+| `/slopgate:audit <url>` | Does the product do what its pages say? Reloads, sends, clicks, scrolls at 375/768/1440 px. `--read-only` for sites you do not own. |
+| `/slopgate:verify <report>` | Is this AI-written bug report real? Checks it against the code; a fixed decision table sets the verdict. |
+| `/slopgate:gate <url\|folder>` | Ship gate: broken links, script errors, sideways scroll, missing basics, unbacked numbers. |
+
+**Measured, not claimed** (`benchmarks/REPORT.md`, 4 Dec 2026, synthetic labelled pages): audit 21/21 pages judged exactly, verifier 13/13 verdicts correct, 253 rules from 10 credited libraries, 0 verdicts set by a language model.
+
+**When not to use it:** taste reviews (style notes never block), load testing, or security testing of systems you are not authorised to test. Read-only mode exists so you never write to someone else's site.
+
 ## The problem
 In early 2026, open-source maintainers drowned in plausible-looking vulnerability reports written by AI. curl's confirmed rate fell below 5% in 2025 — fewer than one report in twenty was real — and it ended its HackerOne bounty on 31 Jan 2026, then refused all vulnerability reports for July 2026 ([Stenberg, 26 Jan 2026](https://daniel.haxx.se/blog/2026/01/26/the-end-of-the-curl-bug-bounty/) and [15 Jun 2026](https://daniel.haxx.se/blog/2026/06/15/curl-summer-of-bliss/)). Google stopped accepting product vulnerability reports to its open-source bounty programme on 1 Oct 2026, citing "a significant rise in automated submissions, the vast majority of which are not valid" ([Google VRP, 1 Oct 2026, via The Hacker News](http://thehackernews.com/2026/10/google-pauses-oss-product-bug-bounty.html)). Bugcrowd's triage queue saw a 388% median rise in volume ([Bugcrowd, 8 Oct 2026](https://www.bugcrowd.com/blog/evolving-our-submission-accuracy-and-throttling-controls-to-protect-triage-speed/)). Anthropic's models found 29,439 candidate vulnerabilities between Nov 2025 and Oct 2026; 6,123 were reviewed and only 516 patched upstream ([Anthropic CVD dashboard, 2 Oct 2026, via VentureBeat](https://venturebeat.com/security/anthropics-cyber-mission-starts-with-6-157-findings-reported-to-maintainers-and-516-patched)). A fake report takes ~30 seconds to generate and ~30 minutes to disprove — Foundra's rule of thumb ([17 Jul 2026](https://www.foundra.ai/key-reads/ai-slop-startup-inbox-triage-2026-founder-playbook)), an illustration, not a measurement.
 
@@ -206,3 +225,7 @@ Demo video and screenshots are in `video/` and `screenshots/`. What still needs 
 as public `slopgate` (his gh login), deploy the frontend to Vercel and the
 broker to a host (his Vercel/host auth — see `docs/DEPLOY.md`), then submit
 to Devpost before Mon 7 Dec 2026 05:00 GMT.
+
+## License
+
+MIT. See [LICENSE](LICENSE).

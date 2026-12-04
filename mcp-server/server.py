@@ -1133,16 +1133,46 @@ def list_verdicts(limit: int = 20, verdict: str = "") -> str:
 # backend/slopgate/gate/. Browser work runs in its own thread because the
 # Playwright sync API refuses to start inside a running asyncio loop.
 # ---------------------------------------------------------------------------
-def _gate_thread(fn, *a, **kw):
+def _gate_thread(fn, *a, _timeout: int = 120, **kw):
     from concurrent.futures import ThreadPoolExecutor
 
     with ThreadPoolExecutor(max_workers=1) as ex:
-        return ex.submit(fn, *a, **kw).result(timeout=120)
+        return ex.submit(fn, *a, **kw).result(timeout=_timeout)
 
 
 def _gate_err(tool: str, exc: Exception) -> str:
     log.exception("%s failed", tool)
     return json.dumps({"status": "error", "tool": tool, "detail": f"{type(exc).__name__}: {exc}"}, indent=2)
+
+
+@server.tool()
+def audit_site(urls: str, repo: str = "", read_only: bool = False, screenshots_dir: str = "") -> str:
+    """Claim-vs-reality audit: does the product do what its own pages say?
+
+    Reads every promise on the page, then tries it in a real browser: types a
+    note and reloads (persistence), clicks buttons and watches the network
+    (a "sent"/"saved" with no request), diffs log-like lines across loads and
+    searches the shipped JS (hard-coded "live" evidence), scrolls sideways at
+    375/768/1440 px, counts duplicate requests, and checks numbers in the copy
+    against the repo. urls: one or more http(s) URLs, comma or newline
+    separated. repo: optional local folder for the numbers and bundle checks.
+    read_only=True for sites you do not own: loads pages only, never types,
+    clicks or submits. Returns verdict, findings with proof, and what was not
+    checked.
+    """
+    targets = [u.strip() for u in urls.replace("\n", ",").split(",") if u.strip()]
+    if not targets or any(not u.lower().startswith(("http://", "https://")) for u in targets):
+        return json.dumps({"status": "error", "tool": "audit_site", "detail": "Pass one or more http(s) URLs."}, indent=2)
+    if repo and not Path(repo).is_dir():
+        return json.dumps({"status": "error", "tool": "audit_site", "detail": f"Not a folder: {repo}"}, indent=2)
+    try:
+        from slopgate.audit.run import audit_site as _audit
+
+        rep = _gate_thread(_audit, targets, shots_dir=screenshots_dir or None, repo=repo or None,
+                           read_only=read_only, _timeout=600)
+    except Exception as exc:
+        return _gate_err("audit_site", exc)
+    return _ok("audit_site", report=rep)
 
 
 @server.tool()
