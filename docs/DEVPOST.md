@@ -122,20 +122,19 @@ reported as human work, never pretended fixed.
 - Corpus v3 with Scrapling (designated scraper) and the gated
   saved-post items recovered (the "30 vibe-code clichés" list,
   Apple Look/Motion skills — needs the author's own account).
-- Live deployment (Vercel dashboard + broker host) and the GitHub
-  public repo.
+- Broker on a public host, so the live site runs real verdicts
+  instead of labelled seeded data.
 
 ## Built with
 
 Python, FastAPI, TypeScript, Next.js, FastMCP, PostgreSQL + pgvector,
 Redis, Docker, Kubernetes, Ed25519, bwrap.
 
-## Links (fill in at submission time — none of these exist yet)
+## Links
 
-- GitHub repo: public `slopgate` — **to be pushed with Vaibhav's gh
-  login; do not paste a URL until it exists.**
-- Live demo / Vercel deploy: **to be deployed with Vaibhav's Vercel
-  auth; do not paste a URL until it exists.**
+- GitHub repo: https://github.com/vaibhav4046/slopgate
+- Live site: https://slopgate-ten.vercel.app (frontend; broker not yet
+  hosted, so the dashboard shows labelled seeded demo data)
 - Demo video: `video/slopgate-demo.mp4` in the repo (re-recorded
   against the real seeded repos, under 3 minutes).
 - Screenshots: `screenshots/` in the repo (real captures of the

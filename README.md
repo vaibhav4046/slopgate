@@ -2,6 +2,8 @@
 
 **AI writes the bug reports now. Somebody has to check them. This is the checker.**
 
+**Live:** https://slopgate-ten.vercel.app
+
 SlopGate is an autonomous verifier that proves or kills AI-generated vulnerability and bug reports against the actual code — before a human wastes their time on a fake. Built for the Zyrelyx Global AI Hackathon, 1–7 Dec 2026.
 
 ## Install (Claude Code)
@@ -65,7 +67,7 @@ In CI: the GitHub Action (`action.yml`, `audit: "true"`) runs it on every PR, po
 Five more MCP tools (details and limits in `docs/GATE.md`): `design_brief` (real facts in, three divergent directions out), `gate_page` (real-browser PASS/FAIL at 3 widths: dead links, errors, template fingerprints, facts ledger), `gate_flow` (scripted login/checkout in a browser: failed steps, dead clicks), `gate_repo` (README claims vs code, judge Q&A from evidence), `list_rules` (253 rules from 10 credited libraries; the gate measures 23 in a browser, the rest guide generation). Skill: `claude-code/skills/slopgate-gate/SKILL.md`. Measured, not promised: `docs/GATE-EVAL.json`, `backend/data/slop-calibration.json`.
 
 ## Architecture
-Next.js dashboard (Vercel) → FastAPI broker (host TBD — see `docs/DEPLOY.md`; not yet deployed) → Parser / Evidence (deterministic) / Reproducer (sandboxed) / Dedup (pgvector) / Fixer / Judge+Receipt (Ed25519). Postgres + pgvector. Full details in `docs/ARCHITECTURE.md`.
+Next.js dashboard ([Vercel, live](https://slopgate-ten.vercel.app)) → FastAPI broker (host TBD — see `docs/DEPLOY.md`; not yet deployed) → Parser / Evidence (deterministic) / Reproducer (sandboxed) / Dedup (pgvector) / Fixer / Judge+Receipt (Ed25519). Postgres + pgvector. Full details in `docs/ARCHITECTURE.md`.
 
 ## The Judge is deterministic — no LLM sets a verdict
 
@@ -221,9 +223,9 @@ Build complete and ready for review (2 Dec 2026). Backend suite **252 passed, 1 
 (12/12 seeded + 1/1 injection + 2/2 real-repo curl = 15/15); benchmark 13/13, accuracy 1.000;
 judge novel probes re-run 13/13; live frontend ↔ broker check 22 live + 3 down-mode checks;
 MCP smoke test 9/9 PASS (7 tools) — all measured and recorded in `docs/` (`docs/EVIDENCE.md` is the numbers index).
-Demo video and screenshots are in `video/` and `screenshots/`. What still needs Vaibhav: push to GitHub
-as public `slopgate` (his gh login), deploy the frontend to Vercel and the
-broker to a host (his Vercel/host auth — see `docs/DEPLOY.md`), then submit
+Demo video and screenshots are in `video/` and `screenshots/`. Frontend is live at
+https://slopgate-ten.vercel.app (seeded demo data, labelled as such). Still to do: deploy the
+broker to a Linux host (see `docs/DEPLOY.md`) so the live site runs real verdicts, then submit
 to Devpost before Mon 7 Dec 2026 05:00 GMT.
 
 ## License
