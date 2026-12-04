@@ -3,6 +3,7 @@ name: SlopGate claim-vs-reality
 # Audits the demo notes page on every pull request that touches it: reads what the
 # page promises, does it in a real browser, and blocks promises that do not hold.
 on:
+  workflow_dispatch:  # run it by hand on any branch
   pull_request:
     paths: ["examples/pr-demo/**", "backend/slopgate/audit/**", "action.yml", ".github/workflows/slopgate-audit-demo.yml"]
 
