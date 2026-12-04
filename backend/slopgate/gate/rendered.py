@@ -30,6 +30,14 @@ def _launch(pw):
     return pw.chromium.launch(executable_path=exe)
 
 
+# How far a user can really scroll sideways, in px. Being wider than the viewport is not enough:
+# a page that clips (overflow-x: hidden/clip on html or body) cannot scroll, so a wide carousel inside it is fine.
+# ponytail: iOS Safari can still pan a body-only overflow-x: hidden page; add a WebKit run if that matters.
+SIDEWAYS_PX_JS = """() => { const d = document.documentElement, y = window.scrollY;
+  const clips = e => e && ['hidden', 'clip'].includes(getComputedStyle(e).overflowX);
+  if (clips(d) || clips(document.body)) return 0;
+  window.scrollTo(1e6, y); const moved = Math.round(window.scrollX); window.scrollTo(0, y); return moved; }"""
+
 # Names the elements that push the page wider than the viewport, so the fix is one look away.
 _OVERFLOW_JS = r"""() => { const W = document.documentElement.clientWidth, out = [];
   document.querySelectorAll('body *').forEach(e => { const r = e.getBoundingClientRect();
@@ -87,7 +95,7 @@ def render(url: str | None = None, html: str | None = None, widths=WIDTHS,
                 else:
                     page.set_content(html, wait_until="load")
                 page.wait_for_timeout(600)
-                overflow[w] = bool(page.evaluate("document.documentElement.scrollWidth > innerWidth + 2"))
+                overflow[w] = page.evaluate(SIDEWAYS_PX_JS) > 2
                 if overflow[w]:
                     culprits[w] = page.evaluate(_OVERFLOW_JS)
                 if w == widths[0]:

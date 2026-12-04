@@ -151,3 +151,12 @@ def test_same_request_three_times_per_load_is_flagged(reports):
     dup = next(f for f in reports["dup"]["findings"] if f["rule"] == "duplicate-requests")
     assert dup["severity"] == "warn" and dup["evidence"][0].startswith("3x ") and "geo.json" in dup["evidence"][0]
     assert not any(f["rule"] == "duplicate-requests" for k in ("honest", "liar", "clipped") for f in reports[k]["findings"])
+
+
+def test_gate_uses_the_same_real_scroll_check(reports):  # `reports` only to share the no-browser skip
+    from slopgate.gate.rendered import render
+    wide = '<div style="width:1600px">wide</div>'
+    clipped = render(html=f'<body style="margin:0;overflow-x:clip">{wide}</body>', widths=(390,))
+    loose = render(html=f'<body style="margin:0">{wide}</body>', widths=(390,))
+    assert clipped["overflow"] == {390: False}
+    assert loose["overflow"] == {390: True}
