@@ -3,6 +3,7 @@
 Run: python test_fresh_user.py  (ends with ALL PASS). Appends to the local verdict ledger."""
 import asyncio
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -54,11 +55,14 @@ async def main():
             base = {"repo_url": "github.com/slopgate-demo/py-buggy", "repo_path": "demo-repos/py-buggy"}
             _, t = await call(s, "audit_report", {"report_text": REPORT, **base})
             v1 = json.loads(t)
+            keys = set(re.findall(r'"public_key_hex": "([0-9a-f]+)"', t))
             lab1 = v1.get("verdict", {}).get("verdict") if isinstance(v1.get("verdict"), dict) else v1.get("verdict")
             check("audit original", lab1 == "CONFIRMED", str(lab1))
             print("  confidence", v1.get("verdict", {}).get("confidence"), "breakdown", str(v1.get("verdict", {}).get("confidence_breakdown"))[:200])
             _, t = await call(s, "audit_report", {"report_text": REWORD, **base})
             v2 = json.loads(t)
+            keys |= set(re.findall(r'"public_key_hex": "([0-9a-f]+)"', t))
+            check("every receipt is signed with the same key", len(keys) == 1, str(len(keys)))
             lab2 = v2.get("verdict", {}).get("verdict") if isinstance(v2.get("verdict"), dict) else v2.get("verdict")
             check("reworded resubmission is DUPLICATE", lab2 == "DUPLICATE", str(lab2))
 
@@ -85,6 +89,8 @@ async def main():
             vid = json.loads(t)["verdicts"][-1]["id"]
             _, t = await call(s, "list_verdicts", {"verdict_id": vid})
             check("one full verdict by id", '"receipt"' in t, f"{len(t)} chars")
+            _, t = await call(s, "list_verdicts", {"verdict_id": v1["verdict"]["id"]})
+            check("the verdict's own id works too", '"receipt"' in t, f"{len(t)} chars")
             print("ALL PASS" if ok else "SOME FAILED")
             return ok
 

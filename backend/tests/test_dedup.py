@@ -280,3 +280,22 @@ def test_seeded_fixtures_other_reports_do_not_match():
         parsed = parse_report(case["report_text"])
         assert d.find_duplicates(parsed.title, case["report_text"],
                                  poc=parsed.poc_code) == [], case_id
+
+
+def test_full_paraphrase_with_the_same_poc_is_a_duplicate_of_a_confirmed_report():
+    # found by a real Claude session: prose similarity alone scored a paraphrase under the threshold
+    from slopgate.dedup import DedupAgent
+    from slopgate.judge import decide_label
+    from slopgate.models import VerdictLabel
+
+    poc = "from py_buggy.calc import divide\ndivide(1, 0)"
+    agent = DedupAgent()
+    agent.add("orig", "Crash in divide() on zero divisor",
+              "The divide() function in py_buggy/calc.py crashes with ZeroDivisionError when the divisor is zero.",
+              "CONFIRMED", poc=poc)
+    reword = "Passing 0 as the second argument makes the calculator helper blow up; nothing guards the denominator."
+    hits = agent.find_duplicates("Unhandled exception in calculator", reword, poc=poc)
+    assert hits and hits[0].same_poc and hits[0].similarity < agent.threshold
+    assert decide_label(None, None, hits) == VerdictLabel.DUPLICATE
+    assert agent.find_duplicates("Other", reword, poc="from py_buggy.calc import divide\ndivide(1.0, 0.0)") == []
+    assert agent.find_duplicates("Other", reword, poc="x()") == []

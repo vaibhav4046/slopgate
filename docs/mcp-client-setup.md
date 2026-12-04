@@ -34,7 +34,8 @@ The repo is a Claude Code plugin marketplace (`.claude-plugin/plugin.json`,
 
 It needs [uv](https://docs.astral.sh/uv/) on PATH: the plugin starts the
 MCP server with `uv run`, which installs the Python packages on first
-start. You get the 13 tools plus the skills in `claude-code/skills/`
+start. If the first connection times out while packages download, run
+`/mcp` and reconnect: the second start is fast. You get the 13 tools plus the skills in `claude-code/skills/`
 (`slopgate-verify`, `slopgate-gate`). The manual setups below are for
 Claude Desktop, Codex, or a Claude Code install without the plugin.
 
@@ -45,8 +46,18 @@ example `/home/you/slopgate` or `C:/Users/you/slopgate` (forward slashes
 work on Windows too, and need no escaping in JSON).
 
 **With [uv](https://docs.astral.sh/uv/) (recommended, same on every OS):**
-nothing to install. The configs below start the server with `uv run`,
-which fetches the Python packages on first start.
+the configs below start the server with `uv run`, which fetches the
+Python packages. **Run it once by hand first**, because the first fetch
+takes longer than the 30 seconds a client waits for a server to connect
+(measured: a cold start timed out in Claude Code; a warm start answers
+in about 2 seconds):
+
+```bash
+uv run --with-requirements <path-to-slopgate>/mcp-server/requirements.txt --with-requirements <path-to-slopgate>/backend/requirements.txt python <path-to-slopgate>/mcp-server/server.py --core-status
+```
+
+When that prints JSON, the packages are cached and the client connects
+at once.
 
 **With a plain venv:**
 
@@ -174,11 +185,11 @@ names and behaviour are the same in Claude Code and Codex.
 
 | Tool | What it does |
 |---|---|
-| `audit_report` | **The main one.** Takes a report + repo (git URL, local path, or a bundled demo such as `demo-repos/py-buggy`) + commit, runs the full pipeline (parse → deterministic evidence → reproduction → dedup → fixer → judge) and returns `CONFIRMED` / `UNCONFIRMED` / `HALLUCINATED` / `DUPLICATE`, with an evidence summary, reproduction result, the proposed fix (if reproduced) and the Ed25519-signed receipt. `CONFIRMED` needs a runnable PoC in a fenced code block; a report with no PoC can be at best `UNCONFIRMED`. The dedup store lives for the server session, so a reworded resubmission of a confirmed report comes back `DUPLICATE`. |
+| `audit_report` | **The main one.** Takes a report + repo (git URL, local path, or a bundled demo such as `demo-repos/py-buggy`) + commit, runs the full pipeline (parse → deterministic evidence → reproduction → dedup → fixer → judge) and returns `CONFIRMED` / `UNCONFIRMED` / `HALLUCINATED` / `DUPLICATE`, with an evidence summary, reproduction result, the proposed fix (if reproduced) and the Ed25519-signed receipt. `CONFIRMED` needs a runnable PoC in a fenced code block; a report with no PoC can be at best `UNCONFIRMED`. The dedup store lives for the server session: a resubmission of a confirmed report comes back `DUPLICATE` when the prose is similar or the PoC code is identical, however the prose is reworded. Receipts are signed with one key per install, created on first use in `mcp-server/data/` (git-ignored). |
 | `verify_claims` | Deterministic evidence check only — no LLM. Checks file / function / commit / version claims against the repo at the pinned commit: `EXISTS` or `MISSING`, with paths and line numbers. A report citing a function that does not exist dies here in seconds. |
 | `reproduce_poc` | Runs a proof-of-concept in a subprocess with a 20s timeout, in a temp copy of the repo. On Linux with bubblewrap it also has no network and cannot write outside the temp dir. On Windows and macOS the network and filesystem are **not** blocked (the result's `containment` field says which applied), so only run PoCs you would run by hand. Returns exit code, stdout/stderr and whether it crashed. |
 | `propose_fix` | For a reproduced bug: drafts a minimal patch + regression test, runs the test suite on the changed files, reports whether it passes. Draft only — never applied to the repo by the tool. |
-| `list_verdicts` | Past verdicts from the server's local ledger as short summaries (id, time, verdict, title, confidence, record hash; newest last; optional verdict filter). Pass `verdict_id` to get one full record with its evidence and signed receipt. |
+| `list_verdicts` | Past verdicts from the server's local ledger as short summaries (id, time, verdict, title, confidence, record hash; newest last; optional verdict filter). Pass `verdict_id` (the ledger id `sg-…` or the verdict's own 12-character id) to get one full record with its evidence and signed receipt. |
 | `diagnose_slop` | Diagnoses why a page reads as AI slop, marker by marker. Input: a URL or raw HTML. Each finding has the marker, the exact evidence, why it reads as slop, and the fix at the root — plus the **quality summary** (see §7). |
 | `remediate_slop` | Removes what can be removed safely from a slop page (chatbot leftovers, fake testimonials, comment/engagement bait, leading emojis) and re-scores it. Everything else is reported as `still_needs_human` with the action each marker needs — never pretended fixed, never replaced with invented copy. See `docs/REMEDIATION.md` and §8. |
 | `audit_site` | Claim-vs-behaviour audit in a real browser: reads what each page promises and does it (reload, send, click, scroll at 375/768/1440 px). `read_only` never types, submits or clicks. |
@@ -331,6 +342,7 @@ context stays small (~1MB, not ~700MB).
 
 | Symptom | Fix |
 |---|---|
+| `connection timed out after 30000ms` on first use | The first `uv run` was still downloading packages. Run the warm-up command in §1 once, then reconnect (`/mcp` in Claude Code, or restart Claude Desktop). |
 | Claude Desktop shows no `slopgate` tools | Paths in the JSON are wrong, or Claude was not fully restarted. Run `python server.py --core-status` (§1) in a terminal to check the server starts. |
 | `status: "core_unavailable"` | That part of the core has not landed yet in this checkout. `server.py --core-status` lists exactly what is missing. Nothing was faked. |
 | `audit_report` says HALLUCINATED on a real bug | Check the report text: the parser treats every `name(` in the text — including inside the pasted PoC — as a function claim. A PoC that calls a stdlib helper (e.g. `Path(...)`) will be read as a claim that helper exists in the repo. Keep PoC calls to repo functions, or paste the PoC via `reproduce_poc` instead. |

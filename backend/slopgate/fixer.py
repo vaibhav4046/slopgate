@@ -435,8 +435,8 @@ class FixerAgent:
                 diff = difflib.unified_diff(
                     original.splitlines(keepends=True),
                     patched.splitlines(keepends=True),
-                    fromfile=f"a/{target_file.relative_to(copy)}",
-                    tofile=f"b/{target_file.relative_to(copy)}",
+                    fromfile=f"a/{target_file.relative_to(copy).as_posix()}",
+                    tofile=f"b/{target_file.relative_to(copy).as_posix()}",
                 )
                 result.patch = "".join(diff)
                 result.note = ("minimal guard patch applied to temp copy; "

@@ -389,6 +389,30 @@ if _dedup_mod.get("DedupAgent"):
         log.exception("dedup seeding failed")
 
 
+_JUDGE = None
+
+
+def _judge():
+    """One signer for this install: the key is created once and kept in data/,
+    so every receipt verifies against the same public key."""
+    global _JUDGE
+    if _JUDGE is None:
+        import base64
+        import os as _os
+
+        from slopgate.judge import JudgeAgent
+        key_file = DATA_DIR / "signing_key.b64"
+        try:
+            if not key_file.exists():
+                DATA_DIR.mkdir(parents=True, exist_ok=True)
+                key_file.write_text(base64.b64encode(_os.urandom(32)).decode(), encoding="utf-8")
+            _JUDGE = JudgeAgent(signing_key_seed=base64.b64decode(key_file.read_text(encoding="utf-8")))
+        except Exception:  # an unreadable key file must not stop audits
+            log.exception("signing key file unusable; using a key for this session only")
+            _JUDGE = JudgeAgent()
+    return _JUDGE
+
+
 def _local_repo(ref: str) -> str:
     """'demo-repos/py-buggy' -> absolute path under the project root; URLs and
     absolute paths pass through."""
@@ -409,8 +433,11 @@ def audit_report(
     """Audit a vulnerability/bug report end to end and return a verdict.
 
     Runs the full SlopGate pipeline (parse -> deterministic evidence ->
-    sandboxed reproduction -> dedup -> fixer -> judge) against the repo at
-    the pinned commit. Returns CONFIRMED, UNCONFIRMED, HALLUCINATED or
+    reproduction -> dedup -> fixer -> judge) against the repo at the pinned
+    commit. The report's PoC code is EXECUTED on this machine: sandboxed
+    (no network, no writes outside a temp dir) only on Linux with
+    bubblewrap; on Windows and macOS it runs as a plain subprocess, so audit
+    only reports whose PoC you would run by hand. Returns CONFIRMED, UNCONFIRMED, HALLUCINATED or
     DUPLICATE, with an evidence summary, reproduction result and the
     Ed25519-signed receipt. This is the main tool: paste a report, get a
     verdict a maintainer can act on without reading the report first.
@@ -424,7 +451,7 @@ def audit_report(
         return _core_unavailable("audit_report", "slopgate.pipeline.run_pipeline")
     try:
         verdict = run_pipeline(report_text, repo_url, commit,
-                               dedup_agent=_DEDUP, repo_path=repo_path or None)
+                               dedup_agent=_DEDUP, judge=_judge(), repo_path=repo_path or None)
     except Exception as exc:  # pipeline failure is a failure, not a verdict
         log.exception("audit_report pipeline failed")
         return json.dumps(
@@ -878,7 +905,8 @@ def _normalise_slop_diagnosis(raw: Any, url: str | None) -> dict[str, Any]:
     n = corpus.get("examples_analysed", d.get("examples_analysed"))
     m = corpus.get("signatures_distilled", d.get("signatures_distilled"))
     if isinstance(n, int) and n > 0 and isinstance(m, int):
-        k_floor = max(3, math.ceil(0.02 * n))
+        # the floor the engine measured, not a recomputed one
+        k_floor = corpus.get("k_floor") if isinstance(corpus.get("k_floor"), int) else max(3, math.ceil(0.02 * n))
         quality_text = (
             f"{n} examples analysed, {m} recurring patterns distilled, "
             f"each pattern verified across at least {k_floor} independent "
@@ -1155,7 +1183,8 @@ def list_verdicts(limit: int = 20, verdict: str = "", verdict_id: str = "") -> s
     records = _read_verdicts()
     if verdict_id.strip():
         for rec in records:
-            if rec.get("id") == verdict_id.strip():
+            inner = rec.get("verdict") if isinstance(rec.get("verdict"), dict) else {}
+            if verdict_id.strip() in (rec.get("id"), inner.get("id")):  # ledger id or the verdict's own id
                 return _ok("list_verdicts", count=1, verdicts=[rec])
         return json.dumps({"status": "error", "tool": "list_verdicts",
                            "detail": f"no verdict with id {verdict_id.strip()!r}"}, indent=2)
@@ -1179,7 +1208,7 @@ def list_verdicts(limit: int = 20, verdict: str = "", verdict_id: str = "") -> s
         v = rec.get("verdict") if isinstance(rec.get("verdict"), dict) else {}
         return {"id": rec.get("id"), "created_at": rec.get("created_at"),
                 "verdict": v.get("verdict", v.get("label")) if v else rec.get("verdict"),
-                "title": str(v.get("title", ""))[:120], "confidence": v.get("confidence"),
+                "title": (lambda t: t if len(t) <= 120 else t[:117] + "...")(str(v.get("title", ""))), "confidence": v.get("confidence"),
                 "repo_url": v.get("repo_url"), "record_hash": rec.get("record_hash")}
 
     return _ok("list_verdicts", count=len(records), total=total,
@@ -1352,7 +1381,7 @@ def design_brief(audience: str = "", job: str = "", one_number: str = "", number
 
 @server.tool()
 def list_rules(source: str = "", category: str = "", html: str = "", k: int = 0) -> str:
-    """List the combined rule modules (distilled from 8 MIT libraries + impeccable's public rule catalogue, each credited).
+    """List the combined rule modules (distilled from open-source rule libraries, each credited with its licence in `sources`).
 
     Filter by source id (e.g. 'taste-skill') or category (layout/type/color/
     motion/copy/content/a11y/process/stack). Each rule says whether the gate

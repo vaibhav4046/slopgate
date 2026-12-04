@@ -194,6 +194,9 @@ class DuplicateMatch:
     title: str
     similarity: float
     verdict: str | None = None
+    # The proof-of-concept code is identical to a confirmed report's: the
+    # same proof is the same bug however the prose is worded.
+    same_poc: bool = False
     # True when the matched original is a seeded adversarial fixture
     # (broker-startup pre-seed), not a real earlier submission. Shown
     # in the verdict so a maintainer — and a judge — can tell a

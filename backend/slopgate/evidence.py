@@ -484,7 +484,7 @@ class EvidenceAgent:
             hits = _rg_search(checkout, claim.value) if "/" not in claim.value else []
             if hits:
                 return EvidenceItem("file", claim.value, ClaimStatus.EXISTS,
-                                    f"path fragment found in {hits[0][0].relative_to(checkout)}",
+                                    f"path fragment found in {hits[0][0].relative_to(checkout).as_posix()}",
                                     claim.value, hits[0][1])
             return EvidenceItem("file", claim.value, ClaimStatus.MISSING,
                                 "file not found in checkout", claim.value)
@@ -494,15 +494,15 @@ class EvidenceAgent:
             if hit:
                 path, line = hit
                 return EvidenceItem(claim.kind, claim.value, ClaimStatus.EXISTS,
-                                    f"defined in {path.relative_to(checkout)}",
-                                    str(path.relative_to(checkout)), line)
+                                    f"defined in {path.relative_to(checkout).as_posix()}",
+                                    str(path.relative_to(checkout).as_posix()), line)
             # Fallback: literal mention anywhere (a call site, not a definition).
             hits = _rg_search(checkout, claim.value)
             if hits:
                 path, line = hits[0]
                 return EvidenceItem(claim.kind, claim.value, ClaimStatus.UNKNOWN,
-                                    f"mentioned but not defined (first hit {path.relative_to(checkout)}:{line})",
-                                    str(path.relative_to(checkout)), line)
+                                    f"mentioned but not defined (first hit {path.relative_to(checkout).as_posix()}:{line})",
+                                    str(path.relative_to(checkout).as_posix()), line)
             return EvidenceItem(claim.kind, claim.value, ClaimStatus.MISSING,
                                 "no definition or mention found in repo")
 
@@ -511,8 +511,8 @@ class EvidenceAgent:
             if hits:
                 path, line = hits[0]
                 return EvidenceItem("version", claim.value, ClaimStatus.EXISTS,
-                                    f"version string found in {path.relative_to(checkout)}",
-                                    str(path.relative_to(checkout)), line)
+                                    f"version string found in {path.relative_to(checkout).as_posix()}",
+                                    str(path.relative_to(checkout).as_posix()), line)
             return EvidenceItem("version", claim.value, ClaimStatus.MISSING,
                                 "version string not found in repo")
 

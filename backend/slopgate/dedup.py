@@ -66,6 +66,7 @@ _STOPWORDS = {
 }
 
 DEFAULT_THRESHOLD = 0.55
+_MIN_POC_CHARS = 12
 
 # Classes in adversarial_cases.json that make up the 12 seeded reports.
 # Injection and real_repo cases are NOT seeded: the injection case is a
@@ -192,11 +193,15 @@ class DedupAgent:
                 # text) and a no-PoC report still match on prose.
                 continue
             sim = tfidf_similarity(query, f"{rec['title']}\n{rec['text']}")
-            if sim >= threshold:
+            # Prose similarity misses a full paraphrase; an identical PoC against
+            # a CONFIRMED report does not. Very short PoCs are too generic to count.
+            same_poc = (len(query_poc) >= _MIN_POC_CHARS and query_poc == rec_poc
+                        and rec.get("verdict") == "CONFIRMED" and query_norm != rec_norm)
+            if sim >= threshold or same_poc:
                 matches.append(DuplicateMatch(
                     report_id=rec["id"], title=rec["title"],
                     similarity=sim, verdict=rec.get("verdict"),
-                    seeded=bool(rec.get("seeded"))))
+                    seeded=bool(rec.get("seeded")), same_poc=same_poc))
         matches.sort(key=lambda m: m.similarity, reverse=True)
         return matches
 

@@ -188,7 +188,8 @@ def run_pipeline(report_text: str, repo_url: str, commit: str | None = None,
             reproducer.error = "no PoC code in report"
 
         # --- Fixer (reproduced bugs only, not duplicates) --------------
-        is_duplicate = bool(duplicates and max(d.similarity for d in duplicates) >= 0.55)
+        is_duplicate = bool(duplicates and (max(d.similarity for d in duplicates) >= 0.55
+                                            or any(d.same_poc for d in duplicates)))
         if reproducer.reproduced and not is_duplicate:
             checkout, _err = acquire_repo(repo_ref, commit)
             if checkout and checkout.exists():

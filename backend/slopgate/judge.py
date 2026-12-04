@@ -10,7 +10,8 @@ output may set a verdict bit, and no code path outside this table does):
      a cited file / function / symbol / commit does NOT exist at the
      pinned commit (EvidenceAgent status MISSING). A MISSING item is a
      fact about the repo, not a judgement.
-  2. DUPLICATE — otherwise, a near-duplicate past report scores at or
+  2. DUPLICATE — otherwise, a past report carries the identical PoC
+     (and was CONFIRMED), or a near-duplicate past report scores at or
      above the dedup threshold (default 0.55 TF-IDF cosine; pgvector
      equivalent when a DB is configured). The duplicate stays visible
      and linked; it is never deleted.
@@ -70,8 +71,8 @@ DECISION_TABLE = [
     ("HALLUCINATED", "any core claim deterministically disproved "
      "(file/function/commit status MISSING at pinned commit)"),
     ("DUPLICATE", "no disproof, evidence actually checked (no repo "
-     "error), and a near-duplicate past report scores at/above the "
-     "dedup threshold"),
+     "error), and a past confirmed report has the identical PoC or a "
+     "near-duplicate past report scores at/above the dedup threshold"),
     ("CONFIRMED", "no disproof, no duplicate, and the PoC reproduced "
      "in the sandbox (crash causally linked to the cited code)"),
     ("UNCONFIRMED", "everything else — PoC did not reproduce, could not "
@@ -124,7 +125,8 @@ def decide_label(evidence: EvidenceReport | None,
         # the honest verdict is UNCONFIRMED. (Judge probe T6: an
         # unreachable remote repo returned DUPLICATE by matching T1's
         # demo-repo report; fixed 2 Dec 2026.)
-        if best >= threshold and not (evidence is not None and evidence.error):
+        same_proof = any(getattr(d, "same_poc", False) for d in duplicates)
+        if (best >= threshold or same_proof) and not (evidence is not None and evidence.error):
             return VerdictLabel.DUPLICATE
     if reproducer is not None and reproducer.reproduced:
         return VerdictLabel.CONFIRMED
@@ -145,8 +147,10 @@ def _template_explanation(label: VerdictLabel, evidence, reproducer,
                       "not a real earlier submission)"
                       if getattr(best, "seeded", False)
                       else "an earlier report")
+        how = (f"with the identical proof-of-concept (text similarity {best.similarity:.2f})"
+               if getattr(best, "same_poc", False) else f"at similarity {best.similarity:.2f}")
         return (f"DUPLICATE: matches {provenance} {best.report_id!r} "
-                f"({best.title!r}) at similarity {best.similarity:.2f}. "
+                f"({best.title!r}) {how}. "
                 f"Linked to the original; kept visible in the queue.")
     if label == VerdictLabel.CONFIRMED:
         return (f"CONFIRMED: the proof-of-concept reproduced in the sandbox "
@@ -299,12 +303,14 @@ class JudgeAgent:
             })
         if duplicates:
             best = max(d.similarity for d in duplicates)
+            same_proof = any(getattr(d, "same_poc", False) for d in duplicates)
+            is_dup = best >= DEDUP_THRESHOLD or same_proof
             checklist.append({
-                "check": "no near-duplicate above threshold",
-                "passed": best < DEDUP_THRESHOLD,
-                "score": 0.0 if best >= DEDUP_THRESHOLD else 1.0,
-                "detail": f"best similarity {best:.2f} "
-                          f"(threshold {DEDUP_THRESHOLD})",
+                "check": "not a duplicate of an earlier report",
+                "passed": not is_dup,
+                "score": 0.0 if is_dup else 1.0,
+                "detail": f"best text similarity {best:.2f} (threshold {DEDUP_THRESHOLD})"
+                          + ("; identical proof-of-concept as a confirmed report" if same_proof else ""),
             })
         if checklist:
             confidence = sum(c["score"] for c in checklist) / len(checklist)

@@ -99,7 +99,7 @@ def check_rendered(r: dict, strict_tells: int = 5) -> list[dict]:
         out.append(F("asset-mime-mismatch", "error", "A script or stylesheet URL returned HTML. The server's catch-all route (SPA fallback or a wrong static root) is swallowing real files, so the app ships blank.", rt["mime_mismatch"][:4]))
     if rt["console_errors"]: out.append(F("console-errors", "warn", f"{len(rt['console_errors'])} console error(s).", rt["console_errors"][:3]))
     if rt["failed_requests"]: out.append(F("failed-requests", "warn", f"{len(rt['failed_requests'])} request(s) failed (4xx/5xx).", rt["failed_requests"][:4]))
-    if f.get("textChars", 0) < 40: out.append(F("page-crash", "error", "Page rendered almost no visible text (blank, crashed, or login-walled).", [f.get("textChars", 0)]))
+    if f.get("textChars", 0) < 40: out.append(F("page-crash", "error", "Page shows fewer than 40 characters of visible text (blank, crashed, login-walled, or nearly empty).", [f.get("textChars", 0)]))
     if f.get("brokenImgs"): out.append(F("broken-image", "error", f"{f['brokenImgs']} image(s) failed to load.", [f["brokenImgs"]]))
     if f.get("stubLinks"): out.append(F("stub-link", "error", f"{len(f['stubLinks'])} visible link(s) go nowhere (href=\"#\" / empty).", f["stubLinks"][:6]))
     m = PLACEHOLDER.search(f.get("text", ""))
