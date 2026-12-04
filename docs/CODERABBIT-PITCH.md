@@ -72,8 +72,8 @@ is exactly that work, end to end:
   as the recruiter wrote). It does nothing for the UK Skilled Worker
   plan or the 31 May 2027 Student-visa deadline. The UK plan stays
   the priority.
-- Deployed on Vercel (site and broker), but the hosted report queue
-  is in memory per function instance, so it is not durable.
+- Deployed on Vercel (site and broker) with a shared Postgres report
+  queue; the receipt log is still per instance.
 - C/C++ reproduction is evidence-only today; Python + TypeScript
   reproduce.
 

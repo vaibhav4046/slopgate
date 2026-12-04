@@ -83,6 +83,7 @@ spelling (`backend/slopgate/config.py`).
 | `SLOPGATE_ALLOWED_ORIGINS` | default `*` | Comma-separated CORS origins. No cookies or auth headers are used. |
 | `SLOPGATE_SIGNING_KEY` | strongly recommended | Base64 of 32 raw bytes; pins the Ed25519 receipt key. If unset, each process generates its own key: receipts still verify offline (the public key is in each receipt), but there is no stable publisher identity across instances. Generate with `python3 -c "import os,base64; print(base64.b64encode(os.urandom(32)).decode())"`. Keep it in the host's secret store. |
 | `SLOPGATE_RECEIPT_LOG` | default `backend/data/receipts.jsonl` | Path of the receipt log. On Vercel only `/tmp` is writable, so point it there. |
+| `SLOPGATE_DATABASE_URL` | set on the hosted broker | Shared report queue (`backend/slopgate/store.py`). Table: `CREATE TABLE reports (id text PRIMARY KEY, created_at text NOT NULL, data jsonb NOT NULL)`, created by the DB owner; the app role only needs read/write. If the database is down, verdicts are kept in memory and `/health/ready` still answers. |
 | `DATABASE_URL` | not set on the hosted broker | Postgres with pgvector for embedding dedup. Unset means the in-memory TF-IDF fallback (`/health/ready` says so). |
 | `REDIS_URL` | not set on the hosted broker | Redis cache; otherwise an in-memory cache with TTLs. |
 | `OPENAI_API_KEY` + `SLOPGATE_LLM_JUDGE=1` | not set | Optional explanation-only LLM. It never sets a verdict; without it the verdicts are the same. |
@@ -120,10 +121,11 @@ refused with HTTP 400 (`docs/EVIDENCE.md` §5c).
 
 ## Known limits of the hosted broker
 
-- **The report queue is not durable.** Reports live in memory per
-  function instance (capped at 500). A cold start or a different
-  instance has a different queue. A persistent store (Postgres) is
-  supported by the code but not configured.
+- **The receipt log is per instance.** The report queue is a shared
+  Postgres table (`SLOPGATE_DATABASE_URL`), but the hash-chained
+  receipt log is a file under `/tmp`, so each function instance keeps
+  its own chain. Every receipt still verifies offline with the pinned
+  key.
 - **Dedup is TF-IDF**, not pgvector, because `DATABASE_URL` is not set.
 - **Commit claims for non-GitHub hosts** cannot be checked (no git).
 - **Behaviour audit and gate tools** drive a real browser and run where

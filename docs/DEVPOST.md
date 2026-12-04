@@ -133,8 +133,8 @@ as human work, never pretended fixed.
 
 ## Known limits
 
-- The hosted report queue is in memory per function instance: it is
-  not durable and not shared across instances.
+- The hosted receipt log is a per-instance file under `/tmp`; the
+  report queue itself is a shared Postgres table.
 - The hosted broker dedups with TF-IDF; pgvector is used only when
   `DATABASE_URL` points at Postgres, which the hosted deploy does not
   set.
@@ -146,8 +146,7 @@ as human work, never pretended fixed.
 ## What's next
 
 - C/C++ reproduction.
-- A persistent verdict store (Postgres + pgvector) instead of the
-  in-memory queue.
+- pgvector embeddings for dedup on the hosted broker (TF-IDF today).
 - A GitHub Private Vulnerability Reporting webhook so reports arrive
   without a paste.
 

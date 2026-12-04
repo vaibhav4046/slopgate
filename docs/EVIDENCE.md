@@ -218,8 +218,9 @@ invented to replace what was removed.
 - **No LLM-only baseline.** Not run (see §3). No claim that SlopGate
   beats an LLM reviewer — only that it beats the two naive baselines
   that were actually run.
-- **No durable hosted queue.** The hosted report queue is in memory
-  per function instance: not durable, not shared across instances.
+- **Receipt log is per instance.** The hosted report queue is a shared
+  Postgres table (5 fresh requests all returned the same 6 reports,
+  4 Dec 2026), but the receipt log is a per-instance file under `/tmp`.
 - **No pgvector on the hosted broker.** It dedups with the in-memory
   TF-IDF fallback; pgvector is used only when `DATABASE_URL` is set.
 - **No commit checks for non-GitHub hosts** on the hosted broker.

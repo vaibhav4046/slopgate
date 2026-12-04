@@ -31,7 +31,6 @@ from __future__ import annotations
 import logging
 import os
 import time
-from collections import OrderedDict
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException, Request
@@ -47,6 +46,7 @@ from slopgate.dedup import DedupAgent, seed_adversarial_reports
 from slopgate.eval_report import build_eval_report
 from slopgate.judge import JudgeAgent
 from slopgate.pipeline import run_pipeline, verdict_from_cache
+from slopgate.store import make_store
 from slopgate.slop import (diagnose_html, load_labeled_corpus,
                             load_patterns, remediate_html)
 
@@ -64,7 +64,6 @@ _log = logging.getLogger("slopgate.broker")
 # Costly endpoints (clone + sandboxed PoC run, URL fetch) per client IP
 # per hour, on a public host only.
 _limiter = RateLimiter(int(env("RATE_LIMIT_PER_HOUR") or 30))
-_STORE_MAX = 500
 
 
 @app.exception_handler(Exception)
@@ -102,7 +101,7 @@ _dedup = DedupAgent()
 # an empty store.
 _SEEDED_DEDUP_COUNT = seed_adversarial_reports(_dedup)
 _judge = JudgeAgent()
-_store: OrderedDict[str, dict] = OrderedDict()  # id -> verdict, newest last, capped
+_store = make_store()  # Postgres when SLOPGATE_DATABASE_URL is set, else memory
 
 
 class ReportIn(BaseModel):
@@ -149,6 +148,9 @@ def _dependency_status() -> dict:
         "llm": llm,
         "evidence": {"status": "ok",
                      "detail": "deterministic evidence agent (no LLM, no network for local repos)"},
+        "report_store": {"status": "ok", "backend": _store.backend,
+                         "detail": "shared Postgres queue" if _store.backend == "postgres"
+                         else "in-memory queue, per process"},
         "broker": {"status": "ok",
                    "detail": f"uptime {time.monotonic() - _STARTED:.1f}s"},
     }
@@ -191,9 +193,7 @@ def create_report(body: ReportIn, request: Request):
                            dedup_agent=_dedup, judge=_judge, cache=_cache,
                            repo_path=body.repo_path)
     data = verdict.to_dict()
-    _store[verdict.id] = data
-    while len(_store) > _STORE_MAX:
-        _store.popitem(last=False)
+    _store.put(data)
     return data
 
 
@@ -202,15 +202,15 @@ def list_reports():
     return [{"id": v["id"], "title": v["title"], "verdict": v["verdict"],
              "repo_url": v.get("repo_url"), "commit": v.get("commit"),
              "severity": v.get("severity"), "created_at": v["created_at"]}
-            for v in sorted(_store.values(), key=lambda x: x["created_at"],
-                            reverse=True)]
+            for v in _store.list()]
 
 
 @app.get("/api/v1/reports/{report_id}")
 def get_report(report_id: str):
-    if report_id not in _store:
+    data = _store.get(report_id)
+    if data is None:
         raise HTTPException(status_code=404, detail="report not found")
-    return _store[report_id]
+    return data
 
 
 @app.post("/api/v1/diagnose")

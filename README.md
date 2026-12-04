@@ -128,7 +128,9 @@ caller (`backend/slopgate/guard.py`, `backend/app.py`):
 - The diagnose URL fetch refuses private, loopback and metadata addresses,
   re-checks every redirect, and stops at 1 MB.
 - Per-IP rate limit, default 30 requests an hour (`SLOPGATE_RATE_LIMIT_PER_HOUR`).
-- The in-memory report store is capped at 500 reports; request fields have
+- The report queue is a shared Postgres table on the hosted broker
+  (`SLOPGATE_DATABASE_URL`, `backend/slopgate/store.py`); without it, an
+  in-memory store capped at 500 reports. Request fields have
   length caps; the global exception handler returns no stack trace.
 
 Hosts without `git` (a Vercel Function) fetch a GitHub codeload tarball at the
@@ -241,10 +243,9 @@ one.
   second report against the same commit does not re-clone. **Now:** reports
   arrive by paste into the dashboard or MCP. **Next:** a GitHub Private
   Vulnerability Reporting webhook so reports flow in automatically, plus
-  C/C++ PoC reproduction and a persistent verdict store. Today verdicts
-  live in memory and in a local receipts log; on the hosted broker the
-  report queue is in memory per function instance, so it is not durable
-  and not shared across instances (see `docs/DEPLOY.md`).
+  C/C++ PoC reproduction. The hosted report queue is a shared Postgres
+  table, so every function instance serves the same queue; the receipt
+  log is still a per-instance file under `/tmp` (see `docs/DEPLOY.md`).
 
 ## Disclosure
 All core code, prompts and creative work were developed during the 1–7 Dec 2026 sprint. Reused libraries are credited in `docs/CREDITS.md`. Design patterns (broker orchestration, verification gates, signed receipts) were re-implemented fresh; no pre-existing product code was submitted as the core.

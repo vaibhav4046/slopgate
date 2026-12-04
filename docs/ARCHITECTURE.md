@@ -24,7 +24,7 @@ flowchart TB
         EvalAPI["GET /api/v1/eval · GET /api/v1/corpus"]
         Health["GET /api/v1/health<br/>GET /health/live · /health/ready"]
         Guard["Public-mode guards<br/>guard.py: repo_path / repo_url /<br/>SSRF-safe fetch / per-IP rate limit"]
-        Store["In-memory report store<br/>(capped at 500, per instance)"]
+        Store["Report store: shared Postgres table<br/>(store.py; memory fallback)"]
     end
 
     subgraph Core["Deterministic core: backend/slopgate/pipeline.py"]
@@ -164,7 +164,7 @@ and adds the skills in `claude-code/skills/`. Setup:
 
 | Store | Hosted broker (now) | When configured |
 |---|---|---|
-| Report verdicts | In-memory dict per function instance, capped at 500; not durable, not shared across instances | Postgres (`backend/db/init.sql`, `docker-compose.yml`) |
+| Report verdicts | Shared Postgres `reports` table (`SLOPGATE_DATABASE_URL`, `store.py`), same queue on every instance; written through to memory if the database is down | In-memory dict capped at 500 when the variable is unset |
 | Dedup | In-memory TF-IDF | pgvector when `DATABASE_URL` is set |
 | Cache | In-memory fallback with TTLs (`cache.py`) | Redis when `REDIS_URL` is set |
 | Receipts | `ReceiptLog` JSONL (broker) + `mcp-server/data/verdicts.jsonl` (MCP ledger) | Same |
