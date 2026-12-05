@@ -77,6 +77,16 @@ The earlier run under stricter v1 rules (52 -> 107 PASS of 108, errors 79 -> 1) 
 
 Each has a test in `backend/tests/test_rebuild.py`.
 
+## Second batch: 60 fresh sites, recorded live (5 Dec 2026)
+
+`python scripts/slop60.py 3 60`, results in `docs/SLOP60-RESULTS.json`, one line per finished site in `docs/SLOP60-LIVE.jsonl`.
+
+- **Selection rule, no hand-picking:** rows of `backend/data/crawl-545-sites.csv` that rendered with HTTP 200, are in set `devpost-other`, are not among the 110 sites above, ordered by the legacy slop score, top 60.
+- **Result:** 60 of 60 rebuilt and gated, 0 run errors. Gate PASS before 53, after 60. Gate errors 7 -> 0, warnings 225 -> 1. Median diagnose slop score 7 -> 3. No page went from PASS to FAIL.
+- **Read it honestly:** 53 of the 60 already passed, so this batch is mostly sites with warnings, not broken ones. Seven FAILed before (mobile overflow, stub links, a broken image). The diagnose score rose on 2 sites (7 -> 12, 4 -> 7) while the gate verdict stayed PASS. 54 of 60 rebuilds list `needs_human` items (mostly "no product screenshot").
+- **Live recording:** the run was recorded as one unbroken real-time take, 286 s of pipeline wall time, with a board that shows each site the moment its result is written (`scripts/live_board.py`, `scripts/record_live.py`). Nothing is sped up or cut. The recording stays local (`video/slop60/`, not committed); the animated stage on the hosted demo is a faster illustration and is labelled as such.
+- A name here is a site that was gated, not a verdict on its authors.
+
 ## Limits
 
 - The hosted endpoint fetches raw HTML; it does not run JavaScript. A page that builds itself in JS gives less to keep. The benchmark renders in a browser first.
