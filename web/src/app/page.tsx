@@ -67,7 +67,7 @@ const PIPELINE = [
 ];
 
 const DECISION_TABLE = [
-  { condition: "Cited function, symbol or commit does not exist at the pinned commit (a wrong file path alone does not count)", verdict: "HALLUCINATED" as const },
+  { condition: "Cited function or symbol does not exist at the pinned commit, or the commit is provably absent where git history is available (a wrong file path alone does not count)", verdict: "HALLUCINATED" as const },
   { condition: "Similarity above threshold to an earlier report, with the evidence actually checked", verdict: "DUPLICATE" as const },
   { condition: "PoC crashes the cited code in the sandbox and the traceback reaches the cited file", verdict: "CONFIRMED" as const },
   { condition: "Anything else — ambiguous, unreproducible, environment failure", verdict: "UNCONFIRMED" as const },
@@ -269,7 +269,7 @@ export default function Home() {
             index="03"
             eyebrow="Live demo"
             title="Paste a report. Watch the gate kill it or prove it."
-            intro="The hallucinated preset cites verify_token_v2, a function that does not exist. The Evidence stage kills it in seconds — and shows its work. The real-bug preset reproduces, gets a fix, and a receipt."
+            intro="The hallucinated preset cites verify_token_v2, a function that does not exist. The Evidence stage kills it in seconds — and shows its work. The real-bug preset reproduces and gets a signed receipt; the drafted fix needs a test runner, so it runs on a local install, not on this hosted demo."
           />
           <p className="mb-3 max-w-3xl text-[14.5px] leading-relaxed text-ink-soft">
             <strong className="text-ink">CONFIRMED</strong> means the proof of concept crashed the cited

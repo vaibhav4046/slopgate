@@ -35,9 +35,13 @@ reproduction when it is causally linked to the cited code. Before
 this, ANY non-zero exit counted — so a PoC that crashed on its own
 typo (``NameError``), or that crashed reading ``/etc/passwd`` on line
 1 before the cited function ever ran, came back CONFIRMED. The link
-holds when a traceback frame names the cited file/function, or when
-the report names an exception type, the crash is exactly that type,
-and the PoC invokes the cited code. Otherwise the crash is real but
+holds only when a traceback frame OUTSIDE the PoC file names the cited
+file/function (6 Dec 2026: the earlier exception-type and printed-marker
+paths were removed, a PoC could satisfy them with a comment or a print).
+A PoC that writes its own traceback/stderr text is refused as evidence
+(heuristic: the PoC author still controls the sandboxed process, so
+CONFIRMED means "this PoC, run on this repo, raised through the cited
+code", not "the PoC is honest"). Otherwise the crash is real but
 proves nothing about the report: ``reproduced`` is False,
 ``causal_link`` is False, and ``crash_reason`` says why (the verdict
 is UNCONFIRMED, never CONFIRMED). When the report cites no
@@ -172,40 +176,43 @@ def _is_network_failure(exc_type: str, exc_msg: str,
     return False
 
 
+# The PoC is written by the report's author, so its own file is never evidence about
+# the repo: a frame in poc.py proves only that the PoC ran. (A repo file that happens to
+# be called poc.py lives under /repo/ and still counts.)
+_POC_FILE_NAMES = {"poc.py", "poc.mjs", "poc.ts", "poc.txt"}
+# A PoC that prints its own traceback or writes to stderr can fake the crash evidence.
+# Heuristic, not a proof: a determined PoC author controls the whole sandboxed process.
+_FORGED_OUTPUT_RE = re.compile(
+    r"Traceback \(most recent|\bFile \"|\bat \S+ \(|excepthook|sys\.stderr|process\.stderr"
+    r"|console\.(?:error|warn|trace)")
+
+
+def _is_poc_frame(path: str) -> bool:
+    p = path.replace("\\", "/").split("?", 1)[0]
+    return p.rsplit("/", 1)[-1] in _POC_FILE_NAMES and "/repo/" not in p
+
+
 def _causal_link(frames: list[tuple[str, str]],
-                 cited_files: list[str], cited_functions: list[str],
-                 poc_code: str, claimed_exception: str | None,
-                 final_exc_type: str) -> tuple[bool, str]:
+                 cited_files: list[str], cited_functions: list[str]
+                 ) -> tuple[bool, str]:
     """Is this crash about the cited code? Returns (linked, reason).
 
-    Linked when a traceback frame names the cited file/function, or
-    when the report names an exception type, the crash is exactly that
-    type, and the PoC invokes the cited code. The exception-type path
-    is the weaker link (the crash need not pass through the cited
-    function), so it additionally requires the PoC to mention the cited
-    code — a bare ``1 / 0`` never links to a report about ``divide``.
+    Linked only when a traceback frame OUTSIDE the PoC file names the cited file or
+    function: the exception really unwound through the repo's own code. Frames in the
+    PoC itself, comments that mention the cited name, and the exception type alone never
+    link (a PoC can fake each of those). A missed link is UNCONFIRMED, never a kill.
     """
-    for path, func in frames:
+    repo_frames = [(p, f) for p, f in frames if not _is_poc_frame(p)]
+    for path, func in repo_frames:
         hit = next((f for f in cited_files if _path_matches(path, f)), None)
         if hit:  # name the cited file, not the server's temp path
             return True, f"traceback reaches cited file {hit}"
         if func and func in cited_functions:
             return True, f"traceback reaches cited function {func}"
-    if claimed_exception:
-        short = final_exc_type.rsplit(".", 1)[-1]
-        if short == claimed_exception:
-            mentions = any(fn in poc_code for fn in cited_functions) or \
-                any(f.rsplit("/", 1)[-1] in poc_code for f in cited_files)
-            if mentions:
-                return True, (
-                    f"crash is the claimed {claimed_exception} and the "
-                    f"PoC invokes the cited code")
-            return False, (
-                f"crash is the claimed {claimed_exception} but the PoC "
-                f"never invokes the cited code")
-    if not frames:
-        return False, "no traceback frames to link the crash to the cited code"
-    innermost = frames[-1]
+    if not repo_frames:
+        return False, ("no traceback frame inside the repository code: the crash happened "
+                       "in the PoC itself, so it says nothing about the cited code")
+    innermost = repo_frames[-1]
     return False, (
         f"PoC crashed before reaching the reported code: innermost "
         f"traceback frame is {innermost[1] or '?'} in {innermost[0]}, "
@@ -497,18 +504,16 @@ class ReproducerAgent:
                  cited_files, cited_functions, claimed_exception,
                  started: float) -> ReproducerResult:
         combined = result.stdout + "\n" + result.stderr
-        marker = bool(re.search(
-            r"\b(BUG REPRODUCED|REPRODUCED|VULNERABILITY CONFIRMED)\b",
-            combined, re.IGNORECASE))
+        # A printed "REPRODUCED" is never a crash: only a real non-zero exit or a real
+        # crash pattern counts (a PoC can print anything).
         result.crash = (
             (result.exit_code not in (0, None))
             or bool(_CRASH_PATTERNS.search(combined))
-            or marker
         )
         if result.crash:
             self._classify_crash(result, poc_code, lang,
                                  cited_files, cited_functions,
-                                 claimed_exception, marker)
+                                 claimed_exception)
         else:
             result.reproduced = False
         result.elapsed_seconds = time.monotonic() - started
@@ -518,8 +523,7 @@ class ReproducerAgent:
                         language: str | None,
                         cited_files: list[str] | None,
                         cited_functions: list[str] | None,
-                        claimed_exception: str | None,
-                        marker: bool) -> None:
+                        claimed_exception: str | None) -> None:
         """Decide whether a crash reproduces the reported bug.
 
         Sets reproduced / causal_link / crash_reason / error. A crash is
@@ -533,18 +537,6 @@ class ReproducerAgent:
             _path_matches(p, f) for p, _ in frames for f in cited_files
         ) or any(fn in cited_functions for _, fn in frames)
 
-        # C2: network-only failure — type / errno / module, never a
-        # suffix regex (the old regex could not match socket.gaierror).
-        if _is_network_failure(exc_type, exc_msg, frames, cited_frames):
-            result.crash = False
-            result.reproduced = False
-            result.causal_link = False
-            result.crash_reason = (
-                f"PoC failed on network access ({exc_type or 'network '
-                 'error'}); the sandbox blocks network — cannot reproduce")
-            result.error = ("PoC failed on network access (blocked "
-                            "in sandbox); cannot reproduce")
-            return
         # Import-only failure: the code under test could not be loaded.
         if exc_type.rsplit(".", 1)[-1] in _IMPORT_EXC_TYPES:
             result.crash = False
@@ -558,6 +550,18 @@ class ReproducerAgent:
                             "could not be loaded — cannot reproduce")
             return
 
+        # C2: network-only failure — type / errno / module, never a
+        # suffix regex (the old regex could not match socket.gaierror).
+        if _is_network_failure(exc_type, exc_msg, frames, cited_frames):
+            result.crash = False
+            result.reproduced = False
+            result.causal_link = False
+            result.crash_reason = (
+                f"PoC failed on network access ({exc_type or 'network '
+                 'error'}); the sandbox blocks network — cannot reproduce")
+            result.error = ("PoC failed on network access (blocked "
+                            "in sandbox); cannot reproduce")
+            return
         # C1: no cited code, nothing to link against — the old any-crash
         # rule applies (documented in the module docstring).
         if not cited_files and not cited_functions:
@@ -565,26 +569,15 @@ class ReproducerAgent:
             result.causal_link = None
             return
 
-        # A PoC that asserts REPRODUCED itself, with no traceback to
-        # link: the link is whether the PoC invokes the cited code.
-        if marker and not frames:
-            mentions = any(fn in poc_code for fn in cited_functions) or \
-                any(f.rsplit("/", 1)[-1] in poc_code for f in cited_files)
-            if mentions:
-                result.reproduced = True
-                result.causal_link = True
-                result.crash_reason = ("PoC asserts REPRODUCED and "
-                                       "invokes the cited code")
-            else:
-                result.reproduced = False
-                result.causal_link = False
-                result.crash_reason = ("PoC asserts REPRODUCED but never "
-                                       "invokes the cited code")
+        # A PoC that fabricates traceback/stderr text cannot be trusted as evidence.
+        if _FORGED_OUTPUT_RE.search(poc_code):
+            result.reproduced = False
+            result.causal_link = False
+            result.crash_reason = ("PoC writes its own traceback or stderr text, so its "
+                                   "crash output is not accepted as evidence")
             return
 
-        linked, reason = _causal_link(
-            frames, cited_files, cited_functions, poc_code,
-            claimed_exception, exc_type)
+        linked, reason = _causal_link(frames, cited_files, cited_functions)
         result.causal_link = linked
         result.crash_reason = reason
         result.reproduced = linked

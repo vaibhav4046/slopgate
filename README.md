@@ -37,9 +37,9 @@ In early 2026, open-source maintainers drowned in plausible-looking vulnerabilit
 **The flood is dated, not current.** On 20 Oct 2026 Stenberg wrote that "since spring 2026 the slop reports are practically gone" and the reports arriving now are "typically accurate and correct, even if much too wordy" — and that "ignoring real vulnerabilities because they were found by AI does not make users safe and secure" ([Stenberg, 20 Oct 2026, via HackerNoon 6 Nov 2026](https://hackernoon.com/ai-is-finding-more-software-vulnerabilities-than-humans-can-verify)). So the problem SlopGate solves today is not "AI wrote it, therefore slop": AI involvement is not a slop signal. It is that every AI-assisted report still has to be checked claim by claim before a human trusts it, and triage volume is still up. SlopGate judges the evidence, never the authorship.
 
 ## The idea
-Everyone else generates more reports. SlopGate checks the ones that already exist. A maintainer pastes a report; a pipeline fetches the repo at the pinned commit, checks every claim against the real code (file/function/commit existence via ripgrep + AST), runs the proof of concept in a sandbox, dedups against past reports, drafts a fix for real bugs, and returns CONFIRMED / UNCONFIRMED / HALLUCINATED / DUPLICATE with an Ed25519-signed receipt.
+Everyone else generates more reports. SlopGate checks the ones that already exist. A maintainer pastes a report; a pipeline fetches the repo at the pinned commit, checks every claim against the real code (file/function/commit existence via ripgrep + AST), runs the proof of concept in a sandbox, dedups against past reports, drafts a fix for real bugs (needs a test runner: local installs only, the hosted demo has none), and returns CONFIRMED / UNCONFIRMED / HALLUCINATED / DUPLICATE with an Ed25519-signed receipt.
 
-**CONFIRMED means the proof of concept crashed the cited code in the sandbox and the traceback reaches the cited file; it does not mean the vulnerability is valid or exploitable.**
+**CONFIRMED means the proof of concept, run in the sandbox on the pinned repo, raised an exception whose traceback passes through the cited file or function in the repository's own code. A printed "REPRODUCED", a crash inside the PoC itself, or a PoC that writes its own traceback text never confirms. It does not prove the PoC author is honest, and it does not mean the vulnerability is valid or exploitable.**
 
 SlopGate is an MCP server first, SaaS second: connect it to Claude Desktop or Claude Code (`docs/mcp-client-setup.md`).
 
@@ -49,7 +49,7 @@ The verdict is a pure function of evidence. Zero verdicts are set by a language 
 
 | Evidence | Verdict |
 |---|---|
-| Any core claim deterministically disproved (symbol or commit does not exist; a wrong file path alone does not count if a cited function exists) | **HALLUCINATED** |
+| Any core claim deterministically disproved (symbol does not exist, or commit does not exist where git history is available; the hosted demo has no git, so an unknown commit there is UNCONFIRMED; a wrong file path alone does not count if a cited function exists) | **HALLUCINATED** |
 | Else near-duplicate above threshold (TF-IDF cosine ≥ 0.55), with the evidence actually checked in this repo (no repo error) | **DUPLICATE** |
 | Else PoC reproduced in the sandbox with a causal link to the cited code | **CONFIRMED** |
 | Else (PoC fails to reproduce, or the evidence cannot settle a claim) | **UNCONFIRMED** |
@@ -65,7 +65,7 @@ Scope: `session_audit` is post-hoc and advisory; there is no blocking hook. The 
 
 ## Evaluation — per class, not one number
 
-Results as committed in `backend/tests/adversarial_results.json`, full detail in `docs/EVAL.md` and live at `GET /api/v1/eval`:
+Results as committed in `backend/tests/adversarial_results.json`, full detail in `docs/EVAL.md` and replayed (not re-run live) at `GET /api/v1/eval`:
 
 | Class | Correct | Total |
 |---|---|---|
@@ -112,7 +112,7 @@ What SlopGate adds is the combination: a pinned-commit check, causally linked sa
 This repository's commit history starts on 3 Dec 2026, and its code was committed during the 1–7 Dec 2026 hackathon period. SlopGate grew out of an earlier prototype of the same idea, ReviewGate, which was folded into this project; the prototype is not a separate submission. Reused libraries are credited in `docs/CREDITS.md`.
 
 ## Status
-Deployed: site at https://slopgate-ten.vercel.app, broker at https://slopgate-api.vercel.app. Backend suite in an isolated env with pinned deps: **607 passed, 8 skipped, 0 failed** (5 Dec 2026, 483 s; see `docs/EVIDENCE.md` for the breakdown of the skips). Adversarial suite 15/15; verifier benchmark 13/13; behaviour audit 23/23 synthetic fixture pages. Against the hosted broker on 4 Dec 2026: the hallucinated preset returned HALLUCINATED, the real-bug presets (Python and TypeScript) CONFIRMED in Vercel Sandbox, the duplicate preset DUPLICATE and the prompt-injection preset HALLUCINATED; a real GitHub repo with an invented function returned HALLUCINATED; four unsafe inputs (repo_path outside `demo-repos/`, a local repo_url, 169.254.169.254, localhost) were refused with HTTP 400. Demo video and screenshots are in `video/` and `screenshots/`; the numbers shown in the video were measured at recording time, and the repo docs hold the final numbers.
+Deployed: site at https://slopgate-ten.vercel.app, broker at https://slopgate-api.vercel.app. Backend suite in an isolated env with pinned deps: **613 passed, 8 skipped, 0 failed** (5 Dec 2026, 347 s; see `docs/EVIDENCE.md` for the breakdown of the skips). Adversarial suite 15/15; verifier benchmark 13/13; behaviour audit 23/23 synthetic fixture pages. Against the hosted broker on 4 Dec 2026: the hallucinated preset returned HALLUCINATED, the real-bug presets (Python and TypeScript) CONFIRMED in Vercel Sandbox, the duplicate preset DUPLICATE and the prompt-injection preset HALLUCINATED; a real GitHub repo with an invented function returned HALLUCINATED; four unsafe inputs (repo_path outside `demo-repos/`, a local repo_url, 169.254.169.254, localhost) were refused with HTTP 400. Demo video and screenshots are in `video/` and `screenshots/`; the numbers shown in the video were measured at recording time, and the repo docs hold the final numbers.
 
 ## License
 

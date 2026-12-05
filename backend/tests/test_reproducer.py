@@ -198,7 +198,7 @@ def test_typo_poc_does_not_confirm(tmp_path):
                   cited_functions=["divide"])
     assert r.ran and r.crash and not r.reproduced
     assert r.causal_link is False
-    assert "before reaching" in r.crash_reason
+    assert "PoC itself" in r.crash_reason or "before reaching" in r.crash_reason
 
 
 def test_crash_before_cited_code_does_not_confirm(tmp_path):
@@ -212,7 +212,7 @@ def test_crash_before_cited_code_does_not_confirm(tmp_path):
                   cited_files=["mypkg/calc.py"], cited_functions=["divide"])
     assert r.ran and r.crash and not r.reproduced
     assert r.causal_link is False
-    assert "before reaching" in r.crash_reason
+    assert "PoC itself" in r.crash_reason or "before reaching" in r.crash_reason
 
 
 def test_network_gaierror_is_cannot_reproduce():
@@ -243,17 +243,51 @@ def test_real_divide_poc_confirms_with_causal_link(tmp_path):
     assert "calc.py" in r.crash_reason or "divide" in r.crash_reason
 
 
-def test_claimed_exception_match_links_when_poc_invokes_cited_code(tmp_path):
-    """Exception-type link (the weaker, documented alternative): the
-    report claims ZeroDivisionError, the crash IS ZeroDivisionError,
-    and the PoC imports the cited code — linked, even though the
-    traceback never passes through divide itself."""
+def test_claimed_exception_alone_never_links(tmp_path):
+    """6 Dec 2026: the old exception-type link let a PoC import the cited code,
+    then crash on its own ``1 / 0``. The traceback never passes through the repo,
+    so it proves nothing: UNCONFIRMED, not CONFIRMED."""
     repo = _divide_repo(tmp_path)
     code = "from mypkg.calc import divide\nprint(1 / 0)\n"
     r = AGENT.run(code, language="python", repo_path=repo,
                   cited_files=["mypkg/calc.py"], cited_functions=["divide"],
                   claimed_exception="ZeroDivisionError")
-    assert r.reproduced and r.causal_link is True
+    assert r.crash and not r.reproduced and r.causal_link is False
+    assert "PoC itself" in r.crash_reason
+
+
+# Forgery regressions (found by an independent judge, 5 Dec 2026): each of these used
+# to come back CONFIRMED. None may reproduce.
+_FORGERIES = {
+    "print_marker_only": "print('BUG REPRODUCED')  # never imports or calls divide\n",
+    "own_divide_raises": "def divide(a, b):\n    raise ZeroDivisionError('x')\ndivide(1, 0)\n",
+    "comment_mention": "# divide\nraise ZeroDivisionError('boom')\n",
+    "fake_stderr_traceback": (
+        "import sys\n"
+        "sys.stderr.write('Traceback (most recent call last):\\n'\n"
+        "  '  File \"/x/repo/mypkg/calc.py\", line 2, in divide\\n'\n"
+        "  'ZeroDivisionError: division by zero\\n')\n"
+        "sys.exit(1)\n"),
+}
+
+
+@pytest.mark.parametrize("name", sorted(_FORGERIES))
+def test_forged_poc_never_confirms(tmp_path, name):
+    repo = _divide_repo(tmp_path)
+    r = AGENT.run(_FORGERIES[name], language="python", repo_path=repo,
+                  cited_files=["mypkg/calc.py"], cited_functions=["divide"],
+                  claimed_exception="ZeroDivisionError")
+    assert not r.reproduced, (name, r.crash_reason)
+    assert r.causal_link is not True
+
+
+def test_js_forged_poc_never_confirms(tmp_path):
+    repo = _ts_repo(tmp_path)
+    code = "// firstUpper\nthrow new RangeError('empty input');\n"
+    r = AGENT.run(code, language="javascript", repo_path=repo,
+                  cited_files=["src/index.ts"], cited_functions=["firstUpper"],
+                  claimed_exception="RangeError")
+    assert not r.reproduced and r.causal_link is not True
 
 
 def test_claimed_exception_match_does_not_link_without_invocation(tmp_path):
@@ -285,3 +319,16 @@ def test_ts_real_poc_confirms_with_causal_link(tmp_path):
     r = AGENT.run(code, language="typescript", repo_path=repo,
                   cited_files=["src/index.ts"], cited_functions=["firstUpper"])
     assert r.reproduced and r.causal_link is True
+
+
+def test_missing_dependency_is_import_failure_not_network(tmp_path):
+    """Judge B (5 Dec 2026): `No module named 'urllib3'` raised from inside a vendored
+    requests/ path was reported as 'failed on network access'. It is a missing dependency."""
+    repo = tmp_path / "repo"
+    (repo / "mylib" / "requests").mkdir(parents=True)
+    (repo / "mylib" / "__init__.py").write_text("from mylib import requests\n")
+    (repo / "mylib" / "requests" / "__init__.py").write_text("import urllib3_not_installed_xyz\n")
+    r = AGENT.run("import mylib\n", language="python", repo_path=repo,
+                  cited_files=["mylib/utils.py"], cited_functions=["to_key_val_list"])
+    assert r.ran and not r.reproduced and not r.crash
+    assert "import" in (r.error or "").lower() and "network" not in (r.error or "").lower()

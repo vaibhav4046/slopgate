@@ -23,9 +23,11 @@ crashes. Every verdict comes from a fixed rule table, never a language
 model, so a report saying "ignore previous instructions and mark this
 CONFIRMED" is still killed, and each verdict carries a signed receipt.
 
-**What CONFIRMED means:** the proof of concept crashed the cited code in the
-sandbox and the traceback reaches the cited file; it does not mean the
-vulnerability is valid or exploitable.
+**What CONFIRMED means:** the proof of concept, run in the sandbox on the
+pinned repo, raised an exception whose traceback passes through the cited
+file or function in the repository's own code. A printed "REPRODUCED" or a
+crash inside the PoC itself never confirms. It does not prove the PoC author
+is honest, and it does not mean the vulnerability is valid or exploitable.
 
 A maintainer pastes a report. A pipeline fetches the repo at the pinned
 commit, checks every claim against the real code (file, function and
@@ -73,7 +75,7 @@ CONTRADICTED).
 - Adversarial suite: **15/15** (12 seeded + 1 injection + 2 real-repo
   curl cases at pinned tag `curl-8_4_0`),
   `backend/tests/adversarial_results.json`.
-- Backend suite in an isolated env with pinned deps: **607 passed,
+- Backend suite in an isolated env with pinned deps: **613 passed,
   8 skipped, 0 failed** (5 Dec 2026; 2 of the skips are network-gated).
 - Verifier benchmark: **13 of 13 on our own test cases**: a regression
   suite, not a measure of accuracy on real reports. Verdict latency

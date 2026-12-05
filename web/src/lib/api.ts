@@ -296,6 +296,7 @@ export interface SubmitInput {
  * Callers must catch the throw and show the backend-unreachable state.
  */
 export async function submitReport(input: SubmitInput): Promise<Sourced<Report>> {
+  let refusal: Error | null = null;
   if (API_BASE) {
     try {
       const ctrl = new AbortController();
@@ -317,9 +318,21 @@ export async function submitReport(input: SubmitInput): Promise<Sourced<Report>>
         backendLive = true;
         return { data: normalizeReport(await res.json()), source: "live" };
       }
+      if (res.status >= 400 && res.status < 500 && res.status !== 429) {
+        // The backend is up and refused this input: say why, never "not reachable".
+        backendLive = true;
+        let reason = `HTTP ${res.status}`;
+        try {
+          const j = await res.json();
+          const d = j?.detail;
+          reason = typeof d === "string" ? d : d ? JSON.stringify(d).slice(0, 300) : reason;
+        } catch { /* keep the status line */ }
+        refusal = new Error(`The backend refused this input: ${reason}`);
+      }
     } catch {
       /* fall through to the walkthrough gate below */
     }
+    if (refusal) throw refusal;
   }
   const walkthrough = walkthroughReport(input);
   if (walkthrough) return { data: walkthrough, source: "seeded" };

@@ -200,7 +200,7 @@ and adds the skills in `claude-code/skills/`. Setup:
 | Core | `backend/slopgate/{parser,evidence,reproducer,sandbox_vercel,dedup,fixer,judge,pipeline,slop,cache,eval_report,models}.py` |
 | Agent-side checks | `backend/slopgate/audit/`, `backend/slopgate/gate/`, `backend/slopgate/rules_select.py` |
 | Data | `backend/data/` (corpus, `repo_commits.txt`, rule catalogues) |
-| Tests | `backend/tests/` (607 passed, 8 skipped on 5 Dec 2026; see `docs/EVIDENCE.md`), `adversarial_cases.json`, `adversarial_results.json` |
+| Tests | `backend/tests/` (613 passed, 8 skipped on 5 Dec 2026; see `docs/EVIDENCE.md`), `adversarial_cases.json`, `adversarial_results.json` |
 | Demo repos | `demo-repos/py-buggy`, `demo-repos/ts-buggy` |
 | MCP + plugin | `mcp-server/server.py`, `mcp-server/test_stdio.py`, `.claude-plugin/`, `claude-code/` |
 | Frontend | `web/` |
