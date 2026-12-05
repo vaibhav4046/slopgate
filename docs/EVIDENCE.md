@@ -47,7 +47,7 @@ Two dated findings that shape every corpus claim:
 | Injection case | **1/1** (HALLUCINATED) | same artefact, `inject-py-fake-function` | same command |
 | Real-repo curl cases | **2/2** (`real-curl-hallucinated` → HALLUCINATED, `real-curl-advisory` → UNCONFIRMED, pinned tag `curl-8_4_0`) | same artefact | same command (needs the env flag; without it the two cases are recorded SKIPPED — see the trap below) |
 | **Total** | **15/15** | same artefact | same command |
-| Backend suite | **366 passed, 6 skipped, 0 failed** | isolated env with pinned deps, 4 Dec 2026, in two runs: the full suite without the network flag gave 364 passed / 8 skipped; the 2 network-gated tests in `test_no_git_snapshot.py` then passed with `SLOPGATE_RUN_REAL_REPO=1`. The 6 remaining skips need bwrap (4), Redis (1) or a test database (1) | from `backend/`: `SLOPGATE_RUN_REAL_REPO=1 uv run --no-project --python 3.12 --with-requirements requirements.txt --with vercel==0.13.4 --with playwright python -m pytest -q`. The run that produced this count set `SLOPAGATE_RUN_REAL_REPO=1` (legacy spelling, still accepted), so the curl cases ran |
+| Backend suite | **376 passed, 8 skipped, 0 failed** | isolated env with pinned deps (`requirements.txt` + pytest, pytest-asyncio, playwright), 4 Dec 2026, one run of 390 s, no network flag. The 8 skips: 2 network-gated tests in `test_no_git_snapshot.py` (need `SLOPGATE_RUN_REAL_REPO=1`; they passed in the earlier 366 run and were not re-run in this one), bwrap (4), Redis (1), a test database (1) | from `backend/`: `uv run --with-requirements requirements.txt --with pytest --with pytest-asyncio --with playwright python -m pytest tests -q` |
 | Judge novel probes T1–T12 + extra | **13/13 match expectation** | `docs/judge-probes-2026-12-02.json`, 2 Dec 2026 | `backend/.venv/bin/python scripts/judge-probes.py` |
 | Failure taxonomy | F1–F10 | `docs/EVAL.md` + `backend/slopgate/eval_report.py` | — |
 | Language scope | Python + TypeScript reproduction; C/C++ evidence checks only | `docs/EVAL.md`, README | — |
@@ -134,14 +134,15 @@ Source: `scripts/e2e-autonomous.py`, `docs/E2E-AUTONOMOUS.md`,
 Source: `mcp-server/server.py` (counted from the `@server.tool()`
 decorators at HEAD).
 
-- **13 tools:** `audit_report`, `verify_claims`, `reproduce_poc`,
+- **18 tools:** `audit_report`, `verify_claims`, `reproduce_poc`,
   `propose_fix`, `diagnose_slop`, `remediate_slop`, `list_verdicts`,
   `audit_site`, `gate_page`, `gate_repo`, `gate_flow`, `design_brief`,
-  `list_rules`; plus resource `slopgate://verdicts` and prompt
-  `audit_report_prompt`.
+  `list_rules`, and the Claude Code workflow tools `session_audit`,
+  `code_scan`, `backup_clone`, `verify_changes`, `apply_clone`; plus resource
+  `slopgate://verdicts` and prompt `audit_report_prompt`.
 - The stdio smoke test (`mcp-server/test_stdio.py --full`) was last
   recorded on 2 Dec 2026, when the server had 7 tools; it has not been
-  re-recorded for the 13-tool server, so no current pass count is
+  re-recorded for the 18-tool server, so no current pass count is
   claimed here.
 - Claude Code plugin: `.claude-plugin/plugin.json` and
   `.claude-plugin/marketplace.json` (`/plugin marketplace add
@@ -210,6 +211,12 @@ invented to replace what was removed.
 - Tamper detection: a tampered receipt fails offline verification
   (judge probe, `test-report.md` §3).
 
+## 7b. Claude Code workflow and control experiment
+
+- Session audit of this project's own build transcript (8 UNSUPPORTED test-total claims disclosed, not hidden): `docs/AGENT-SESSION-WORKFLOW.md`, `docs/SESSION-AUDIT-BUILD.json`.
+- Control experiment, 30 respected sites vs the slop sample: the gate does not separate them (17% vs 16% FAIL), the marker engine separates weakly (median 10 vs 15): `docs/REAL-VS-SLOP.md`, `docs/CONTROL-RESULTS.json`, `docs/CONTROL-MARKER-SCORES.json`.
+- Measured throughput (one core): `docs/THROUGHPUT.json`. Sources for the size of the problem: `docs/RESEARCH-REAL-VS-SLOP.md`.
+
 ## 8. What is NOT claimed
 
 - **No billion.** No corpus count above 146 analysed examples / 32
@@ -241,12 +248,12 @@ invented to replace what was removed.
 | 146 examples / 32 patterns | §1 above; `backend/data/slop-patterns*.json` |
 | 47 labeled (31 slop / 16 real) | §1; `backend/data/slop-corpus-labeled.json` |
 | 15/15 eval | §2; `backend/tests/adversarial_results.json` |
-| 366 passed / 6 skipped / 0 failed | §2; isolated-env command in §2 |
+| 376 passed / 8 skipped / 0 failed | §2; isolated-env command in §2 |
 | 13/13 judge probes | §2; `docs/judge-probes-2026-12-02.json` |
 | 13/13 benchmark, 0.287s median | §3; `docs/benchmark-results.json` |
 | 23/23 audit fixture pages | §3; `benchmarks/REPORT.md` §2 |
 | 15/15 E2E, 15 receipts verified | §4; `docs/e2e-run-2026-12-02.json` |
-| 13 MCP tools | §5; `mcp-server/server.py` |
+| 18 MCP tools | §5; `mcp-server/server.py` |
 | Hosted broker live run | §5c |
 | 34 → 15 remediation | §6; `docs/REMEDIATION.md` |
 | 7/100 diagnose probe | §6; `diagnose_html` |

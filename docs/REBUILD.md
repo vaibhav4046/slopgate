@@ -46,20 +46,24 @@ The rebuild takes a slop page and returns a cleaner page built only from what th
 - `backend/tests/test_public_guards.py`: the endpoint refuses private URLs in public mode.
 - `scripts/rebuild_bench.py` rebuilds the 12 fictional slop pages and every reachable real site in `docs/SLOP100-BEFORE.json`. It gates both versions in a real browser at 1440/768/390 px and writes `docs/REBUILD-RESULTS.json`. Rebuilt HTML of real sites stays local in `build/rebuild/` because it is their copy; only the measurements are published.
 
-## Results (`docs/REBUILD-RESULTS.json`, 4 Dec 2026)
+## Results (`docs/REBUILD-RESULTS.json`, 4 Dec 2026, final gate rules)
 
-`python scripts/rebuild_bench.py 4 110`: 121 pages, 120 rebuilt and gated, 1 run error (aiaware.io did not load within 25 s).
+`python scripts/rebuild_bench.py 3`: 122 pages (12 fictional, 110 real), all 122 rebuilt and gated, 0 run errors.
+The earlier run under stricter v1 rules (52 -> 107 PASS of 108, errors 79 -> 1) is kept as
+`docs/REBUILD-RESULTS.v1-prior-rules.json`; the gate rules were relaxed since (see `docs/REAL-VS-SLOP.md`), so the two are not comparable.
 
-| | pages | gate PASS before → after | gate errors before → after | gate warnings before → after |
+| | pages | gate PASS before -> after | gate errors before -> after | gate warnings before -> after |
 |---|---|---|---|---|
-| Real slop sites | 108 | 52 → 107 | 79 → 1 | 384 → 0 |
-| Fictional slop pages | 12 | 0 → 0 | 24 → 12 | 84 → 0 |
+| Real slop sites | 110 | 91 -> 109 | 21 -> 1 | 444 -> 3 |
+| Fictional slop pages | 12 | 0 -> 0 | 12 -> 12 | 96 -> 0 |
 
-- Median diagnose slop score (real sites): 15 → 3. Fictional pages: 22 → 3.
+- Real sites, before: 91 PASS, 18 FAIL, 1 INCONCLUSIVE (site-blocked). After: 109 PASS, 1 FAIL.
+- Median diagnose slop score (real sites): 15 -> 3. Fictional pages: 22 -> 3.
 - No page scored worse after the rebuild, and no page went from PASS to FAIL.
+- A PASS is a statement that no checkable defect was found, not that the page is good: the same gate fails 17% of 30 respected product sites (`docs/CONTROL-RESULTS.json`).
 - **The 12 fictional pages are all slop, so nothing concrete survives.** Each rebuild is the brand, an empty page and a `needs_human` list ("write what it does, for whom, in one sentence"). The gate fails each with `page-crash`, the rule for fewer than 40 visible characters. That is the correct answer: there is nothing true to publish yet. An earlier run showed 12 of 12 passing; that was a bug (see below), not a better result.
 - The one real failure is openclawdir.com, and it is the correct answer. Re-checked alone three times: the site answers the headless browser with an error page (`http-error`, fewer than 40 visible characters; plain `curl` gets a 200), so the "before" page is already empty and the rebuild has nothing to keep. It returns the brand and a `needs_human` list, and the gate fails it with `page-crash`.
-- 43 of 108 real rebuilds and all 12 fictional ones list `needs_human` items, mostly "no product screenshot on the page". The rebuild says so instead of faking one.
+- 43 of 110 real rebuilds and all 12 fictional ones list `needs_human` items, mostly "no product screenshot on the page". The rebuild says so instead of faking one.
 
 ### Bugs found and fixed before this run
 

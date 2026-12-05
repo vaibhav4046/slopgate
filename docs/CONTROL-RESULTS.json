@@ -1,0 +1,1507 @@
+{
+ "summary": {
+  "sites": 30,
+  "gated": 30,
+  "failed_to_load": 0,
+  "verdicts": {
+   "FAIL": 5,
+   "INCONCLUSIVE": 1,
+   "PASS": 24
+  },
+  "median_errors": 0.0,
+  "median_warns": 4.0,
+  "run_utc": "2026-12-04T21:52:01Z"
+ },
+ "results": [
+  {
+   "name": "Airbnb",
+   "url": "https://www.airbnb.com/",
+   "verdict": "FAIL",
+   "errors": 1,
+   "warns": 0,
+   "advisories": 2,
+   "rules": [
+    {
+     "severity": "error",
+     "rule": "mobile-overflow",
+     "message": "Page scrolls sideways at phone/tablet width."
+    },
+    {
+     "severity": "advisory",
+     "rule": "no-product-visual",
+     "message": "No product screenshot, demo or large visual above or below the fold."
+    },
+    {
+     "severity": "advisory",
+     "rule": "flat-type-hierarchy",
+     "message": "Three or fewer distinct text sizes: no real type scale."
+    }
+   ],
+   "secs": 4.4
+  },
+  {
+   "name": "Anthropic",
+   "url": "https://www.anthropic.com/",
+   "verdict": "PASS",
+   "errors": 0,
+   "warns": 3,
+   "advisories": 1,
+   "rules": [
+    {
+     "severity": "warn",
+     "rule": "unlabeled-input",
+     "message": "1 form control(s) without a label."
+    },
+    {
+     "severity": "advisory",
+     "rule": "nested-cards",
+     "message": "Cards inside cards."
+    },
+    {
+     "severity": "warn",
+     "rule": "banned-phrase",
+     "message": "3 phrase(s) from the combined ban list: Learn more, Read more, powerful."
+    },
+    {
+     "severity": "warn",
+     "rule": "unsourced-claim",
+     "message": "2 number/quote/logo claim(s) have no source in the facts ledger (no facts.json supplied, so all are unchecked)."
+    }
+   ],
+   "secs": 5.0
+  },
+  {
+   "name": "Apple",
+   "url": "https://www.apple.com/",
+   "verdict": "PASS",
+   "errors": 0,
+   "warns": 4,
+   "advisories": 5,
+   "rules": [
+    {
+     "severity": "warn",
+     "rule": "missing-meta-description",
+     "message": "No meta description."
+    },
+    {
+     "severity": "warn",
+     "rule": "missing-favicon",
+     "message": "No favicon link."
+    },
+    {
+     "severity": "warn",
+     "rule": "empty-button",
+     "message": "9 button/link(s) with no accessible name."
+    },
+    {
+     "severity": "advisory",
+     "rule": "line-length",
+     "message": "Most paragraphs run past ~95 characters per line."
+    },
+    {
+     "severity": "advisory",
+     "rule": "radial-halo",
+     "message": "Radial gradient halo behind content."
+    },
+    {
+     "severity": "advisory",
+     "rule": "no-loading-or-error-state",
+     "message": "Form present but no loading/error state visible in the page."
+    },
+    {
+     "severity": "advisory",
+     "rule": "marketing-buzzword",
+     "message": "Generic marketing phrases: supercharge."
+    },
+    {
+     "severity": "advisory",
+     "rule": "banned-phrase",
+     "message": "2 phrase(s) from the combined ban list: Learn more, powerful."
+    },
+    {
+     "severity": "warn",
+     "rule": "unsourced-claim",
+     "message": "1 number/quote/logo claim(s) have no source in the facts ledger (no facts.json supplied, so all are unchecked)."
+    }
+   ],
+   "secs": 5.5
+  },
+  {
+   "name": "Basecamp",
+   "url": "https://basecamp.com/",
+   "verdict": "FAIL",
+   "errors": 1,
+   "warns": 2,
+   "advisories": 1,
+   "rules": [
+    {
+     "severity": "error",
+     "rule": "broken-image",
+     "message": "44 image(s) failed to load."
+    },
+    {
+     "severity": "warn",
+     "rule": "unlabeled-input",
+     "message": "1 form control(s) without a label."
+    },
+    {
+     "severity": "advisory",
+     "rule": "banned-phrase",
+     "message": "1 phrase(s) from the combined ban list: Discover."
+    },
+    {
+     "severity": "warn",
+     "rule": "unsourced-claim",
+     "message": "3 number/quote/logo claim(s) have no source in the facts ledger (no facts.json supplied, so all are unchecked)."
+    }
+   ],
+   "secs": 4.8
+  },
+  {
+   "name": "Clerk",
+   "url": "https://clerk.com/",
+   "verdict": "FAIL",
+   "errors": 1,
+   "warns": 6,
+   "advisories": 6,
+   "rules": [
+    {
+     "severity": "error",
+     "rule": "placeholder-text",
+     "message": "Placeholder or unfinished copy on the page."
+    },
+    {
+     "severity": "warn",
+     "rule": "empty-button",
+     "message": "19 button/link(s) with no accessible name."
+    },
+    {
+     "severity": "warn",
+     "rule": "low-contrast",
+     "message": "25% of sampled text fails WCAG AA contrast."
+    },
+    {
+     "severity": "advisory",
+     "rule": "tiny-text",
+     "message": "22% of text is under 12px."
+    },
+    {
+     "severity": "advisory",
+     "rule": "identical-card-grid",
+     "message": "3+ same-shaped cards in a row (the three-feature-cards template)."
+    },
+    {
+     "severity": "advisory",
+     "rule": "icon-tile-stack",
+     "message": "Rounded icon tile above a heading, repeated."
+    },
+    {
+     "severity": "advisory",
+     "rule": "radial-halo",
+     "message": "Radial gradient halo behind content."
+    },
+    {
+     "severity": "advisory",
+     "rule": "marquee",
+     "message": "Auto-scrolling marquee."
+    },
+    {
+     "severity": "advisory",
+     "rule": "nested-cards",
+     "message": "Cards inside cards."
+    },
+    {
+     "severity": "warn",
+     "rule": "layout-template-fingerprint",
+     "message": "5 template tells together (identical-card-grid, icon-tile-stack, radial-halo, marquee, nested-cards): reads as the default generated page. S"
+    },
+    {
+     "severity": "warn",
+     "rule": "marketing-buzzword",
+     "message": "Generic marketing phrases: empower, leverage, seamless."
+    },
+    {
+     "severity": "warn",
+     "rule": "banned-phrase",
+     "message": "5 phrase(s) from the combined ban list: Discover, Explore, Get started, elevate, powerful."
+    },
+    {
+     "severity": "warn",
+     "rule": "unsourced-claim",
+     "message": "2 number/quote/logo claim(s) have no source in the facts ledger (no facts.json supplied, so all are unchecked)."
+    }
+   ],
+   "secs": 4.6
+  },
+  {
+   "name": "Cloudflare",
+   "url": "https://www.cloudflare.com/",
+   "verdict": "PASS",
+   "errors": 0,
+   "warns": 4,
+   "advisories": 5,
+   "rules": [
+    {
+     "severity": "warn",
+     "rule": "console-errors",
+     "message": "1 console error(s)."
+    },
+    {
+     "severity": "warn",
+     "rule": "low-contrast",
+     "message": "23% of sampled text fails WCAG AA contrast."
+    },
+    {
+     "severity": "advisory",
+     "rule": "skipped-heading",
+     "message": "Heading levels skip (e.g. h1 \u2192 h3)."
+    },
+    {
+     "severity": "advisory",
+     "rule": "radial-halo",
+     "message": "Radial gradient halo behind content."
+    },
+    {
+     "severity": "advisory",
+     "rule": "marquee",
+     "message": "Auto-scrolling marquee."
+    },
+    {
+     "severity": "advisory",
+     "rule": "nested-cards",
+     "message": "Cards inside cards."
+    },
+    {
+     "severity": "warn",
+     "rule": "layout-template-fingerprint",
+     "message": "3 template tells together."
+    },
+    {
+     "severity": "advisory",
+     "rule": "banned-phrase",
+     "message": "1 phrase(s) from the combined ban list: Whether you're."
+    },
+    {
+     "severity": "warn",
+     "rule": "unsourced-claim",
+     "message": "19 number/quote/logo claim(s) have no source in the facts ledger (no facts.json supplied, so all are unchecked)."
+    }
+   ],
+   "secs": 5.7
+  },
+  {
+   "name": "Datadog",
+   "url": "https://www.datadoghq.com/",
+   "verdict": "FAIL",
+   "errors": 1,
+   "warns": 2,
+   "advisories": 4,
+   "rules": [
+    {
+     "severity": "error",
+     "rule": "stub-link",
+     "message": "4 visible link(s) go nowhere (href=\"#\" / empty)."
+    },
+    {
+     "severity": "warn",
+     "rule": "unlabeled-input",
+     "message": "1 form control(s) without a label."
+    },
+    {
+     "severity": "advisory",
+     "rule": "skipped-heading",
+     "message": "Heading levels skip (e.g. h1 \u2192 h3)."
+    },
+    {
+     "severity": "advisory",
+     "rule": "ai-color-palette",
+     "message": "Violet/purple gradient stops."
+    },
+    {
+     "severity": "advisory",
+     "rule": "gradient-text",
+     "message": "Gradient-filled text."
+    },
+    {
+     "severity": "advisory",
+     "rule": "marketing-buzzword",
+     "message": "Generic marketing phrases: empower."
+    },
+    {
+     "severity": "warn",
+     "rule": "banned-phrase",
+     "message": "4 phrase(s) from the combined ban list: Discover, Explore, Get started, Learn more."
+    }
+   ],
+   "secs": 8.4
+  },
+  {
+   "name": "Figma",
+   "url": "https://www.figma.com/",
+   "verdict": "PASS",
+   "errors": 0,
+   "warns": 4,
+   "advisories": 3,
+   "rules": [
+    {
+     "severity": "warn",
+     "rule": "empty-button",
+     "message": "1 button/link(s) with no accessible name."
+    },
+    {
+     "severity": "advisory",
+     "rule": "icon-tile-stack",
+     "message": "Rounded icon tile above a heading, repeated."
+    },
+    {
+     "severity": "advisory",
+     "rule": "no-product-visual",
+     "message": "No product screenshot, demo or large visual above or below the fold."
+    },
+    {
+     "severity": "advisory",
+     "rule": "radial-halo",
+     "message": "Radial gradient halo behind content."
+    },
+    {
+     "severity": "warn",
+     "rule": "layout-template-fingerprint",
+     "message": "3 template tells together."
+    },
+    {
+     "severity": "warn",
+     "rule": "banned-phrase",
+     "message": "3 phrase(s) from the combined ban list: Explore, Get started, powerful."
+    },
+    {
+     "severity": "warn",
+     "rule": "unsourced-claim",
+     "message": "2 number/quote/logo claim(s) have no source in the facts ledger (no facts.json supplied, so all are unchecked)."
+    }
+   ],
+   "secs": 6.4
+  },
+  {
+   "name": "GitHub",
+   "url": "https://github.com/",
+   "verdict": "PASS",
+   "errors": 0,
+   "warns": 3,
+   "advisories": 4,
+   "rules": [
+    {
+     "severity": "warn",
+     "rule": "empty-button",
+     "message": "2 button/link(s) with no accessible name."
+    },
+    {
+     "severity": "advisory",
+     "rule": "marquee",
+     "message": "Auto-scrolling marquee."
+    },
+    {
+     "severity": "advisory",
+     "rule": "nested-cards",
+     "message": "Cards inside cards."
+    },
+    {
+     "severity": "advisory",
+     "rule": "no-loading-or-error-state",
+     "message": "Form present but no loading/error state visible in the page."
+    },
+    {
+     "severity": "advisory",
+     "rule": "marketing-buzzword",
+     "message": "Generic marketing phrases: streamline."
+    },
+    {
+     "severity": "warn",
+     "rule": "banned-phrase",
+     "message": "3 phrase(s) from the combined ban list: Explore, Get started, Learn more."
+    },
+    {
+     "severity": "warn",
+     "rule": "unsourced-claim",
+     "message": "8 number/quote/logo claim(s) have no source in the facts ledger (no facts.json supplied, so all are unchecked)."
+    }
+   ],
+   "secs": 6.9
+  },
+  {
+   "name": "Hacker News",
+   "url": "https://news.ycombinator.com/",
+   "verdict": "FAIL",
+   "errors": 1,
+   "warns": 8,
+   "advisories": 4,
+   "rules": [
+    {
+     "severity": "error",
+     "rule": "mobile-overflow",
+     "message": "Page scrolls sideways at phone/tablet width."
+    },
+    {
+     "severity": "warn",
+     "rule": "missing-h1",
+     "message": "No visible <h1>: first sentence of who-it-is-for has no anchor."
+    },
+    {
+     "severity": "warn",
+     "rule": "missing-meta-description",
+     "message": "No meta description."
+    },
+    {
+     "severity": "warn",
+     "rule": "missing-og-image",
+     "message": "No og:image: shared links show a blank card."
+    },
+    {
+     "severity": "warn",
+     "rule": "missing-alt",
+     "message": "1 image(s) with no alt attribute."
+    },
+    {
+     "severity": "warn",
+     "rule": "unlabeled-input",
+     "message": "1 form control(s) without a label."
+    },
+    {
+     "severity": "warn",
+     "rule": "empty-button",
+     "message": "31 button/link(s) with no accessible name."
+    },
+    {
+     "severity": "warn",
+     "rule": "low-contrast",
+     "message": "84% of sampled text fails WCAG AA contrast."
+    },
+    {
+     "severity": "advisory",
+     "rule": "tiny-text",
+     "message": "51% of text is under 12px."
+    },
+    {
+     "severity": "advisory",
+     "rule": "flat-type-hierarchy",
+     "message": "Three or fewer distinct text sizes: no real type scale."
+    },
+    {
+     "severity": "advisory",
+     "rule": "no-loading-or-error-state",
+     "message": "Form present but no loading/error state visible in the page."
+    },
+    {
+     "severity": "advisory",
+     "rule": "banned-phrase",
+     "message": "1 phrase(s) from the combined ban list: Discover."
+    },
+    {
+     "severity": "warn",
+     "rule": "unsourced-claim",
+     "message": "17 number/quote/logo claim(s) have no source in the facts ledger (no facts.json supplied, so all are unchecked)."
+    }
+   ],
+   "secs": 5.9
+  },
+  {
+   "name": "HashiCorp",
+   "url": "https://www.hashicorp.com/",
+   "verdict": "PASS",
+   "errors": 0,
+   "warns": 4,
+   "advisories": 4,
+   "rules": [
+    {
+     "severity": "warn",
+     "rule": "overused-font",
+     "message": "Top font(s) are the generation defaults: system-ui."
+    },
+    {
+     "severity": "advisory",
+     "rule": "ai-color-palette",
+     "message": "Violet/purple gradient stops."
+    },
+    {
+     "severity": "advisory",
+     "rule": "marquee",
+     "message": "Auto-scrolling marquee."
+    },
+    {
+     "severity": "warn",
+     "rule": "layout-template-fingerprint",
+     "message": "3 template tells together."
+    },
+    {
+     "severity": "advisory",
+     "rule": "no-loading-or-error-state",
+     "message": "Form present but no loading/error state visible in the page."
+    },
+    {
+     "severity": "advisory",
+     "rule": "marketing-buzzword",
+     "message": "Generic marketing phrases: enterprise-grade, streamline."
+    },
+    {
+     "severity": "warn",
+     "rule": "banned-phrase",
+     "message": "5 phrase(s) from the combined ban list: Discover, Get started, Learn more, ecosystem, landscape."
+    },
+    {
+     "severity": "warn",
+     "rule": "unsourced-claim",
+     "message": "7 number/quote/logo claim(s) have no source in the facts ledger (no facts.json supplied, so all are unchecked)."
+    }
+   ],
+   "secs": 7.0
+  },
+  {
+   "name": "Linear",
+   "url": "https://linear.app/",
+   "verdict": "PASS",
+   "errors": 0,
+   "warns": 5,
+   "advisories": 6,
+   "rules": [
+    {
+     "severity": "warn",
+     "rule": "unlabeled-input",
+     "message": "1 form control(s) without a label."
+    },
+    {
+     "severity": "warn",
+     "rule": "empty-button",
+     "message": "2 button/link(s) with no accessible name."
+    },
+    {
+     "severity": "warn",
+     "rule": "low-contrast",
+     "message": "30% of sampled text fails WCAG AA contrast."
+    },
+    {
+     "severity": "advisory",
+     "rule": "skipped-heading",
+     "message": "Heading levels skip (e.g. h1 \u2192 h3)."
+    },
+    {
+     "severity": "advisory",
+     "rule": "ai-color-palette",
+     "message": "Violet/purple gradient stops."
+    },
+    {
+     "severity": "advisory",
+     "rule": "radial-halo",
+     "message": "Radial gradient halo behind content."
+    },
+    {
+     "severity": "advisory",
+     "rule": "nested-cards",
+     "message": "Cards inside cards."
+    },
+    {
+     "severity": "warn",
+     "rule": "layout-template-fingerprint",
+     "message": "3 template tells together."
+    },
+    {
+     "severity": "advisory",
+     "rule": "marketing-buzzword",
+     "message": "Generic marketing phrases: streamline, world-class."
+    },
+    {
+     "severity": "advisory",
+     "rule": "banned-phrase",
+     "message": "2 phrase(s) from the combined ban list: Get started, Learn more."
+    },
+    {
+     "severity": "warn",
+     "rule": "unsourced-claim",
+     "message": "1 number/quote/logo claim(s) have no source in the facts ledger (no facts.json supplied, so all are unchecked)."
+    }
+   ],
+   "secs": 6.6
+  },
+  {
+   "name": "MongoDB",
+   "url": "https://www.mongodb.com/",
+   "verdict": "PASS",
+   "errors": 0,
+   "warns": 5,
+   "advisories": 5,
+   "rules": [
+    {
+     "severity": "warn",
+     "rule": "stub-link",
+     "message": "2 visible link(s) go nowhere (href=\"#\" / empty). One or two are often script-driven controls, so this does not block."
+    },
+    {
+     "severity": "warn",
+     "rule": "missing-h1",
+     "message": "No visible <h1>: first sentence of who-it-is-for has no anchor."
+    },
+    {
+     "severity": "advisory",
+     "rule": "no-product-visual",
+     "message": "No product screenshot, demo or large visual above or below the fold."
+    },
+    {
+     "severity": "advisory",
+     "rule": "flat-type-hierarchy",
+     "message": "Three or fewer distinct text sizes: no real type scale."
+    },
+    {
+     "severity": "advisory",
+     "rule": "marquee",
+     "message": "Auto-scrolling marquee."
+    },
+    {
+     "severity": "warn",
+     "rule": "layout-template-fingerprint",
+     "message": "3 template tells together."
+    },
+    {
+     "severity": "advisory",
+     "rule": "no-loading-or-error-state",
+     "message": "Form present but no loading/error state visible in the page."
+    },
+    {
+     "severity": "advisory",
+     "rule": "marketing-buzzword",
+     "message": "Generic marketing phrases: seamless, seamlessly."
+    },
+    {
+     "severity": "warn",
+     "rule": "banned-phrase",
+     "message": "5 phrase(s) from the combined ban list: Discover, Explore, Get started, Learn more, ecosystem."
+    },
+    {
+     "severity": "warn",
+     "rule": "unsourced-claim",
+     "message": "7 number/quote/logo claim(s) have no source in the facts ledger (no facts.json supplied, so all are unchecked)."
+    }
+   ],
+   "secs": 7.0
+  },
+  {
+   "name": "Mozilla",
+   "url": "https://www.mozilla.org/",
+   "verdict": "PASS",
+   "errors": 0,
+   "warns": 1,
+   "advisories": 2,
+   "rules": [
+    {
+     "severity": "warn",
+     "rule": "low-contrast",
+     "message": "14% of sampled text fails WCAG AA contrast."
+    },
+    {
+     "severity": "advisory",
+     "rule": "line-length",
+     "message": "Most paragraphs run past ~95 characters per line."
+    },
+    {
+     "severity": "advisory",
+     "rule": "flat-type-hierarchy",
+     "message": "Three or fewer distinct text sizes: no real type scale."
+    }
+   ],
+   "secs": 4.1
+  },
+  {
+   "name": "Notion",
+   "url": "https://www.notion.com/",
+   "verdict": "PASS",
+   "errors": 0,
+   "warns": 2,
+   "advisories": 1,
+   "rules": [
+    {
+     "severity": "advisory",
+     "rule": "centered-two-cta-hero",
+     "message": "Centered hero with exactly two CTA buttons."
+    },
+    {
+     "severity": "warn",
+     "rule": "banned-phrase",
+     "message": "3 phrase(s) from the combined ban list: Explore, Get started, Learn more."
+    },
+    {
+     "severity": "warn",
+     "rule": "unsourced-claim",
+     "message": "1 number/quote/logo claim(s) have no source in the facts ledger (no facts.json supplied, so all are unchecked)."
+    }
+   ],
+   "secs": 5.6
+  },
+  {
+   "name": "OpenAI",
+   "url": "https://openai.com/",
+   "verdict": "INCONCLUSIVE",
+   "errors": 0,
+   "warns": 1,
+   "advisories": 0,
+   "rules": [
+    {
+     "severity": "warn",
+     "rule": "site-blocked",
+     "message": "The site answered HTTP 403 to an automated browser, so its real page was never rendered. No verdict is possible from this load."
+    }
+   ],
+   "secs": 5.4
+  },
+  {
+   "name": "Perplexity",
+   "url": "https://www.perplexity.ai/",
+   "verdict": "PASS",
+   "errors": 0,
+   "warns": 3,
+   "advisories": 4,
+   "rules": [
+    {
+     "severity": "warn",
+     "rule": "console-errors",
+     "message": "4 console error(s)."
+    },
+    {
+     "severity": "warn",
+     "rule": "failed-requests",
+     "message": "2 request(s) failed (4xx/5xx)."
+    },
+    {
+     "severity": "advisory",
+     "rule": "no-product-visual",
+     "message": "No product screenshot, demo or large visual above or below the fold."
+    },
+    {
+     "severity": "advisory",
+     "rule": "radial-halo",
+     "message": "Radial gradient halo behind content."
+    },
+    {
+     "severity": "advisory",
+     "rule": "nested-cards",
+     "message": "Cards inside cards."
+    },
+    {
+     "severity": "warn",
+     "rule": "layout-template-fingerprint",
+     "message": "3 template tells together."
+    },
+    {
+     "severity": "advisory",
+     "rule": "banned-phrase",
+     "message": "1 phrase(s) from the combined ban list: Read more."
+    }
+   ],
+   "secs": 8.9
+  },
+  {
+   "name": "PostHog",
+   "url": "https://posthog.com/",
+   "verdict": "PASS",
+   "errors": 0,
+   "warns": 5,
+   "advisories": 5,
+   "rules": [
+    {
+     "severity": "warn",
+     "rule": "console-errors",
+     "message": "4 console error(s)."
+    },
+    {
+     "severity": "warn",
+     "rule": "empty-button",
+     "message": "13 button/link(s) with no accessible name."
+    },
+    {
+     "severity": "warn",
+     "rule": "low-contrast",
+     "message": "33% of sampled text fails WCAG AA contrast."
+    },
+    {
+     "severity": "advisory",
+     "rule": "skipped-heading",
+     "message": "Heading levels skip (e.g. h1 \u2192 h3)."
+    },
+    {
+     "severity": "advisory",
+     "rule": "icon-tile-stack",
+     "message": "Rounded icon tile above a heading, repeated."
+    },
+    {
+     "severity": "advisory",
+     "rule": "marquee",
+     "message": "Auto-scrolling marquee."
+    },
+    {
+     "severity": "advisory",
+     "rule": "nested-cards",
+     "message": "Cards inside cards."
+    },
+    {
+     "severity": "warn",
+     "rule": "layout-template-fingerprint",
+     "message": "3 template tells together."
+    },
+    {
+     "severity": "advisory",
+     "rule": "banned-phrase",
+     "message": "1 phrase(s) from the combined ban list: Get started."
+    },
+    {
+     "severity": "warn",
+     "rule": "unsourced-claim",
+     "message": "13 number/quote/logo claim(s) have no source in the facts ledger (no facts.json supplied, so all are unchecked)."
+    }
+   ],
+   "secs": 14.9
+  },
+  {
+   "name": "Ramp",
+   "url": "https://ramp.com/",
+   "verdict": "PASS",
+   "errors": 0,
+   "warns": 4,
+   "advisories": 2,
+   "rules": [
+    {
+     "severity": "warn",
+     "rule": "stub-link",
+     "message": "1 visible link(s) go nowhere (href=\"#\" / empty). One or two are often script-driven controls, so this does not block."
+    },
+    {
+     "severity": "warn",
+     "rule": "empty-button",
+     "message": "1 button/link(s) with no accessible name."
+    },
+    {
+     "severity": "advisory",
+     "rule": "nested-cards",
+     "message": "Cards inside cards."
+    },
+    {
+     "severity": "advisory",
+     "rule": "marketing-buzzword",
+     "message": "Generic marketing phrases: game changer, game-changer."
+    },
+    {
+     "severity": "warn",
+     "rule": "banned-phrase",
+     "message": "4 phrase(s) from the combined ban list: Explore, Get started, effortless, journey."
+    },
+    {
+     "severity": "warn",
+     "rule": "unsourced-claim",
+     "message": "7 number/quote/logo claim(s) have no source in the facts ledger (no facts.json supplied, so all are unchecked)."
+    }
+   ],
+   "secs": 8.1
+  },
+  {
+   "name": "Raycast",
+   "url": "https://www.raycast.com/",
+   "verdict": "PASS",
+   "errors": 0,
+   "warns": 8,
+   "advisories": 4,
+   "rules": [
+    {
+     "severity": "warn",
+     "rule": "stub-link",
+     "message": "1 visible link(s) go nowhere (href=\"#\" / empty). One or two are often script-driven controls, so this does not block."
+    },
+    {
+     "severity": "warn",
+     "rule": "unlabeled-input",
+     "message": "1 form control(s) without a label."
+    },
+    {
+     "severity": "warn",
+     "rule": "empty-button",
+     "message": "4 button/link(s) with no accessible name."
+    },
+    {
+     "severity": "advisory",
+     "rule": "skipped-heading",
+     "message": "Heading levels skip (e.g. h1 \u2192 h3)."
+    },
+    {
+     "severity": "warn",
+     "rule": "overused-font",
+     "message": "Top font(s) are the generation defaults: inter."
+    },
+    {
+     "severity": "advisory",
+     "rule": "ai-color-palette",
+     "message": "Violet/purple gradient stops."
+    },
+    {
+     "severity": "advisory",
+     "rule": "radial-halo",
+     "message": "Radial gradient halo behind content."
+    },
+    {
+     "severity": "advisory",
+     "rule": "nested-cards",
+     "message": "Cards inside cards."
+    },
+    {
+     "severity": "warn",
+     "rule": "layout-template-fingerprint",
+     "message": "4 template tells together."
+    },
+    {
+     "severity": "warn",
+     "rule": "marketing-buzzword",
+     "message": "Generic marketing phrases: seamless, seamlessly, unleash."
+    },
+    {
+     "severity": "warn",
+     "rule": "banned-phrase",
+     "message": "7 phrase(s) from the combined ban list: Explore, Get started, Learn more, Say goodbye to, effortless, effortlessly."
+    },
+    {
+     "severity": "warn",
+     "rule": "unsourced-claim",
+     "message": "8 number/quote/logo claim(s) have no source in the facts ledger (no facts.json supplied, so all are unchecked)."
+    }
+   ],
+   "secs": 15.4
+  },
+  {
+   "name": "Resend",
+   "url": "https://resend.com/",
+   "verdict": "PASS",
+   "errors": 0,
+   "warns": 5,
+   "advisories": 7,
+   "rules": [
+    {
+     "severity": "warn",
+     "rule": "unlabeled-input",
+     "message": "3 form control(s) without a label."
+    },
+    {
+     "severity": "advisory",
+     "rule": "line-length",
+     "message": "Most paragraphs run past ~95 characters per line."
+    },
+    {
+     "severity": "advisory",
+     "rule": "ai-color-palette",
+     "message": "Violet/purple gradient stops."
+    },
+    {
+     "severity": "advisory",
+     "rule": "gradient-text",
+     "message": "Gradient-filled text."
+    },
+    {
+     "severity": "advisory",
+     "rule": "radial-halo",
+     "message": "Radial gradient halo behind content."
+    },
+    {
+     "severity": "advisory",
+     "rule": "pulsing-dot",
+     "message": "Decorative pulsing dot."
+    },
+    {
+     "severity": "advisory",
+     "rule": "marquee",
+     "message": "Auto-scrolling marquee."
+    },
+    {
+     "severity": "advisory",
+     "rule": "nested-cards",
+     "message": "Cards inside cards."
+    },
+    {
+     "severity": "warn",
+     "rule": "layout-template-fingerprint",
+     "message": "6 template tells together (ai-color-palette, gradient-text, radial-halo, pulsing-dot, marquee, nested-cards): reads as the default generated"
+    },
+    {
+     "severity": "warn",
+     "rule": "marketing-buzzword",
+     "message": "Generic marketing phrases: best-in-class, empower, reimagine."
+    },
+    {
+     "severity": "warn",
+     "rule": "banned-phrase",
+     "message": "6 phrase(s) from the combined ban list: Explore, Get started, Learn more, journey, powerful, unlock."
+    },
+    {
+     "severity": "warn",
+     "rule": "unsourced-claim",
+     "message": "6 number/quote/logo claim(s) have no source in the facts ledger (no facts.json supplied, so all are unchecked)."
+    }
+   ],
+   "secs": 15.3
+  },
+  {
+   "name": "Shopify",
+   "url": "https://www.shopify.com/",
+   "verdict": "PASS",
+   "errors": 0,
+   "warns": 5,
+   "advisories": 5,
+   "rules": [
+    {
+     "severity": "warn",
+     "rule": "empty-button",
+     "message": "3 button/link(s) with no accessible name."
+    },
+    {
+     "severity": "warn",
+     "rule": "overused-font",
+     "message": "Top font(s) are the generation defaults: inter."
+    },
+    {
+     "severity": "advisory",
+     "rule": "ai-color-palette",
+     "message": "Violet/purple gradient stops."
+    },
+    {
+     "severity": "advisory",
+     "rule": "gradient-text",
+     "message": "Gradient-filled text."
+    },
+    {
+     "severity": "advisory",
+     "rule": "radial-halo",
+     "message": "Radial gradient halo behind content."
+    },
+    {
+     "severity": "advisory",
+     "rule": "marquee",
+     "message": "Auto-scrolling marquee."
+    },
+    {
+     "severity": "advisory",
+     "rule": "nested-cards",
+     "message": "Cards inside cards."
+    },
+    {
+     "severity": "warn",
+     "rule": "layout-template-fingerprint",
+     "message": "6 template tells together (ai-color-palette, gradient-text, radial-halo, marquee, nested-cards, inter): reads as the default generated page."
+    },
+    {
+     "severity": "warn",
+     "rule": "banned-phrase",
+     "message": "3 phrase(s) from the combined ban list: Discover, Get started, ecosystem."
+    },
+    {
+     "severity": "warn",
+     "rule": "unsourced-claim",
+     "message": "9 number/quote/logo claim(s) have no source in the facts ledger (no facts.json supplied, so all are unchecked)."
+    }
+   ],
+   "secs": 4.9
+  },
+  {
+   "name": "Slack",
+   "url": "https://slack.com/",
+   "verdict": "PASS",
+   "errors": 0,
+   "warns": 4,
+   "advisories": 3,
+   "rules": [
+    {
+     "severity": "warn",
+     "rule": "stub-link",
+     "message": "1 visible link(s) go nowhere (href=\"#\" / empty). One or two are often script-driven controls, so this does not block."
+    },
+    {
+     "severity": "warn",
+     "rule": "empty-button",
+     "message": "1 button/link(s) with no accessible name."
+    },
+    {
+     "severity": "advisory",
+     "rule": "ai-color-palette",
+     "message": "Violet/purple gradient stops."
+    },
+    {
+     "severity": "advisory",
+     "rule": "gradient-text",
+     "message": "Gradient-filled text."
+    },
+    {
+     "severity": "advisory",
+     "rule": "marketing-buzzword",
+     "message": "Generic marketing phrases: reimagine."
+    },
+    {
+     "severity": "warn",
+     "rule": "banned-phrase",
+     "message": "5 phrase(s) from the combined ban list: Get started, Learn more, Read more, at your fingertips, unlock."
+    },
+    {
+     "severity": "warn",
+     "rule": "unsourced-claim",
+     "message": "8 number/quote/logo claim(s) have no source in the facts ledger (no facts.json supplied, so all are unchecked)."
+    }
+   ],
+   "secs": 10.7
+  },
+  {
+   "name": "Spotify",
+   "url": "https://www.spotify.com/",
+   "verdict": "PASS",
+   "errors": 0,
+   "warns": 2,
+   "advisories": 3,
+   "rules": [
+    {
+     "severity": "warn",
+     "rule": "console-errors",
+     "message": "1 console error(s)."
+    },
+    {
+     "severity": "warn",
+     "rule": "empty-button",
+     "message": "1 button/link(s) with no accessible name."
+    },
+    {
+     "severity": "advisory",
+     "rule": "no-product-visual",
+     "message": "No product screenshot, demo or large visual above or below the fold."
+    },
+    {
+     "severity": "advisory",
+     "rule": "flat-type-hierarchy",
+     "message": "Three or fewer distinct text sizes: no real type scale."
+    },
+    {
+     "severity": "advisory",
+     "rule": "no-loading-or-error-state",
+     "message": "Form present but no loading/error state visible in the page."
+    }
+   ],
+   "secs": 6.3
+  },
+  {
+   "name": "Stripe",
+   "url": "https://stripe.com/",
+   "verdict": "PASS",
+   "errors": 0,
+   "warns": 6,
+   "advisories": 5,
+   "rules": [
+    {
+     "severity": "warn",
+     "rule": "asset-mime-mismatch",
+     "message": "A script or stylesheet URL returned HTML. The server's catch-all route (SPA fallback or a wrong static root) is swallowing real files, so th"
+    },
+    {
+     "severity": "warn",
+     "rule": "placeholder-text",
+     "message": "Sample-looking text (demo email, 'coming soon', 'placeholder'); deliberate on many real pages, so it does not block."
+    },
+    {
+     "severity": "warn",
+     "rule": "empty-button",
+     "message": "30 button/link(s) with no accessible name."
+    },
+    {
+     "severity": "advisory",
+     "rule": "tiny-text",
+     "message": "12% of text is under 12px."
+    },
+    {
+     "severity": "advisory",
+     "rule": "ai-color-palette",
+     "message": "Violet/purple gradient stops."
+    },
+    {
+     "severity": "advisory",
+     "rule": "gradient-text",
+     "message": "Gradient-filled text."
+    },
+    {
+     "severity": "advisory",
+     "rule": "radial-halo",
+     "message": "Radial gradient halo behind content."
+    },
+    {
+     "severity": "warn",
+     "rule": "layout-template-fingerprint",
+     "message": "3 template tells together."
+    },
+    {
+     "severity": "advisory",
+     "rule": "marketing-buzzword",
+     "message": "Generic marketing phrases: seamless."
+    },
+    {
+     "severity": "warn",
+     "rule": "banned-phrase",
+     "message": "5 phrase(s) from the combined ban list: Explore, Get started, Read more, The future of, ecosystem."
+    },
+    {
+     "severity": "warn",
+     "rule": "unsourced-claim",
+     "message": "14 number/quote/logo claim(s) have no source in the facts ledger (no facts.json supplied, so all are unchecked)."
+    }
+   ],
+   "secs": 6.9
+  },
+  {
+   "name": "Supabase",
+   "url": "https://supabase.com/",
+   "verdict": "PASS",
+   "errors": 0,
+   "warns": 6,
+   "advisories": 6,
+   "rules": [
+    {
+     "severity": "warn",
+     "rule": "empty-button",
+     "message": "2 button/link(s) with no accessible name."
+    },
+    {
+     "severity": "warn",
+     "rule": "low-contrast",
+     "message": "23% of sampled text fails WCAG AA contrast."
+    },
+    {
+     "severity": "advisory",
+     "rule": "skipped-heading",
+     "message": "Heading levels skip (e.g. h1 \u2192 h3)."
+    },
+    {
+     "severity": "warn",
+     "rule": "overused-font",
+     "message": "Top font(s) are the generation defaults: inter, manrope."
+    },
+    {
+     "severity": "advisory",
+     "rule": "identical-card-grid",
+     "message": "3+ same-shaped cards in a row (the three-feature-cards template)."
+    },
+    {
+     "severity": "advisory",
+     "rule": "pulsing-dot",
+     "message": "Decorative pulsing dot."
+    },
+    {
+     "severity": "advisory",
+     "rule": "nested-cards",
+     "message": "Cards inside cards."
+    },
+    {
+     "severity": "warn",
+     "rule": "layout-template-fingerprint",
+     "message": "5 template tells together (identical-card-grid, pulsing-dot, nested-cards, inter, manrope): reads as the default generated page. Style advic"
+    },
+    {
+     "severity": "advisory",
+     "rule": "no-loading-or-error-state",
+     "message": "Form present but no loading/error state visible in the page."
+    },
+    {
+     "severity": "advisory",
+     "rule": "marketing-buzzword",
+     "message": "Generic marketing phrases: empower."
+    },
+    {
+     "severity": "warn",
+     "rule": "banned-phrase",
+     "message": "3 phrase(s) from the combined ban list: Discover, Get started, unlock."
+    },
+    {
+     "severity": "warn",
+     "rule": "unsourced-claim",
+     "message": "8 number/quote/logo claim(s) have no source in the facts ledger (no facts.json supplied, so all are unchecked)."
+    }
+   ],
+   "secs": 6.3
+  },
+  {
+   "name": "Tailscale",
+   "url": "https://tailscale.com/",
+   "verdict": "PASS",
+   "errors": 0,
+   "warns": 6,
+   "advisories": 5,
+   "rules": [
+    {
+     "severity": "warn",
+     "rule": "console-errors",
+     "message": "1 console error(s)."
+    },
+    {
+     "severity": "warn",
+     "rule": "failed-requests",
+     "message": "1 request(s) failed (4xx/5xx)."
+    },
+    {
+     "severity": "warn",
+     "rule": "empty-button",
+     "message": "2 button/link(s) with no accessible name."
+    },
+    {
+     "severity": "advisory",
+     "rule": "skipped-heading",
+     "message": "Heading levels skip (e.g. h1 \u2192 h3)."
+    },
+    {
+     "severity": "warn",
+     "rule": "overused-font",
+     "message": "Top font(s) are the generation defaults: inter."
+    },
+    {
+     "severity": "advisory",
+     "rule": "marquee",
+     "message": "Auto-scrolling marquee."
+    },
+    {
+     "severity": "advisory",
+     "rule": "nested-cards",
+     "message": "Cards inside cards."
+    },
+    {
+     "severity": "warn",
+     "rule": "layout-template-fingerprint",
+     "message": "3 template tells together."
+    },
+    {
+     "severity": "advisory",
+     "rule": "marketing-buzzword",
+     "message": "Generic marketing phrases: seamless, seamlessly."
+    },
+    {
+     "severity": "advisory",
+     "rule": "banned-phrase",
+     "message": "2 phrase(s) from the combined ban list: Get started, Learn more."
+    },
+    {
+     "severity": "warn",
+     "rule": "unsourced-claim",
+     "message": "3 number/quote/logo claim(s) have no source in the facts ledger (no facts.json supplied, so all are unchecked)."
+    }
+   ],
+   "secs": 4.8
+  },
+  {
+   "name": "Twilio",
+   "url": "https://www.twilio.com/",
+   "verdict": "PASS",
+   "errors": 0,
+   "warns": 4,
+   "advisories": 3,
+   "rules": [
+    {
+     "severity": "warn",
+     "rule": "stub-link",
+     "message": "1 visible link(s) go nowhere (href=\"#\" / empty). One or two are often script-driven controls, so this does not block."
+    },
+    {
+     "severity": "warn",
+     "rule": "empty-button",
+     "message": "8 button/link(s) with no accessible name."
+    },
+    {
+     "severity": "advisory",
+     "rule": "skipped-heading",
+     "message": "Heading levels skip (e.g. h1 \u2192 h3)."
+    },
+    {
+     "severity": "advisory",
+     "rule": "no-loading-or-error-state",
+     "message": "Form present but no loading/error state visible in the page."
+    },
+    {
+     "severity": "advisory",
+     "rule": "marketing-buzzword",
+     "message": "Generic marketing phrases: empower."
+    },
+    {
+     "severity": "warn",
+     "rule": "banned-phrase",
+     "message": "4 phrase(s) from the combined ban list: Discover, Explore, Get started, unlock."
+    },
+    {
+     "severity": "warn",
+     "rule": "unsourced-claim",
+     "message": "8 number/quote/logo claim(s) have no source in the facts ledger (no facts.json supplied, so all are unchecked)."
+    }
+   ],
+   "secs": 9.7
+  },
+  {
+   "name": "Vercel",
+   "url": "https://vercel.com/",
+   "verdict": "PASS",
+   "errors": 0,
+   "warns": 4,
+   "advisories": 0,
+   "rules": [
+    {
+     "severity": "warn",
+     "rule": "console-errors",
+     "message": "1 console error(s)."
+    },
+    {
+     "severity": "warn",
+     "rule": "failed-requests",
+     "message": "1 request(s) failed (4xx/5xx)."
+    },
+    {
+     "severity": "warn",
+     "rule": "empty-button",
+     "message": "85 button/link(s) with no accessible name."
+    },
+    {
+     "severity": "warn",
+     "rule": "unsourced-claim",
+     "message": "1 number/quote/logo claim(s) have no source in the facts ledger (no facts.json supplied, so all are unchecked)."
+    }
+   ],
+   "secs": 6.6
+  },
+  {
+   "name": "Wikipedia",
+   "url": "https://www.wikipedia.org/",
+   "verdict": "PASS",
+   "errors": 0,
+   "warns": 2,
+   "advisories": 4,
+   "rules": [
+    {
+     "severity": "warn",
+     "rule": "stub-link",
+     "message": "1 visible link(s) go nowhere (href=\"#\" / empty). One or two are often script-driven controls, so this does not block."
+    },
+    {
+     "severity": "advisory",
+     "rule": "skipped-heading",
+     "message": "Heading levels skip (e.g. h1 \u2192 h3)."
+    },
+    {
+     "severity": "advisory",
+     "rule": "no-product-visual",
+     "message": "No product screenshot, demo or large visual above or below the fold."
+    },
+    {
+     "severity": "advisory",
+     "rule": "nested-cards",
+     "message": "Cards inside cards."
+    },
+    {
+     "severity": "advisory",
+     "rule": "no-loading-or-error-state",
+     "message": "Form present but no loading/error state visible in the page."
+    },
+    {
+     "severity": "warn",
+     "rule": "unsourced-claim",
+     "message": "5 number/quote/logo claim(s) have no source in the facts ledger (no facts.json supplied, so all are unchecked)."
+    }
+   ],
+   "secs": 4.1
+  }
+ ]
+}

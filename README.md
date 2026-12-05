@@ -14,13 +14,14 @@ SlopGate is an autonomous verifier that proves or kills AI-generated vulnerabili
 /plugin install slopgate@slopgate
 ```
 
-Needs [uv](https://docs.astral.sh/uv/) on PATH; the MCP server's Python packages install on first start. You get 13 MCP tools, 2 skills, and 3 commands:
+Needs [uv](https://docs.astral.sh/uv/) on PATH; the MCP server's Python packages install on first start. You get 18 MCP tools, 3 skills, and 4 commands:
 
 | Command | What it does |
 |---|---|
 | `/slopgate:audit <url>` | Does the product do what its pages say? Reloads, sends, clicks, scrolls at 375/768/1440 px. `--read-only` for sites you do not own. |
 | `/slopgate:verify <report>` | Is this AI-written bug report real? Checks it against the code; a fixed decision table sets the verdict. |
 | `/slopgate:gate <url\|folder>` | Ship gate: broken links, script errors, sideways scroll, missing basics, unbacked numbers. |
+| `/slopgate:fix [folder]` | Work a Claude Code session already did: checks its claims against the transcript, finds stub/fake code with file:line, asks about a backup, fixes in a clone, verifies, applies only on your yes. |
 
 **Measured, not claimed** (`benchmarks/REPORT.md`, 4 Dec 2026, synthetic labelled pages): audit 23/23 synthetic fixture pages judged exactly, verifier 13/13 verdicts correct, 253 rules from 10 credited libraries, 0 verdicts set by a language model.
 
@@ -63,6 +64,11 @@ Each finding quotes the page's own sentence and attaches the proof (typed text, 
 In CI: the GitHub Action (`action.yml`, `audit: "true"`) runs it on every PR, posts one comment that updates in place, uploads SARIF for inline annotations, and fails the check on broken promises. Demo workflow: `.github/workflows/slopgate-audit-demo.yml` over `examples/pr-demo/`.
 
 **Not checked (said in every report):** flows behind login or payment; server code no button reaches; whether a claim becomes true once an absent API key is configured; design and taste. A restyle is opt-in only (`examples/restyle-mode/`), never how a finding is fixed.
+
+## Inside Claude Code: audit finished work, fix it on a clone
+Five more MCP tools and the `/slopgate:fix` command work on a project or session that is already done: `session_audit` (reads a Claude Code transcript and checks each "tests pass / file created / function exists" claim against the tool output: SUPPORTED, UNSUPPORTED, CONTRADICTED, STALE, UNCHECKABLE), `code_scan` (stubs, fake async, swallowed errors, tests with no assert), `backup_clone` (byte-exact backup plus a working clone), `verify_changes` (re-audits the clone, runs the tests on both sides) and `apply_clone` (refuses on tampered backup, drifted original or a failing gate; restore returns the backup byte for byte). Walkthrough with real output: `docs/AGENT-SESSION-WORKFLOW.md`.
+
+Honest scope: on 30 respected product sites the page gate fails 17%, about the same as the 16% on the slop sample, so it is a defect lint and not an AI-slop detector. Research, control experiment and throughput are in `docs/REAL-VS-SLOP.md`. The ">1 million slop websites" figure is not supported by any measurement we found and is not claimed.
 
 ## Gate v2: ship pages and repos that hold up
 Five more MCP tools (details and limits in `docs/GATE.md`): `design_brief` (real facts in, three divergent directions out), `gate_page` (real-browser PASS/FAIL at 3 widths: dead links, errors, template fingerprints, facts ledger), `gate_flow` (scripted login/checkout in a browser: failed steps, dead clicks), `gate_repo` (README claims vs code, judge Q&A from evidence), `list_rules` (253 rules from 10 credited libraries; the gate measures 23 in a browser, the rest guide generation). Skill: `claude-code/skills/slopgate-gate/SKILL.md`. Measured, not promised: `docs/GATE-EVAL.json`, `backend/data/slop-calibration.json`.
@@ -226,10 +232,11 @@ concrete sentences it already has:
 - fixes the basics (meta, og, favicon, one h1, no sideways scroll, alt text);
 - returns before/after slop scores and a `needs_human` list.
 
-It never writes new claims. On 108 real slop sites the browser gate went from **52 → 107 PASS**
-(errors 79 → 1), median slop score 15 → 3, and no page got worse. A page that is all slop comes back
-nearly empty with a list of what to write, and the gate still fails it
-(`docs/REBUILD.md`, `docs/REBUILD-RESULTS.json`).
+It never writes new claims. On 110 real slop-sample sites, under the final gate rules, the browser gate went from
+**91 → 109 PASS** (errors 21 → 1), median slop score 15 → 3, and no page got worse or went from PASS to FAIL.
+The gate is a defect lint, not a quality score: a PASS means no checkable defect, not "good" (`docs/REAL-VS-SLOP.md`).
+A page that is all slop comes back nearly empty with a list of what to write, and the gate still fails it:
+all 12 fictional slop pages stay FAIL by design (`docs/REBUILD.md`, `docs/REBUILD-RESULTS.json`).
 
 ## Infrastructure notes
 
@@ -268,7 +275,7 @@ All core code, prompts and creative work were developed during the 1–7 Dec 202
 ## Status
 Deployed: site at https://slopgate-ten.vercel.app, broker at
 https://slopgate-api.vercel.app. Backend suite in an isolated env with
-pinned deps: **366 passed, 6 skipped, 0 failed** (4 Dec 2026; the 6 skips need bwrap, Redis or a test database). Adversarial
+pinned deps: **376 passed, 8 skipped, 0 failed** (4 Dec 2026, 390 s; the 8 skips: 2 network-gated tests, 4 need bwrap, 1 Redis, 1 a test database). Adversarial
 suite 15/15; verifier benchmark 13/13; behaviour audit 23/23 synthetic
 fixture pages. Against the hosted broker on 4 Dec 2026: the hallucinated
 preset returned HALLUCINATED, the real-bug presets (Python and TypeScript)

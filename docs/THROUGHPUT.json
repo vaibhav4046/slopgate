@@ -1,0 +1,49 @@
+{
+ "machine": "Windows AMD64, 12 logical cores (one used)",
+ "python": "3.12.13",
+ "diagnose_html": {
+  "pages": 12,
+  "html_kb_median": 3,
+  "seconds_per_page": 0.0025,
+  "pages_per_second": 407.6,
+  "note": "static HTML only; JS-rendered pages need a browser render first, which is network-bound and not timed here"
+ },
+ "diagnose_html_real_pages": {
+  "pages": 11,
+  "html_kb_median": 603,
+  "html_kb_max": 2119,
+  "seconds_per_page": 0.185,
+  "pages_per_second": 5.4,
+  "note": "static HTML of live home pages fetched just now"
+ },
+ "code_scan": [
+  {
+   "folder": "backend/slopgate",
+   "files": 38,
+   "seconds": 0.3,
+   "files_per_second": 126.2
+  },
+  {
+   "folder": "web/src",
+   "files": 21,
+   "seconds": 0.09,
+   "files_per_second": 246.2
+  },
+  {
+   "folder": "mcp-server",
+   "files": 5,
+   "seconds": 0.85,
+   "files_per_second": 5.9
+  }
+ ],
+ "session_audit": {
+  "transcript_mb": 485.0,
+  "events": 87171,
+  "tool_calls": 3681,
+  "claims": 259,
+  "seconds": 17.2
+ },
+ "arithmetic_only": {
+  "statement": "at 5.4 pages/s on one core (real-size pages), 1,000,000 saved pages would take about 51.4 core-hours of static analysis. This is arithmetic from the measured rate, not a run: nothing near a million pages has been processed, and fetching/rendering them would dominate the time."
+ }
+}

@@ -65,7 +65,7 @@ A `.dockerignore` at the repo root keeps the build context small.
 ## Tests
 
 ```bash
-python test_stdio.py   # initialize, tools/list (13 tools), tool calls, resources, prompts
+python test_stdio.py   # initialize, tools/list (18 tools), tool calls, resources, prompts
 python test_sse.py     # SSE transport: GET /sse answers with the endpoint event
 ```
 

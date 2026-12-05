@@ -29,7 +29,7 @@ SEGMENTS = [
      "and draws an original logo. Slop score: twenty two down to three. "
      "On one hundred eight real slop sites, gate passes went from fifty two to one hundred seven. Nothing invented."),
     ("close",
-     "The same gate runs as an M C P server with thirteen tools, so a coding agent can check a report before it files it. "
-     "Measured: fifteen of fifteen adversarial cases correct, and three hundred sixty six backend tests passing. "
+     "The same gate runs as an M C P server with eighteen tools, so a coding agent can check a report before it files it. "
+     "Measured: fifteen of fifteen adversarial cases correct, and three hundred seventy six backend tests passing. "
      "No model decides a verdict. The evidence does. SlopGate."),
 ]

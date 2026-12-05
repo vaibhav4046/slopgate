@@ -1,0 +1,765 @@
+{
+ "events": 35486,
+ "tool_calls": 1726,
+ "claims_found": 74,
+ "counts": {
+  "SUPPORTED": 61,
+  "STALE": 5,
+  "UNSUPPORTED": 8
+ },
+ "unparseable_lines": 39,
+ "not_checked": [
+  "whether a claim is correct beyond the evidence listed (tests that never assert are caught by code_scan)",
+  "claims phrased in ways the patterns do not match",
+  "sub-agent turns (sidechains are skipped)"
+ ],
+ "claims": [
+  {
+   "kind": "tests-pass",
+   "subject": "55",
+   "verdict": "SUPPORTED",
+   "transcript_line": 2173,
+   "said": "er path in a real browser and reports pass or fail for each step. The 55 tests pass (gate, flows and the old detector), and I called it over real MCP. *",
+   "evidence": [
+    "run at transcript line 2116: 55 passed, 0 failed"
+   ]
+  },
+  {
+   "kind": "deployed",
+   "subject": "",
+   "verdict": "SUPPORTED",
+   "transcript_line": 5505,
+   "said": "Found your deployed sites via your GitHub repos. Filtering to non-fork repos with vercel/",
+   "evidence": [
+    "command at transcript line 152: `cd /d/project/slopgate-ref && for d in */; do d=${d%/}; l=$(head -c 400 $d/LICENSE 2>/dev/`"
+   ]
+  },
+  {
+   "kind": "deployed",
+   "subject": "",
+   "verdict": "SUPPORTED",
+   "transcript_line": 5533,
+   "said": "I'm gating your 54 deployed sites in the background, read-only. When it finishes I'll pick the wo",
+   "evidence": [
+    "command at transcript line 152: `cd /d/project/slopgate-ref && for d in */; do d=${d%/}; l=$(head -c 400 $d/LICENSE 2>/dev/`"
+   ]
+  },
+  {
+   "kind": "deployed",
+   "subject": "",
+   "verdict": "SUPPORTED",
+   "transcript_line": 5839,
+   "said": "rks. I ran it locally and did not change your real source. **Your 54 deployed sites:** 33 PASS and 21 FAIL. Only `qyntra-app` and `viva` came out w",
+   "evidence": [
+    "command at transcript line 152: `cd /d/project/slopgate-ref && for d in */; do d=${d%/}; l=$(head -c 400 $d/LICENSE 2>/dev/`"
+   ]
+  },
+  {
+   "kind": "tests-pass",
+   "subject": "35",
+   "verdict": "SUPPORTED",
+   "transcript_line": 9824,
+   "said": "All 35 tests pass, and the Continuity audit now quotes exactly the three right sentence",
+   "evidence": [
+    "run at transcript line 9748: 35 passed, 0 failed"
+   ]
+  },
+  {
+   "kind": "tests-pass",
+   "subject": "35",
+   "verdict": "SUPPORTED",
+   "transcript_line": 9922,
+   "said": "lopGate fails the first with 4 errors and passes the second with 0. - 35 tests pass, including the earlier gate and PR tests. - The original Continuity f",
+   "evidence": [
+    "run at transcript line 9748: 35 passed, 0 failed"
+   ]
+  },
+  {
+   "kind": "tests-pass",
+   "subject": "",
+   "verdict": "STALE",
+   "transcript_line": 11817,
+   "said": "/send version with 4 errors, and passes the real fix. 19 audit and PR tests pass. - **Not yet:** the full backend suite had 27 failures, so the 6 were",
+   "evidence": [
+    "last test run at transcript line 11575: 19 passed, 0 failed",
+    "1 code edit(s) happened between that run and the claim"
+   ]
+  },
+  {
+   "kind": "tests-pass",
+   "subject": "",
+   "verdict": "STALE",
+   "transcript_line": 12115,
+   "said": "hing is committed or pushed yet. - **Rust gate crate:** all 43 of its tests pass. It goes on a separate `wip/rust-port` branch, not main. **You:** Pl",
+   "evidence": [
+    "last test run at transcript line 11575: 19 passed, 0 failed",
+    "1 code edit(s) happened between that run and the claim"
+   ]
+  },
+  {
+   "kind": "tests-pass",
+   "subject": "",
+   "verdict": "SUPPORTED",
+   "transcript_line": 12318,
+   "said": "All 48 evidence tests pass. Next: the cache, reproducer and fixer failures.",
+   "evidence": [
+    "last test run at transcript line 12287: 48 passed, 0 failed"
+   ]
+  },
+  {
+   "kind": "tests-pass",
+   "subject": "",
+   "verdict": "SUPPORTED",
+   "transcript_line": 13062,
+   "said": "Rust:** committed locally on its own branch `wip/rust-port`. Its gate tests pass (43), but the check that it gives the same results as the Python gate",
+   "evidence": [
+    "last test run at transcript line 13028: 7 passed, 0 failed"
+   ]
+  },
+  {
+   "kind": "pushed",
+   "subject": "",
+   "verdict": "UNSUPPORTED",
+   "transcript_line": 13062,
+   "said": "done yet:** final full test count, benchmark numbers, the commit and push to main, and the live test PR. Those come next, once the two background runs",
+   "evidence": [
+    "no git push command ran before this claim"
+   ]
+  },
+  {
+   "kind": "tests-pass",
+   "subject": "290",
+   "verdict": "SUPPORTED",
+   "transcript_line": 13723,
+   "said": "Suite: **290 passed, 5 skipped, 1 failed**. The benchmark crashed in the selector step. C",
+   "evidence": [
+    "run at transcript line 13703: 290 passed, 1 failed"
+   ]
+  },
+  {
+   "kind": "pushed",
+   "subject": "",
+   "verdict": "SUPPORTED",
+   "transcript_line": 14543,
+   "said": "Pushed `a28141a`. Now the test PR. Commit 1 plants the fake \"notes\" page, an",
+   "evidence": [
+    "command at transcript line 14528: `git commit -q -F ~/AppData/Local/Temp/claude/s/697344727174/scratchpad/msg-ma`"
+   ]
+  },
+  {
+   "kind": "tests-pass",
+   "subject": "290",
+   "verdict": "STALE",
+   "transcript_line": 15371,
+   "said": "ate#1](https://github.com/vaibhav4046/slopgate/pull/1). - **Tests:** 290 passed, 5 skipped, 1 failed. The failure is a version mismatch on this lapto",
+   "evidence": [
+    "run at transcript line 13703: 290 passed, 1 failed",
+    "8 code edit(s) happened between that run and the claim"
+   ]
+  },
+  {
+   "kind": "pushed",
+   "subject": "",
+   "verdict": "SUPPORTED",
+   "transcript_line": 15371,
+   "said": "SlopGate is finished and pushed. On real GitHub runners the test PR blocked the faked page and the Sl",
+   "evidence": [
+    "command at transcript line 14836: `git switch -q main && python - <<'EOF'\nfrom pathlib import Path\np = Path(\".github/workflow`"
+   ]
+  },
+  {
+   "kind": "pushed",
+   "subject": "",
+   "verdict": "SUPPORTED",
+   "transcript_line": 17493,
+   "said": "SlopGate is pushed to GitHub with an MIT licence, and the two install lines work. - **C",
+   "evidence": [
+    "command at transcript line 17437: `git push origin main 2>&1 | tail -3`"
+   ]
+  },
+  {
+   "kind": "pushed",
+   "subject": "",
+   "verdict": "SUPPORTED",
+   "transcript_line": 18496,
+   "said": "The 09 Minimal design is now the real SlopGate site and pushed to GitHub (`a85edf0`). Checking it with SlopGate's own audit also cau",
+   "evidence": [
+    "command at transcript line 18427: `git checkout docs/benchmark-results.json && sed -i 's|audit 21/21 pages judged exactly|aud`"
+   ]
+  },
+  {
+   "kind": "deployed",
+   "subject": "",
+   "verdict": "SUPPORTED",
+   "transcript_line": 18895,
+   "said": "Deployed and Ready. Checking the public URL as a stranger would see it.",
+   "evidence": [
+    "command at transcript line 18873: `vercel inspect slopgate-bj4qobjot-vaibhav4046s-projects.vercel.app 2>&1 | grep -E 'status|`"
+   ]
+  },
+  {
+   "kind": "deployed",
+   "subject": "",
+   "verdict": "SUPPORTED",
+   "transcript_line": 19421,
+   "said": "Deployed. Checking every page for leftover mojibake.",
+   "evidence": [
+    "command at transcript line 19138: `sleep 5; curl -s https://slopgate-ten.vercel.app/dashboard | grep -c '\u00c2'; curl -s https://`"
+   ]
+  },
+  {
+   "kind": "pushed",
+   "subject": "",
+   "verdict": "SUPPORTED",
+   "transcript_line": 19694,
+   "said": "false alarm. I fixed the checker and added a test for that case. - **Pushed to main:** both fixes, plus the live link in the README and the Devpo",
+   "evidence": [
+    "command at transcript line 18427: `git checkout docs/benchmark-results.json && sed -i 's|audit 21/21 pages judged exactly|aud`"
+   ]
+  },
+  {
+   "kind": "deployed",
+   "subject": "",
+   "verdict": "SUPPORTED",
+   "transcript_line": 19694,
+   "said": "The site is live at **https://slopgate-ten.vercel.app** and every page now shows text",
+   "evidence": [
+    "command at transcript line 19138: `sleep 5; curl -s https://slopgate-ten.vercel.app/dashboard | grep -c '\u00c2'; curl -s https://`"
+   ]
+  },
+  {
+   "kind": "tests-pass",
+   "subject": "",
+   "verdict": "SUPPORTED",
+   "transcript_line": 21080,
+   "said": "Concurrency test passed for the wrong reason: the threads crashed before signing. Fixing it s",
+   "evidence": [
+    "last test run at transcript line 21059: 11 passed, 0 failed"
+   ]
+  },
+  {
+   "kind": "deployed",
+   "subject": "",
+   "verdict": "SUPPORTED",
+   "transcript_line": 21322,
+   "said": "Broker deployed at **slopgate-api.vercel.app**. Testing it from outside, with no auth",
+   "evidence": [
+    "command at transcript line 19138: `sleep 5; curl -s https://slopgate-ten.vercel.app/dashboard | grep -c '\u00c2'; curl -s https://`"
+   ]
+  },
+  {
+   "kind": "deployed",
+   "subject": "",
+   "verdict": "SUPPORTED",
+   "transcript_line": 21516,
+   "said": "**Broker is live.** All three health routes return 200. It reports Redis as \"degraded\"",
+   "evidence": [
+    "command at transcript line 19138: `sleep 5; curl -s https://slopgate-ten.vercel.app/dashboard | grep -c '\u00c2'; curl -s https://`"
+   ]
+  },
+  {
+   "kind": "tests-pass",
+   "subject": "315",
+   "verdict": "SUPPORTED",
+   "transcript_line": 21952,
+   "said": "Full suite: **315 passed, 1 failed, 5 skipped**. The Windows timeout failures are gone. Lookin",
+   "evidence": [
+    "run at transcript line 21935: 315 passed, 1 failed"
+   ]
+  },
+  {
+   "kind": "deployed",
+   "subject": "",
+   "verdict": "SUPPORTED",
+   "transcript_line": 22365,
+   "said": "Deployed Ready. Verify in browser: live demo calls broker.",
+   "evidence": [
+    "command at transcript line 22351: `vercel ls slopgate 2>&1 | head -8; curl -s https://slopgate-ten.vercel.app | grep -o 'slop`"
+   ]
+  },
+  {
+   "kind": "tests-pass",
+   "subject": "318",
+   "verdict": "SUPPORTED",
+   "transcript_line": 22541,
+   "said": "Suite: **318 passed, 5 skipped, 0 failed** in isolated env. Now run the preset:",
+   "evidence": [
+    "run at transcript line 22514: 318 passed, 0 failed"
+   ]
+  },
+  {
+   "kind": "pushed",
+   "subject": "",
+   "verdict": "SUPPORTED",
+   "transcript_line": 23094,
+   "said": "Pushed (8009892). Docs rewrite is next. Handing it to an agent with the veri",
+   "evidence": [
+    "command at transcript line 23057: `git checkout -- web/next-env.d.ts web/tsconfig.tsbuildinfo && git add .gitignore .vercelig`"
+   ]
+  },
+  {
+   "kind": "verified",
+   "subject": "",
+   "verdict": "SUPPORTED",
+   "transcript_line": 23094,
+   "said": "shed (8009892). Docs rewrite is next. Handing it to an agent with the verified facts while I check the remaining items:",
+   "evidence": [
+    "19 command/tool call(s) ran after the last edit (e.g. line 23095)"
+   ]
+  },
+  {
+   "kind": "tests-pass",
+   "subject": "96",
+   "verdict": "SUPPORTED",
+   "transcript_line": 23276,
+   "said": "96 passed. Checking what \"Open in dashboard\" does when the report lands on a di",
+   "evidence": [
+    "run at transcript line 23227: 96 passed, 0 failed"
+   ]
+  },
+  {
+   "kind": "tests-pass",
+   "subject": "318",
+   "verdict": "STALE",
+   "transcript_line": 23544,
+   "said": "cted (HTTP 400). - **Tests:** in a clean install with fixed versions, 318 passed, 5 skipped, 0 failed. The adversarial suite is 15/15. - **Fixed this",
+   "evidence": [
+    "run at transcript line 22514: 318 passed, 0 failed",
+    "1 code edit(s) happened between that run and the claim"
+   ]
+  },
+  {
+   "kind": "pushed",
+   "subject": "",
+   "verdict": "SUPPORTED",
+   "transcript_line": 23544,
+   "said": "The live site now gives real verdicts end to end, and everything is pushed (commits 8009892 and bde5e07). - **Live site works:** on https://slo",
+   "evidence": [
+    "command at transcript line 23513: `git checkout -- web/tsconfig.tsbuildinfo && git add README.md docs/ARCHITECTURE.md docs/BE`"
+   ]
+  },
+  {
+   "kind": "tests-pass",
+   "subject": "",
+   "verdict": "SUPPORTED",
+   "transcript_line": 24262,
+   "said": "e full live check passed again. - The new storage tests and the API tests pass, 32/32, including a real save-and-read-back against Neon. - The bac",
+   "evidence": [
+    "last test run at transcript line 23985: 32 passed, 0 failed"
+   ]
+  },
+  {
+   "kind": "pushed",
+   "subject": "",
+   "verdict": "SUPPORTED",
+   "transcript_line": 24262,
+   "said": "them. - **Docs:** updated wherever they said the queue wasn't saved. Pushed in 0666d7f. **You:** the demo video still needs re-recording. It's 1",
+   "evidence": [
+    "command at transcript line 24206: `git checkout -- web/tsconfig.tsbuildinfo 2>/dev/null; grep -rl \"npg_\" backend docs README.`"
+   ]
+  },
+  {
+   "kind": "tests-pass",
+   "subject": "63",
+   "verdict": "SUPPORTED",
+   "transcript_line": 24546,
+   "said": "63 passed (the earlier exit 4 was a one-off). Deploy broker, re-run live e2e, c",
+   "evidence": [
+    "run at transcript line 24523: 63 passed, 0 failed"
+   ]
+  },
+  {
+   "kind": "pushed",
+   "subject": "",
+   "verdict": "SUPPORTED",
+   "transcript_line": 24610,
+   "said": "Pushed. Now the video: checking what the current one shows:",
+   "evidence": [
+    "command at transcript line 24588: `git add backend/slopgate/evidence.py backend/tests/test_public_guards.py mcp-server/server`"
+   ]
+  },
+  {
+   "kind": "tests-pass",
+   "subject": "63",
+   "verdict": "SUPPORTED",
+   "transcript_line": 24659,
+   "said": "est with 8 parallel requests confirms a single fetch. - **Proof:** 63/63 tests pass. The live check passed all 10 cases, and the queue now holds 12 repor",
+   "evidence": [
+    "run at transcript line 24523: 63 passed, 0 failed"
+   ]
+  },
+  {
+   "kind": "pushed",
+   "subject": "",
+   "verdict": "SUPPORTED",
+   "transcript_line": 24659,
+   "said": "Two more backend bugs are fixed and pushed (15d58d5), and the live site passed the full check again. - **Fix 1,",
+   "evidence": [
+    "command at transcript line 24588: `git add backend/slopgate/evidence.py backend/tests/test_public_guards.py mcp-server/server`"
+   ]
+  },
+  {
+   "kind": "verified",
+   "subject": "",
+   "verdict": "SUPPORTED",
+   "transcript_line": 24716,
+   "said": "th `uv`), written to files only and never played. Narration uses only verified numbers. Script first:",
+   "evidence": [
+    "33 command/tool call(s) ran after the last edit (e.g. line 24717)"
+   ]
+  },
+  {
+   "kind": "tests-pass",
+   "subject": "318",
+   "verdict": "STALE",
+   "transcript_line": 25355,
+   "said": "ound off. All numbers come from EVIDENCE.md: 15/15 adversarial cases, 318 tests passing. - **Rebuildable:** `video/v2/` has three scripts (voice, record, ass",
+   "evidence": [
+    "run at transcript line 22514: 318 passed, 0 failed",
+    "6 code edit(s) happened between that run and the claim"
+   ]
+  },
+  {
+   "kind": "pushed",
+   "subject": "",
+   "verdict": "SUPPORTED",
+   "transcript_line": 25355,
+   "said": "The new demo video is done and pushed (902bcf8). It's at `video/slopgate-demo.mp4`, replacing the old one,",
+   "evidence": [
+    "command at transcript line 25310: `python - <<'EOF'\nimport io\np='docs/CODERABBIT-PITCH.md'\ns=io.open(p,encoding='utf-8').read`"
+   ]
+  },
+  {
+   "kind": "tests-pass",
+   "subject": "49",
+   "verdict": "SUPPORTED",
+   "transcript_line": 26290,
+   "said": "API works: 49 passed. Next, the site page. Looking at how the existing demo calls the API",
+   "evidence": [
+    "run at transcript line 26266: 49 passed, 0 failed"
+   ]
+  },
+  {
+   "kind": "tests-pass",
+   "subject": "",
+   "verdict": "SUPPORTED",
+   "transcript_line": 26933,
+   "said": "Tests pass. The benchmark started before these two rebuild changes, so checking",
+   "evidence": [
+    "last test run at transcript line 26911: 33 passed, 0 failed"
+   ]
+  },
+  {
+   "kind": "tests-pass",
+   "subject": "39",
+   "verdict": "SUPPORTED",
+   "transcript_line": 27095,
+   "said": "39 tests pass. Re-running the full benchmark on the final code:",
+   "evidence": [
+    "run at transcript line 27072: 39 passed, 0 failed"
+   ]
+  },
+  {
+   "kind": "tests-pass",
+   "subject": "346",
+   "verdict": "SUPPORTED",
+   "transcript_line": 27185,
+   "said": "346 passed, 8 skipped. The skip count was 5 before, so checking where the 3 new",
+   "evidence": [
+    "run at transcript line 27174: 346 passed, 0 failed"
+   ]
+  },
+  {
+   "kind": "tests-pass",
+   "subject": "",
+   "verdict": "UNSUPPORTED",
+   "transcript_line": 27309,
+   "said": "All 38 browser tests pass with no skips. So 349 tests pass in total, and the other 5 skip only",
+   "evidence": [
+    "claimed 349 passing, more than any single earlier run printed (highest earlier count was 346 at line 27174); it may be a sum of runs or a run that is not in this transcript"
+   ]
+  },
+  {
+   "kind": "tests-pass",
+   "subject": "349",
+   "verdict": "UNSUPPORTED",
+   "transcript_line": 27309,
+   "said": "All 38 browser tests pass with no skips. So 349 tests pass in total, and the other 5 skip only for missing bwrap, Redis or a tes",
+   "evidence": [
+    "claimed 349 passing, more than any single earlier run printed (highest earlier count was 346 at line 27174); it may be a sum of runs or a run that is not in this transcript"
+   ]
+  },
+  {
+   "kind": "pushed",
+   "subject": "",
+   "verdict": "SUPPORTED",
+   "transcript_line": 27762,
+   "said": "oduct\" feature is live at https://slopgate-ten.vercel.app/rebuild and pushed as commit 2211d74. You give it a slop site; it keeps only the true se",
+   "evidence": [
+    "command at transcript line 27711: `git add .gitignore README.md backend/app.py backend/data/repo_commits.txt backend/tests/te`"
+   ]
+  },
+  {
+   "kind": "deployed",
+   "subject": "",
+   "verdict": "SUPPORTED",
+   "transcript_line": 27762,
+   "said": "The new \"Slop to Product\" feature is live at https://slopgate-ten.vercel.app/rebuild and pushed as commit 2211d",
+   "evidence": [
+    "command at transcript line 27732: `git status -sb | head -3; curl -s -o /dev/null -w \"%{http_code}\\n\" https://slopgate-ten.ve`"
+   ]
+  },
+  {
+   "kind": "pushed",
+   "subject": "",
+   "verdict": "SUPPORTED",
+   "transcript_line": 28205,
+   "said": "The rebuild scene is in the demo video. The video is now 2:35, pushed as commit caaca97, and `video/slopgate-demo.mp4` is replaced. - **Wh",
+   "evidence": [
+    "command at transcript line 28175: `sed -i 's/hosted broker (2:05, real verdicts/hosted broker (2:35, real verdicts/' docs/COD`"
+   ]
+  },
+  {
+   "kind": "tests-pass",
+   "subject": "",
+   "verdict": "SUPPORTED",
+   "transcript_line": 28836,
+   "said": "Tests pass (35, 1 skipped for the test DB). Now the smaller bug: making the diag",
+   "evidence": [
+    "last test run at transcript line 28805: 35 passed, 0 failed"
+   ]
+  },
+  {
+   "kind": "tests-pass",
+   "subject": "351",
+   "verdict": "SUPPORTED",
+   "transcript_line": 30109,
+   "said": "Stress test came back with 9 defect groups. Suite: 351 passed / 8 skipped. Verifying each finding myself before fixing.",
+   "evidence": [
+    "run at transcript line 30052: 351 passed, 0 failed"
+   ]
+  },
+  {
+   "kind": "verified",
+   "subject": "",
+   "verdict": "SUPPORTED",
+   "transcript_line": 30515,
+   "said": "Secure fetch verified on real sites. Benchmark of 121 pages re-running in background with t",
+   "evidence": [
+    "7 command/tool call(s) ran after the last edit (e.g. line 30529)"
+   ]
+  },
+  {
+   "kind": "tests-pass",
+   "subject": "364",
+   "verdict": "UNSUPPORTED",
+   "transcript_line": 30820,
+   "said": "Tests: 364 passed, 6 skipped, 0 failed. Committing fixes and redeploying the broker now",
+   "evidence": [
+    "claimed 364 passing, more than any single earlier run printed (highest earlier count was 362 at line 30734); it may be a sum of runs or a run that is not in this transcript"
+   ]
+  },
+  {
+   "kind": "deployed",
+   "subject": "",
+   "verdict": "SUPPORTED",
+   "transcript_line": 30875,
+   "said": "Live site passes all end-to-end checks with the fixes deployed. Last step: re-recording the demo video with the corrected numbers (m",
+   "evidence": [
+    "command at transcript line 30852: `S=~/AppData/Local/Temp/claude/s/697344727174/scratchpad && uv run --quiet --n`"
+   ]
+  },
+  {
+   "kind": "verified",
+   "subject": "",
+   "verdict": "SUPPORTED",
+   "transcript_line": 30875,
+   "said": "Live site passes all end-to-end checks with the fixes deployed. Last step: re-recording the demo vide",
+   "evidence": [
+    "10 command/tool call(s) ran after the last edit (e.g. line 30876)"
+   ]
+  },
+  {
+   "kind": "tests-pass",
+   "subject": "364",
+   "verdict": "UNSUPPORTED",
+   "transcript_line": 31101,
+   "said": "tions checked, audio level checked by meter only. **Proof** - Tests: 364 passed, 6 skipped, 0 failed (the skips need tools this machine lacks; the 2",
+   "evidence": [
+    "claimed 364 passing, more than any single earlier run printed (highest earlier count was 362 at line 30734); it may be a sum of runs or a run that is not in this transcript"
+   ]
+  },
+  {
+   "kind": "tests-pass",
+   "subject": "",
+   "verdict": "SUPPORTED",
+   "transcript_line": 31101,
+   "said": "ys at 6 rows. - MCP: 11 of 11 fresh-user checks and the shipped smoke test pass on Windows. **Honest changes to the numbers** - Real slop sites: 52",
+   "evidence": [
+    "last test run at transcript line 30777: 3 passed, 0 failed"
+   ]
+  },
+  {
+   "kind": "pushed",
+   "subject": "",
+   "verdict": "SUPPORTED",
+   "transcript_line": 31101,
+   "said": "**Product is fixed, deployed and pushed, and the video is re-recorded.** Testing like a real user found real",
+   "evidence": [
+    "command at transcript line 31070: `sed -i '86s/(2:35,/(2:36,/' docs/CODERABBIT-PITCH.md && git add docs/DEVPOST.md docs/CODER`"
+   ]
+  },
+  {
+   "kind": "deployed",
+   "subject": "",
+   "verdict": "SUPPORTED",
+   "transcript_line": 31101,
+   "said": "**Product is fixed, deployed and pushed, and the video is re-recorded.** Testing like a real user",
+   "evidence": [
+    "command at transcript line 31128: `gh repo edit vaibhav4046/slopgate --homepage https://slopgate-ten.vercel.app && gh repo vi`"
+   ]
+  },
+  {
+   "kind": "verified",
+   "subject": "",
+   "verdict": "SUPPORTED",
+   "transcript_line": 31101,
+   "said": "lacks; the 2 network tests were run separately). - Live site: all 10 end-to-end checks pass after redeploy; the queue stays at 6 rows. - MCP: 11 of 1",
+   "evidence": [
+    "20 command/tool call(s) ran after the last edit (e.g. line 31128)"
+   ]
+  },
+  {
+   "kind": "deployed",
+   "subject": "",
+   "verdict": "SUPPORTED",
+   "transcript_line": 32391,
+   "said": "Deployed; live checks all pass. Last item: live rate-limit test with spoofed f",
+   "evidence": [
+    "command at transcript line 31654: `cd /d/project/slopgate-v2/backend && uv run --quiet --no-project --python 3.12 --with-requ`"
+   ]
+  },
+  {
+   "kind": "tests-pass",
+   "subject": "366",
+   "verdict": "UNSUPPORTED",
+   "transcript_line": 32431,
+   "said": "code is executed, and paths use forward slashes. **Proof** - Tests: 366 passed, 6 skipped, 0 failed (full run 364 / 8, plus the 2 network tests run",
+   "evidence": [
+    "claimed 366 passing, more than any single earlier run printed (highest earlier count was 364 at line 32337); it may be a sum of runs or a run that is not in this transcript"
+   ]
+  },
+  {
+   "kind": "pushed",
+   "subject": "",
+   "verdict": "SUPPORTED",
+   "transcript_line": 32431,
+   "said": "**All five open items are fixed or settled, deployed and pushed.** I can't honestly promise \"100% perfect, no mistakes\", but every it",
+   "evidence": [
+    "command at transcript line 31654: `cd /d/project/slopgate-v2/backend && uv run --quiet --no-project --python 3.12 --with-requ`"
+   ]
+  },
+  {
+   "kind": "deployed",
+   "subject": "",
+   "verdict": "SUPPORTED",
+   "transcript_line": 32431,
+   "said": "**All five open items are fixed or settled, deployed and pushed.** I can't honestly promise \"100% perfect, no mistakes\", b",
+   "evidence": [
+    "command at transcript line 32398: `A=https://slopgate-api.vercel.app/api/v1/diagnose; for i in $(seq 1 45); do curl -s -o /de`"
+   ]
+  },
+  {
+   "kind": "verified",
+   "subject": "",
+   "verdict": "SUPPORTED",
+   "transcript_line": 32431,
+   "said": "rl must end with /py-buggy\" for a mismatched label. - **Rate limit:** tested live. 45 requests with fake IP headers: blocked with 429 once the limit wa",
+   "evidence": [
+    "6 command/tool call(s) ran after the last edit (e.g. line 32553)"
+   ]
+  },
+  {
+   "kind": "tests-pass",
+   "subject": "366",
+   "verdict": "UNSUPPORTED",
+   "transcript_line": 33088,
+   "said": "it needed a fake GitHub URL plus the folder. **Proof** - **Tests:** 366 passed, 6 skipped, 0 failed. The full run gave 364 passed / 8 skipped; the 2",
+   "evidence": [
+    "claimed 366 passing, more than any single earlier run printed (highest earlier count was 364 at line 32337); it may be a sum of runs or a run that is not in this transcript"
+   ]
+  },
+  {
+   "kind": "tests-pass",
+   "subject": "364",
+   "verdict": "UNSUPPORTED",
+   "transcript_line": 33088,
+   "said": "oof** - **Tests:** 366 passed, 6 skipped, 0 failed. The full run gave 364 passed / 8 skipped; the 2 network tests passed separately. - **MCP regressio",
+   "evidence": [
+    "claimed 366 passing, more than any single earlier run printed (highest earlier count was 364 at line 32337); it may be a sum of runs or a run that is not in this transcript"
+   ]
+  },
+  {
+   "kind": "tests-pass",
+   "subject": "",
+   "verdict": "SUPPORTED",
+   "transcript_line": 33088,
+   "said": "ed, 0 failed. The full run gave 364 passed / 8 skipped; the 2 network tests passed separately. - **MCP regression:** 15 of 15 pass. - **Live end-to-end:",
+   "evidence": [
+    "run at transcript line 32850: 364 passed, 0 failed"
+   ]
+  },
+  {
+   "kind": "deployed",
+   "subject": "",
+   "verdict": "SUPPORTED",
+   "transcript_line": 33088,
+   "said": "**The product is finished, deployed, and the demo video is re-recorded against it.** Everything below was",
+   "evidence": [
+    "command at transcript line 32398: `A=https://slopgate-api.vercel.app/api/v1/diagnose; for i in $(seq 1 45); do curl -s -o /de`"
+   ]
+  },
+  {
+   "kind": "verified",
+   "subject": "",
+   "verdict": "SUPPORTED",
+   "transcript_line": 33088,
+   "said": "ests passed separately. - **MCP regression:** 15 of 15 pass. - **Live end-to-end:** all checks pass after deploying both the broker and the site. - **",
+   "evidence": [
+    "32 command/tool call(s) ran after the last edit (e.g. line 33118)"
+   ]
+  },
+  {
+   "kind": "tests-pass",
+   "subject": "",
+   "verdict": "SUPPORTED",
+   "transcript_line": 33444,
+   "said": "Code scanner module written. Next: session auditor that checks \"tests pass / created file / deployed\" claims in a Claude Code transcript against",
+   "evidence": [
+    "last test run at transcript line 32850: 364 passed, 0 failed"
+   ]
+  },
+  {
+   "kind": "deployed",
+   "subject": "",
+   "verdict": "SUPPORTED",
+   "transcript_line": 33444,
+   "said": "itten. Next: session auditor that checks \"tests pass / created file / deployed\" claims in a Claude Code transcript against what was actually run.",
+   "evidence": [
+    "command at transcript line 32398: `A=https://slopgate-api.vercel.app/api/v1/diagnose; for i in $(seq 1 45); do curl -s -o /de`"
+   ]
+  },
+  {
+   "kind": "pushed",
+   "subject": "",
+   "verdict": "SUPPORTED",
+   "transcript_line": 35502,
+   "said": "Real finding about my own auditor: most of the \"pushed\" UNSUPPORTED hits are negations (\"nothing is pushed\", \"haven't pushed",
+   "evidence": [
+    "command at transcript line 33059: `cd /d/project/slopgate-v2 && cp video/v2/slopgate-demo-v2.mp4 video/slopgate-demo.mp4 && s`"
+   ]
+  }
+ ],
+ "run_utc": "2026-12-04T21:41:43Z",
+ "transcript_size_mb": 167.3
+}

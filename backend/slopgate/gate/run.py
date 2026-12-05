@@ -19,14 +19,19 @@ def _summarise(findings: list[dict]) -> dict:
     by_sev = Counter(f["severity"] for f in findings)
     by_cat = Counter(f["category"] for f in findings)
     blocking = [f for f in findings if f["severity"] == "error"]
-    return {"verdict": "FAIL" if blocking else "PASS", "errors": by_sev["error"], "warnings": by_sev["warn"],
+    blocked = any(f["rule"] == "site-blocked" for f in findings)
+    verdict = "INCONCLUSIVE" if blocked else ("FAIL" if blocking else "PASS")
+    return {"verdict": verdict, "errors": by_sev["error"], "warnings": by_sev["warn"],
             "advisories": by_sev["advisory"], "by_category": dict(by_cat), "blocking": blocking}
 
 
 def gate_page(url: str | None = None, html: str | None = None, facts_path: str | None = None,
-              shots_dir: str | None = None, strict_tells: int = 5, with_legacy: bool = True) -> dict:
+              shots_dir: str | None = None, strict_tells: int = 5, with_legacy: bool = True,
+              template_blocks: bool = False) -> dict:
+    """template_blocks=True makes the layout-template fingerprint an error (use it for your own pages in a
+    ship gate); by default it is a warning, because respected sites also trip it."""
     r = render(url=url, html=html, shots_dir=shots_dir)
-    findings = checks.check_rendered(r, strict_tells=strict_tells)
+    findings = checks.check_rendered(r, strict_tells=strict_tells, template_blocks=template_blocks)
     led = ledger.check(r["facts"].get("text", ""), ledger.load(facts_path))
     if led["unsourced"]:
         sev = "error" if led["ledger_supplied"] else "warn"

@@ -1,0 +1,365 @@
+{
+ "control": {
+  "n": 30,
+  "median": 10.0,
+  "p75": 16,
+  "max": 35,
+  "scores": [
+   3,
+   4,
+   4,
+   4,
+   4,
+   4,
+   7,
+   7,
+   7,
+   7,
+   9,
+   9,
+   9,
+   9,
+   10,
+   10,
+   10,
+   13,
+   15,
+   15,
+   15,
+   16,
+   16,
+   18,
+   19,
+   19,
+   19,
+   22,
+   25,
+   35
+  ]
+ },
+ "roast_list": {
+  "n": 80,
+  "median": 15.0,
+  "p25": 10.0,
+  "p75": 19.0,
+  "min": 0.0
+ },
+ "share_of_control_scoring_at_or_above_roast_median": 0.4,
+ "share_of_roast_scoring_at_or_below_control_max": 1.0,
+ "caveats": [
+  "roast-list membership is a human nomination, not proof a site is AI-made or bad",
+  "marker patterns were partly mined from roast-list sites, so this separation is optimistic (backend/data/slop-calibration.json says so)",
+  "30 control sites is a small, hand-picked sample"
+ ],
+ "sites": [
+  {
+   "name": "Apple",
+   "url": "https://www.apple.com/",
+   "slop_score": 9,
+   "markers": [
+    "fake-testimonials",
+    "identical-hero"
+   ]
+  },
+  {
+   "name": "Stripe",
+   "url": "https://stripe.com/",
+   "slop_score": 35,
+   "markers": [
+    "ai-subtext-boxes",
+    "catch-all-persona",
+    "centred-template",
+    "delve-emdash-copy",
+    "fake-testimonials",
+    "hype-superlative",
+    "identical-hero",
+    "placeholder-testimonial",
+    "self-contradicting-copy",
+    "vague-authority"
+   ]
+  },
+  {
+   "name": "Linear",
+   "url": "https://linear.app/",
+   "slop_score": 15,
+   "markers": [
+    "fake-testimonials",
+    "hype-superlative",
+    "identical-hero",
+    "overused-fonts"
+   ]
+  },
+  {
+   "name": "Vercel",
+   "url": "https://vercel.com/",
+   "slop_score": 7,
+   "markers": [
+    "fake-testimonials",
+    "hype-superlative"
+   ]
+  },
+  {
+   "name": "Notion",
+   "url": "https://www.notion.com/",
+   "slop_score": 4,
+   "markers": [
+    "fake-testimonials"
+   ]
+  },
+  {
+   "name": "Figma",
+   "url": "https://www.figma.com/",
+   "slop_score": 9,
+   "markers": [
+    "fake-testimonials",
+    "identical-hero"
+   ]
+  },
+  {
+   "name": "Ramp",
+   "url": "https://ramp.com/",
+   "slop_score": 22,
+   "markers": [
+    "centred-template",
+    "delve-emdash-copy",
+    "fake-testimonials",
+    "identical-hero",
+    "overused-fonts",
+    "vague-stats"
+   ]
+  },
+  {
+   "name": "Cloudflare",
+   "url": "https://www.cloudflare.com/",
+   "slop_score": 25,
+   "markers": [
+    "centred-template",
+    "delve-emdash-copy",
+    "fake-testimonials",
+    "hype-superlative",
+    "identical-hero",
+    "overused-fonts",
+    "vague-stats"
+   ]
+  },
+  {
+   "name": "GitHub",
+   "url": "https://github.com/",
+   "slop_score": 9,
+   "markers": [
+    "fake-testimonials",
+    "identical-hero"
+   ]
+  },
+  {
+   "name": "Anthropic",
+   "url": "https://www.anthropic.com/",
+   "slop_score": 9,
+   "markers": [
+    "fake-testimonials",
+    "identical-hero"
+   ]
+  },
+  {
+   "name": "Perplexity",
+   "url": "https://www.perplexity.ai/",
+   "slop_score": 7,
+   "markers": [
+    "fake-testimonials",
+    "overused-fonts"
+   ]
+  },
+  {
+   "name": "OpenAI",
+   "url": "https://openai.com/",
+   "slop_score": 4,
+   "markers": [
+    "fake-testimonials"
+   ]
+  },
+  {
+   "name": "Supabase",
+   "url": "https://supabase.com/",
+   "slop_score": 10,
+   "markers": [
+    "fake-testimonials",
+    "overused-fonts",
+    "vague-authority"
+   ]
+  },
+  {
+   "name": "Shopify",
+   "url": "https://www.shopify.com/",
+   "slop_score": 19,
+   "markers": [
+    "centred-template",
+    "fake-testimonials",
+    "hype-superlative",
+    "identical-hero",
+    "overused-fonts",
+    "unresolved-sentence"
+   ]
+  },
+  {
+   "name": "Slack",
+   "url": "https://slack.com/",
+   "slop_score": 19,
+   "markers": [
+    "ai-subtext-boxes",
+    "centred-template",
+    "delve-emdash-copy",
+    "fake-testimonials",
+    "identical-hero"
+   ]
+  },
+  {
+   "name": "Datadog",
+   "url": "https://www.datadoghq.com/",
+   "slop_score": 15,
+   "markers": [
+    "ai-powered-headline",
+    "ai-subtext-boxes",
+    "fake-testimonials",
+    "identical-hero"
+   ]
+  },
+  {
+   "name": "MongoDB",
+   "url": "https://www.mongodb.com/",
+   "slop_score": 19,
+   "markers": [
+    "centred-template",
+    "delve-emdash-copy",
+    "fake-testimonials",
+    "identical-hero",
+    "vague-stats"
+   ]
+  },
+  {
+   "name": "Twilio",
+   "url": "https://www.twilio.com/",
+   "slop_score": 10,
+   "markers": [
+    "fake-testimonials",
+    "link-listicle",
+    "overused-fonts"
+   ]
+  },
+  {
+   "name": "HashiCorp",
+   "url": "https://www.hashicorp.com/",
+   "slop_score": 7,
+   "markers": [
+    "identical-hero",
+    "vague-stats"
+   ]
+  },
+  {
+   "name": "Tailscale",
+   "url": "https://tailscale.com/",
+   "slop_score": 13,
+   "markers": [
+    "delve-emdash-copy",
+    "fake-testimonials",
+    "identical-hero"
+   ]
+  },
+  {
+   "name": "Raycast",
+   "url": "https://www.raycast.com/",
+   "slop_score": 16,
+   "markers": [
+    "centred-template",
+    "delve-emdash-copy",
+    "fake-testimonials",
+    "identical-hero"
+   ]
+  },
+  {
+   "name": "Resend",
+   "url": "https://resend.com/",
+   "slop_score": 15,
+   "markers": [
+    "centred-template",
+    "fake-testimonials",
+    "identical-hero",
+    "overused-fonts"
+   ]
+  },
+  {
+   "name": "PostHog",
+   "url": "https://posthog.com/",
+   "slop_score": 18,
+   "markers": [
+    "centred-template",
+    "fake-testimonials",
+    "identical-hero",
+    "self-contradicting-copy",
+    "vague-stats"
+   ]
+  },
+  {
+   "name": "Clerk",
+   "url": "https://clerk.com/",
+   "slop_score": 16,
+   "markers": [
+    "centred-template",
+    "delve-emdash-copy",
+    "fake-testimonials",
+    "identical-hero"
+   ]
+  },
+  {
+   "name": "Airbnb",
+   "url": "https://www.airbnb.com/",
+   "slop_score": 7,
+   "markers": [
+    "fake-testimonials",
+    "overused-fonts"
+   ]
+  },
+  {
+   "name": "Spotify",
+   "url": "https://www.spotify.com/",
+   "slop_score": 4,
+   "markers": [
+    "fake-testimonials"
+   ]
+  },
+  {
+   "name": "Mozilla",
+   "url": "https://www.mozilla.org/",
+   "slop_score": 4,
+   "markers": [
+    "delve-emdash-copy"
+   ]
+  },
+  {
+   "name": "Wikipedia",
+   "url": "https://www.wikipedia.org/",
+   "slop_score": 10,
+   "markers": [
+    "fake-testimonials",
+    "overused-fonts",
+    "unitless-stats"
+   ]
+  },
+  {
+   "name": "Hacker News",
+   "url": "https://news.ycombinator.com/",
+   "slop_score": 3,
+   "markers": [
+    "vague-stats"
+   ]
+  },
+  {
+   "name": "Basecamp",
+   "url": "https://basecamp.com/",
+   "slop_score": 4,
+   "markers": [
+    "fake-testimonials"
+   ]
+  }
+ ],
+ "run_utc": "2026-12-04T21:58:18Z"
+}

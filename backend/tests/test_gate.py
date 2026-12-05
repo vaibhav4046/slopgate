@@ -13,7 +13,7 @@ def _gate(name):
     pw = pytest.importorskip("playwright.sync_api")
     from slopgate.gate import gate_page
     try:
-        return gate_page(html=(FIX / f"{name}.html").read_text(encoding="utf8"))
+        return gate_page(html=(FIX / f"{name}.html").read_text(encoding="utf8"), template_blocks=True)
     except Exception as e:  # no browser installed
         if "Executable doesn't exist" in str(e):
             pytest.skip("no chromium")
@@ -27,7 +27,22 @@ def _rules(rep, sev=None):
 def test_textbook_fails_on_template_and_stub_links():
     rep = _gate("textbook")
     assert rep["verdict"] == "FAIL"
-    assert {"layout-template-fingerprint", "stub-link"} <= _rules(rep, "error")
+    assert "layout-template-fingerprint" in _rules(rep, "error")
+    assert "stub-link" in _rules(rep, "warn")  # a single href="#" warns; it only blocks from 3 up
+
+
+def test_stub_links_block_only_in_numbers_and_template_is_advice_by_default():
+    pytest.importorskip("playwright.sync_api")
+    from slopgate.gate import gate_page
+    page = ("<html lang=en><head><title>t</title></head><body><h1>Acme</h1><p>" + "words about invoices " * 30 + "</p>"
+            + '<a href="#">One</a><a href="#">Two</a><a href="#">Three</a></body></html>')
+    assert "stub-link" in _rules(gate_page(html=page), "error")
+    two = page.replace('<a href="#">Three</a>', "")
+    assert "stub-link" in _rules(gate_page(html=two), "warn") and "stub-link" not in _rules(gate_page(html=two), "error")
+    tmpl = _gate("textbook")  # strict mode in the helper; default mode must only warn
+    default = gate_page(html=(FIX / "textbook.html").read_text(encoding="utf8"))
+    assert "layout-template-fingerprint" in _rules(tmpl, "error")
+    assert "layout-template-fingerprint" in _rules(default, "warn") and "layout-template-fingerprint" not in _rules(default, "error")
 
 
 def test_evasion_swap_still_fails_in_rendered_gate():
@@ -128,3 +143,18 @@ def test_dev_harness_dirs_are_not_the_shipped_ui(tmp_path):
     (tmp_path / "web" / "voice-lab").mkdir(parents=True)
     (tmp_path / "web" / "voice-lab" / "main.tsx").write_text("import { installFakeMic } from './fakeMic';\n")
     assert "mocked-ui-data" not in {f["rule"] for f in repo_claims.scan(tmp_path)["findings"]}
+
+
+def test_bot_blocked_page_is_inconclusive_not_fail():
+    from slopgate.gate import checks, run
+    r = {"facts": {}, "runtime": {"main_status": 403}, "overflow": {}}
+    findings = checks.check_rendered(r)
+    assert [f["rule"] for f in findings] == ["site-blocked"]
+    assert run._summarise(findings)["verdict"] == "INCONCLUSIVE"
+
+
+def test_placeholder_rule_ignores_product_words():
+    from slopgate.gate.checks import PLACEHOLDER, PLACEHOLDER_SOFT
+    assert not PLACEHOLDER.search("Todo lists, inbox and example.com docs for developers")
+    assert PLACEHOLDER.search("Lorem ipsum dolor") and PLACEHOLDER.search("Fix the TODO")
+    assert not PLACEHOLDER.search("ada@example.com") and PLACEHOLDER_SOFT.search("ada@example.com")  # a demo email warns, never blocks

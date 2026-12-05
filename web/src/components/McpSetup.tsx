@@ -70,8 +70,9 @@ export default function McpSetup() {
           ))}
         </ul>
         <p className="mt-5 text-[13px] leading-relaxed text-paper/45">
-          13 tools in all. The rest (propose_fix, gate_flow, design_brief, list_rules,
-          diagnose_slop, remediate_slop, list_verdicts) are listed by the server itself.
+          18 tools in all. The rest (propose_fix, gate_flow, design_brief, list_rules,
+          diagnose_slop, remediate_slop, list_verdicts and the Claude Code workflow set: session_audit,
+          code_scan, backup_clone, verify_changes, apply_clone) are listed by the server itself.
           Full guide: docs/mcp-client-setup.md.
         </p>
       </div>

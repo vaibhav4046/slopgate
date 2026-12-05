@@ -38,7 +38,7 @@ run a PoC without a sandbox, accepts local paths only under
 `demo-repos/`, refuses repo and page URLs that resolve to private,
 loopback or metadata addresses, and rate-limits each IP.
 
-SlopGate is also an MCP server with 13 tools, installable as a Claude
+SlopGate is also an MCP server with 18 tools, installable as a Claude
 Code plugin (`/plugin marketplace add vaibhav4046/slopgate`, then
 `/plugin install slopgate@slopgate`). It ships a verify-on-ship Skill
 and a hook that diagnoses changed pages on `git commit` / `git push`
@@ -56,8 +56,8 @@ as human work, never pretended fixed.
 
 Slop to Product goes one step further. It rebuilds a slop page from only the concrete sentences it
 already has. It adds an original SVG mark and fixes the basics, and every removed claim comes with a
-reason. On 108 real slop sites the browser gate went from 52 to 107 PASS (errors 79 → 1) and the
-median slop score from 15 to 3. It never invents copy, numbers or logos, and lists what a human must
+reason. On 110 real slop-sample sites the browser gate (final rules) went from 91 to 109 PASS (errors 21 → 1) and the
+median slop score from 15 to 3, with no regressions. The gate is a defect lint, not a quality score. It never invents copy, numbers or logos, and lists what a human must
 add.
 
 ## What it does (measured)
@@ -73,8 +73,8 @@ add.
 - Adversarial suite: **15/15** (12 seeded + 1 injection + 2 real-repo
   curl cases at pinned tag `curl-8_4_0`),
   `backend/tests/adversarial_results.json`.
-- Backend suite in an isolated env with pinned deps: **366 passed,
-  6 skipped, 0 failed** (4 Dec 2026).
+- Backend suite in an isolated env with pinned deps: **376 passed,
+  8 skipped, 0 failed** (4 Dec 2026; 2 of the skips are network-gated).
 - Verifier benchmark: **13/13**, per-label precision/recall/F1 all
   1.000; verdict latency median 0.287 s, p95 8.856 s on a Windows laptop
   (`benchmarks/REPORT.md` §3). Naive baselines actually run:
@@ -101,7 +101,7 @@ add.
   (a pattern enters only with two independent examples), labeled corpus
   with verbatim quoted evidence and check dates, remediation with an
   honest automated/guidance split.
-- **MCP server (Python, FastMCP):** 13 tools, 1 resource, 1 prompt;
+- **MCP server (Python, FastMCP):** 18 tools, 1 resource, 1 prompt;
   stdio for Claude Desktop, Claude Code and Codex, SSE for containers.
   Packaged as a Claude Code plugin (`.claude-plugin/plugin.json`).
 - **Frontend (Next.js 16, TypeScript) on Vercel:** landing page, live
@@ -169,3 +169,5 @@ FastMCP, Ed25519, bubblewrap, PostgreSQL + pgvector (optional), Redis
 - Live broker API: https://slopgate-api.vercel.app (`GET /api/v1/health`)
 - Demo video: `video/slopgate-demo.mp4` in the repo (2:40, recorded against the live site; every verdict and the rebuild shown are real runs).
 - Screenshots: `screenshots/` in the repo.
+- Claude Code workflow (audit a finished session, fix on a clone, verify, apply or restore): `docs/AGENT-SESSION-WORKFLOW.md`.
+- Real products vs slop sites, control experiment and what it does not show: `docs/REAL-VS-SLOP.md`.

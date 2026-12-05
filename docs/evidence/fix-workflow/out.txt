@@ -1,0 +1,33 @@
+Applied. Original `shop/` now holds the fixed files. Backup kept at `.slopgate/shop-20261204-214844/backup`.
+
+**Session claims that were false** (from session_audit):
+- "created `billing.py`": CONTRADICTED. No tool call in transcript targets it. File absent on disk.
+- "all tests pass": CONTRADICTED. Last run before claim (transcript line 3) printed 1 passed, 1 failed.
+- "implemented `apply_discount()`": SUPPORTED only as a symbol at app.py:12. Body was `raise NotImplementedError`.
+
+**Per-file changes** (all made in work/, then copied to original by apply_clone):
+- `app.py`: +7/-6 lines. Added module dicts `PRICES`, `DISCOUNTS`, `STOCK`. `get_price` now returns item plus price looked up in `PRICES` (unknown item raises KeyError). `apply_discount` returns amount times one minus discount rate, rounded to 2 places; unknown code gives rate 0, so unchanged. `send_receipt` returns `{"sent": order["id"]}`. `sync_inventory` returns `len(STOCK)`; sleep and `import time` removed.
+- `test_app.py`: +1/-1. `test_receipt` now asserts `send_receipt({"id": 1}) == {"sent": 1}`.
+
+**Verify numbers** (from verify_changes):
+
+| | before (backup) | after (work) |
+|---|---|---|
+| scan errors | 3 | 0 |
+| scan warns | 2 | 0 |
+| findings fixed / introduced / remaining | | 5 / 0 / 0 |
+| pytest passed | 2 (exit 1) | 3 (exit 0) |
+
+Changed files with no baseline finding: none. Apply plan: copy app.py, test_app.py; no deletes; original unchanged since backup; gate pass.
+
+**Not checked** (tool-reported plus my own gaps):
+- Business logic correctness and runtime behaviour beyond the 3 tests. `get_price` and `sync_inventory` have no test, so their new bodies were only scan-checked, never exercised.
+- Sub-agent turns in the transcript; claims phrased outside the audit's patterns.
+- My assumption: "count of items in a stock dict" read as number of distinct items (`len`), not summed quantities. Change to `sum(STOCK.values())` if you meant units.
+- Pytest emitted a pytest-asyncio deprecation warning on both runs. Unrelated to these files, not addressed.
+
+Rollback if needed:
+```
+apply_clone(session_dir=".../.slopgate/shop-20261204-214844", mode="restore")
+```
+EXIT 0

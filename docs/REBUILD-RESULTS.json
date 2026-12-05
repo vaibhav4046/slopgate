@@ -1,37 +1,37 @@
 {
  "generated_by": "python scripts/rebuild_bench.py",
  "summary": {
-  "pages": 121,
-  "rebuilt_and_gated": 120,
-  "errors": 1,
+  "pages": 122,
+  "rebuilt_and_gated": 122,
+  "errors": 0,
   "fictional": {
    "n": 12,
    "before_pass": 0,
    "after_pass": 0,
-   "before_errors_total": 24,
+   "before_errors_total": 12,
    "after_errors_total": 12,
-   "before_warns_total": 84,
+   "before_warns_total": 96,
    "after_warns_total": 0,
    "after_with_needs_human": 12
   },
   "real": {
-   "n": 108,
-   "before_pass": 52,
-   "after_pass": 107,
-   "before_errors_total": 79,
+   "n": 110,
+   "before_pass": 91,
+   "after_pass": 109,
+   "before_errors_total": 21,
    "after_errors_total": 1,
-   "before_warns_total": 384,
-   "after_warns_total": 0,
+   "before_warns_total": 444,
+   "after_warns_total": 3,
    "after_with_needs_human": 43
   },
   "all": {
-   "n": 120,
-   "before_pass": 52,
-   "after_pass": 107,
-   "before_errors_total": 103,
+   "n": 122,
+   "before_pass": 91,
+   "after_pass": 109,
+   "before_errors_total": 33,
    "after_errors_total": 13,
-   "before_warns_total": 468,
-   "after_warns_total": 0,
+   "before_warns_total": 540,
+   "after_warns_total": 3,
    "after_with_needs_human": 55
   }
  },
@@ -43,8 +43,8 @@
    "layout": "statement",
    "before": {
     "verdict": "FAIL",
-    "errors": 2,
-    "warns": 7,
+    "errors": 1,
+    "warns": 8,
     "advisories": 10,
     "rules": [
      "stub-link",
@@ -79,7 +79,7 @@
    },
    "removed": 25,
    "needs_human": 4,
-   "secs": 17.2
+   "secs": 17.6
   },
   {
    "kind": "fictional",
@@ -88,8 +88,8 @@
    "layout": "statement",
    "before": {
     "verdict": "FAIL",
-    "errors": 2,
-    "warns": 7,
+    "errors": 1,
+    "warns": 8,
     "advisories": 10,
     "rules": [
      "stub-link",
@@ -124,7 +124,7 @@
    },
    "removed": 25,
    "needs_human": 4,
-   "secs": 17.0
+   "secs": 17.6
   },
   {
    "kind": "fictional",
@@ -133,8 +133,8 @@
    "layout": "statement",
    "before": {
     "verdict": "FAIL",
-    "errors": 2,
-    "warns": 7,
+    "errors": 1,
+    "warns": 8,
     "advisories": 10,
     "rules": [
      "stub-link",
@@ -169,7 +169,7 @@
    },
    "removed": 25,
    "needs_human": 4,
-   "secs": 17.3
+   "secs": 17.6
   },
   {
    "kind": "fictional",
@@ -178,8 +178,8 @@
    "layout": "statement",
    "before": {
     "verdict": "FAIL",
-    "errors": 2,
-    "warns": 7,
+    "errors": 1,
+    "warns": 8,
     "advisories": 11,
     "rules": [
      "stub-link",
@@ -214,7 +214,7 @@
    },
    "removed": 25,
    "needs_human": 4,
-   "secs": 16.7
+   "secs": 7.8
   },
   {
    "kind": "fictional",
@@ -223,8 +223,8 @@
    "layout": "document",
    "before": {
     "verdict": "FAIL",
-    "errors": 2,
-    "warns": 7,
+    "errors": 1,
+    "warns": 8,
     "advisories": 10,
     "rules": [
      "stub-link",
@@ -259,7 +259,7 @@
    },
    "removed": 25,
    "needs_human": 4,
-   "secs": 7.1
+   "secs": 7.9
   },
   {
    "kind": "fictional",
@@ -268,8 +268,8 @@
    "layout": "document",
    "before": {
     "verdict": "FAIL",
-    "errors": 2,
-    "warns": 7,
+    "errors": 1,
+    "warns": 8,
     "advisories": 11,
     "rules": [
      "stub-link",
@@ -304,7 +304,7 @@
    },
    "removed": 25,
    "needs_human": 4,
-   "secs": 7.0
+   "secs": 7.9
   },
   {
    "kind": "fictional",
@@ -313,8 +313,8 @@
    "layout": "document",
    "before": {
     "verdict": "FAIL",
-    "errors": 2,
-    "warns": 7,
+    "errors": 1,
+    "warns": 8,
     "advisories": 10,
     "rules": [
      "stub-link",
@@ -349,7 +349,7 @@
    },
    "removed": 25,
    "needs_human": 4,
-   "secs": 7.3
+   "secs": 7.9
   },
   {
    "kind": "fictional",
@@ -358,8 +358,8 @@
    "layout": "statement",
    "before": {
     "verdict": "FAIL",
-    "errors": 2,
-    "warns": 7,
+    "errors": 1,
+    "warns": 8,
     "advisories": 10,
     "rules": [
      "stub-link",
@@ -394,7 +394,7 @@
    },
    "removed": 25,
    "needs_human": 4,
-   "secs": 6.6
+   "secs": 7.8
   },
   {
    "kind": "fictional",
@@ -403,8 +403,8 @@
    "layout": "statement",
    "before": {
     "verdict": "FAIL",
-    "errors": 2,
-    "warns": 7,
+    "errors": 1,
+    "warns": 8,
     "advisories": 10,
     "rules": [
      "stub-link",
@@ -439,7 +439,7 @@
    },
    "removed": 25,
    "needs_human": 4,
-   "secs": 8.1
+   "secs": 7.8
   },
   {
    "kind": "fictional",
@@ -448,8 +448,8 @@
    "layout": "statement",
    "before": {
     "verdict": "FAIL",
-    "errors": 2,
-    "warns": 7,
+    "errors": 1,
+    "warns": 8,
     "advisories": 10,
     "rules": [
      "stub-link",
@@ -484,7 +484,7 @@
    },
    "removed": 25,
    "needs_human": 4,
-   "secs": 9.1
+   "secs": 7.6
   },
   {
    "kind": "fictional",
@@ -493,8 +493,8 @@
    "layout": "document",
    "before": {
     "verdict": "FAIL",
-    "errors": 2,
-    "warns": 7,
+    "errors": 1,
+    "warns": 8,
     "advisories": 10,
     "rules": [
      "stub-link",
@@ -529,7 +529,7 @@
    },
    "removed": 25,
    "needs_human": 4,
-   "secs": 8.1
+   "secs": 7.6
   },
   {
    "kind": "fictional",
@@ -538,8 +538,8 @@
    "layout": "statement",
    "before": {
     "verdict": "FAIL",
-    "errors": 2,
-    "warns": 7,
+    "errors": 1,
+    "warns": 8,
     "advisories": 11,
     "rules": [
      "stub-link",
@@ -574,7 +574,7 @@
    },
    "removed": 25,
    "needs_human": 4,
-   "secs": 9.0
+   "secs": 7.6
   },
   {
    "kind": "real",
@@ -609,7 +609,7 @@
    },
    "removed": 33,
    "needs_human": 0,
-   "secs": 14.5
+   "secs": 19.2
   },
   {
    "kind": "real",
@@ -617,9 +617,9 @@
    "url": "https://bharat-seekho-ai.lovable.app",
    "layout": "statement",
    "before": {
-    "verdict": "FAIL",
-    "errors": 1,
-    "warns": 3,
+    "verdict": "PASS",
+    "errors": 0,
+    "warns": 4,
     "advisories": 6,
     "rules": [
      "missing-favicon",
@@ -647,7 +647,7 @@
    },
    "removed": 42,
    "needs_human": 1,
-   "secs": 12.0
+   "secs": 15.0
   },
   {
    "kind": "real",
@@ -655,9 +655,9 @@
    "url": "https://bharat-assist-ai-two.vercel.app/",
    "layout": "statement",
    "before": {
-    "verdict": "FAIL",
-    "errors": 1,
-    "warns": 5,
+    "verdict": "PASS",
+    "errors": 0,
+    "warns": 6,
     "advisories": 5,
     "rules": [
      "missing-og-image",
@@ -687,7 +687,7 @@
    },
    "removed": 10,
    "needs_human": 2,
-   "secs": 10.0
+   "secs": 10.6
   },
   {
    "kind": "real",
@@ -720,7 +720,7 @@
    },
    "removed": 18,
    "needs_human": 0,
-   "secs": 13.4
+   "secs": 13.5
   },
   {
    "kind": "real",
@@ -756,7 +756,7 @@
    },
    "removed": 37,
    "needs_human": 1,
-   "secs": 12.7
+   "secs": 13.0
   },
   {
    "kind": "real",
@@ -792,7 +792,7 @@
    },
    "removed": 37,
    "needs_human": 1,
-   "secs": 11.0
+   "secs": 12.5
   },
   {
    "kind": "real",
@@ -828,7 +828,7 @@
    },
    "removed": 1,
    "needs_human": 1,
-   "secs": 11.6
+   "secs": 13.8
   },
   {
    "kind": "real",
@@ -864,7 +864,7 @@
    },
    "removed": 34,
    "needs_human": 0,
-   "secs": 15.4
+   "secs": 16.7
   },
   {
    "kind": "real",
@@ -904,7 +904,7 @@
    },
    "removed": 18,
    "needs_human": 2,
-   "secs": 10.3
+   "secs": 12.1
   },
   {
    "kind": "real",
@@ -942,7 +942,7 @@
    },
    "removed": 7,
    "needs_human": 2,
-   "secs": 10.9
+   "secs": 13.2
   },
   {
    "kind": "real",
@@ -950,9 +950,9 @@
    "url": "https://grounded-hybrid.web.app",
    "layout": "statement",
    "before": {
-    "verdict": "FAIL",
-    "errors": 1,
-    "warns": 2,
+    "verdict": "PASS",
+    "errors": 0,
+    "warns": 3,
     "advisories": 5,
     "rules": [
      "overused-font",
@@ -979,7 +979,7 @@
    },
    "removed": 30,
    "needs_human": 1,
-   "secs": 11.9
+   "secs": 12.6
   },
   {
    "kind": "real",
@@ -987,9 +987,9 @@
    "url": "https://javier.rent/",
    "layout": "product-first",
    "before": {
-    "verdict": "FAIL",
-    "errors": 2,
-    "warns": 3,
+    "verdict": "PASS",
+    "errors": 0,
+    "warns": 5,
     "advisories": 5,
     "rules": [
      "placeholder-text",
@@ -1002,9 +1002,11 @@
    "after": {
     "verdict": "PASS",
     "errors": 0,
-    "warns": 0,
+    "warns": 1,
     "advisories": 1,
-    "rules": []
+    "rules": [
+     "placeholder-text"
+    ]
    },
    "slop_score": {
     "before": 13,
@@ -1016,9 +1018,9 @@
     "links": 3,
     "visual": true
    },
-   "removed": 44,
+   "removed": 41,
    "needs_human": 0,
-   "secs": 11.0
+   "secs": 16.2
   },
   {
    "kind": "real",
@@ -1054,7 +1056,7 @@
    },
    "removed": 11,
    "needs_human": 1,
-   "secs": 10.7
+   "secs": 12.0
   },
   {
    "kind": "real",
@@ -1087,7 +1089,7 @@
    },
    "removed": 18,
    "needs_human": 0,
-   "secs": 14.1
+   "secs": 14.3
   },
   {
    "kind": "real",
@@ -1095,9 +1097,9 @@
    "url": "https://mind-maze-mystery-mixer.lovable.app",
    "layout": "document",
    "before": {
-    "verdict": "FAIL",
-    "errors": 1,
-    "warns": 0,
+    "verdict": "PASS",
+    "errors": 0,
+    "warns": 1,
     "advisories": 5,
     "rules": [
      "layout-template-fingerprint"
@@ -1122,7 +1124,7 @@
    },
    "removed": 6,
    "needs_human": 1,
-   "secs": 11.2
+   "secs": 14.5
   },
   {
    "kind": "real",
@@ -1130,9 +1132,9 @@
    "url": "https://tune-tube-studio.lovable.app/",
    "layout": "product-first",
    "before": {
-    "verdict": "FAIL",
-    "errors": 1,
-    "warns": 3,
+    "verdict": "PASS",
+    "errors": 0,
+    "warns": 4,
     "advisories": 6,
     "rules": [
      "overused-font",
@@ -1158,9 +1160,9 @@
     "links": 8,
     "visual": true
    },
-   "removed": 540,
+   "removed": 542,
    "needs_human": 0,
-   "secs": 15.1
+   "secs": 17.6
   },
   {
    "kind": "real",
@@ -1168,9 +1170,9 @@
    "url": "https://ocean-spark-sim.lovable.app",
    "layout": "document",
    "before": {
-    "verdict": "FAIL",
-    "errors": 1,
-    "warns": 1,
+    "verdict": "PASS",
+    "errors": 0,
+    "warns": 2,
     "advisories": 6,
     "rules": [
      "layout-template-fingerprint",
@@ -1194,9 +1196,9 @@
     "links": 0,
     "visual": false
    },
-   "removed": 34,
+   "removed": 35,
    "needs_human": 1,
-   "secs": 12.7
+   "secs": 14.5
   },
   {
    "kind": "real",
@@ -1236,7 +1238,7 @@
    },
    "removed": 7,
    "needs_human": 2,
-   "secs": 11.4
+   "secs": 17.4
   },
   {
    "kind": "real",
@@ -1244,9 +1246,9 @@
    "url": "https://citeaudit-mesh.pages.dev/",
    "layout": "statement",
    "before": {
-    "verdict": "FAIL",
-    "errors": 1,
-    "warns": 7,
+    "verdict": "PASS",
+    "errors": 0,
+    "warns": 8,
     "advisories": 2,
     "rules": [
      "placeholder-text",
@@ -1262,9 +1264,11 @@
    "after": {
     "verdict": "PASS",
     "errors": 0,
-    "warns": 0,
+    "warns": 1,
     "advisories": 1,
-    "rules": []
+    "rules": [
+     "placeholder-text"
+    ]
    },
    "slop_score": {
     "before": 12,
@@ -1276,9 +1280,9 @@
     "links": 8,
     "visual": false
    },
-   "removed": 35,
+   "removed": 34,
    "needs_human": 2,
-   "secs": 12.0
+   "secs": 12.7
   },
   {
    "kind": "real",
@@ -1316,7 +1320,7 @@
    },
    "removed": 24,
    "needs_human": 2,
-   "secs": 10.4
+   "secs": 11.4
   },
   {
    "kind": "real",
@@ -1324,9 +1328,9 @@
    "url": "https://palm-perfection-global.lovable.app",
    "layout": "statement",
    "before": {
-    "verdict": "FAIL",
-    "errors": 1,
-    "warns": 3,
+    "verdict": "PASS",
+    "errors": 0,
+    "warns": 4,
     "advisories": 8,
     "rules": [
      "missing-favicon",
@@ -1354,7 +1358,7 @@
    },
    "removed": 17,
    "needs_human": 1,
-   "secs": 10.9
+   "secs": 12.9
   },
   {
    "kind": "real",
@@ -1392,7 +1396,7 @@
    },
    "removed": 403,
    "needs_human": 2,
-   "secs": 10.7
+   "secs": 14.2
   },
   {
    "kind": "real",
@@ -1400,9 +1404,9 @@
    "url": "https://smg-healthcare-landi-0n1s.bolt.host",
    "layout": "statement",
    "before": {
-    "verdict": "FAIL",
-    "errors": 2,
-    "warns": 2,
+    "verdict": "PASS",
+    "errors": 0,
+    "warns": 4,
     "advisories": 8,
     "rules": [
      "stub-link",
@@ -1430,7 +1434,7 @@
    },
    "removed": 30,
    "needs_human": 1,
-   "secs": 14.2
+   "secs": 15.5
   },
   {
    "kind": "real",
@@ -1466,7 +1470,7 @@
    },
    "removed": 7,
    "needs_human": 1,
-   "secs": 12.0
+   "secs": 12.7
   },
   {
    "kind": "real",
@@ -1502,7 +1506,7 @@
    },
    "removed": 1,
    "needs_human": 1,
-   "secs": 11.7
+   "secs": 14.1
   },
   {
    "kind": "real",
@@ -1510,9 +1514,9 @@
    "url": "https://shasthogrid.vercel.app/",
    "layout": "statement",
    "before": {
-    "verdict": "FAIL",
-    "errors": 1,
-    "warns": 2,
+    "verdict": "PASS",
+    "errors": 0,
+    "warns": 3,
     "advisories": 6,
     "rules": [
      "low-contrast",
@@ -1539,7 +1543,7 @@
    },
    "removed": 60,
    "needs_human": 1,
-   "secs": 10.4
+   "secs": 11.9
   },
   {
    "kind": "real",
@@ -1547,9 +1551,9 @@
    "url": "https://sokosats-lightning-pos.vercel.app/",
    "layout": "statement",
    "before": {
-    "verdict": "FAIL",
-    "errors": 1,
-    "warns": 7,
+    "verdict": "PASS",
+    "errors": 0,
+    "warns": 8,
     "advisories": 4,
     "rules": [
      "missing-h1",
@@ -1581,7 +1585,7 @@
    },
    "removed": 4,
    "needs_human": 3,
-   "secs": 11.4
+   "secs": 13.4
   },
   {
    "kind": "real",
@@ -1617,7 +1621,7 @@
    },
    "removed": 160,
    "needs_human": 2,
-   "secs": 12.8
+   "secs": 15.6
   },
   {
    "kind": "real",
@@ -1625,10 +1629,10 @@
    "url": "http://www.ibrahim-irfan.io",
    "layout": "product-first",
    "before": {
-    "verdict": "FAIL",
-    "errors": 1,
-    "warns": 7,
-    "advisories": 7,
+    "verdict": "PASS",
+    "errors": 0,
+    "warns": 8,
+    "advisories": 8,
     "rules": [
      "console-errors",
      "failed-requests",
@@ -1659,7 +1663,7 @@
    },
    "removed": 487,
    "needs_human": 0,
-   "secs": 14.1
+   "secs": 22.2
   },
   {
    "kind": "real",
@@ -1696,7 +1700,7 @@
    },
    "removed": 190,
    "needs_human": 0,
-   "secs": 25.7
+   "secs": 28.7
   },
   {
    "kind": "real",
@@ -1704,9 +1708,9 @@
    "url": "https://agent37.com",
    "layout": "product-first",
    "before": {
-    "verdict": "FAIL",
-    "errors": 1,
-    "warns": 3,
+    "verdict": "PASS",
+    "errors": 0,
+    "warns": 4,
     "advisories": 5,
     "rules": [
      "low-contrast",
@@ -1734,13 +1738,45 @@
    },
    "removed": 103,
    "needs_human": 0,
-   "secs": 12.5
+   "secs": 19.8
   },
   {
    "kind": "real",
    "name": "aiaware.io",
    "url": "https://aiaware.io",
-   "error": "TimeoutError: Page.goto: Timeout 25000ms exceeded.\nCall log:\n  - navigating to \"https://aiaware.io/\", waiting until \"load\"\n"
+   "layout": "product-first",
+   "before": {
+    "verdict": "PASS",
+    "errors": 0,
+    "warns": 4,
+    "advisories": 2,
+    "rules": [
+     "stub-link",
+     "empty-button",
+     "overused-font",
+     "unsourced-claim"
+    ]
+   },
+   "after": {
+    "verdict": "PASS",
+    "errors": 0,
+    "warns": 0,
+    "advisories": 0,
+    "rules": []
+   },
+   "slop_score": {
+    "before": 16,
+    "after": 0
+   },
+   "kept": {
+    "headline": true,
+    "sections": 6,
+    "links": 8,
+    "visual": true
+   },
+   "removed": 41,
+   "needs_human": 0,
+   "secs": 15.6
   },
   {
    "kind": "real",
@@ -1750,9 +1786,10 @@
    "before": {
     "verdict": "PASS",
     "errors": 0,
-    "warns": 5,
+    "warns": 6,
     "advisories": 8,
     "rules": [
+     "console-errors",
      "missing-og-image",
      "unlabeled-input",
      "low-contrast",
@@ -1779,7 +1816,7 @@
    },
    "removed": 178,
    "needs_human": 1,
-   "secs": 15.3
+   "secs": 18.8
   },
   {
    "kind": "real",
@@ -1788,8 +1825,8 @@
    "layout": "product-first",
    "before": {
     "verdict": "FAIL",
-    "errors": 2,
-    "warns": 3,
+    "errors": 1,
+    "warns": 4,
     "advisories": 7,
     "rules": [
      "script-error",
@@ -1827,8 +1864,8 @@
    "layout": "product-first",
    "before": {
     "verdict": "FAIL",
-    "errors": 3,
-    "warns": 4,
+    "errors": 2,
+    "warns": 5,
     "advisories": 10,
     "rules": [
      "broken-image",
@@ -1859,7 +1896,7 @@
    },
    "removed": 276,
    "needs_human": 0,
-   "secs": 14.5
+   "secs": 13.7
   },
   {
    "kind": "real",
@@ -1868,8 +1905,8 @@
    "layout": "document",
    "before": {
     "verdict": "FAIL",
-    "errors": 2,
-    "warns": 3,
+    "errors": 1,
+    "warns": 4,
     "advisories": 6,
     "rules": [
      "stub-link",
@@ -1898,7 +1935,7 @@
    },
    "removed": 64,
    "needs_human": 1,
-   "secs": 12.7
+   "secs": 15.5
   },
   {
    "kind": "real",
@@ -1934,7 +1971,7 @@
    },
    "removed": 50,
    "needs_human": 0,
-   "secs": 34.7
+   "secs": 36.6
   },
   {
    "kind": "real",
@@ -1942,9 +1979,9 @@
    "url": "https://bartt.com.br",
    "layout": "document",
    "before": {
-    "verdict": "FAIL",
-    "errors": 1,
-    "warns": 2,
+    "verdict": "PASS",
+    "errors": 0,
+    "warns": 3,
     "advisories": 9,
     "rules": [
      "overused-font",
@@ -1971,7 +2008,7 @@
    },
    "removed": 245,
    "needs_human": 1,
-   "secs": 22.6
+   "secs": 115.0
   },
   {
    "kind": "real",
@@ -2010,7 +2047,7 @@
    },
    "removed": 273,
    "needs_human": 0,
-   "secs": 23.2
+   "secs": 122.8
   },
   {
    "kind": "real",
@@ -2047,7 +2084,7 @@
    },
    "removed": 101,
    "needs_human": 0,
-   "secs": 15.5
+   "secs": 36.6
   },
   {
    "kind": "real",
@@ -2082,7 +2119,7 @@
    },
    "removed": 42,
    "needs_human": 0,
-   "secs": 11.2
+   "secs": 17.2
   },
   {
    "kind": "real",
@@ -2090,9 +2127,9 @@
    "url": "https://codeagent-mobile.com",
    "layout": "product-first",
    "before": {
-    "verdict": "FAIL",
-    "errors": 1,
-    "warns": 3,
+    "verdict": "PASS",
+    "errors": 0,
+    "warns": 4,
     "advisories": 12,
     "rules": [
      "empty-button",
@@ -2120,7 +2157,7 @@
    },
    "removed": 184,
    "needs_human": 0,
-   "secs": 15.6
+   "secs": 23.7
   },
   {
    "kind": "real",
@@ -2129,8 +2166,8 @@
    "layout": "product-first",
    "before": {
     "verdict": "FAIL",
-    "errors": 3,
-    "warns": 8,
+    "errors": 2,
+    "warns": 9,
     "advisories": 7,
     "rules": [
      "console-errors",
@@ -2165,7 +2202,7 @@
    },
    "removed": 509,
    "needs_human": 1,
-   "secs": 24.7
+   "secs": 22.5
   },
   {
    "kind": "real",
@@ -2173,9 +2210,9 @@
    "url": "https://coursebox.ai",
    "layout": "product-first",
    "before": {
-    "verdict": "FAIL",
-    "errors": 2,
-    "warns": 3,
+    "verdict": "PASS",
+    "errors": 0,
+    "warns": 5,
     "advisories": 5,
     "rules": [
      "placeholder-text",
@@ -2202,9 +2239,9 @@
     "links": 8,
     "visual": true
    },
-   "removed": 155,
+   "removed": 153,
    "needs_human": 0,
-   "secs": 24.1
+   "secs": 16.4
   },
   {
    "kind": "real",
@@ -2212,9 +2249,9 @@
    "url": "https://customgpt.ai",
    "layout": "product-first",
    "before": {
-    "verdict": "FAIL",
-    "errors": 1,
-    "warns": 6,
+    "verdict": "PASS",
+    "errors": 0,
+    "warns": 7,
     "advisories": 2,
     "rules": [
      "stub-link",
@@ -2245,7 +2282,7 @@
    },
    "removed": 423,
    "needs_human": 0,
-   "secs": 21.1
+   "secs": 15.2
   },
   {
    "kind": "real",
@@ -2283,7 +2320,47 @@
    },
    "removed": 167,
    "needs_human": 0,
-   "secs": 13.2
+   "secs": 19.9
+  },
+  {
+   "kind": "real",
+   "name": "deepskill.market",
+   "url": "https://deepskill.market",
+   "layout": "product-first",
+   "before": {
+    "verdict": "PASS",
+    "errors": 0,
+    "warns": 6,
+    "advisories": 7,
+    "rules": [
+     "console-errors",
+     "failed-requests",
+     "empty-button",
+     "low-contrast",
+     "layout-template-fingerprint",
+     "unsourced-claim"
+    ]
+   },
+   "after": {
+    "verdict": "PASS",
+    "errors": 0,
+    "warns": 0,
+    "advisories": 2,
+    "rules": []
+   },
+   "slop_score": {
+    "before": 16,
+    "after": 0
+   },
+   "kept": {
+    "headline": true,
+    "sections": 6,
+    "links": 8,
+    "visual": true
+   },
+   "removed": 58,
+   "needs_human": 0,
+   "secs": 39.3
   },
   {
    "kind": "real",
@@ -2321,7 +2398,7 @@
    },
    "removed": 242,
    "needs_human": 0,
-   "secs": 14.8
+   "secs": 14.3
   },
   {
    "kind": "real",
@@ -2331,11 +2408,10 @@
    "before": {
     "verdict": "FAIL",
     "errors": 1,
-    "warns": 6,
+    "warns": 5,
     "advisories": 3,
     "rules": [
      "placeholder-text",
-     "empty-button",
      "low-contrast",
      "overused-font",
      "layout-template-fingerprint",
@@ -2360,9 +2436,9 @@
     "links": 8,
     "visual": true
    },
-   "removed": 939,
+   "removed": 209,
    "needs_human": 0,
-   "secs": 16.3
+   "secs": 36.2
   },
   {
    "kind": "real",
@@ -2397,7 +2473,7 @@
    },
    "removed": 157,
    "needs_human": 0,
-   "secs": 15.5
+   "secs": 14.4
   },
   {
    "kind": "real",
@@ -2405,9 +2481,9 @@
    "url": "https://eurotoolkit.eu",
    "layout": "statement",
    "before": {
-    "verdict": "FAIL",
-    "errors": 1,
-    "warns": 3,
+    "verdict": "PASS",
+    "errors": 0,
+    "warns": 4,
     "advisories": 5,
     "rules": [
      "placeholder-text",
@@ -2435,7 +2511,7 @@
    },
    "removed": 87,
    "needs_human": 1,
-   "secs": 13.1
+   "secs": 14.8
   },
   {
    "kind": "real",
@@ -2443,12 +2519,11 @@
    "url": "https://feather.so",
    "layout": "product-first",
    "before": {
-    "verdict": "FAIL",
-    "errors": 1,
+    "verdict": "PASS",
+    "errors": 0,
     "warns": 2,
     "advisories": 2,
     "rules": [
-     "placeholder-text",
      "banned-phrase",
      "unsourced-claim"
     ]
@@ -2470,9 +2545,9 @@
     "links": 8,
     "visual": true
    },
-   "removed": 66,
+   "removed": 64,
    "needs_human": 0,
-   "secs": 18.1
+   "secs": 23.9
   },
   {
    "kind": "real",
@@ -2480,12 +2555,11 @@
    "url": "https://fluenta.space",
    "layout": "product-first",
    "before": {
-    "verdict": "FAIL",
-    "errors": 2,
-    "warns": 6,
+    "verdict": "PASS",
+    "errors": 0,
+    "warns": 7,
     "advisories": 8,
     "rules": [
-     "script-error",
      "empty-button",
      "low-contrast",
      "overused-font",
@@ -2514,7 +2588,7 @@
    },
    "removed": 397,
    "needs_human": 0,
-   "secs": 26.0
+   "secs": 16.5
   },
   {
    "kind": "real",
@@ -2554,7 +2628,7 @@
    },
    "removed": 132,
    "needs_human": 0,
-   "secs": 14.3
+   "secs": 21.8
   },
   {
    "kind": "real",
@@ -2595,7 +2669,7 @@
    },
    "removed": 84,
    "needs_human": 0,
-   "secs": 15.1
+   "secs": 18.5
   },
   {
    "kind": "real",
@@ -2603,9 +2677,9 @@
    "url": "https://guideflow.com",
    "layout": "product-first",
    "before": {
-    "verdict": "FAIL",
-    "errors": 1,
-    "warns": 5,
+    "verdict": "PASS",
+    "errors": 0,
+    "warns": 6,
     "advisories": 3,
     "rules": [
      "console-errors",
@@ -2635,7 +2709,7 @@
    },
    "removed": 201,
    "needs_human": 0,
-   "secs": 19.6
+   "secs": 20.3
   },
   {
    "kind": "real",
@@ -2643,9 +2717,9 @@
    "url": "https://hasdata.com",
    "layout": "product-first",
    "before": {
-    "verdict": "FAIL",
-    "errors": 1,
-    "warns": 4,
+    "verdict": "PASS",
+    "errors": 0,
+    "warns": 5,
     "advisories": 7,
     "rules": [
      "unlabeled-input",
@@ -2674,7 +2748,7 @@
    },
    "removed": 253,
    "needs_human": 0,
-   "secs": 11.1
+   "secs": 12.4
   },
   {
    "kind": "real",
@@ -2712,7 +2786,7 @@
    },
    "removed": 129,
    "needs_human": 1,
-   "secs": 14.2
+   "secs": 20.0
   },
   {
    "kind": "real",
@@ -2731,9 +2805,11 @@
    "after": {
     "verdict": "PASS",
     "errors": 0,
-    "warns": 0,
+    "warns": 1,
     "advisories": 0,
-    "rules": []
+    "rules": [
+     "placeholder-text"
+    ]
    },
    "slop_score": {
     "before": 7,
@@ -2745,9 +2821,9 @@
     "links": 6,
     "visual": true
    },
-   "removed": 40,
+   "removed": 39,
    "needs_human": 0,
-   "secs": 21.2
+   "secs": 15.5
   },
   {
    "kind": "real",
@@ -2783,9 +2859,9 @@
     "links": 8,
     "visual": true
    },
-   "removed": 48,
+   "removed": 52,
    "needs_human": 0,
-   "secs": 13.0
+   "secs": 21.3
   },
   {
    "kind": "real",
@@ -2823,7 +2899,7 @@
    },
    "removed": 209,
    "needs_human": 0,
-   "secs": 18.7
+   "secs": 37.8
   },
   {
    "kind": "real",
@@ -2861,7 +2937,7 @@
    },
    "removed": 122,
    "needs_human": 1,
-   "secs": 22.5
+   "secs": 33.9
   },
   {
    "kind": "real",
@@ -2870,8 +2946,8 @@
    "layout": "statement",
    "before": {
     "verdict": "FAIL",
-    "errors": 3,
-    "warns": 2,
+    "errors": 1,
+    "warns": 4,
     "advisories": 6,
     "rules": [
      "placeholder-text",
@@ -2900,7 +2976,7 @@
    },
    "removed": 129,
    "needs_human": 1,
-   "secs": 11.0
+   "secs": 13.8
   },
   {
    "kind": "real",
@@ -2936,7 +3012,7 @@
    },
    "removed": 76,
    "needs_human": 0,
-   "secs": 11.4
+   "secs": 14.3
   },
   {
    "kind": "real",
@@ -2946,9 +3022,10 @@
    "before": {
     "verdict": "PASS",
     "errors": 0,
-    "warns": 3,
+    "warns": 4,
     "advisories": 6,
     "rules": [
+     "console-errors",
      "empty-button",
      "layout-template-fingerprint",
      "unsourced-claim"
@@ -2973,7 +3050,7 @@
    },
    "removed": 119,
    "needs_human": 1,
-   "secs": 18.8
+   "secs": 20.0
   },
   {
    "kind": "real",
@@ -2981,9 +3058,9 @@
    "url": "https://letsmeetiq.com",
    "layout": "document",
    "before": {
-    "verdict": "FAIL",
-    "errors": 1,
-    "warns": 7,
+    "verdict": "PASS",
+    "errors": 0,
+    "warns": 8,
     "advisories": 7,
     "rules": [
      "console-errors",
@@ -3015,7 +3092,7 @@
    },
    "removed": 73,
    "needs_human": 2,
-   "secs": 17.2
+   "secs": 13.0
   },
   {
    "kind": "real",
@@ -3024,8 +3101,8 @@
    "layout": "product-first",
    "before": {
     "verdict": "FAIL",
-    "errors": 2,
-    "warns": 4,
+    "errors": 1,
+    "warns": 5,
     "advisories": 8,
     "rules": [
      "script-error",
@@ -3055,7 +3132,7 @@
    },
    "removed": 107,
    "needs_human": 0,
-   "secs": 17.7
+   "secs": 23.8
   },
   {
    "kind": "real",
@@ -3064,8 +3141,8 @@
    "layout": "product-first",
    "before": {
     "verdict": "FAIL",
-    "errors": 2,
-    "warns": 4,
+    "errors": 1,
+    "warns": 5,
     "advisories": 4,
     "rules": [
      "script-error",
@@ -3095,7 +3172,7 @@
    },
    "removed": 18,
    "needs_human": 0,
-   "secs": 19.1
+   "secs": 18.7
   },
   {
    "kind": "real",
@@ -3105,9 +3182,10 @@
    "before": {
     "verdict": "PASS",
     "errors": 0,
-    "warns": 4,
+    "warns": 5,
     "advisories": 5,
     "rules": [
+     "console-errors",
      "empty-button",
      "layout-template-fingerprint",
      "banned-phrase",
@@ -3133,7 +3211,7 @@
    },
    "removed": 175,
    "needs_human": 0,
-   "secs": 15.7
+   "secs": 23.6
   },
   {
    "kind": "real",
@@ -3172,7 +3250,7 @@
    },
    "removed": 153,
    "needs_human": 0,
-   "secs": 19.1
+   "secs": 27.9
   },
   {
    "kind": "real",
@@ -3180,9 +3258,9 @@
    "url": "https://mailerlite.com",
    "layout": "product-first",
    "before": {
-    "verdict": "FAIL",
-    "errors": 1,
-    "warns": 5,
+    "verdict": "PASS",
+    "errors": 0,
+    "warns": 6,
     "advisories": 4,
     "rules": [
      "console-errors",
@@ -3212,7 +3290,7 @@
    },
    "removed": 772,
    "needs_human": 0,
-   "secs": 14.5
+   "secs": 17.8
   },
   {
    "kind": "real",
@@ -3237,7 +3315,7 @@
     "rules": []
    },
    "slop_score": {
-    "before": 6,
+    "before": 3,
     "after": 3
    },
    "kept": {
@@ -3248,7 +3326,7 @@
    },
    "removed": 17,
    "needs_human": 1,
-   "secs": 10.8
+   "secs": 13.3
   },
   {
    "kind": "real",
@@ -3286,7 +3364,7 @@
    },
    "removed": 112,
    "needs_human": 1,
-   "secs": 16.0
+   "secs": 11.3
   },
   {
    "kind": "real",
@@ -3294,9 +3372,9 @@
    "url": "https://miromiro.app",
    "layout": "product-first",
    "before": {
-    "verdict": "FAIL",
-    "errors": 1,
-    "warns": 3,
+    "verdict": "PASS",
+    "errors": 0,
+    "warns": 4,
     "advisories": 9,
     "rules": [
      "low-contrast",
@@ -3324,7 +3402,7 @@
    },
    "removed": 132,
    "needs_human": 0,
-   "secs": 11.6
+   "secs": 18.1
   },
   {
    "kind": "real",
@@ -3332,9 +3410,9 @@
    "url": "https://myimageupscaler.com",
    "layout": "product-first",
    "before": {
-    "verdict": "FAIL",
-    "errors": 1,
-    "warns": 2,
+    "verdict": "PASS",
+    "errors": 0,
+    "warns": 3,
     "advisories": 9,
     "rules": [
      "overused-font",
@@ -3361,7 +3439,7 @@
    },
    "removed": 75,
    "needs_human": 0,
-   "secs": 16.9
+   "secs": 23.2
   },
   {
    "kind": "real",
@@ -3399,7 +3477,7 @@
    },
    "removed": 55,
    "needs_human": 0,
-   "secs": 13.0
+   "secs": 18.0
   },
   {
    "kind": "real",
@@ -3408,9 +3486,9 @@
    "layout": "product-first",
    "before": {
     "verdict": "FAIL",
-    "errors": 2,
-    "warns": 4,
-    "advisories": 12,
+    "errors": 1,
+    "warns": 5,
+    "advisories": 11,
     "rules": [
      "stub-link",
      "empty-button",
@@ -3439,7 +3517,7 @@
    },
    "removed": 235,
    "needs_human": 0,
-   "secs": 12.4
+   "secs": 12.5
   },
   {
    "kind": "real",
@@ -3447,21 +3525,12 @@
    "url": "https://openclawdir.com",
    "layout": "document",
    "before": {
-    "verdict": "FAIL",
-    "errors": 2,
-    "warns": 8,
-    "advisories": 3,
+    "verdict": "INCONCLUSIVE",
+    "errors": 0,
+    "warns": 1,
+    "advisories": 0,
     "rules": [
-     "http-error",
-     "console-errors",
-     "failed-requests",
-     "page-crash",
-     "missing-h1",
-     "missing-title",
-     "missing-meta-description",
-     "missing-og-image",
-     "missing-favicon",
-     "missing-viewport"
+     "site-blocked"
     ]
    },
    "after": {
@@ -3485,7 +3554,7 @@
    },
    "removed": 0,
    "needs_human": 4,
-   "secs": 10.2
+   "secs": 12.5
   },
   {
    "kind": "real",
@@ -3493,9 +3562,9 @@
    "url": "https://openpanel.dev",
    "layout": "document",
    "before": {
-    "verdict": "FAIL",
-    "errors": 1,
-    "warns": 4,
+    "verdict": "PASS",
+    "errors": 0,
+    "warns": 5,
     "advisories": 6,
     "rules": [
      "empty-button",
@@ -3524,7 +3593,7 @@
    },
    "removed": 196,
    "needs_human": 1,
-   "secs": 16.6
+   "secs": 17.1
   },
   {
    "kind": "real",
@@ -3532,10 +3601,10 @@
    "url": "https://outrank.so",
    "layout": "product-first",
    "before": {
-    "verdict": "FAIL",
-    "errors": 1,
-    "warns": 5,
-    "advisories": 9,
+    "verdict": "PASS",
+    "errors": 0,
+    "warns": 6,
+    "advisories": 10,
     "rules": [
      "empty-button",
      "low-contrast",
@@ -3564,7 +3633,7 @@
    },
    "removed": 445,
    "needs_human": 0,
-   "secs": 13.4
+   "secs": 21.3
   },
   {
    "kind": "real",
@@ -3605,7 +3674,7 @@
    },
    "removed": 364,
    "needs_human": 0,
-   "secs": 42.7
+   "secs": 21.1
   },
   {
    "kind": "real",
@@ -3614,8 +3683,8 @@
    "layout": "document",
    "before": {
     "verdict": "FAIL",
-    "errors": 2,
-    "warns": 6,
+    "errors": 1,
+    "warns": 7,
     "advisories": 9,
     "rules": [
      "console-errors",
@@ -3647,7 +3716,7 @@
    },
    "removed": 175,
    "needs_human": 1,
-   "secs": 36.1
+   "secs": 18.7
   },
   {
    "kind": "real",
@@ -3655,9 +3724,9 @@
    "url": "https://pixfit.ai",
    "layout": "product-first",
    "before": {
-    "verdict": "FAIL",
-    "errors": 1,
-    "warns": 3,
+    "verdict": "PASS",
+    "errors": 0,
+    "warns": 4,
     "advisories": 5,
     "rules": [
      "overused-font",
@@ -3685,7 +3754,7 @@
    },
    "removed": 138,
    "needs_human": 0,
-   "secs": 19.9
+   "secs": 22.7
   },
   {
    "kind": "real",
@@ -3695,9 +3764,10 @@
    "before": {
     "verdict": "FAIL",
     "errors": 1,
-    "warns": 6,
+    "warns": 7,
     "advisories": 4,
     "rules": [
+     "script-error",
      "console-errors",
      "stub-link",
      "empty-button",
@@ -3726,7 +3796,7 @@
    },
    "removed": 45,
    "needs_human": 0,
-   "secs": 22.1
+   "secs": 19.0
   },
   {
    "kind": "real",
@@ -3734,9 +3804,9 @@
    "url": "https://postel.app",
    "layout": "document",
    "before": {
-    "verdict": "FAIL",
-    "errors": 2,
-    "warns": 4,
+    "verdict": "PASS",
+    "errors": 0,
+    "warns": 6,
     "advisories": 5,
     "rules": [
      "placeholder-text",
@@ -3764,9 +3834,9 @@
     "links": 8,
     "visual": false
    },
-   "removed": 216,
+   "removed": 217,
    "needs_human": 1,
-   "secs": 47.6
+   "secs": 15.6
   },
   {
    "kind": "real",
@@ -3802,7 +3872,7 @@
    },
    "removed": 221,
    "needs_human": 0,
-   "secs": 13.1
+   "secs": 24.7
   },
   {
    "kind": "real",
@@ -3813,7 +3883,7 @@
     "verdict": "FAIL",
     "errors": 1,
     "warns": 3,
-    "advisories": 4,
+    "advisories": 5,
     "rules": [
      "mobile-overflow",
      "empty-button",
@@ -3840,7 +3910,7 @@
    },
    "removed": 12,
    "needs_human": 0,
-   "secs": 13.2
+   "secs": 15.8
   },
   {
    "kind": "real",
@@ -3848,9 +3918,9 @@
    "url": "https://rankspot.ai",
    "layout": "statement",
    "before": {
-    "verdict": "FAIL",
-    "errors": 2,
-    "warns": 3,
+    "verdict": "PASS",
+    "errors": 0,
+    "warns": 5,
     "advisories": 6,
     "rules": [
      "stub-link",
@@ -3877,9 +3947,9 @@
     "links": 8,
     "visual": false
    },
-   "removed": 159,
+   "removed": 158,
    "needs_human": 1,
-   "secs": 13.8
+   "secs": 22.6
   },
   {
    "kind": "real",
@@ -3913,9 +3983,9 @@
     "links": 8,
     "visual": true
    },
-   "removed": 133,
+   "removed": 134,
    "needs_human": 0,
-   "secs": 15.5
+   "secs": 23.7
   },
   {
    "kind": "real",
@@ -3953,7 +4023,7 @@
    },
    "removed": 26,
    "needs_human": 0,
-   "secs": 14.4
+   "secs": 14.2
   },
   {
    "kind": "real",
@@ -3990,7 +4060,7 @@
    },
    "removed": 174,
    "needs_human": 0,
-   "secs": 13.0
+   "secs": 45.7
   },
   {
    "kind": "real",
@@ -4027,7 +4097,7 @@
    },
    "removed": 46,
    "needs_human": 0,
-   "secs": 25.0
+   "secs": 14.8
   },
   {
    "kind": "real",
@@ -4066,7 +4136,7 @@
    },
    "removed": 91,
    "needs_human": 0,
-   "secs": 15.4
+   "secs": 17.7
   },
   {
    "kind": "real",
@@ -4074,9 +4144,9 @@
    "url": "https://shitfa.st",
    "layout": "product-first",
    "before": {
-    "verdict": "FAIL",
-    "errors": 1,
-    "warns": 5,
+    "verdict": "PASS",
+    "errors": 0,
+    "warns": 6,
     "advisories": 4,
     "rules": [
      "placeholder-text",
@@ -4106,7 +4176,7 @@
    },
    "removed": 103,
    "needs_human": 0,
-   "secs": 15.2
+   "secs": 27.8
   },
   {
    "kind": "real",
@@ -4141,7 +4211,7 @@
    },
    "removed": 2,
    "needs_human": 1,
-   "secs": 13.4
+   "secs": 19.0
   },
   {
    "kind": "real",
@@ -4180,7 +4250,7 @@
    },
    "removed": 111,
    "needs_human": 0,
-   "secs": 13.3
+   "secs": 13.9
   },
   {
    "kind": "real",
@@ -4188,9 +4258,9 @@
    "url": "https://supadrop.host",
    "layout": "product-first",
    "before": {
-    "verdict": "FAIL",
-    "errors": 2,
-    "warns": 3,
+    "verdict": "PASS",
+    "errors": 0,
+    "warns": 5,
     "advisories": 7,
     "rules": [
      "placeholder-text",
@@ -4217,9 +4287,9 @@
     "links": 8,
     "visual": true
    },
-   "removed": 90,
+   "removed": 89,
    "needs_human": 0,
-   "secs": 21.4
+   "secs": 15.9
   },
   {
    "kind": "real",
@@ -4258,9 +4328,9 @@
     "links": 8,
     "visual": true
    },
-   "removed": 355,
+   "removed": 356,
    "needs_human": 0,
-   "secs": 20.5
+   "secs": 12.6
   },
   {
    "kind": "real",
@@ -4268,9 +4338,9 @@
    "url": "https://taplio.com",
    "layout": "product-first",
    "before": {
-    "verdict": "FAIL",
-    "errors": 2,
-    "warns": 4,
+    "verdict": "PASS",
+    "errors": 0,
+    "warns": 6,
     "advisories": 7,
     "rules": [
      "stub-link",
@@ -4300,7 +4370,7 @@
    },
    "removed": 109,
    "needs_human": 0,
-   "secs": 12.9
+   "secs": 16.7
   },
   {
    "kind": "real",
@@ -4335,9 +4405,9 @@
     "links": 1,
     "visual": false
    },
-   "removed": 57,
+   "removed": 58,
    "needs_human": 1,
-   "secs": 11.1
+   "secs": 13.1
   },
   {
    "kind": "real",
@@ -4377,7 +4447,7 @@
    },
    "removed": 8,
    "needs_human": 2,
-   "secs": 12.9
+   "secs": 42.8
   },
   {
    "kind": "real",
@@ -4414,7 +4484,7 @@
    },
    "removed": 90,
    "needs_human": 0,
-   "secs": 18.5
+   "secs": 14.8
   },
   {
    "kind": "real",
@@ -4450,7 +4520,7 @@
    },
    "removed": 45,
    "needs_human": 1,
-   "secs": 11.7
+   "secs": 105.2
   },
   {
    "kind": "real",
@@ -4458,9 +4528,9 @@
    "url": "https://totalum.app",
    "layout": "product-first",
    "before": {
-    "verdict": "FAIL",
-    "errors": 1,
-    "warns": 3,
+    "verdict": "PASS",
+    "errors": 0,
+    "warns": 4,
     "advisories": 7,
     "rules": [
      "overused-font",
@@ -4488,7 +4558,7 @@
    },
    "removed": 198,
    "needs_human": 0,
-   "secs": 18.8
+   "secs": 45.3
   },
   {
    "kind": "real",
@@ -4526,7 +4596,7 @@
    },
    "removed": 100,
    "needs_human": 0,
-   "secs": 75.1
+   "secs": 69.4
   },
   {
    "kind": "real",
@@ -4563,7 +4633,7 @@
    },
    "removed": 28,
    "needs_human": 0,
-   "secs": 11.7
+   "secs": 12.7
   },
   {
    "kind": "real",
@@ -4599,7 +4669,7 @@
    },
    "removed": 150,
    "needs_human": 0,
-   "secs": 12.7
+   "secs": 30.0
   },
   {
    "kind": "real",
@@ -4608,8 +4678,8 @@
    "layout": "product-first",
    "before": {
     "verdict": "FAIL",
-    "errors": 2,
-    "warns": 4,
+    "errors": 1,
+    "warns": 5,
     "advisories": 6,
     "rules": [
      "stub-link",
@@ -4639,7 +4709,7 @@
    },
    "removed": 111,
    "needs_human": 0,
-   "secs": 22.1
+   "secs": 13.5
   },
   {
    "kind": "real",
@@ -4647,9 +4717,9 @@
    "url": "https://wysera.ai",
    "layout": "product-first",
    "before": {
-    "verdict": "FAIL",
-    "errors": 1,
-    "warns": 3,
+    "verdict": "PASS",
+    "errors": 0,
+    "warns": 4,
     "advisories": 7,
     "rules": [
      "console-errors",
@@ -4677,7 +4747,7 @@
    },
    "removed": 184,
    "needs_human": 0,
-   "secs": 10.5
+   "secs": 20.6
   },
   {
    "kind": "real",
@@ -4715,7 +4785,7 @@
    },
    "removed": 104,
    "needs_human": 0,
-   "secs": 11.1
+   "secs": 18.8
   }
  ]
 }

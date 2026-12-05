@@ -1341,6 +1341,123 @@ def gate_repo(path: str, facts_path: str = "") -> str:
     return _ok("gate_repo", report=rep)
 
 
+def _err(tool: str, detail: str) -> str:
+    return json.dumps({"status": "error", "tool": tool, "detail": detail}, indent=2)
+
+
+@server.tool()
+def session_audit(transcript_path: str = "", project_path: str = "", session_id: str = "") -> str:
+    """Check what a Claude Code session SAID it did against what the transcript and folder SHOW.
+
+    Reads the session transcript (.jsonl) and extracts claims like "all tests pass",
+    "created `x.py`", "added `foo()`", "pushed", "deployed", "verified". Each claim gets a verdict
+    with transcript line numbers as evidence: SUPPORTED, UNSUPPORTED (nothing in the transcript
+    backs it), CONTRADICTED (the evidence says otherwise, e.g. the last test run printed failures,
+    or the file does not exist), STALE (true once, files were edited afterwards), UNCHECKABLE.
+    Pass transcript_path, or session_id (prefix) to find it under ~/.claude/projects, or neither
+    for the newest transcript. Pass project_path to also check files and names on disk.
+    Deterministic: no model is asked. Read-only.
+    """
+    try:
+        from slopgate.session_audit import audit_session, find_transcript
+
+        t = transcript_path.strip() or find_transcript(session_id.strip())
+        if not t or not Path(t).is_file():
+            return _err("session_audit", "no transcript found: pass transcript_path (a .jsonl under ~/.claude/projects/<project>/)")
+        root = project_path.strip()
+        if root and not Path(root).is_dir():
+            return _err("session_audit", f"project_path is not a folder: {root}")
+        return _ok("session_audit", report=audit_session(t, root or None))
+    except Exception as exc:
+        return _gate_err("session_audit", exc)
+
+
+@server.tool()
+def code_scan(path: str, max_findings: int = 100) -> str:
+    """Find fake, placeholder and stub code in a project folder, with file:line for each.
+
+    Empty or NotImplemented functions, functions that return a fixed literal instead of doing the
+    work, swallowed exceptions, tests that assert nothing (they cannot fail), `assert True`, skipped
+    tests, dead `href="#"` links, empty click handlers, fake setTimeout success, Math.random() shown
+    as a metric, lorem ipsum, TODO/FIXME. Python is parsed (exact lines); JS/TS/Vue/Svelte/HTML use
+    line patterns. Read-only; skips node_modules, .git, build output and files over 400 KB. Output
+    lists what was NOT checked.
+    """
+    try:
+        from slopgate.codescan import scan_code
+
+        path = _local_repo(path.strip()) if path.strip() else ""
+        if not path or not Path(path).is_dir():
+            return _err("code_scan", f"not a folder: {path or '(empty)'}")
+        rep = scan_code(path)
+        cap = max(1, min(int(max_findings), 500))
+        shown = rep["findings"][:cap]
+        rep = {**rep, "findings": shown, "findings_total": len(rep["findings"]), "truncated": len(rep["findings"]) > cap}
+        return _ok("code_scan", report=rep)
+    except Exception as exc:
+        return _gate_err("code_scan", exc)
+
+
+@server.tool()
+def backup_clone(path: str) -> str:
+    """STEP 1 of fixing a real project safely: make a backup AND a working clone. Read-only on the original.
+
+    Copies the project (without node_modules, .git, build output) twice into
+    <parent>/.slopgate/<name>-<timestamp>/: `backup/` (never edited) and `work/` (the clone). Records a
+    sha256 manifest. Make ALL fixes under `work/`; the original is untouched until apply_clone.
+    Ask the user before calling this. Refuses drive roots and projects over 20,000 files / 500 MB.
+    """
+    try:
+        from slopgate.workspace import WorkspaceError, backup_clone as _bc
+
+        return _ok("backup_clone", **_bc(path.strip()))
+    except WorkspaceError as exc:
+        return _err("backup_clone", str(exc))
+    except Exception as exc:
+        return _gate_err("backup_clone", exc)
+
+
+@server.tool()
+def verify_changes(session_dir: str, test_command: str = "") -> str:
+    """STEP 3: prove the clone is better, not just different.
+
+    Compares work/ to backup/: files added/modified/deleted with line counts; code_scan findings
+    fixed vs introduced vs remaining (matched by file, rule and source text, not line number); the
+    list of changed files that had NO finding before (changes nobody asked for: review them); and, when
+    test_command is given (e.g. "python -m pytest -q"), runs it on both backup and clone and compares.
+    `gate.pass` is false if the clone introduces error-level findings or fails tests. NOTE: the test
+    command is executed on this machine, inside the copies.
+    """
+    try:
+        from slopgate.workspace import WorkspaceError, verify_changes as _vc
+
+        return _ok("verify_changes", report=_vc(session_dir.strip(), test_command))
+    except WorkspaceError as exc:
+        return _err("verify_changes", str(exc))
+    except Exception as exc:
+        return _gate_err("verify_changes", exc)
+
+
+@server.tool()
+def apply_clone(session_dir: str, mode: str = "plan", force: bool = False, allow_delete: bool = False, test_command: str = "") -> str:
+    """STEP 4: copy verified changes from the clone back to the original, or restore the original.
+
+    mode "plan" (default) shows exactly what would be copied. mode "apply" copies added/modified files
+    only after it re-checks: the backup still matches its manifest, the ORIGINAL has not changed since the
+    backup, and the verify gate passes (force=true overrides only the gate). Deletions need
+    allow_delete=true. mode "restore" puts every backed-up file back and removes files apply added.
+    Never run apply without showing the user the plan and getting a yes.
+    """
+    try:
+        from slopgate.workspace import WorkspaceError, apply_clone as _ac
+
+        return _ok("apply_clone", report=_ac(session_dir.strip(), mode, force, allow_delete, test_command))
+    except WorkspaceError as exc:
+        return _err("apply_clone", str(exc))
+    except Exception as exc:
+        return _gate_err("apply_clone", exc)
+
+
 @server.tool()
 def gate_flow(url: str, steps_json: str, screenshots_dir: str = "", continue_on_fail: bool = False) -> str:
     """Run a scripted user flow (login, checkout, any path) in a real browser and report PASS/FAIL per step.

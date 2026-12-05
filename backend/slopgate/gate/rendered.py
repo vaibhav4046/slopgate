@@ -66,6 +66,17 @@ def _on_response(r, runtime: dict) -> None:
         runtime["mime_mismatch"].append(f"{kind} {r.url[:120]} came back as text/html")
 
 
+def _eval(page, js: str):
+    """page.evaluate with one retry: sites that redirect or hydrate right after load can destroy the execution
+    context (or have no <body> yet) at the moment of the first call."""
+    try:
+        return page.evaluate(js)
+    except Exception:  # noqa: BLE001 - Playwright raises plain Error subclasses for these
+        page.wait_for_load_state("domcontentloaded")
+        page.wait_for_timeout(1500)
+        return page.evaluate(js)
+
+
 def render(url: str | None = None, html: str | None = None, widths=WIDTHS,
            shots_dir: str | None = None, timeout_ms: int = 25000) -> dict:
     """Return {'facts': {...}, 'runtime': {...}, 'overflow': {width: bool}, 'shots': [...]}."""
@@ -95,11 +106,11 @@ def render(url: str | None = None, html: str | None = None, widths=WIDTHS,
                 else:
                     page.set_content(html, wait_until="load")
                 page.wait_for_timeout(600)
-                overflow[w] = page.evaluate(SIDEWAYS_PX_JS) > 2
+                overflow[w] = _eval(page, SIDEWAYS_PX_JS) > 2
                 if overflow[w]:
-                    culprits[w] = page.evaluate(_OVERFLOW_JS)
+                    culprits[w] = _eval(page, _OVERFLOW_JS)
                 if w == widths[0]:
-                    facts = page.evaluate(_FACTS_JS)
+                    facts = _eval(page, _FACTS_JS)
                 if shots_dir:
                     Path(shots_dir).mkdir(parents=True, exist_ok=True)
                     p = str(Path(shots_dir) / f"w{w}.png")

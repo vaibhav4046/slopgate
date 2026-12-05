@@ -18,14 +18,17 @@ BUZZ = ("unlock the power", "elevate your", "seamless", "seamlessly", "leverage"
         "streamline", "empower", "world-class", "enterprise-grade", "best-in-class", "in today's fast-paced",
         "take your .{1,20} to the next level", "unleash", "harness the power", "reimagine", "delve",
         "tapestry", "navigate the landscape", "robust and scalable", "all-in-one platform", "transform the way")
-PLACEHOLDER = re.compile(r"lorem ipsum|dolor sit amet|your (?:text|title|name|company) here|john doe|jane doe|"
-                         r"example\.com|\bTODO\b|\bFIXME\b|coming soon|placeholder|sample text|acme (?:corp|inc)", re.I)
+STUB_LINK_ERROR_AT = 3
+# Unfinished copy: blocks. A demo email or a roadmap's "coming soon" can be deliberate on a real product page: warns.
+PLACEHOLDER = re.compile(r"(?i:lorem ipsum|dolor sit amet|your (?:text|title|name|company) here|john doe|jane doe|"
+                         r"sample text|acme (?:corp|inc))|\bTODO\b|\bFIXME\b")
+PLACEHOLDER_SOFT = re.compile(r"(?i:[\w.+-]+@example\.(?:com|org)|coming soon|placeholder)")
 CADENCE = re.compile(r"(?:^|[.\n]\s*)(?:No [A-Za-z ]{2,20}\. (?:No|Just) [A-Za-z ]{2,20}\.|[A-Z][a-z]+\. [A-Z][a-z]+\. [A-Z][a-z]+\.)")
 NOT_X_ITS_Y = re.compile(r"\b(?:it'?s not|not just|more than just|isn'?t just)\b[^.\n]{3,60}[,;—-]\s*(?:it'?s|but)\b", re.I)
 
 # rule id -> (source, category). 'slopgate' = original to this project.
 META = {
-    "page-crash": ("slopgate", "integrity"), "http-error": ("slopgate", "integrity"),
+    "page-crash": ("slopgate", "integrity"), "http-error": ("slopgate", "integrity"), "site-blocked": ("slopgate", "integrity"),
     "script-error": ("impeccable", "integrity"), "broken-image": ("impeccable", "integrity"),
     "stub-link": ("slopgate", "integrity"), "placeholder-text": ("slopgate", "integrity"),
     "mobile-overflow": ("impeccable", "hygiene"), "missing-h1": ("slopgate", "hygiene"),
@@ -89,21 +92,31 @@ def _tells(f: dict) -> list[str]:
     return t
 
 
-def check_rendered(r: dict, strict_tells: int = 5) -> list[dict]:
+def check_rendered(r: dict, strict_tells: int = 5, template_blocks: bool = False) -> list[dict]:
     f, rt, ov = r["facts"], r["runtime"], r["overflow"]
     out: list[dict] = []
     st = rt.get("main_status")
+    if st in (401, 403, 429):
+        return [F("site-blocked", "warn", f"The site answered HTTP {st} to an automated browser, so its real page was never rendered. "
+                                          "No verdict is possible from this load.", [st])]
     if st and st >= 400: out.append(F("http-error", "error", f"Main document returned HTTP {st}.", [st]))
     if rt["page_errors"]: out.append(F("script-error", "error", "Uncaught script exception while loading.", rt["page_errors"][:3]))
     if rt.get("mime_mismatch"):
-        out.append(F("asset-mime-mismatch", "error", "A script or stylesheet URL returned HTML. The server's catch-all route (SPA fallback or a wrong static root) is swallowing real files, so the app ships blank.", rt["mime_mismatch"][:4]))
+        # it breaks the page only if the page is empty; a stray tracker or beacon URL answering HTML on a rendered page is noise
+        out.append(F("asset-mime-mismatch", "error" if f.get("textChars", 0) < 200 else "warn", "A script or stylesheet URL returned HTML. The server's catch-all route (SPA fallback or a wrong static root) is swallowing real files, so the app ships blank.", rt["mime_mismatch"][:4]))
     if rt["console_errors"]: out.append(F("console-errors", "warn", f"{len(rt['console_errors'])} console error(s).", rt["console_errors"][:3]))
     if rt["failed_requests"]: out.append(F("failed-requests", "warn", f"{len(rt['failed_requests'])} request(s) failed (4xx/5xx).", rt["failed_requests"][:4]))
     if f.get("textChars", 0) < 40: out.append(F("page-crash", "error", "Page shows fewer than 40 characters of visible text (blank, crashed, login-walled, or nearly empty).", [f.get("textChars", 0)]))
     if f.get("brokenImgs"): out.append(F("broken-image", "error", f"{f['brokenImgs']} image(s) failed to load.", [f["brokenImgs"]]))
-    if f.get("stubLinks"): out.append(F("stub-link", "error", f"{len(f['stubLinks'])} visible link(s) go nowhere (href=\"#\" / empty).", f["stubLinks"][:6]))
+    if f.get("stubLinks"):
+        n_stub = len(f["stubLinks"])
+        out.append(F("stub-link", "error" if n_stub >= STUB_LINK_ERROR_AT else "warn",
+                     f"{n_stub} visible link(s) go nowhere (href=\"#\" / empty)."
+                     + ("" if n_stub >= STUB_LINK_ERROR_AT else " One or two are often script-driven controls, so this does not block."), f["stubLinks"][:6]))
     m = PLACEHOLDER.search(f.get("text", ""))
+    soft = None if m else PLACEHOLDER_SOFT.search(f.get("text", ""))
     if m: out.append(F("placeholder-text", "error", "Placeholder or unfinished copy on the page.", [m.group(0)]))
+    elif soft: out.append(F("placeholder-text", "warn", "Sample-looking text (demo email, 'coming soon', 'placeholder'); deliberate on many real pages, so it does not block.", [soft.group(0)]))
     if ov.get(390) or ov.get(768): out.append(F("mobile-overflow", "error", "Page scrolls sideways at phone/tablet width.", [f"{w}px wide" for w, v in ov.items() if v] + [c for w in sorted(r.get("overflow_culprits", {})) for c in r["overflow_culprits"][w][:3]]))
     if not f.get("h1Count"): out.append(F("missing-h1", "warn", "No visible <h1>: first sentence of who-it-is-for has no anchor.", []))
     if not f.get("title"): out.append(F("missing-title", "warn", "Empty <title>.", []))
@@ -141,7 +154,10 @@ def check_rendered(r: dict, strict_tells: int = 5) -> list[dict]:
         out.append(F(t, "advisory", msgs[t], detail.get(t) or []))
     n = len(tells) + len(over)
     if n >= strict_tells:
-        out.append(F("layout-template-fingerprint", "error", f"{n} template tells together ({', '.join(tells + over)}): reads as the default generated page.", tells + over))
+        out.append(F("layout-template-fingerprint", "error" if template_blocks else "warn",
+                     f"{n} template tells together ({', '.join(tells + over)}): reads as the default generated page."
+                     + ("" if template_blocks else " Style advice only by default: 4 of 30 well-made real sites also reach this count (docs/CONTROL-RESULTS.json)."),
+                     tells + over))
     elif n >= 3:
         out.append(F("layout-template-fingerprint", "warn", f"{n} template tells together.", tells + over))
 

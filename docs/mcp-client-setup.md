@@ -10,7 +10,7 @@ Desktop/Code and Codex). An HTTP/SSE transport exists for
 Docker/Kubernetes — see "Running in Docker" below; Claude Desktop/Code
 and Codex do not need it.
 
-> **State at HEAD (4 Dec 2026):** the server registers **13 tools**
+> **State at HEAD (4 Dec 2026):** the server registers **18 tools**
 > (counted from the `@server.tool()` decorators in
 > `mcp-server/server.py`), 1 resource and 1 prompt. The audit pipeline
 > (parser → evidence → reproducer → fixer → judge) runs locally through
@@ -35,7 +35,7 @@ The repo is a Claude Code plugin marketplace (`.claude-plugin/plugin.json`,
 It needs [uv](https://docs.astral.sh/uv/) on PATH: the plugin starts the
 MCP server with `uv run`, which installs the Python packages on first
 start. If the first connection times out while packages download, run
-`/mcp` and reconnect: the second start is fast. You get the 13 tools plus the skills in `claude-code/skills/`
+`/mcp` and reconnect: the second start is fast. You get the 18 tools plus the skills in `claude-code/skills/`
 (`slopgate-verify`, `slopgate-gate`). The manual setups below are for
 Claude Desktop, Codex, or a Claude Code install without the plugin.
 
@@ -116,7 +116,7 @@ Add SlopGate under `mcpServers`, replacing `<path-to-slopgate>`:
 
 Then **fully quit and restart Claude Desktop** (not just close the
 window). Open a chat and ask "What tools does SlopGate have?". Claude
-should list the 13 tools below. If it does not, check the path and that
+should list the 18 tools below. If it does not, check the path and that
 `uv` is on PATH, then restart again; Claude logs MCP errors to its app
 logs.
 
@@ -175,7 +175,7 @@ reproduction), so the 300s tool timeout matters; the Codex default is
 shorter. Check it connected with:
 
 ```bash
-codex mcp list   # slopgate should appear, with its 13 tools
+codex mcp list   # slopgate should appear, with its 18 tools
 ```
 
 Then ask Codex to audit a report the same way as in §6 below. The tool

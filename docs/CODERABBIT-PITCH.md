@@ -35,10 +35,10 @@ push commands in the final report).
 | Eval (seeded + injection + real-repo curl) | **15/15** |
 | Benchmark accuracy (13 cases) | **1.000**, per-label precision/recall/F1 all 1.000 |
 | Verdict latency (4 Dec, Windows laptop) | median **0.287s**, p95 **8.856s** |
-| Backend suite (4 Dec, isolated env) | **366 passed, 6 skipped, 0 failed** |
+| Backend suite (4 Dec, isolated env) | **376 passed, 8 skipped, 0 failed** |
 | Judge novel probes re-run (T1–T12 + extra) | **13/13** |
 | Diagnose probes (D1–D6) | 34/100 slop fixture, 0/100 clean, 32 signatures |
-| MCP server | **13 tools**, also a Claude Code plugin |
+| MCP server | **18 tools**, also a Claude Code plugin |
 | Hosted broker (4 Dec) | live at slopgate-api.vercel.app; PoCs in Vercel Sandbox; 4/4 unsafe inputs refused |
 | Live frontend ↔ broker check | **22 live + 3 down-mode checks PASS** |
 | End-to-end autonomous run | **15/15**, 15 receipts verified offline |
@@ -57,7 +57,7 @@ is exactly that work, end to end:
 | Role area | SlopGate proof |
 |---|---|
 | **LLM evaluation** | Frozen adversarial suite (12 seeded + injection + 2 real-repo cases), failure taxonomy F1–F10, per-label precision/recall/F1, naive baselines actually run (always-CONFIRMED 4/13, always-UNCONFIRMED 2/13), judge novel probes re-run 13/13. The eval is the product, not an afterthought. |
-| **Agentic systems** | Six-stage pipeline (Parser → Evidence → Reproducer → Dedup → Fixer → Judge) with deterministic handoffs, a sandboxed tool-use loop (bwrap: user + network namespaces, read-only root, 20s timeout), PoCs in Vercel Sandbox microVMs on the hosted broker, and an MCP server exposing 13 tools to Claude Code and Codex. |
+| **Agentic systems** | Six-stage pipeline (Parser → Evidence → Reproducer → Dedup → Fixer → Judge) with deterministic handoffs, a sandboxed tool-use loop (bwrap: user + network namespaces, read-only root, 20s timeout), PoCs in Vercel Sandbox microVMs on the hosted broker, and an MCP server exposing 18 tools to Claude Code and Codex. |
 | **RAG / retrieval** | Dedup over past reports: TF-IDF cosine now, pgvector embeddings in Postgres when configured; the corpus is a distilled pattern library (146 examples → 32 recurring patterns, K≥2 rule), not a raw dump. |
 | **Reliability** | Deterministic verdicts (no LLM sets a verdict bit); bias to UNCONFIRMED on ambiguity; causal-link reproduction (a crash only counts if the traceback reaches the cited code); network errors by exception type, not regex; graceful degradation (Redis down → in-memory cache, no LLM key → deterministic only, Postgres down → TF-IDF fallback); health endpoints report which fallback is active. |
 | **Production** | FastAPI broker, Next.js dashboard, Docker Compose (Postgres + pgvector, Redis, broker), Kubernetes manifests with HPA, Ed25519-signed hash-chained receipts verifiable offline, structured eval + benchmark artefacts committed in the repo. |

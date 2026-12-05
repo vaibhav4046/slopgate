@@ -53,7 +53,7 @@ flowchart TB
     end
 
     subgraph MCP["MCP server: mcp-server/server.py (FastMCP)"]
-        Tools["13 tools + resource slopgate://verdicts<br/>+ prompt audit_report_prompt"]
+        Tools["18 tools + resource slopgate://verdicts<br/>+ prompt audit_report_prompt"]
     end
 
     Browser --> Web
@@ -149,10 +149,12 @@ broker, because they drive a real browser:
 
 ## The MCP server
 
-`mcp-server/server.py` (FastMCP) registers 13 tools: `audit_report`,
+`mcp-server/server.py` (FastMCP) registers 18 tools: `audit_report`,
 `verify_claims`, `reproduce_poc`, `propose_fix`, `diagnose_slop`,
 `remediate_slop`, `list_verdicts`, `audit_site`, `gate_page`,
-`gate_repo`, `gate_flow`, `design_brief`, `list_rules`; plus the
+`gate_repo`, `gate_flow`, `design_brief`, `list_rules`, and the five Claude Code
+workflow tools `session_audit`, `code_scan`, `backup_clone`, `verify_changes`,
+`apply_clone`; plus the
 resource `slopgate://verdicts` and the prompt `audit_report_prompt`. It
 speaks stdio by default and SSE on port 8001 (`--transport sse`). The
 tools call the same `backend/slopgate/` code the broker uses. The Claude

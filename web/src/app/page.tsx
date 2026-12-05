@@ -382,7 +382,7 @@ export default function Home() {
             index="06"
             eyebrow="MCP first"
             title="Plug it into Claude. It audits and fixes code whenever you ship."
-            intro="The dashboard is the second face. The first is the MCP server: 13 tools over stdio, the same core package as the broker. In Claude Code it installs as a plugin in two lines."
+            intro="The dashboard is the second face. The first is the MCP server: 18 tools over stdio, the same core package as the broker. In Claude Code it installs as a plugin in two lines."
             dark
           />
           <McpSetup />
