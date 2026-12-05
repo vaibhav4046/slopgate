@@ -239,6 +239,8 @@ A page that is all slop comes back nearly empty with a list of what to write, an
 all 12 fictional slop pages stay FAIL by design (`docs/REBUILD.md`, `docs/REBUILD-RESULTS.json`).
 
 ## Infrastructure notes
+Demo data: the seeded demo repos are sample data. If the broker is unreachable, the website's four preset buttons show a scripted walkthrough, labelled "scripted walkthrough" in the UI and never presented as a live verdict; free-text input is disabled in that state.
+
 
 - **Redis client: `redis` (redis-py 8.2.0).** The package `radish` on PyPI is
   a Django/lettuce BDD test-tools package, not a Redis client — it is not

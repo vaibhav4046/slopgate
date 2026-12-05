@@ -1378,8 +1378,8 @@ def code_scan(path: str, max_findings: int = 100) -> str:
 
     Empty or NotImplemented functions, functions that return a fixed literal instead of doing the
     work, swallowed exceptions, tests that assert nothing (they cannot fail), `assert True`, skipped
-    tests, dead `href="#"` links, empty click handlers, fake setTimeout success, Math.random() shown
-    as a metric, filler Latin copy, TODO/FIXME markers. Python is parsed (exact lines); JS/TS/Vue/Svelte/HTML use
+    tests, dead anchor links with an empty target, empty click handlers, fake setTimeout success, Math.random() shown
+    as a metric, filler Latin copy, leftover to-do markers. Python is parsed (exact lines); JS/TS/Vue/Svelte/HTML use
     line patterns. Read-only; skips node_modules, .git, build output and files over 400 KB. Output
     lists what was NOT checked.
     """
