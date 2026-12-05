@@ -153,3 +153,7 @@ carries `conflicts_with`. SlopGate is not a fork of any of them.
 Not used for rules (visual references only, credit stays): react-bits, shadcn/ui, magicui,
 motion-primitives, paper-design/shaders, animate-ui, 21st.dev, and the pick-ui-library picks
 (base-ui, cmdk, sonner, motion, NumberFlow, Liveline, recharts, dnd kit, shiki).
+
+## Brand logos (web/public/logos)
+
+Claude, Claude Code, OpenAI (used for ChatGPT) and Cursor marks come from the `@lobehub/icons-static-svg` package (MIT); the VS Code mark comes from `devicon` (MIT). The marks themselves are trademarks of their owners and are shown only to say the MCP link works with those tools. Compatibility was tested with the official MCP Python client and `curl`; the Claude and ChatGPT connector screens and the Cursor and VS Code one-click links were not tested in those apps.

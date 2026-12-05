@@ -289,7 +289,7 @@ export default function DiagnosePage() {
               (the palette, the copy, the layout) and the marker goes away on its own.
             </p>
             <Link
-              href="/#demo"
+              href="/about#demo"
               className="ml-auto inline-flex shrink-0 items-center gap-2 rounded-full bg-gate px-5 py-2.5 text-[14px] font-semibold text-black transition-all hover:bg-cream active:scale-[0.97]"
             >
               Now check a bug report <ArrowRight className="h-4 w-4" />

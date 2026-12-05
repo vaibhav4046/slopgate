@@ -112,7 +112,7 @@ export default function Dashboard() {
           <p className="mt-2 max-w-xl text-[14px] leading-relaxed text-muted">
             Reports only enter this queue from the live broker, so nothing is shown
             rather than invented.{" "}
-            <Link href="/#demo" className="text-gate hover:underline">
+            <Link href="/about#demo" className="text-gate hover:underline">
               Run a preset in the live demo
             </Link>{" "}
             to see a scripted walkthrough, or connect the backend (docs/DEPLOY.md) to fill
@@ -216,7 +216,7 @@ export default function Dashboard() {
                     {copied ? <Check weight="bold" className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
                     {copied ? "Copied" : "Export as GitHub comment"}
                   </button>
-                  <Link href="/#demo" className="inline-flex items-center gap-2 rounded-full border border-cream/30 px-4 py-2 text-[13px] font-medium transition-all hover:bg-paper hover:text-ink active:scale-[0.97]">
+                  <Link href="/about#demo" className="inline-flex items-center gap-2 rounded-full border border-cream/30 px-4 py-2 text-[13px] font-medium transition-all hover:bg-paper hover:text-ink active:scale-[0.97]">
                     Run a new report
                   </Link>
                 </div>

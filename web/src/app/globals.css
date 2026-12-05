@@ -179,3 +179,81 @@ footer.glass-deep {
 .animate-caret {
   animation: caret 0.9s steps(1) infinite;
 }
+
+/* ---- home: animated slanted stripes (own motif, tiger-yellow on black) ---- */
+.stripe-field {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  -webkit-mask-image: radial-gradient(ellipse 54% 50% at 50% 46%, transparent 0 58%, #000 100%);
+  mask-image: radial-gradient(ellipse 54% 50% at 50% 46%, transparent 0 58%, #000 100%);
+}
+.stripe-run {
+  position: absolute;
+  top: -10%;
+  bottom: -10%;
+  will-change: transform;
+}
+.stripe-run-a {
+  left: -248px;
+  width: calc(100% + 496px);
+  background: repeating-linear-gradient(
+    -58deg,
+    transparent 0 60px,
+    rgba(255, 214, 10, 0.9) 60px 84px,
+    transparent 84px 100px,
+    rgba(255, 214, 10, 0.9) 100px 110px,
+    transparent 110px 210px
+  );
+  animation: stripe-slide 7s linear infinite;
+}
+.stripe-run-b {
+  left: -166px;
+  width: calc(100% + 332px);
+  background: repeating-linear-gradient(
+    -58deg,
+    transparent 0 40px,
+    rgba(255, 214, 10, 0.28) 40px 52px,
+    transparent 52px 140px
+  );
+  animation: stripe-slide-back 11s linear infinite;
+}
+@keyframes stripe-slide {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(248px, 0, 0); }
+}
+@keyframes stripe-slide-back {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-166px, 0, 0); }
+}
+
+/* connect button: a slanted sheen sweeps across, and the stripes speed up on hover */
+.connect-btn::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -40%;
+  width: 28%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+  transform: skewX(-28deg);
+  animation: sheen 3.6s ease-in-out infinite;
+}
+@keyframes sheen {
+  0%, 55% { left: -40%; }
+  100% { left: 140%; }
+}
+.connect-btn:hover {
+  transform: translateY(-2px);
+}
+.connect-btn:hover::after {
+  animation-duration: 1.4s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stripe-run,
+  .connect-btn::after {
+    animation: none;
+  }
+}

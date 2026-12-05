@@ -27,13 +27,11 @@ export function Wordmark({ dark = false, symbolOnly = false }: { dark?: boolean;
 }
 
 const LINKS = [
-  { href: "/#problem", label: "The problem" },
-  { href: "/#demo", label: "Live demo" },
-  { href: "/#pipeline", label: "Pipeline" },
-  { href: "/#mcp", label: "MCP setup" },
-  { href: "/#eval", label: "Eval" },
+  { href: "/about", label: "How it works" },
+  { href: "/about#demo", label: "Live demo" },
   { href: "/diagnose", label: "Slop Diagnosis" },
   { href: "/rebuild", label: "Slop to Product" },
+  { href: "/dashboard", label: "Queue" },
 ];
 
 export function Nav() {
@@ -68,16 +66,10 @@ export function Nav() {
         </nav>
         <div className="flex items-center gap-2">
           <Link
-            href="/dashboard"
-            className="hidden rounded-full border border-ink px-3.5 py-1.5 text-[13px] font-medium transition-all hover:bg-gate hover:text-black hover:border-gate active:scale-[0.97] sm:inline-flex"
-          >
-            Dashboard
-          </Link>
-          <Link
-            href="/#demo"
+            href="/"
             className="inline-flex rounded-full bg-gate px-3.5 py-1.5 text-[13px] font-semibold text-black transition-all hover:bg-cream active:scale-[0.97]"
           >
-            Run the gate
+            Connect
           </Link>
           <button
             type="button"
@@ -93,7 +85,7 @@ export function Nav() {
       {menuOpen && (
         <nav id="mobile-nav" aria-label="Main mobile" className="border-t border-line bg-paper px-5 py-3 md:hidden">
           <ul className="flex flex-col">
-            {[...LINKS, { href: "/dashboard", label: "Dashboard" }].map((l) => (
+            {LINKS.map((l) => (
               <li key={l.href}>
                 <Link
                   href={l.href}
@@ -131,12 +123,12 @@ export function Footer() {
           <div>
             <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-cream/40">Product</p>
             <ul className="mt-4 space-y-2.5 text-[14px]">
-              <li><Link className="hover:text-gate" href="/#demo">Live demo</Link></li>
+              <li><Link className="hover:text-gate" href="/about#demo">Live demo</Link></li>
               <li><Link className="hover:text-gate" href="/dashboard">Dashboard</Link></li>
               <li><Link className="hover:text-gate" href="/diagnose">Slop Diagnosis</Link></li>
               <li><Link className="hover:text-gate" href="/rebuild">Slop to Product</Link></li>
-              <li><Link className="hover:text-gate" href="/#mcp">MCP setup</Link></li>
-              <li><Link className="hover:text-gate" href="/#eval">Eval &amp; honesty</Link></li>
+              <li><Link className="hover:text-gate" href="/about#mcp">MCP setup</Link></li>
+              <li><Link className="hover:text-gate" href="/about#eval">Eval &amp; honesty</Link></li>
             </ul>
           </div>
           <div>
