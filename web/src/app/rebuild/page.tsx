@@ -71,7 +71,7 @@ function download(name: string, body: string, type: string) {
 
 const tab = (on: boolean) =>
   `rounded-full px-3.5 py-1.5 text-[13px] font-medium transition-all active:scale-[0.97] ${
-    on ? "bg-ink text-paper" : "border border-line text-ink-soft hover:border-ink"
+    on ? "bg-gate text-black" : "border border-line text-ink-soft hover:border-ink"
   }`;
 
 export default function RebuildPage() {
@@ -114,7 +114,7 @@ export default function RebuildPage() {
         the page with fixed basics. It never writes new claims: anything it cannot fill is listed for a human.
       </p>
 
-      <div className="mt-8 rounded-2xl border border-line bg-white/60 p-5 sm:p-6">
+      <div className="mt-8 rounded-2xl border border-line glass p-5 sm:p-6">
         <div className="flex flex-wrap items-center gap-2" role="tablist" aria-label="Rebuild input">
           <button role="tab" aria-selected={mode === "html"} onClick={() => setMode("html")} className={tab(mode === "html")}>
             Paste HTML
@@ -148,7 +148,7 @@ export default function RebuildPage() {
           <button
             onClick={run}
             disabled={running || !canRun}
-            className="inline-flex items-center gap-2 rounded-full bg-gate px-5 py-2.5 text-[14px] font-medium text-paper transition-all hover:bg-gate-deep active:scale-[0.97] disabled:opacity-50"
+            className="inline-flex items-center gap-2 rounded-full bg-gate px-5 py-2.5 text-[14px] font-semibold text-black transition-all hover:bg-cream active:scale-[0.97] disabled:opacity-50"
           >
             {running ? <CircleNotch className="h-4 w-4 animate-spin" /> : <Play weight="fill" className="h-4 w-4" />}
             {running ? "Rebuilding…" : "Rebuild this page"}
@@ -191,7 +191,7 @@ export default function RebuildPage() {
           </div>
 
           <div className="mt-6 grid gap-6 lg:grid-cols-[1.6fr_1fr]">
-            <div className="overflow-hidden rounded-2xl border border-line bg-white">
+            <div className="overflow-hidden rounded-2xl glass">
               <div className="flex flex-wrap items-center gap-2 border-b border-line px-4 py-2.5">
                 <p className="mr-auto font-mono text-[12px] text-muted">Rebuilt page (sandboxed preview)</p>
                 {(

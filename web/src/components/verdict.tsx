@@ -72,10 +72,10 @@ export function EvidenceChecklist({ checks, compact = false }: { checks: ClaimCh
   return (
     <div>
       <div className="flex items-baseline justify-between gap-4">
-        <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-paper/70">
+        <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-cream/70">
           Evidence checklist
         </p>
-        <p className="font-mono text-[11px] text-paper/70">
+        <p className="font-mono text-[11px] text-cream/70">
           {passed}/{checks.length} checks passed
         </p>
       </div>
@@ -89,7 +89,7 @@ export function EvidenceChecklist({ checks, compact = false }: { checks: ClaimCh
             )}
             <span className="min-w-0 [overflow-wrap:anywhere]">
               <span className="font-medium">{c.label}</span>
-              <span className="text-paper/70"> — {c.detail}</span>
+              <span className="text-cream/70"> — {c.detail}</span>
             </span>
           </li>
         ))}

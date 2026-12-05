@@ -24,27 +24,34 @@
   --font-sans: var(--font-inter-tight), system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", monospace;
 
-  --color-paper: #fbfbfd;
-  --color-paper-dim: #f5f5f7;
-  --color-ink: #1d1d1f;
-  --color-ink-soft: #3a3a3c;
-  --color-muted: #6e6e73;
-  --color-line: #e5e5ea;
-  --color-line-dark: #3a3a3c;
-  --color-gate: #0066cc;
-  --color-gate-deep: #004f9e;
-  --color-verdict-confirmed: #1e7a4c;
-  --color-verdict-hallucinated: #c22e1f;
-  --color-verdict-unconfirmed: #8a5e00;
-  --color-verdict-duplicate: #5b4cad;
+  /* Black + tiger yellow. Token names kept so every page flips at once. */
+  --color-paper: #0a0a0a;
+  --color-paper-dim: #131312;
+  --color-ink: #f4f0e4;
+  --color-ink-soft: #d3cdbc;
+  --color-muted: #a29c8a;
+  --color-line: rgba(255, 214, 10, 0.2);
+  --color-line-dark: rgba(255, 214, 10, 0.28);
+  --color-cream: #f4f0e4;
+  --color-gate: #ffd60a;
+  --color-gate-deep: #e6bf00;
+  --color-verdict-confirmed: #5ee29a;
+  --color-verdict-hallucinated: #ff6b5e;
+  --color-verdict-unconfirmed: #ff9f43;
+  --color-verdict-duplicate: #b7a8ff;
 }
 
 html {
   scroll-behavior: smooth;
+  background: #070707;
 }
 
 body {
-  background: var(--color-paper);
+  background:
+    radial-gradient(900px 520px at 78% -8%, rgba(255, 214, 10, 0.16), transparent 62%),
+    radial-gradient(700px 480px at -6% 38%, rgba(255, 214, 10, 0.07), transparent 60%),
+    #070707;
+  background-attachment: fixed;
   color: var(--color-ink);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
@@ -53,12 +60,56 @@ body {
 
 ::selection {
   background: var(--color-gate);
-  color: var(--color-paper);
+  color: #000;
+}
+
+/* ---- glass panels: dark smoked glass with a yellow edge ---- */
+.glass {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.025));
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  backdrop-filter: blur(18px) saturate(150%);
+  border: 1px solid rgba(255, 214, 10, 0.24);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09), 0 24px 48px -24px rgba(0, 0, 0, 0.9);
+}
+.glass-deep {
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.74));
+  -webkit-backdrop-filter: blur(22px) saturate(130%);
+  backdrop-filter: blur(22px) saturate(130%);
+  border: 1px solid rgba(255, 214, 10, 0.3);
+  box-shadow: inset 0 1px 0 rgba(255, 214, 10, 0.12), 0 30px 60px -28px rgba(0, 0, 0, 1);
+}
+section.glass-deep,
+footer.glass-deep {
+  border-left: 0;
+  border-right: 0;
+  border-bottom: 0;
+  box-shadow: inset 0 1px 0 rgba(255, 214, 10, 0.14);
+}
+
+.glass-nav {
+  background: rgba(8, 8, 8, 0.72);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  backdrop-filter: blur(16px) saturate(160%);
+}
+
+/* ---- slanted track stripes (own motif: three slashes, tiger-yellow) ---- */
+.stripes {
+  background-image: repeating-linear-gradient(
+    -58deg,
+    transparent 0 46px,
+    rgba(255, 214, 10, 0.1) 46px 54px,
+    transparent 54px 70px,
+    rgba(255, 214, 10, 0.05) 70px 76px
+  );
+}
+.stripe-bar {
+  height: 6px;
+  background: repeating-linear-gradient(-58deg, var(--color-gate) 0 14px, #000 14px 24px);
 }
 
 /* ---- dot texture (hero), 1px dots on a 14px grid ---- */
 .dots {
-  background-image: radial-gradient(circle, #d9d9de 1px, transparent 1.2px);
+  background-image: radial-gradient(circle, rgba(255, 214, 10, 0.22) 1px, transparent 1.2px);
   background-size: 14px 14px;
 }
 
@@ -107,7 +158,7 @@ body {
   height: 6px;
 }
 .thin-scroll::-webkit-scrollbar-thumb {
-  background: var(--color-line);
+  background: rgba(255, 214, 10, 0.35);
   border-radius: 3px;
 }
 

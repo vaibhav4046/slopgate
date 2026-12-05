@@ -84,7 +84,7 @@ export default function Dashboard() {
             original, never deleted.
           </p>
         </div>
-        <span className="rounded-full border border-line bg-white/60 px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
+        <span className="rounded-full border border-line glass px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
           {loading ? "○ connecting…" : source === "live" ? "● live backend" : "○ backend not connected"}
         </span>
       </div>
@@ -96,7 +96,7 @@ export default function Dashboard() {
             onClick={() => setFilter(f)}
             aria-pressed={filter === f}
             className={`rounded-full border px-3.5 py-1.5 text-[13px] font-medium transition-all active:scale-[0.97] ${
-              filter === f ? "border-ink bg-ink text-paper" : "border-line bg-white/60 hover:border-ink"
+              filter === f ? "border-gate bg-gate text-black" : "border-line glass hover:border-ink"
             }`}
           >
             {f === "ALL" ? "All" : f.charAt(0) + f.slice(1).toLowerCase()} · {counts[f] ?? 0}
@@ -107,7 +107,7 @@ export default function Dashboard() {
       {loading ? (
         <p className="mt-10 font-mono text-[13px] text-muted">Loading queue…</p>
       ) : reports.length === 0 ? (
-        <div className="mt-6 rounded-2xl border border-line bg-white/60 p-6">
+        <div className="mt-6 rounded-2xl border border-line glass p-6">
           <p className="text-[15px] font-medium">The queue is empty — the live backend is not connected.</p>
           <p className="mt-2 max-w-xl text-[14px] leading-relaxed text-muted">
             Reports only enter this queue from the live broker, so nothing is shown
@@ -127,8 +127,8 @@ export default function Dashboard() {
               <button
                 key={r.id}
                 onClick={() => setSelectedId(r.id)}
-                className={`block w-full border-b border-line px-5 py-4 text-left transition-colors last:border-0 hover:bg-white ${
-                  selectedId === r.id ? "bg-white shadow-[inset_3px_0_0_var(--color-gate)]" : ""
+                className={`block w-full border-b border-line px-5 py-4 text-left transition-colors last:border-0 hover:bg-cream/5 ${
+                  selectedId === r.id ? "bg-cream/[0.07] shadow-[inset_3px_0_0_var(--color-gate)]" : ""
                 }`}
               >
                 <span className="flex items-center justify-between gap-3">
@@ -149,14 +149,14 @@ export default function Dashboard() {
           </div>
 
           {/* detail */}
-          <div className="rounded-2xl bg-ink p-6 text-paper">
+          <div className="glass-deep rounded-2xl p-6 text-cream">
             {!detail ? (
-              <p className="text-paper/70">Select a report from the queue.</p>
+              <p className="text-cream/70">Select a report from the queue.</p>
             ) : (
               <>
                 <div className="flex flex-wrap items-start justify-between gap-4">
                   <div>
-                    <p className="break-all font-mono text-[11px] text-paper/70">
+                    <p className="break-all font-mono text-[11px] text-cream/70">
                       {detail.id} · {displayRepo(detail.repo).label}@{detail.commit}
                     </p>
                     <h2 className="mt-2 max-w-lg font-display text-2xl font-semibold leading-tight">
@@ -166,14 +166,14 @@ export default function Dashboard() {
                   <VerdictStamp verdict={detail.verdict} className="!text-lg" />
                 </div>
 
-                <p className="mt-4 text-[15px] leading-relaxed text-paper/80 [overflow-wrap:anywhere]">{detail.explanation}</p>
+                <p className="mt-4 text-[15px] leading-relaxed text-cream/80 [overflow-wrap:anywhere]">{detail.explanation}</p>
 
-                <div className="mt-5 rounded-xl bg-paper/5 p-4">
+                <div className="mt-5 rounded-xl bg-cream/5 p-4">
                   <EvidenceChecklist checks={detail.evidence.checks} compact />
                 </div>
 
                 {detail.evidence.stdout && (
-                  <pre className="codeblock thin-scroll mt-4 max-h-32 overflow-auto rounded-xl bg-black/40 p-4 text-[12px] text-paper/70">
+                  <pre className="codeblock thin-scroll mt-4 max-h-32 overflow-auto rounded-xl bg-black/40 p-4 text-[12px] text-cream/70">
                     {detail.evidence.stdout}
                   </pre>
                 )}
@@ -183,40 +183,40 @@ export default function Dashboard() {
                     <p className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-emerald-300">
                       <FileCode className="h-3.5 w-3.5" /> Fix drafted — {detail.fix.file}
                     </p>
-                    <pre className="codeblock thin-scroll mt-3 overflow-auto whitespace-pre-wrap text-[12px] text-paper/80">
+                    <pre className="codeblock thin-scroll mt-3 overflow-auto whitespace-pre-wrap text-[12px] text-cream/80">
                       {detail.fix.diff}
                     </pre>
-                    <p className="mt-2 font-mono text-[11px] text-paper/70">
+                    <p className="mt-2 font-mono text-[11px] text-cream/70">
                       {detail.fix.testCommand} — {detail.fix.testResult}
                     </p>
                   </div>
                 )}
 
                 <div className="rule-dark mt-5 pt-4">
-                  <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-paper/70">
+                  <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-cream/70">
                     Receipt — Ed25519-signed, hash-chained
                   </p>
-                  <dl className="mt-2 space-y-1 font-mono text-[12px] text-paper/75">
-                    <div className="flex gap-2"><dt className="w-24 shrink-0 text-paper/70">report</dt><dd className="min-w-0 break-all">{detail.receipt.reportHash}</dd></div>
-                    <div className="flex gap-2"><dt className="w-24 shrink-0 text-paper/70">signature</dt><dd className="min-w-0 break-all">{detail.receipt.signature}</dd></div>
-                    <div className="flex gap-2"><dt className="w-24 shrink-0 text-paper/70">chain</dt><dd className="min-w-0 break-all">{detail.receipt.chainHash}</dd></div>
-                    <div className="flex gap-2"><dt className="w-24 shrink-0 text-paper/70">signed</dt><dd>{formatSigned(detail.receipt.signedAt)}</dd></div>
+                  <dl className="mt-2 space-y-1 font-mono text-[12px] text-cream/75">
+                    <div className="flex gap-2"><dt className="w-24 shrink-0 text-cream/70">report</dt><dd className="min-w-0 break-all">{detail.receipt.reportHash}</dd></div>
+                    <div className="flex gap-2"><dt className="w-24 shrink-0 text-cream/70">signature</dt><dd className="min-w-0 break-all">{detail.receipt.signature}</dd></div>
+                    <div className="flex gap-2"><dt className="w-24 shrink-0 text-cream/70">chain</dt><dd className="min-w-0 break-all">{detail.receipt.chainHash}</dd></div>
+                    <div className="flex gap-2"><dt className="w-24 shrink-0 text-cream/70">signed</dt><dd>{formatSigned(detail.receipt.signedAt)}</dd></div>
                   </dl>
-                  <p className="mt-3 flex items-start gap-2 text-[13px] text-paper/70">
+                  <p className="mt-3 flex items-start gap-2 text-[13px] text-cream/70">
                     <MagnifyingGlass className="mt-0.5 h-4 w-4 shrink-0" />
-                    Verify offline: <code className="rounded bg-paper/10 px-1.5 py-0.5 font-mono text-[12px]">slopgate verify {detail.receipt.reportHash.slice(0, 12)}…</code>
+                    Verify offline: <code className="rounded bg-cream/10 px-1.5 py-0.5 font-mono text-[12px]">slopgate verify {detail.receipt.reportHash.slice(0, 12)}…</code>
                   </p>
                 </div>
 
                 <div className="mt-5 flex flex-wrap gap-3">
                   <button
                     onClick={copyComment}
-                    className="inline-flex items-center gap-2 rounded-full bg-paper px-4 py-2 text-[13px] font-medium text-ink transition-all hover:bg-white active:scale-[0.97]"
+                    className="inline-flex items-center gap-2 rounded-full bg-gate px-4 py-2 text-[13px] font-semibold text-black transition-all hover:bg-cream active:scale-[0.97]"
                   >
                     {copied ? <Check weight="bold" className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
                     {copied ? "Copied" : "Export as GitHub comment"}
                   </button>
-                  <Link href="/#demo" className="inline-flex items-center gap-2 rounded-full border border-paper/30 px-4 py-2 text-[13px] font-medium transition-all hover:bg-paper hover:text-ink active:scale-[0.97]">
+                  <Link href="/#demo" className="inline-flex items-center gap-2 rounded-full border border-cream/30 px-4 py-2 text-[13px] font-medium transition-all hover:bg-paper hover:text-ink active:scale-[0.97]">
                     Run a new report
                   </Link>
                 </div>

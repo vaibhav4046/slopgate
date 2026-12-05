@@ -166,7 +166,7 @@ export default function LiveDemo() {
               aria-pressed={activePreset === p.key}
               className={`rounded-full border px-3 py-1.5 text-[13px] font-medium transition-all active:scale-[0.97] ${
                 activePreset === p.key
-                  ? "border-ink bg-ink text-paper"
+                  ? "border-gate bg-gate text-black"
                   : "border-line bg-paper text-ink-soft hover:border-ink"
               }`}
             >
@@ -214,7 +214,7 @@ export default function LiveDemo() {
             onClick={run}
             disabled={runDisabled}
             aria-describedby={needsBackend ? "run-disabled-reason" : undefined}
-            className="ml-auto inline-flex items-center gap-2 rounded-full bg-gate px-5 py-2.5 text-[14px] font-medium text-paper transition-all hover:bg-gate-deep active:scale-[0.97] disabled:opacity-50"
+            className="ml-auto inline-flex items-center gap-2 rounded-full bg-gate px-5 py-2.5 text-[14px] font-semibold text-black transition-all hover:bg-cream active:scale-[0.97] disabled:opacity-50"
           >
             {stage === "running" ? (
               <>
@@ -269,12 +269,12 @@ export default function LiveDemo() {
       </div>
 
       {/* ---- pipeline + verdict side ---- */}
-      <div className="rounded-2xl border border-line bg-ink p-5 text-paper sm:p-6">
+      <div className="glass-deep rounded-2xl p-5 text-cream sm:p-6">
         <div className="flex items-center justify-between">
-          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-paper/50">
+          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-cream/50">
             Pipeline · six checking stages, no model sets the verdict
           </p>
-          <span className="font-mono text-[11px] text-paper/50">
+          <span className="font-mono text-[11px] text-cream/50">
             {source === "live" ? "● live backend" : "○ scripted walkthrough"}
           </span>
         </div>
@@ -288,7 +288,7 @@ export default function LiveDemo() {
               <li
                 key={a.key}
                 className={`flex items-center gap-3 rounded-lg px-3 py-2.5 transition-colors ${
-                  active ? "bg-paper/10" : ""
+                  active ? "bg-cream/10" : ""
                 }`}
               >
                 <span
@@ -297,7 +297,7 @@ export default function LiveDemo() {
                       ? "border-verdict-confirmed bg-verdict-confirmed/20 text-emerald-300"
                       : active
                         ? "border-gate bg-gate/20 text-orange-300"
-                        : "border-line-dark text-paper/40"
+                        : "border-line-dark text-cream/40"
                   }`}
                 >
                   {done ? (
@@ -313,13 +313,13 @@ export default function LiveDemo() {
                     <span className="font-display text-[15px] font-semibold">{a.name}</span>
                     <span
                       className={`rounded-full border px-1.5 py-px font-mono text-[9px] uppercase tracking-wider ${
-                        a.llm ? "border-line-dark text-paper/50" : "border-emerald-500/50 text-emerald-300"
+                        a.llm ? "border-line-dark text-cream/50" : "border-emerald-500/50 text-emerald-300"
                       }`}
                     >
                       {a.llm ? "LLM · contained" : "deterministic"}
                     </span>
                   </span>
-                  <span className="block truncate text-[12.5px] text-paper/55">{a.note}</span>
+                  <span className="block truncate text-[12.5px] text-cream/55">{a.note}</span>
                 </span>
                 {active && <span className="animate-caret font-mono text-gate">▌</span>}
               </li>
@@ -345,12 +345,12 @@ export default function LiveDemo() {
                   >
                     <VerdictStamp verdict={report.verdict} />
                   </motion.div>
-                  <p className="font-mono text-[11px] text-paper/50">
+                  <p className="font-mono text-[11px] text-cream/50">
                     {report.id}
                     {source === "live" && ` · ${(report.durationMs / 1000).toFixed(1)}s`}
                     <br />
                     {repoView?.href ? (
-                      <a href={repoView.href} target="_blank" rel="noopener noreferrer" className="underline hover:text-paper">
+                      <a href={repoView.href} target="_blank" rel="noopener noreferrer" className="underline hover:text-cream">
                         {repoView.label}
                       </a>
                     ) : (
@@ -360,14 +360,14 @@ export default function LiveDemo() {
                   </p>
                 </div>
 
-                <p className="mt-4 text-[15px] leading-relaxed text-paper/80 [overflow-wrap:anywhere]">{report.explanation}</p>
+                <p className="mt-4 text-[15px] leading-relaxed text-cream/80 [overflow-wrap:anywhere]">{report.explanation}</p>
 
-                <div className="mt-5 rounded-xl bg-paper/5 p-4">
+                <div className="mt-5 rounded-xl bg-cream/5 p-4">
                   <EvidenceChecklist checks={report.evidence.checks} compact />
                 </div>
 
                 {report.evidence.stdout && (
-                  <pre className="codeblock thin-scroll mt-4 max-h-32 overflow-auto rounded-xl bg-black/40 p-4 text-[12px] text-paper/70">
+                  <pre className="codeblock thin-scroll mt-4 max-h-32 overflow-auto rounded-xl bg-black/40 p-4 text-[12px] text-cream/70">
                     {report.evidence.stdout}
                   </pre>
                 )}
@@ -377,10 +377,10 @@ export default function LiveDemo() {
                     <p className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-emerald-300">
                       <Wrench className="h-3.5 w-3.5" /> Fix drafted — for human review, never auto-applied
                     </p>
-                    <pre className="codeblock thin-scroll mt-3 overflow-auto whitespace-pre-wrap text-[12px] text-paper/80">
+                    <pre className="codeblock thin-scroll mt-3 overflow-auto whitespace-pre-wrap text-[12px] text-cream/80">
                       {report.fix.diff}
                     </pre>
-                    <p className="mt-2 font-mono text-[11px] text-paper/50">
+                    <p className="mt-2 font-mono text-[11px] text-cream/50">
                       {report.fix.testCommand} — {report.fix.testResult}
                     </p>
                   </div>
@@ -389,18 +389,18 @@ export default function LiveDemo() {
                 <div className="mt-4 flex flex-wrap items-center gap-3">
                   <button
                     onClick={copyComment}
-                    className="inline-flex items-center gap-2 rounded-full border border-paper/30 px-4 py-2 text-[13px] font-medium transition-all hover:bg-paper hover:text-ink active:scale-[0.97]"
+                    className="inline-flex items-center gap-2 rounded-full border border-cream/30 px-4 py-2 text-[13px] font-medium transition-all hover:bg-paper hover:text-ink active:scale-[0.97]"
                   >
                     {copied ? <Check weight="bold" className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
                     {copied ? "Copied" : "Export as GitHub comment"}
                   </button>
-                  <span className="font-mono text-[11px] text-paper/50">
+                  <span className="font-mono text-[11px] text-cream/50">
                     receipt {report.receipt.reportHash.slice(0, 16)}… ·{" "}
                     {source === "live"
                       ? "live verdict"
                       : "scripted walkthrough — not computed by the pipeline"}
                   </span>
-                  <a href="/dashboard" className="ml-auto inline-flex items-center gap-1 text-[13px] font-medium text-paper/80 hover:text-paper">
+                  <a href="/dashboard" className="ml-auto inline-flex items-center gap-1 text-[13px] font-medium text-cream/80 hover:text-cream">
                     Open in dashboard <ArrowRight className="h-3.5 w-3.5" />
                   </a>
                 </div>
@@ -410,9 +410,9 @@ export default function LiveDemo() {
                 key="empty"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
-                className="flex items-start gap-3 py-2 text-paper/55"
+                className="flex items-start gap-3 py-2 text-cream/55"
               >
-                <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-paper/40" />
+                <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-cream/40" />
                 <p className="text-[14px] leading-relaxed">
                   {stage === "running"
                     ? "The pipeline is running. The verdict is computed from the evidence checklist — no language model sets it."

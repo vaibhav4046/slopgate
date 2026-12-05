@@ -7,7 +7,7 @@ import SmoothScroll from "@/components/SmoothScroll";
 const interTight = Inter_Tight({ subsets: ["latin"], variable: "--font-inter-tight", display: "swap" });
 
 export const viewport: Viewport = {
-  themeColor: "#fbfbfd",
+  themeColor: "#0a0a0a",
 };
 
 export const metadata: Metadata = {

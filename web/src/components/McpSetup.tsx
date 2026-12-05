@@ -39,7 +39,7 @@ function CopyButton({ text, label }: { text: string; label: string }) {
         setCopied(true);
         setTimeout(() => setCopied(false), 2000);
       }}
-      className="inline-flex items-center gap-1.5 rounded-full border border-paper/30 px-3 py-1.5 text-[12px] font-medium transition-all hover:bg-paper hover:text-ink active:scale-[0.97]"
+      className="inline-flex items-center gap-1.5 rounded-full border border-cream/30 px-3 py-1.5 text-[12px] font-medium transition-all hover:bg-paper hover:text-ink active:scale-[0.97]"
       aria-label={label}
     >
       {copied ? <Check weight="bold" className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
@@ -54,7 +54,7 @@ export default function McpSetup() {
   return (
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
       <div>
-        <p className="text-[17px] leading-relaxed text-paper/75">
+        <p className="text-[17px] leading-relaxed text-cream/75">
           SlopGate is an MCP server first and a dashboard second. Connect it to Claude and
           it audits and fixes code whenever you ship — the same pipeline as the demo,
           inside your editor, with the same signed receipts.
@@ -62,14 +62,14 @@ export default function McpSetup() {
         <ul className="mt-6 space-y-3">
           {TOOLS.map((t) => (
             <li key={t.name} className="flex items-start gap-3 border-b border-line-dark pb-3">
-              <code className="mt-0.5 shrink-0 rounded bg-paper/10 px-2 py-0.5 font-mono text-[12.5px] text-orange-300">
+              <code className="mt-0.5 shrink-0 rounded bg-cream/10 px-2 py-0.5 font-mono text-[12.5px] text-orange-300">
                 {t.name}
               </code>
-              <span className="text-[14.5px] leading-relaxed text-paper/70">{t.desc}</span>
+              <span className="text-[14.5px] leading-relaxed text-cream/70">{t.desc}</span>
             </li>
           ))}
         </ul>
-        <p className="mt-5 text-[13px] leading-relaxed text-paper/45">
+        <p className="mt-5 text-[13px] leading-relaxed text-cream/45">
           18 tools in all. The rest (propose_fix, gate_flow, design_brief, list_rules,
           diagnose_slop, remediate_slop, list_verdicts and the Claude Code workflow set: session_audit,
           code_scan, backup_clone, verify_changes, apply_clone) are listed by the server itself.
@@ -83,7 +83,7 @@ export default function McpSetup() {
             aria-selected={tab === "desktop"}
             onClick={() => setTab("desktop")}
             className={`rounded-full px-3.5 py-1.5 text-[13px] font-medium transition-all active:scale-[0.97] ${
-              tab === "desktop" ? "bg-paper text-ink" : "text-paper/60 hover:text-paper"
+              tab === "desktop" ? "bg-gate text-black" : "text-cream/60 hover:text-cream"
             }`}
           >
             Claude Desktop
@@ -93,7 +93,7 @@ export default function McpSetup() {
             aria-selected={tab === "code"}
             onClick={() => setTab("code")}
             className={`rounded-full px-3.5 py-1.5 text-[13px] font-medium transition-all active:scale-[0.97] ${
-              tab === "code" ? "bg-paper text-ink" : "text-paper/60 hover:text-paper"
+              tab === "code" ? "bg-gate text-black" : "text-cream/60 hover:text-cream"
             }`}
           >
             Claude Code
@@ -102,10 +102,10 @@ export default function McpSetup() {
             <CopyButton text={config} label="Copy MCP config" />
           </span>
         </div>
-        <pre className="codeblock thin-scroll mt-4 overflow-auto whitespace-pre rounded-xl bg-black/50 p-4 text-[13px] text-paper/85">
+        <pre className="codeblock thin-scroll mt-4 overflow-auto whitespace-pre rounded-xl bg-black/50 p-4 text-[13px] text-cream/85">
           {config}
         </pre>
-        <p className="mt-3 font-mono text-[11px] leading-relaxed text-paper/45">
+        <p className="mt-3 font-mono text-[11px] leading-relaxed text-cream/45">
           stdio transport · Python MCP SDK · imports the same core package as the
           FastAPI broker — one verdict logic, two doors in.
         </p>

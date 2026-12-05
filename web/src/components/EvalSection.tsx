@@ -49,7 +49,7 @@ export default function EvalSection() {
       </div>
 
       {/* per-class table */}
-      <div className="mt-8 overflow-hidden rounded-2xl border border-line bg-white/60">
+      <div className="mt-8 overflow-hidden rounded-2xl border border-line glass">
         <table className="w-full text-left text-[14px]">
           <thead>
             <tr className="border-b border-line font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
@@ -104,7 +104,7 @@ export default function EvalSection() {
 
       {/* labelling + taxonomy */}
       <div className="mt-6 grid gap-6 md:grid-cols-2">
-        <div className="rounded-2xl border border-line bg-white/60 p-5 sm:p-6">
+        <div className="rounded-2xl border border-line glass p-5 sm:p-6">
           <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted">
             How the labels work
           </p>
@@ -120,7 +120,7 @@ export default function EvalSection() {
             <li>· Reproduce it: <code className="rounded bg-paper-dim px-1.5 py-0.5 font-mono text-[12px]">pytest backend/tests/adversarial</code></li>
           </ul>
         </div>
-        <div className="rounded-2xl border border-line bg-white/60 p-5 sm:p-6">
+        <div className="rounded-2xl border border-line glass p-5 sm:p-6">
           <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted">
             Failure taxonomy — the ways this system actually fails
           </p>

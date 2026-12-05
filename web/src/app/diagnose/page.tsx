@@ -130,14 +130,14 @@ export default function DiagnosePage() {
       </p>
 
       {/* ---- input ---- */}
-      <div className="mt-8 rounded-2xl border border-line bg-white/60 p-5 sm:p-6">
+      <div className="mt-8 rounded-2xl border border-line glass p-5 sm:p-6">
         <div className="flex flex-wrap items-center gap-2" role="tablist" aria-label="Diagnosis input">
           <button
             role="tab"
             aria-selected={mode === "url"}
             onClick={() => setMode("url")}
             className={`rounded-full px-3.5 py-1.5 text-[13px] font-medium transition-all active:scale-[0.97] ${
-              mode === "url" ? "bg-ink text-paper" : "border border-line text-ink-soft hover:border-ink"
+              mode === "url" ? "bg-gate text-black" : "border border-line text-ink-soft hover:border-ink"
             }`}
           >
             URL
@@ -147,7 +147,7 @@ export default function DiagnosePage() {
             aria-selected={mode === "html"}
             onClick={() => setMode("html")}
             className={`rounded-full px-3.5 py-1.5 text-[13px] font-medium transition-all active:scale-[0.97] ${
-              mode === "html" ? "bg-ink text-paper" : "border border-line text-ink-soft hover:border-ink"
+              mode === "html" ? "bg-gate text-black" : "border border-line text-ink-soft hover:border-ink"
             }`}
           >
             Paste HTML
@@ -183,7 +183,7 @@ export default function DiagnosePage() {
           <button
             onClick={run}
             disabled={running || !canRun}
-            className="inline-flex items-center gap-2 rounded-full bg-gate px-5 py-2.5 text-[14px] font-medium text-paper transition-all hover:bg-gate-deep active:scale-[0.97] disabled:opacity-50"
+            className="inline-flex items-center gap-2 rounded-full bg-gate px-5 py-2.5 text-[14px] font-semibold text-black transition-all hover:bg-cream active:scale-[0.97] disabled:opacity-50"
           >
             {running ? (
               <>
@@ -245,7 +245,7 @@ export default function DiagnosePage() {
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.45, delay: i * 0.07, ease: EASE }}
-                className="rounded-2xl border border-line bg-white/60 p-5 sm:p-6"
+                className="rounded-2xl border border-line glass p-5 sm:p-6"
               >
                 <div className="flex flex-wrap items-center gap-3">
                   <span className="font-mono text-[12px] font-bold text-gate">{f.id}</span>
@@ -256,7 +256,7 @@ export default function DiagnosePage() {
                 </div>
 
                 {/* recurrence evidence — the proof, not one opinion */}
-                <p className="mt-3 inline-flex items-center gap-2 rounded-full bg-ink px-3 py-1.5 font-mono text-[12px] text-paper">
+                <p className="mt-3 inline-flex items-center gap-2 rounded-full bg-gate px-3 py-1.5 font-mono text-[12px] font-semibold text-black">
                   <MagnifyingGlass className="h-3.5 w-3.5 text-orange-300" />
                   Seen in {f.seenIn} of {f.seenOutOf} analysed examples
                   {f.seenIn === 0 && " in the sample — corroborated by the skill repos instead"}
@@ -281,16 +281,16 @@ export default function DiagnosePage() {
             ))}
           </div>
 
-          <div className="mt-8 flex flex-wrap items-center gap-4 rounded-2xl border border-line bg-ink p-6 text-paper">
+          <div className="mt-8 flex flex-wrap items-center gap-4 rounded-2xl border glass-deep p-6 text-cream">
             <Warning className="h-6 w-6 shrink-0 text-orange-300" />
-            <p className="max-w-2xl text-[14.5px] leading-relaxed text-paper/80">
+            <p className="max-w-2xl text-[14.5px] leading-relaxed text-cream/80">
               A diagnosis is a starting point, not a sentence. Every marker above is a shared
               pattern with its recurrence count shown — fix the decision that produced it
               (the palette, the copy, the layout) and the marker goes away on its own.
             </p>
             <Link
               href="/#demo"
-              className="ml-auto inline-flex shrink-0 items-center gap-2 rounded-full bg-paper px-5 py-2.5 text-[14px] font-medium text-ink transition-all hover:bg-white active:scale-[0.97]"
+              className="ml-auto inline-flex shrink-0 items-center gap-2 rounded-full bg-gate px-5 py-2.5 text-[14px] font-semibold text-black transition-all hover:bg-cream active:scale-[0.97]"
             >
               Now check a bug report <ArrowRight className="h-4 w-4" />
             </Link>

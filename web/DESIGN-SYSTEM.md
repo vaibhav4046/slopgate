@@ -1,3 +1,5 @@
+> **5 Dec 2026: black and yellow glass.** The minimal light look was replaced by black (`#0A0A0A`) with tiger yellow (`#FFD60A`) as the single accent, smoked-glass panels (`.glass`, `.glass-deep`) with a yellow edge, and slanted stripe texture (own motif). New logo: a yellow tile with a black gate post and a raised barrier arm. Token names are unchanged, so every page flipped at once. Verdict colours were lightened for dark ground (confirmed `#5EE29A`, hallucinated `#FF6B5E`, unconfirmed `#FF9F43`, duplicate `#B7A8FF`). The paragraphs below describe earlier systems.
+
 # SlopGate Design System — one coherent system, built from the anti-slop library
 
 > **4 Dec 2026: direction 09 "Minimal" replaced the paper/vermilion look.** Chosen by the

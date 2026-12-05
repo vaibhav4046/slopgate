@@ -77,7 +77,7 @@ export default function Home() {
   return (
     <div>
       {/* ============ HERO ============ */}
-      <section className="dots border-b border-line">
+      <section className="stripes relative overflow-hidden border-b border-line">
         <div className="mx-auto flex max-w-7xl flex-col items-center px-5 pb-20 pt-16 text-center sm:px-8 sm:pt-24">
           <motion.h1
             initial={{ opacity: 0, y: 14 }}
@@ -87,7 +87,7 @@ export default function Home() {
           >
             Does it do
             <br />
-            what it says?
+            <span className="text-gate">what it says?</span>
           </motion.h1>
           <motion.p
             initial={{ opacity: 0, y: 10 }}
@@ -106,7 +106,7 @@ export default function Home() {
           >
             <Link
               href="/#mcp"
-              className="inline-flex items-center rounded-full bg-ink px-6 py-3 text-[15px] font-medium text-paper transition-all hover:bg-gate active:scale-[0.97]"
+              className="inline-flex items-center rounded-full bg-gate px-6 py-3 text-[15px] font-semibold text-black transition-all hover:bg-cream active:scale-[0.97]"
             >
               Install the plugin
             </Link>
@@ -123,7 +123,7 @@ export default function Home() {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.3, ease: EASE }}
-            className="mt-14 w-full max-w-[620px] rounded-[22px] border border-line bg-white/90 p-5 text-left shadow-[0_30px_60px_rgba(0,0,0,0.08),0_2px_6px_rgba(0,0,0,0.04)] sm:p-6"
+            className="mt-14 w-full max-w-[620px] rounded-[22px] glass p-5 text-left sm:p-6"
           >
             <div className="flex flex-wrap items-center justify-between gap-2 text-[13px] text-muted">
               <span>liar.html · 375 / 768 / 1440 px</span>
@@ -164,7 +164,7 @@ export default function Home() {
                 href={p.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group bg-paper p-6 transition-colors hover:bg-white"
+                className="group bg-paper p-6 transition-colors hover:bg-cream/5"
               >
                 <p className="font-display text-[40px] font-semibold leading-none tracking-tight text-ink">
                   {p.stat}
@@ -184,7 +184,7 @@ export default function Home() {
             until he posts an updated errata list, writing that LLM use means reports arrive faster than he can review them and that
             his available time is now &ldquo;less than zero&rdquo;. The bottleneck is human validation — not finding.
           </p>
-          <p className="mt-4 max-w-3xl rounded-xl border border-line bg-white/60 p-5 text-[15px] leading-relaxed text-ink-soft">
+          <p className="mt-4 max-w-3xl rounded-xl border border-line glass p-5 text-[15px] leading-relaxed text-ink-soft">
             <strong className="text-ink">The flood is dated, not current.</strong> The Jan 2026
             picture above is history: on 20 Oct 2026 Stenberg wrote that &ldquo;since spring 2026
             the slop reports are practically gone&rdquo; and the reports arriving now are
@@ -245,7 +245,7 @@ export default function Home() {
               piece exists elsewhere in part; we have not exhaustively searched for the combination.
             </p>
           </div>
-          <div className="rounded-2xl border border-line bg-white/60 p-6">
+          <div className="rounded-2xl border border-line glass p-6">
             <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted">
               The incumbents, in one line each
             </p>
@@ -354,7 +354,7 @@ export default function Home() {
       </section>
 
       {/* ============ ARCHITECTURE ============ */}
-      <section className="border-t border-line bg-ink text-paper">
+      <section className="glass-deep border-t border-line text-cream">
         <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8">
           <SectionHead
             index="05"
@@ -365,15 +365,15 @@ export default function Home() {
           />
           <div className="border-t border-line-dark pt-8">
             <div className="flex flex-col items-stretch gap-3 font-mono text-[12.5px] lg:flex-row lg:items-center">
-              <span className="rounded-lg border border-paper/25 px-4 py-3 text-center">Next.js dashboard<br /><span className="text-paper/50">Vercel</span></span>
-              <span className="text-center text-paper/40">── REST ──▶</span>
-              <span className="rounded-lg border border-gate/70 bg-gate/10 px-4 py-3 text-center">FastAPI broker<br /><span className="text-paper/50">orchestration · rate limits · guards</span></span>
-              <span className="text-center text-paper/40">──▶</span>
+              <span className="rounded-lg border border-cream/25 px-4 py-3 text-center">Next.js dashboard<br /><span className="text-cream/50">Vercel</span></span>
+              <span className="text-center text-cream/40">── REST ──▶</span>
+              <span className="rounded-lg border border-gate/70 bg-gate/10 px-4 py-3 text-center">FastAPI broker<br /><span className="text-cream/50">orchestration · rate limits · guards</span></span>
+              <span className="text-center text-cream/40">──▶</span>
               <span className="rounded-lg border border-emerald-500/50 bg-emerald-500/10 px-4 py-3 text-center">Evidence · Reproducer · Dedup<br /><span className="text-emerald-300/80">deterministic core — no LLM</span></span>
-              <span className="text-center text-paper/40">──▶</span>
-              <span className="rounded-lg border border-paper/25 px-4 py-3 text-center">Vercel Sandbox<br /><span className="text-paper/50">PoC runs · isolated · no network</span></span>
+              <span className="text-center text-cream/40">──▶</span>
+              <span className="rounded-lg border border-cream/25 px-4 py-3 text-center">Vercel Sandbox<br /><span className="text-cream/50">PoC runs · isolated · no network</span></span>
             </div>
-            <div className="rule-dark mt-6 flex flex-wrap gap-x-8 gap-y-2 pt-5 font-mono text-[11.5px] text-paper/55">
+            <div className="rule-dark mt-6 flex flex-wrap gap-x-8 gap-y-2 pt-5 font-mono text-[11.5px] text-cream/55">
               <span>Parser / Fixer — rule-based; optional LLM gap-fill, off on hosted</span>
               <span>Judge — decision table, not a model</span>
               <span>Receipts — Ed25519, hash-chained per instance, offline-verifiable</span>
@@ -382,7 +382,7 @@ export default function Home() {
           <div className="mt-8 grid gap-6 md:grid-cols-2">
             <div className="rounded-2xl border border-line-dark p-6">
               <h3 className="font-display text-xl font-semibold">How a maintainer starts</h3>
-              <p className="mt-2 text-[14.5px] leading-relaxed text-paper/70">
+              <p className="mt-2 text-[14.5px] leading-relaxed text-cream/70">
                 Intake in this sprint: paste a report + repo URL, get a verdict in seconds.
                 Next: a GitHub Private Vulnerability Reporting webhook, so reports arrive on
                 their own. No integration is faked — what exists now and what is next are
@@ -391,7 +391,7 @@ export default function Home() {
             </div>
             <div className="rounded-2xl border border-line-dark p-6">
               <h3 className="font-display text-xl font-semibold">Cost &amp; scale</h3>
-              <p className="mt-2 text-[14.5px] leading-relaxed text-paper/70">
+              <p className="mt-2 text-[14.5px] leading-relaxed text-cream/70">
                 The verdict path uses no language model. An optional LLM only fills parser gaps
                 and writes explanation prose, and is off on the hosted deployment. Marginal cost
                 per report is $0 on the default path; measured verdict latency median 0.287 s
@@ -404,7 +404,7 @@ export default function Home() {
       </section>
 
       {/* ============ MCP SETUP ============ */}
-      <section id="mcp" className="scroll-mt-20 border-t border-line bg-ink text-paper">
+      <section id="mcp" className="glass-deep scroll-mt-20 border-t border-line text-cream">
         <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8">
           <SectionHead
             index="06"
@@ -428,7 +428,7 @@ export default function Home() {
         <div className="flex flex-wrap items-center gap-4">
           <Link
             href="/diagnose"
-            className="inline-flex items-center gap-2 rounded-full bg-gate px-6 py-3 text-[15px] font-medium text-paper transition-all hover:bg-gate-deep active:scale-[0.97]"
+            className="inline-flex items-center gap-2 rounded-full bg-gate px-6 py-3 text-[15px] font-semibold text-black transition-all hover:bg-cream active:scale-[0.97]"
           >
             Diagnose a site <ArrowRight className="h-4 w-4" />
           </Link>
@@ -475,13 +475,13 @@ export default function Home() {
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Link
               href="/#demo"
-              className="inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3 text-[15px] font-medium text-paper transition-all hover:bg-gate active:scale-[0.97]"
+              className="inline-flex items-center gap-2 rounded-full bg-gate px-6 py-3 text-[15px] font-semibold text-black transition-all hover:bg-cream active:scale-[0.97]"
             >
               Run the gate <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
               href="/dashboard"
-              className="inline-flex items-center gap-2 rounded-full border border-ink px-6 py-3 text-[15px] font-medium transition-all hover:bg-ink hover:text-paper active:scale-[0.97]"
+              className="inline-flex items-center gap-2 rounded-full border border-ink px-6 py-3 text-[15px] font-medium transition-all hover:bg-gate hover:text-black hover:border-gate active:scale-[0.97]"
             >
               See the queue
             </Link>
