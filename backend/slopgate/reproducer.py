@@ -473,12 +473,15 @@ class ReproducerAgent:
                       "PYTHONNOUSERSITE": "1", "NODE_NO_WARNINGS": "1",
                       "NO_COLOR": "1"}
         if lang == "python" and has_repo:
-            remote_env["PYTHONPATH"] = f"{REMOTE_DIR}/repo"
+            # repo root, then src/ for src-layout projects (e.g. requests)
+            remote_env["PYTHONPATH"] = f"{REMOTE_DIR}/repo:{REMOTE_DIR}/repo/src"
         result.sandbox = "vercel-sandbox"
         result.containment = [
             "Vercel Sandbox: fresh Firecracker microVM per PoC, destroyed after",
-            "network policy deny-all: no network",
+            "network policy deny-all while the PoC runs: no network",
             "only the PoC and a copy of the repo are uploaded; no broker env",
+            "missing third-party modules only: PyPI-only policy, one wheel at a time (no build "
+            "code), then deny-all again before the PoC re-runs",
         ]
         result.ran = True
         try:
@@ -497,8 +500,15 @@ class ReproducerAgent:
             result.error = f"PoC timed out after {self.timeout_seconds}s"
             result.elapsed_seconds = time.monotonic() - started
             return result
-        return self._analyse(result, poc_code, lang, cited_files,
-                             cited_functions, claimed_exception, started)
+        if run.installed:
+            result.containment.append(
+                "installed from PyPI for this run (wheels only): " + ", ".join(run.installed))
+        analysed = self._analyse(result, poc_code, lang, cited_files,
+                                 cited_functions, claimed_exception, started)
+        if run.install_error and not analysed.reproduced:
+            analysed.error = f"{analysed.error}; {run.install_error}" if analysed.error \
+                else run.install_error
+        return analysed
 
     def _analyse(self, result: ReproducerResult, poc_code: str, lang: str,
                  cited_files, cited_functions, claimed_exception,
