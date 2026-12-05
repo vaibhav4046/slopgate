@@ -58,7 +58,7 @@ with these measured values.)
 ## How to run it
 
 ```bash
-cd ~/workspace/slopgate
+cd path/to/slopgate
 backend/.venv/bin/python scripts/e2e-autonomous.py
 # --no-real-repo skips the two curl cases (no GitHub access)
 # --port N runs the broker on another port

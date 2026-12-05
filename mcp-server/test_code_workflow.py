@@ -96,6 +96,16 @@ async def main() -> bool:
             rs = json.loads(await call(s, "apply_clone", {"session_dir": sess, "mode": "restore"}))["report"]
             check("restore returns the original byte for byte", rs["matches_backup_now"] and (tmp / "app.py").read_text(encoding="utf8") == STUB)
 
+            again = json.loads(await call(s, "apply_clone", {"session_dir": sess, "mode": "restore"}))["report"]
+            check("a second restore is a no-op that says so", again["message"].startswith("nothing was applied") and again["restored"] == [])
+            (Path(sess) / "work" / "app.py").write_text(FIXED, encoding="utf8")
+            art = f'"{sys.executable}" -c "open(\'.cov\',\'w\').write(\'x\')"'
+            vc2 = json.loads(await call(s, "verify_changes", {"session_dir": sess, "test_command": art}))["report"]
+            check("test artifacts never land in backup/ or work/", vc2["tests"]["after"]["ok"]
+                  and not (Path(sess) / "backup" / ".cov").exists() and not (Path(sess) / "work" / ".cov").exists()
+                  and vc2["changes"]["added"] == [], str(vc2["changes"]))
+            bad = json.loads(await call(s, "backup_clone", {"path": "   "}))
+            check("backup of an empty path is refused", bad["status"] == "error" and "empty" in bad["detail"], str(bad))
             bad = json.loads(await call(s, "apply_clone", {"session_dir": str(tmp)}))
             check("apply on a non-session folder is refused", bad["status"] == "error" and "not a SlopGate session" in bad["detail"])
             bad = json.loads(await call(s, "backup_clone", {"path": str(tmp.parent / "nope")}))

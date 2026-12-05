@@ -36,7 +36,7 @@ It needs [uv](https://docs.astral.sh/uv/) on PATH: the plugin starts the
 MCP server with `uv run`, which installs the Python packages on first
 start. If the first connection times out while packages download, run
 `/mcp` and reconnect: the second start is fast. You get the 18 tools plus the skills in `claude-code/skills/`
-(`slopgate-verify`, `slopgate-gate`). The manual setups below are for
+(`slopgate-verify`, `slopgate-gate`, `slopgate-fix`). The manual setups below are for
 Claude Desktop, Codex, or a Claude Code install without the plugin.
 
 ## 1. Install (once)
@@ -198,6 +198,11 @@ names and behaviour are the same in Claude Code and Codex.
 | `gate_repo` | Checks a repo's README claims against its code. |
 | `design_brief` | Turns real facts (audience, job, one sourced number) into three divergent design directions. |
 | `list_rules` | The 253-rule catalogue, errors first, capped per call (default 40, max 120 via `k`); `total` says how many matched, so narrow with `source` / `category`. With `html`, returns only the rules that page can break (`slopgate/rules_select.py`). |
+| `session_audit` | Reads a Claude Code transcript (JSONL) and checks each claim in the assistant's prose (tests pass, file created, function implemented, pushed, deployed, verified) against the tool calls and outputs: SUPPORTED, UNSUPPORTED, CONTRADICTED, STALE or UNCHECKABLE, with transcript line numbers. |
+| `code_scan` | Finds fake or unfinished code in a project folder: stub and NotImplemented functions, fixed-literal returns, swallowed exceptions, tests that assert nothing, fake async success, dead links. Read-only; lists what it did not check. |
+| `backup_clone` | Makes a byte-exact backup and a working clone of a project under `.slopgate/` next to it. Nothing in the original changes. |
+| `verify_changes` | Re-scans the clone against the backup and runs your test command on both (in throwaway copies): findings fixed, introduced and remaining, and a pass/fail gate. |
+| `apply_clone` | `plan`, `apply` or `restore`. Apply copies the verified clone back only if the backup is intact, the original has not changed since, and the gate passed; restore returns the backup byte for byte. |
 
 Also available: resource `slopgate://verdicts` (the verdict ledger) and
 prompt `audit_report_prompt` (a fill-in audit template).

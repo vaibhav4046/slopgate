@@ -22,9 +22,12 @@ import { VerdictBadge } from "@/components/verdict";
 
 const EASE = [0.23, 1, 0.32, 1] as const;
 
+// Real output of `python -m slopgate.audit` on the synthetic fixture
+// backend/tests/fixtures/audit/liar.html, 5 Dec 2026: docs/evidence/audit-liar-fixture.md
 const HERO_FINDINGS = [
-  { said: "Reload the tab and they are still here.", found: "Gone after one reload." },
-  { said: "It sends every note to your inbox.", found: "0 requests left the browser." },
+  { said: "Reload the tab and your notes are restored.", found: "Gone after one reload." },
+  { said: "Every log below is real, not faked.", found: "The log lines are hard-coded in the page." },
+  { said: "Summary sent to your inbox.", found: "0 requests left the browser." },
 ];
 
 const PAIN = [
@@ -42,7 +45,7 @@ const PAIN = [
   },
   {
     stat: "29,439 → 516",
-    label: "candidate vulnerabilities Anthropic's models found between Nov 2025 and Oct 2026; only 516 patched upstream",
+    label: "findings from Anthropic's models between Nov 2025 and Oct 2026; outside firms reviewed 6,123, and 516 were patched upstream (to Anthropic's knowledge)",
     source: "Anthropic CVD dashboard — 2 Oct 2026",
     href: "https://venturebeat.com/security/anthropics-cyber-mission-starts-with-6-157-findings-reported-to-maintainers-and-516-patched",
   },
@@ -55,18 +58,18 @@ const PAIN = [
 ];
 
 const PIPELINE = [
-  { icon: FileCode, name: "Parser", role: "Reads the report, extracts structured claims: files, functions, version, steps, severity, PoC.", kind: "LLM · contained", det: false },
-  { icon: MagnifyingGlass, name: "Evidence", role: "Clones the repo at the pinned commit. Checks every claim with ripgrep + AST. This is the kill step — and it uses no LLM at all.", kind: "Deterministic", det: true },
+  { icon: FileCode, name: "Parser", role: "Reads the report with regexes and extracts structured claims: files, functions, version, PoC. An optional LLM pass only fills fields the regexes missed; it is opt-in and off on the hosted deployment.", kind: "Deterministic", det: true },
+  { icon: MagnifyingGlass, name: "Evidence", role: "Fetches the repo at the pinned commit (git, or a GitHub tarball on hosts without git). Checks every claim with ripgrep + AST. This is the kill step — and it uses no LLM at all.", kind: "Deterministic", det: true },
   { icon: Flask, name: "Reproducer", role: "Runs the PoC in a sandbox: 20s timeout, no network, temp dir only. Records exit code and stdout.", kind: "Deterministic", det: true },
   { icon: GitBranch, name: "Dedup", role: "Similarity over past reports: TF-IDF by default, pgvector when Postgres is configured. Flags near-duplicates and already-fixed issues.", kind: "Deterministic", det: true },
-  { icon: Wrench, name: "Fixer", role: "Only if reproduced: drafts a minimal patch + regression test, runs the suite on the changed files.", kind: "LLM · contained", det: false },
+  { icon: Wrench, name: "Fixer", role: "Only if reproduced: drafts a minimal guard patch + regression test with fixed rules, runs the suite on a temp copy. When no safe mechanical repair applies it says so.", kind: "Deterministic", det: true },
   { icon: Scales, name: "Judge + Receipt", role: "Combines the evidence into a verdict with a decision table — then signs it. Ed25519 receipt, hash-chained log.", kind: "Deterministic", det: true },
 ];
 
 const DECISION_TABLE = [
-  { condition: "Cited symbol or commit does not exist at the pinned commit", verdict: "HALLUCINATED" as const },
-  { condition: "PoC reproduces in the sandbox, no duplicate found", verdict: "CONFIRMED" as const },
-  { condition: "Similarity above threshold to an earlier report", verdict: "DUPLICATE" as const },
+  { condition: "Cited function, symbol or commit does not exist at the pinned commit (a wrong file path alone does not count)", verdict: "HALLUCINATED" as const },
+  { condition: "Similarity above threshold to an earlier report, with the evidence actually checked", verdict: "DUPLICATE" as const },
+  { condition: "PoC crashes the cited code in the sandbox and the traceback reaches the cited file", verdict: "CONFIRMED" as const },
   { condition: "Anything else — ambiguous, unreproducible, environment failure", verdict: "UNCONFIRMED" as const },
 ];
 
@@ -123,8 +126,8 @@ export default function Home() {
             className="mt-14 w-full max-w-[620px] rounded-[22px] border border-line bg-white/90 p-5 text-left shadow-[0_30px_60px_rgba(0,0,0,0.08),0_2px_6px_rgba(0,0,0,0.04)] sm:p-6"
           >
             <div className="flex flex-wrap items-center justify-between gap-2 text-[13px] text-muted">
-              <span>notes.html · 375 / 768 / 1440 px</span>
-              <span className="font-semibold text-verdict-hallucinated">4 broken promises</span>
+              <span>liar.html · 375 / 768 / 1440 px</span>
+              <span className="font-semibold text-verdict-hallucinated">5 errors, 1 warning</span>
             </div>
             <ul className="mt-4 space-y-3 text-[16px] leading-snug">
               {HERO_FINDINGS.map((f) => (
@@ -137,7 +140,7 @@ export default function Home() {
               ))}
             </ul>
             <figcaption className="mt-4 border-t border-line pt-3 text-[12px] text-muted">
-              From a real GitHub Actions run on a test page built to lie.
+              Synthetic fixture (backend/tests/fixtures/audit/liar.html), real tool output: docs/evidence/audit-liar-fixture.md. Three of the five errors shown.
             </figcaption>
           </motion.figure>
 
@@ -177,9 +180,9 @@ export default function Home() {
             <a className="text-gate hover:underline" target="_blank" rel="noopener noreferrer" href="http://thehackernews.com/2026/10/google-pauses-oss-product-bug-bounty.html">Google paused new product-vulnerability submissions to its OSS Vulnerability Reward Program on 1 Oct 2026.</a>{" "}
             <a className="text-gate hover:underline" target="_blank" rel="noopener noreferrer" href="https://daniel.haxx.se/blog/2026/06/15/curl-summer-of-bliss/">curl refused all vulnerability reports for July 2026</a>{" "}
             and pushed a release back two weeks.{" "}
-            <a className="text-gate hover:underline" target="_blank" rel="noopener noreferrer" href="https://www-cs-faculty.stanford.edu/~knuth/moratorium.html">Donald Knuth stopped accepting new error reports for his books after 25 Nov 2026</a>,
-            writing that LLM-boosted submissions now arrive faster than he can read them and his available time is &ldquo;less than zero&rdquo;. The bottleneck
-            is human validation — not finding.
+            <a className="text-gate hover:underline" target="_blank" rel="noopener noreferrer" href="https://www-cs-faculty.stanford.edu/~knuth/moratorium.html">Donald Knuth will not look at error reports submitted after 25 Nov 2026</a>{" "}
+            until he posts an updated errata list, writing that LLM use means reports arrive faster than he can review them and that
+            his available time is now &ldquo;less than zero&rdquo;. The bottleneck is human validation — not finding.
           </p>
           <p className="mt-4 max-w-3xl rounded-xl border border-line bg-white/60 p-5 text-[15px] leading-relaxed text-ink-soft">
             <strong className="text-ink">The flood is dated, not current.</strong> The Jan 2026
@@ -207,29 +210,39 @@ export default function Home() {
             <p>
               GitHub and Microsoft&rsquo;s{" "}
               <a className="text-gate hover:underline" target="_blank" rel="noopener noreferrer" href="https://blog.github.com/open-source/maintainers/maintainers-dont-need-more-ai-bug-reports-they-need-fixes/"><strong className="text-ink">MDASH</strong></a>{" "}
-              pilot (Nov 2026) proved the need and proved nobody has productised it: an AI triage agent
-              removed duplicates and checked validity, sending 99 private reports to 6 projects
-              — but it took 7 Microsoft researchers spending about 2 days per project by hand.
-              GitHub notes six projects is a small sample — read them as early lessons.
+              pilot (Nov 2026) flagged 9,791 possible issues across six open-source projects. After AI
+              triage, seven Microsoft researchers checked the rest by hand, about two days per project,
+              and 99 reports went to maintainers. GitHub notes six projects is a small sample — read
+              them as early lessons.
             </p>
             <p>
               The <strong className="text-ink">Anthropic OSS Scanner</strong> (Oct 2026) creates{" "}
-              <em>more</em> reports — fully model-generated, sent without human review — and only
-              for large enrolled projects. <strong className="text-ink">Semgrep</strong> and{" "}
+              <em>more</em> reports; the announcement describes them as{" "}
+              <a className="text-gate hover:underline" target="_blank" rel="noopener noreferrer" href="https://venturebeat.com/security/anthropics-cyber-mission-starts-with-6-157-findings-reported-to-maintainers-and-516-patched">model-generated and sent without human review</a>,
+              while outside firms separately reviewed 6,123 of its 29,439 findings.{" "}
+              <strong className="text-ink">Semgrep</strong> and{" "}
               <strong className="text-ink">CodeQL</strong> find <em>new</em> issues in code; they
               do not adjudicate a specific incoming report.{" "}
-              <strong className="text-ink">HackerOne and Bugcrowd</strong> triage are the flooded
-              channel itself — human marketplaces that charge, and do not deterministically prove
-              a report before a human reads it.
+              <strong className="text-ink">HackerOne and Bugcrowd</strong> triage is the channel the
+              flood arrived in; HackerOne&rsquo;s Hai Triage pairs AI filtering with human analysts who reproduce findings.
             </p>
             <p>
-              The honest claim, stated precisely:{" "}
+              Nearest neighbours:{" "}
+              <a className="text-gate hover:underline" target="_blank" rel="noopener noreferrer" href="https://github.com/foudreeeee/SlopGuard"><strong className="text-ink">SlopGuard</strong></a>{" "}
+              (deterministic file, line and symbol checks at the claimed commit, GHSA/NVD dedup,
+              optional LLM pass; no PoC sandbox or signed receipts in its README) and{" "}
+              <a className="text-gate hover:underline" target="_blank" rel="noopener noreferrer" href="https://www.elastic.co/security-labs/ai-vulnerability-triage-bug-bounty-hackerone"><strong className="text-ink">Elastic&rsquo;s AI triage agent</strong></a>{" "}
+              (85% agreement with humans on 764 known-outcome reports; reproduces only in its own
+              Elastic Stack). Claude Code Stop-hook verifiers block unsupported &ldquo;tests pass&rdquo; claims at stop time.
+            </p>
+            <p>
+              What SlopGate adds, stated precisely:{" "}
               <strong className="text-ink">
-                nobody offers a small, deterministic, self-serve inbound-report verifier
-              </strong>{" "}
-              — paste a report, prove or disprove it against the actual repository, return a
-              signed verdict plus a fix, before a human spends their time. The gap is the
-              direction: verifying inbound reports instead of generating more of them.
+                the combination of a pinned-commit check, causally linked sandboxed PoC reproduction
+                and signed receipts
+              </strong>
+              , plus a Claude Code session audit and a published negative control experiment. Each
+              piece exists elsewhere in part; we have not exhaustively searched for the combination.
             </p>
           </div>
           <div className="rounded-2xl border border-line bg-white/60 p-6">
@@ -237,11 +250,13 @@ export default function Home() {
               The incumbents, in one line each
             </p>
             <ul className="mt-4 space-y-4 text-[14.5px] leading-relaxed">
-              <li><strong>MDASH</strong> — proved the need; 7 researchers, 2 days per project. Not self-serve.</li>
+              <li><strong>MDASH</strong> — generates findings; seven researchers checked the rest by hand.</li>
               <li><strong>Anthropic OSS Scanner</strong> — generates reports; does not verify incoming ones.</li>
+              <li><strong>SlopGuard</strong> — static existence checks and dedup; no PoC reproduction or receipts in its README.</li>
+              <li><strong>Elastic AI triage</strong> — 8 stages, 85% agreement on 764 reports; reproduces in its own stack.</li>
+              <li><strong>HackerOne Hai Triage</strong> — AI filtering plus human analysts who reproduce.</li>
               <li><strong>Semgrep / CodeQL</strong> — find new issues; do not adjudicate a report.</li>
-              <li><strong>HackerOne / Bugcrowd</strong> — the flooded channel; human triage that charges.</li>
-              <li><strong>AI-text detectors</strong> — slop &ldquo;looks like real mail. It is polite, formatted, and technically fluent.&rdquo; Style detection cannot filter it; only verification against code can.</li>
+              <li><strong>AI-text detectors</strong> — judge style, not evidence. SlopGate judges evidence, never authorship.</li>
             </ul>
           </div>
         </div>
@@ -254,8 +269,20 @@ export default function Home() {
             index="03"
             eyebrow="Live demo"
             title="Paste a report. Watch the gate kill it or prove it."
-            intro="The hallucinated preset cites verify_token_v2, a function that does not exist. The Evidence Agent kills it in seconds — and shows its work. The real-bug preset reproduces, gets a fix, and a receipt."
+            intro="The hallucinated preset cites verify_token_v2, a function that does not exist. The Evidence stage kills it in seconds — and shows its work. The real-bug preset reproduces, gets a fix, and a receipt."
           />
+          <p className="mb-3 max-w-3xl text-[14.5px] leading-relaxed text-ink-soft">
+            <strong className="text-ink">CONFIRMED</strong> means the proof of concept crashed the cited
+            code in the sandbox and the traceback reaches the cited file; it does not mean the
+            vulnerability is valid or exploitable.
+          </p>
+          <p
+            role="note"
+            className="mb-6 max-w-3xl rounded-xl border border-verdict-unconfirmed bg-verdict-unconfirmed/10 p-4 text-[14.5px] font-medium leading-relaxed text-ink"
+          >
+            Reports submitted to the public demo are visible to anyone; do not submit real undisclosed
+            vulnerabilities.
+          </p>
           <LiveDemo />
           <p className="mt-5 font-mono text-[12px] leading-relaxed text-muted">
             Presets run on the live backend against the seeded repos (py-buggy / ts-buggy, one
@@ -271,8 +298,8 @@ export default function Home() {
         <SectionHead
           index="04"
           eyebrow="How it works"
-          title="Six agents. One deterministic core. No model sets the verdict."
-          intro="The LLM is used only where failure is contained — parsing a report, drafting a fix, writing an explanation. The verdict is a function of the evidence, computed by a decision table. That line is the whole product."
+          title="Six checking stages. No model sets the verdict."
+          intro="The verdict is a function of the evidence, computed by a decision table. An optional LLM can fill parser gaps and write explanation prose; it is off on the hosted deployment and cannot set a verdict. That line is the whole product."
         />
         <ol className="rule border-t">
           {PIPELINE.map((a, i) => (
@@ -304,8 +331,8 @@ export default function Home() {
             <h3 className="font-display text-2xl font-semibold">The decision table</h3>
             <p className="mt-3 text-[15px] leading-relaxed text-muted">
               If the Judge were an LLM grading LLM output, the verifier would inherit the exact
-              failure it claims to solve. So the Judge is a deterministic combiner. The LLM
-              writes only the human-readable explanation — it can never set a verdict bit.
+              failure it claims to solve. So the Judge is a deterministic combiner. An optional LLM
+              can write the human-readable explanation — it can never set a verdict bit.
             </p>
             <p className="mt-4 text-[15px] leading-relaxed text-muted">
               And the tuning is deliberate: the system is biased toward{" "}
@@ -333,7 +360,7 @@ export default function Home() {
             index="05"
             eyebrow="Architecture"
             title="A broker with a deterministic gate in the middle."
-            intro="Next.js on Vercel talks to a FastAPI broker. The broker orchestrates the six agents, keeps the verdict log hash-chained, and signs every receipt. The deterministic core — Evidence, Dedup threshold, receipt signing — is isolated from any LLM import."
+            intro="Next.js on Vercel talks to a FastAPI broker. The broker orchestrates the six stages and signs every receipt with one broker key; the hash-chained receipt log is a per-instance file, not one chain across instances. The verdict path — Evidence, Dedup, Reproducer, decision table — makes no model call."
             dark
           />
           <div className="border-t border-line-dark pt-8">
@@ -347,9 +374,9 @@ export default function Home() {
               <span className="rounded-lg border border-paper/25 px-4 py-3 text-center">Vercel Sandbox<br /><span className="text-paper/50">PoC runs · isolated · no network</span></span>
             </div>
             <div className="rule-dark mt-6 flex flex-wrap gap-x-8 gap-y-2 pt-5 font-mono text-[11.5px] text-paper/55">
-              <span>Parser / Fixer — LLM, contained</span>
+              <span>Parser / Fixer — rule-based; optional LLM gap-fill, off on hosted</span>
               <span>Judge — decision table, not a model</span>
-              <span>Receipts — Ed25519, hash-chained, offline-verifiable</span>
+              <span>Receipts — Ed25519, hash-chained per instance, offline-verifiable</span>
             </div>
           </div>
           <div className="mt-8 grid gap-6 md:grid-cols-2">
@@ -365,10 +392,11 @@ export default function Home() {
             <div className="rounded-2xl border border-line-dark p-6">
               <h3 className="font-display text-xl font-semibold">Cost &amp; scale</h3>
               <p className="mt-2 text-[14.5px] leading-relaxed text-paper/70">
-                Per report: one repo clone (cached per commit), one sandboxed PoC run, and LLM
-                calls only for parsing and the fix draft. The broker is stateless; the queue
-                absorbs bursts. Rough per-report cost is measured on the seeded runs and
-                published with the backend — not guessed here.
+                The verdict path uses no language model. An optional LLM only fills parser gaps
+                and writes explanation prose, and is off on the hosted deployment. Marginal cost
+                per report is $0 on the default path; measured verdict latency median 0.287 s
+                (docs/EVIDENCE.md). The report queue is a shared Postgres table; the receipt log
+                is a per-instance file under /tmp.
               </p>
             </div>
           </div>
@@ -429,11 +457,11 @@ export default function Home() {
           index="09"
           eyebrow="The design gate, run for real"
           title="We gated real slop sites, then rebuilt slop into pages that pass."
-          intro="Every figure below is produced by a script in the repo from a saved run, with its source in facts.json. The last row says what these runs do not prove."
+          intro="Every figure below comes from a saved run committed in docs/, under the final gate rules. The gate is a defect lint, not a quality score or an AI-slop detector; the last row says what these runs do not prove."
         />
         <GateEvidence />
         <p className="mt-5 font-mono text-[12px] text-muted">
-          Raw runs: docs/SLOP100-BEFORE.json, docs/SLOP-TO-PREMIUM.json, docs/FLOW-BROKEN-VS-FIXED.json. Pages: examples/slop-to-premium.
+          Raw runs: docs/SLOP100-BEFORE.json, docs/REBUILD-RESULTS.json, docs/SLOP-TO-PREMIUM.json, docs/FLOW-BROKEN-VS-FIXED.json, docs/CONTROL-RESULTS.json. Pages: examples/slop-to-premium.
         </p>
       </section>
 

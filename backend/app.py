@@ -29,6 +29,7 @@ Degradation (by design, not accident):
 """
 from __future__ import annotations
 
+import json
 import logging
 import hashlib
 import os
@@ -50,7 +51,7 @@ from slopgate.guard import (PROJECT_ROOT, GuardError, RateLimiter, check_repo_pa
 from slopgate.dedup import DedupAgent, seed_adversarial_reports
 from slopgate.parser import _extract_poc
 from slopgate.eval_report import build_eval_report
-from slopgate.judge import JudgeAgent
+from slopgate.judge import JudgeAgent, verify_receipt
 from slopgate.pipeline import run_pipeline, verdict_from_cache
 from slopgate.store import make_store
 from slopgate.rebuild import rebuild_html
@@ -90,12 +91,36 @@ async def _unhandled(request: Request, exc: Exception):
         "error": type(exc).__name__})
 
 
+def _client_ip(request: Request) -> str:
+    """The client address to rate-limit on.
+
+    Never the FIRST x-forwarded-for entry: a client sends its own header and the proxy only
+    appends, so the first entry is attacker-chosen and rotating it evades the limit. Use what the
+    platform proxy sets itself (x-vercel-forwarded-for, x-real-ip), else the LAST x-forwarded-for
+    entry (the one the nearest trusted proxy added), else the socket peer."""
+    for name in ("x-vercel-forwarded-for", "x-real-ip"):
+        value = request.headers.get(name, "").split(",")[-1].strip()
+        if value:
+            return value
+    last = request.headers.get("x-forwarded-for", "").split(",")[-1].strip()
+    return last or (request.client.host if request.client else "?")
+
+
+# Public hosts parse submitted HTML on shared CPU: refuse big pages before any work.
+PUBLIC_HTML_MAX_CHARS = 300_000
+
+
+def _check_html_size(html: str | None) -> None:
+    if public_mode() and html is not None and len(html) > PUBLIC_HTML_MAX_CHARS:
+        raise HTTPException(status_code=413, detail=(
+            f"html is {len(html)} characters; this public host accepts at most "
+            f"{PUBLIC_HTML_MAX_CHARS}. Run SlopGate locally for larger pages."))
+
+
 def _rate_limit(request: Request) -> None:
     if not public_mode():
         return
-    # x-real-ip is set by the platform proxy; x-forwarded-for can carry client-supplied entries.
-    fwd = request.headers.get("x-real-ip") or request.headers.get("x-forwarded-for", "")
-    ip = fwd.split(",")[0].strip() or (request.client.host if request.client else "?")
+    ip = _client_ip(request)
     if not _limiter.allow(ip):
         raise HTTPException(status_code=429, detail=(
             f"rate limit: {_limiter.limit} verifications per hour per client "
@@ -135,6 +160,14 @@ class ReportIn(BaseModel):
     def _plain(cls, v):
         if v and re.search(r"[<>\x00-\x1f]", v):
             raise ValueError("must not contain control characters or angle brackets")
+        return v
+
+    @field_validator("repo_url", "commit")
+    @classmethod
+    def _receipt_safe(cls, v):
+        # Receipt.canonical() joins fields with an unescaped "|": such a value could collide.
+        if v and "|" in v:
+            raise ValueError("must not contain '|'")
         return v
 
 
@@ -191,6 +224,10 @@ def health_ready():
     # Ready to serve as long as the deterministic core works. Redis or
     # Postgres being down degrades (fallback active) but does not block.
     degraded = [k for k, v in deps.items() if v["status"] in ("degraded", "down")]
+    if public_mode():
+        # Hostnames, ports and driver errors in the details are internals: booleans only.
+        return {"status": "degraded" if degraded else "ok", "ready": True,
+                "cache_ok": "redis" not in degraded, "database_ok": "postgres" not in degraded}
     return {"status": "degraded" if degraded else "ready",
             "ready": True, "degraded_dependencies": degraded,
             "dependencies": deps}
@@ -266,7 +303,52 @@ def create_report(body: ReportIn, request: Request):
                            repo_path=body.repo_path)
     data = _scrub(verdict.to_dict())
     _store.put(data)
+    if public_mode():
+        # Not stored: a per-response notice, not part of the report record.
+        return {**data, "public_demo_notice": PUBLIC_DEMO_NOTICE}
     return data
+
+
+PUBLIC_DEMO_NOTICE = ("Public demo: the report text you submit, and the verdict, are stored and "
+                      "readable by anyone through GET /api/v1/reports and /api/v1/reports/{id}. "
+                      "Do not submit anything private; run SlopGate locally for private reports.")
+
+
+@app.get("/api/v1/pubkey")
+def get_pubkey():
+    """The Ed25519 key this broker signs receipts with. A receipt is only meaningful if its
+    public_key_hex equals this value (or a key you pinned some other way)."""
+    return {"algorithm": "Ed25519", "public_key_hex": _judge.public_key_hex,
+            "note": ("Receipts embed their own public key, so a signature alone proves nothing. "
+                     "Accept a receipt only when its public_key_hex matches this key. A broker "
+                     "without SLOPGATE_SIGNING_KEY generates a new key at every restart.")}
+
+
+MAX_RECEIPT_BYTES = 64 * 1024
+_RECEIPT_FIELDS = ("report_id", "report_hash", "repo_url", "verdict", "evidence_hash",
+                   "prev_receipt_hash", "receipt_hash", "signature_hex", "public_key_hex",
+                   "created_at")
+
+
+@app.post("/api/v1/receipts/verify")
+async def verify_receipt_endpoint(request: Request):
+    """Verify a receipt JSON body against this broker's key. Returns {valid, reason, key_trusted}."""
+    raw = await request.body()
+    if len(raw) > MAX_RECEIPT_BYTES:
+        raise HTTPException(status_code=413, detail=f"receipt larger than {MAX_RECEIPT_BYTES} bytes")
+    try:
+        receipt = json.loads(raw)
+    except ValueError:
+        raise HTTPException(status_code=400, detail="body must be a JSON receipt object")
+    missing = [k for k in _RECEIPT_FIELDS if not isinstance(receipt, dict)
+               or not isinstance(receipt.get(k), str)]
+    if missing or not isinstance(receipt.get("commit"), (str, type(None))):
+        raise HTTPException(status_code=422, detail=(
+            "not a receipt: string fields required: " + ", ".join(missing or ["commit"])))
+    broker_key = _judge.public_key_hex
+    key_trusted = receipt["public_key_hex"].lower() == broker_key
+    valid, reason = verify_receipt(receipt, trusted_keys={broker_key})
+    return {"valid": valid, "reason": reason, "key_trusted": key_trusted}
 
 
 @app.get("/api/v1/reports")
@@ -321,6 +403,7 @@ def diagnose(body: DiagnoseIn, request: Request):
     if not body.url and body.html is None:
         raise HTTPException(status_code=400,
                             detail="supply url or html")
+    _check_html_size(body.html)
     target = body.url or ""
     html = body.html
     cache_key = None
@@ -338,6 +421,7 @@ def diagnose(body: DiagnoseIn, request: Request):
         if cached:
             cached["cached"] = True
             return cached
+        _rate_limit(request)  # only a cache miss costs CPU
     result = diagnose_html(html or "", url=target or None,
                            patterns=load_patterns())
     result["cached"] = False
@@ -365,7 +449,7 @@ def list_patterns():
 
 
 @app.post("/api/v1/remediate")
-def remediate(body: DiagnoseIn):
+def remediate(body: DiagnoseIn, request: Request):
     """Mechanically remediate the slop markers that can be fixed safely
     (removal only — never invented copy, numbers or imagery). Returns
     the remediated HTML, the before/after diagnose summaries, the change
@@ -373,6 +457,8 @@ def remediate(body: DiagnoseIn):
     if not body.html:
         raise HTTPException(status_code=400,
                             detail="supply html to remediate")
+    _check_html_size(body.html)
+    _rate_limit(request)
     result = remediate_html(body.html, patterns=load_patterns())
     return result
 
@@ -385,6 +471,7 @@ def rebuild(body: DiagnoseIn, request: Request):
     cannot fill goes to needs_human. See docs/REBUILD.md."""
     if not body.url and not body.html:
         raise HTTPException(status_code=400, detail="supply url or html")
+    _check_html_size(body.html)
     _rate_limit(request)
     html, target = _fetch(body.url) if body.url else (body.html, None)
     return rebuild_html(html, source_url=target or None)

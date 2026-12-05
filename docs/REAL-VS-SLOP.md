@@ -42,7 +42,7 @@ is in-sample for them; the rules were changed only where the finding was demonst
 |---|---|---|
 | `layout-template-fingerprint` as an error (Resend, Shopify, Supabase, Clerk) | now a warning unless `template_blocks=True` | README already says style notes never block; 4 of 30 respected sites reached the tell count |
 | `stub-link`: 1 `href="#"` was an error (Slack, Twilio, Ramp, Raycast, Wikipedia, MongoDB) | error from 3 links, warning below | one or two are usually script-driven controls |
-| `placeholder-text` matched "Todo" (Linear's feature name) and `x@example.com` (Stripe/Clerk demo forms) | TODO/FIXME case-sensitive; demo emails, "coming soon", "placeholder" warn | product words and demo data are not unfinished copy |
+| `placeholder-text` matched "Todo" (Linear's feature name) and example.com demo email addresses (Stripe/Clerk demo forms) | TODO/FIXME case-sensitive; demo emails, "coming soon", "placeholder" warn | product words and demo data are not unfinished copy |
 | OpenAI: HTTP 403 then `page-crash` (bot block) | new verdict `INCONCLUSIVE` (`site-blocked`) | a blocked load says nothing about the site |
 | `asset-mime-mismatch` on Stripe (a tracker URL answered HTML) | error only if the page is also nearly empty | the rule exists to catch apps that ship blank |
 
@@ -71,8 +71,8 @@ and some markers were mined from those same sites). `docs/CONTROL-MARKER-SCORES.
 | Part | Measured |
 |---|---|
 | marker engine on 11 real home pages (median 603 KB of static HTML) | 5.4 pages/s |
-| same engine on 3 KB fixtures | 451 pages/s (not representative of real pages) |
-| `code_scan` on the backend folder | 38 files in 0.17 s |
+| same engine on 3 KB fixtures | 408 pages/s (not representative of real pages) |
+| `code_scan` on `backend/slopgate` | 38 files in 0.3 s |
 | `session_audit` on a 485 MB transcript | 87,171 events, 3,681 tool calls, 259 claims in 17 s |
 
 At 5.4 pages/s a million **saved** pages is about 51 core-hours of static analysis. That is arithmetic from the measured rate:

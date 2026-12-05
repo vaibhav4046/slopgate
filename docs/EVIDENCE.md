@@ -8,8 +8,8 @@ a projection, a vendor claim, or a number from another project's
 marketing page. Where a number was **not** measured, this file says so
 instead of printing one.
 
-Dates are UTC. HEAD at time of writing: `8009892` (4 Dec 2026, hosted
-broker on Vercel). Sections 2 (backend suite), 3, 5 and 5c were
+Dates are UTC. Measured at the commit recorded in each evidence file; see
+`git log`. Sections 2 (backend suite), 3, 5 and 5c were
 re-measured on 4 Dec 2026; the rest are 2 Dec 2026 measurements and say
 so.
 
@@ -47,8 +47,8 @@ Two dated findings that shape every corpus claim:
 | Injection case | **1/1** (HALLUCINATED) | same artefact, `inject-py-fake-function` | same command |
 | Real-repo curl cases | **2/2** (`real-curl-hallucinated` → HALLUCINATED, `real-curl-advisory` → UNCONFIRMED, pinned tag `curl-8_4_0`) | same artefact | same command (needs the env flag; without it the two cases are recorded SKIPPED — see the trap below) |
 | **Total** | **15/15** | same artefact | same command |
-| Backend suite | **376 passed, 8 skipped, 0 failed** | isolated env with pinned deps (`requirements.txt` + pytest, pytest-asyncio, playwright), 4 Dec 2026, one run of 390 s, no network flag. The 8 skips: 2 network-gated tests in `test_no_git_snapshot.py` (need `SLOPGATE_RUN_REAL_REPO=1`; they passed in the earlier 366 run and were not re-run in this one), bwrap (4), Redis (1), a test database (1) | from `backend/`: `uv run --with-requirements requirements.txt --with pytest --with pytest-asyncio --with playwright python -m pytest tests -q` |
-| Judge novel probes T1–T12 + extra | **13/13 match expectation** | `docs/judge-probes-2026-12-02.json`, 2 Dec 2026 | `backend/.venv/bin/python scripts/judge-probes.py` |
+| Backend suite | **607 passed, 8 skipped, 0 failed** | isolated env with pinned deps (`requirements.txt` + pytest, pytest-asyncio, playwright), 5 Dec 2026, one run of 483 s, no network flag. The 8 skips: 2 network-gated tests in `test_no_git_snapshot.py` (need `SLOPGATE_RUN_REAL_REPO=1`; they passed in the earlier 366 run and were not re-run in this one), bwrap (4), Redis (1), a test database (1) | from `backend/`: `uv run --with-requirements requirements.txt --with pytest --with pytest-asyncio --with playwright python -m pytest tests -q` |
+| 13 adversarial probes T1–T12 + extra, written during self-review | **13/13 match expectation** | `docs/judge-probes-2026-12-02.json`, 2 Dec 2026 | `backend/.venv/bin/python scripts/judge-probes.py` |
 | Failure taxonomy | F1–F10 | `docs/EVAL.md` + `backend/slopgate/eval_report.py` | — |
 | Language scope | Python + TypeScript reproduction; C/C++ evidence checks only | `docs/EVAL.md`, README | — |
 
@@ -96,7 +96,7 @@ laptop, one run).
 | Metric | Measured |
 |---|---|
 | Accuracy, 13 cases (12 seeded + 1 injection) | **1.000 (13/13)** |
-| Per-label precision / recall / F1 | **1.000 / 1.000 / 1.000** for CONFIRMED (4), HALLUCINATED (5), DUPLICATE (2), UNCONFIRMED (2) |
+| Per-label precision / recall / F1 | 1.000 / 1.000 / 1.000 for CONFIRMED (4), HALLUCINATED (5), DUPLICATE (2), UNCONFIRMED (2): 13 of 13 on our own test cases, a regression suite, not a measure of accuracy on real reports |
 | Latency (verdict) | mean **2.882s**, median **0.287s**, p95 **8.856s**, max **18.888s** (the slow cases are the real bugs, which run the PoC and the fixer) |
 | Diagnosis latency | sloppy fixture 0.0055s (53/100, 15/32 markers); human fixture 0.0024s (0/100, 0 markers) |
 | Baseline: always-CONFIRMED ("trust the report") | 4/13, accuracy 0.308 |
@@ -140,10 +140,12 @@ decorators at HEAD).
   `list_rules`, and the Claude Code workflow tools `session_audit`,
   `code_scan`, `backup_clone`, `verify_changes`, `apply_clone`; plus resource
   `slopgate://verdicts` and prompt `audit_report_prompt`.
-- The stdio smoke test (`mcp-server/test_stdio.py --full`) was last
-  recorded on 2 Dec 2026, when the server had 7 tools; it has not been
-  re-recorded for the 18-tool server, so no current pass count is
-  claimed here.
+- The stdio smoke test (`mcp-server/test_stdio.py --full`) drives
+  initialize, tools/list and several tool calls; it prints the
+  responses and exits 0 when the server answers, and it asserts no tool
+  count. It was last recorded on 2 Dec 2026, when the server had seven
+  tools; it has not been re-recorded for the 18-tool server, so no
+  current pass count is claimed here.
 - Claude Code plugin: `.claude-plugin/plugin.json` and
   `.claude-plugin/marketplace.json` (`/plugin marketplace add
   vaibhav4046/slopgate`, `/plugin install slopgate@slopgate`). Configs
@@ -209,12 +211,14 @@ invented to replace what was removed.
   documented stand-in (`sig_ed25519_…`); the live API returns real
   Ed25519 signatures. The mock file says so.
 - Tamper detection: a tampered receipt fails offline verification
-  (judge probe, `test-report.md` §3).
+  (`test_receipt_tamper_detected` in `backend/tests/test_judge.py`).
 
 ## 7b. Claude Code workflow and control experiment
 
 - Session audit of this project's own build transcript (8 UNSUPPORTED test-total claims disclosed, not hidden): `docs/AGENT-SESSION-WORKFLOW.md`, `docs/SESSION-AUDIT-BUILD.json`.
 - Control experiment, 30 respected sites vs the slop sample: the gate does not separate them (17% vs 16% FAIL), the marker engine separates weakly (median 10 vs 15): `docs/REAL-VS-SLOP.md`, `docs/CONTROL-RESULTS.json`, `docs/CONTROL-MARKER-SCORES.json`.
+- Claim-vs-reality audit run on the synthetic fixture `backend/tests/fixtures/audit/liar.html` (5 Dec 2026; 5 errors, 1 warning; command and verbatim output): `docs/evidence/audit-liar-fixture.md`. This is the card on the landing page.
+- Slop-in / premium-out pairs re-gated under the final rules on 5 Dec 2026 (0/12 slop pages PASS, 12/12 rebuilt pages PASS with 0 errors and 0 warnings): `docs/SLOP-TO-PREMIUM.json`. The screenshots in `examples/slop-to-premium/shots/` were not regenerated for this re-run.
 - Measured throughput (one core): `docs/THROUGHPUT.json`. Sources for the size of the problem: `docs/RESEARCH-REAL-VS-SLOP.md`.
 
 ## 8. What is NOT claimed
@@ -235,11 +239,11 @@ invented to replace what was removed.
 - **No degree classification.** Not in this repo's scope — but the
   README does not claim one for its author either.
 - **External statistics** (curl bounty, Bugcrowd +388%, Anthropic
-  29,439 candidates, Google OSS VRP pause, Knuth moratorium, MDASH)
-  carry inline citations with source + date in the README and
-  `docs/` — verified against primary sources 2 Dec 2026 (see the C13
-  audit in `docs/SAVED-POSTS-INTEGRATION.md`'s legit-audit notes and
-  the README's Sources section).
+  29,439 findings, Google OSS VRP pause, MDASH) carry inline citations
+  with source and date in the README and `web/src/app/page.tsx`; the
+  Knuth errata pause is cited inline in `web/src/app/page.tsx` only.
+  The cited pages for the MDASH, Anthropic and Knuth figures were
+  re-read on 5 Dec 2026; there is no separate sources section.
 
 ## 9. Where each number lives in the submission
 
@@ -248,7 +252,7 @@ invented to replace what was removed.
 | 146 examples / 32 patterns | §1 above; `backend/data/slop-patterns*.json` |
 | 47 labeled (31 slop / 16 real) | §1; `backend/data/slop-corpus-labeled.json` |
 | 15/15 eval | §2; `backend/tests/adversarial_results.json` |
-| 376 passed / 8 skipped / 0 failed | §2; isolated-env command in §2 |
+| 607 passed / 8 skipped / 0 failed | §2; isolated-env command in §2 |
 | 13/13 judge probes | §2; `docs/judge-probes-2026-12-02.json` |
 | 13/13 benchmark, 0.287s median | §3; `docs/benchmark-results.json` |
 | 23/23 audit fixture pages | §3; `benchmarks/REPORT.md` §2 |

@@ -112,9 +112,8 @@ pattern enters only with K≥2 mined examples). Full mapping in
 
 - **Vaibhav Lalwani** — author, all core code and prompts, corpus
   mining, design direction.
-- **Zyrelyx judges** (personas in `docs/judge-personas.md`) — the
-  review that shaped the C1–C20 fixes; their criticism list is in the
-  review pack, not in this repo.
+- **Simulated judge reviews** (written by the author as hostile-reviewer personas, not real
+  judges) — the self-review that shaped the C1–C20 fixes; the criticism list is not in this repo.
 - **Open-source contributors** whose merged PRs and public code the
   verifier was tested against — see the eval fixtures in
   `backend/tests/` (seeded demo repos are original code written for

@@ -44,7 +44,7 @@ from pathlib import Path
 
 _PURPLE_HEX = r"#(?:7c3aed|8b5cf6|a855f7|9333ea|6d28d9|c084fc|d8b4fe)"
 _GRADIENT_RE = re.compile(
-    r"linear-gradient\([^)]*(?:" + _PURPLE_HEX + r"|purple|violet)[^)]*\)",
+    r"linear-gradient\([^)]{0,400}(?:" + _PURPLE_HEX + r"|purple|violet)[^)]{0,400}\)",
     re.IGNORECASE)
 _OVERUSED_FONTS = ("Inter", "Poppins", "Roboto", "Montserrat", "Open Sans")
 _AI_PHRASES = (
@@ -353,16 +353,72 @@ MARKERS: list[dict] = [
 MARKER_BY_ID = {m["id"]: m for m in MARKERS}
 
 
+# Linear-time HTML scanning. The page is untrusted input on the public API, and
+# `<[^>]+>` / `.*?</x>` backtrack quadratically on "<a <a <a ..." or an unclosed
+# "<script>" repeated. Tags exclude '<' from their attributes and are capped, and
+# every closer search either finds a closer (and resumes after it) or proves that
+# no later opener can have one (stops).
+_TAG_RE = re.compile(r"<[^<>]{1,2000}>")
+_SCRIPT_STYLE_OPEN = re.compile(r"<(script|style)[^<>]{0,2000}>", re.IGNORECASE)
+_SCRIPT_STYLE_CLOSE = {"script": re.compile(r"</script>", re.IGNORECASE),
+                       "style": re.compile(r"</style>", re.IGNORECASE)}
+_STYLE_OPEN = re.compile(r"<style[^<>]{0,2000}>", re.IGNORECASE)
+_STYLE_CLOSE = _SCRIPT_STYLE_CLOSE["style"]
+_H1_OPEN = re.compile(r"<h1[^<>]{0,2000}>", re.IGNORECASE)
+_H1_CLOSE = re.compile(r"</h1>", re.IGNORECASE)
+_H2_OPEN = re.compile(r"<h2[^<>]{0,2000}>", re.IGNORECASE)
+_H2_CLOSE = re.compile(r"</h2>", re.IGNORECASE)
+_H123_OPEN = re.compile(r"<h[1-3][^<>]{0,2000}>", re.IGNORECASE)
+_H123_CLOSE = re.compile(r"</h[1-3]>", re.IGNORECASE)
+
+
+def _strip_tags(text: str) -> str:
+    return _TAG_RE.sub(" ", text)
+
+
+def _blocks(html: str, open_re, close_re) -> list[str]:
+    """Inner text of every non-overlapping open...close block, in document order (linear time)."""
+    out: list[str] = []
+    pos = 0
+    while True:
+        m = open_re.search(html, pos)
+        if not m:
+            return out
+        c = close_re.search(html, m.end())
+        if not c:
+            return out  # no closer after this opener means none after any later one
+        out.append(html[m.end():c.start()])
+        pos = c.end()
+
+
+def _strip_script_style(html: str) -> str:
+    out: list[str] = []
+    pos = 0
+    dead: set[str] = set()
+    while True:
+        m = _SCRIPT_STYLE_OPEN.search(html, pos)
+        if not m:
+            break
+        kind = m.group(1).lower()
+        c = None if kind in dead else _SCRIPT_STYLE_CLOSE[kind].search(html, m.end())
+        if c is None:
+            dead.add(kind)
+            out.append(html[pos:m.end()])
+            pos = m.end()
+            continue
+        out.append(html[pos:m.start()])
+        out.append(" ")
+        pos = c.end()
+    out.append(html[pos:])
+    return "".join(out)
+
+
 def _visible_text(html: str) -> str:
-    text = re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", html,
-                  flags=re.DOTALL | re.IGNORECASE)
-    text = re.sub(r"<[^>]+>", " ", text)
-    return unescape(text)
+    return unescape(_strip_tags(_strip_script_style(html)))
 
 
 def _css_text(html: str) -> str:
-    styles = re.findall(r"<style[^>]*>(.*?)</style>", html,
-                        flags=re.DOTALL | re.IGNORECASE)
+    styles = _blocks(html, _STYLE_OPEN, _STYLE_CLOSE)
     attrs = re.findall(r'style="([^"]*)"', html, flags=re.IGNORECASE)
     return "\n".join(styles + attrs)
 
@@ -400,10 +456,10 @@ def detect_markers(html: str) -> dict[str, list[str]]:
 
     add("purple-gradient", _find_all(_GRADIENT_RE, css + html))
     fonts = [f for f in _OVERUSED_FONTS
-             if re.search(r"font-family[^;]*" + re.escape(f), css + html,
+             if re.search(r"font-family[^;]{0,200}" + re.escape(f), css + html,
                           re.IGNORECASE)]
     if len(fonts) >= 1 and not re.search(
-            r"font-family[^;]*(?:fontshare|Fraunces|Space Grotesk|Instrument|"
+            r"font-family[^;]{0,200}(?:fontshare|Fraunces|Space Grotesk|Instrument|"
             r"General Sans|Clash Display|Satoshi)", css + html, re.IGNORECASE):
         add("overused-fonts", [f"font-family uses {', '.join(fonts)}"])
     emoji_lines = [ln.strip()[:120] for ln in text.splitlines()
@@ -422,7 +478,7 @@ def detect_markers(html: str) -> dict[str, list[str]]:
         r"(introducing|new|✨|🚀)[^<]{0,60}?</", html, re.IGNORECASE)
     ctas = len(re.findall(r"get started|learn more|try (it|for) free|"
                           r"start (free|building|now)", low))
-    h1 = re.search(r"<h1[^>]*>", html, re.IGNORECASE)
+    h1 = _H1_OPEN.search(html)
     if h1 and ctas >= 2:
         add("identical-hero", ["centred hero with badge + two CTAs "
                                f"({ctas} generic CTA phrases found)"])
@@ -437,7 +493,7 @@ def detect_markers(html: str) -> dict[str, list[str]]:
     if subtext:
         add("ai-subtext-boxes", subtext)
     if re.search(r"bento", html, re.IGNORECASE) or \
-            len(re.findall(r"grid[^>]*cols-3|grid-cols-3", html)) >= 1 and \
+            len(re.findall(r"grid[^<>]{0,200}cols-3|grid-cols-3", html)) >= 1 and \
             len(re.findall(r"rounded-[23]?xl", html)) >= 4:
         add("bento-grid", ["bento-style grid detected"])
     if re.search(r"trusted by", low):
@@ -493,7 +549,7 @@ def detect_markers(html: str) -> dict[str, list[str]]:
         r"i spent the past year|\$\s?[\d,]+(\.\d+)?\s*(m|million|b|billion)?\s*"
         r"(in\s+contracted\s+arr|\barr\b)|past year learning",
         re.IGNORECASE), text))
-    links = len(re.findall(r"<a\s[^>]*href=", html, re.IGNORECASE))
+    links = len(re.findall(r"<a\s[^<>]{0,2000}?href=", html, re.IGNORECASE))
     paras = [ln.strip() for ln in text.splitlines() if len(ln.strip()) > 20]
     if links >= 10 and paras and max(len(p) for p in paras) < 200:
         add("link-listicle", [f"{links} links, longest paragraph "
@@ -504,9 +560,8 @@ def detect_markers(html: str) -> dict[str, list[str]]:
     sparkles = _find_all(re.compile(r"[✨🪄💫⭐✦]", re.IGNORECASE), head)
     if sparkles:
         add("sparkle-logo", sparkles)
-    h1s = re.findall(r"<h1[^>]*>(.*?)</h1>", html,
-                     flags=re.DOTALL | re.IGNORECASE)
-    h1_text = " ".join(re.sub(r"<[^>]+>", " ", h) for h in h1s).lower()
+    h1s = _blocks(html, _H1_OPEN, _H1_CLOSE)
+    h1_text = " ".join(_strip_tags(h) for h in h1s).lower()
     if "ai-powered" in h1_text or "powered by ai" in h1_text:
         add("ai-powered-headline", [f"h1: {h1_text.strip()[:120]!r}"])
     # Composite markers: combinations of the base detections.
@@ -530,7 +585,7 @@ def detect_markers(html: str) -> dict[str, list[str]]:
         r"sorry,?\s+i (am an ai|cannot|can't|can not)",
         re.IGNORECASE), text))
     user_counts = re.findall(
-        r"(\d[\d,]*\.?\d*)\s*(million|billion|M|K|k|thousand)?\+?\s*"
+        r"(?<![\d,])(\d[\d,]{0,30}(?:\.\d{1,12})?)\s{0,5}(million|billion|M|K|k|thousand)?\+?\s{0,5}"
         r"(users|customers|teams|members|shoppers)", low)
     _MULT = {"million": 1e6, "M": 1e6, "billion": 1e9,
              "K": 1e3, "k": 1e3, "thousand": 1e3}
@@ -552,7 +607,7 @@ def detect_markers(html: str) -> dict[str, list[str]]:
     bare_stats = []
     for ln in text.splitlines():
         s = ln.strip()
-        m = re.search(r"\b\d[\d,]*\+", s)
+        m = re.search(r"\b\d[\d,]{0,30}\+", s)
         if m and not re.search(r"[A-Za-z]", s[m.end():]):
             bare_stats.append(s[:120])
     add("unitless-stats", bare_stats)
@@ -565,9 +620,8 @@ def detect_markers(html: str) -> dict[str, list[str]]:
         r"testimonials?\s+(generated|written|created)\s+by\s+ai|"
         r"ai[- ]generated testimonials?",
         re.IGNORECASE), text))
-    headings = [re.sub(r"<[^>]+>", " ", h).strip()
-                for h in re.findall(r"<h[1-3][^>]*>(.*?)</h[1-3]>", html,
-                                    flags=re.DOTALL | re.IGNORECASE)]
+    headings = [_strip_tags(h).strip()
+                for h in _blocks(html, _H123_OPEN, _H123_CLOSE)]
     dangling = [h for h in headings
                 if h.lower().endswith(
                     (" and", " or", " our", " the", " a", " an", " of",
@@ -583,9 +637,7 @@ def detect_markers(html: str) -> dict[str, list[str]]:
     if len(slogans) >= 2:
         add("triple-slogan-headings",
             [f"three-beat slogan heading: {h[:120]!r}" for h in slogans[:3]])
-    h2s = [re.sub(r"<[^>]+>", " ", h).strip()
-           for h in re.findall(r"<h2[^>]*>(.*?)</h2>", html,
-                               flags=re.DOTALL | re.IGNORECASE)]
+    h2s = [_strip_tags(h).strip() for h in _blocks(html, _H2_OPEN, _H2_CLOSE)]
     maker_h2s = [h for h in h2s
                  if re.match(r"^.+\s(Maker|Generator|Creator|Tool|Calculator)$",
                              h)]

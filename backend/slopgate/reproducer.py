@@ -4,12 +4,17 @@ Fresh code written during the 1-7 Dec 2026 Zyrelyx sprint.
 
 Sandbox mechanism (exact, honest):
 - Preferred: bubblewrap (``bwrap``) when available. The PoC runs as
-  ``bwrap --unshare-user --unshare-net --ro-bind / / --dev /dev
-  --proc /proc --tmpfs /etc --bind <tmpdir> <tmpdir> --chdir <tmpdir>
-  <interpreter> <poc>``. That means: its own user + network namespaces
-  (no network at all — socket calls fail), the whole filesystem mounted
-  read-only, and only the fresh temp dir (containing the PoC and a copy
-  of the repo under test) writable. Verified by test:
+  ``bwrap --unshare-all --ro-bind-try /usr /usr (also /lib, /lib64, /bin,
+  /sbin and the interpreter's own prefix) --tmpfs /tmp --dev /dev
+  --proc /proc --bind <tmpdir> <tmpdir> --chdir <tmpdir> <interpreter>
+  <poc>``. That means: fresh user, network, pid, ipc, uts and cgroup
+  namespaces (no network at all — socket calls fail), only the
+  interpreter and library paths visible (read-only; the rest of the host
+  filesystem, /etc and /home included, does not exist inside), and only
+  the fresh temp dir (containing the PoC and a copy of the repo under
+  test) writable. On a public host (SLOPGATE_PUBLIC=1) bwrap is only
+  used when SLOPGATE_ALLOW_BWRAP_PUBLIC=1 is set; otherwise the PoC is
+  refused (containers often run bwrap with weaker isolation). Verified by test:
   ``backend/tests/test_reproducer.py::test_bwrap_blocks_network_and_escape``.
 - Fallback (bwrap absent): plain ``subprocess.run`` with a 20s timeout,
   a stripped environment, and a temp-dir cwd. This does NOT block
@@ -19,8 +24,8 @@ Sandbox mechanism (exact, honest):
   both modes.
 
 Honest limits: the bwrap sandbox is process/namespace-level, not a
-full VM. World-readable system files are visible read-only inside it
-(``/etc`` is hidden with a tmpfs; the rest of ``/`` is read-only).
+full VM. The system library trees (/usr, /lib, ...) are visible
+read-only inside it.
 Resource limits are the subprocess timeout plus the OS; a fork bomb
 would be killed by the timeout, not prevented. Anything needing
 network returns CANNOT REPRODUCE, never a faked verdict.
@@ -245,16 +250,46 @@ def _interpreter(language: str) -> str | None:
     return None
 
 
+# System trees every interpreter needs. Nothing else of the host is mounted.
+_BWRAP_SYSTEM_RO = ("/usr", "/lib", "/lib32", "/lib64", "/bin", "/sbin")
+_NEVER_BIND = {"/", "/etc", "/proc", "/dev", "/tmp", "/home", "/root", "/var", "/run", "/sys", "/mnt", "/srv"}
+
+
+def _interpreter_prefixes(interpreter: str) -> list[str]:
+    """Directories holding the interpreter and its standard library (venvs, /opt installs).
+
+    Only paths outside the system trees are returned, and never a broad root such as / or /home."""
+    cands = {Path(interpreter).parent.parent}
+    if Path(interpreter).name.startswith("python"):
+        cands |= {Path(sys.prefix), Path(sys.base_prefix)}
+    out = []
+    for c in sorted(cands):
+        c = Path(os.path.realpath(c))
+        text = c.as_posix()
+        # Under a broad top-level dir (/home, /var, ...) only a deeper path (a venv) is bound.
+        shallow = len(c.parts) < (4 if len(c.parts) > 1 and "/" + c.parts[1] in _NEVER_BIND else 3)
+        if (text in _NEVER_BIND or shallow
+                or any(text == r or text.startswith(r + "/") for r in _BWRAP_SYSTEM_RO)):
+            continue
+        if c.is_dir():
+            out.append(text)
+    return out
+
+
 def _bwrap_command(tmp: Path, cmd: list[str]) -> list[str]:
-    """Wrap a command in the bubblewrap sandbox. tmp is the only writable dir."""
-    return [
-        "bwrap",
-        "--unshare-user", "--unshare-net", "--unshare-pid", "--unshare-ipc",
-        "--die-with-parent",
-        "--ro-bind", "/", "/",
+    """Wrap a command in the bubblewrap sandbox. tmp is the only writable dir.
+
+    Only the interpreter/library trees are mounted (read-only); the rest of the host filesystem,
+    /etc and home directories are absent. No `--ro-bind / /`."""
+    argv = ["bwrap", "--unshare-all", "--die-with-parent", "--new-session"]
+    for path in _BWRAP_SYSTEM_RO:
+        argv += ["--ro-bind-try", path, path]
+    for path in _interpreter_prefixes(cmd[0]):
+        argv += ["--ro-bind-try", path, path]
+    return argv + [
+        "--tmpfs", "/tmp",
         "--dev", "/dev",
         "--proc", "/proc",
-        "--tmpfs", "/etc",
         "--bind", str(tmp), str(tmp),
         "--chdir", str(tmp),
     ] + cmd
@@ -325,8 +360,8 @@ class ReproducerAgent:
             mode = self.sandbox_mode
             if mode == "refuse":
                 result.error = ("PoC not executed: this is a public host and "
-                                "no isolating sandbox (bwrap or Vercel "
-                                "Sandbox) is configured")
+                                "no isolating sandbox (Vercel Sandbox, or bwrap "
+                                "with SLOPGATE_ALLOW_BWRAP_PUBLIC=1) is configured")
                 result.elapsed_seconds = time.monotonic() - started
                 return result
             if mode == "vercel":
@@ -356,9 +391,10 @@ class ReproducerAgent:
                     "user namespace (--unshare-user)",
                     "network namespace (--unshare-net): no network",
                     "pid + ipc namespaces: broker processes invisible",
-                    "root filesystem read-only (--ro-bind / /)",
+                    "all namespaces unshared (--unshare-all)",
+                    "only interpreter/library trees visible, read-only (/usr, /lib, /bin, ...)",
                     "only the temp dir is writable (--bind <tmp> <tmp>)",
-                    "/etc hidden (tmpfs)",
+                    "no /etc, no home directories, fresh /tmp (tmpfs)",
                 ]
                 full_cmd = _bwrap_command(tmp, cmd)
             else:
@@ -403,11 +439,16 @@ class ReproducerAgent:
 
         SLOPGATE_SANDBOX picks explicitly; the default prefers bwrap. On a
         public host (SLOPGATE_PUBLIC=1) the unisolated subprocess fallback
-        is never used: the PoC is refused instead."""
+        is never used, and bwrap needs SLOPGATE_ALLOW_BWRAP_PUBLIC=1: the PoC
+        is refused instead."""
         wanted = env("SANDBOX", "auto")
         if wanted == "vercel":
             return "vercel"
         if wanted in ("auto", "bwrap") and self.bwrap_available:
+            # A public host runs untrusted PoCs: bwrap alone is only accepted when the operator
+            # states the container is hardened (SLOPGATE_ALLOW_BWRAP_PUBLIC=1).
+            if public_mode() and env("ALLOW_BWRAP_PUBLIC") != "1":
+                return "refuse"
             return "bwrap"
         return "refuse" if public_mode() else "subprocess"
 

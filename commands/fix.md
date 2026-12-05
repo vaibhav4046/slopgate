@@ -1,6 +1,6 @@
 ---
-description: De-slop a project a Claude Code session already worked on. Audits the session's claims, finds fake/stub code, asks about a backup, fixes in a clone, verifies, then applies on your yes. Usage: /slopgate:fix [project folder] [--session <id>]
-argument-hint: [project folder] [--session <id>]
+description: "De-slop a project a Claude Code session already worked on. Audits the session's claims, finds fake/stub code, asks about a backup, fixes in a clone, verifies, then applies on your yes. Usage: /slopgate:fix [project folder] [--session <id>]"
+argument-hint: "[project folder] [--session <id>]"
 ---
 
 Run the SlopGate fix workflow on: $ARGUMENTS

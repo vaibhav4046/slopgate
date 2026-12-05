@@ -475,6 +475,18 @@ def parse_report(text: str, repo_path: str | Path | None = None
     return parsed
 
 
+_LLM_FILE_OK = re.compile(r"[A-Za-z0-9_][A-Za-z0-9_.\-/$]*")
+_LLM_SYMBOL_OK = re.compile(r"[A-Za-z_$][A-Za-z0-9_$]*")
+
+
+def _llm_file_ok(value: str) -> bool:
+    return len(value) <= 200 and ".." not in value and _LLM_FILE_OK.fullmatch(value) is not None
+
+
+def _llm_symbol_ok(value: str) -> bool:
+    return len(value) <= 200 and _LLM_SYMBOL_OK.fullmatch(value) is not None
+
+
 def _llm_fill(parsed: ParsedReport) -> None:
     """Optional LLM pass: only fills fields the regex pass missed.
 
@@ -507,10 +519,14 @@ def _llm_fill(parsed: ParsedReport) -> None:
             data = json.loads(resp.read())
         content = data["choices"][0]["message"]["content"]
         extra = json.loads(content[content.find("{"):content.rfind("}") + 1])
-        if not parsed.files and extra.get("files"):
-            parsed.files = [str(f) for f in extra["files"]][:20]
-        if not parsed.functions and extra.get("functions"):
-            parsed.functions = [str(f) for f in extra["functions"]][:20]
+        # LLM output is untrusted: it becomes evidence claims that reach the filesystem and rg,
+        # so only values shaped like what the regex parser itself would extract are kept.
+        files = [f for f in map(str, extra.get("files") or []) if _llm_file_ok(f)][:20]
+        functions = [f for f in map(str, extra.get("functions") or []) if _llm_symbol_ok(f)][:20]
+        if not parsed.files and files:
+            parsed.files = files
+        if not parsed.functions and functions:
+            parsed.functions = functions
         if not parsed.severity and extra.get("severity"):
             parsed.severity = str(extra["severity"]).lower()
     except Exception:

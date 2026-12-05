@@ -36,14 +36,45 @@ Claude Desktop and Claude Code.
 
 ## Tools
 
+18 tools, registered with `@server.tool()` in `server.py`.
+
+Report verification (the core pipeline):
+
 | Tool | What it does |
 |---|---|
-| `audit_report` | Full pipeline on a report + repo URL + commit; returns verdict, evidence summary, receipt. |
-| `verify_claims` | Deterministic evidence check only (file/function/commit existence), no LLM. |
-| `reproduce_poc` | Run a PoC in the sandbox (20s timeout, no network); returns exit code / stdout / crash. |
-| `propose_fix` | Minimal patch + regression test draft for a reproduced bug. |
-| `list_verdicts` | Past verdicts with receipts from the local ledger. |
-| `diagnose_slop` | Slop Diagnosis for a URL or raw HTML: markers found, evidence, why slop, fix at root, plus the quality summary (examples analysed / patterns distilled / verification floor) and per-finding recurrence counts. |
+| `audit_report(report_text, repo_url, commit, repo_path)` | Full pipeline on a report + repo URL + commit; returns verdict, evidence summary, receipt. |
+| `verify_claims(repo_url, claims, commit)` | Deterministic evidence check only (file/function/commit existence), no LLM. |
+| `reproduce_poc(repo_url, poc_code, commit, language)` | Run a PoC in the sandbox (20s timeout, no network); returns exit code / stdout / crash. |
+| `propose_fix(repo_url, bug_summary, commit, poc_code, ...)` | Minimal patch + regression test draft for a reproduced bug. |
+| `list_verdicts(limit, verdict, verdict_id)` | Past verdicts with receipts from the local ledger. |
+
+Slop diagnosis:
+
+| Tool | What it does |
+|---|---|
+| `diagnose_slop(url, html)` | Slop Diagnosis for a URL or raw HTML: markers found, evidence, why slop, fix at root, plus the quality summary (examples analysed / patterns distilled / verification floor) and per-finding recurrence counts. |
+| `remediate_slop(url, html)` | Removes what can be removed safely from a slop page and reports what still needs a human. |
+
+Claim-vs-reality audit and ship gate (drive a real browser):
+
+| Tool | What it does |
+|---|---|
+| `audit_site(urls, repo, read_only, screenshots_dir)` | Does the product do what its pages say? Reloads, sends, clicks, scrolls; `read_only` never types or clicks. |
+| `gate_page(url, html, facts_path, screenshots_dir)` | PASS/FAIL for a running page at 1440/768/390 px: dead links, errors, broken images, placeholder copy, sideways scroll. |
+| `gate_flow(url, steps_json, screenshots_dir, continue_on_fail)` | Runs a scripted user flow (login, checkout) and reports PASS/FAIL per step. |
+| `gate_repo(path, facts_path)` | README claims vs code for a project folder, plus judge prep. |
+| `design_brief(audience, job, one_number, ...)` | Turns real facts into three divergent design directions before any UI is written. |
+| `list_rules(source, category, html, k)` | Lists the combined rule catalogue (253 rules from 10 credited libraries); with `html`, picks the rules a page can break. |
+
+Claude Code session workflow:
+
+| Tool | What it does |
+|---|---|
+| `session_audit(transcript_path, project_path, session_id)` | Checks what a session said it did against its transcript and folder (advisory, after the fact). |
+| `code_scan(path, max_findings)` | Fake, placeholder and stub code with file:line. |
+| `backup_clone(path)` | Step 1 of a safe fix: a byte-exact backup plus a working clone. |
+| `verify_changes(session_dir, test_command)` | Step 3: findings fixed / introduced / remaining, and tests run on both sides. |
+| `apply_clone(session_dir, mode, force, allow_delete, test_command)` | Step 4: plan, apply (after re-checks) or restore. |
 
 Also: resource `slopgate://verdicts` (the verdict ledger) and prompt
 `audit_report_prompt` (audit-report template).
@@ -65,9 +96,11 @@ A `.dockerignore` at the repo root keeps the build context small.
 ## Tests
 
 ```bash
-python test_stdio.py   # initialize, tools/list (18 tools), tool calls, resources, prompts
+python test_stdio.py   # smoke test: initialize, tools/list, a few tool calls, resources, prompts (prints responses; asserts no tool count)
 python test_sse.py     # SSE transport: GET /sse answers with the endpoint event
 ```
+
+`test_stdio.py` was last recorded on 2 Dec 2026, when the server had seven tools; it has not been re-recorded for the 18-tool server (see `../docs/EVIDENCE.md` §5).
 
 ## Notes
 

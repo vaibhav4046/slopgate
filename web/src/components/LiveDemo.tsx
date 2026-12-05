@@ -23,11 +23,11 @@ import type { Report } from "@/lib/types";
 import { EvidenceChecklist, VerdictStamp } from "./verdict";
 
 const AGENTS = [
-  { key: "parser", name: "Parser", icon: FileCode, note: "Extracts claims, files, functions, PoC code", llm: true },
-  { key: "evidence", name: "Evidence", icon: MagnifyingGlass, note: "Clones repo at pinned commit · ripgrep + AST — deterministic, no LLM", llm: false },
+  { key: "parser", name: "Parser", icon: FileCode, note: "Extracts claims, files, functions, PoC code by regex (optional LLM gap-fill is off on hosted)", llm: false },
+  { key: "evidence", name: "Evidence", icon: MagnifyingGlass, note: "Fetches repo at pinned commit · ripgrep + AST — deterministic, no LLM", llm: false },
   { key: "reproducer", name: "Reproducer", icon: Flask, note: "Runs the PoC in a sandbox · 20s timeout · no network", llm: false },
   { key: "dedup", name: "Dedup", icon: GitBranch, note: "TF-IDF similarity over past reports (pgvector when Postgres is set)", llm: false },
-  { key: "fixer", name: "Fixer", icon: Wrench, note: "Minimal patch + regression test — only if reproduced", llm: true },
+  { key: "fixer", name: "Fixer", icon: Wrench, note: "Minimal guard patch + regression test, fixed rules — only if reproduced", llm: false },
   { key: "judge", name: "Judge + Receipt", icon: Scales, note: "Decision table over evidence → verdict · Ed25519-signed receipt", llm: false },
 ] as const;
 
@@ -264,7 +264,7 @@ export default function LiveDemo() {
           The seeded repos live in this project&rsquo;s repo under demo-repos/ and
           are checked against a local checkout, not cloned. The
           hallucinated preset cites a function that does not exist. Watch the Evidence
-          Agent kill it in seconds — no model decides the verdict, the checks do.
+          stage kill it in seconds — no model decides the verdict, the checks do.
         </p>
       </div>
 
@@ -272,7 +272,7 @@ export default function LiveDemo() {
       <div className="rounded-2xl border border-line bg-ink p-5 text-paper sm:p-6">
         <div className="flex items-center justify-between">
           <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-paper/50">
-            Pipeline · six agents, one deterministic core
+            Pipeline · six checking stages, no model sets the verdict
           </p>
           <span className="font-mono text-[11px] text-paper/50">
             {source === "live" ? "● live backend" : "○ scripted walkthrough"}
@@ -416,7 +416,7 @@ export default function LiveDemo() {
                 <p className="text-[14px] leading-relaxed">
                   {stage === "running"
                     ? "The pipeline is running. The verdict is computed from the evidence checklist — no language model sets it."
-                    : "Pick a preset and run the gate. The hallucinated report dies at the Evidence Agent: the function it cites does not exist."}
+                    : "Pick a preset and run the gate. The hallucinated report dies at the Evidence stage: the function it cites does not exist."}
                 </p>
               </motion.div>
             )}

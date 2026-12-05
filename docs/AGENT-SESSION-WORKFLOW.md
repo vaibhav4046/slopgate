@@ -25,7 +25,7 @@ For people who run Claude Code sessions and do not care about the hosted dashboa
 
 ## Measured on a real session (this project's own build)
 
-`scripts/session_audit_report.py` on the 35 MB transcript of the session that built SlopGate itself
+`scripts/session_audit_report.py` on the 167 MB transcript of the session that built SlopGate itself
 (35,486 events, 1,726 tool calls), result in `docs/SESSION-AUDIT-BUILD.json`:
 
 - 74 claims found: 61 SUPPORTED, 5 STALE, 8 UNSUPPORTED, 0 CONTRADICTED

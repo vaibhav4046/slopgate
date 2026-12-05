@@ -216,8 +216,8 @@ def test_file_missing(sample_repo):
 def test_file_basename_fragment_found(sample_repo):
     repo, _ = sample_repo
     rep = AGENT.check(str(repo), None, _claims(("file", "calc.py")))
-    # bare basename is found via the mention scan
-    assert rep.items[0].status in (ClaimStatus.EXISTS, ClaimStatus.MISSING)
+    # a bare basename is found by file name anywhere in the tree
+    assert rep.items[0].status == ClaimStatus.EXISTS
 
 
 def test_file_readme_exists(sample_repo):
@@ -379,3 +379,18 @@ def test_py_buggy_fake_function_missing():
                           / "demo-repos" / "py-buggy"), None,
                       _claims(("function", "verify_token_v2")))
     assert rep.items[0].status == ClaimStatus.MISSING
+
+
+def test_cited_path_with_extra_prefix_is_unknown_not_missing(tmp_path):
+    (tmp_path / "pkg").mkdir()
+    (tmp_path / "pkg" / "mod.py").write_text("def real_fn():\n    return 1\n")
+    item = AGENT._check_one(tmp_path, {}, Claim(kind="file", value="src/pkg/mod.py"))
+    assert item.status == ClaimStatus.UNKNOWN
+    assert "pkg/mod.py" in item.detail
+
+
+def test_cited_file_with_no_namesake_is_still_missing(tmp_path):
+    (tmp_path / "pkg").mkdir()
+    (tmp_path / "pkg" / "mod.py").write_text("x = 1\n")
+    item = AGENT._check_one(tmp_path, {}, Claim(kind="file", value="src/other/ghost.py"))
+    assert item.status == ClaimStatus.MISSING

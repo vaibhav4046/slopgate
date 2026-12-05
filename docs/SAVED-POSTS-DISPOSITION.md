@@ -90,7 +90,7 @@ NOT VERIFIED 2 · GATED 9. Plus 2 named-list extras, both REFERENCE.
 | 50 | nocodb | NOT USED | Corpus/eval data live as JSON files in the repo, not in nocodb. |
 | 51 | Unsloth | NOT USED | No fine-tuning. No slop classifier was trained; markers are distilled rules with K≥2 mined examples. |
 | 52 | React Bits | USED | Pattern implemented, not installed: split-text hero entrance and the animated-counters pattern (`web/DESIGN-SYSTEM.md`, "Also mined" table). No package installed. |
-| 53 | nanochat | NOT USED | Training-side reference only. Cited in `docs/judge-personas.md` as the Karpathy minimalism reference for the judge persona, not as code. |
+| 53 | nanochat | NOT USED | Training-side reference only. Cited as the minimalism reference for a self-review persona, not as code. |
 | 54 | LLMs-from-scratch | NOT USED | Learning reference only. |
 | 55 | project-based-learning | NOT USED | Learning resource only. |
 | 56 | free-programming-books | NOT USED | Learning resource only. |

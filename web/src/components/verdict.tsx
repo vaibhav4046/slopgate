@@ -10,7 +10,7 @@ export const VERDICT_META: Record<
     color: "text-verdict-confirmed",
     bg: "bg-verdict-confirmed/10",
     border: "border-verdict-confirmed",
-    blurb: "Real bug. Reproduced against the pinned commit, fix drafted.",
+    blurb: "The proof of concept crashed the cited code in the sandbox. Not a verdict on exploitability.",
   },
   UNCONFIRMED: {
     label: "Unconfirmed",

@@ -19,9 +19,10 @@ The MCP server must be connected first — see
 `docs/mcp-client-setup.md` §3 (Claude Code) or §4 (Codex). The tools
 this skill uses are `audit_report`, `verify_claims`, `reproduce_poc`,
 `propose_fix`, `list_verdicts`, `diagnose_slop`, `remediate_slop`. The
-server has 13 in all; the other six (`gate_page`, `gate_flow`,
+server has 18 in all; the gate tools (`gate_page`, `gate_flow`,
 `gate_repo`, `audit_site`, `design_brief`, `list_rules`) belong to the
-`slopgate-gate` skill.
+`slopgate-gate` skill, and the five session tools (`session_audit`, `code_scan`,
+`backup_clone`, `verify_changes`, `apply_clone`) to the `slopgate-fix` skill.
 
 ## The loop
 

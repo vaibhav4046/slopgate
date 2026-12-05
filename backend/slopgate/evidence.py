@@ -125,6 +125,21 @@ def acquire_repo(repo_url: str, commit: str | None) -> tuple[Path, str | None]:
         return dest, error
 
 
+def _clone_config(public: bool | None = None) -> list[str]:
+    """`git -c ...` hardening for `git clone` of a submitted URL.
+
+    guard.check_repo_url resolves the host once; git resolves it again, and git follows HTTP
+    redirects by default, so a public repo URL could bounce the clone to an internal address.
+    Public mode therefore allows https only and never follows a redirect. The file protocol is
+    always off: local checkouts never reach git clone (acquire_repo uses them in place)."""
+    from .config import public_mode
+    cfg = {"protocol.file.allow": "never", "protocol.ext.allow": "never"}
+    if public_mode() if public is None else public:
+        cfg.update({"http.followRedirects": "false", "protocol.allow": "never",
+                    "protocol.https.allow": "always"})
+    return [a for k, v in cfg.items() for a in ("-c", f"{k}={v}")]
+
+
 def _fetch_remote(repo_url: str, commit: str | None) -> tuple[Path, str | None]:
     key = _cache_key(repo_url, commit)
     _CACHE_ROOT.mkdir(parents=True, exist_ok=True)
@@ -135,7 +150,7 @@ def _fetch_remote(repo_url: str, commit: str | None) -> tuple[Path, str | None]:
         # Serverless hosts (e.g. a Vercel Function) ship no git binary.
         return dest, _download_github_tarball(repo_url, commit, dest)
     try:
-        proc = _run(["git", "clone", "--quiet", repo_url, str(dest)], timeout=120)
+        proc = _run(["git", *_clone_config(), "clone", "--quiet", "--", repo_url, str(dest)], timeout=120)
     except (subprocess.SubprocessError, OSError) as exc:
         return dest, f"git clone failed: {exc}"
     if proc.returncode != 0 or not (dest / ".git").exists():
@@ -391,13 +406,45 @@ def list_repo_files(root: Path) -> list[str]:
     return out
 
 
+def _same_tail_file(root: Path, cited: str) -> str | None:
+    """A repo file whose path ends with the cited path's file name (shortest tail first), else None.
+
+    Reports often cite `src/pkg/mod.py` where the pinned commit has `pkg/mod.py`. That is a path mismatch,
+    not an invented file, so it must not be a kill."""
+    parts = [p for p in cited.replace("\\", "/").split("/") if p and p != "."]
+    if not parts:
+        return None
+    skip = {".git", "node_modules"}
+    best = None
+    for dirpath, dirnames, filenames in os.walk(root):
+        dirnames[:] = [d for d in dirnames if d not in skip]
+        if parts[-1] in filenames:
+            rel = (Path(dirpath) / parts[-1]).relative_to(root).as_posix()
+            if best is None or len(rel) < len(best):
+                best = rel
+    return best
+
+
+def _stays_inside(root: Path, cited: str) -> bool:
+    """False for a cited path that is absolute, has a drive/UNC prefix, a '..' segment, a NUL,
+    or resolves (symlinks included) outside the checkout."""
+    norm = cited.replace("\\", "/")
+    if (not norm or "\0" in norm or norm.startswith("/") or re.match(r"^[A-Za-z]:", norm)
+            or ".." in norm.split("/")):
+        return False
+    try:
+        return (root / norm).resolve().is_relative_to(root.resolve())
+    except (OSError, ValueError):
+        return False
+
+
 def _rg_search(root: Path, pattern: str) -> list[tuple[Path, int]]:
     """ripgrep literal search; falls back to a pure-Python scan."""
     if shutil.which("rg"):
         proc = _run(
             # --null ends the path with NUL: a ':' split breaks on Windows drive letters (C:\...)
             ["rg", "--no-heading", "--line-number", "--fixed-strings", "--null",
-             "--glob", "!node_modules", "--glob", "!.git", pattern, str(root)],
+             "--glob", "!node_modules", "--glob", "!.git", "--", pattern, str(root)],
             timeout=30,
         )
         hits: list[tuple[Path, int]] = []
@@ -476,6 +523,10 @@ class EvidenceAgent:
 
     def _check_one(self, checkout: Path, index: dict, claim: Claim) -> EvidenceItem:
         if claim.kind == "file":
+            if not _stays_inside(checkout, claim.value):
+                # The public reports endpoint would otherwise say whether any server file exists.
+                return EvidenceItem("file", claim.value, ClaimStatus.UNKNOWN,
+                                    "path outside the repo is not checked", claim.value)
             target = checkout / claim.value
             if target.is_file():
                 return EvidenceItem("file", claim.value, ClaimStatus.EXISTS,
@@ -486,6 +537,14 @@ class EvidenceAgent:
                 return EvidenceItem("file", claim.value, ClaimStatus.EXISTS,
                                     f"path fragment found in {hits[0][0].relative_to(checkout).as_posix()}",
                                     claim.value, hits[0][1])
+            near = _same_tail_file(checkout, claim.value)
+            if near and "/" not in claim.value:
+                return EvidenceItem("file", claim.value, ClaimStatus.EXISTS,
+                                    f"file name found at {near}", claim.value)
+            if near:
+                return EvidenceItem("file", claim.value, ClaimStatus.UNKNOWN,
+                                    f"cited path not found, but {near} has the same file name "
+                                    "(layout or version differs): not treated as invented", claim.value)
             return EvidenceItem("file", claim.value, ClaimStatus.MISSING,
                                 "file not found in checkout", claim.value)
 

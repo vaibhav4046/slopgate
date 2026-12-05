@@ -277,10 +277,17 @@ def _name(p: _Page, source_url: str | None) -> str:
     return label.capitalize() if label else "Untitled product"
 
 
+_MAX_BLOCKS = 3000
+
+
 def extract(html: str, source_url: str | None = None) -> dict:
     p = _Page()
     p.feed(html)
     p.close()
+    # A real page has a few hundred text blocks; a tag-dense 300 KB input would
+    # otherwise run the clause cleaner tens of thousands of times (CPU DoS).
+    p.blocks = p.blocks[:_MAX_BLOCKS]
+    p.links = p.links[:_MAX_BLOCKS]
     banned = _banned()
     name = _name(p, source_url)
     removed: list[dict] = []

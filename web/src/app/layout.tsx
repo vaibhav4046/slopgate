@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://slopgate-ten.vercel.app"),
   title: "SlopGate — Does it do what it says?",
   description:
-    "SlopGate is an autonomous verifier that proves or kills AI-generated vulnerability and bug reports against the actual code — before a human wastes 30 minutes on a fake. MCP first, SaaS second.",
+    "SlopGate checks each AI-written bug report against the real code and tells you whether its proof of concept actually crashes it, before a human wastes time on a fake. MCP first, SaaS second.",
   openGraph: {
     title: "SlopGate — the checker",
     description:

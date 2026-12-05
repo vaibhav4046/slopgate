@@ -229,3 +229,37 @@ def test_no_llm_needed_for_verdict(tmp_path, monkeypatch):
                      _evidence(existing=("divide",)), _repro(True), [])
     assert v.label == VerdictLabel.CONFIRMED
     assert v.confidence_breakdown["explanation"]
+
+
+# --- wrong path alone must not kill (false kill is worse than a missed one) --
+
+def _path_evidence(file_status, fn_status):
+    return EvidenceReport(repo_url="r", commit="c", items=[
+        EvidenceItem("file", "src/pkg/mod.py", file_status, "x"),
+        EvidenceItem("function", "real_fn", fn_status, "x")])
+
+
+def test_wrong_path_with_existing_function_is_not_killed():
+    ev = _path_evidence(ClaimStatus.MISSING, ClaimStatus.EXISTS)
+    assert decide_label(ev, None, []) == VerdictLabel.UNCONFIRMED
+
+
+def test_wrong_path_with_existing_function_cannot_be_confirmed_by_poc():
+    ev = _path_evidence(ClaimStatus.MISSING, ClaimStatus.EXISTS)
+    assert decide_label(ev, _repro(True), []) == VerdictLabel.UNCONFIRMED
+
+
+def test_real_file_but_invented_function_is_still_killed():
+    ev = _path_evidence(ClaimStatus.EXISTS, ClaimStatus.MISSING)
+    assert decide_label(ev, None, []) == VerdictLabel.HALLUCINATED
+
+
+def test_missing_file_and_missing_function_is_killed():
+    ev = _path_evidence(ClaimStatus.MISSING, ClaimStatus.MISSING)
+    assert decide_label(ev, None, []) == VerdictLabel.HALLUCINATED
+
+
+def test_lone_missing_file_is_killed():
+    ev = EvidenceReport(repo_url="r", commit="c", items=[
+        EvidenceItem("file", "no/such.py", ClaimStatus.MISSING, "x")])
+    assert decide_label(ev, None, []) == VerdictLabel.HALLUCINATED

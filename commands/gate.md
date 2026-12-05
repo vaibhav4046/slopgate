@@ -1,6 +1,6 @@
 ---
-description: Ship gate for a page or project folder: broken links, script errors, sideways scroll, missing basics, unbacked numbers, template fingerprints. Usage: /slopgate:gate <url|folder>
-argument-hint: <url|folder>
+description: "Ship gate for a page or project folder: broken links, script errors, sideways scroll, missing basics, unbacked numbers, template fingerprints. Usage: /slopgate:gate <url|folder>"
+argument-hint: "<url|folder>"
 ---
 
 Run the SlopGate ship gate on: $ARGUMENTS

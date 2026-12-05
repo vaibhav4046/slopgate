@@ -1,6 +1,6 @@
 ---
-description: Verify an AI-written bug report against the real code. Verdict comes from a fixed decision table, never from a model. Usage: /slopgate:verify <report file or text> [--repo <url or folder>] [--commit <sha>]
-argument-hint: <report> [--repo <url|folder>] [--commit <sha>]
+description: "Verify an AI-written bug report against the real code. Verdict comes from a fixed decision table, never from a model. Usage: /slopgate:verify <report file or text> [--repo <url or folder>] [--commit <sha>]"
+argument-hint: "<report> [--repo <url|folder>] [--commit <sha>]"
 ---
 
 Verify this bug report with SlopGate: $ARGUMENTS

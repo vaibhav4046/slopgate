@@ -48,6 +48,30 @@ def check_repo_url(repo_url: str) -> None:
     check_public_host(urlparse(repo_url).hostname or "")
 
 
+_NAT64_WELL_KNOWN = ipaddress.ip_network("64:ff9b::/96")
+_NAT64_LOCAL_USE = ipaddress.ip_network("64:ff9b:1::/48")
+_SIX_TO_FOUR = ipaddress.ip_network("2002::/16")
+
+
+def _is_public_addr(addr) -> bool:
+    """is_global, plus the IPv4 address embedded in IPv6 forms that carry one.
+
+    `64:ff9b::7f00:1` is is_global on some Python builds although a NAT64 gateway turns it into
+    127.0.0.1, so the embedded IPv4 is checked too (IPv4-mapped and 6to4 as well). The local-use
+    NAT64 prefix 64:ff9b:1::/48 embeds the IPv4 at a prefix-dependent offset: refused outright."""
+    if addr.version == 4:
+        return addr.is_global
+    if addr in _NAT64_LOCAL_USE:
+        return False
+    if addr.ipv4_mapped is not None:
+        return _is_public_addr(addr.ipv4_mapped)
+    if addr in _NAT64_WELL_KNOWN:
+        return _is_public_addr(ipaddress.IPv4Address(int(addr) & 0xFFFFFFFF))
+    if addr in _SIX_TO_FOUR:
+        return _is_public_addr(ipaddress.IPv4Address((int(addr) >> 80) & 0xFFFFFFFF))
+    return addr.is_global
+
+
 def check_public_host(host: str) -> str:
     """Refuse a host with any non-public address; return one checked address."""
     try:
@@ -56,7 +80,7 @@ def check_public_host(host: str) -> str:
         raise GuardError(f"cannot resolve host {host!r}") from exc
     for info in infos:
         addr = ipaddress.ip_address(info[4][0].split("%")[0])
-        if not addr.is_global:
+        if not _is_public_addr(addr):
             raise GuardError(f"host {host!r} resolves to a non-public "
                              f"address; refused")
     if not infos:

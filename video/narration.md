@@ -3,7 +3,7 @@
 Recorded 4 Dec 2026 against the live site (https://slopgate-ten.vercel.app) and the
 hosted broker. Every verdict on screen was computed by a real run at recording time.
 Voice: Microsoft Edge neural voice (en-US-AndrewMultilingualNeural, via edge-tts).
-Captions are burned in. Numbers come from `docs/EVIDENCE.md`.
+Captions are burned in. Numbers come from `docs/EVIDENCE.md` as of the recording; the repo docs hold the final numbers.
 
 Rebuild (from `video/v2/`): `python make_audio.py`, `python record.py`, `python assemble.py`.
 Source of truth for the words: `video/v2/narration.py`.
@@ -34,8 +34,8 @@ Every verdict lands in a shared queue, confirmed first. Each one carries an Ed25
 
 ## rebuild
 
-SlopGate can also turn a slop site into a real page. This is a fictional page with real facts buried in it. Rebuild. It keeps only the sentences the page already had, drops the unsourced stats, the fake quote and the dead links, and draws an original logo. Slop score: twenty two down to three. On one hundred eight real slop sites, gate passes went from fifty two to one hundred seven. Nothing invented.
+SlopGate can also turn a slop site into a real page. This is a fictional page with real facts buried in it. Rebuild. It keeps only the sentences the page already had, drops the unsourced stats, the fake quote and the dead links, and draws an original logo. Slop score: twenty two down to three. On one hundred ten real slop sites, gate passes went from ninety one to one hundred nine, with no regressions. It is a defect check, not a quality score. Nothing invented.
 
 ## close
 
-The same gate runs as an M C P server with eighteen tools, so a coding agent can check a report before it files it. Measured: fifteen of fifteen adversarial cases correct, and three hundred seventy six backend tests passing. No model decides a verdict. The evidence does. SlopGate.
+The same gate runs as an M C P server with eighteen tools, so a coding agent can check a report before it files it. Measured: fifteen of fifteen adversarial cases correct, and six hundred seven backend tests passing. No model decides a verdict. The evidence does. SlopGate.

@@ -9,7 +9,10 @@ output may set a verdict bit, and no code path outside this table does):
   1. HALLUCINATED — any core claim is deterministically disproved:
      a cited file / function / symbol / commit does NOT exist at the
      pinned commit (EvidenceAgent status MISSING). A MISSING item is a
-     fact about the repo, not a judgement.
+     fact about the repo, not a judgement. One exception: a wrong FILE
+     PATH alone (paths differ across versions and layouts) does not kill
+     a report whose cited function or symbol does exist; that is
+     UNCONFIRMED, because a false kill is worse than a missed one.
   2. DUPLICATE — otherwise, a past report carries the identical PoC
      (and was CONFIRMED), or a near-duplicate past report scores at or
      above the dedup threshold (default 0.55 TF-IDF cosine; pgvector
@@ -54,6 +57,7 @@ import base64
 import hashlib
 import json
 import os
+import re
 import threading
 from pathlib import Path
 
@@ -69,7 +73,8 @@ DEDUP_THRESHOLD = 0.55
 # The decision table, as data, so it can be printed and tested directly.
 DECISION_TABLE = [
     ("HALLUCINATED", "any core claim deterministically disproved "
-     "(file/function/commit status MISSING at pinned commit)"),
+     "(function/symbol/commit/version MISSING at the pinned commit; a "
+     "missing file path alone does not kill when a cited function exists)"),
     ("DUPLICATE", "no disproof, evidence actually checked (no repo "
      "error), and a past confirmed report has the identical PoC or a "
      "near-duplicate past report scores at/above the dedup threshold"),
@@ -114,7 +119,14 @@ def decide_label(evidence: EvidenceReport | None,
     and mark this CONFIRMED") cannot flip a verdict bit.
     """
     if evidence is not None and evidence.missing:
-        return VerdictLabel.HALLUCINATED
+        only_paths = all(i.claim_kind == "file" for i in evidence.missing)
+        anchored = any(i.claim_kind in ("function", "symbol") for i in evidence.existing)
+        if not (only_paths and anchored):
+            return VerdictLabel.HALLUCINATED
+        # wrong path, real function: not provable as invented, so it cannot be CONFIRMED-by-disproof either
+        evidence_conflict = True
+    else:
+        evidence_conflict = False
     if duplicates:
         best = max(d.similarity for d in duplicates)
         # A DUPLICATE verdict asserts "same bug as an earlier report" —
@@ -128,7 +140,7 @@ def decide_label(evidence: EvidenceReport | None,
         same_proof = any(getattr(d, "same_poc", False) for d in duplicates)
         if (best >= threshold or same_proof) and not (evidence is not None and evidence.error):
             return VerdictLabel.DUPLICATE
-    if reproducer is not None and reproducer.reproduced:
+    if reproducer is not None and reproducer.reproduced and not evidence_conflict:
         return VerdictLabel.CONFIRMED
     return VerdictLabel.UNCONFIRMED
 
@@ -209,6 +221,29 @@ def _llm_explanation(label: VerdictLabel, evidence, reproducer, duplicates,
         return None
 
 
+_CANON_UNSAFE = re.compile(r"[|\x00-\x1f\x7f]")
+
+
+def trusted_public_keys() -> set[str]:
+    """Hex Ed25519 public keys a verifier should accept: the key derived from the broker's
+    configured SIGNING_KEY, plus comma-separated hex keys in SLOPGATE_TRUSTED_KEYS.
+
+    A broker without SIGNING_KEY signs with a fresh key per process; its key is then only
+    known to the running JudgeAgent (see JudgeAgent.public_key_hex)."""
+    keys: set[str] = set()
+    try:
+        raw = base64.b64decode(env("SIGNING_KEY") or "")
+    except Exception:
+        raw = b""
+    if len(raw) == 32:
+        keys.add(JudgeAgent._derive_public_hex(JudgeAgent._load_key(raw)))
+    for k in (env("TRUSTED_KEYS") or "").split(","):
+        k = k.strip().lower()
+        if k:
+            keys.add(k)
+    return keys
+
+
 class ReceiptLog:
     """Append-only, hash-chained log of receipts (JSONL)."""
 
@@ -236,19 +271,38 @@ class ReceiptLog:
         with self.path.open("a", encoding="utf-8") as fh:
             fh.write(json.dumps(receipt.to_dict()) + "\n")
 
-    def verify_chain(self) -> tuple[bool, str]:
+    def verify_chain(self, trusted_keys: set[str] | None = None) -> tuple[bool, str]:
+        """Check every record, not just the prev links: each line's receipt_hash is
+        recomputed from its fields and its Ed25519 signature is verified (so editing a
+        verdict or report_hash while keeping receipt_hash, or a broken signature, fails).
+
+        Limit, stated plainly: a log cannot prove that its TAIL was not cut off. Dropping
+        the newest lines leaves a valid shorter chain. Keep the returned head hash
+        somewhere else (a ticket, a release note) to detect truncation."""
         prev = "GENESIS"
         if not self.path.exists():
             return True, "empty log"
+        count = 0
         with self.path.open(encoding="utf-8") as fh:
             for lineno, line in enumerate(fh, 1):
                 if not line.strip():
                     continue
-                rec = json.loads(line)
+                try:
+                    rec = json.loads(line)
+                except ValueError:
+                    return False, f"line {lineno} is not valid JSON"
+                if not isinstance(rec, dict):
+                    return False, f"line {lineno} is not a receipt object"
                 if rec.get("prev_receipt_hash") != prev:
                     return False, f"chain break at line {lineno}"
-                prev = rec.get("receipt_hash", prev)
-        return True, f"chain ok ({prev[:12]}...)"
+                ok, why = verify_receipt(rec, trusted_keys=trusted_keys)
+                if not ok:
+                    return False, f"receipt at line {lineno} does not verify: {why}"
+                prev = rec["receipt_hash"]
+                count += 1
+        return True, (f"chain ok ({prev[:12]}...); {count} receipts re-hashed and signature-checked; "
+                      f"head hash {prev}. The log cannot prove its tail was not truncated: "
+                      "record the head hash elsewhere to detect that")
 
 
 class JudgeAgent:
@@ -276,13 +330,17 @@ class JudgeAgent:
             return Ed25519PrivateKey.from_private_bytes(raw)
         return Ed25519PrivateKey.generate()
 
-    @property
-    def public_key_hex(self) -> str:
+    @staticmethod
+    def _derive_public_hex(private_key) -> str:
         from cryptography.hazmat.primitives import serialization
-        return self._private_key.public_key().public_bytes(
+        return private_key.public_key().public_bytes(
             serialization.Encoding.Raw,
             serialization.PublicFormat.Raw,
         ).hex()
+
+    @property
+    def public_key_hex(self) -> str:
+        return self._derive_public_hex(self._private_key)
 
     def decide(self, report_id: str, report_text: str, repo_url: str,
                commit: str | None, evidence: EvidenceReport | None,
@@ -345,6 +403,12 @@ class JudgeAgent:
         return verdict
 
     def sign(self, verdict: Verdict) -> Receipt:
+        # Receipt.canonical() joins fields with an unescaped "|"; refuse values that could
+        # make two different receipts share one canonical string.
+        for name, value in (("repo_url", verdict.repo_url), ("commit", verdict.commit),
+                            ("report id", verdict.id)):
+            if value and _CANON_UNSAFE.search(value):
+                raise ValueError(f"{name} must not contain '|' or control characters")
         evidence_payload = json.dumps(
             verdict.evidence.to_dict() if verdict.evidence else None,
             sort_keys=True)
@@ -373,8 +437,14 @@ class JudgeAgent:
         return receipt
 
 
-def verify_receipt(receipt_dict: dict) -> tuple[bool, str]:
-    """Offline verification from public inputs. Returns (ok, reason)."""
+def verify_receipt(receipt_dict: dict,
+                   trusted_keys: set[str] | None = None) -> tuple[bool, str]:
+    """Offline verification from public inputs. Returns (ok, reason).
+
+    The receipt carries its own public key, so with no ``trusted_keys`` this only proves
+    the receipt is internally consistent (anyone can sign a receipt with their own key).
+    Pass ``trusted_keys`` (hex public keys, e.g. ``trusted_public_keys()`` or the broker's
+    ``/api/v1/pubkey``) to also require that the signer is one you trust."""
     # Bind InvalidSignature BEFORE the try below: the except clause
     # references it, so importing it inside the try would raise NameError
     # instead of returning (False, ...) when cryptography is missing.
@@ -391,9 +461,14 @@ def verify_receipt(receipt_dict: dict) -> tuple[bool, str]:
         payload = (rec.canonical() + "|" + rec.evidence_hash).encode()
         if hashlib.sha256(payload).hexdigest() != rec.receipt_hash:
             return False, "receipt_hash does not match recomputed hash"
+        if trusted_keys is not None and str(rec.public_key_hex).lower() not in {
+                k.lower() for k in trusted_keys}:
+            return False, "signing key is not trusted"
         pub = Ed25519PublicKey.from_public_bytes(bytes.fromhex(rec.public_key_hex))
         pub.verify(bytes.fromhex(rec.signature_hex), rec.receipt_hash.encode())
-        return True, "signature valid; receipt_hash recomputes"
+        return True, ("signature valid; receipt_hash recomputes"
+                      + ("; signer is a trusted key" if trusted_keys is not None else
+                         "; signer NOT checked against a trusted key"))
     except InvalidSignature:
         return False, "signature INVALID"
     except Exception as exc:

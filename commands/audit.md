@@ -1,6 +1,6 @@
 ---
-description: Check a running site against its own promises (reload, send, click, scroll at 375/768/1440 px). Usage: /slopgate:audit <url> [more urls] [--repo <folder>] [--read-only]
-argument-hint: <url> [--repo <folder>] [--read-only]
+description: "Check a running site against its own promises (reload, send, click, scroll at 375/768/1440 px). Usage: /slopgate:audit <url> [more urls] [--repo <folder>] [--read-only]"
+argument-hint: "<url> [--repo <folder>] [--read-only]"
 ---
 
 Run the SlopGate claim-vs-reality audit on: $ARGUMENTS
