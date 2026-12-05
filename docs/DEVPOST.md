@@ -75,7 +75,7 @@ CONTRADICTED).
 - Adversarial suite: **15/15** (12 seeded + 1 injection + 2 real-repo
   curl cases at pinned tag `curl-8_4_0`),
   `backend/tests/adversarial_results.json`.
-- Backend suite in an isolated env with pinned deps: **622 passed,
+- Backend suite in an isolated env with pinned deps: **639 passed,
   8 skipped, 0 failed** (5 Dec 2026; 2 of the skips are network-gated).
 - Verifier benchmark: **13 of 13 on our own test cases**: a regression
   suite, not a measure of accuracy on real reports. Verdict latency

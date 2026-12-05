@@ -42,7 +42,7 @@ def record(name: str, ok: bool, detail: str = "") -> None:
 
 # 1. tool count ------------------------------------------------------------------------------------
 TOOL_FILES = ["README.md", "docs/ARCHITECTURE.md", "docs/DEVPOST.md", "docs/EVIDENCE.md", "mcp-server/README.md",
-              "web/src/app/page.tsx", "web/src/components/McpSetup.tsx"]
+              "web/src/app/about/page.tsx", "web/src/components/McpSetup.tsx"]
 TOOL_RE = re.compile(r"\b(\d+)\s+(?:MCP\s+)?tools\b")
 
 

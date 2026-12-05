@@ -138,3 +138,10 @@ live data arrived in wire shape and nothing normalised it.)
 
 ## MCP server: mcp-server/
 - Python MCP SDK (modelcontextprotocol/python-sdk), stdio transport. Tools: audit_report, verify_claims, reproduce_poc, propose_fix, list_verdicts. Imports the core package above (add backend/ to sys.path). Config snippet + setup docs in docs/mcp-client-setup.md.
+
+## Remote MCP endpoint: POST /mcp (broker)
+- Stateless Streamable HTTP, one JSON-RPC 2.0 request per POST, no sign-in. Code: `backend/slopgate/mcp_http.py`, tests: `backend/tests/test_mcp_http.py` (17).
+- Three tools: `verify_report`, `diagnose_slop`, `rebuild_page`. They call the same guarded code as the REST routes (SSRF guard, size limits, rate limit); results are capped at 24,000 characters.
+- `verify_report` stores the report in the public demo queue, readable by anyone; the tool description and the web dialog say so. Do not send private reports.
+- Tested with the official MCP Python SDK client against the live deployment (initialize, tools/list, tool calls). The Claude and ChatGPT connector screens and the Cursor and VS Code one-click links were not tested inside those apps.
+- The other 15 tools of the local server (`mcp-server/`) stay local-only.

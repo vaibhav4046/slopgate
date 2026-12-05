@@ -158,3 +158,5 @@ bubblewrap or Vercel Sandbox, public mode refuses to run PoCs.
 The MCP server (`mcp-server/`) runs on the user's own machine through
 Claude Code, Claude Desktop or Codex, or through the Claude Code plugin.
 It is not deployed. See `docs/mcp-client-setup.md`.
+
+A three-tool subset is served by the broker as a remote MCP endpoint at `/mcp` (stateless Streamable HTTP, no sign-in). See `docs/API.md`.

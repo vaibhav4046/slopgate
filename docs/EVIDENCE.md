@@ -47,7 +47,7 @@ Two dated findings that shape every corpus claim:
 | Injection case | **1/1** (HALLUCINATED) | same artefact, `inject-py-fake-function` | same command |
 | Real-repo curl cases | **2/2** (`real-curl-hallucinated` → HALLUCINATED, `real-curl-advisory` → UNCONFIRMED, pinned tag `curl-8_4_0`) | same artefact | same command (needs the env flag; without it the two cases are recorded SKIPPED — see the trap below) |
 | **Total** | **15/15** | same artefact | same command |
-| Backend suite | **622 passed, 8 skipped, 0 failed** | isolated env with pinned deps (`requirements.txt` + pytest, pytest-asyncio, playwright), 5 Dec 2026, one run of 388 s, no network flag. The 8 skips: 2 network-gated tests in `test_no_git_snapshot.py` (need `SLOPGATE_RUN_REAL_REPO=1`; they passed in the earlier 366 run and were not re-run in this one), bwrap (4), Redis (1), a test database (1) | from `backend/`: `uv run --with-requirements requirements.txt --with pytest --with pytest-asyncio --with playwright python -m pytest tests -q` |
+| Backend suite | **639 passed, 8 skipped, 0 failed** | isolated env with pinned deps (`requirements.txt` + pytest, pytest-asyncio, playwright), 5 Dec 2026, one run of 364 s (622 before the 17 remote-MCP tests were added), no network flag. The 8 skips: 2 network-gated tests in `test_no_git_snapshot.py` (need `SLOPGATE_RUN_REAL_REPO=1`; they passed in the earlier 366 run and were not re-run in this one), bwrap (4), Redis (1), a test database (1) | from `backend/`: `uv run --with-requirements requirements.txt --with pytest --with pytest-asyncio --with playwright python -m pytest tests -q` |
 | 13 adversarial probes T1–T12 + extra, written during self-review | **13/13 match expectation** | `docs/judge-probes-2026-12-02.json`, 2 Dec 2026 | `backend/.venv/bin/python scripts/judge-probes.py` |
 | Failure taxonomy | F1–F10 | `docs/EVAL.md` + `backend/slopgate/eval_report.py` | — |
 | Language scope | Python + TypeScript reproduction; C/C++ evidence checks only | `docs/EVAL.md`, README | — |
@@ -252,7 +252,7 @@ invented to replace what was removed.
 | 146 examples / 32 patterns | §1 above; `backend/data/slop-patterns*.json` |
 | 47 labeled (31 slop / 16 real) | §1; `backend/data/slop-corpus-labeled.json` |
 | 15/15 eval | §2; `backend/tests/adversarial_results.json` |
-| 622 passed / 8 skipped / 0 failed | §2; isolated-env command in §2 |
+| 639 passed / 8 skipped / 0 failed | §2; isolated-env command in §2 |
 | 13/13 judge probes | §2; `docs/judge-probes-2026-12-02.json` |
 | 13/13 benchmark, 0.287s median | §3; `docs/benchmark-results.json` |
 | 23/23 audit fixture pages | §3; `benchmarks/REPORT.md` §2 |

@@ -41,7 +41,7 @@ Everyone else generates more reports. SlopGate checks the ones that already exis
 
 **CONFIRMED means the proof of concept, run in the sandbox on the pinned repo, raised an exception whose traceback passes through the cited file or function in the repository's own code. A printed "REPRODUCED", a crash inside the PoC itself, or a PoC that writes its own traceback text never confirms. It does not prove the PoC author is honest, and it does not mean the vulnerability is valid or exploitable.**
 
-SlopGate is an MCP server first, SaaS second: connect it to Claude Desktop or Claude Code (`docs/mcp-client-setup.md`).
+SlopGate is an MCP server first, SaaS second: connect it to Claude Desktop or Claude Code (`docs/mcp-client-setup.md`). A hosted remote endpoint with three of the tools (`verify_report`, `diagnose_slop`, `rebuild_page`) is at `https://slopgate-api.vercel.app/mcp`: no sign-in, results from `verify_report` land in the public demo queue, and it was tested with the official MCP SDK client only (see `docs/API.md`).
 
 ## No language model sets a verdict
 
@@ -112,7 +112,7 @@ What SlopGate adds is the combination: a pinned-commit check, causally linked sa
 This repository's commit history starts on 3 Dec 2026, and its code was committed during the 1–7 Dec 2026 hackathon period. SlopGate grew out of an earlier prototype of the same idea, ReviewGate, which was folded into this project; the prototype is not a separate submission. Reused libraries are credited in `docs/CREDITS.md`.
 
 ## Status
-Deployed: site at https://slopgate-ten.vercel.app, broker at https://slopgate-api.vercel.app. Backend suite in an isolated env with pinned deps: **622 passed, 8 skipped, 0 failed** (5 Dec 2026, 388 s; see `docs/EVIDENCE.md` for the breakdown of the skips). Adversarial suite 15/15; verifier benchmark 13/13; behaviour audit 23/23 synthetic fixture pages. Against the hosted broker on 4 Dec 2026: the hallucinated preset returned HALLUCINATED, the real-bug presets (Python and TypeScript) CONFIRMED in Vercel Sandbox, the duplicate preset DUPLICATE and the prompt-injection preset HALLUCINATED; a real GitHub repo with an invented function returned HALLUCINATED; four unsafe inputs (repo_path outside `demo-repos/`, a local repo_url, 169.254.169.254, localhost) were refused with HTTP 400. Demo video and screenshots are in `video/` and `screenshots/`; the numbers shown in the video were measured at recording time, and the repo docs hold the final numbers.
+Deployed: site at https://slopgate-ten.vercel.app, broker at https://slopgate-api.vercel.app. Backend suite in an isolated env with pinned deps: **639 passed, 8 skipped, 0 failed** (5 Dec 2026, 364 s; see `docs/EVIDENCE.md` for the breakdown of the skips). Adversarial suite 15/15; verifier benchmark 13/13; behaviour audit 23/23 synthetic fixture pages. Against the hosted broker on 4 Dec 2026: the hallucinated preset returned HALLUCINATED, the real-bug presets (Python and TypeScript) CONFIRMED in Vercel Sandbox, the duplicate preset DUPLICATE and the prompt-injection preset HALLUCINATED; a real GitHub repo with an invented function returned HALLUCINATED; four unsafe inputs (repo_path outside `demo-repos/`, a local repo_url, 169.254.169.254, localhost) were refused with HTTP 400. Demo video and screenshots are in `video/` and `screenshots/`; the numbers shown in the video were measured at recording time, and the repo docs hold the final numbers.
 
 ## License
 
