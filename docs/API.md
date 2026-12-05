@@ -143,5 +143,10 @@ live data arrived in wire shape and nothing normalised it.)
 - Stateless Streamable HTTP, one JSON-RPC 2.0 request per POST, no sign-in. Code: `backend/slopgate/mcp_http.py`, tests: `backend/tests/test_mcp_http.py` (17).
 - Three tools: `verify_report`, `diagnose_slop`, `rebuild_page`. They call the same guarded code as the REST routes (SSRF guard, size limits, rate limit); results are capped at 24,000 characters.
 - `verify_report` stores the report in the public demo queue, readable by anyone; the tool description and the web dialog say so. Do not send private reports.
-- Tested with the official MCP Python SDK client against the live deployment (initialize, tools/list, tool calls). The Claude and ChatGPT connector screens and the Cursor and VS Code one-click links were not tested inside those apps.
+- Tested against the live deployment on 5 Dec 2026:
+  - official MCP Python SDK client (initialize, tools/list, tool calls);
+  - Claude Code 2.1.319: `claude mcp add --transport http slopgate <url>` shows Connected, and a headless `claude -p` call of `diagnose_slop` returned score 7, "some slop markers";
+  - ChatGPT (free account, web): Plugins, Add, Add custom MCP server, No authentication, Connect; a chat then called `diagnose_slop` and returned the same score 7, "Some slop markers";
+  - VS Code 1.138 and Cursor: the one-click links were checked against each app's own link handler code in the installed build (VS Code: JSON in the query, type http; Cursor: name plus base64 JSON config); the links were not clicked, so the install prompt was not seen;
+  - claude.ai custom connector screen: not tested (the browser tool cannot open Claude settings and the built-in browser was signed out).
 - The other 15 tools of the local server (`mcp-server/`) stay local-only.

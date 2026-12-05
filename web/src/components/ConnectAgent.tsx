@@ -154,10 +154,10 @@ export default function ConnectAgent() {
 
             <ul className="mt-5">
               <Step name="Claude" logo="claude">
-                Settings, Connectors, Add custom connector. Paste the link. No sign-in needed.
+                Open Customize or Settings, find Connectors, Add custom connector, paste the link. No sign-in needed. (Menu names change; the claude.ai screens are not tested by us.)
               </Step>
               <Step name="ChatGPT" logo="chatgpt">
-                Settings, Connectors, turn on Developer mode, Add. Paste the link and choose no authentication.
+                Plugins, Add, Add custom MCP server. Paste the link, set Authentication to No authentication, tick the risk box, Create. Tested on a free account.
               </Step>
               <Step name="Claude Code" logo="claude-code">
                 <CopyRow wrap label="Claude Code command" value={`claude mcp add --transport http slopgate ${MCP_URL}`} />

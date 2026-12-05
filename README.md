@@ -41,7 +41,7 @@ Everyone else generates more reports. SlopGate checks the ones that already exis
 
 **CONFIRMED means the proof of concept, run in the sandbox on the pinned repo, raised an exception whose traceback passes through the cited file or function in the repository's own code. A printed "REPRODUCED", a crash inside the PoC itself, or a PoC that writes its own traceback text never confirms. It does not prove the PoC author is honest, and it does not mean the vulnerability is valid or exploitable.**
 
-SlopGate is an MCP server first, SaaS second: connect it to Claude Desktop or Claude Code (`docs/mcp-client-setup.md`). A hosted remote endpoint with three of the tools (`verify_report`, `diagnose_slop`, `rebuild_page`) is at `https://slopgate-api.vercel.app/mcp`: no sign-in, results from `verify_report` land in the public demo queue, and it was tested with the official MCP SDK client only (see `docs/API.md`).
+SlopGate is an MCP server first, SaaS second: connect it to Claude Desktop or Claude Code (`docs/mcp-client-setup.md`). A hosted remote endpoint with three of the tools (`verify_report`, `diagnose_slop`, `rebuild_page`) is at `https://slopgate-api.vercel.app/mcp`: no sign-in, results from `verify_report` land in the public demo queue, and it was tested with the official MCP SDK client, Claude Code and ChatGPT (a real tool call from each); the VS Code and Cursor links were checked against the installed apps' code but not clicked, and the claude.ai connector screen was not tested (see `docs/API.md`).
 
 ## No language model sets a verdict
 
