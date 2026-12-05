@@ -86,7 +86,7 @@ def run_flow(base_url: str, steps: list[dict], shots_dir: str | None = None, wid
                             page.screenshot(path=p)
                             rec["screenshot"] = p
                         except Exception:
-                            pass
+                            pass  # a failed step is already recorded; the screenshot is only extra evidence
                 rec["ms"] = round((time.time() - t0) * 1000)
                 results.append(rec)
                 if not rec["ok"] and not continue_on_fail:

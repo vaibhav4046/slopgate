@@ -136,7 +136,7 @@ def run_pipeline(report_text: str, repo_url: str, commit: str | None = None,
             try:
                 cache.set_json(ev_key, evidence.to_dict(), ttl=cache.TTL_EVIDENCE)
             except Exception:
-                pass
+                pass  # cache is best-effort: a cache outage must never change or block a verdict
 
     if repo_path and evidence is not None:
         # Show the label the caller gave, never the server's folder path.
@@ -233,7 +233,7 @@ def run_pipeline(report_text: str, repo_url: str, commit: str | None = None,
                 cache.set_json(cache_key, _verdict_to_cache(verdict),
                                ttl=cache.TTL_VERDICT)
             except Exception:
-                pass
+                pass  # cache is best-effort: a cache outage must never change or block a verdict
     return verdict
 
 

@@ -298,7 +298,7 @@ def _ts_symbols(path: Path) -> dict[str, int]:
         if found is not None:
             return found
     except Exception:
-        pass
+        pass  # tree-sitter is an optional accelerator; the regex scan below is the supported path
     text = path.read_text(encoding="utf-8", errors="ignore")
     out: dict[str, int] = {}
     for m in _TS_FUNC_RE.finditer(text):

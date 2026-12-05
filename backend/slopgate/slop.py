@@ -31,6 +31,7 @@ did not exist when this was written; merging it in is a follow-up.
 from __future__ import annotations
 
 import json
+import logging
 import math
 import re
 from html import unescape
@@ -792,8 +793,8 @@ def load_patterns(path: Path | None = None) -> dict:
         try:
             return _merge_v2(json.loads(path.read_text(encoding="utf-8")),
                              path.parent / "slop-patterns-v2.json")
-        except Exception:
-            pass
+        except Exception as exc:  # corrupt or unreadable file: fall back to the seed markers, but say so
+            logging.getLogger(__name__).warning("slop patterns at %s unreadable (%s); using seed markers", path, exc)
     # Seed fallback (no patterns file yet): only markers that qualify
     # under the distillation rule — counted K>=1 in the mined sample, or
     # the named+corroborated delve marker (K=0 in captions, named in two

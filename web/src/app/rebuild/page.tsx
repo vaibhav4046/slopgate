@@ -1,4 +1,5 @@
 "use client";
+// slopgate: ignore-file (SAMPLE_HTML below is a deliberate slop fixture for the rebuild demo)
 
 import { useMemo, useState } from "react";
 import { CircleNotch, DownloadSimple, Play } from "@phosphor-icons/react";
