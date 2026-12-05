@@ -1,0 +1,94 @@
+"""Remote MCP over plain HTTP (the "Streamable HTTP" transport, stateless).
+
+One POST endpoint takes JSON-RPC 2.0 messages and answers with JSON. That is enough for
+Claude (custom connector), ChatGPT (connector), Cursor, VS Code, Claude Code and any client
+that speaks MCP over HTTP: they paste or install one URL and get the tools.
+
+Only tools that are safe on a public host are offered: they call the same guarded code as the
+REST routes (SSRF guard, size limits, rate limit). Nothing here touches the local disk or runs
+a shell. The module is transport only: `app.py` supplies the tools and rate limiting.
+"""
+from __future__ import annotations
+
+import json
+from dataclasses import dataclass, field
+from typing import Any, Callable
+
+LATEST_PROTOCOL = "2025-06-18"
+SUPPORTED_PROTOCOLS = ("2025-06-18", "2025-03-26", "2024-11-05")
+SERVER_INFO = {"name": "slopgate", "title": "SlopGate", "version": "0.1.0"}
+INSTRUCTIONS = (
+    "SlopGate checks AI-written bug reports against the real code and checks web pages for "
+    "defects. Use verify_report when someone pastes a bug report and wants to know if it is real. "
+    "Report the verdict exactly as returned; never invent one. verify_report on this public host "
+    "stores the report and verdict where anyone can read them, so do not send private reports."
+)
+MAX_RESULT_CHARS = 24_000
+
+# JSON-RPC error codes
+PARSE_ERROR, INVALID_REQUEST, METHOD_NOT_FOUND, INVALID_PARAMS = -32700, -32600, -32601, -32602
+
+
+class ToolFailure(Exception):
+    """A tool ran and refused or failed; the client sees isError=true with this message."""
+
+
+@dataclass(frozen=True)
+class Tool:
+    name: str
+    title: str
+    description: str
+    input_schema: dict
+    run: Callable[[dict], Any]
+    read_only: bool = True
+    annotations: dict = field(default_factory=dict)
+
+    def listing(self) -> dict:
+        return {"name": self.name, "title": self.title, "description": self.description,
+                "inputSchema": self.input_schema,
+                "annotations": {"readOnlyHint": self.read_only, "openWorldHint": True,
+                                "destructiveHint": False, **self.annotations}}
+
+
+def _text_result(value: Any, is_error: bool = False) -> dict:
+    text = value if isinstance(value, str) else json.dumps(value, ensure_ascii=False, default=str)
+    if len(text) > MAX_RESULT_CHARS:
+        text = text[:MAX_RESULT_CHARS] + f"\n...[truncated at {MAX_RESULT_CHARS} characters]"
+    return {"content": [{"type": "text", "text": text}], "isError": is_error}
+
+
+def _error(msg_id: Any, code: int, message: str) -> dict:
+    return {"jsonrpc": "2.0", "id": msg_id, "error": {"code": code, "message": message}}
+
+
+def _ok(msg_id: Any, result: dict) -> dict:
+    return {"jsonrpc": "2.0", "id": msg_id, "result": result}
+
+
+def handle_message(message: Any, tools: dict[str, Tool]) -> dict | None:
+    """Answer one JSON-RPC message. None means 'notification, nothing to send back' (HTTP 202)."""
+    if not isinstance(message, dict) or message.get("jsonrpc") != "2.0" or not isinstance(message.get("method"), str):
+        return _error(message.get("id") if isinstance(message, dict) else None, INVALID_REQUEST, "not a JSON-RPC 2.0 request")
+    method, msg_id = message["method"], message.get("id")
+    params = message.get("params") if isinstance(message.get("params"), dict) else {}
+    if "id" not in message:  # a notification (e.g. notifications/initialized): no reply
+        return None
+    if method == "initialize":
+        asked = params.get("protocolVersion")
+        return _ok(msg_id, {"protocolVersion": asked if asked in SUPPORTED_PROTOCOLS else LATEST_PROTOCOL,
+                            "capabilities": {"tools": {"listChanged": False}},
+                            "serverInfo": SERVER_INFO, "instructions": INSTRUCTIONS})
+    if method == "ping":
+        return _ok(msg_id, {})
+    if method == "tools/list":
+        return _ok(msg_id, {"tools": [t.listing() for t in tools.values()]})
+    if method == "tools/call":
+        tool = tools.get(params.get("name")) if isinstance(params.get("name"), str) else None
+        if tool is None:
+            return _error(msg_id, INVALID_PARAMS, f"unknown tool: {params.get('name')!r}")
+        arguments = params.get("arguments") if isinstance(params.get("arguments"), dict) else {}
+        try:
+            return _ok(msg_id, _text_result(tool.run(arguments)))
+        except ToolFailure as exc:
+            return _ok(msg_id, _text_result(str(exc), is_error=True))
+    return _error(msg_id, METHOD_NOT_FOUND, f"method not found: {method}")

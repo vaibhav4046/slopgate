@@ -40,9 +40,10 @@ from fastapi.exceptions import RequestValidationError
 from pydantic import field_validator
 import re
 from fastapi import FastAPI, HTTPException, Request
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, Response
+from starlette.concurrency import run_in_threadpool
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, ValidationError
 
 from slopgate.cache import Cache
 from slopgate.config import env, public_mode
@@ -54,6 +55,7 @@ from slopgate.eval_report import build_eval_report
 from slopgate.judge import JudgeAgent, verify_receipt
 from slopgate.pipeline import run_pipeline, verdict_from_cache
 from slopgate.store import make_store
+from slopgate.mcp_http import Tool, ToolFailure, handle_message
 from slopgate.rebuild import rebuild_html
 from slopgate.slop import (diagnose_html, load_labeled_corpus,
                             load_patterns, remediate_html)
@@ -475,6 +477,91 @@ def rebuild(body: DiagnoseIn, request: Request):
     _rate_limit(request)
     html, target = _fetch(body.url) if body.url else (body.html, None)
     return rebuild_html(html, source_url=target or None)
+
+
+# ---------------------------------------------------------------------------
+# Remote MCP (POST /mcp): one URL that Claude, ChatGPT, Cursor, VS Code and any MCP-over-HTTP
+# client can add as a connector. Same guarded code as the REST routes above.
+# ---------------------------------------------------------------------------
+MAX_MCP_BODY_BYTES = 2_500_000
+_URL_OR_HTML = {"type": "object", "properties": {
+    "url": {"type": "string", "description": "Public http(s) URL of the page."},
+    "html": {"type": "string", "description": "Raw HTML instead of a URL."}}}
+
+
+def _mcp_tools(request: Request) -> dict[str, Tool]:
+    def guarded(call):
+        def run(args: dict):
+            try:
+                return call(args)
+            except HTTPException as exc:
+                raise ToolFailure(str(exc.detail))
+            except ValidationError as exc:
+                raise ToolFailure("invalid arguments: " + "; ".join(
+                    f"{'.'.join(str(x) for x in e['loc'])}: {e['msg']}" for e in exc.errors()[:3]))
+            except Exception:
+                _log.exception("mcp tool failed")
+                raise ToolFailure("internal error; the request was not processed")
+        return run
+
+    tools = [
+        Tool("verify_report", "Verify a bug report",
+             "Checks an AI-written bug or vulnerability report against the repo at the cited commit "
+             "and returns a signed verdict: CONFIRMED, UNCONFIRMED, HALLUCINATED or DUPLICATE, with the "
+             "evidence. PUBLIC DEMO: the report text and verdict are stored and readable by anyone; "
+             "do not send private reports.",
+             {"type": "object", "required": ["report_text", "repo_url"], "properties": {
+                 "report_text": {"type": "string", "description": "The full report text."},
+                 "repo_url": {"type": "string", "description": "Public GitHub repo URL the report is about."},
+                 "commit": {"type": "string", "description": "Commit hash or tag the report refers to."}}},
+             guarded(lambda a: create_report(ReportIn(
+                 report_text=a.get("report_text", ""), repo_url=a.get("repo_url", ""),
+                 commit=a.get("commit") or None), request)),
+             read_only=False),
+        Tool("diagnose_slop", "Diagnose a web page for slop",
+             "Scores a page for checkable slop markers (fake testimonials, unsourced numbers, dead "
+             "links, chatbot leftovers) and lists each marker with evidence. A defect check, not a "
+             "quality score.", _URL_OR_HTML,
+             guarded(lambda a: diagnose(DiagnoseIn(url=a.get("url"), html=a.get("html")), request))),
+        Tool("rebuild_page", "Rebuild a slop page",
+             "Rebuilds a page from only the concrete text it already has: drops unsourced claims, fake "
+             "quotes and dead links, adds an original SVG mark and fixes the basics. Never writes new "
+             "copy. Returns the HTML plus what was removed and what a human must still supply.",
+             _URL_OR_HTML,
+             guarded(lambda a: rebuild(DiagnoseIn(url=a.get("url"), html=a.get("html")), request))),
+    ]
+    return {t.name: t for t in tools}
+
+
+@app.get("/mcp")
+def mcp_get():
+    # Stateless server: no event stream to open. Spec-compliant answer for GET.
+    return JSONResponse(status_code=405, headers={"Allow": "POST"}, content={
+        "detail": "SlopGate MCP endpoint: POST JSON-RPC 2.0 here (MCP Streamable HTTP, stateless).",
+        "tools": ["verify_report", "diagnose_slop", "rebuild_page"]})
+
+
+@app.post("/mcp")
+async def mcp_post(request: Request):
+    raw = await request.body()
+    if len(raw) > MAX_MCP_BODY_BYTES:
+        return JSONResponse(status_code=413, content={"jsonrpc": "2.0", "id": None, "error": {
+            "code": -32600, "message": "request too large"}})
+    try:
+        payload = json.loads(raw)
+    except ValueError:
+        return JSONResponse(status_code=400, content={"jsonrpc": "2.0", "id": None, "error": {
+            "code": -32700, "message": "parse error"}})
+    tools = _mcp_tools(request)
+    if isinstance(payload, list):
+        replies = []
+        for message in payload[:20]:
+            reply = await run_in_threadpool(handle_message, message, tools)
+            if reply:
+                replies.append(reply)
+        return JSONResponse(replies) if replies else Response(status_code=202)
+    reply = await run_in_threadpool(handle_message, payload, tools)
+    return Response(status_code=202) if reply is None else JSONResponse(reply)
 
 
 @app.get("/api/v1/corpus")
