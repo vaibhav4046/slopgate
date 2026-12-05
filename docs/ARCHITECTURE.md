@@ -200,7 +200,7 @@ and adds the skills in `claude-code/skills/`. Setup:
 | Core | `backend/slopgate/{parser,evidence,reproducer,sandbox_vercel,dedup,fixer,judge,pipeline,slop,cache,eval_report,models}.py` |
 | Agent-side checks | `backend/slopgate/audit/`, `backend/slopgate/gate/`, `backend/slopgate/rules_select.py` |
 | Data | `backend/data/` (corpus, `repo_commits.txt`, rule catalogues) |
-| Tests | `backend/tests/` (613 passed, 8 skipped on 5 Dec 2026; see `docs/EVIDENCE.md`), `adversarial_cases.json`, `adversarial_results.json` |
+| Tests | `backend/tests/` (622 passed, 8 skipped on 5 Dec 2026; see `docs/EVIDENCE.md`), `adversarial_cases.json`, `adversarial_results.json` |
 | Demo repos | `demo-repos/py-buggy`, `demo-repos/ts-buggy` |
 | MCP + plugin | `mcp-server/server.py`, `mcp-server/test_stdio.py`, `.claude-plugin/`, `claude-code/` |
 | Frontend | `web/` |
@@ -246,7 +246,7 @@ Five more MCP tools (details and limits in `docs/GATE.md`): `design_brief` (real
 
 The reproducer has three modes (`backend/slopgate/reproducer.py`, `sandbox_mode`):
 
-- **Vercel Sandbox** (`SLOPGATE_SANDBOX=vercel`, used by the hosted broker): each PoC runs in a fresh Firecracker microVM with a deny-all network policy and a `timeout`, and the VM is destroyed afterwards (`backend/slopgate/sandbox_vercel.py`). Nothing from the broker's environment is passed in.
+- **Vercel Sandbox** (`SLOPGATE_SANDBOX=vercel`, used by the hosted broker): each PoC runs in a fresh Firecracker microVM with a deny-all network policy and a `timeout`, and the VM is destroyed afterwards (`backend/slopgate/sandbox_vercel.py`). Nothing from the broker's environment is passed in. When a PoC dies on `ModuleNotFoundError` for a module the repo does not provide itself, the policy is switched to PyPI-only (pypi.org and files.pythonhosted.org), that one package is installed as a wheel (`--only-binary=:all:`, so no build code runs), the policy is switched back to deny-all, and the PoC re-runs. At most 5 packages, 40 s per install, a 75 s deadline; if the re-lock fails the PoC does not run again. Python only. The PoC never runs with the network open (`backend/tests/test_sandbox_install.py`).
 - **bubblewrap** (`bwrap`), the default when it is installed.
 - **Plain subprocess**, the weakest, only on a private machine. With `SLOPGATE_PUBLIC=1` the broker refuses to run a PoC unsandboxed instead of falling back.
 

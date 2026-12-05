@@ -29,7 +29,9 @@ Files at the repo root that make the broker a Vercel project:
 PoCs run in **Vercel Sandbox** (`backend/slopgate/sandbox_vercel.py`):
 the PoC and a copy of the repo under test are uploaded to a fresh
 Firecracker microVM with a deny-all network policy and run under
-`timeout`; the VM is destroyed afterwards. Inside a Vercel Function the
+`timeout`; the VM is destroyed afterwards. A missing Python dependency is the
+one exception: a PyPI-only policy is opened for that single wheel install and
+re-locked to deny-all before the PoC re-runs (see docs/ARCHITECTURE.md). Inside a Vercel Function the
 SDK authenticates with the request's OIDC token; locally it uses
 `VERCEL_OIDC_TOKEN` from `vercel env pull`.
 

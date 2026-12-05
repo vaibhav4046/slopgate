@@ -31,6 +31,6 @@ SEGMENTS = [
      "It is a defect check, not a quality score. Nothing invented."),
     ("close",
      "The same gate runs as an M C P server with eighteen tools, so a coding agent can check a report before it files it. "
-     "Measured: fifteen of fifteen adversarial cases correct, and six hundred thirteen backend tests passing. "
+     "Measured: fifteen of fifteen adversarial cases correct, and six hundred twenty-two backend tests passing. "
      "No model decides a verdict. The evidence does. SlopGate."),
 ]

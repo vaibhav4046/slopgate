@@ -75,7 +75,7 @@ CONTRADICTED).
 - Adversarial suite: **15/15** (12 seeded + 1 injection + 2 real-repo
   curl cases at pinned tag `curl-8_4_0`),
   `backend/tests/adversarial_results.json`.
-- Backend suite in an isolated env with pinned deps: **613 passed,
+- Backend suite in an isolated env with pinned deps: **622 passed,
   8 skipped, 0 failed** (5 Dec 2026; 2 of the skips are network-gated).
 - Verifier benchmark: **13 of 13 on our own test cases**: a regression
   suite, not a measure of accuracy on real reports. Verdict latency
@@ -97,8 +97,8 @@ CONTRADICTED).
 
 - All accuracy numbers (13/13, 15/15, 23/23) are on author-written
   cases. There is no external labeled report set yet.
-- CONFIRMED is demonstrated on seeded toy repos (Python and TypeScript)
-  only. PoC reproduction covers Python and TypeScript/JavaScript; C/C++
+- CONFIRMED is demonstrated on seeded toy repos (Python and TypeScript) and on one real public repo: psf/requests v2.31.0, where a PoC for a documented `ValueError` in `to_key_val_list` reproduced after the sandbox installed requests' four dependency wheels from PyPI. That is a documented exception, not a newly found bug, and one repo is not a benchmark. Dependency install covers Python only, wheels only, at most 5 packages; repos whose dependencies need a compiler, and JS/TS repos with dependencies, still end UNCONFIRMED.
+  PoC reproduction covers Python and TypeScript/JavaScript; C/C++
   gets evidence checks only.
 - A wrong file path alone no longer kills a report if a cited function
   exists (UNCONFIRMED instead).
