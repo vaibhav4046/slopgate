@@ -146,6 +146,7 @@ live data arrived in wire shape and nothing normalised it.)
 - Tested against the live deployment on 5 Dec 2026:
   - official MCP Python SDK client (initialize, tools/list, tool calls);
   - Claude Code 2.1.319: `claude mcp add --transport http slopgate <url>` shows Connected, and a headless `claude -p` call of `diagnose_slop` returned score 7, "some slop markers";
+  - Claude Code plugin `slopgate-remote` (one line each: `/plugin marketplace add vaibhav4046/slopgate`, then `/plugin install slopgate-remote@slopgate`): installed from the GitHub marketplace, showed Connected, and a headless `diagnose_slop` call returned score 7;
   - ChatGPT (free account, web): Plugins, Add, Add custom MCP server, No authentication, Connect; a chat then called `diagnose_slop` and returned the same score 7, "Some slop markers";
   - VS Code 1.138 and Cursor: the one-click links were checked against each app's own link handler code in the installed build (VS Code: JSON in the query, type http; Cursor: name plus base64 JSON config); the links were not clicked, so the install prompt was not seen;
   - claude.ai custom connector screen: not tested (the browser tool cannot open Claude settings and the built-in browser was signed out).
