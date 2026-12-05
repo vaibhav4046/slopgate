@@ -1,0 +1,12 @@
+{
+  "name": "slopgate-remote",
+  "description": "SlopGate hosted over MCP: verify_report, diagnose_slop, rebuild_page. Nothing to install locally. verify_report stores reports in a public demo queue, so send nothing private.",
+  "version": "0.1.0",
+  "author": { "name": "Vaibhav Lalwani", "url": "https://github.com/vaibhav4046" },
+  "repository": "https://github.com/vaibhav4046/slopgate",
+  "license": "MIT",
+  "keywords": ["verification", "bug-reports", "ai-slop", "mcp", "remote"],
+  "mcpServers": {
+    "slopgate": { "type": "http", "url": "https://slopgate-api.vercel.app/mcp" }
+  }
+}
