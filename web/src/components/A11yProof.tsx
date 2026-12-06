@@ -55,7 +55,7 @@ function readA11y() {
     measuredWith: str(raw.measured_with),
     limits: str(raw.limits),
     top: str(top.label) && num(top.pages) !== null ? { label: str(top.label), pages: num(top.pages)!, contrast: str(top.rule) === "color-contrast" } : null,
-    cost: (num(cost.alone) ?? 0) > 0 && (num(cost.polira) ?? 0) > 0 ? { alone: num(cost.alone)!, polira: num(cost.polira)! } : null,
+    cost: (num(cost.asked) ?? 0) > 0 && (num(cost.polira) ?? 0) > 0 ? { asked: num(cost.asked)!, polira: num(cost.polira)! } : null,
   };
 }
 
@@ -130,7 +130,7 @@ export default function A11yProof() {
         )}
         {cost && (
           <p className="text-pretty text-[15px] leading-relaxed text-ink-soft">
-            <strong className="font-semibold text-cream">It costs more.</strong> About ${cost.polira.toFixed(2)} per page with Polira against ${cost.alone.toFixed(3)} for
+            <strong className="font-semibold text-cream">It costs more.</strong> About ${cost.polira.toFixed(2)} per page with Polira against ${cost.asked.toFixed(3)} for
             Haiku asked for WCAG AA on its own, because the agent builds, checks and fixes.
           </p>
         )}

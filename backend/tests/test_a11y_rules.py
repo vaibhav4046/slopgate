@@ -175,3 +175,10 @@ def test_real_links_flags_anchor_with_no_target():
 def test_real_links_accepts_existing_id_name_and_top():
     body = '<a href="#plans">Plans</a><a href="#old">Old</a><a href="#top">Top</a><section id="plans"></section><a name="old"></a>'
     assert not run("real-links", body)
+
+
+def test_real_links_decodes_percent_ignores_text_fragment_and_needs_a_for_name():
+    ok = '<a href="#caf%C3%A9">c</a><a href="#:~:text=hello">t</a><h2 id="café">c</h2>'
+    assert not run("real-links", ok)
+    ev = run("real-links", '<a href="#email">e</a><input name="email">')
+    assert ev and "#email" in ev[0]

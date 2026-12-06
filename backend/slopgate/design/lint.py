@@ -12,6 +12,7 @@ The same function scores the input page (before) and the rebuilt page (after), s
 """
 from __future__ import annotations
 
+from urllib.parse import unquote
 import re
 from dataclasses import dataclass, field
 from html.parser import HTMLParser
@@ -710,13 +711,15 @@ def _real(d: Doc):
     links = [n for n in d.find("a") if "href" in n.attrs and not d.hidden(n)]
     if not links:
         return None
-    ids = {n.attrs[k] for n in d.nodes for k in ("id", "name") if n.attrs.get(k)}
+    ids = {n.attrs["id"] for n in d.nodes if n.attrs.get("id")} | {n.attrs["name"] for n in d.find("a") if n.attrs.get("name")}
 
     def dead(href: str) -> bool:
         href = href.strip()
         if re.fullmatch(r"#|\s*|javascript:.*", href, re.I):
             return True
-        frag = href[1:] if href.startswith("#") else ""
+        frag = unquote(href[1:]) if href.startswith("#") else ""
+        if frag.startswith(":~:"):  # a text fragment targets text, not an id
+            return False
         return bool(frag) and frag.lower() != "top" and frag not in ids  # "#top" scrolls to the top by the HTML spec
 
     return [f"{_short(_acc_name(d, n) or '(empty)', 24)} -> {n.attrs['href'] or '(empty)'}" for n in links
