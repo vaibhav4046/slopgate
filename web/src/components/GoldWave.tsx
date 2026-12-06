@@ -1,11 +1,13 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 /**
  * The site's background: slow bands of molten gold flowing over black, drawn by one small WebGL shader.
  * The cursor (or a finger) warms and bends the light near it, a click sends out a soft ring, and the
- * light dims as you scroll so long pages stay readable. With reduced motion it draws one still frame.
+ * light dims as you scroll so long pages stay readable. With reduced motion it draws one still frame and swaps
+ * the canvas for that frame as an image: a WebGL canvas that is drawn once can composite blank (white) in some
+ * browsers, which put light text on white for exactly the visitors who asked for less motion.
  * If WebGL is missing the canvas stays empty and the body's CSS gradient shows instead.
  */
 
@@ -60,10 +62,13 @@ function compile(gl: WebGLRenderingContext, type: number, src: string): WebGLSha
 
 export default function GoldWave() {
   const ref = useRef<HTMLCanvasElement>(null);
+  const [stillUrl, setStillUrl] = useState<string | null>(null);
 
   useEffect(() => {
     const canvas = ref.current;
-    const gl = canvas?.getContext("webgl", { antialias: false, alpha: false, powerPreference: "low-power" });
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // A still frame is drawn once, so the buffer must survive compositing or the canvas shows blank (white) over the page.
+    const gl = canvas?.getContext("webgl", { antialias: false, alpha: false, powerPreference: "low-power", preserveDrawingBuffer: still });
     if (!canvas || !gl) return;
     const vs = compile(gl, gl.VERTEX_SHADER, VERT);
     const fs = compile(gl, gl.FRAGMENT_SHADER, FRAG);
@@ -82,7 +87,6 @@ export default function GoldWave() {
     const u = (name: string) => gl.getUniformLocation(prog, name);
     const uRes = u("res"), uTime = u("time"), uMouse = u("mouse"), uHeat = u("heat"), uRipple = u("ripple"), uGlow = u("glow");
 
-    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const target = { x: 0.72, y: 0.62, heat: 0 };
     const now = { x: 0.72, y: 0.62, heat: 0, glow: 1 };
     let ripple = [0.5, 0.5, -10];
@@ -131,7 +135,16 @@ export default function GoldWave() {
     now.glow = glowFor();
     resize();
     window.addEventListener("resize", resize);
-    if (still) return () => window.removeEventListener("resize", resize);
+    if (still) {
+      frame = requestAnimationFrame(() => {
+        resize(); // draw once layout has settled, then keep the frame as an image
+        setStillUrl(canvas.toDataURL("image/jpeg", 0.9));
+      });
+      return () => {
+        cancelAnimationFrame(frame);
+        window.removeEventListener("resize", resize);
+      };
+    }
     window.addEventListener("pointermove", point, { passive: true });
     window.addEventListener("pointerdown", press, { passive: true });
     document.documentElement.addEventListener("pointerleave", leave);
@@ -145,5 +158,14 @@ export default function GoldWave() {
     };
   }, []);
 
+  if (stillUrl) {
+    return (
+      <div
+        aria-hidden
+        className="pointer-events-none fixed inset-0 -z-10 bg-cover bg-center"
+        style={{ backgroundImage: `url(${stillUrl})` }}
+      />
+    );
+  }
   return <canvas ref={ref} aria-hidden className="pointer-events-none fixed inset-0 -z-10 h-full w-full" />;
 }
