@@ -1,0 +1,162 @@
+[
+  {
+    "antipattern": "gray-on-color",
+    "name": "Gray text on colored background",
+    "description": "Gray text looks washed out on colored backgrounds. Use a darker shade of the background color instead, or white/near-white for contrast.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "D:\\project\\slopgate-v2\\benchmarks\\ab7\\runs\\transitnow\\X\\index.html",
+    "line": 258,
+    "snippet": "text #aeb4be on bg #ffb547"
+  },
+  {
+    "antipattern": "low-contrast",
+    "name": "Low contrast text",
+    "description": "Text does not meet WCAG AA contrast requirements (4.5:1 for body, 3:1 for large text). Increase the contrast between text and background.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "D:\\project\\slopgate-v2\\benchmarks\\ab7\\runs\\transitnow\\X\\index.html",
+    "line": 258,
+    "snippet": "1.2:1 (need 4.5:1) — text #aeb4be on #ffb547"
+  },
+  {
+    "antipattern": "low-contrast",
+    "name": "Low contrast text",
+    "description": "Text does not meet WCAG AA contrast requirements (4.5:1 for body, 3:1 for large text). Increase the contrast between text and background.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "D:\\project\\slopgate-v2\\benchmarks\\ab7\\runs\\transitnow\\X\\index.html",
+    "line": 258,
+    "snippet": ":hover state 1.4:1 (need 4.5:1) — text #f2f0ea on #ffc46b"
+  },
+  {
+    "antipattern": "icon-tile-stack",
+    "name": "Icon tile stacked above heading",
+    "description": "A small rounded-square icon container above a heading is the universal AI feature-card template — every generator outputs this exact shape. Try a side-by-side icon and heading, or let the icon sit in flow without its own container.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "D:\\project\\slopgate-v2\\benchmarks\\ab7\\runs\\transitnow\\X\\index.html",
+    "line": 334,
+    "snippet": "48x48px icon tile above h3 \"Live delays\""
+  },
+  {
+    "antipattern": "icon-tile-stack",
+    "name": "Icon tile stacked above heading",
+    "description": "A small rounded-square icon container above a heading is the universal AI feature-card template — every generator outputs this exact shape. Try a side-by-side icon and heading, or let the icon sit in flow without its own container.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "D:\\project\\slopgate-v2\\benchmarks\\ab7\\runs\\transitnow\\X\\index.html",
+    "line": 341,
+    "snippet": "48x48px icon tile above h3 \"Platform changes\""
+  },
+  {
+    "antipattern": "icon-tile-stack",
+    "name": "Icon tile stacked above heading",
+    "description": "A small rounded-square icon container above a heading is the universal AI feature-card template — every generator outputs this exact shape. Try a side-by-side icon and heading, or let the icon sit in flow without its own container.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "D:\\project\\slopgate-v2\\benchmarks\\ab7\\runs\\transitnow\\X\\index.html",
+    "line": 348,
+    "snippet": "48x48px icon tile above h3 \"Offline timetables\""
+  },
+  {
+    "antipattern": "italic-serif-display",
+    "name": "Italic serif display headline",
+    "description": "Oversized italic serif (Fraunces, Recoleta, Playfair, Newsreader-italic) as the primary hero headline reads as taste in isolation but has become the universal AI-startup landing page hero. Set roman, or move to a non-serif display face. Editorial / magazine register may legitimately want this — judge by context.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "D:\\project\\slopgate-v2\\benchmarks\\ab7\\runs\\transitnow\\X\\index.html",
+    "line": 270,
+    "snippet": "italic serif h1 (iowan old style) at 83px \"Trains run late. You shouldn’t find out on the platform.\""
+  },
+  {
+    "antipattern": "hero-eyebrow-chip",
+    "name": "Hero eyebrow / pill chip",
+    "description": "A tiny uppercase letter-spaced label sitting immediately above an oversized hero headline — or the same shape rendered as a pill chip — is now the default AI SaaS hero. Drop the eyebrow, integrate the kicker into the headline, or run it as a navigation breadcrumb instead.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "D:\\project\\slopgate-v2\\benchmarks\\ab7\\runs\\transitnow\\X\\index.html",
+    "line": 270,
+    "snippet": "eyebrow chip (tracked-caps) \"Live train information\" above h1 \"Trains run late. You shouldn’t find out on the platform.\""
+  },
+  {
+    "antipattern": "cramped-padding",
+    "name": "Cramped padding",
+    "description": "Text is too close to the edge of its container. Two shapes: (1) an element with its own text where the space between the rendered text and the border box is too small for the font size, and (2) a wrapper whose children's text lands flush against a visible boundary (border, outline, or non-transparent background) with nothing to inset it. Add at least 8px (ideally 12–16px) of space inside bordered, outlined, or colored containers.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "D:\\project\\slopgate-v2\\benchmarks\\ab7\\runs\\transitnow\\X\\index.html",
+    "line": 322,
+    "snippet": "<section> \"features\": children flush against bg on top/bottom (no inset)"
+  },
+  {
+    "antipattern": "cramped-padding",
+    "name": "Cramped padding",
+    "description": "Text is too close to the edge of its container. Two shapes: (1) an element with its own text where the space between the rendered text and the border box is too small for the font size, and (2) a wrapper whose children's text lands flush against a visible boundary (border, outline, or non-transparent background) with nothing to inset it. Add at least 8px (ideally 12–16px) of space inside bordered, outlined, or colored containers.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "D:\\project\\slopgate-v2\\benchmarks\\ab7\\runs\\transitnow\\X\\index.html",
+    "line": 389,
+    "snippet": "<div> \"faq\": children flush against border-top on top (no inset)"
+  },
+  {
+    "antipattern": "kicker-above-heading",
+    "name": "Kicker / eyebrow label above heading",
+    "description": "A tiny tracked uppercase or small-caps label sitting as its own block directly above a heading is banned outright, repeated or not. Generated kickers never earn their place: the heading carries its own weight. Delete the label and let the heading speak; if the words matter, work them into the heading or the body.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "D:\\project\\slopgate-v2\\benchmarks\\ab7\\runs\\transitnow\\X\\index.html",
+    "line": 0,
+    "snippet": "kicker \"The live board\" above h2 \"Every change, the moment it matters.\""
+  },
+  {
+    "antipattern": "kicker-above-heading",
+    "name": "Kicker / eyebrow label above heading",
+    "description": "A tiny tracked uppercase or small-caps label sitting as its own block directly above a heading is banned outright, repeated or not. Generated kickers never earn their place: the heading carries its own weight. Delete the label and let the heading speak; if the words matter, work them into the heading or the body.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "D:\\project\\slopgate-v2\\benchmarks\\ab7\\runs\\transitnow\\X\\index.html",
+    "line": 0,
+    "snippet": "kicker \"Features\" above h2 \"Built for the minute before you leave.\""
+  },
+  {
+    "antipattern": "kicker-above-heading",
+    "name": "Kicker / eyebrow label above heading",
+    "description": "A tiny tracked uppercase or small-caps label sitting as its own block directly above a heading is banned outright, repeated or not. Generated kickers never earn their place: the heading carries its own weight. Delete the label and let the heading speak; if the words matter, work them into the heading or the body.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "D:\\project\\slopgate-v2\\benchmarks\\ab7\\runs\\transitnow\\X\\index.html",
+    "line": 0,
+    "snippet": "kicker \"How it works\" above h2 \"Three steps to a calmer commute.\""
+  },
+  {
+    "antipattern": "kicker-above-heading",
+    "name": "Kicker / eyebrow label above heading",
+    "description": "A tiny tracked uppercase or small-caps label sitting as its own block directly above a heading is banned outright, repeated or not. Generated kickers never earn their place: the heading carries its own weight. Delete the label and let the heading speak; if the words matter, work them into the heading or the body.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "D:\\project\\slopgate-v2\\benchmarks\\ab7\\runs\\transitnow\\X\\index.html",
+    "line": 0,
+    "snippet": "kicker \"Questions\" above h2 \"Good questions, straight answers.\""
+  },
+  {
+    "antipattern": "kicker-above-heading",
+    "name": "Kicker / eyebrow label above heading",
+    "description": "A tiny tracked uppercase or small-caps label sitting as its own block directly above a heading is banned outright, repeated or not. Generated kickers never earn their place: the heading carries its own weight. Delete the label and let the heading speak; if the words matter, work them into the heading or the body.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "D:\\project\\slopgate-v2\\benchmarks\\ab7\\runs\\transitnow\\X\\index.html",
+    "line": 0,
+    "snippet": "kicker \"Get Platform\" above h2 \"Take the platform with you.\""
+  },
+  {
+    "antipattern": "pulsing-dot",
+    "name": "Pulsing status dot",
+    "description": "Small pulsing status dots simulate liveness decoratively. Reserve pulse animation for indicators tied to genuinely live, changing data; a static indicator with clear labeling is honest and calmer.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "D:\\project\\slopgate-v2\\benchmarks\\ab7\\runs\\transitnow\\X\\index.html",
+    "line": 0,
+    "snippet": ".live::before — 8x8px dot with infinite \"pulse\" animation"
+  }
+]

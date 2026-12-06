@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Ledgerly keeps a freelancer's books current, files invoices and receipts, and sets aside tax money as you earn it.">
+<title>Ledgerly — Bookkeeping for freelancers</title>
+<style>
+:root {
+  --bg: #F5F0E6;
+  --surface: #FFFDF8;
+  --ink: #1C1B18;
+  --muted: #55504A;
+  --line: #D6CCB8;
+  --field-border: #6B655C;
+  --green: #1E4D3B;
+  --green-hover: #163A2C;
+  --green-tint: #DDEBE2;
+  --copper: #8C4A22;
+  --copper-tint: #F3E3D3;
+  --neutral-tint: #ECE6DA;
+  --night: #14201B;
+  --night-fg: #F1EBDD;
+  --night-muted: #B9C2BB;
+  --amber: #E0A46B;
+  --focus: #8C4A22;
+  --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  --sans: "Avenir Next", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 1rem/1.6 var(--sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-wrap: break-word;
+}
+img, svg { max-width: 100%; }
+p { margin: 0; }
+ul, ol { margin: 0; padding: 0; }
+h1, h2, h3 { margin: 0; font-weight: 500; }
+section[id] { scroll-margin-top: 1.5rem; }
+
+a { color: var(--green); text-underline-offset: 0.2em; }
+a:hover { color: var(--green-hover); }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
+
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 10;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  background: var(--green);
+  color: var(--bg);
+  font-weight: 600;
+  text-decoration: none;
+}
+.skip:focus { top: 1rem; }
+
+.wrap {
+  width: 100%;
+  max-width: 72rem;
+  margin-inline: auto;
+  padding-left: max(1.25rem, env(safe-area-inset-left, 0px));
+  padding-right: max(1.25rem, env(safe-area-inset-right, 0px));
+}
+.narrow { max-width: 38rem; }
+
+.eyebrow {
+  font: 600 0.8rem/1.2 var(--sans);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--copper);
+  margin-bottom: 1rem;
+}
+
+h1 {
+  font: 500 clamp(2.75rem, 7vw, 5.25rem)/1.02 var(--serif);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+h1 em { font-style: italic; color: var(--green); }
+h2 {
+  font: 500 clamp(2rem, 4.5vw, 3.25rem)/1.1 var(--serif);
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+h3 { font: 500 1.35rem/1.25 var(--serif); }
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding: 0.7rem 1.4rem;
+  border: 1.5px solid transparent;
+  border-radius: 999px;
+  font: 600 1rem/1.2 var(--sans);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.btn.primary { background: var(--green); color: var(--bg); }
+.btn.primary:hover { background: var(--green-hover); color: var(--bg); }
+.btn.ghost { border-color: var(--ink); color: var(--ink); background: transparent; }
+.btn.ghost:hover { background: var(--ink); color: var(--bg); }
+.btn.small { min-height: 2.75rem; padding: 0.5rem 1.1rem; font-size: 0.95rem; }
+
+/* Header */
+.site-head .bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  padding-block: 1.25rem;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font: 600 1.35rem/1 var(--serif);
+  color: var(--ink);
+  text-decoration: none;
+}
+.mark {
+  display: inline-grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.5rem;
+  background: var(--green);
+  color: var(--bg);
+  font: 500 1.1rem/1 var(--serif);
+}
+.navlist { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1.25rem; list-style: none; }
+.navlist a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+.navlist a:hover { text-decoration: underline; }
+
+/* Hero */
+.hero {
+  display: grid;
+  gap: 3rem;
+  align-items: center;
+  padding-block: clamp(3rem, 8vw, 7rem);
+}
+.hero-copy { min-width: 0; }
+.lead {
+  margin-top: 1.5rem;
+  max-width: 34rem;
+  font-size: 1.15rem;
+  color: var(--muted);
+}
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+.fine { margin-top: 1.25rem; font-size: 0.9rem; color: var(--muted); }
+
+.mock {
+  min-width: 0;
+  padding: 1.5rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+  box-shadow: 0 1px 0 rgba(28, 27, 24, 0.04), 0 28px 56px -32px rgba(28, 27, 24, 0.4);
+}
+.mock-head {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+.mock-title { font: 500 1.4rem/1.2 var(--serif); color: var(--ink); }
+.rows { list-style: none; margin-top: 0.75rem; }
+.rows li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.25rem 0.75rem;
+  align-items: center;
+  padding-block: 0.9rem;
+  border-top: 1px solid var(--line);
+}
+.row-name { font-weight: 600; }
+.row-meta { font-size: 0.875rem; color: var(--muted); }
+.side { display: flex; flex-direction: column; align-items: flex-end; gap: 0.3rem; }
+.amt { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pill {
+  display: inline-block;
+  padding: 0.12rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.pill.paid { background: var(--green-tint); color: var(--green); }
+.pill.pending { background: var(--copper-tint); color: var(--copper); }
+.pill.neutral { background: var(--neutral-tint); color: var(--ink); }
+
+.reserve {
+  margin-top: 0.75rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+.reserve-label {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 0.6rem;
+}
+.reserve progress {
+  display: block;
+  width: 100%;
+  height: 0.65rem;
+  accent-color: var(--green);
+}
+
+/* Features */
+.features { padding-block: clamp(3.5rem, 8vw, 6rem); border-top: 1px solid var(--line); }
+.features h2, .how h2, .wl h2 { margin-bottom: 3rem; }
+.grid {
+  display: grid;
+  gap: 2.5rem 2rem;
+}
+.card { min-width: 0; padding-top: 1.5rem; border-top: 1px solid var(--ink); }
+.card p { margin-top: 0.75rem; color: var(--muted); }
+@media (min-width: 40rem) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 62rem) { .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+/* How it works */
+.how { padding-block: clamp(3.5rem, 8vw, 6rem); }
+.steps { list-style: none; display: grid; gap: 2.5rem; }
+.steps li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 1.25rem; min-width: 0; }
+.step-num {
+  font: 500 2.75rem/1 var(--serif);
+  color: var(--copper);
+}
+.steps p { margin-top: 0.5rem; color: var(--muted); }
+@media (min-width: 52rem) {
+  .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; }
+}
+
+/* Dark band */
+.night { background: var(--night); color: var(--night-fg); padding-block: clamp(3.5rem, 8vw, 6rem); }
+.night .eyebrow { color: var(--amber); }
+.night h2 { max-width: 46rem; }
+.night p.big {
+  margin-top: 1.75rem;
+  max-width: 40rem;
+  font-size: 1.15rem;
+  color: var(--night-muted);
+}
+.night :focus-visible { outline-color: var(--amber); }
+
+/* Waitlist */
+.wl { padding-block: clamp(3.5rem, 8vw, 6rem); }
+.wl h2 { margin-bottom: 1rem; }
+.wl > .wrap > p.intro { color: var(--muted); margin-bottom: 2rem; font-size: 1.05rem; }
+.wl-form { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0.75rem; }
+.field { flex: 1 1 16rem; min-width: 0; }
+.field label { display: block; font-weight: 600; margin-bottom: 0.4rem; }
+.field input {
+  display: block;
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.7rem 1rem;
+  border: 1.5px solid var(--field-border);
+  border-radius: 0.75rem;
+  background: var(--surface);
+  color: var(--ink);
+  font: 1rem/1.4 var(--sans);
+}
+.field input[aria-invalid="true"] { border-color: var(--copper); border-width: 2px; }
+.hint { margin-top: 0.4rem; font-size: 0.875rem; color: var(--muted); }
+.error { margin-top: 0.4rem; font-size: 0.9rem; font-weight: 600; color: var(--copper); }
+.wl-form .btn { flex: 0 0 auto; margin-top: 1.9rem; }
+.status { margin-top: 1.25rem; min-height: 1.6rem; font-weight: 600; color: var(--green); }
+
+/* Footer */
+.site-foot { border-top: 1px solid var(--line); padding-block: 2rem; font-size: 0.9rem; color: var(--muted); }
+.site-foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 1.5rem; }
+
+/* Wide screens */
+@media (min-width: 52rem) {
+  .hero { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; }
+}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to main content</a>
+
+<header class="site-head">
+  <div class="wrap bar">
+    <a class="brand" href="#top">
+      <span class="mark" aria-hidden="true">L</span>
+      <span>Ledgerly</span>
+    </a>
+    <nav aria-label="Primary">
+      <ul class="navlist">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#how">How it works</a></li>
+        <li><a class="btn primary small" href="#waitlist">Get early access</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero wrap" id="top" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <p class="eyebrow">Bookkeeping for independent work</p>
+      <h1 id="hero-title">Your books, <em>quietly</em> kept.</h1>
+      <p class="lead">Ledgerly turns invoices, receipts and bank activity into a clean ledger, and sets aside what you owe at tax time before you have to think about it.</p>
+      <div class="actions">
+        <a class="btn primary" href="#waitlist">Get early access</a>
+        <a class="btn ghost" href="#how">See how it works</a>
+      </div>
+      <p class="fine">Early access opens in waves. No card needed to join.</p>
+    </div>
+
+    <div class="mock">
+      <div class="mock-head">
+        <p class="mock-title">This quarter</p>
+        <p>Sample data</p>
+      </div>
+      <ul class="rows">
+        <li>
+          <div>
+            <p class="row-name">Halvorsen Studio</p>
+            <p class="row-meta">Invoice 1048 · Design retainer</p>
+          </div>
+          <div class="side">
+            <span class="amt">$4,200.00</span>
+            <span class="pill paid">Paid</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <p class="row-name">Marrow &amp; Finch</p>
+            <p class="row-meta">Invoice 1051 · Brand refresh</p>
+          </div>
+          <div class="side">
+            <span class="amt">$1,850.00</span>
+            <span class="pill pending">Awaiting payment</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <p class="row-name">Office supplies</p>
+            <p class="row-meta">Receipt · Stationery</p>
+          </div>
+          <div class="side">
+            <span class="amt">−$96.40</span>
+            <span class="pill neutral">Categorised</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <p class="row-name">Software subscriptions</p>
+            <p class="row-meta">Bank feed · Recurring</p>
+          </div>
+          <div class="side">
+            <span class="amt">−$38.00</span>
+            <span class="pill neutral">Categorised</span>
+          </div>
+        </li>
+      </ul>
+      <div class="reserve">
+        <p class="reserve-label">
+          <span>Q3 tax reserve</span>
+          <span>$1,134 of $1,420</span>
+        </p>
+        <progress value="80" max="100" aria-label="Q3 tax reserve, 80 percent set aside">80%</progress>
+      </div>
+    </div>
+  </section>
+
+  <section class="features" id="features" aria-labelledby="features-title">
+    <div class="wrap">
+      <p class="eyebrow">Features</p>
+      <h2 id="features-title">Everything a solo ledger needs. Nothing it doesn't.</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>Invoices that reconcile themselves</h3>
+          <p>Payments are matched to invoices as money lands, with a clear trail when a client pays late or in parts.</p>
+        </article>
+        <article class="card">
+          <h3>Receipts read in seconds</h3>
+          <p>Upload a receipt and Ledgerly suggests a category, keeping the original attached to the entry.</p>
+        </article>
+        <article class="card">
+          <h3>A tax reserve you can see</h3>
+          <p>Ledgerly estimates what you owe each quarter and holds that share apart, so it is never spent by accident.</p>
+        </article>
+        <article class="card">
+          <h3>Exports your accountant can read</h3>
+          <p>Clean CSV and PDF exports, organised the way accountants expect, with every line traceable to its source.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="how" id="how" aria-labelledby="how-title">
+    <div class="wrap">
+      <p class="eyebrow">How it works</p>
+      <h2 id="how-title">Three steps, one sitting a month.</h2>
+      <ol class="steps">
+        <li>
+          <span class="step-num" aria-hidden="true">01</span>
+          <div>
+            <h3>Connect</h3>
+            <p>Link your bank accounts and forward or upload your invoices. Past months are imported in one pass.</p>
+          </div>
+        </li>
+        <li>
+          <span class="step-num" aria-hidden="true">02</span>
+          <div>
+            <h3>Review</h3>
+            <p>Confirm the few entries Ledgerly is unsure about. Everything else is already in its place.</p>
+          </div>
+        </li>
+        <li>
+          <span class="step-num" aria-hidden="true">03</span>
+          <div>
+            <h3>File</h3>
+            <p>Export a ledger your accountant can work through in a single sitting, with receipts attached.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="night" aria-labelledby="night-title">
+    <div class="wrap">
+      <p class="eyebrow">Why Ledgerly</p>
+      <h2 id="night-title">Most bookkeeping software was built for accounting departments.</h2>
+      <p class="big">Ledgerly was built for the person who is the accounting department: quick to scan, honest about what it does not know, and calm when the quarter ends.</p>
+    </div>
+  </section>
+
+  <section class="wl" id="waitlist" aria-labelledby="wl-title">
+    <div class="wrap narrow">
+      <p class="eyebrow">Early access</p>
+      <h2 id="wl-title">Save your place in the first wave.</h2>
+      <p class="intro">We will send one email when your spot opens. You can unsubscribe at any time.</p>
+
+      <form class="wl-form" id="wl-form" novalidate>
+        <div class="field">
+          <label for="email">Work email</label>
+          <input id="email" name="email" type="email" autocomplete="email" spellcheck="false" required aria-describedby="email-hint email-error">
+          <p class="hint" id="email-hint">Use the address you send invoices from.</p>
+          <p class="error" id="email-error" hidden></p>
+        </div>
+        <button class="btn primary" type="submit">Join the waitlist</button>
+      </form>
+      <p class="status" id="wl-status" role="status"></p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>Ledgerly · Bookkeeping for freelancers</p>
+    <p>© 2026 Ledgerly</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var form = document.getElementById('wl-form');
+  var email = document.getElementById('email');
+  var error = document.getElementById('email-error');
+  var status = document.getElementById('wl-status');
+
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    var value = email.value.trim();
+    // Simple shape check; the server should validate again.
+    var looksValid = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value);
+
+    if (!looksValid) {
+      error.textContent = 'Enter an email address such as name@studio.com.';
+      error.hidden = false;
+      email.setAttribute('aria-invalid', 'true');
+      status.textContent = '';
+      email.focus();
+      return;
+    }
+
+    error.textContent = '';
+    error.hidden = true;
+    email.removeAttribute('aria-invalid');
+    // No waitlist endpoint is wired up yet, so nothing is sent from here.
+    status.textContent = 'Thanks. We will write when early access opens.';
+    form.reset();
+  });
+})();
+</script>
+</body>
+</html>

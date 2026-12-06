@@ -1,0 +1,592 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Splash Pals is a warm-water swim school for babies, toddlers, kids and tweens, with certified coaches and a playful, safe approach.">
+<meta name="color-scheme" content="light">
+<title>Splash Pals Swim School</title>
+<style>
+:root{
+  --cream:#FFF7EC; --paper:#FFFFFF; --ink:#0B2545; --ink-soft:#3D4E66;
+  --ocean:#0A5C75; --coral:#B93A1E; --coral-dark:#962E15; --sun:#FFD166;
+  --mint:#CFF5E7; --peach:#FFE1C9; --sky:#D6ECFF; --line:#6B7A90; --error:#9B1C1C;
+  --ring:#0A5C75;
+  --display:Georgia,"Iowan Old Style","Palatino Linotype","Times New Roman",serif;
+  --body:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --radius:22px;
+  --shadow:0 18px 40px -22px rgba(11,37,69,.45);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--ink);font:400 1rem/1.6 var(--body);overflow-x:hidden}
+img,svg{max-width:100%}
+h1,h2,h3{font-family:var(--display);line-height:1.12;margin:0 0 .5em;font-weight:700;letter-spacing:-.01em}
+h1{font-size:clamp(2.4rem,1.2rem + 4.6vw,4.6rem)}
+h2{font-size:clamp(1.9rem,1.2rem + 2.4vw,2.9rem)}
+h3{font-size:1.4rem}
+p{margin:0 0 1em}
+em{font-style:italic;color:var(--coral)}
+.dark em{color:var(--sun)}
+.dark .eyebrow{color:var(--sun)}
+.dark :focus-visible{outline-color:var(--sun)}
+a{color:var(--ocean);text-underline-offset:.2em}
+.wrap{width:min(1120px,calc(100% - 2rem));margin-inline:auto}
+.section{padding-block:clamp(3.5rem,7vw,5.5rem)}
+.eyebrow{display:inline-block;font:700 .85rem/1 var(--body);letter-spacing:.14em;text-transform:uppercase;margin:0 0 1rem;color:var(--coral)}
+.lede{font-size:clamp(1.05rem,.98rem + .4vw,1.25rem);max-width:38rem}
+
+/* focus: visible on every background */
+:focus{outline:none}
+:focus-visible{outline:3px solid var(--ring);outline-offset:3px;border-radius:6px}
+
+/* skip link */
+.skip{position:absolute;left:1rem;top:-4rem;z-index:100;background:var(--sun);color:var(--ink);padding:.7rem 1rem;border-radius:12px;font-weight:700;text-decoration:none}
+.skip:focus{top:1rem}
+
+/* header */
+.site-header{background:var(--cream)}
+.site-header .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem 1.5rem;padding-block:.75rem}
+.brand{display:inline-flex;align-items:center;gap:.6rem;color:var(--ink);text-decoration:none;font:700 1.35rem/1 var(--display)}
+.brand svg{width:44px;height:44px;flex:none}
+.site-nav ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.25rem}
+.site-nav a{display:inline-flex;align-items:center;min-height:44px;padding:.5rem .85rem;border-radius:999px;color:var(--ink);text-decoration:none;font-weight:600}
+.site-nav a:hover{background:var(--mint)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:48px;padding:.75rem 1.4rem;border-radius:999px;border:2px solid transparent;font:700 1rem/1.2 var(--body);text-decoration:none;cursor:pointer;transition:transform .2s ease,background-color .2s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:var(--coral);color:#fff;box-shadow:0 10px 24px -12px rgba(185,58,30,.9)}
+.btn-primary:hover{background:var(--coral-dark)}
+.btn-ghost{background:transparent;color:var(--cream);border-color:var(--cream)}
+.btn-ghost:hover{background:rgba(255,247,236,.12)}
+.btn-ink{background:var(--ink);color:var(--cream)}
+.btn-ink:hover{background:#17386A}
+
+/* hero */
+.hero{position:relative;overflow:hidden;color:var(--cream);background:linear-gradient(160deg,var(--ink) 0%,var(--ocean) 100%);padding-block:clamp(3.5rem,8vw,6.5rem) clamp(4rem,8vw,6rem)}
+.hero .wrap{position:relative;z-index:1;display:grid;gap:2rem;align-items:center;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}
+.hero .eyebrow{color:var(--sun)}
+.hero .lede{color:#E7F3F8}
+.cta{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.5rem}
+.hero-art{justify-self:center;width:min(360px,100%)}
+.hero-art svg{width:100%;height:auto;animation:bob 6s ease-in-out infinite}
+.bubbles{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.bubble{position:absolute;bottom:-40px;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;border:2px solid rgba(255,247,236,.45);background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.55),rgba(127,216,232,.12) 60%);animation:rise var(--d) linear var(--delay) infinite}
+.bubbles.paused .bubble,.bubbles.paused ~ .hero-art svg{animation-play-state:paused}
+.pause-bubbles{position:relative;z-index:1;margin-top:2rem;background:transparent;color:var(--cream);border:2px solid rgba(255,247,236,.7);border-radius:999px;padding:.55rem 1.1rem;min-height:44px;font:600 .95rem/1 var(--body);cursor:pointer}
+.pause-bubbles:hover{background:rgba(255,247,236,.12)}
+.wave{display:block;width:100%;height:clamp(40px,6vw,80px);margin-top:-1px}
+
+/* programs */
+.cards{list-style:none;margin:2.5rem 0 0;padding:0;display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{position:relative;background:var(--paper);border-radius:var(--radius);padding:1.75rem 1.5rem 1.5rem;box-shadow:var(--shadow);overflow:hidden}
+.card::before{content:"";position:absolute;inset:0 0 auto 0;height:6px;background:var(--accent,var(--coral))}
+.badge{display:inline-block;padding:.35rem .75rem;border-radius:999px;background:var(--badge,var(--mint));color:var(--ink);font-weight:700;font-size:.9rem;margin-bottom:1rem}
+.ticks{list-style:none;padding:0;margin:1rem 0 0}
+.ticks li{position:relative;padding-left:1.7rem;margin-bottom:.5rem}
+.ticks li::before{content:"";position:absolute;left:0;top:.45rem;width:1rem;height:1rem;border-radius:50%;background:var(--accent,var(--coral));box-shadow:inset 0 0 0 4px var(--paper)}
+.card p{color:var(--ink-soft)}
+
+/* schedule */
+.table-wrap{margin-top:2rem;background:var(--paper);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+table{width:100%;border-collapse:collapse}
+caption{caption-side:top;text-align:left;padding:1.25rem 1.5rem;font-weight:600;color:var(--ink-soft)}
+th,td{text-align:left;padding:1rem 1.5rem;border-top:1px solid #E3E8EF;vertical-align:top}
+thead th{font:700 .8rem/1.2 var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);background:#F3F6FA;border-top:0}
+tbody th{font-family:var(--display);font-size:1.15rem;font-weight:700}
+
+/* safety (dark band) */
+.dark{background:var(--ink);color:var(--cream)}
+.dark h2{color:var(--cream)}
+.dark p{color:#D6E2F0}
+.safety-grid{display:grid;gap:2.5rem;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:start}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:1rem;counter-reset:step}
+.steps li{display:grid;grid-template-columns:2.75rem 1fr;gap:1rem;align-items:start;background:rgba(255,247,236,.06);border:1px solid rgba(255,247,236,.14);padding:1.1rem 1.2rem;border-radius:18px}
+.steps .num{width:2.75rem;height:2.75rem;border-radius:50%;background:var(--sun);color:var(--ink);display:grid;place-items:center;font:700 1.1rem/1 var(--display)}
+.steps strong{display:block;font-size:1.05rem;color:var(--cream);margin-bottom:.2rem}
+.steps span{color:#D6E2F0}
+
+/* stories */
+.quotes{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin:2.5rem 0 0;padding:0;list-style:none}
+.quote{margin:0;background:var(--peach);border-radius:var(--radius);padding:1.75rem}
+.quote blockquote{margin:0 0 1rem;font:italic 400 1.2rem/1.5 var(--display);color:var(--ink)}
+.quote figcaption{font-weight:700;color:var(--ink-soft);font-size:.95rem}
+
+/* booking */
+.book-wrap{display:grid;gap:2.5rem;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:start}
+.form-card{background:var(--paper);border-radius:var(--radius);box-shadow:var(--shadow);padding:clamp(1.25rem,3vw,2.25rem)}
+fieldset{border:0;margin:0 0 1.5rem;padding:0;min-width:0}
+legend{font:700 1.15rem/1.3 var(--display);padding:0;margin-bottom:.9rem;color:var(--ink)}
+.grid-2{display:grid;gap:1rem 1.1rem;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.field{display:flex;flex-direction:column;gap:.35rem;margin-bottom:1rem}
+.field label,.label{font-weight:700}
+.opt{font-weight:400;color:var(--ink-soft)}
+.hint{font-size:.92rem;color:var(--ink-soft);margin:0}
+input,select,textarea{font:inherit;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:14px;padding:.7rem .85rem;min-height:48px;width:100%}
+textarea{min-height:110px;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--ring);outline-offset:2px}
+input[aria-invalid="true"],select[aria-invalid="true"]{border-color:var(--error);border-width:2px;background:#FFF5F4}
+.error{color:var(--error);font-weight:700;font-size:.95rem;margin:0}
+.error[hidden]{display:none}
+.error-summary{border:2px solid var(--error);background:#FFF5F4;color:var(--ink);border-radius:16px;padding:1rem 1.2rem;margin-bottom:1.25rem}
+.error-summary .summary-title{font-weight:700;color:var(--error);margin:0 0 .4rem}
+.error-summary ul{margin:0;padding-left:1.2rem}
+.error-summary a{color:var(--ink);font-weight:600}
+.error-summary[hidden]{display:none}
+.form-actions{display:flex;flex-wrap:wrap;align-items:center;gap:1rem;margin-top:.5rem}
+.form-status{margin:1rem 0 0;font-weight:700;color:var(--ocean)}
+.form-status:empty{display:none}
+.contact-list{list-style:none;padding:0;margin:1.5rem 0 0;display:grid;gap:.9rem}
+.contact-list a{font-weight:700;font-size:1.05rem}
+.contact-list li{display:flex;gap:.7rem;align-items:flex-start}
+.contact-list svg{width:24px;height:24px;flex:none;margin-top:.15rem}
+
+/* footer */
+.site-footer{background:var(--ink);color:#D6E2F0;padding-block:3rem 2rem}
+.footer-grid{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2rem}
+.site-footer h2{font-size:1.5rem;color:var(--cream)}
+.site-footer a{color:var(--sun)}
+.site-footer ul{list-style:none;margin:0;padding:0}
+.site-footer li{margin-bottom:.4rem}
+.fine{margin-top:2.5rem;padding-top:1.25rem;border-top:1px solid rgba(255,247,236,.2);font-size:.9rem}
+
+/* decorative motion */
+@keyframes rise{
+  from{transform:translateY(0) scale(.9);opacity:0}
+  12%{opacity:1}
+  to{transform:translateY(-115vh) scale(1.08);opacity:0}
+}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-14px) rotate(1deg)}}
+
+@media (min-width:860px){
+  .hero .wrap{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}
+}
+@media (max-width:859px){
+  .hero .wrap,.safety-grid,.book-wrap{grid-template-columns:minmax(0,1fr)}
+  .hero-art{order:-1;width:min(260px,70%)}
+}
+@media (max-width:520px){
+  .site-nav a{padding-inline:.6rem}
+  .btn{width:100%}
+  .cta .btn{width:auto;flex:1 1 180px}
+  th,td{padding:.85rem 1rem}
+}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .bubble{display:none}
+}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Splash Pals, back to top">
+      <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+        <circle cx="32" cy="32" r="30" fill="#FFD166"/>
+        <path d="M8 36c6-5 10-5 16 0s10 5 16 0 10-5 16 0v8c-6 5-10 5-16 0s-10-5-16 0-10 5-16 0z" fill="#0A5C75"/>
+        <circle cx="24" cy="22" r="5" fill="#fff" stroke="#0B2545" stroke-width="2"/>
+        <circle cx="42" cy="16" r="3" fill="#fff" stroke="#0B2545" stroke-width="2"/>
+      </svg>
+      <span>Splash Pals</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="#programs">Programs</a></li>
+        <li><a href="#schedule">Schedule</a></li>
+        <li><a href="#safety">Safety</a></li>
+        <li><a href="#stories">Stories</a></li>
+        <li><a href="#book">Book a trial</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero dark" id="top" aria-labelledby="hero-title">
+  <div class="bubbles" id="bubbles" aria-hidden="true"></div>
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Warm-water lessons, ages 6 months to 13 years</p>
+      <h1 id="hero-title">Little <em>splashes</em>, big <em>confidence</em>.</h1>
+      <p class="lede">Certified coaches turn every kick and bubble into a game. Your child learns to float, glide and giggle their way to real swimming, in a pool that feels like play.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="#book">Book a free trial splash</a>
+        <a class="btn btn-ghost" href="#programs">Explore programs</a>
+      </div>
+      <button type="button" class="pause-bubbles" id="bubble-toggle">Pause the bubbles</button>
+    </div>
+
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 320 240" focusable="false">
+        <ellipse cx="160" cy="236" rx="120" ry="10" fill="#0B2545" opacity=".35"/>
+        <path d="M70 120c30-44 110-52 166-18l30-22c6 0 10 4 8 10l-12 30 12 30c2 6-2 10-8 10l-30-22c-56 34-136 26-166-18z" fill="#FFD166" stroke="#0B2545" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M238 110c-16 4-30 12-40 22" fill="none" stroke="#B93A1E" stroke-width="6" stroke-linecap="round"/>
+        <path d="M170 128c10 6 26 6 40 0" fill="none" stroke="#B93A1E" stroke-width="5" stroke-linecap="round"/>
+        <path d="M150 94c24-4 42 4 48 14" fill="none" stroke="#0B2545" stroke-width="0"/>
+        <circle cx="206" cy="108" r="13" fill="#fff" stroke="#0B2545" stroke-width="3"/>
+        <circle cx="209" cy="108" r="6" fill="#0B2545"/>
+        <circle cx="211" cy="105" r="2" fill="#fff"/>
+        <path d="M110 120c-18-6-24-20-22-30 14 4 22 12 28 22z" fill="#B93A1E" stroke="#0B2545" stroke-width="4" stroke-linejoin="round"/>
+        <circle cx="102" cy="70" r="12" fill="none" stroke="#7FD8E8" stroke-width="4"/>
+        <circle cx="66" cy="54" r="8" fill="none" stroke="#7FD8E8" stroke-width="4"/>
+        <circle cx="48" cy="28" r="5" fill="none" stroke="#7FD8E8" stroke-width="3"/>
+        <path d="M0 200c20-10 40-10 60 0s40 10 60 0 40-10 60 0 40 10 60 0 40-10 60 0 40 10 60 0v40H0z" fill="#0A5C75" opacity=".55"/>
+      </svg>
+    </div>
+  </div>
+  <svg class="wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <path d="M0 40c120-40 240 40 360 20s240-40 360 0 240 40 360 10 180-30 360-10V80H0z" fill="#FFF7EC"/>
+  </svg>
+</section>
+
+<section class="section" id="programs" aria-labelledby="programs-title">
+  <div class="wrap">
+    <p class="eyebrow">Programs</p>
+    <h2 id="programs-title">Four splashy programs, one for every age</h2>
+    <p class="lede">Every level builds on the last. Children move up when they are ready, never because the calendar says so.</p>
+    <ul class="cards">
+      <li class="card" style="--accent:#0A5C75;--badge:#CFF5E7">
+        <span class="badge">6 to 18 months</span>
+        <h3>Bubble Babies</h3>
+        <p>Gentle parent-and-baby sessions in warm water, with breath play, floating and plenty of cuddles.</p>
+        <ul class="ticks">
+          <li>Parent stays in the water</li>
+          <li>Songs, splashes and sensory play</li>
+        </ul>
+      </li>
+      <li class="card" style="--accent:#B93A1E;--badge:#FFE1C9">
+        <span class="badge">3 to 5 years</span>
+        <h3>Little Fish</h3>
+        <p>Face-in-the-water confidence, kicking games and a first independent float with a coach close by.</p>
+        <ul class="ticks">
+          <li>Groups of up to four</li>
+          <li>Floating toys and fun games</li>
+        </ul>
+      </li>
+      <li class="card" style="--accent:#0A5C75;--badge:#D6ECFF">
+        <span class="badge">6 to 9 years</span>
+        <h3>Wave Riders</h3>
+        <p>Freestyle, backstroke and safe diving basics in friendly, progress-driven groups.</p>
+        <ul class="ticks">
+          <li>Level-based progress cards</li>
+          <li>Water safety from day one</li>
+        </ul>
+      </li>
+      <li class="card" style="--accent:#B93A1E;--badge:#FFF0B3">
+        <span class="badge">10 to 13 years</span>
+        <h3>Dolphin Club</h3>
+        <p>Strokes, turns, endurance and rescue skills for capable young swimmers ready to go further.</p>
+        <ul class="ticks">
+          <li>Stroke technique coaching</li>
+          <li>Pathway to squad training</li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="schedule" aria-labelledby="schedule-title" style="padding-top:0">
+  <div class="wrap">
+    <p class="eyebrow">Schedule</p>
+    <h2 id="schedule-title">When we splash</h2>
+    <div class="table-wrap">
+      <table>
+        <caption>Weekly group lessons. Each lesson lasts 30 minutes, and times may vary by term.</caption>
+        <thead>
+          <tr>
+            <th scope="col">Program</th>
+            <th scope="col">Days</th>
+            <th scope="col">Start times</th>
+            <th scope="col">Coach</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Bubble Babies</th><td>Mon, Wed, Sat</td><td>9:00 and 10:00</td><td>Maya</td></tr>
+          <tr><th scope="row">Little Fish</th><td>Tue, Thu</td><td>4:30 and 5:15</td><td>Diego</td></tr>
+          <tr><th scope="row">Wave Riders</th><td>Mon, Wed</td><td>5:30</td><td>Dana</td></tr>
+          <tr><th scope="row">Dolphin Club</th><td>Fri, Sat</td><td>4:00 and 6:00</td><td>Ruiz</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section dark" id="safety" aria-labelledby="safety-title">
+  <div class="wrap safety-grid">
+    <div>
+      <p class="eyebrow">Our promise</p>
+      <h2 id="safety-title">Playful, and always <em>safe</em></h2>
+      <p>Fun is only fun when everyone feels secure. These are the four rules we never bend, whatever the program.</p>
+    </div>
+    <ol class="steps">
+      <li>
+        <span class="num" aria-hidden="true">1</span>
+        <div><strong>Certified coaches</strong><span>Every coach holds current lifeguard and first-aid certificates, renewed every year.</span></div>
+      </li>
+      <li>
+        <span class="num" aria-hidden="true">2</span>
+        <div><strong>Small ratios</strong><span>Under-fives never share a coach with more than four children, plus a second adult poolside.</span></div>
+      </li>
+      <li>
+        <span class="num" aria-hidden="true">3</span>
+        <div><strong>Warm, clean water</strong><span>Baby and toddler pools are kept at 32 °C (89.6 °F) and tested every morning.</span></div>
+      </li>
+      <li>
+        <span class="num" aria-hidden="true">4</span>
+        <div><strong>Parents welcome</strong><span>Watch every lesson from the viewing gallery, with a clear view of the whole pool.</span></div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="section" id="stories" aria-labelledby="stories-title">
+  <div class="wrap">
+    <p class="eyebrow">Stories</p>
+    <h2 id="stories-title">What our families say</h2>
+    <ul class="quotes">
+      <li class="quote">
+        <blockquote><p>Two weeks in, Arjun was blowing bubbles and floating on his back. The coaches make every lesson feel like a game.</p></blockquote>
+        <figcaption>Priya, parent of Arjun, Little Fish</figcaption>
+      </li>
+      <li class="quote" style="background:var(--mint)">
+        <blockquote><p>Our daughter used to scream at the sight of water. Now she asks for Saturdays and tells everyone she is a dolphin.</p></blockquote>
+        <figcaption>Tomas, parent of Lucia, Wave Riders</figcaption>
+      </li>
+      <li class="quote" style="background:var(--sky)">
+        <blockquote><p>Clear progress cards and friendly coaches. We never had to wonder what came next, and the kids never stop smiling.</p></blockquote>
+        <figcaption>Hannah, parent of Eli, Dolphin Club</figcaption>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="book" aria-labelledby="book-title" style="padding-top:0">
+  <div class="wrap book-wrap">
+    <div>
+      <p class="eyebrow">Free trial</p>
+      <h2 id="book-title">Book a free trial splash</h2>
+      <p class="lede">Pick a time and we will confirm by email within one working day. The trial is free, and there is no obligation to join.</p>
+      <ul class="contact-list">
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#0A5C75" d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+          <span>14 Lantern Lane, Riverside</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#0A5C75" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>
+          <span><a href="tel:+15550102468">(555) 010-2468</a></span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#0A5C75" d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm9 7 8-5H4z"/></svg>
+          <span><a href="mailto:hello@splashpals.example">hello@splashpals.example</a></span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="form-card">
+      <div class="error-summary" id="form-errors" tabindex="-1" role="alert" hidden></div>
+
+      <form id="book-form" novalidate>
+        <fieldset>
+          <legend>About you</legend>
+          <div class="grid-2">
+            <div class="field">
+              <label for="parent-name">Parent or guardian name <span class="opt">(required)</span></label>
+              <input id="parent-name" name="parentName" type="text" autocomplete="name" required>
+              <p class="error" id="parent-name-error" hidden></p>
+            </div>
+            <div class="field">
+              <label for="email">Email address <span class="opt">(required)</span></label>
+              <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required>
+              <p class="error" id="email-error" hidden></p>
+            </div>
+          </div>
+          <div class="field">
+            <label for="phone">Phone <span class="opt">(optional)</span></label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" aria-describedby="phone-hint">
+            <p class="hint" id="phone-hint">We will only call about your trial booking.</p>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>About your child</legend>
+          <div class="grid-2">
+            <div class="field">
+              <label for="child-name">Child's first name <span class="opt">(required)</span></label>
+              <input id="child-name" name="childName" type="text" autocomplete="off" required>
+              <p class="error" id="child-name-error" hidden></p>
+            </div>
+            <div class="field">
+              <label for="child-age">Child's age <span class="opt">(required)</span></label>
+              <select id="child-age" name="childAge" required>
+                <option value="">Choose an age</option>
+                <option value="0-1">6 to 18 months</option>
+                <option value="2-4">2 to 4 years</option>
+                <option value="5-9">5 to 9 years</option>
+                <option value="10-13">10 to 13 years</option>
+              </select>
+              <p class="error" id="child-age-error" hidden></p>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="program">Program</label>
+              <select id="program" name="program">
+                <option value="not-sure">Not sure yet</option>
+                <option value="bubble-babies">Bubble Babies</option>
+                <option value="little-fish">Little Fish</option>
+                <option value="wave-riders">Wave Riders</option>
+                <option value="dolphin-club">Dolphin Club</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="time-slot">Preferred time <span class="opt">(required)</span></label>
+              <select id="time-slot" name="timeSlot" required>
+                <option value="">Choose a time</option>
+                <option value="weekday-morning">Weekday morning</option>
+                <option value="weekday-after-school">Weekday after school</option>
+                <option value="saturday">Saturday</option>
+              </select>
+              <p class="error" id="time-slot-error" hidden></p>
+            </div>
+          </div>
+          <div class="field">
+            <label for="notes">Anything we should know <span class="opt">(optional)</span></label>
+            <textarea id="notes" name="notes" rows="4" aria-describedby="notes-hint"></textarea>
+            <p class="hint" id="notes-hint">For example: allergies, past swimming experience, or nerves about water.</p>
+          </div>
+        </fieldset>
+
+        <div class="form-actions">
+          <button class="btn btn-ink" type="submit">Request my free trial</button>
+        </div>
+        <p class="form-status" id="form-status" role="status"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h2>Splash Pals Swim School</h2>
+        <p>Warm water, happy kids, and coaches who love what they do.</p>
+      </div>
+      <nav aria-label="Footer">
+        <ul>
+          <li><a href="#programs">Programs</a></li>
+          <li><a href="#schedule">Schedule</a></li>
+          <li><a href="#safety">Safety promise</a></li>
+          <li><a href="#book">Book a free trial</a></li>
+        </ul>
+      </nav>
+      <div>
+        <p><strong>Opening hours</strong><br>Monday to Friday, 8:00 to 19:00<br>Saturday, 8:00 to 15:00</p>
+      </div>
+    </div>
+    <p class="fine">© Splash Pals Swim School. Sample content for illustration only.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // Decorative bubbles, generated only when JavaScript runs.
+  var field = document.getElementById('bubbles');
+  var toggle = document.getElementById('bubble-toggle');
+  for (var i = 0; i < 14; i++) {
+    var b = document.createElement('span');
+    b.className = 'bubble';
+    b.style.setProperty('--x', (Math.round(Math.random() * 95)) + '%');
+    b.style.setProperty('--s', (14 + Math.round(Math.random() * 34)) + 'px');
+    b.style.setProperty('--d', (9 + Math.round(Math.random() * 8)) + 's');
+    b.style.setProperty('--delay', (-Math.round(Math.random() * 12)) + 's');
+    field.appendChild(b);
+  }
+
+  // Start paused for people who prefer reduced motion.
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function setPaused(paused) {
+    field.classList.toggle('paused', paused);
+    document.querySelector('.hero-art svg').style.animationPlayState = paused ? 'paused' : 'running';
+    toggle.textContent = paused ? 'Play the bubbles' : 'Pause the bubbles';
+  }
+  setPaused(reduce);
+  toggle.addEventListener('click', function () {
+    setPaused(!field.classList.contains('paused'));
+  });
+
+  // Booking form validation with an error summary that links to each field.
+  var form = document.getElementById('book-form');
+  var summary = document.getElementById('form-errors');
+  var status = document.getElementById('form-status');
+  var rules = [
+    { id: 'parent-name', msg: 'Enter the parent or guardian name.', ok: function (v) { return v.trim().length > 1; } },
+    { id: 'email', msg: 'Enter an email address, such as name@example.com.', ok: function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()); } },
+    { id: 'child-name', msg: "Enter your child's first name.", ok: function (v) { return v.trim().length > 0; } },
+    { id: 'child-age', msg: "Choose your child's age.", ok: function (v) { return v !== ''; } },
+    { id: 'time-slot', msg: 'Choose a preferred time.', ok: function (v) { return v !== ''; } }
+  ];
+
+  function check() {
+    var errors = [];
+    rules.forEach(function (rule) {
+      var el = document.getElementById(rule.id);
+      var err = document.getElementById(rule.id + '-error');
+      var valid = rule.ok(el.value);
+      el.setAttribute('aria-invalid', valid ? 'false' : 'true');
+      err.hidden = valid;
+      err.textContent = valid ? '' : rule.msg;
+      if (valid) {
+        el.removeAttribute('aria-describedby');
+      } else {
+        el.setAttribute('aria-describedby', err.id);
+        errors.push({ el: el, msg: rule.msg });
+      }
+    });
+    return errors;
+  }
+
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    var errors = check();
+    status.textContent = '';
+    if (errors.length) {
+      summary.innerHTML = '';
+      var title = document.createElement('p');
+      title.className = 'summary-title';
+      title.textContent = errors.length === 1
+        ? 'There is 1 problem with your request:'
+        : 'There are ' + errors.length + ' problems with your request:';
+      var list = document.createElement('ul');
+      errors.forEach(function (item) {
+        var li = document.createElement('li');
+        var link = document.createElement('a');
+        link.href = '#' + item.el.id;
+        link.textContent = item.msg;
+        li.appendChild(link);
+        list.appendChild(li);
+      });
+      summary.appendChild(title);
+      summary.appendChild(list);
+      summary.hidden = false;
+      summary.focus();
+      errors[0].el.focus();
+      return;
+    }
+    var childName = document.getElementById('child-name').value.trim();
+    summary.hidden = true;
+    form.reset();
+    status.textContent = 'Thanks! Your free trial request for ' + childName + ' is in. We will email you within one working day.';
+  });
+})();
+</script>
+</body>
+</html>

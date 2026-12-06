@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Quiet Circle: meditation for a steadier day</title>
+<meta name="description" content="Quiet Circle is a meditation app with guided sessions for breath, body and sleep.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&family=Figtree:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light;--bg:#fafafa;--surface:#eeeeee;--ink:#181611;--muted:#575550;--heading:#724d00;--link:#2a737c;--accent:#2a737c;--fill:#2d767f;--fill-hover:#17656d;--on-fill:#ffffff;--accent2:#d5b17d;--line:#cdc8be;--font-display:"Hanken Grotesk",system-ui,sans-serif;--font-body:"Figtree",system-ui,sans-serif;--w-display:600;--step-n1:clamp(0.875rem,0.8721rem + 0.0143vw,0.885rem);--step-0:clamp(1rem,0.9823rem + 0.0886vw,1.062rem);--step-1:clamp(1.447rem,1.0336rem + 2.0671vw,2.894rem);--step-3:clamp(2.083rem,1.4876rem + 2.9771vw,4.167rem);--step-5:clamp(3rem,2.1429rem + 4.2857vw,6rem);--lh-display:1.15;--lh-body:1.7;--s-2:0.5rem;--s-3:0.75rem;--s-4:1rem;--s-5:1.5rem;--s-6:2rem;--s-7:3rem;--section-pad:clamp(4rem,3rem + 4vw,7rem);--measure:66ch;--d-fast:180ms;--d-base:260ms;--d-slow:480ms;--e-out:cubic-bezier(.16,1,.3,1)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:light}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:var(--step-0);line-height:var(--lh-body);text-wrap:pretty;overflow-x:clip}
+h1,h2,h3{font-family:var(--font-display);font-weight:var(--w-display);line-height:var(--lh-display);color:var(--heading);margin:0 0 var(--s-5);text-wrap:balance}
+h1{font-size:var(--step-5)}
+h2{font-size:var(--step-3)}
+h3{font-size:var(--step-1)}
+p,li,dd{max-width:var(--measure)}
+p{margin:0 0 var(--s-4)}
+a{color:var(--link);text-underline-offset:.2em}
+a:hover{color:var(--ink)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-inline-size:76rem;margin-inline:auto;padding-inline:clamp(1rem,4vw,3rem)}
+section{padding-block:var(--section-pad)}
+.skip{position:absolute;inset-inline-start:-999px;top:0;background:var(--bg);color:var(--ink);padding:var(--s-3) var(--s-4);z-index:10}
+.skip:focus{inset-inline-start:1rem;top:1rem}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s-3);padding-block:var(--s-4)}
+.wordmark{font-family:var(--font-display);font-weight:var(--w-display);font-size:1.25rem;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.top nav ul{list-style:none;display:flex;flex-wrap:wrap;align-items:center;margin:0;padding:0;gap:var(--s-2) var(--s-3)}
+.top nav a{display:inline-flex;align-items:center;min-height:44px;padding-inline:.5rem;color:var(--ink);text-decoration:none}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:.75em 1.4em;border:2px solid var(--ink);border-radius:0;background:var(--fill);color:var(--on-fill);font:600 var(--step-0)/1 var(--font-body);text-decoration:none;cursor:pointer;transition:background-color var(--d-fast),color var(--d-fast),transform var(--d-fast) var(--e-out)}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn:active{transform:translate3d(0,1px,0)}
+.u{position:relative;text-decoration:none}
+.u::after{content:"";position:absolute;inset-inline:0;bottom:-2px;height:2px;background:currentColor;transform:scaleX(.3);transform-origin:0 50%}
+.u:hover::after,.u:focus-visible::after{transform:scaleX(1)}
+.hero{padding-block:clamp(3rem,6vw,6rem) clamp(3rem,6vw,5rem)}
+.split{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s-7);align-items:start}
+@media (min-width:48rem){.split{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
+.lede{font-size:clamp(1.125rem,1rem + .5vw,1.375rem);margin-block-end:var(--s-6)}
+.art{margin:0}
+.art svg{display:block;max-inline-size:100%;block-size:auto;inline-size:100%}
+figcaption,small{font-size:var(--step-n1);color:var(--muted)}
+.g{column-width:18rem;column-gap:var(--s-5);margin-block-start:var(--s-6)}
+.tile{break-inside:avoid;margin-block-end:var(--s-5);background:var(--surface);border:1px solid var(--line);padding:var(--s-5)}
+.tile.tall{padding-block:var(--s-7)}
+.tile h3{margin-block-end:var(--s-3)}
+.tile p{margin:0;color:var(--ink)}
+.ruled{list-style:none;margin:0;padding:0;border-block-start:1px solid var(--line)}
+.ruled li{padding-block:var(--s-5);border-block-end:1px solid var(--line)}
+.ruled h3{margin-block-end:var(--s-2)}
+.ruled p{margin:0}
+.facts{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s-5);margin:0}
+.facts dt{font-family:var(--font-display);font-weight:var(--w-display);color:var(--heading);font-size:var(--step-1);line-height:var(--lh-display)}
+.facts dd{margin:0}
+@media (min-width:48rem){.facts{grid-template-columns:minmax(0,1fr) minmax(0,2fr);border-block-start:1px solid var(--line)}.facts>*{padding-block:var(--s-5);border-block-end:1px solid var(--line)}}
+.close-inner{max-inline-size:36rem}
+@media (min-width:48rem){.close-inner{margin-inline-start:33%}}
+footer{border-block-start:1px solid var(--line);padding-block:var(--s-6)}
+footer p{font-size:var(--step-n1);color:var(--muted);margin:0 0 var(--s-3)}
+footer a{color:var(--link)}
+@media (max-width:48rem){.g{display:grid;grid-template-columns:minmax(0,1fr);column-width:auto}.g>*{grid-column:1/-1}}
+@media (prefers-reduced-motion:no-preference){
+.rv{animation:rise var(--d-slow) var(--e-out) both;animation-delay:calc(var(--i,0)*70ms)}
+@keyframes rise{from{opacity:0;transform:translate3d(0,1rem,0)}}
+@supports (animation-timeline:view()){.unveil{animation:unveil linear forwards;animation-timeline:view();animation-range:entry 10% cover 35%}@keyframes unveil{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}}
+.lift{transition:transform var(--d-fast) var(--e-out),outline-color var(--d-fast)}
+.lift:hover{transform:translate3d(0,-4px,0);outline:1px solid var(--ink)}
+.u::after{transition:transform var(--d-base) var(--e-out)}
+}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}}
+@media (prefers-contrast:more){:root{--muted:var(--ink);--line:currentColor}}
+@media (forced-colors:active){.btn{border:1px solid}}
+a.btn,nav a{display:inline-flex;align-items:center}a.btn,button,nav a,[class*=btn]{min-height:44px}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="wrap top" id="top">
+  <a class="wordmark" href="#top">Quiet Circle</a>
+  <nav aria-label="Main">
+    <ul>
+      <li><a class="u" href="#sessions">Sessions</a></li>
+      <li><a class="u" href="#approach">Approach</a></li>
+      <li><a class="u" href="#details">Details</a></li>
+    </ul>
+  </nav>
+  <a class="btn" href="#start">Begin</a>
+</header>
+
+<main id="main">
+  <section class="hero wrap" aria-labelledby="hero-title">
+    <div class="split">
+      <div>
+        <h1 id="hero-title" class="rv" style="--i:0">Meditation for a steadier day</h1>
+        <p class="lede rv" style="--i:1">Quiet Circle offers guided sessions for breath, body and sleep, short enough to fit the day you already have.</p>
+        <p class="rv" style="--i:2"><a class="btn" href="#sessions">Start your first session</a></p>
+      </div>
+      <figure class="art unveil">
+        <svg viewBox="0 0 700 520" role="img" aria-labelledby="art-title art-desc">
+          <title id="art-title">Concentric arcs of light over a linen field</title>
+          <desc id="art-desc">Thin gold and teal arcs curve across a pale grey field above a single horizon line.</desc>
+          <rect width="700" height="520" fill="#eeeeee"/>
+          <path d="M-40 380 H740" stroke="#cdc8be" stroke-width="2" fill="none"/>
+          <path d="M80 380 A270 270 0 0 1 620 380" stroke="#d5b17d" stroke-width="3" fill="none"/>
+          <path d="M150 380 A200 200 0 0 1 550 380" stroke="#2a737c" stroke-width="2" fill="none"/>
+          <path d="M220 380 A130 130 0 0 1 480 380" stroke="#d5b17d" stroke-width="2" fill="none"/>
+          <path d="M290 380 A60 60 0 0 1 410 380" stroke="#2a737c" stroke-width="3" fill="none"/>
+          <rect x="0" y="380" width="700" height="140" fill="#fafafa"/>
+        </svg>
+        <figcaption>Arcs of light over linen, the shape each session is built around.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="sessions" class="wrap" aria-labelledby="sessions-title">
+    <h2 id="sessions-title">Sessions for the moment you are in</h2>
+    <div class="g">
+      <article class="tile lift">
+        <h3>Breath</h3>
+        <p>Slow, unhurried breathing for the moment you need to settle.</p>
+      </article>
+      <article class="tile lift tall">
+        <h3>Body scan</h3>
+        <p>Move your attention from the feet to the crown of the head, one part at a time.</p>
+      </article>
+      <article class="tile lift">
+        <h3>Walking</h3>
+        <p>A session to carry into a walk, with nothing to look at.</p>
+      </article>
+      <article class="tile lift tall">
+        <h3>Evening wind-down</h3>
+        <p>Loosen the day's thoughts before sleep, with a soft voice and nothing to read.</p>
+      </article>
+      <article class="tile lift">
+        <h3>Morning start</h3>
+        <p>A few quiet minutes before the first message of the day.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="approach" class="wrap" aria-labelledby="approach-title">
+    <div class="split">
+      <div>
+        <h2 id="approach-title">Short practice, kept steady</h2>
+        <p>Quiet Circle is built on a simple idea: a few honest minutes, repeated, do more than a long session you never start.</p>
+      </div>
+      <ul class="ruled">
+        <li>
+          <h3>Choose by mood</h3>
+          <p>Pick a session for how you feel, not for how much time you have to spare.</p>
+        </li>
+        <li>
+          <h3>Sit with a plain start</h3>
+          <p>Press play, get comfortable, and let the voice guide the rest.</p>
+        </li>
+        <li>
+          <h3>Come back tomorrow</h3>
+          <p>The practice is meant to be repeated, so the next session is always close at hand.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="details" class="wrap" aria-labelledby="details-title">
+    <h2 id="details-title">Details</h2>
+    <dl class="facts">
+      <dt>Format</dt>
+      <dd>Guided audio sessions you can play with headphones or a speaker.</dd>
+      <dt>Length</dt>
+      <dd>Choose a session that fits the time you have, from a minute or two to a longer sit.</dd>
+      <dt>Where</dt>
+      <dd>Use it at home, on a walk, or anywhere you can sit quietly.</dd>
+    </dl>
+  </section>
+
+  <section id="start" class="wrap" aria-labelledby="start-title">
+    <div class="close-inner">
+      <h2 id="start-title">Begin with one breath</h2>
+      <p>Pick a session and press play. The rest can wait.</p>
+      <p><a class="btn" href="#sessions">Choose a session</a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p><a class="u" href="#top">Back to top</a></p>
+  <p>&copy; 2026 Quiet Circle</p>
+</footer>
+</body>
+</html>

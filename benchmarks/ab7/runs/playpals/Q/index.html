@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Splash Pals Swimming School</title>
+<meta name="description" content="Splash Pals teaches children aged 3 to 12 to swim through play, in small friendly groups.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Titan+One&family=Lexend:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light;--bg:#fafafa;--surface:#eeeeee;--ink:#171611;--muted:#575550;--heading:#171611;--link:#037b29;--accent:#037b29;--fill:#1c963a;--fill-hover:#37a94c;--on-fill:#0c140c;--accent2:#2ecfd2;--line:#ccc9be;--font-display:"Titan One",system-ui,sans-serif;--font-body:"Lexend",system-ui,sans-serif;--w-display:400;--step-n1:clamp(0.875rem,0.8679rem + 0.0357vw,0.9rem);--step-0:clamp(1rem,0.9643rem + 0.1786vw,1.125rem);--step-1:clamp(1.229rem,0.8779rem + 1.7557vw,2.458rem);--step-2:clamp(1.536rem,1.0971rem + 2.1943vw,3.072rem);--step-3:clamp(1.92rem,1.3714rem + 2.7429vw,3.84rem);--step-4:clamp(2.4rem,1.7143rem + 3.4286vw,4.8rem);--step-5:clamp(2.6rem,1.9rem + 3.6vw,5.2rem);--lh-display:1.15;--lh-body:1.7;--s-1:.25rem;--s-2:.5rem;--s-3:.75rem;--s-4:1rem;--s-5:1.5rem;--s-6:2rem;--s-7:3rem;--s-8:4rem;--section-pad:clamp(4rem,7vw,8rem);--r-card:20px;--d-fast:160ms;--d-base:240ms;--d-slow:520ms;--e-out:cubic-bezier(.22,1,.36,1);--e-inout:cubic-bezier(.65,0,.35,1)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f120d;--surface:#1a2119;--ink:#f3f6ef;--muted:#c4cbbd;--heading:#f3f6ef;--link:#7fdc96;--accent:#7fdc96;--fill:#2fae4f;--fill-hover:#49c267;--on-fill:#06100a;--line:#3a4537}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f120d;--surface:#1a2119;--ink:#f3f6ef;--muted:#c4cbbd;--heading:#f3f6ef;--link:#7fdc96;--accent:#7fdc96;--fill:#2fae4f;--fill-hover:#49c267;--on-fill:#06100a;--line:#3a4537}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:var(--step-0);line-height:var(--lh-body);text-wrap:pretty;overflow-x:clip;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+h1,h2,h3{font-family:var(--font-display);font-weight:var(--w-display);line-height:var(--lh-display);color:var(--heading);margin:0 0 var(--s-5);text-wrap:balance}
+h1{font-size:var(--step-5)}
+h2{font-size:var(--step-3)}
+h3{font-size:var(--step-1)}
+p,li{max-width:62ch}
+p{margin:0 0 var(--s-4)}
+ul{padding-inline-start:1.2em}
+section{padding-block:var(--section-pad)}
+a{color:var(--link);text-underline-offset:.2em}
+a:hover{color:var(--ink)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+small,figcaption{font-size:var(--step-n1);color:var(--muted)}
+img,svg{display:block;max-width:100%;height:auto}
+figure{margin:0}
+.wrap{max-width:72rem;margin-inline:auto}
+.skip{position:absolute;left:-999px;top:auto;background:var(--surface);color:var(--ink);padding:var(--s-3) var(--s-4);border-radius:12px;z-index:20}
+.skip:focus{left:1rem;top:1rem}
+
+/* Header */
+header.site{padding-block:var(--s-4);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s-3)}
+.brand{display:inline-flex;align-items:center;gap:var(--s-2);font-family:var(--font-display);font-size:var(--step-1);color:var(--heading);text-decoration:none;min-height:44px}
+.brand svg{width:2rem;height:2rem;flex:none}
+header nav{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-3)}
+nav a{display:inline-flex;align-items:center;min-height:44px;padding-inline:var(--s-2);font-size:var(--step-0);font-weight:600;color:var(--ink)}
+nav a:hover{color:var(--link)}
+
+/* Buttons: solid pill blocks, toy-like squash */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:var(--s-4) var(--s-6);border:0;border-radius:999px;background:var(--fill);color:var(--on-fill);font:800 var(--step-1)/1.1 var(--font-body);text-decoration:none;cursor:pointer;box-shadow:0 6px 0 var(--accent2);transition:transform var(--d-fast) var(--e-out),background-color var(--d-fast) var(--e-out)}
+.btn:hover{background:var(--fill-hover);color:var(--on-fill)}
+.btn:active{transform:scale(.94,.9)}
+.btn:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.btn-sm{font-size:var(--step-0);padding:var(--s-3) var(--s-5);box-shadow:0 4px 0 var(--accent2)}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}.btn:active{transform:none}}
+@media (prefers-contrast:more){body{color:#171611}}
+@media (forced-colors:active){.btn,button{border:1px solid ButtonText}}
+
+/* Bands: each section is cut on a diagonal so it leans into the next */
+.band{clip-path:polygon(0 0,100% 4vw,100% 100%,0 calc(100% - 4vw))}
+.band.alt{background:var(--surface)}
+.hero{min-height:min(88svh,60rem);background:var(--bg)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:var(--s-7);align-items:center}
+.hero .art{min-height:min(28rem,60svh);width:100%;height:auto;border-radius:2rem;background:var(--surface)}
+.hero-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-4);margin:var(--s-7) 0 0;padding:0;list-style:none}
+.hero-cards li,.class-grid li{border-top:1px solid var(--line);padding-block:var(--s-4);max-width:none;min-width:0}
+.hero-cards h2{font-size:var(--step-0);margin-bottom:var(--s-2)}
+.hero-cards p{margin:0;color:var(--muted)}
+.rv{animation:none}
+@media (prefers-reduced-motion:no-preference){.rv{animation:wipe var(--d-base) var(--e-inout) both;animation-delay:calc(var(--i,0)*60ms)}@keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(-.5em)}}}
+@media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){.unveil{animation:unveil linear forwards;animation-timeline:view();animation-range:entry 10% cover 35%}@keyframes unveil{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}}}
+@media (prefers-reduced-motion:no-preference){.draw path[pathLength]{stroke-dasharray:1;stroke-dashoffset:1;animation:dr .6s var(--e-out) forwards;animation-delay:calc(var(--k,0)*150ms)}@keyframes dr{to{stroke-dashoffset:0}}}
+
+/* Classes */
+.class-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);gap:var(--s-4);margin:var(--s-6) 0 0;padding:0;list-style:none}
+.class-grid li{border-radius:0;box-shadow:none}
+.class-grid li:first-child{grid-column:span 2;font-size:1.5rem;background:var(--surface);padding-inline:var(--s-5);border-radius:var(--r-card)}
+.class-grid h3{margin-bottom:var(--s-2)}
+.class-grid p{margin:0;color:var(--muted)}
+
+/* Steps and photos */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s-7);align-items:center}
+.split img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:2rem}
+.steps{list-style:none;padding:0;margin:0;display:grid;gap:var(--s-4)}
+.steps li{border-top:1px solid var(--line);padding-block:var(--s-4);border-radius:0;box-shadow:none;max-width:none}
+.steps strong{font-family:var(--font-display);font-weight:400;font-size:var(--step-0);color:var(--heading);display:block;margin-bottom:var(--s-1)}
+.doing{display:flex;flex-wrap:wrap;gap:var(--s-3);list-style:none;padding:0;margin:var(--s-5) 0 0}
+.doing li{background:var(--bg);border:2px solid var(--line);border-radius:999px;padding:var(--s-3) var(--s-5);font-weight:600;max-width:none}
+
+/* Form */
+.book{background:var(--surface)}
+form.trial{display:grid;gap:var(--s-4);max-width:36rem;background:var(--bg);border-radius:var(--r-card);padding:var(--s-6);border:2px solid var(--line)}
+.field{display:grid;gap:var(--s-2);min-width:0}
+label{font-weight:600}
+input,select{font:inherit;min-height:44px;padding:var(--s-3) var(--s-4);border:2px solid var(--muted);border-radius:12px;background:var(--bg);color:var(--ink);width:100%}
+input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.hint{font-size:var(--step-n1);color:var(--muted)}
+.status{min-height:1.5em;font-weight:600;margin:0}
+form.trial .btn{justify-self:start}
+
+/* Footer */
+footer{padding-block:var(--s-7);border-top:2px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--s-4);align-items:center}
+footer nav{display:flex;flex-wrap:wrap;gap:var(--s-2)}
+
+@media (max-width:60rem){
+  .class-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+@media (max-width:48rem){
+  .hero-grid,.split{grid-template-columns:minmax(0,1fr)}
+  .hero-cards,.class-grid{grid-template-columns:minmax(0,1fr)}
+  .class-grid li:first-child{grid-column:auto}
+  .hero .art{min-height:0}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<header class="site wrap">
+  <a class="brand" href="#top" aria-label="Splash Pals home">
+    <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M16 2C11 10 7 15 7 20a9 9 0 0 0 18 0c0-5-4-10-9-18Z" fill="#2ecfd2"/><circle cx="12.5" cy="20" r="2" fill="#171611"/></svg>
+    Splash Pals
+  </a>
+  <nav aria-label="Main">
+    <a href="#classes">Classes</a>
+    <a href="#how">How a lesson goes</a>
+    <a href="#fun">What kids do</a>
+    <a class="btn btn-sm" href="#book">Book a free trial</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div>
+        <h1 id="hero-title" class="rv" style="--i:0">Learn to swim with a splash of play</h1>
+        <p class="rv" style="--i:1">Splash Pals teaches children aged 3 to 12 to float, kick and glide through games, songs and bubbles, in small, friendly groups.</p>
+        <p class="rv" style="--i:2"><a class="btn" href="#book">Book a free trial lesson</a></p>
+        <p class="rv" style="--i:3"><a href="#classes">Or see the classes first</a></p>
+      </div>
+      <svg class="art draw rv" style="--i:4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><defs><pattern id="p28130" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="3" fill="#171611"/></pattern></defs><rect width="1200" height="640" fill="#fafafa"/><path d="M612 640A220 220 0 0 1 1052 640Z" fill="#1c963a" fill-opacity=".9"/><g transform="rotate(-8 200 140)"><rect x="80" y="60" width="240" height="160" fill="#eeeeee"/><rect x="90" y="70" width="220" height="140" fill="url(#p28130)"/></g><path d="M636 283q16 -15 31 0t31 0t31 0t31 0t31 0t31 0t31 0t31 0" fill="none" stroke="#171611" stroke-width="6" stroke-linecap="round" pathLength="1" style="--k:0"/><path d="M715 512q15 -25 30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0" fill="none" stroke="#171611" stroke-width="6" stroke-linecap="round" pathLength="1" style="--k:1"/><path d="M310 87q15 -18 29 0t29 0t29 0t29 0t29 0t29 0t29 0t29 0" fill="none" stroke="#171611" stroke-width="6" stroke-linecap="round" pathLength="1" style="--k:2"/><path d="M344 277l30 -30l30 30l30 -30l30 30l30 -30l30 30l30 -30l30 30l30 -30l30 30" fill="none" stroke="#2ecfd2" stroke-width="6" stroke-linejoin="round" pathLength="1" style="--k:3"/><path d="M1031 114L1058 167H1005Z" fill="#1c963a" transform="rotate(81 1031 140)"/><circle cx="973" cy="313" r="11" fill="#2ecfd2"/><circle cx="497" cy="537" r="27" fill="none" stroke="#171611" stroke-width="5"/><path d="M319 292h35" stroke="#1c963a" stroke-width="7" stroke-linecap="round" transform="rotate(-30 337 292)"/><path d="M732 435L758 487H706Z" fill="#2ecfd2" transform="rotate(60 732 461)"/><circle cx="270" cy="68" r="13" fill="#171611"/><circle cx="740" cy="402" r="20" fill="none" stroke="#1c963a" stroke-width="5"/><path d="M123 569h42" stroke="#2ecfd2" stroke-width="7" stroke-linecap="round" transform="rotate(-49 144 569)"/><path d="M799 441L817 478H780Z" fill="#171611" transform="rotate(36 799 460)"/></svg>
+    </div>
+    <ul class="wrap hero-cards" aria-label="Lesson basics">
+      <li class="rv" style="--i:5">
+        <h2>What children do</h2>
+        <p>Bubbles, floating games and kicking with a board, all set to songs.</p>
+      </li>
+      <li class="rv" style="--i:6">
+        <h2>Ages</h2>
+        <p>Children aged 3 to 12, grouped by age and confidence in the water.</p>
+      </li>
+      <li class="rv" style="--i:7">
+        <h2>When</h2>
+        <p>Pick a time that suits your family when you book your free trial.</p>
+      </li>
+    </ul>
+  </section>
+
+  <section class="band alt" id="classes" aria-labelledby="classes-title">
+    <div class="wrap">
+      <h2 id="classes-title">Classes for every splash level</h2>
+      <p>Every child starts where they feel comfortable. Lessons move on only when they are ready.</p>
+      <ul class="class-grid">
+        <li>
+          <h3>Splashers, ages 3 to 5</h3>
+          <p>Getting used to the water: face games, bubbles, blowing out and first floats with a grown-up close by.</p>
+        </li>
+        <li>
+          <h3>Paddlers, ages 6 to 8</h3>
+          <p>Kicking, gliding and breathing rhythm, with a board for support.</p>
+        </li>
+        <li>
+          <h3>Dolphins, ages 9 to 12</h3>
+          <p>Stroke basics, turning, floating and safe pool habits.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band" id="how" aria-labelledby="how-title">
+    <div class="wrap split">
+      <figure>
+        <img class="unveil" src="https://cdn.stocksnap.io/img-thumbs/960w/SFW9PTO8C7.jpg" width="960" height="640" loading="lazy" alt="A child in a swimming pool, smiling as they swim with a school group">
+        <figcaption>Photo: <a href="https://stocksnap.io/photo/kids-swimming-SFW9PTO8C7" rel="noopener">Kristin Hardwick</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license noopener">CC0</a>, via Openverse</figcaption>
+      </figure>
+      <div>
+        <h2 id="how-title">How a lesson goes</h2>
+        <ul class="steps">
+          <li><strong>Warm up in the water</strong>Songs and splashing games help children feel at home.</li>
+          <li><strong>Practise one skill</strong>Each lesson focuses on one new move, with plenty of repeats.</li>
+          <li><strong>Play a game</strong>A favourite game finishes every lesson on a happy note.</li>
+          <li><strong>Talk with a grown-up</strong>Instructors tell parents what to practise at home.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt" id="fun" aria-labelledby="fun-title">
+    <div class="wrap split">
+      <div>
+        <h2 id="fun-title">What kids actually do</h2>
+        <p>Lessons are full of small, bright challenges, so children forget they are learning.</p>
+        <ul class="doing">
+          <li>Blow bubbles</li>
+          <li>Float on your back</li>
+          <li>Kick with a kickboard</li>
+          <li>Glide from the wall</li>
+          <li>Jump in from the side</li>
+        </ul>
+      </div>
+      <figure>
+        <img class="unveil" src="https://cdn.stocksnap.io/img-thumbs/960w/EQOZK44067.jpg" width="960" height="640" loading="lazy" alt="A swimming pool with clear blue water, ready for a lesson">
+        <figcaption>Photo: <a href="https://stocksnap.io/photo/swimming-pool-EQOZK44067" rel="noopener">Ian Prince</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license noopener">CC0</a>, via Openverse</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="book" id="book" aria-labelledby="book-title">
+    <div class="wrap">
+      <h2 id="book-title">Book your free trial lesson</h2>
+      <p>Tell us a little about your child and we will get back to you about a trial time.</p>
+      <form class="trial" id="trial-form" novalidate>
+        <div class="field">
+          <label for="child-name">Child's first name</label>
+          <input id="child-name" name="child" type="text" autocomplete="off" required aria-describedby="child-hint">
+          <span class="hint" id="child-hint">First name only, please.</span>
+        </div>
+        <div class="field">
+          <label for="child-age">Child's age</label>
+          <select id="child-age" name="age" required>
+            <option value="">Choose an age</option>
+            <option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="parent-email">Parent's email</label>
+          <input id="parent-email" name="email" type="email" autocomplete="email" required aria-describedby="email-hint">
+          <span class="hint" id="email-hint">We will only use it about this trial.</span>
+        </div>
+        <button class="btn" type="submit">Request my free trial</button>
+        <p class="status" id="form-status" role="status"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="brand" style="margin:0">Splash Pals swimming school</p>
+    <nav aria-label="Footer">
+      <a href="#classes">Classes</a>
+      <a href="#how">How a lesson goes</a>
+      <a href="#book">Book a trial</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var form = document.getElementById('trial-form');
+  var status = document.getElementById('form-status');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var missing = [];
+    ['child-name', 'child-age', 'parent-email'].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (!el.value.trim()) missing.push(el);
+    });
+    if (missing.length) {
+      status.textContent = 'Please fill in ' + missing.map(function (el) {
+        return el.labels[0].textContent.toLowerCase();
+      }).join(', ') + '.';
+      missing[0].focus();
+      return;
+    }
+    var name = document.getElementById('child-name').value.trim();
+    status.textContent = 'Thanks, ' + name + '. This page does not send requests yet, so nothing has been booked.';
+  });
+})();
+</script>
+</body>
+</html>

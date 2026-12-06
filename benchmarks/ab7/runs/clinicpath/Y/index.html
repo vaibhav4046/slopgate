@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Northgate Physio · Physiotherapy in Manchester</title>
+<meta name="description" content="Northgate Physio is a hands-on physiotherapy clinic in Manchester for sports injuries, back and neck pain, and post-surgery recovery.">
+<meta name="color-scheme" content="light dark">
+<style>
+  :root {
+    --bg: #f5f1ea;
+    --surface: #ece6db;
+    --ink: #14231f;
+    --muted: #4f5b56;
+    --green: #1f5c4c;
+    --green-hover: #174739;
+    --on-green: #f5f1ea;
+    --line: #cfc5b3;
+    --field-edge: #5f6b65;
+    --error: #9b2c1f;
+    --night: #0f1f1b;
+    --night-2: #162b25;
+    --night-ink: #f5f1ea;
+    --night-muted: #a9b5ae;
+    --brass: #d4b27a;
+    --focus: #14231f;
+    --focus-night: #d4b27a;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0f1f1b;
+      --surface: #162b25;
+      --ink: #f5f1ea;
+      --muted: #b9c4bd;
+      --green: #7fc2a9;
+      --green-hover: #9bd3bd;
+    --on-green: #0f1f1b;
+      --line: #2f4a42;
+      --field-edge: #8fa097;
+      --error: #f0a596;
+      --night: #0a1714;
+      --night-2: #112420;
+      --night-ink: #f5f1ea;
+      --night-muted: #b9c4bd;
+      --brass: #d4b27a;
+      --focus: #d4b27a;
+      --focus-night: #d4b27a;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0f1f1b;
+    --surface: #162b25;
+    --ink: #f5f1ea;
+    --muted: #b9c4bd;
+    --green: #7fc2a9;
+    --green-hover: #9bd3bd;
+    --on-green: #0f1f1b;
+    --line: #2f4a42;
+    --field-edge: #8fa097;
+    --error: #f0a596;
+    --night: #0a1714;
+    --night-2: #112420;
+    --night-ink: #f5f1ea;
+    --night-muted: #b9c4bd;
+    --brass: #d4b27a;
+    --focus: #d4b27a;
+    --focus-night: #d4b27a;
+    color-scheme: dark;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 1rem/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  img, svg { max-width: 100%; }
+  a { color: var(--green); text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+  a:hover { text-decoration-thickness: 2px; }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 2px; }
+  .night :focus-visible { outline-color: var(--focus-night); }
+
+  .wrap {
+    max-width: 1120px;
+    margin-inline: auto;
+    padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px));
+  }
+  .wrap-pad { padding-inline: clamp(16px, 5vw, 48px); }
+  section { padding-block: clamp(56px, 9vw, 112px); }
+
+  .serif { font-family: Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif; font-weight: 400; letter-spacing: -0.01em; }
+  .eyebrow {
+    display: inline-block;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--green);
+    margin: 0 0 16px;
+  }
+  .night .eyebrow { color: var(--brass); }
+  h1, h2, h3 { line-height: 1.12; margin: 0; }
+  h2 { font-size: clamp(2rem, 4.5vw, 3rem); }
+  h3 { font-size: 1.25rem; line-height: 1.3; }
+  p { margin: 0; }
+  .lede { font-size: clamp(1.0625rem, 1.6vw, 1.25rem); color: var(--muted); max-width: 60ch; }
+
+  .sr-only {
+    position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+  }
+  .skip-link {
+    position: absolute; left: 16px; top: -100px; z-index: 100;
+    background: var(--ink); color: var(--bg); padding: 12px 18px; border-radius: 4px; font-weight: 700;
+    text-decoration: none;
+  }
+  .skip-link:focus { top: 12px; outline: 3px solid var(--brass); outline-offset: 2px; }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    min-height: 48px; padding: 12px 24px; border-radius: 999px;
+    font-family: inherit; font-size: 1rem; font-weight: 600; line-height: 1.2;
+    text-decoration: none; cursor: pointer; border: 2px solid transparent;
+    transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+  }
+  .btn-primary { background: var(--green); color: var(--on-green); }
+  .btn-primary:hover { background: var(--green-hover); color: var(--on-green); }
+  .btn-ghost { border-color: currentColor; color: var(--ink); background: transparent; }
+  .btn-ghost:hover { background: var(--ink); color: var(--bg); }
+  .btn-ghost:focus-visible { outline-color: var(--focus); }
+  .btn-brass { background: var(--brass); color: #14231f; }
+  .btn-brass:hover { background: #e3c48f; color: #14231f; }
+  .night .btn-brass:focus-visible { outline-color: var(--brass); }
+
+  /* Header */
+  .site-header {
+    position: sticky; top: 0; z-index: 50;
+    background: color-mix(in srgb, var(--bg) 94%, transparent);
+    border-bottom: 1px solid var(--line);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+  .header-inner {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 8px 24px; padding-block: 10px;
+  }
+  .brand { display: inline-flex; align-items: center; gap: 12px; color: var(--ink); text-decoration: none; min-height: 44px; }
+  .brand-name { font-family: Georgia, "Times New Roman", serif; font-size: 1.3rem; letter-spacing: -0.01em; }
+  .brand-name span { color: var(--green); font-style: italic; }
+  .site-nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
+  .site-nav a {
+    display: inline-flex; align-items: center; min-height: 44px; padding: 8px 12px;
+    color: var(--ink); text-decoration: none; font-weight: 500; border-radius: 999px;
+  }
+  .site-nav a:hover { background: var(--surface); }
+  .site-nav .btn { min-height: 44px; padding: 8px 18px; font-size: 0.9375rem; }
+  .site-nav .btn-primary, .site-nav .btn-primary:hover { color: var(--on-green); }
+  .site-nav .btn-primary:hover { background: var(--green-hover); }
+
+  /* Hero */
+  .hero { padding-block: clamp(48px, 8vw, 96px) clamp(56px, 8vw, 104px); position: relative; overflow: hidden; }
+  .hero-grid { display: grid; gap: clamp(40px, 6vw, 80px); grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); align-items: center; }
+  .hero h1 { font-family: Georgia, "Iowan Old Style", "Palatino Linotype", serif; font-weight: 400; font-size: clamp(2.5rem, 6.2vw, 5rem); letter-spacing: -0.02em; }
+  .hero h1 em { color: var(--green); font-style: italic; }
+  .hero .lede { margin-top: 24px; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
+  .hero-art { min-width: 0; }
+  .hero-art svg { width: 100%; height: auto; display: block; }
+  .facts {
+    margin: 48px 0 0; display: grid; gap: 0; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+    border-top: 1px solid var(--line);
+  }
+  .facts div { padding: 20px 20px 0 0; }
+  .facts dt { font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  .facts dd { margin: 6px 0 0; font-family: Georgia, serif; font-size: 1.15rem; }
+
+  /* Services */
+  .services { background: var(--surface); }
+  .section-head { display: grid; gap: 16px; max-width: 720px; margin-bottom: clamp(32px, 5vw, 56px); }
+  .cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+  .card {
+    background: var(--bg); border: 1px solid var(--line); border-radius: 20px; padding: clamp(24px, 3vw, 32px);
+    display: flex; flex-direction: column; gap: 14px; height: 100%;
+  }
+  .card-num { font-family: Georgia, serif; font-style: italic; color: var(--green); font-size: 0.95rem; }
+  .card p { color: var(--muted); }
+  .card-link { margin-top: auto; font-weight: 600; }
+
+  /* Approach */
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; counter-reset: step; }
+  .steps li {
+    display: grid; grid-template-columns: minmax(64px, auto) 1fr; gap: 8px 24px;
+    padding-block: 32px; border-top: 1px solid var(--line);
+  }
+  .steps li:last-child { border-bottom: 1px solid var(--line); }
+  .step-num { font-family: Georgia, serif; font-size: clamp(2.5rem, 5vw, 3.5rem); line-height: 1; color: var(--green); }
+  .steps p { color: var(--muted); max-width: 60ch; }
+  .approach-grid { display: grid; gap: clamp(32px, 6vw, 80px); grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); align-items: start; }
+
+  /* Night band */
+  .night { background: var(--night); color: var(--night-ink); }
+  .night .lede, .night p.muted { color: var(--night-muted); }
+  .pull {
+    font-family: Georgia, "Iowan Old Style", serif; font-weight: 400;
+    font-size: clamp(1.75rem, 4vw, 2.75rem); line-height: 1.25; letter-spacing: -0.01em; max-width: 26ch;
+  }
+  .pull em { color: var(--brass); font-style: italic; }
+  .night-grid { display: grid; gap: 48px; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); align-items: end; }
+  .night .btn-ghost { color: var(--night-ink); }
+  .night .btn-ghost:hover { background: var(--night-ink); color: var(--night); }
+
+  /* Booking */
+  .book-grid { display: grid; gap: clamp(32px, 6vw, 80px); grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); align-items: start; }
+  .book-side .lede { margin-top: 20px; }
+  .contact-list { margin: 28px 0 0; padding: 0; list-style: none; display: grid; gap: 14px; }
+  .contact-list a { color: var(--ink); font-weight: 600; font-size: 1.125rem; text-decoration-color: var(--green); }
+  .contact-list .label { display: block; font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+
+  form { display: grid; gap: 22px; background: var(--surface); border: 1px solid var(--line); border-radius: 24px; padding: clamp(22px, 4vw, 40px); }
+  .field { display: grid; gap: 8px; min-width: 0; }
+  .field label, legend { font-weight: 600; }
+  .hint { font-size: 0.9375rem; color: var(--muted); }
+  .req { font-weight: 500; color: var(--muted); font-size: 0.9375rem; }
+  input[type="text"], input[type="email"], input[type="tel"], select, textarea {
+    width: 100%; min-height: 48px; padding: 10px 14px;
+    font: inherit; color: var(--ink); background: var(--bg);
+    border: 1.5px solid var(--field-edge); border-radius: 12px;
+  }
+  textarea { min-height: 120px; resize: vertical; }
+  input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  fieldset { border: 0; margin: 0; padding: 0; min-width: 0; display: grid; gap: 10px; }
+  .choices { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); }
+  .choice {
+    display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 10px 14px;
+    background: var(--bg); border: 1.5px solid var(--field-edge); border-radius: 12px; cursor: pointer;
+  }
+  .choice input { width: 20px; height: 20px; margin: 0; accent-color: var(--green); flex: none; }
+  .check { display: flex; gap: 12px; align-items: flex-start; font-size: 0.9375rem; color: var(--muted); }
+  .check input { width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--green); flex: none; }
+  .form-foot { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; }
+  .form-status { font-weight: 600; color: var(--green); min-height: 1.6em; }
+  .form-status.is-error { color: var(--error); }
+  .btn-submit { min-width: 220px; }
+
+  /* Hours + footer */
+  .hours-grid { display: grid; gap: clamp(32px, 5vw, 64px); grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+  table { width: 100%; border-collapse: collapse; font-size: 1rem; }
+  caption { text-align: left; font-family: Georgia, serif; font-size: 1.5rem; padding-bottom: 12px; caption-side: top; }
+  th, td { text-align: left; padding: 14px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-weight: 600; width: 55%; padding-right: 16px; }
+  td { color: var(--muted); }
+
+  .site-footer { background: var(--night-2); color: var(--night-muted); padding-block: 48px 40px; }
+  .footer-grid { display: grid; gap: 32px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
+  .site-footer h2 { font-family: Georgia, serif; font-size: 1.25rem; color: var(--night-ink); margin-bottom: 10px; }
+  .site-footer a { color: var(--night-ink); }
+  .site-footer p { margin: 0 0 6px; }
+  .legal { margin-top: 40px; padding-top: 24px; border-top: 1px solid #2f4a42; font-size: 0.875rem; }
+
+  /* Motion: subtle only, and off for reduced-motion users */
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+  }
+
+  /* Responsive */
+  @media (max-width: 880px) {
+    .hero-grid, .approach-grid, .night-grid, .book-grid, .hours-grid { grid-template-columns: minmax(0, 1fr); }
+    .hero-art { order: -1; max-width: 420px; }
+  }
+  @media (max-width: 480px) {
+    .header-inner { justify-content: center; }
+    .site-nav ul { justify-content: center; }
+    .site-nav li:not(:last-child) a { padding-inline: 8px; }
+    .btn-submit { width: 100%; min-width: 0; }
+    .cta-row .btn { width: 100%; }
+    .steps li { grid-template-columns: 1fr; gap: 6px; }
+    .step-num { font-size: 2.25rem; }
+    th { width: 50%; }
+  }
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="Northgate Physio, back to top">
+        <span class="brand-name">Northgate <span>Physio</span></span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#approach">Approach</a></li>
+          <li><a href="#hours">Hours</a></li>
+          <li><a class="btn btn-primary" href="#book">Book an assessment</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- Hero -->
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <p class="eyebrow">Physiotherapy in Manchester</p>
+          <h1 id="hero-title">Get moving again, with a plan built <em>around you.</em></h1>
+          <p class="lede">Northgate Physio is a hands-on clinic for sports injuries, back and neck pain, and recovery after surgery. You get a clear diagnosis, a written plan from the first session, and appointments that fit around your working week.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#book">Book an assessment</a>
+            <a class="btn btn-ghost" href="#services">See our services</a>
+          </div>
+          <dl class="facts">
+            <div><dt>First visit</dt><dd>60-minute assessment</dd></div>
+            <div><dt>Sessions</dt><dd>Weekday evenings and Saturdays</dd></div>
+            <div><dt>Approach</dt><dd>Hands-on care plus guided exercise</dd></div>
+          </dl>
+        </div>
+
+        <div class="hero-art">
+          <svg viewBox="0 0 480 520" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#1f5c4c"/>
+                <stop offset="1" stop-color="#0f3d32"/>
+              </linearGradient>
+            </defs>
+            <rect x="0" y="0" width="480" height="520" rx="28" fill="url(#g1)"/>
+            <g fill="none" stroke="#d4b27a" stroke-width="1.5" stroke-linecap="round" opacity="0.9">
+              <path d="M-20 380 C 120 300, 220 460, 500 330"/>
+              <path d="M-20 340 C 130 260, 240 420, 500 290"/>
+              <path d="M-20 300 C 140 220, 260 380, 500 250"/>
+              <path d="M-20 260 C 150 180, 280 340, 500 210"/>
+              <path d="M-20 220 C 160 140, 300 300, 500 170"/>
+              <path d="M-20 180 C 170 100, 320 260, 500 130"/>
+              <path d="M-20 140 C 180 60, 340 220, 500 90"/>
+            </g>
+            <circle cx="350" cy="130" r="64" fill="none" stroke="#f5f1ea" stroke-opacity="0.35" stroke-width="1.5"/>
+            <circle cx="350" cy="130" r="36" fill="#d4b27a" fill-opacity="0.85"/>
+            <text x="40" y="78" fill="#f5f1ea" font-family="Georgia, serif" font-size="30" font-style="italic">Northgate</text>
+            <text x="40" y="112" fill="#d4b27a" font-family="system-ui, sans-serif" font-size="13" letter-spacing="3">PHYSIOTHERAPY · MANCHESTER</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="services" id="services" aria-labelledby="services-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">What we treat</p>
+        <h2 id="services-title">Four areas, one clear route back.</h2>
+        <p class="lede">Whatever brought you in, we start with the cause rather than just the symptom, then build the plan around what you want to get back to.</p>
+      </div>
+      <ul class="cards">
+        <li class="card">
+          <span class="card-num" aria-hidden="true">01</span>
+          <h3>Sports injury rehabilitation</h3>
+          <p>Hamstring, ankle and shoulder injuries, from first assessment through to a safe return to training and competition.</p>
+        </li>
+        <li class="card">
+          <span class="card-num" aria-hidden="true">02</span>
+          <h3>Back, neck and joint pain</h3>
+          <p>Persistent stiffness, sciatica-type symptoms and repetitive strain, treated with hands-on work and progressive strengthening.</p>
+        </li>
+        <li class="card">
+          <span class="card-num" aria-hidden="true">03</span>
+          <h3>Post-surgery recovery</h3>
+          <p>Structured rehabilitation after joint replacement, ligament repair and other procedures, planned with your surgical team in mind.</p>
+        </li>
+        <li class="card">
+          <span class="card-num" aria-hidden="true">04</span>
+          <h3>Strength and movement</h3>
+          <p>Coached exercise to prevent injury and build capacity, for people who want to move better for the long term.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Approach -->
+  <section id="approach" aria-labelledby="approach-title">
+    <div class="wrap">
+      <div class="approach-grid">
+        <div>
+          <p class="eyebrow">How it works</p>
+          <h2 id="approach-title">Three steps, no guesswork.</h2>
+          <p class="lede" style="margin-top:20px">Every course of treatment at Northgate follows the same logic. You always know what we are doing, why we are doing it, and how we will know it is working.</p>
+        </div>
+        <ol class="steps">
+          <li>
+            <span class="step-num" aria-hidden="true">1</span>
+            <div>
+              <h3>Assessment</h3>
+              <p>A full hour with a chartered physiotherapist. We take your history, test how your body moves, and explain what we found in plain language.</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-num" aria-hidden="true">2</span>
+            <div>
+              <h3>Written plan</h3>
+              <p>You leave with goals, a timescale and a programme you can start the same day. Nothing is vague, and you can ask us to change it at any point.</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-num" aria-hidden="true">3</span>
+            <div>
+              <h3>Review and progress</h3>
+              <p>We check in regularly, measure progress against your goals, and adjust the plan so you keep moving forward rather than plateauing.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- Night band -->
+  <section class="night" aria-labelledby="night-title">
+    <div class="wrap">
+      <div class="night-grid">
+        <div>
+          <p class="eyebrow" id="night-title-eyebrow">Our promise</p>
+          <p class="pull" id="night-title">Most people leave their first session with a plan they can start <em>that same day.</em></p>
+        </div>
+        <div>
+          <p class="lede">If something doesn't feel right, tell us. We would rather change course early than keep you on a programme that isn't working.</p>
+          <div class="cta-row" style="margin-top:28px">
+            <a class="btn btn-brass" href="#book">Start with an assessment</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Booking -->
+  <section id="book" aria-labelledby="book-title">
+    <div class="wrap">
+      <div class="book-grid">
+        <div class="book-side">
+          <p class="eyebrow">Book</p>
+          <h2 id="book-title">Request your assessment.</h2>
+          <p class="lede">Tell us a little about what is going on and when suits you. We reply within one working day to confirm a time.</p>
+          <ul class="contact-list">
+            <li>
+              <span class="label">Phone</span>
+              <a href="tel:+441614960000">0161 496 0000</a>
+            </li>
+            <li>
+              <span class="label">Email</span>
+              <a href="mailto:hello@northgatephysio.example">hello@northgatephysio.example</a>
+            </li>
+            <li>
+              <span class="label">Location</span>
+              <span>Manchester city centre. Full address confirmed when you book.</span>
+            </li>
+          </ul>
+        </div>
+
+        <form id="enquiry" novalidate>
+          <div class="field">
+            <label for="name">Full name <span class="req">(required)</span></label>
+            <input type="text" id="name" name="name" autocomplete="name" required>
+          </div>
+
+          <div class="field">
+            <label for="email">Email address <span class="req">(required)</span></label>
+            <input type="email" id="email" name="email" autocomplete="email" required aria-describedby="email-hint">
+            <span class="hint" id="email-hint">We will only use this to reply to your enquiry.</span>
+          </div>
+
+          <div class="field">
+            <label for="phone">Phone number <span class="req">(optional)</span></label>
+            <input type="tel" id="phone" name="phone" autocomplete="tel" aria-describedby="phone-hint">
+            <span class="hint" id="phone-hint">Useful if you would prefer a call back.</span>
+          </div>
+
+          <div class="field">
+            <label for="concern">What would you like help with?</label>
+            <select id="concern" name="concern">
+              <option value="">Choose one</option>
+              <option value="sports">Sports injury</option>
+              <option value="back-neck">Back, neck or joint pain</option>
+              <option value="surgery">Post-surgery recovery</option>
+              <option value="strength">Strength and movement</option>
+              <option value="other">Something else</option>
+            </select>
+          </div>
+
+          <fieldset>
+            <legend>When would suit you best?</legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="time" value="weekday-morning"> Weekday mornings</label>
+              <label class="choice"><input type="radio" name="time" value="weekday-evening"> Weekday evenings</label>
+              <label class="choice"><input type="radio" name="time" value="saturday"> Saturdays</label>
+            </div>
+          </fieldset>
+
+          <div class="field">
+            <label for="message">Anything we should know? <span class="req">(optional)</span></label>
+            <textarea id="message" name="message" rows="4" aria-describedby="message-hint"></textarea>
+            <span class="hint" id="message-hint">For example, when the problem started or what you hope to get back to.</span>
+          </div>
+
+          <div class="check">
+            <input type="checkbox" id="consent" name="consent" required>
+            <label for="consent">I agree that Northgate Physio may contact me about this enquiry. <span class="req">(required)</span></label>
+          </div>
+
+          <div class="form-foot">
+            <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+            <button type="submit" class="btn btn-primary btn-submit">Send my enquiry</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Hours -->
+  <section class="services" id="hours" aria-labelledby="hours-title">
+    <div class="wrap">
+      <div class="hours-grid">
+        <div>
+          <p class="eyebrow">Visit us</p>
+          <h2 id="hours-title">Times that work around your week.</h2>
+          <p class="lede" style="margin-top:20px">We run evening and Saturday sessions so you do not have to take time off work for treatment.</p>
+        </div>
+        <table>
+          <caption>Opening hours</caption>
+          <tbody>
+            <tr><th scope="row">Monday to Friday</th><td>8:00 am to 8:00 pm</td></tr>
+            <tr><th scope="row">Saturday</th><td>9:00 am to 1:00 pm</td></tr>
+            <tr><th scope="row">Sunday and bank holidays</th><td>Closed</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h2>Northgate Physio</h2>
+        <p>Hands-on physiotherapy in Manchester.</p>
+      </div>
+      <div>
+        <h2>Contact</h2>
+        <p><a href="tel:+441614960000">0161 496 0000</a></p>
+        <p><a href="mailto:hello@northgatephysio.example">hello@northgatephysio.example</a></p>
+      </div>
+      <div>
+        <h2>Explore</h2>
+        <p><a href="#services">Services</a></p>
+        <p><a href="#approach">Approach</a></p>
+        <p><a href="#book">Book an assessment</a></p>
+      </div>
+    </div>
+    <p class="legal">&copy; 2026 Northgate Physio. Full privacy notice available on request.</p>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var form = document.getElementById('enquiry');
+    var status = document.getElementById('form-status');
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      var firstInvalid = null;
+      var fields = form.querySelectorAll('input[required], select[required], textarea[required]');
+      for (var i = 0; i < fields.length; i++) {
+        var field = fields[i];
+        var valid = field.checkValidity();
+        field.setAttribute('aria-invalid', valid ? 'false' : 'true');
+        if (!valid && !firstInvalid) firstInvalid = field;
+      }
+      if (firstInvalid) {
+        status.textContent = 'Please check the highlighted fields. ' + (firstInvalid.labels && firstInvalid.labels[0] ? firstInvalid.labels[0].textContent.replace('(required)', '').trim() + ' needs attention.' : '');
+        status.classList.add('is-error');
+        firstInvalid.focus();
+        return;
+      }
+      status.classList.remove('is-error');
+      status.textContent = 'Thank you. Your enquiry has been received and we will reply within one working day.';
+      form.reset();
+      form.querySelectorAll('[aria-invalid]').forEach(function (el) { el.removeAttribute('aria-invalid'); });
+    });
+  })();
+</script>
+</body>
+</html>

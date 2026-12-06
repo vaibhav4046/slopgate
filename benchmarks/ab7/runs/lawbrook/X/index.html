@@ -1,0 +1,750 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Brookfield &amp; Pryce | Family Law</title>
+<meta name="description" content="Brookfield &amp; Pryce is a family law practice handling divorce, custody, mediation and marital agreements with discretion and care.">
+<style>
+  :root {
+    --ivory: #f7f3ea;
+    --paper: #fffdf8;
+    --ink: #1b2430;
+    --muted: #5a5246;
+    --navy: #14213d;
+    --navy-2: #1d2d52;
+    --brass: #7a5c22;
+    --brass-dark: #5f4618;
+    --brass-light: #d4b26a;
+    --line: #d9d0bd;
+    --field-border: #6b6257;
+    --error: #9b2226;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Times New Roman", serif;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color-scheme: light;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--sans);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    color: var(--ink);
+    background: var(--ivory);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  img, svg { max-width: 100%; }
+  a { color: var(--brass); text-underline-offset: 3px; }
+  a:hover { color: var(--brass-dark); }
+
+  :focus-visible { outline: 3px solid var(--brass); outline-offset: 3px; border-radius: 2px; }
+
+  .skip-link {
+    position: absolute; left: 16px; top: -100px; z-index: 100;
+    background: var(--paper); color: var(--ink); padding: 12px 18px;
+    border: 2px solid var(--brass); border-radius: 4px; font-weight: 600; text-decoration: none;
+  }
+  .skip-link:focus { top: 16px; }
+
+  .wrap {
+    width: 100%;
+    max-width: 1160px;
+    margin-inline: auto;
+    padding-inline: max(20px, env(safe-area-inset-left, 0px)) max(20px, env(safe-area-inset-right, 0px));
+  }
+  section[id], header[id] { scroll-margin-top: 96px; }
+
+  .eyebrow {
+    display: inline-block;
+    font-family: var(--sans);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--brass);
+    margin: 0 0 14px;
+  }
+
+  h1, h2, h3 { font-family: var(--serif); font-weight: 500; line-height: 1.15; margin: 0; letter-spacing: -0.005em; }
+  h1 { font-size: clamp(2.3rem, 5.2vw, 4rem); }
+  h2 { font-size: clamp(1.9rem, 3.6vw, 2.75rem); }
+  h3 { font-size: 1.3rem; margin-bottom: 10px; }
+  p { margin: 0 0 1em; }
+  .lead { font-size: clamp(1.1rem, 1.6vw, 1.25rem); color: var(--muted); max-width: 40em; }
+
+  /* ---------- Buttons ---------- */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    min-height: 48px; padding: 12px 24px;
+    font: inherit; font-weight: 600; font-size: 1rem; letter-spacing: 0.01em;
+    text-decoration: none; border-radius: 2px; border: 1.5px solid transparent;
+    cursor: pointer; transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+  }
+  .btn-primary { background: var(--brass); color: #fff; }
+  .btn-primary:hover { background: var(--brass-dark); color: #fff; }
+  .btn-ghost { background: transparent; color: var(--ink); border-color: var(--ink); }
+  .btn-ghost:hover { background: var(--ink); color: var(--paper); }
+  .btn-light { background: var(--brass-light); color: var(--navy); }
+  .btn-light:hover { background: #e4c98b; color: var(--navy); }
+  .btn-outline-light { background: transparent; color: var(--ivory); border-color: var(--ivory); }
+  .btn-outline-light:hover { background: var(--ivory); color: var(--navy); }
+  .site-header :focus-visible, .band :focus-visible, .site-footer :focus-visible { outline-color: var(--brass-light); }
+
+  /* ---------- Header ---------- */
+  .site-header {
+    position: sticky; top: 0; z-index: 50;
+    background: var(--navy); color: var(--ivory);
+    border-bottom: 1px solid rgba(212, 178, 106, 0.35);
+  }
+  .site-header .wrap { display: flex; align-items: center; justify-content: space-between; min-height: 76px; gap: 16px; }
+  .brand { display: flex; align-items: center; gap: 14px; color: var(--ivory); text-decoration: none; }
+  .brand:hover { color: var(--ivory); }
+  .brand-mark {
+    display: grid; place-items: center; width: 44px; height: 44px;
+    border: 1px solid var(--brass-light); color: var(--brass-light);
+    font-family: var(--serif); font-size: 1rem; letter-spacing: 0.04em;
+  }
+  .brand-name { font-family: var(--serif); font-size: 1.35rem; line-height: 1.1; display: block; }
+  .brand-sub { font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--brass-light); display: block; margin-top: 3px; }
+
+  .nav-toggle {
+    display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 8px 14px;
+    background: transparent; color: var(--ivory); border: 1px solid rgba(247, 243, 234, 0.6);
+    font: inherit; font-size: 0.95rem; cursor: pointer; border-radius: 2px;
+  }
+  .nav-toggle:hover { border-color: var(--brass-light); color: var(--brass-light); }
+
+  .nav {
+    display: none; position: absolute; top: 100%; left: 0; right: 0;
+    background: var(--navy); border-top: 1px solid rgba(212, 178, 106, 0.35);
+    padding: 8px max(20px, env(safe-area-inset-left, 0px)) 20px;
+    flex-direction: column;
+  }
+  .nav.open { display: flex; }
+  .nav a { color: var(--ivory); text-decoration: none; padding: 12px 0; min-height: 44px; display: flex; align-items: center; border-bottom: 1px solid rgba(247,243,234,0.12); }
+  .nav a:hover { color: var(--brass-light); }
+  .nav .btn { margin-top: 14px; }
+  .header-cta { display: none; }
+
+  @media (min-width: 900px) {
+    .nav-toggle { display: none; }
+    .nav {
+      display: flex; position: static; flex-direction: row; align-items: center; gap: 30px;
+      background: none; border: 0; padding: 0;
+    }
+    .nav a { border: 0; padding: 8px 0; min-height: 0; font-size: 0.97rem; letter-spacing: 0.01em; }
+    .nav .btn { margin-top: 0; }
+    .header-cta { display: inline-flex; }
+    .site-header .wrap { position: relative; }
+  }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    position: relative; overflow: hidden;
+    background:
+      radial-gradient(1200px 500px at 90% -10%, rgba(122, 92, 34, 0.12), transparent 60%),
+      linear-gradient(180deg, var(--ivory), #efe8d8);
+    padding-block: clamp(56px, 9vw, 120px);
+  }
+  .hero-grid { display: grid; gap: 48px; align-items: center; }
+  @media (min-width: 900px) { .hero-grid { grid-template-columns: 1.35fr 1fr; gap: 72px; } }
+  .hero .actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 32px; }
+  .hero h1 em { font-style: italic; color: var(--brass); }
+
+  .hero-panel {
+    background: var(--paper); border: 1px solid var(--line); padding: 32px;
+    box-shadow: 0 1px 0 rgba(20,33,61,.04), 0 24px 48px -28px rgba(20,33,61,.35);
+  }
+  .hero-panel h2 { font-size: 1.5rem; margin-bottom: 18px; }
+  .hero-panel ul { list-style: none; padding: 0; margin: 0; }
+  .hero-panel li {
+    display: flex; justify-content: space-between; gap: 16px; padding: 14px 0;
+    border-top: 1px solid var(--line); font-size: 0.98rem;
+  }
+  .hero-panel li:first-child { border-top: 0; padding-top: 0; }
+  .hero-panel li span:last-child { color: var(--muted); text-align: right; }
+  .hero-panel .note { margin: 18px 0 0; font-size: 0.92rem; color: var(--muted); }
+
+  /* ---------- Sections ---------- */
+  .section { padding-block: clamp(64px, 9vw, 112px); }
+  .section-head { max-width: 680px; margin-bottom: clamp(36px, 5vw, 56px); }
+  .section-head p { color: var(--muted); margin-top: 16px; }
+  .rule { width: 56px; height: 1px; background: var(--brass); border: 0; margin: 0 0 22px; }
+
+  .practice-grid { display: grid; gap: 0; grid-template-columns: 1fr; border-top: 1px solid var(--line); }
+  @media (min-width: 700px) { .practice-grid { grid-template-columns: 1fr 1fr; column-gap: 56px; } }
+  @media (min-width: 1000px) { .practice-grid { grid-template-columns: 1fr 1fr 1fr; } }
+  .practice {
+    padding: 32px 0; border-bottom: 1px solid var(--line);
+  }
+  .practice .num { font-family: var(--serif); color: var(--brass); font-size: 0.95rem; letter-spacing: 0.08em; display: block; margin-bottom: 12px; }
+  .practice p { color: var(--muted); margin: 0; font-size: 1rem; }
+
+  /* Approach */
+  .approach { background: var(--paper); border-block: 1px solid var(--line); }
+  .steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 40px; counter-reset: step; }
+  @media (min-width: 800px) { .steps { grid-template-columns: repeat(3, 1fr); gap: 48px; } }
+  .steps li { border-top: 2px solid var(--navy); padding-top: 22px; }
+  .steps .step-no { font-family: var(--serif); font-size: 2.2rem; color: var(--brass); line-height: 1; display: block; margin-bottom: 14px; }
+  .steps p { color: var(--muted); margin: 0; }
+
+  /* Attorneys */
+  .team { display: grid; gap: 28px; grid-template-columns: 1fr; }
+  @media (min-width: 800px) { .team { grid-template-columns: 1fr 1fr; } }
+  .attorney {
+    background: var(--paper); border: 1px solid var(--line); padding: 36px;
+    display: grid; gap: 6px; align-content: start;
+  }
+  .attorney .role { font-size: 0.82rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--brass); font-weight: 600; margin: 0 0 6px; }
+  .attorney p { color: var(--muted); margin: 10px 0 0; }
+  .attorney .bar { width: 40px; height: 2px; background: var(--navy); margin-bottom: 14px; }
+  .attorney .placeholder { color: var(--muted); font-style: italic; }
+  .attorney a.inline-link { margin-top: 14px; font-weight: 600; display: inline-flex; align-items: center; min-height: 44px; }
+
+  /* Dark band */
+  .band {
+    background: var(--navy); color: var(--ivory);
+    padding-block: clamp(64px, 9vw, 104px);
+    position: relative;
+  }
+  .band::before {
+    content: ""; position: absolute; inset: 24px max(20px, env(safe-area-inset-left, 0px)) auto;
+    height: 1px; background: linear-gradient(90deg, transparent, rgba(212,178,106,.55), transparent);
+  }
+  .band h2 { color: var(--ivory); }
+  .band .eyebrow { color: var(--brass-light); }
+  .band p { color: #dfe3ea; }
+  .band-grid { display: grid; gap: 40px; align-items: center; }
+  @media (min-width: 900px) { .band-grid { grid-template-columns: 1.2fr 1fr; gap: 80px; } }
+  .contact-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 22px; }
+  .contact-list dt { font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--brass-light); margin-bottom: 4px; font-weight: 600; }
+  .contact-list dd { margin: 0; font-size: 1.1rem; }
+  .contact-list a { color: var(--ivory); }
+  .contact-list a:hover { color: var(--brass-light); }
+
+  /* Contact form */
+  .contact-grid { display: grid; gap: 56px; }
+  @media (min-width: 900px) { .contact-grid { grid-template-columns: 1fr 1.3fr; gap: 88px; } }
+  .form-card { background: var(--paper); border: 1px solid var(--line); padding: clamp(24px, 4vw, 44px); }
+  .form-grid { display: grid; gap: 22px; grid-template-columns: 1fr; }
+  @media (min-width: 640px) { .form-grid { grid-template-columns: 1fr 1fr; } }
+  .field { display: grid; gap: 8px; min-width: 0; }
+  .field.full { grid-column: 1 / -1; }
+  label, legend { font-weight: 600; font-size: 0.97rem; }
+  .req { color: var(--error); margin-left: 2px; }
+  .hint { font-size: 0.9rem; color: var(--muted); margin: 0; }
+  input[type="text"], input[type="email"], input[type="tel"], select, textarea {
+    font: inherit; font-size: 1rem; color: var(--ink); background: #fff;
+    border: 1.5px solid var(--field-border); border-radius: 2px;
+    min-height: 48px; padding: 10px 14px; width: 100%;
+  }
+  textarea { min-height: 140px; resize: vertical; }
+  input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid var(--brass); outline-offset: 1px; border-color: var(--ink); }
+  input[aria-invalid="true"], select[aria-invalid="true"], textarea[aria-invalid="true"] { border: 2px solid var(--error); }
+  .error { color: var(--error); font-size: 0.93rem; font-weight: 600; margin: 0; }
+  .error[hidden] { display: none; }
+
+  fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+  .choice-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+  .choice {
+    position: relative; display: inline-flex; align-items: center; min-height: 44px;
+    padding: 8px 16px; border: 1.5px solid var(--field-border); border-radius: 2px; background: #fff; cursor: pointer;
+  }
+  .choice input { width: 20px; height: 20px; margin: 0 10px 0 0; accent-color: var(--brass); }
+  .choice:has(input:checked) { border-color: var(--navy); background: #f1ecdf; }
+  .choice:has(input:focus-visible) { outline: 3px solid var(--brass); outline-offset: 2px; }
+
+  .consent { display: flex; gap: 12px; align-items: flex-start; font-size: 0.95rem; color: var(--muted); }
+  .consent input { width: 22px; height: 22px; margin: 2px 0 0; flex: none; accent-color: var(--brass); }
+  .consent-wrap { grid-column: 1 / -1; display: grid; gap: 6px; }
+
+  .error-summary {
+    border: 2px solid var(--error); background: #fdf2f2; color: var(--ink);
+    padding: 16px 20px; margin-bottom: 24px; border-radius: 2px;
+  }
+  .error-summary[hidden] { display: none; }
+  .error-summary h3 { font-family: var(--sans); font-size: 1rem; color: var(--error); margin: 0 0 8px; }
+  .error-summary ul { margin: 0; padding-left: 20px; }
+  .error-summary a { color: var(--error); font-weight: 600; }
+
+  .form-status {
+    margin-top: 20px; padding: 16px 20px; background: #eef4ec; border-left: 4px solid #2f6b3a; color: var(--ink);
+  }
+  .form-status[hidden] { display: none; }
+  .form-actions { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+  .form-actions .hint { max-width: 36ch; }
+
+  /* Footer */
+  .site-footer { background: #0f1a30; color: #d9dde6; padding-block: 56px 36px; font-size: 0.95rem; }
+  .footer-grid { display: grid; gap: 36px; }
+  @media (min-width: 800px) { .footer-grid { grid-template-columns: 2fr 1fr 1fr; } }
+  .site-footer h2 { font-family: var(--sans); font-size: 0.8rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--brass-light); margin-bottom: 14px; font-weight: 600; }
+  .site-footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+  .site-footer a { color: #e9ecf2; text-decoration: none; display: inline-flex; min-height: 36px; align-items: center; }
+  .site-footer a:hover { color: var(--brass-light); text-decoration: underline; }
+  .site-footer .brand-name { color: var(--ivory); }
+  .disclaimer {
+    margin-top: 40px; padding-top: 24px; border-top: 1px solid rgba(217, 221, 230, 0.2);
+    font-size: 0.86rem; color: #c3c9d5; max-width: 90ch;
+  }
+  .fine { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 18px; font-size: 0.86rem; color: #c3c9d5; }
+
+  .visually-hidden {
+    position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+  .reveal { animation: rise .9s ease both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header" id="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Brookfield and Pryce, home">
+      <span class="brand-mark" aria-hidden="true">B&amp;P</span>
+      <span>
+        <span class="brand-name">Brookfield &amp; Pryce</span>
+        <span class="brand-sub">Family Law</span>
+      </span>
+    </a>
+
+    <button class="nav-toggle" type="button" id="nav-toggle" aria-expanded="false" aria-controls="site-nav">
+      <span>Menu</span>
+    </button>
+
+    <nav class="nav" id="site-nav" aria-label="Primary">
+      <a href="#practice">Practice areas</a>
+      <a href="#approach">Our approach</a>
+      <a href="#attorneys">Attorneys</a>
+      <a href="#contact">Contact</a>
+      <a class="btn btn-light header-cta" href="#consult">Request a consultation</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div class="reveal">
+        <p class="eyebrow">Family law, handled with discretion</p>
+        <h1 id="hero-title">Steady counsel for the most personal chapters of <em>family life.</em></h1>
+        <p class="lead">Brookfield &amp; Pryce represents individuals and families through separation, divorce, custody, and the agreements that protect them. We listen first, explain every option plainly, and pursue the outcome that serves your children and your future.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#consult">Request a consultation</a>
+          <a class="btn btn-ghost" href="#practice">Explore practice areas</a>
+        </div>
+      </div>
+
+      <aside class="hero-panel reveal" aria-labelledby="panel-title">
+        <h2 id="panel-title">How we work with you</h2>
+        <ul>
+          <li><span>First conversation</span><span>Private, no obligation</span></li>
+          <li><span>Communication</span><span>Direct access to counsel</span></li>
+          <li><span>Approach</span><span>Negotiation before litigation</span></li>
+          <li><span>Office</span><span>Appointments in person or by video</span></li>
+        </ul>
+        <p class="note">Contacting us does not create an attorney-client relationship. Representation begins only after a signed engagement letter.</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Practice areas -->
+  <section class="section" id="practice" aria-labelledby="practice-title">
+    <div class="wrap">
+      <div class="section-head">
+        <hr class="rule">
+        <p class="eyebrow">Practice areas</p>
+        <h2 id="practice-title">Focused on family matters, and nothing else.</h2>
+        <p>Our attorneys concentrate on the issues that arise when a family changes shape. Each matter is handled with the same care, whether it is a simple agreement or a contested case.</p>
+      </div>
+
+      <div class="practice-grid">
+        <article class="practice">
+          <span class="num" aria-hidden="true">01</span>
+          <h3>Divorce &amp; separation</h3>
+          <p>Guidance through every stage of dissolution, from filing and temporary orders to final settlement, with a clear view of the timeline and costs.</p>
+        </article>
+        <article class="practice">
+          <span class="num" aria-hidden="true">02</span>
+          <h3>Child custody &amp; parenting plans</h3>
+          <p>Thoughtful parenting arrangements built around your child's routine, schooling and wellbeing, and modified as circumstances change.</p>
+        </article>
+        <article class="practice">
+          <span class="num" aria-hidden="true">03</span>
+          <h3>Mediation &amp; collaborative divorce</h3>
+          <p>Structured, respectful negotiation that keeps decisions in your hands and often avoids the cost and strain of a courtroom.</p>
+        </article>
+        <article class="practice">
+          <span class="num" aria-hidden="true">04</span>
+          <h3>Prenuptial &amp; postnuptial agreements</h3>
+          <p>Clear, enforceable agreements drafted with transparency, so both parties understand what they are signing and why.</p>
+        </article>
+        <article class="practice">
+          <span class="num" aria-hidden="true">05</span>
+          <h3>Support &amp; property division</h3>
+          <p>Careful analysis of spousal and child support, asset and debt division, and the financial disclosures that underpin a fair result.</p>
+        </article>
+        <article class="practice">
+          <span class="num" aria-hidden="true">06</span>
+          <h3>Protective orders</h3>
+          <p>Prompt, serious representation for people seeking protection from abuse or harassment, with attention to safety at every step.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Approach -->
+  <section class="section approach" id="approach" aria-labelledby="approach-title">
+    <div class="wrap">
+      <div class="section-head">
+        <hr class="rule">
+        <p class="eyebrow">Our approach</p>
+        <h2 id="approach-title">A deliberate process, from first call to final order.</h2>
+      </div>
+
+      <ol class="steps">
+        <li>
+          <span class="step-no" aria-hidden="true">i.</span>
+          <h3>Listen and assess</h3>
+          <p>We begin with a private conversation about your goals, your children, your finances and your concerns, so you understand where you stand before any decision is made.</p>
+        </li>
+        <li>
+          <span class="step-no" aria-hidden="true">ii.</span>
+          <h3>Plan the strategy</h3>
+          <p>We map realistic options, likely timelines and expected costs in writing, then recommend a path. You choose whether to negotiate, mediate or litigate.</p>
+        </li>
+        <li>
+          <span class="step-no" aria-hidden="true">iii.</span>
+          <h3>Resolve with clarity</h3>
+          <p>We pursue the strongest settlement available and document it carefully, keeping you informed at each step and prepared for court if it becomes necessary.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Attorneys -->
+  <section class="section" id="attorneys" aria-labelledby="attorneys-title">
+    <div class="wrap">
+      <div class="section-head">
+        <hr class="rule">
+        <p class="eyebrow">Attorneys</p>
+        <h2 id="attorneys-title">Counsel who know the work and the people in it.</h2>
+      </div>
+
+      <div class="team">
+        <article class="attorney">
+          <span class="bar" aria-hidden="true"></span>
+          <h3>[Partner name]</h3>
+          <p class="role">Founding Partner</p>
+          <p class="placeholder">[Biography. Describe years in practice, bar admissions, professional focus and community involvement.]</p>
+          <a class="inline-link" href="#consult">Contact [Partner name]<span class="visually-hidden"> through the consultation form</span></a>
+        </article>
+        <article class="attorney">
+          <span class="bar" aria-hidden="true"></span>
+          <h3>[Partner name]</h3>
+          <p class="role">Partner</p>
+          <p class="placeholder">[Biography. Describe years in practice, bar admissions, professional focus and community involvement.]</p>
+          <a class="inline-link" href="#consult">Contact [Partner name]<span class="visually-hidden"> through the consultation form</span></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact band -->
+  <section class="band" id="consult" aria-labelledby="consult-title">
+    <div class="wrap band-grid">
+      <div>
+        <p class="eyebrow">Begin here</p>
+        <h2 id="consult-title">Start with a private conversation.</h2>
+        <p>Tell us briefly what you are facing. A member of our team will respond within one business day to arrange a confidential consultation.</p>
+      </div>
+      <dl class="contact-list">
+        <div>
+          <dt>Telephone</dt>
+          <dd><a href="tel:+15550100148">(555) 010-0148</a></dd>
+        </div>
+        <div>
+          <dt>Email</dt>
+          <dd><a href="mailto:consult@brookfield-pryce.example">consult@brookfield-pryce.example</a></dd>
+        </div>
+        <div>
+          <dt>Office</dt>
+          <dd>[Street address]<br>[City, State ZIP]</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- Contact form -->
+  <section class="section" id="contact" aria-labelledby="contact-title">
+    <div class="wrap contact-grid">
+      <div>
+        <hr class="rule">
+        <p class="eyebrow">Contact</p>
+        <h2 id="contact-title">Request a consultation.</h2>
+        <p class="lead">Share a few details and we will be in touch. Please do not include sensitive documents or account numbers in this form.</p>
+        <p class="hint">Fields marked <span class="req" aria-hidden="true">*</span><span class="visually-hidden">with an asterisk</span> are required.</p>
+      </div>
+
+      <div class="form-card">
+        <div class="error-summary" id="form-errors" role="alert" tabindex="-1" hidden>
+          <h3>Please correct the following</h3>
+          <ul id="error-list"></ul>
+        </div>
+
+        <form id="consult-form" novalidate>
+          <div class="form-grid">
+            <div class="field">
+              <label for="name">Full name <span class="req" aria-hidden="true">*</span></label>
+              <input type="text" id="name" name="name" autocomplete="name" aria-required="true">
+              <p class="error" id="name-error" hidden></p>
+            </div>
+
+            <div class="field">
+              <label for="email">Email address <span class="req" aria-hidden="true">*</span></label>
+              <input type="email" id="email" name="email" autocomplete="email" aria-required="true">
+              <p class="error" id="email-error" hidden></p>
+            </div>
+
+            <div class="field">
+              <label for="phone">Phone <span class="hint">(optional)</span></label>
+              <input type="tel" id="phone" name="phone" autocomplete="tel" aria-describedby="phone-hint">
+              <p class="hint" id="phone-hint">Include an area code.</p>
+              <p class="error" id="phone-error" hidden></p>
+            </div>
+
+            <div class="field">
+              <label for="matter">Type of matter <span class="req" aria-hidden="true">*</span></label>
+              <select id="matter" name="matter" aria-required="true">
+                <option value="">Choose one</option>
+                <option>Divorce or separation</option>
+                <option>Child custody or parenting plan</option>
+                <option>Mediation</option>
+                <option>Prenuptial or postnuptial agreement</option>
+                <option>Support or property division</option>
+                <option>Protective order</option>
+                <option>Something else</option>
+              </select>
+              <p class="error" id="matter-error" hidden></p>
+            </div>
+
+            <fieldset class="field full">
+              <legend>Preferred way to hear from us</legend>
+              <div class="choice-row">
+                <label class="choice"><input type="radio" name="contact-pref" value="Phone" checked>Phone</label>
+                <label class="choice"><input type="radio" name="contact-pref" value="Email">Email</label>
+                <label class="choice"><input type="radio" name="contact-pref" value="Video">Video call</label>
+              </div>
+            </fieldset>
+
+            <div class="field full">
+              <label for="message">Briefly describe your situation <span class="req" aria-hidden="true">*</span></label>
+              <textarea id="message" name="message" aria-required="true" aria-describedby="message-hint"></textarea>
+              <p class="hint" id="message-hint">At least 20 characters. Avoid including personal financial details.</p>
+              <p class="error" id="message-error" hidden></p>
+            </div>
+
+            <div class="consent-wrap">
+              <label class="consent">
+                <input type="checkbox" id="consent" name="consent" aria-required="true">
+                <span>I agree that Brookfield &amp; Pryce may contact me about my enquiry. I understand that this form does not create an attorney-client relationship. <span class="req" aria-hidden="true">*</span></span>
+              </label>
+              <p class="error" id="consent-error" hidden></p>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button class="btn btn-primary" type="submit">Send my enquiry</button>
+            <p class="hint">We respond within one business day.</p>
+          </div>
+
+          <div class="form-status" id="form-status" role="status" hidden>
+            Thank you. Your enquiry has been received, and a member of our team will contact you within one business day.
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <span class="brand-name">Brookfield &amp; Pryce</span>
+        <p style="margin:10px 0 0;color:#c3c9d5;">Family law counsel for separation, divorce, custody and marital agreements.</p>
+      </div>
+      <div>
+        <h2>Visit</h2>
+        <p style="margin:0;">[Street address]<br>[City, State ZIP]</p>
+        <p style="margin:10px 0 0;">Monday to Friday<br>9:00 a.m. to 5:30 p.m.</p>
+      </div>
+      <div>
+        <h2>Navigate</h2>
+        <ul>
+          <li><a href="#practice">Practice areas</a></li>
+          <li><a href="#approach">Our approach</a></li>
+          <li><a href="#attorneys">Attorneys</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="disclaimer">Attorney advertising. This website provides general information only and is not legal advice. Past results do not predict or guarantee a similar outcome. Reading this site or contacting the firm does not create an attorney-client relationship.</p>
+
+    <div class="fine">
+      <span>&copy; <span id="year">2026</span> Brookfield &amp; Pryce. All rights reserved.</span>
+      <a href="#top">Back to top</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  // ---------- Mobile navigation ----------
+  var toggle = document.getElementById("nav-toggle");
+  var nav = document.getElementById("site-nav");
+  var toggleLabel = toggle.querySelector("span");
+
+  function setNav(open) {
+    nav.classList.toggle("open", open);
+    toggle.setAttribute("aria-expanded", String(open));
+    toggleLabel.textContent = open ? "Close" : "Menu";
+  }
+
+  toggle.addEventListener("click", function () {
+    setNav(toggle.getAttribute("aria-expanded") !== "true");
+  });
+
+  nav.addEventListener("click", function (e) {
+    if (e.target.closest("a")) setNav(false);
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") {
+      setNav(false);
+      toggle.focus();
+    }
+  });
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  // ---------- Consultation form ----------
+  var form = document.getElementById("consult-form");
+  var summary = document.getElementById("form-errors");
+  var summaryList = document.getElementById("error-list");
+  var status = document.getElementById("form-status");
+
+  var fields = [
+    { id: "name", msg: "Enter your full name.",
+      valid: function (v) { return v.trim().length > 0; } },
+    { id: "email", msg: "Enter an email address in the form name@example.com.",
+      valid: function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()); } },
+    { id: "phone", msg: "Enter a phone number with at least seven digits, or leave this field blank.",
+      valid: function (v) { return v.trim() === "" || (/^[+()\d\s.-]+$/.test(v.trim()) && v.replace(/\D/g, "").length >= 7); } },
+    { id: "matter", msg: "Choose the type of matter.",
+      valid: function (v) { return v !== ""; } },
+    { id: "message", msg: "Describe your situation in at least 20 characters.",
+      valid: function (v) { return v.trim().length >= 20; } },
+    { id: "consent", msg: "Confirm that we may contact you before submitting.",
+      isCheckbox: true, valid: function (el) { return el.checked; } }
+  ];
+
+  function setFieldError(field, message) {
+    var el = document.getElementById(field.id);
+    var err = document.getElementById(field.id + "-error");
+    var describedBy = [];
+    if (field.id === "phone") describedBy.push("phone-hint");
+    if (field.id === "message") describedBy.push("message-hint");
+
+    if (message) {
+      err.textContent = message;
+      err.hidden = false;
+      el.setAttribute("aria-invalid", "true");
+      describedBy.push(err.id);
+    } else {
+      err.textContent = "";
+      err.hidden = true;
+      el.removeAttribute("aria-invalid");
+    }
+    if (describedBy.length) el.setAttribute("aria-describedby", describedBy.join(" "));
+    else el.removeAttribute("aria-describedby");
+  }
+
+  function clearAllErrors() {
+    fields.forEach(function (f) { setFieldError(f, ""); });
+  }
+
+  function showSummary(problems) {
+    summaryList.innerHTML = "";
+    problems.forEach(function (p) {
+      var li = document.createElement("li");
+      var a = document.createElement("a");
+      a.href = "#" + p.id;
+      a.textContent = p.msg;
+      li.appendChild(a);
+      summaryList.appendChild(li);
+    });
+    summary.hidden = false;
+    summary.focus();
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    clearAllErrors();
+    status.hidden = true;
+
+    var problems = [];
+    fields.forEach(function (f) {
+      var el = document.getElementById(f.id);
+      var ok = f.valid(f.isCheckbox ? el : el.value);
+      if (!ok) {
+        setFieldError(f, f.msg);
+        problems.push({ id: f.id, msg: f.msg });
+      }
+    });
+
+    if (problems.length) {
+      showSummary(problems);
+      document.getElementById(problems[0].id).focus();
+      return;
+    }
+
+    summary.hidden = true;
+    form.reset();
+    status.hidden = false;
+    status.setAttribute("tabindex", "-1");
+    status.focus();
+  });
+
+  // Clear an error as soon as the visitor corrects the field.
+  fields.forEach(function (f) {
+    var el = document.getElementById(f.id);
+    var evt = f.isCheckbox ? "change" : "input";
+    el.addEventListener(evt, function () {
+      var current = f.valid(f.isCheckbox ? el : el.value);
+      if (current && document.getElementById(f.id + "-error").hidden === false) {
+        setFieldError(f, "");
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>

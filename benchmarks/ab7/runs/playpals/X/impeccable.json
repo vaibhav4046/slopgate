@@ -1,0 +1,174 @@
+[
+  {
+    "antipattern": "low-contrast",
+    "name": "Low contrast text",
+    "description": "Text does not meet WCAG AA contrast requirements (4.5:1 for body, 3:1 for large text). Increase the contrast between text and background.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "D:\\project\\slopgate-v2\\benchmarks\\ab7\\runs\\playpals\\X\\index.html",
+    "line": 361,
+    "snippet": "1.3:1 (need 4.5:1) — text #5ee6e0 on #d2f4ec (gradient on section.hero)"
+  },
+  {
+    "antipattern": "low-contrast",
+    "name": "Low contrast text",
+    "description": "Text does not meet WCAG AA contrast requirements (4.5:1 for body, 3:1 for large text). Increase the contrast between text and background.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "D:\\project\\slopgate-v2\\benchmarks\\ab7\\runs\\playpals\\X\\index.html",
+    "line": 362,
+    "snippet": "1.1:1 (need 4.5:1) — text #fff9f0 on #d2f4ec (gradient on section.hero) (and 1 more)"
+  },
+  {
+    "antipattern": "low-contrast",
+    "name": "Low contrast text",
+    "description": "Text does not meet WCAG AA contrast requirements (4.5:1 for body, 3:1 for large text). Increase the contrast between text and background.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "D:\\project\\slopgate-v2\\benchmarks\\ab7\\runs\\playpals\\X\\index.html",
+    "line": 362,
+    "snippet": "1.2:1 (need 4.5:1) — text #ffd166 on #d2f4ec (gradient on section.hero)"
+  },
+  {
+    "antipattern": "low-contrast",
+    "name": "Low contrast text",
+    "description": "Text does not meet WCAG AA contrast requirements (4.5:1 for body, 3:1 for large text). Increase the contrast between text and background.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "D:\\project\\slopgate-v2\\benchmarks\\ab7\\runs\\playpals\\X\\index.html",
+    "line": 363,
+    "snippet": "1.0:1 (need 4.5:1) — text #ddf2f4 on #d2f4ec (gradient on section.hero) (and 3 more)"
+  },
+  {
+    "antipattern": "low-contrast",
+    "name": "Low contrast text",
+    "description": "Text does not meet WCAG AA contrast requirements (4.5:1 for body, 3:1 for large text). Increase the contrast between text and background.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "D:\\project\\slopgate-v2\\benchmarks\\ab7\\runs\\playpals\\X\\index.html",
+    "line": 369,
+    "snippet": "1.2:1 (need 3:1) — text #ffd166 on #d2f4ec (gradient on section.hero) (and 2 more)"
+  },
+  {
+    "antipattern": "low-contrast",
+    "name": "Low contrast text",
+    "description": "Text does not meet WCAG AA contrast requirements (4.5:1 for body, 3:1 for large text). Increase the contrast between text and background.",
+    "severity": "advisory",
+    "category": "quality",
+    "file": "D:\\project\\slopgate-v2\\benchmarks\\ab7\\runs\\playpals\\X\\index.html",
+    "line": 351,
+    "snippet": ":hover state 4.3:1 (need 4.5:1) — text #0b2a3c on #f25444 (and 3 more)",
+    "advisory": true
+  },
+  {
+    "antipattern": "dark-glow",
+    "name": "Glowing shadow accents",
+    "description": "Colored glow shadows — a zero-offset chromatic halo (box- or text-shadow) on any background, or any colored blurred shadow on a dark background — are the default \"cool\" look of AI-generated UIs. Use neutral elevation shadows and subtle, purposeful lighting instead.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "D:\\project\\slopgate-v2\\benchmarks\\ab7\\runs\\playpals\\X\\index.html",
+    "line": 570,
+    "snippet": "Colored box-shadow glow (#ff6b5b) on dark background"
+  },
+  {
+    "antipattern": "icon-tile-stack",
+    "name": "Icon tile stacked above heading",
+    "description": "A small rounded-square icon container above a heading is the universal AI feature-card template — every generator outputs this exact shape. Try a side-by-side icon and heading, or let the icon sit in flow without its own container.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "D:\\project\\slopgate-v2\\benchmarks\\ab7\\runs\\playpals\\X\\index.html",
+    "line": 473,
+    "snippet": "56x56px icon tile above h3 \"Tiny ratios\""
+  },
+  {
+    "antipattern": "icon-tile-stack",
+    "name": "Icon tile stacked above heading",
+    "description": "A small rounded-square icon container above a heading is the universal AI feature-card template — every generator outputs this exact shape. Try a side-by-side icon and heading, or let the icon sit in flow without its own container.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "D:\\project\\slopgate-v2\\benchmarks\\ab7\\runs\\playpals\\X\\index.html",
+    "line": 480,
+    "snippet": "56x56px icon tile above h3 \"Safety first\""
+  },
+  {
+    "antipattern": "icon-tile-stack",
+    "name": "Icon tile stacked above heading",
+    "description": "A small rounded-square icon container above a heading is the universal AI feature-card template — every generator outputs this exact shape. Try a side-by-side icon and heading, or let the icon sit in flow without its own container.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "D:\\project\\slopgate-v2\\benchmarks\\ab7\\runs\\playpals\\X\\index.html",
+    "line": 487,
+    "snippet": "56x56px icon tile above h3 \"Progress you can see\""
+  },
+  {
+    "antipattern": "italic-serif-display",
+    "name": "Italic serif display headline",
+    "description": "Oversized italic serif (Fraunces, Recoleta, Playfair, Newsreader-italic) as the primary hero headline reads as taste in isolation but has become the universal AI-startup landing page hero. Set roman, or move to a non-serif display face. Editorial / magazine register may legitimately want this — judge by context.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "D:\\project\\slopgate-v2\\benchmarks\\ab7\\runs\\playpals\\X\\index.html",
+    "line": 362,
+    "snippet": "italic serif h1 (iowan old style) at 74px \"Little swimmers. Big splashes.\""
+  },
+  {
+    "antipattern": "hero-eyebrow-chip",
+    "name": "Hero eyebrow / pill chip",
+    "description": "A tiny uppercase letter-spaced label sitting immediately above an oversized hero headline — or the same shape rendered as a pill chip — is now the default AI SaaS hero. Drop the eyebrow, integrate the kicker into the headline, or run it as a navigation breadcrumb instead.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "D:\\project\\slopgate-v2\\benchmarks\\ab7\\runs\\playpals\\X\\index.html",
+    "line": 362,
+    "snippet": "eyebrow chip (tracked-caps) \"Certified swim school · Ages 6 months to\" above h1 \"Little swimmers. Big splashes.\""
+  },
+  {
+    "antipattern": "cramped-padding",
+    "name": "Cramped padding",
+    "description": "Text is too close to the edge of its container. Two shapes: (1) an element with its own text where the space between the rendered text and the border box is too small for the font size, and (2) a wrapper whose children's text lands flush against a visible boundary (border, outline, or non-transparent background) with nothing to inset it. Add at least 8px (ideally 12–16px) of space inside bordered, outlined, or colored containers.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "D:\\project\\slopgate-v2\\benchmarks\\ab7\\runs\\playpals\\X\\index.html",
+    "line": 462,
+    "snippet": "<section> \"why\": children flush against bg on all sides (no inset)"
+  },
+  {
+    "antipattern": "cramped-padding",
+    "name": "Cramped padding",
+    "description": "Text is too close to the edge of its container. Two shapes: (1) an element with its own text where the space between the rendered text and the border box is too small for the font size, and (2) a wrapper whose children's text lands flush against a visible boundary (border, outline, or non-transparent background) with nothing to inset it. Add at least 8px (ideally 12–16px) of space inside bordered, outlined, or colored containers.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "D:\\project\\slopgate-v2\\benchmarks\\ab7\\runs\\playpals\\X\\index.html",
+    "line": 511,
+    "snippet": "<div> \"table-wrap\": children flush against border+bg on all sides (no inset)"
+  },
+  {
+    "antipattern": "cramped-padding",
+    "name": "Cramped padding",
+    "description": "Text is too close to the edge of its container. Two shapes: (1) an element with its own text where the space between the rendered text and the border box is too small for the font size, and (2) a wrapper whose children's text lands flush against a visible boundary (border, outline, or non-transparent background) with nothing to inset it. Add at least 8px (ideally 12–16px) of space inside bordered, outlined, or colored containers.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "D:\\project\\slopgate-v2\\benchmarks\\ab7\\runs\\playpals\\X\\index.html",
+    "line": 619,
+    "snippet": "<section> \"faq\": children flush against bg on all sides (no inset)"
+  },
+  {
+    "antipattern": "cream-palette",
+    "name": "Cream / beige palette",
+    "description": "A warm cream or beige page background has become the default \"tasteful\" AI surface, reached for by reflex. Choose a background that comes from a deliberate palette, not the safe warm off-white.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "D:\\project\\slopgate-v2\\benchmarks\\ab7\\runs\\playpals\\X\\index.html",
+    "line": 0,
+    "snippet": "cream/beige page background rgb(255, 249, 240)"
+  },
+  {
+    "antipattern": "shape-assembled-illustration",
+    "name": "Shape-assembled illustration",
+    "description": "A large inline SVG that builds a pictorial scene from a pile of primitive shapes reads as placeholder clip art, not illustration. Icons, logos, and data graphics are fine at their scale; a hero-sized visual deserves real artwork, a photograph, or a deliberately drawn graphic.",
+    "severity": "advisory",
+    "category": "slop",
+    "file": "D:\\project\\slopgate-v2\\benchmarks\\ab7\\runs\\playpals\\X\\index.html",
+    "line": 0,
+    "snippet": "inline <svg> scene: 10 primitive shapes, ~480x400px, 5 fill colors",
+    "advisory": true
+  }
+]

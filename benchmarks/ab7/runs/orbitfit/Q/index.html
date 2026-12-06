@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="OrbitFit training dashboard for runners: weekly distance, heart-rate zones, upcoming sessions and recovery, shown with demo data.">
+<title>OrbitFit Training Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Hanken+Grotesk:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0b110f;--surface:#151d1a;--ink:#e5f7ef;--muted:#b4c1bc;--heading:#e7958f;--link:#e0a88e;--accent:#e0a88e;--fill:#e0a88e;--fill-hover:#f4bba0;--on-fill:#190f0a;--accent2:#cc8b86;--line:#2e3834;--font-display:"Cormorant Garamond",Georgia,serif;--font-body:"Hanken Grotesk",system-ui,sans-serif;--w-display:700;--step-n1:.875rem;--step-0:clamp(1rem,.9643rem + .1786vw,1.125rem);--step-1:clamp(1.05rem,.9963rem + .2686vw,1.238rem);--step-2:clamp(1.05rem,.9454rem + .5229vw,1.416rem);--step-3:clamp(1.146rem,.8186rem + 1.6371vw,2.292rem);--step-5:clamp(3rem,2.1429rem + 4.2857vw,6rem);--lh-display:1.05;--track-display:-.01em;--lh-body:1.6;--s-2:.5rem;--s-3:.75rem;--s-4:1rem;--s-5:1.5rem;--s-6:2rem;--s-7:3rem;--measure:66ch;--r-card:0;--d-fast:200ms;--d-base:300ms;--d-slow:600ms;--e-out:cubic-bezier(.25,1,.5,1)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark}}
+@media (prefers-contrast:more){:root{--muted:var(--ink);--line:currentColor}}
+*{box-sizing:border-box}
+body{margin:0;background-color:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:var(--step-0);line-height:var(--lh-body);text-wrap:pretty;overflow-x:clip;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px));padding-block-end:var(--s-7)}
+h1,h2,h3{font-family:var(--font-display);font-weight:var(--w-display);line-height:var(--lh-display);letter-spacing:var(--track-display);color:var(--heading);margin:0 0 var(--s-4);text-wrap:balance}
+h1{font-size:clamp(1.25rem,1rem + .8vw,1.75rem);margin:0}
+h2{font-size:var(--step-2)}
+h3{font-size:var(--step-1);margin-block-end:var(--s-3)}
+p{margin:0 0 var(--s-3);max-width:var(--measure)}
+a{color:var(--link);text-underline-offset:.2em}
+a:hover{color:var(--ink)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:0;background:var(--fill);color:var(--on-fill);padding:var(--s-3) var(--s-4);min-height:44px;z-index:5}
+.skip:focus{left:1rem;top:1rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:.75em 1.4em;border:2px solid var(--ink);border-radius:0;background:var(--fill);color:var(--on-fill);font:600 var(--step-0)/1 var(--font-body);text-decoration:none;cursor:pointer;transition:transform var(--d-fast) var(--e-out),background-color var(--d-fast)}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn:active{transform:translate3d(0,1px,0)}
+.topbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s-3);padding-block:var(--s-4);border-block-end:1px solid var(--line)}
+.brand{font-family:var(--font-display);font-weight:var(--w-display);font-size:var(--step-1);color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.topnav ul{display:flex;flex-wrap:wrap;list-style:none;margin:0;padding:0;gap:var(--s-2)}
+.topnav a{display:inline-flex;align-items:center;min-height:44px;padding-inline:var(--s-3);color:var(--ink);text-decoration:none;border-block-end:1px solid transparent}
+.topnav a:hover{border-block-end-color:var(--link);color:var(--ink)}
+.topnav a[aria-current="true"]{border-block-end-color:var(--link)}
+.art{width:min(220px,40vw);height:auto;aspect-ratio:1200/640;max-inline-size:100%}
+.hero{padding-block:var(--s-6) var(--s-5)}
+.hero-grid{display:grid;gap:var(--s-6);grid-template-columns:minmax(0,1fr)}
+@media (min-width:60rem){.hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);align-items:start}}
+.hero-copy .lede{color:var(--muted)}
+.hero-actions{display:flex;flex-wrap:wrap;gap:var(--s-3);align-items:center;margin-block:var(--s-4)}
+.status{min-height:1.6em;color:var(--muted);margin:0}
+.stats{display:grid;gap:var(--s-3);grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));margin-block-start:var(--s-5)}
+.tile{background:var(--surface);border:1px solid var(--line);padding:var(--s-4);min-width:0}
+.tile .num{font-family:var(--font-display);font-weight:var(--w-display);font-size:var(--step-3);line-height:1;color:var(--ink);font-variant-numeric:lining-nums tabular-nums;display:block;margin-block:var(--s-2)}
+.tile .lbl{color:var(--muted);font-size:var(--step-n1)}
+.panel{background:var(--surface);border:1px solid var(--line);padding:var(--s-5);min-width:0}
+.panel h2{font-size:var(--step-2);margin-block-end:var(--s-3)}
+.panel .sub{color:var(--muted);font-size:var(--step-n1);margin-block-end:var(--s-4)}
+.chart svg{display:block;inline-size:100%;block-size:auto;max-inline-size:100%;height:auto}
+.chart .axis{fill:var(--muted);font-size:var(--step-n1);font-family:var(--font-body);font-variant-numeric:tabular-nums}
+.chart .bar{fill:var(--accent)}
+.chart .gridline{stroke:var(--line);stroke-width:1}
+.chart .avg{stroke:var(--accent2);stroke-width:1.5;stroke-dasharray:4 4}
+.chart figcaption,.chart .summary{color:var(--muted);font-size:var(--step-n1);margin-block-start:var(--s-3)}
+.table-wrap{overflow-x:auto;max-inline-size:100%;border:1px solid var(--line)}
+table{width:100%;max-width:60rem;border-collapse:collapse;font-variant-numeric:tabular-nums;min-width:0}
+th,td{padding:var(--s-2) var(--s-3);border-block-end:1px solid var(--line);text-align:start;vertical-align:middle}
+td.n,th.n{text-align:end}
+th{color:var(--muted);font-weight:600;font-size:var(--step-n1)}
+th button{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;min-height:44px;cursor:pointer;color:var(--ink);font-weight:600;font-size:var(--step-n1)}
+th button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+th[aria-sort="ascending"] button::after{content:" \25B2";color:var(--link)}
+th[aria-sort="descending"] button::after{content:" \25BC";color:var(--link)}
+th.n button{justify-content:flex-end;width:100%}
+.zones{list-style:none;margin:0;padding:0;display:grid;gap:var(--s-3)}
+.zones li{display:grid;grid-template-columns:5.5rem minmax(0,1fr) 4.5rem;gap:var(--s-3);align-items:center;font-size:var(--step-n1)}
+.zones .track{block-size:.75rem;background:var(--line);position:relative}
+.zones .fill{position:absolute;inset-block:0;inset-inline-start:0;background:var(--accent)}
+.zones .v{text-align:end;font-variant-numeric:tabular-nums}
+.sessions{column-width:18rem;column-gap:var(--s-5)}
+.sessions>*{break-inside:avoid;margin-block-end:var(--s-5);display:block}
+.sess{position:relative;overflow:hidden;background:var(--surface);border:1px solid var(--line);padding:var(--s-5);min-width:0}
+.sess::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(229,247,239,.10) 50%,transparent 70%);transform:translateX(-100%);pointer-events:none}
+.sess:hover::after{transform:translateX(100%);transition:transform var(--d-slow) var(--e-out)}
+.sess .when{color:var(--muted);font-size:var(--step-n1)}
+.sess .type{font-family:var(--font-display);font-weight:var(--w-display);font-size:var(--step-2);color:var(--heading);margin:var(--s-2) 0 var(--s-2)}
+.sess p{margin:0;color:var(--ink)}
+.feed{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.feed li{display:grid;grid-template-columns:minmax(0,9rem) minmax(0,1fr);gap:var(--s-3);padding-block:var(--s-3);border-block-end:1px solid var(--line)}
+.feed time{color:var(--muted);font-variant-numeric:tabular-nums;font-size:var(--step-n1)}
+.states{display:grid;gap:var(--s-4)}
+.state{border-inline-start:3px solid var(--accent);padding-inline-start:var(--s-4);min-width:0}
+.state strong{display:block;font-weight:600}
+.state span{color:var(--muted);font-size:var(--step-n1)}
+.state .btn{margin-block-start:var(--s-3);min-height:44px}
+.demo-note{color:var(--muted);font-size:var(--step-n1);margin-block-start:var(--s-6)}
+section{padding-block:var(--s-6)}
+.section-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:var(--s-3);margin-block-end:var(--s-4)}
+.section-head p{margin:0;color:var(--muted);font-size:var(--step-n1)}
+.grid2{display:grid;gap:var(--s-5);grid-template-columns:minmax(0,1fr)}
+@media (min-width:60rem){.grid2{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}.sess::after{display:none}}
+@media (prefers-reduced-motion:no-preference){.rv{animation:fade var(--d-slow) var(--e-out) both;animation-delay:calc(var(--i,0)*90ms)}@keyframes fade{from{opacity:0}}}
+@media (forced-colors:active){.btn{border:1px solid}.tile,.panel,.sess{border:1px solid}}
+body{font-size:clamp(1rem,.95rem + .25vw,1.125rem)}
+h1{font-size:clamp(2.75rem,1rem + 6vw,6rem);line-height:1.05;} body{font-size:1rem;}
+:root{--step-0:1rem;--step-1:1.25rem;--step-2:1.563rem;--step-3:1.953rem;--step-4:2.441rem;--step-5:3.052rem;--s-1:.25rem;--s-8:4rem;}
+@media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){main section>*{animation:reveal linear forwards;animation-timeline:view();animation-range:entry 0% entry 40%}@keyframes reveal{from{transform:translate3d(0,1.5rem,0)}}}}
+section#overview{padding-block:clamp(3rem,6vw,6rem) clamp(4rem,7vw,8rem)}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<header class="topbar">
+  <a class="brand" href="#overview">OrbitFit</a>
+  <nav class="topnav" aria-label="Dashboard sections">
+    <ul>
+      <li><a href="#overview" aria-current="true">Overview</a></li>
+      <li><a href="#load">Training load</a></li>
+      <li><a href="#sessions">Upcoming sessions</a></li>
+      <li><a href="#activity">Activity</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+
+<section id="overview" class="hero" aria-labelledby="h-overview">
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <h1 id="h-overview">Training week of 30 November to 6 December</h1>
+      <p class="lede">Last week closed at 41.1 km, 16% below your eight-week average of 48.8 km, with recovery at 74 out of 100.</p>
+      <div class="hero-actions">
+        <button class="btn" type="button" id="plan-btn">Plan next week</button>
+        <p class="status" id="plan-status" role="status"></p>
+      </div>
+      <div class="stats" role="list" aria-label="Key figures, demo data">
+        <div class="tile rv" style="--i:0" role="listitem"><span class="lbl">Last week</span><span class="num">41.1 km</span><span class="lbl">4 runs</span></div>
+        <div class="tile rv" style="--i:1" role="listitem"><span class="lbl">Easy pace, 4-week avg</span><span class="num">5:44/km</span><span class="lbl">Down 8 s since October</span></div>
+        <div class="tile rv" style="--i:2" role="listitem"><span class="lbl">Recovery score</span><span class="num">74/100</span><span class="lbl">HRV 62 ms, sleep 7 h 22 min</span></div>
+        <div class="tile rv" style="--i:3" role="listitem"><span class="lbl">Next session</span><span class="num">Tempo</span><span class="lbl">Tue 8 Dec, 6 km at threshold</span></div>
+      </div>
+    </div>
+
+    <figure class="panel chart" style="margin:0">
+      <h2 id="h-chart">Weekly distance, last 8 weeks</h2>
+      <p class="sub">Demo data. Dashed line shows the 8-week average.</p>
+      <svg viewBox="0 0 640 280" role="img" aria-labelledby="chart-title chart-desc">
+        <title id="chart-title">Weekly running distance, last 8 weeks</title>
+        <desc id="chart-desc">Bar chart. Weeks starting 12 Oct to 30 Nov: 42, 48, 51, 39, 56, 60, 53 and 41 km. Average 48.8 km.</desc>
+        <g>
+          <line class="gridline" x1="44" y1="20" x2="630" y2="20"/>
+          <line class="gridline" x1="44" y1="80" x2="630" y2="80"/>
+          <line class="gridline" x1="44" y1="140" x2="630" y2="140"/>
+          <line class="gridline" x1="44" y1="200" x2="630" y2="200"/>
+          <line class="gridline" x1="44" y1="230" x2="630" y2="230"/>
+          <text class="axis" x="36" y="24" text-anchor="end">70</text>
+          <text class="axis" x="36" y="84" text-anchor="end">55</text>
+          <text class="axis" x="36" y="144" text-anchor="end">40</text>
+          <text class="axis" x="36" y="204" text-anchor="end">25</text>
+          <text class="axis" x="36" y="234" text-anchor="end">0</text>
+        </g>
+        <rect class="bar" x="66"  y="104" width="44" height="126"/>
+        <rect class="bar" x="134" y="86"  width="44" height="144"/>
+        <rect class="bar" x="202" y="77"  width="44" height="153"/>
+        <rect class="bar" x="270" y="113" width="44" height="117"/>
+        <rect class="bar" x="338" y="62"  width="44" height="168"/>
+        <rect class="bar" x="406" y="50"  width="44" height="180"/>
+        <rect class="bar" x="474" y="71"  width="44" height="159"/>
+        <rect class="bar" x="542" y="107" width="44" height="123"/>
+        <line class="avg" x1="44" y1="84.5" x2="630" y2="84.5"/>
+        <g class="axis" text-anchor="middle">
+          <text x="88" y="252">12 Oct</text>
+          <text x="156" y="252">19 Oct</text>
+          <text x="224" y="252">26 Oct</text>
+          <text x="292" y="252">2 Nov</text>
+          <text x="360" y="252">9 Nov</text>
+          <text x="428" y="252">16 Nov</text>
+          <text x="496" y="252">23 Nov</text>
+          <text x="564" y="252">30 Nov</text>
+        </g>
+      </svg>
+      <figcaption class="summary">Range 39 to 60 km. Latest week 41.1 km. Average 48.8 km.</figcaption>
+    </figure>
+  </div>
+  <div class="art-wrap" style="margin-block-start:var(--s-5)">
+    <svg class="art" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect width="1200" height="640" fill="#0b110f"/><g fill="none" stroke="#e0a88e" stroke-width="1.2"><path d="M582 650L204 650"/><path d="M583 641L49 571"/><path d="M585 632L219 534"/><path d="M587 623L90 417"/><path d="M592 615L264 426"/><path d="M597 607L170 280"/><path d="M603 601L335 333"/><path d="M610 594L282 168"/><path d="M617 589L428 262"/><path d="M625 585L419 88"/><path d="M634 582L536 217"/><path d="M643 581L573 47"/><path d="M652 580L652 202"/><path d="M661 581L731 47"/><path d="M670 582L768 217"/><path d="M679 585L885 88"/><path d="M687 589L876 262"/><path d="M695 594L1022 168"/><path d="M702 601L969 333"/><path d="M708 607L1134 280"/><path d="M713 615L1040 426"/><path d="M717 623L1214 417"/><path d="M720 632L1085 534"/><path d="M722 641L1255 571"/><path d="M722 650L1100 650"/><path d="M473 650A179 179 0 0 1 831 650"/><path d="M364 650A288 288 0 0 1 940 650"/><path d="M255 650A397 397 0 0 1 1049 650"/><rect x="22" y="22" width="1156" height="596"/><rect x="34" y="34" width="1132" height="572"/></g><polygon points="452,650 452,610 512,610 512,570 582,570 582,530 722,530 722,570 792,570 792,610 852,610 852,650" fill="#151d1a" stroke="#e0a88e" stroke-width="1.2"/></svg>
+  </div>
+</section>
+
+<section id="load" aria-labelledby="h-load">
+  <div class="section-head">
+    <h2 id="h-load">Training load</h2>
+    <p>Demo data. Select a column heading to sort.</p>
+  </div>
+  <div class="grid2">
+    <div class="panel">
+      <h3>Recent runs</h3>
+      <div class="table-wrap" tabindex="0" role="region" aria-labelledby="h-runs-tbl">
+        <table id="runs">
+          <caption id="h-runs-tbl" style="text-align:start;color:var(--muted);font-size:var(--step-n1);padding:var(--s-2) var(--s-3)">Last six runs with distance, pace, heart rate and training load</caption>
+          <thead>
+            <tr>
+              <th scope="col" data-sort="text"><button type="button">Date</button></th>
+              <th scope="col" data-sort="text"><button type="button">Type</button></th>
+              <th scope="col" class="n" data-sort="num"><button type="button">Distance, km</button></th>
+              <th scope="col" class="n" data-sort="num"><button type="button">Pace, min/km</button></th>
+              <th scope="col" class="n" data-sort="num"><button type="button">Avg HR</button></th>
+              <th scope="col" class="n" data-sort="num"><button type="button">Load</button></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td data-v="2026-12-06">Sun 6 Dec</td><td data-v="Long run">Long run</td><td class="n" data-v="16.2">16.2</td><td class="n" data-v="331">5:31</td><td class="n" data-v="148">148</td><td class="n" data-v="118">118</td></tr>
+            <tr><td data-v="2026-12-04">Fri 4 Dec</td><td data-v="Easy run">Easy run</td><td class="n" data-v="8.0">8.0</td><td class="n" data-v="352">5:52</td><td class="n" data-v="132">132</td><td class="n" data-v="46">46</td></tr>
+            <tr><td data-v="2026-12-02">Wed 2 Dec</td><td data-v="Intervals">Intervals</td><td class="n" data-v="10.4">10.4</td><td class="n" data-v="312">5:12</td><td class="n" data-v="166">166</td><td class="n" data-v="97">97</td></tr>
+            <tr><td data-v="2026-11-30">Mon 30 Nov</td><td data-v="Easy run">Easy run</td><td class="n" data-v="6.5">6.5</td><td class="n" data-v="358">5:58</td><td class="n" data-v="128">128</td><td class="n" data-v="34">34</td></tr>
+            <tr><td data-v="2026-11-28">Sat 28 Nov</td><td data-v="Tempo">Tempo</td><td class="n" data-v="9.1">9.1</td><td class="n" data-v="298">4:58</td><td class="n" data-v="171">171</td><td class="n" data-v="104">104</td></tr>
+            <tr><td data-v="2026-11-26">Thu 26 Nov</td><td data-v="Recovery">Recovery</td><td class="n" data-v="5.0">5.0</td><td class="n" data-v="380">6:20</td><td class="n" data-v="121">121</td><td class="n" data-v="22">22</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>Heart-rate zones, last 4 weeks</h3>
+      <p class="sub">406 minutes in total. Demo data.</p>
+      <ul class="zones">
+        <li><span>Zone 1</span><span class="track"><span class="fill" style="inline-size:24%"></span></span><span class="v">96 min</span></li>
+        <li><span>Zone 2</span><span class="track"><span class="fill" style="inline-size:52%"></span></span><span class="v">212 min</span></li>
+        <li><span>Zone 3</span><span class="track"><span class="fill" style="inline-size:14%"></span></span><span class="v">58 min</span></li>
+        <li><span>Zone 4</span><span class="track"><span class="fill" style="inline-size:8%"></span></span><span class="v">31 min</span></li>
+        <li><span>Zone 5</span><span class="track"><span class="fill" style="inline-size:2%"></span></span><span class="v">9 min</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="sessions" aria-labelledby="h-sessions">
+  <div class="section-head">
+    <h2 id="h-sessions">Upcoming sessions</h2>
+    <p>Planned for the week of 7 December.</p>
+  </div>
+  <div class="sessions">
+    <article class="sess">
+      <p class="when">Tue 8 Dec, 06:30</p>
+      <h3 class="type">Tempo</h3>
+      <p>2 km warm-up, 6 km at threshold effort, 2 km cool-down.</p>
+    </article>
+    <article class="sess">
+      <p class="when">Thu 10 Dec, 06:30</p>
+      <h3 class="type">Intervals</h3>
+      <p>8 × 400 m at 5K effort with 90 s jog recovery.</p>
+    </article>
+    <article class="sess">
+      <p class="when">Sat 12 Dec, 08:00</p>
+      <h3 class="type">Long run</h3>
+      <p>18 km steady. Final 3 km at marathon pace.</p>
+    </article>
+    <article class="sess">
+      <p class="when">Sun 13 Dec, 09:00</p>
+      <h3 class="type">Recovery</h3>
+      <p>5 km, zone 1 only. Keep the effort conversational.</p>
+    </article>
+  </div>
+</section>
+
+<section id="activity" aria-labelledby="h-activity">
+  <div class="section-head">
+    <h2 id="h-activity">Activity and sync</h2>
+    <p>Times are local. Demo data.</p>
+  </div>
+  <div class="grid2">
+    <div class="panel">
+      <h3>Recent activity</h3>
+      <ol class="feed">
+        <li><time datetime="2026-12-06T07:14">Sun 6 Dec, 07:14</time><span>Long run logged, 16.2 km, synced from watch.</span></li>
+        <li><time datetime="2026-12-04T18:40">Fri 4 Dec, 18:40</time><span>Easy run logged, 8.0 km. Note: heavy legs from km 5.</span></li>
+        <li><time datetime="2026-12-02T06:55">Wed 2 Dec, 06:55</time><span>Intervals logged, 10.4 km, 8 repeats completed.</span></li>
+        <li><time datetime="2026-11-30T19:05">Mon 30 Nov, 19:05</time><span>Sleep goal met: 7 h 42 min.</span></li>
+      </ol>
+    </div>
+    <div class="panel">
+      <h3>Sync status</h3>
+      <div class="states">
+        <div class="state">
+          <strong>Loading</strong>
+          <span>Syncing workouts from your watch. This usually takes under 10 seconds.</span>
+        </div>
+        <div class="state">
+          <strong>Empty</strong>
+          <span>No runs logged this week yet. Plan a session to start the week.</span>
+        </div>
+        <div class="state">
+          <strong>Error</strong>
+          <span>Couldn't reach your watch. Last successful sync: Sun 6 Dec, 07:20.</span>
+          <div><button class="btn" type="button" id="retry-btn">Retry sync</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p class="demo-note">OrbitFit demo. All figures are illustrative sample data, not a real athlete's record.</p>
+</footer>
+
+<script>
+(function () {
+  var table = document.getElementById('runs');
+  var tbody = table.tBodies[0];
+  var heads = table.querySelectorAll('thead th[data-sort]');
+  heads.forEach(function (th, idx) {
+    var btn = th.querySelector('button');
+    btn.addEventListener('click', function () {
+      var dir = th.getAttribute('aria-sort') === 'ascending' ? 'descending' : 'ascending';
+      heads.forEach(function (o) { o.removeAttribute('aria-sort'); });
+      th.setAttribute('aria-sort', dir);
+      var type = th.getAttribute('data-sort');
+      var rows = Array.prototype.slice.call(tbody.rows);
+      rows.sort(function (a, b) {
+        var x = a.cells[idx].getAttribute('data-v');
+        var y = b.cells[idx].getAttribute('data-v');
+        var r = type === 'num' ? parseFloat(x) - parseFloat(y) : x.localeCompare(y);
+        return dir === 'ascending' ? r : -r;
+      });
+      rows.forEach(function (r) { tbody.appendChild(r); });
+    });
+  });
+  var planBtn = document.getElementById('plan-btn');
+  var planStatus = document.getElementById('plan-status');
+  planBtn.addEventListener('click', function () {
+    planStatus.textContent = 'Demo: planner opened for the week of 7 December. Nothing is saved.';
+  });
+  var retry = document.getElementById('retry-btn');
+  retry.addEventListener('click', function () {
+    planStatus.textContent = 'Demo: sync retried. Nothing was sent to a watch.';
+  });
+})();
+</script>
+</body>
+</html>

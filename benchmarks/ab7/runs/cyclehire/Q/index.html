@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Volta — Electric bike rental in Lisbon</title>
+<meta name="description" content="Volta rents electric bikes in Lisbon, so the seven hills become part of the ride.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Hanken+Grotesk:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0e0b08;--surface:#191512;--ink:#fbf0e5;--muted:#c5bcb4;--heading:#fbf0e5;--link:#ddbe86;--accent:#ddbe86;--fill:#ddbe86;--fill-hover:#f1d199;--on-fill:#161107;--accent2:#c98f75;--line:#362f29;--font-display:"Cormorant Garamond",Georgia,serif;--font-body:"Hanken Grotesk",system-ui,sans-serif;--w-display:700;--step-n1:0.875rem;--step-0:clamp(1rem,0.9643rem + 0.1786vw,1.125rem);--step-1:clamp(1.05rem,0.9963rem + 0.2686vw,1.238rem);--step-2:clamp(1.05rem,0.9454rem + 0.5229vw,1.416rem);--step-3:clamp(1.146rem,0.8186rem + 1.6371vw,2.292rem);--step-4:clamp(1.854rem,1.3243rem + 2.6486vw,3.708rem);--step-5:clamp(3rem,2.1429rem + 4.2857vw,6rem);--lh-display:1.05;--track-display:-0.01em;--lh-body:1.6;--s-2:0.5rem;--s-3:0.75rem;--s-4:1rem;--s-5:1.5rem;--s-6:2rem;--s-7:3rem;--s-8:4rem;--section-pad:clamp(4rem,3rem + 4vw,7rem);--measure:66ch;--gap:var(--s-6);--d-fast:180ms;--d-base:260ms;--d-slow:480ms;--e-out:cubic-bezier(.16,1,.3,1)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){color-scheme:dark}}
+:root[data-theme="light"]{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background-color:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:var(--step-0);line-height:var(--lh-body);text-wrap:pretty;overflow-x:clip;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--font-display);font-weight:var(--w-display);line-height:var(--lh-display);letter-spacing:var(--track-display);color:var(--heading);margin:0 0 var(--s-5);text-wrap:balance}
+h1{font-size:var(--step-5)}
+h2{font-size:var(--step-3)}
+h3{font-size:var(--step-1)}
+p,li{max-width:var(--measure)}
+p{margin:0 0 var(--s-4)}
+section{padding-block:var(--section-pad)}
+a{color:var(--link);text-underline-offset:.2em}
+a:hover{color:var(--ink)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:auto}
+.skip:focus{left:1rem;top:1rem;z-index:10;background:var(--fill);color:var(--on-fill);padding:.5rem 1rem}
+small,figcaption{font-size:var(--step-n1);color:var(--muted)}
+figure{margin:0}
+img{display:block;max-inline-size:100%;block-size:auto}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:.75em 1.4em;border:2px solid var(--ink);border-radius:0;background:var(--fill);color:var(--on-fill);font:600 var(--step-0)/1 var(--font-body);text-decoration:none;cursor:pointer;transition:transform var(--d-fast) var(--e-out),background-color var(--d-fast)}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn--ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn--ghost:hover{background:var(--ink);color:var(--bg)}
+.btn:active{transform:translate3d(0,1px,0)}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}}
+@media (prefers-contrast:more){:root{--muted:var(--ink);--line:currentColor}}
+@media (forced-colors:active){.btn{border:1px solid}}
+
+/* header */
+.site-header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s-3);padding-block:var(--s-4);border-bottom:1px solid var(--line)}
+.brand{font-family:var(--font-display);font-weight:700;font-size:var(--step-2);color:var(--heading);text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.brand:hover{color:var(--link)}
+.site-nav ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:var(--s-2) var(--s-5);align-items:center}
+.site-nav a{display:inline-flex;align-items:center;min-height:44px;padding-inline:.5rem;color:var(--ink);text-decoration:none}
+.site-nav a:hover{color:var(--link);text-decoration:underline}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s-7);align-items:center;min-block-size:70svh;padding-block:clamp(3rem,6vw,6rem) clamp(4rem,7vw,8rem)}
+.hero-copy{min-width:0}
+.hero-copy p.lede{font-size:var(--step-1);color:var(--muted);margin-block-end:var(--s-6)}
+.hero-actions{display:flex;flex-wrap:wrap;gap:var(--s-4) var(--s-5);align-items:center}
+.hero-actions a.text-link{min-height:44px;display:inline-flex;align-items:center}
+.hero .art{inline-size:100%;block-size:auto;aspect-ratio:3/2;object-fit:cover;min-block-size:min(28rem,60svh)}
+.hero figure{min-width:0}
+
+/* masonry */
+.g{column-width:18rem;column-gap:var(--s-5)}
+.g>*{break-inside:avoid;margin-block-end:var(--s-5);min-width:0}
+.tile{background:var(--surface);border:1px solid var(--line);padding:var(--s-5)}
+.tile p{color:var(--muted)}
+.g img{aspect-ratio:auto}
+.g figure img{inline-size:100%}
+
+/* sections */
+.kicker-free{margin-block-end:var(--s-6)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:var(--s-5);list-style:none;margin:0;padding:0}
+.steps li{border-top:1px solid var(--line);padding-top:var(--s-5)}
+.steps p{color:var(--muted)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:var(--s-5);margin:0;padding:0;list-style:none}
+.facts li{border-inline-start:2px solid var(--line);padding-inline-start:var(--s-4)}
+.facts strong{display:block;font-family:var(--font-display);font-weight:700;font-size:var(--step-2);color:var(--heading);line-height:1.2;margin-block-end:var(--s-2)}
+.facts span{color:var(--muted)}
+.close{border-top:1px solid var(--line)}
+.close .btn{margin-block-start:var(--s-4)}
+footer{border-top:1px solid var(--line);padding-block:var(--s-6);color:var(--muted);font-size:var(--step-n1)}
+footer p{max-width:none;margin:0}
+footer nav ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:var(--s-2) var(--s-5)}
+footer nav a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink)}
+
+@media (min-width:48rem){
+  .hero{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
+}
+@media (max-width:48rem){
+  .g{display:grid;grid-template-columns:minmax(0,1fr);column-width:auto}
+  .g>*{grid-column:1/-1;margin-block-end:var(--s-5)}
+}
+
+@media (prefers-reduced-motion:no-preference){
+  .rv{animation:rise var(--d-slow) var(--e-out) both;animation-delay:calc(var(--i,0)*70ms)}
+  @keyframes rise{from{opacity:0;transform:translate3d(0,1rem,0)}}
+}
+@media (prefers-reduced-motion:no-preference){
+  @supports (animation-timeline:view()){
+    .unveil{animation:unveil linear forwards;animation-timeline:view();animation-range:entry 10% cover 35%}
+    @keyframes unveil{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+  }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <a class="brand" href="#top">Volta</a>
+  <nav class="site-nav" aria-label="Main">
+    <ul>
+      <li><a href="#ride">The ride</a></li>
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#stations">Stations</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <div class="hero-copy">
+    <h1 id="hero-title" class="rv" style="--i:0">Lisbon's seven hills, without the effort.</h1>
+    <p class="lede rv" style="--i:1">Volta rents electric bikes across the city, so you can climb to the castle, coast down to the river and ride back at your own pace.</p>
+    <div class="hero-actions rv" style="--i:2">
+      <a class="btn btn--primary" href="#stations">Find a bike</a>
+      <a class="btn btn--ghost" href="#how">How it works</a>
+    </div>
+  </div>
+  <figure class="rv" style="--i:1">
+    <img class="hero-img unveil" src="https://cdn.stocksnap.io/img-thumbs/960w/6B6C7FF9C1.jpg" width="960" height="640" loading="eager" fetchpriority="high" alt="A speedbike parked against a plain background, the subject of a Volta electric bike ride">
+    <figcaption>Photo: Paul Filitchkin, CC0, via Openverse</figcaption>
+  </figure>
+</section>
+
+<section id="ride" aria-labelledby="ride-title">
+  <h2 id="ride-title">The ride</h2>
+  <div class="g">
+    <figure class="unveil">
+      <img src="https://cdn.stocksnap.io/img-thumbs/960w/Y2KCFMGHD1.jpg" width="960" height="640" loading="lazy" alt="A bicycle photographed in close detail">
+      <figcaption>Photo: Alisa Anton, CC0, via Openverse</figcaption>
+    </figure>
+    <div class="tile">
+      <h3>Climb without the burn</h3>
+      <p>Pedal assist carries you up the steep streets of Alfama, Bairro Alto and Graça, so the view is the reward, not the hill.</p>
+    </div>
+    <figure class="unveil">
+      <img src="https://cdn.stocksnap.io/img-thumbs/960w/J4D7AJ8YU0.jpg" width="960" height="657" loading="lazy" alt="A bike photographed from the side">
+      <figcaption>Photo: Huney Co, CC0, via Openverse</figcaption>
+    </figure>
+    <div class="tile">
+      <h3>Stop when you like</h3>
+      <p>Take a photo at a miradouro, grab a coffee, then carry on. Your bike waits while you look around.</p>
+    </div>
+    <figure class="unveil">
+      <img src="https://cdn.stocksnap.io/img-thumbs/960w/KCVMXZVYDJ.jpg" width="960" height="640" loading="lazy" alt="A retro-style bicycle">
+      <figcaption>Photo: Savvas Stavrinos, CC0, via Openverse</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="how" aria-labelledby="how-title">
+  <h2 id="how-title">How it works</h2>
+  <ul class="steps">
+    <li>
+      <h3>Find a bike</h3>
+      <p>Open the map and locate the nearest Volta station or bike on your street.</p>
+    </li>
+    <li>
+      <h3>Unlock and ride</h3>
+      <p>Scan the code on the bike with the Volta app to unlock it, then set off.</p>
+    </li>
+    <li>
+      <h3>Park and lock</h3>
+      <p>Return the bike to a station or a marked zone and lock it to end your ride.</p>
+    </li>
+  </ul>
+</section>
+
+<section id="stations" aria-labelledby="stations-title">
+  <h2 id="stations-title">Stations and coverage</h2>
+  <ul class="facts">
+    <li>
+      <strong>Seven hills</strong>
+      <span>Lisbon is built on seven hills, and every route in the city has at least one climb worth taking with help.</span>
+    </li>
+    <li>
+      <strong>Docked and free-floating</strong>
+      <span>Pick up at a station, or find a bike on the street inside the service area shown in the app.</span>
+    </li>
+    <li>
+      <strong>Ride your way</strong>
+      <span>Choose the bike you want in the app before you walk over, so it is ready when you arrive.</span>
+    </li>
+  </ul>
+</section>
+
+<section class="close" id="contact" aria-labelledby="close-title">
+  <h2 id="close-title">Ready to ride Lisbon?</h2>
+  <p>Download the Volta app or find the nearest station on the map, then start your first ride.</p>
+  <a class="btn" href="#stations">Find a bike</a>
+</section>
+
+</main>
+
+<footer>
+  <p>Volta, electric bike rental in Lisbon.</p>
+  <nav aria-label="Footer">
+    <ul>
+      <li><a href="#ride">The ride</a></li>
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#stations">Stations</a></li>
+    </ul>
+  </nav>
+</footer>
+</body>
+</html>

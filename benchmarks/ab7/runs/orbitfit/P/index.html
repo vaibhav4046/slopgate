@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="OrbitFit training dashboard for runners: weekly distance, daily load, heart-rate zones, recovery and upcoming sessions, with demo data.">
+<title>OrbitFit Training Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Italiana&family=Albert+Sans:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#070e0b;--surface:#111915;--ink:#e4f7ee;--muted:#b3c2bb;--heading:#e69688;--link:#dfaa8f;--accent:#dfaa8f;--fill:#dfaa8f;--fill-hover:#f3bda1;--on-fill:#190f0a;--accent2:#cb8c81;--line:#2a3430;--font-display:"Italiana",Georgia,serif;--font-body:"Albert Sans",system-ui,sans-serif;--font-mono:"Red Hat Mono",ui-monospace,monospace;--w-display:400;--step-n1:clamp(0.875rem,0.875rem + 0vw,0.875rem);--step-0:clamp(1rem,0.9643rem + 0.1786vw,1.125rem);--step-1:clamp(1.05rem,0.9963rem + 0.2686vw,1.238rem);--step-2:clamp(1.05rem,0.842rem + 1.04vw,1.778rem);--step-3:clamp(1.333rem,0.9519rem + 1.9057vw,2.667rem);--step-4:clamp(2rem,1.4286rem + 2.8571vw,4rem);--step-5:clamp(3rem,2.1429rem + 4.2857vw,6rem);--lh-display:1.05;--track-display:-0.01em;--lh-body:1.6;--s-2:0.5rem;--s-3:0.75rem;--s-4:1rem;--s-5:1.5rem;--s-6:2rem;--s-7:3rem;--s-8:4rem;--section-pad:clamp(1.5rem,1rem + 2vw,2.5rem);--measure:66ch;--gap:var(--s-6);--r-card:0;--shadow:none;--d-fast:200ms;--d-base:300ms;--d-slow:600ms;--e-out:cubic-bezier(.25,1,.5,1);--e-inout:cubic-bezier(.45,0,.55,1)}
+:root{--step-0:1rem;--step-1:1.25rem;--step-2:1.563rem;--step-3:1.953rem;--step-4:2.441rem;--step-5:3.052rem;--s-1:.25rem;--s-2:.5rem;--s-3:.75rem;--s-4:1rem;--s-5:1.5rem;--s-6:2rem;--s-7:3rem;--s-8:4rem}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){color-scheme:dark}}
+:root[data-theme="dark"]{color-scheme:dark}
+
+*{box-sizing:border-box}
+body{margin:0;background-color:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:var(--step-0);line-height:var(--lh-body);text-wrap:pretty;overflow-x:clip;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px));padding-block:var(--s-4)}
+h1,h2,h3{font-family:var(--font-display);font-weight:var(--w-display);line-height:var(--lh-display);letter-spacing:var(--track-display);color:var(--heading);margin:0 0 var(--s-4);text-wrap:balance}
+h1{font-size:clamp(2.75rem,1rem + 6vw,6rem);line-height:1.05;margin:0}
+section#overview{padding-block:clamp(3rem,6vw,6rem) clamp(4rem,7vw,8rem)}
+h2{font-size:var(--step-2)}
+h3{font-size:var(--step-1)}
+p,li{max-width:var(--measure)}
+small,figcaption{font-size:var(--step-n1);color:var(--muted)}
+a{color:var(--link);text-underline-offset:.2em}
+a:hover{color:var(--ink)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+section{padding-block:0}
+
+.skip{position:absolute;left:-999px;top:auto}
+.skip:focus{left:1rem;top:1rem;z-index:5;background:var(--fill);color:var(--on-fill);padding:var(--s-3) var(--s-4);min-height:44px;display:inline-flex;align-items:center}
+
+/* top bar */
+.topbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s-3);padding-block:var(--s-3);border-bottom:1px solid var(--line);margin-bottom:var(--s-5)}
+.brand{font-family:var(--font-display);font-size:1.25rem;color:var(--heading);letter-spacing:.02em}
+.topbar nav{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-2)}
+.topbar nav a{display:inline-flex;align-items:center;min-height:44px;padding-inline:.5rem;color:var(--muted);text-decoration:none}
+.topbar nav a:hover{color:var(--ink);text-decoration:underline}
+.topbar nav a[aria-current="true"]{color:var(--ink);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.3em}
+
+/* hero head */
+.head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--s-4);margin-bottom:var(--s-5)}
+.head p{margin:var(--s-2) 0 0}
+
+/* bento */
+.g{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1.5rem}
+.g>*{min-inline-size:0;background:var(--surface);border:1px solid var(--line);padding:var(--s-5);margin:0}
+.g>:first-child{grid-column:span 4;grid-row:span 2}
+.g>:nth-child(2){grid-column:span 2}
+.g>:nth-child(3){grid-column:span 2}
+.g>:nth-child(n+4){grid-column:span 3}
+
+.num{font-family:var(--font-display);font-size:var(--step-4);line-height:1;color:var(--ink);margin:var(--s-2) 0}
+.delta{color:var(--muted);margin:0}
+.meter-list{list-style:none;padding:0;margin:0;display:grid;gap:var(--s-3)}
+.meter-list li{display:grid;gap:var(--s-2)}
+.meter-row{display:flex;justify-content:space-between;gap:var(--s-3);flex-wrap:wrap}
+.bar{height:8px;background:var(--line);position:relative;overflow:hidden}
+.bar>span{position:absolute;inset:0 auto 0 0;background:var(--accent)}
+
+.chart svg{width:100%;height:auto;max-width:100%}
+.chart .grid{stroke:var(--line);stroke-width:1}
+.chart .base{stroke:var(--muted);stroke-width:1}
+.chart .bar-fill{fill:var(--accent)}
+.chart text{font-family:var(--font-body)}
+
+/* tables */
+.table-wrap{overflow-x:auto;max-width:100%}
+table{width:100%;border-collapse:collapse;font-size:var(--step-0);min-width:30rem}
+caption{text-align:start;color:var(--muted);padding-bottom:var(--s-3);font-size:var(--step-n1)}
+th,td{text-align:start;padding:var(--s-3) var(--s-2);border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:var(--step-n1)}
+td.num-cell{font-variant-numeric:tabular-nums;white-space:nowrap}
+
+.session{position:relative;overflow:hidden}
+.session:hover::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 30%,rgba(223,170,143,.14) 50%,transparent 70%);transform:translateX(-100%)}
+@media (prefers-reduced-motion:no-preference){
+  .session:hover::after{animation:sheen var(--d-slow) var(--e-out) 1}
+  @keyframes sheen{to{transform:translateX(100%)}}
+}
+
+/* buttons: actions read as words */
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:.75em 0;border:0;background:transparent;color:var(--accent);font:600 var(--step-0)/1 var(--font-body);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.3em;cursor:pointer;transition:color var(--d-fast)}
+.btn:hover{color:var(--ink)}
+.btn:active{transform:translate3d(0,1px,0)}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}}
+@media (forced-colors:active){.btn{border:1px solid}}
+
+.note{border-inline-start:2px solid var(--accent2);padding-inline-start:var(--s-3);color:var(--ink);margin:0}
+.state{color:var(--muted);margin:0}
+
+/* motion: hero fade, reduced-motion safe */
+@media (prefers-reduced-motion:no-preference){
+  .rv{animation:fade var(--d-slow) var(--e-out) both;animation-delay:calc(var(--i,0)*90ms)}
+  @keyframes fade{from{opacity:0}}
+}
+
+@media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){main section>*{animation:reveal linear forwards;animation-timeline:view();animation-range:entry 0% entry 40%}@keyframes reveal{from{opacity:0;transform:translate3d(0,1.5rem,0)}}}}
+
+/* phone */
+@media (max-width:48rem){
+  .g{grid-template-columns:minmax(0,1fr)}
+  .g>*{grid-column:1/-1!important;grid-row:auto!important}
+  .topbar nav{width:100%}
+}
+@media (prefers-contrast:more){:root{--muted:var(--ink);--line:currentColor}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<header class="topbar">
+  <p class="brand" style="margin:0">OrbitFit</p>
+  <nav aria-label="Dashboard sections">
+    <a href="#overview" aria-current="true">Overview</a>
+    <a href="#load">Load</a>
+    <a href="#sessions">Sessions</a>
+    <a href="#zones">Heart rate</a>
+    <a href="#recovery">Recovery</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section id="overview" aria-labelledby="page-title">
+    <div class="head">
+      <div>
+        <h1 id="page-title" class="rv" style="--i:0">Training overview</h1>
+        <p class="rv" style="--i:1">Week 49. Distance is up 12% on last week and recovery is steady. All figures on this page are demo data.</p>
+      </div>
+      <div class="rv" style="--i:2">
+        <p id="sync-status" role="status" class="state" style="margin:0">Demo data, not synced.</p>
+        <button type="button" class="btn" id="sync-btn">Sync watch</button>
+      </div>
+    </div>
+
+    <div class="g">
+      <article id="load" class="chart" aria-labelledby="load-title">
+        <h2 id="load-title">Daily distance</h2>
+        <p class="delta">44.5 km this week, 39.7 km last week (demo data)</p>
+        <svg viewBox="0 0 520 260" role="img" aria-labelledby="chart-t chart-d">
+          <title id="chart-t">Daily distance this week</title>
+          <desc id="chart-d">Monday 8.2 km. Tuesday rest. Wednesday 10.5 km. Thursday 6.0 km. Friday rest. Saturday 14.8 km. Sunday 5.0 km. Total 44.5 km. Demo data.</desc>
+          <g class="grid">
+            <line x1="20" x2="500" y1="160" y2="160"/>
+            <line x1="20" x2="500" y1="100" y2="100"/>
+            <line x1="20" x2="500" y1="40" y2="40"/>
+          </g>
+          <line class="base" x1="20" x2="500" y1="220" y2="220"/>
+          <rect class="bar-fill" x="30" y="121.6" width="34" height="98.4"/>
+          <rect class="bar-fill" x="96" y="218" width="34" height="2"/>
+          <rect class="bar-fill" x="162" y="94" width="34" height="126"/>
+          <rect class="bar-fill" x="228" y="148" width="34" height="72"/>
+          <rect class="bar-fill" x="294" y="218" width="34" height="2"/>
+          <rect class="bar-fill" x="360" y="42.4" width="34" height="177.6"/>
+          <rect class="bar-fill" x="426" y="160" width="34" height="60"/>
+          <g fill="#e4f7ee" font-size="15" font-weight="600" text-anchor="middle">
+            <text x="47" y="113.6">8.2</text>
+            <text x="113" y="208">Rest</text>
+            <text x="179" y="86">10.5</text>
+            <text x="245" y="140">6.0</text>
+            <text x="311" y="208">Rest</text>
+            <text x="377" y="34.4">14.8</text>
+            <text x="443" y="152">5.0</text>
+          </g>
+          <g fill="#b3c2bb" font-size="15" text-anchor="middle">
+            <text x="47" y="246">Mon</text>
+            <text x="113" y="246">Tue</text>
+            <text x="179" y="246">Wed</text>
+            <text x="245" y="246">Thu</text>
+            <text x="311" y="246">Fri</text>
+            <text x="377" y="246">Sat</text>
+            <text x="443" y="246">Sun</text>
+          </g>
+        </svg>
+      </article>
+
+      <div>
+        <h3 id="distance-title">Weekly distance</h3>
+        <p class="num" aria-labelledby="distance-title">44.5 km</p>
+        <p class="delta">Four runs, one rest day more than planned (demo data).</p>
+      </div>
+
+      <div id="recovery" aria-labelledby="recovery-title">
+        <h3 id="recovery-title">Recovery score</h3>
+        <p class="num">74<small style="font-size:var(--step-0);color:var(--muted)"> / 100</small></p>
+        <p class="delta">Ready for moderate effort. Resting heart rate 48 bpm, sleep 7 h 20 min (demo data).</p>
+      </div>
+
+      <section id="sessions" class="session-section" aria-labelledby="sessions-title">
+        <h2 id="sessions-title">Sessions this week</h2>
+        <div class="table-wrap" tabindex="0" role="region" aria-labelledby="sessions-cap">
+          <table>
+            <caption id="sessions-cap">Runs this week, demo data. Scroll sideways on narrow screens.</caption>
+            <thead>
+              <tr><th scope="col">Day</th><th scope="col">Session</th><th scope="col">Distance</th><th scope="col">Pace</th><th scope="col">Avg heart rate</th></tr>
+            </thead>
+            <tbody>
+              <tr class="session"><th scope="row">Mon</th><td>Easy run</td><td class="num-cell">8.2 km</td><td class="num-cell">5:52 /km</td><td class="num-cell">138 bpm</td></tr>
+              <tr class="session"><th scope="row">Wed</th><td>Tempo, 3 × 2 km</td><td class="num-cell">10.5 km</td><td class="num-cell">5:12 /km</td><td class="num-cell">163 bpm</td></tr>
+              <tr class="session"><th scope="row">Thu</th><td>Recovery jog</td><td class="num-cell">6.0 km</td><td class="num-cell">6:20 /km</td><td class="num-cell">127 bpm</td></tr>
+              <tr class="session"><th scope="row">Sat</th><td>Long run</td><td class="num-cell">14.8 km</td><td class="num-cell">6:05 /km</td><td class="num-cell">145 bpm</td></tr>
+              <tr class="session"><th scope="row">Sun</th><td>Easy spin</td><td class="num-cell">5.0 km</td><td class="num-cell">6:10 /km</td><td class="num-cell">128 bpm</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="zones" aria-labelledby="zones-title">
+        <h2 id="zones-title">Heart-rate zones</h2>
+        <p class="delta">Share of run time spent in each zone (demo data).</p>
+        <ul class="meter-list">
+          <li><div class="meter-row"><span>Zone 1, recovery</span><span>12%</span></div><div class="bar" aria-hidden="true"><span style="width:12%"></span></div></li>
+          <li><div class="meter-row"><span>Zone 2, aerobic</span><span>46%</span></div><div class="bar" aria-hidden="true"><span style="width:46%"></span></div></li>
+          <li><div class="meter-row"><span>Zone 3, tempo</span><span>24%</span></div><div class="bar" aria-hidden="true"><span style="width:24%"></span></div></li>
+          <li><div class="meter-row"><span>Zone 4, threshold</span><span>12%</span></div><div class="bar" aria-hidden="true"><span style="width:12%"></span></div></li>
+          <li><div class="meter-row"><span>Zone 5, maximum</span><span>6%</span></div><div class="bar" aria-hidden="true"><span style="width:6%"></span></div></li>
+        </ul>
+      </section>
+
+      <section id="activity" aria-labelledby="activity-title">
+        <h2 id="activity-title">Activity</h2>
+        <ul class="meter-list">
+          <li><p class="note">Long run on Saturday was your longest this month (demo data).</p></li>
+          <li><p class="note">Recovery score rose from 68 to 74 after two rest days (demo data).</p></li>
+          <li><p class="note">Tempo session averaged 163 bpm, within your planned zone (demo data).</p></li>
+        </ul>
+      </section>
+
+      <section id="next" aria-labelledby="next-title">
+        <h2 id="next-title">Next session</h2>
+        <p><strong>Thursday: intervals, 6 × 800 m</strong></p>
+        <p class="delta">Warm up 15 minutes, then 800 m at threshold pace with 2 minutes easy between efforts (demo plan).</p>
+        <button type="button" class="btn">Add to calendar</button>
+      </section>
+    </div>
+  </section>
+</main>
+
+<footer class="topbar" style="margin:var(--s-5) 0 0;border-bottom:0;border-top:1px solid var(--line)">
+  <p class="state" style="margin:0">OrbitFit demo dashboard. All figures are sample data, not measurements.</p>
+</footer>
+
+<script>
+(function () {
+  var btn = document.getElementById('sync-btn');
+  var status = document.getElementById('sync-status');
+  btn.addEventListener('click', function () {
+    status.textContent = 'Syncing demo data…';
+    setTimeout(function () {
+      status.textContent = 'Demo data synced just now.';
+    }, 900);
+  });
+})();
+</script>
+</body>
+</html>

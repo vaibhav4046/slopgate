@@ -1,0 +1,129 @@
+[
+  {
+    "antipattern": "low-contrast",
+    "name": "Low contrast text",
+    "description": "Text does not meet WCAG AA contrast requirements (4.5:1 for body, 3:1 for large text). Increase the contrast between text and background.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "D:\\project\\slopgate-v2\\benchmarks\\ab7\\runs\\pixelharbor\\X\\index.html",
+    "line": 376,
+    "snippet": ":hover state 1.3:1 (need 4.5:1) — text #f4ecd8 on #ffc857"
+  },
+  {
+    "antipattern": "hard-offset-shadow",
+    "name": "Hard offset shadow",
+    "description": "A visible, unblurred shadow displaced by at least 4px can belong to an intentional neobrutalist direction. Check whether it fits the intended design; this is a review prompt, not evidence of AI authorship or a request to remove it automatically. Waive intentional uses with data-impeccable-ignore=\"hard-offset-shadow\".",
+    "severity": "advisory",
+    "category": "quality",
+    "file": "D:\\project\\slopgate-v2\\benchmarks\\ab7\\runs\\pixelharbor\\X\\index.html",
+    "line": 408,
+    "snippet": "box-shadow: 8px 8px 0#000: hard offset with no blur; check whether this belongs to the intended visual direction",
+    "advisory": true
+  },
+  {
+    "antipattern": "hard-offset-shadow",
+    "name": "Hard offset shadow",
+    "description": "A visible, unblurred shadow displaced by at least 4px can belong to an intentional neobrutalist direction. Check whether it fits the intended design; this is a review prompt, not evidence of AI authorship or a request to remove it automatically. Waive intentional uses with data-impeccable-ignore=\"hard-offset-shadow\".",
+    "severity": "advisory",
+    "category": "quality",
+    "file": "D:\\project\\slopgate-v2\\benchmarks\\ab7\\runs\\pixelharbor\\X\\index.html",
+    "line": 413,
+    "snippet": "box-shadow: 4px 4px 0#7a5a10: hard offset with no blur; check whether this belongs to the intended visual direction",
+    "advisory": true
+  },
+  {
+    "antipattern": "hard-offset-shadow",
+    "name": "Hard offset shadow",
+    "description": "A visible, unblurred shadow displaced by at least 4px can belong to an intentional neobrutalist direction. Check whether it fits the intended design; this is a review prompt, not evidence of AI authorship or a request to remove it automatically. Waive intentional uses with data-impeccable-ignore=\"hard-offset-shadow\".",
+    "severity": "advisory",
+    "category": "quality",
+    "file": "D:\\project\\slopgate-v2\\benchmarks\\ab7\\runs\\pixelharbor\\X\\index.html",
+    "line": 426,
+    "snippet": "box-shadow: 6px 6px 0#05080f: hard offset with no blur; check whether this belongs to the intended visual direction",
+    "advisory": true
+  },
+  {
+    "antipattern": "hard-offset-shadow",
+    "name": "Hard offset shadow",
+    "description": "A visible, unblurred shadow displaced by at least 4px can belong to an intentional neobrutalist direction. Check whether it fits the intended design; this is a review prompt, not evidence of AI authorship or a request to remove it automatically. Waive intentional uses with data-impeccable-ignore=\"hard-offset-shadow\".",
+    "severity": "advisory",
+    "category": "quality",
+    "file": "D:\\project\\slopgate-v2\\benchmarks\\ab7\\runs\\pixelharbor\\X\\index.html",
+    "line": 431,
+    "snippet": "box-shadow: 6px 6px 0#05080f: hard offset with no blur; check whether this belongs to the intended visual direction",
+    "advisory": true
+  },
+  {
+    "antipattern": "hard-offset-shadow",
+    "name": "Hard offset shadow",
+    "description": "A visible, unblurred shadow displaced by at least 4px can belong to an intentional neobrutalist direction. Check whether it fits the intended design; this is a review prompt, not evidence of AI authorship or a request to remove it automatically. Waive intentional uses with data-impeccable-ignore=\"hard-offset-shadow\".",
+    "severity": "advisory",
+    "category": "quality",
+    "file": "D:\\project\\slopgate-v2\\benchmarks\\ab7\\runs\\pixelharbor\\X\\index.html",
+    "line": 436,
+    "snippet": "box-shadow: 6px 6px 0#05080f: hard offset with no blur; check whether this belongs to the intended visual direction",
+    "advisory": true
+  },
+  {
+    "antipattern": "hard-offset-shadow",
+    "name": "Hard offset shadow",
+    "description": "A visible, unblurred shadow displaced by at least 4px can belong to an intentional neobrutalist direction. Check whether it fits the intended design; this is a review prompt, not evidence of AI authorship or a request to remove it automatically. Waive intentional uses with data-impeccable-ignore=\"hard-offset-shadow\".",
+    "severity": "advisory",
+    "category": "quality",
+    "file": "D:\\project\\slopgate-v2\\benchmarks\\ab7\\runs\\pixelharbor\\X\\index.html",
+    "line": 507,
+    "snippet": "box-shadow: 4px 4px 0#7a5a10: hard offset with no blur; check whether this belongs to the intended visual direction",
+    "advisory": true
+  },
+  {
+    "antipattern": "hero-eyebrow-chip",
+    "name": "Hero eyebrow / pill chip",
+    "description": "A tiny uppercase letter-spaced label sitting immediately above an oversized hero headline — or the same shape rendered as a pill chip — is now the default AI SaaS hero. Drop the eyebrow, integrate the kicker into the headline, or run it as a navigation breadcrumb instead.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "D:\\project\\slopgate-v2\\benchmarks\\ab7\\runs\\pixelharbor\\X\\index.html",
+    "line": 410,
+    "snippet": "eyebrow chip (accent-bold) \"A cozy fishing game\" above h1 \"Pixel Harbor\""
+  },
+  {
+    "antipattern": "cramped-padding",
+    "name": "Cramped padding",
+    "description": "Text is too close to the edge of its container. Two shapes: (1) an element with its own text where the space between the rendered text and the border box is too small for the font size, and (2) a wrapper whose children's text lands flush against a visible boundary (border, outline, or non-transparent background) with nothing to inset it. Add at least 8px (ideally 12–16px) of space inside bordered, outlined, or colored containers.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "D:\\project\\slopgate-v2\\benchmarks\\ab7\\runs\\pixelharbor\\X\\index.html",
+    "line": 421,
+    "snippet": "<section> \"block\": children flush against border-top on top (no inset)"
+  },
+  {
+    "antipattern": "cramped-padding",
+    "name": "Cramped padding",
+    "description": "Text is too close to the edge of its container. Two shapes: (1) an element with its own text where the space between the rendered text and the border box is too small for the font size, and (2) a wrapper whose children's text lands flush against a visible boundary (border, outline, or non-transparent background) with nothing to inset it. Add at least 8px (ideally 12–16px) of space inside bordered, outlined, or colored containers.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "D:\\project\\slopgate-v2\\benchmarks\\ab7\\runs\\pixelharbor\\X\\index.html",
+    "line": 445,
+    "snippet": "<section> \"block\": children flush against border-top on top (no inset)"
+  },
+  {
+    "antipattern": "cramped-padding",
+    "name": "Cramped padding",
+    "description": "Text is too close to the edge of its container. Two shapes: (1) an element with its own text where the space between the rendered text and the border box is too small for the font size, and (2) a wrapper whose children's text lands flush against a visible boundary (border, outline, or non-transparent background) with nothing to inset it. Add at least 8px (ideally 12–16px) of space inside bordered, outlined, or colored containers.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "D:\\project\\slopgate-v2\\benchmarks\\ab7\\runs\\pixelharbor\\X\\index.html",
+    "line": 486,
+    "snippet": "<section> \"block\": children flush against border-top on top (no inset)"
+  },
+  {
+    "antipattern": "repeating-stripes-gradient",
+    "name": "Repeating-gradient stripes",
+    "description": "Repeating-gradient stripes used as surface decoration are a recurring generated-UI signature. Reach for a deliberate texture or leave the surface plain.",
+    "severity": "advisory",
+    "category": "slop",
+    "file": "D:\\project\\slopgate-v2\\benchmarks\\ab7\\runs\\pixelharbor\\X\\index.html",
+    "line": 0,
+    "snippet": "repeating-gradient decorative stripes",
+    "advisory": true
+  }
+]

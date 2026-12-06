@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linewise Timetables</title>
+<meta name="description" content="Departure times, stop lists and service notes for Linewise regional bus routes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;700&family=Public+Sans:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light;--bg:#fafaf9;--surface:#efeeed;--ink:#181610;--muted:#575550;--heading:#181610;--link:#181610;--accent:#ca2b1a;--fill:#d53825;--fill-hover:#bf1e0c;--on-fill:#ffffff;--accent2:#fe9786;--line:#ccc9be;--font-display:"Archivo",Helvetica,Arial,sans-serif;--font-body:"Public Sans",Helvetica,Arial,sans-serif;--w-display:700;--step-n1:0.875rem;--step-0:clamp(1rem,0.9643rem + 0.1786vw,1.125rem);--step-1:clamp(1.05rem,0.9963rem + 0.2686vw,1.238rem);--step-2:clamp(1.05rem,0.9454rem + 0.5229vw,1.416rem);--step-3:clamp(1.146rem,0.8186rem + 1.6371vw,2.292rem);--step-5:clamp(3rem,2.1429rem + 4.2857vw,6rem);--lh-display:0.95;--track-display:-0.025em;--lh-body:1.5;--s-1:.25rem;--s-2:.5rem;--s-3:.75rem;--s-4:1rem;--s-5:1.5rem;--s-6:2rem;--s-7:3rem;--s-8:4rem;--section-pad:clamp(3rem,2rem + 3vw,6rem);--d-fast:180ms;--d-base:280ms;--d-slow:500ms;--e-out:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:var(--step-0);line-height:var(--lh-body);text-wrap:pretty;overflow-x:clip;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgb(204 201 190/0.55) 1px,transparent 1px),linear-gradient(90deg,rgb(204 201 190/0.55) 1px,transparent 1px);background-size:32px 32px}
+h1,h2,h3{font-family:var(--font-display);font-weight:var(--w-display);line-height:var(--lh-display);letter-spacing:var(--track-display);color:var(--heading);margin:0 0 var(--s-5);text-wrap:balance}
+h1{font-size:var(--step-5)}
+h2{font-size:var(--step-3)}
+h3{font-size:var(--step-1)}
+p,li{max-width:60ch}
+section{padding-block:var(--section-pad)}
+small,figcaption{font-size:var(--step-n1);color:var(--muted)}
+a{color:var(--link);text-underline-offset:.2em}
+a:hover{color:var(--ink)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:0;background:var(--ink);color:var(--bg);padding:.75em 1em;z-index:5}
+.skip:focus{left:1rem;top:1rem}
+header.site{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s-3);border-block-end:2px solid var(--ink);padding-block:var(--s-3)}
+.wordmark{font-family:var(--font-display);font-weight:var(--w-display);font-size:var(--step-2);color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+header nav ul{display:flex;flex-wrap:wrap;list-style:none;margin:0;padding:0;gap:var(--s-2)}
+header nav a{display:inline-flex;align-items:center;min-height:44px;padding-inline:var(--s-3);color:var(--ink);text-decoration:none;font-weight:600}
+header nav a:hover{text-decoration:underline}
+.hero{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s-6);min-block-size:64svh;padding-block:clamp(3rem,6vw,6rem) clamp(3rem,5vw,5rem)}
+.hero h1{max-inline-size:none;font-size:clamp(3.2rem,1.4rem + 10vw,12rem);line-height:.88;letter-spacing:-.045em;margin:0}
+.hero h1 .num{display:block;color:var(--fill)}
+.hero .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));border-block-start:2px solid var(--ink);margin:0;padding:0;list-style:none}
+.hero .facts li{padding:var(--s-3) var(--s-3) var(--s-3) 0;border-inline-end:1px solid var(--line);max-width:none}
+.hero .facts li:last-child{border-inline-end:0}
+.hero .facts strong{display:block;font-family:var(--font-display);font-size:var(--step-2);font-weight:var(--w-display)}
+.hero .lead{font-size:var(--step-1);max-width:44rem}
+.art{width:100%;height:auto;max-inline-size:100%;display:block}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.75em 1.4em;border:2px solid var(--ink);border-radius:0;background:var(--fill);color:var(--on-fill);font:600 var(--step-0)/1 var(--font-body);text-decoration:none;cursor:pointer;transition:transform var(--d-fast) var(--e-out),background-color var(--d-fast)}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn:active{transform:translate3d(0,1px,0)}
+.route-index{list-style:none;margin:0;padding:0;border-block-start:2px solid var(--ink)}
+.route-index li{border-block-end:1px solid var(--line)}
+.route-index a{display:grid;grid-template-columns:minmax(4.5rem,auto) minmax(0,1fr) auto;gap:var(--s-4);align-items:center;min-height:44px;padding-block:var(--s-4);text-decoration:none;color:var(--ink)}
+.route-index a:hover{background:var(--surface)}
+.route-index .no{font-family:var(--font-display);font-weight:var(--w-display);font-size:var(--step-2)}
+.route-index .ends{min-width:0;overflow-wrap:anywhere}
+.route-index .meta{color:var(--muted);font-size:var(--step-n1);white-space:nowrap}
+.route-index a:hover .meta{color:var(--ink)}
+.tt-wrap{overflow-x:auto;border:1px solid var(--line);max-inline-size:100%}
+table{border-collapse:collapse;width:100%;max-width:60rem;min-width:0;font-size:var(--step-n1)}
+caption{text-align:start;font-family:var(--font-display);font-weight:var(--w-display);font-size:var(--step-1);padding:var(--s-3);caption-side:top}
+th,td{padding:var(--s-3);border-block-start:1px solid var(--line);text-align:start;white-space:nowrap;font-variant-numeric:tabular-nums}
+thead th{border-block-start:0;border-block-end:2px solid var(--ink);font-weight:600}
+tbody th{font-weight:600}
+.notes{list-style:none;margin:0;padding:0;border-block-start:2px solid var(--ink)}
+.notes li{padding-block:var(--s-4);border-block-end:1px solid var(--line)}
+.notes strong{font-family:var(--font-display);font-weight:var(--w-display)}
+.band{background:var(--surface);border-block:2px solid var(--ink)}
+.rv{animation:none}
+@media (prefers-reduced-motion:no-preference){
+  .rv{animation:rise var(--d-slow) var(--e-out) both;animation-delay:calc(var(--i,0)*70ms)}
+  @keyframes rise{from{opacity:0;transform:translate3d(0,1rem,0)}}
+}
+@media (prefers-reduced-motion:no-preference){
+  @supports (animation-timeline:view()){
+    main section>*{animation:reveal linear forwards;animation-timeline:view();animation-range:entry 0% entry 40%}
+    @keyframes reveal{from{opacity:0;transform:translate3d(0,1.5rem,0)}}
+  }
+}
+@media (min-width:48rem){
+  .hero{grid-template-columns:minmax(0,8fr) minmax(0,4fr);align-items:end}
+  .hero .art-col{grid-row:1}
+  .split{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:var(--s-7)}
+}
+@media (prefers-contrast:more){:root{--muted:var(--ink);--line:currentColor}}
+@media (forced-colors:active){.btn{border:1px solid}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site">
+  <a class="wordmark" href="#top" id="top">Linewise</a>
+  <nav aria-label="Main">
+    <ul>
+      <li><a href="#routes">Routes</a></li>
+      <li><a href="#timetable">Timetable</a></li>
+      <li><a href="#notices">Service notes</a></li>
+      <li><a href="#help">Help</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+
+<section class="hero" aria-labelledby="hero-title">
+  <div>
+    <h1 id="hero-title" class="rv" style="--i:0">Know when<span class="num">the bus leaves.</span></h1>
+  </div>
+  <div class="art-col rv" style="--i:1">
+    <svg class="art" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect width="1200" height="640" fill="#fafaf9"/><path d="M100 0V640M200 0V640M300 0V640M400 0V640M500 0V640M600 0V640M700 0V640M800 0V640M900 0V640M1000 0V640M1100 0V640M0 107H1200M0 213H1200M0 320H1200M0 427H1200M0 533H1200" stroke="#ccc9be" stroke-width="1"/><circle cx="700" cy="427" r="190" fill="#d53825"/><rect x="300" y="203" width="600" height="20" fill="#181610"/><rect x="290" y="0" width="20" height="427" fill="#181610"/><rect x="1000" y="533" width="100" height="100" fill="#fe9786"/><circle cx="700" cy="427" r="6" fill="#181610"/></svg>
+  </div>
+  <div class="rv" style="--i:2;grid-column:1/-1">
+    <p class="lead">Departure times for every Linewise route, with stop lists and service notes. The times on this page are sample data for the design and must be replaced with the operator's published timetable before launch.</p>
+    <p><a class="btn" href="#routes">Choose a route</a></p>
+  </div>
+  <ul class="facts rv" style="--i:3;grid-column:1/-1" aria-label="Key facts">
+    <li><strong>Routes</strong>Listed below, one per section</li>
+    <li><strong>Times</strong>24-hour clock, local time</li>
+    <li><strong>Notes</strong>Holiday and disruption notices</li>
+  </ul>
+</section>
+
+<section id="routes" class="split" aria-labelledby="routes-title">
+  <div>
+    <h2 id="routes-title">Routes</h2>
+    <p>Select a route to see its full timetable.</p>
+  </div>
+  <div>
+    <ul class="route-index">
+      <li><a href="#route-4"><span class="no">4</span><span class="ends">Harbour Quay to Hillfield Green</span><span class="meta">5 stops</span></a></li>
+      <li><a href="#route-7"><span class="no">7</span><span class="ends">Central Station to Oakgate Park</span><span class="meta">4 stops</span></a></li>
+      <li><a href="#route-12"><span class="no">12</span><span class="ends">Mill Street to Riverside Depot</span><span class="meta">4 stops</span></a></li>
+    </ul>
+  </div>
+</section>
+
+<section id="timetable" class="band" aria-labelledby="timetable-title">
+  <h2 id="timetable-title">Timetables</h2>
+
+  <div id="route-4" class="rv" style="margin-block-start:var(--s-6)">
+    <figure style="margin:0 0 var(--s-5)">
+      <svg viewBox="0 0 900 110" style="width:100%;height:auto;display:block" role="img" aria-label="Route 4 stop diagram: Harbour Quay, Mill Street, Central Station, Oakgate, Hillfield Green, in that order">
+        <line x1="90" y1="40" x2="810" y2="40" stroke="#181610" stroke-width="6"/>
+        <g fill="#d53825" stroke="#181610" stroke-width="3"><circle cx="90" cy="40" r="14"/><circle cx="270" cy="40" r="14"/><circle cx="450" cy="40" r="14"/><circle cx="630" cy="40" r="14"/><circle cx="810" cy="40" r="14"/></g>
+        <g font-family="Public Sans, Helvetica, Arial, sans-serif" font-size="22" fill="#181610" text-anchor="middle"><text x="90" y="92">Harbour Quay</text><text x="270" y="92">Mill Street</text><text x="450" y="92">Central Station</text><text x="630" y="92">Oakgate</text><text x="810" y="92">Hillfield Green</text></g>
+      </svg>
+      <figcaption>Schematic stop order for Route 4, not to scale.</figcaption>
+    </figure>
+    <div class="tt-wrap" tabindex="0" role="region" aria-label="Route 4 timetable, scrolls sideways">
+      <table>
+        <caption>Route 4: Harbour Quay to Hillfield Green, weekdays</caption>
+        <thead>
+          <tr><th scope="col">Stop</th><th scope="col">Trip 1</th><th scope="col">Trip 2</th><th scope="col">Trip 3</th><th scope="col">Trip 4</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Harbour Quay</th><td>06:10</td><td>07:10</td><td>08:10</td><td>09:10</td></tr>
+          <tr><th scope="row">Mill Street</th><td>06:16</td><td>07:16</td><td>08:16</td><td>09:16</td></tr>
+          <tr><th scope="row">Central Station</th><td>06:24</td><td>07:24</td><td>08:24</td><td>09:24</td></tr>
+          <tr><th scope="row">Oakgate</th><td>06:35</td><td>07:35</td><td>08:35</td><td>09:35</td></tr>
+          <tr><th scope="row">Hillfield Green</th><td>06:45</td><td>07:45</td><td>08:45</td><td>09:45</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div id="route-7" style="margin-block-start:var(--s-7)">
+    <div class="tt-wrap" tabindex="0" role="region" aria-label="Route 7 timetable, scrolls sideways">
+      <table>
+        <caption>Route 7: Central Station to Oakgate Park, weekdays</caption>
+        <thead>
+          <tr><th scope="col">Stop</th><th scope="col">Trip 1</th><th scope="col">Trip 2</th><th scope="col">Trip 3</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Central Station</th><td>06:40</td><td>07:40</td><td>08:40</td></tr>
+          <tr><th scope="row">Market Hall</th><td>06:47</td><td>07:47</td><td>08:47</td></tr>
+          <tr><th scope="row">Lockside</th><td>06:55</td><td>07:55</td><td>08:55</td></tr>
+          <tr><th scope="row">Oakgate Park</th><td>07:05</td><td>08:05</td><td>09:05</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div id="route-12" style="margin-block-start:var(--s-7)">
+    <div class="tt-wrap" tabindex="0" role="region" aria-label="Route 12 timetable, scrolls sideways">
+      <table>
+        <caption>Route 12: Mill Street to Riverside Depot, weekdays</caption>
+        <thead>
+          <tr><th scope="col">Stop</th><th scope="col">Trip 1</th><th scope="col">Trip 2</th><th scope="col">Trip 3</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Mill Street</th><td>06:05</td><td>07:05</td><td>08:05</td></tr>
+          <tr><th scope="row">Harbour Quay</th><td>06:12</td><td>07:12</td><td>08:12</td></tr>
+          <tr><th scope="row">Riverside Bridge</th><td>06:20</td><td>07:20</td><td>08:20</td></tr>
+          <tr><th scope="row">Riverside Depot</th><td>06:30</td><td>07:30</td><td>08:30</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="notices" aria-labelledby="notices-title">
+  <h2 id="notices-title">Service notes</h2>
+  <ul class="notes">
+    <li><strong>Public holidays:</strong> Routes 4, 7 and 12 run a Sunday timetable. Check the operator's notice board for the dates.</li>
+    <li><strong>Times are scheduled:</strong> Actual departures can differ on busy days or during roadworks.</li>
+    <li><strong>Sample data:</strong> Stop names and times on this page are placeholders for the design review.</li>
+  </ul>
+</section>
+
+<section id="help" aria-labelledby="help-title">
+  <h2 id="help-title">Help</h2>
+  <p>To ask about a timetable or a service change, contact the Linewise customer team. Contact details are added by Linewise before launch.</p>
+</section>
+
+</main>
+
+<footer style="border-block-start:2px solid var(--ink);padding-block:var(--s-5) var(--s-7)">
+  <p><small>Linewise regional bus timetables. Design sample: times and stops are not live service information.</small></p>
+</footer>
+</body>
+</html>

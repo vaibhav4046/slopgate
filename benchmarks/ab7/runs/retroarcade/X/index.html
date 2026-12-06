@@ -1,0 +1,910 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meeple &amp; Mug Arcade</title>
+<meta name="description" content="Meeple &amp; Mug: a board-game cafe with coffee, bites, a 240-title library and a retro arcade soul.">
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #0d0b1e;
+    --panel: #171433;
+    --panel-2: #221d47;
+    --ink: #f4f1ff;
+    --muted: #c4bfe3;
+    --amber: #ffb703;
+    --teal: #2ee6c5;
+    --pink: #ff5fa2;
+    --danger: #ff8a8a;
+    --line: #3b3470;
+    --focus: #ffb703;
+    --radius: 14px;
+    --pixel: "Courier New", Courier, ui-monospace, monospace;
+    --body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 16px/1.6 var(--body);
+    min-height: 100vh;
+  }
+  /* Faint CRT scanlines: decorative only */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background: repeating-linear-gradient(to bottom, rgba(255,255,255,0.025) 0 1px, transparent 1px 3px);
+    z-index: 100;
+  }
+  img, svg { max-width: 100%; }
+  .wrap {
+    width: min(1100px, 100%);
+    margin-inline: auto;
+    padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px));
+  }
+  section { padding-block: clamp(48px, 8vw, 88px); }
+  h1, h2, h3 { line-height: 1.15; margin: 0 0 .5em; }
+  h1, h2 {
+    font-family: var(--pixel);
+    text-transform: uppercase;
+    letter-spacing: .06em;
+  }
+  h2 {
+    font-size: clamp(1.5rem, 3.6vw, 2.2rem);
+    text-shadow: 3px 3px 0 var(--pink);
+  }
+  h3 { font-size: 1.15rem; }
+  p { margin: 0 0 1em; }
+  .lede { color: var(--muted); font-size: 1.1rem; max-width: 60ch; }
+  .eyebrow {
+    font-family: var(--pixel);
+    text-transform: uppercase;
+    letter-spacing: .14em;
+    color: var(--teal);
+    font-size: .9rem;
+    margin: 0 0 .75rem;
+    font-weight: 700;
+  }
+
+  /* Focus and skip link */
+  :focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  .skip {
+    position: absolute;
+    left: 16px;
+    top: -100px;
+    background: var(--amber);
+    color: #0d0b1e;
+    padding: 12px 18px;
+    border-radius: 8px;
+    font-weight: 700;
+    z-index: 200;
+    text-decoration: none;
+  }
+  .skip:focus { top: 16px; }
+
+  /* Buttons and links */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: .5em;
+    min-height: 44px;
+    padding: 10px 20px;
+    border-radius: 10px;
+    font: 700 1rem/1.2 var(--body);
+    text-decoration: none;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: transform .15s ease, background-color .15s ease;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn-primary {
+    background: var(--amber);
+    color: #0d0b1e;
+    box-shadow: 4px 4px 0 var(--pink);
+  }
+  .btn-primary:hover { background: #ffc73a; }
+  .btn-ghost {
+    background: transparent;
+    color: var(--teal);
+    border-color: var(--teal);
+  }
+  .btn-ghost:hover { background: rgba(46,230,197,.1); }
+  a { color: var(--teal); }
+  a:hover { color: var(--ink); }
+
+  /* Header */
+  header.site {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(13,11,30,.92);
+    backdrop-filter: blur(6px);
+    border-bottom: 2px solid var(--line);
+  }
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-block: 12px;
+  }
+  .logo {
+    font-family: var(--pixel);
+    font-weight: 700;
+    font-size: 1.1rem;
+    letter-spacing: .08em;
+    color: var(--ink);
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+  .logo span { color: var(--amber); }
+  nav.main ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+  }
+  nav.main a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 12px;
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: 8px;
+  }
+  nav.main a:hover { background: var(--panel-2); color: var(--amber); }
+
+  /* Hero */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    background:
+      radial-gradient(60% 80% at 85% 10%, rgba(255,95,162,.22), transparent 60%),
+      radial-gradient(50% 70% at 10% 90%, rgba(46,230,197,.18), transparent 60%),
+      var(--bg);
+    padding-block: clamp(56px, 10vw, 120px);
+  }
+  .hero-grid {
+    display: grid;
+    gap: 40px;
+    align-items: center;
+  }
+  @media (min-width: 860px) {
+    .hero-grid { grid-template-columns: 1.1fr .9fr; }
+  }
+  .hero h1 {
+    font-size: clamp(2.2rem, 7vw, 4.6rem);
+    color: var(--amber);
+    text-shadow: 5px 5px 0 var(--pink), 0 0 24px rgba(255,183,3,.35);
+    margin-bottom: .3em;
+  }
+  .hero h1 .sub {
+    display: block;
+    color: var(--ink);
+    font-size: .4em;
+    letter-spacing: .12em;
+    text-shadow: 3px 3px 0 var(--teal);
+    margin-top: .4em;
+  }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 24px; }
+  .insert-coin {
+    font-family: var(--pixel);
+    color: var(--teal);
+    text-transform: uppercase;
+    letter-spacing: .12em;
+    font-weight: 700;
+    margin-top: 28px;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .blink { animation: blink 1.2s steps(2, start) infinite; }
+  }
+  @keyframes blink { to { visibility: hidden; } }
+
+  /* Cabinet panel with pixel border */
+  .cabinet {
+    position: relative;
+    background: var(--panel);
+    border: 3px solid var(--ink);
+    border-radius: var(--radius);
+    box-shadow: 8px 8px 0 var(--pink);
+    padding: 24px;
+  }
+  .score-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .score-strip li {
+    background: var(--panel-2);
+    border-radius: 10px;
+    padding: 14px 10px;
+    text-align: center;
+  }
+  .score-strip strong {
+    display: block;
+    font-family: var(--pixel);
+    font-size: clamp(1.4rem, 4vw, 2rem);
+    color: var(--amber);
+  }
+  .score-strip span { color: var(--muted); font-size: .9rem; }
+  .cabinet .mug-art { display: block; width: 100%; height: auto; margin-bottom: 16px; }
+
+  /* Menu */
+  .menu-grid { display: grid; gap: 24px; margin-top: 28px; }
+  @media (min-width: 720px) { .menu-grid { grid-template-columns: 1fr 1fr; } }
+  .menu-card {
+    background: var(--panel);
+    border: 2px solid var(--line);
+    border-radius: var(--radius);
+    padding: 24px;
+  }
+  .menu-card h3 {
+    font-family: var(--pixel);
+    text-transform: uppercase;
+    color: var(--teal);
+    letter-spacing: .08em;
+  }
+  .menu-card ul { list-style: none; margin: 0; padding: 0; }
+  .menu-card li {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 10px 0;
+    border-bottom: 1px dashed var(--line);
+  }
+  .menu-card li:last-child { border-bottom: 0; }
+  .menu-card .desc { display: block; color: var(--muted); font-size: .92rem; }
+  .price { font-family: var(--pixel); font-weight: 700; color: var(--amber); white-space: nowrap; }
+
+  /* Library */
+  .filters { display: flex; flex-wrap: wrap; gap: 10px; margin: 24px 0 8px; }
+  .filter {
+    min-height: 44px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    border: 2px solid var(--line);
+    background: var(--panel);
+    color: var(--ink);
+    font: 600 .95rem/1.2 var(--body);
+    cursor: pointer;
+  }
+  .filter:hover { border-color: var(--teal); }
+  .filter[aria-pressed="true"] {
+    background: var(--teal);
+    border-color: var(--teal);
+    color: #0d0b1e;
+  }
+  .count { color: var(--muted); margin: 12px 0 20px; }
+  .games {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 16px;
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 600px) { .games { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 900px) { .games { grid-template-columns: repeat(3, 1fr); } }
+  .games li {
+    background: var(--panel);
+    border: 2px solid var(--line);
+    border-radius: var(--radius);
+    padding: 20px;
+    min-width: 0;
+  }
+  .games li[hidden] { display: none; }
+  .tag {
+    display: inline-block;
+    font-size: .8rem;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: var(--panel-2);
+    color: var(--ink);
+    margin-bottom: 10px;
+  }
+  .tag.quick { color: var(--teal); }
+  .tag.party { color: var(--pink); }
+  .tag.strategy { color: var(--amber); }
+  .tag.coop { color: #a9c7ff; }
+  .games .meta { color: var(--muted); font-size: .92rem; margin: 0; }
+
+  /* Dice */
+  .arcade-split { display: grid; gap: 24px; }
+  @media (min-width: 860px) { .arcade-split { grid-template-columns: 1fr 1fr; } }
+  .dice-box { text-align: center; }
+  .die {
+    display: inline-grid;
+    place-items: center;
+    width: 96px;
+    height: 96px;
+    margin: 12px auto 20px;
+    background: var(--ink);
+    color: #0d0b1e;
+    border-radius: 18px;
+    font: 700 3rem/1 var(--pixel);
+    box-shadow: 0 6px 0 var(--pink);
+  }
+  .roll-result { font-size: 1.1rem; min-height: 1.6em; margin: 16px 0 0; color: var(--ink); }
+
+  /* Leaderboard */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--panel);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .table-wrap {
+    overflow-x: auto;
+    border: 2px solid var(--line);
+    border-radius: var(--radius);
+  }
+  caption {
+    text-align: left;
+    padding: 14px 16px;
+    color: var(--muted);
+    caption-side: top;
+  }
+  th, td { padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--line); }
+  th { font-family: var(--pixel); text-transform: uppercase; font-size: .85rem; letter-spacing: .08em; color: var(--teal); }
+  td.num, th.num { text-align: right; font-family: var(--pixel); }
+  tbody tr:last-child td { border-bottom: 0; }
+
+  /* Form */
+  form.reserve { display: grid; gap: 18px; }
+  .row { display: grid; gap: 18px; }
+  @media (min-width: 640px) { .row.two { grid-template-columns: 1fr 1fr; } }
+  .field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  label, .legend { font-weight: 700; }
+  .hint { color: var(--muted); font-size: .9rem; }
+  input, select, textarea {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    background: var(--bg);
+    color: var(--ink);
+    border: 2px solid var(--line);
+    border-radius: 10px;
+    font: 1rem/1.4 var(--body);
+  }
+  textarea { min-height: 100px; resize: vertical; }
+  input:focus-visible, select:focus-visible, textarea:focus-visible { border-color: var(--amber); }
+  input[aria-invalid="true"], select[aria-invalid="true"], textarea[aria-invalid="true"] {
+    border-color: var(--danger);
+  }
+  .error { color: var(--danger); font-size: .92rem; font-weight: 600; margin: 0; }
+  .error:empty { display: none; }
+  .error-summary {
+    border: 2px solid var(--danger);
+    background: rgba(255,138,138,.08);
+    color: var(--ink);
+    border-radius: 10px;
+    padding: 16px 20px;
+  }
+  .error-summary:focus { outline: 3px solid var(--focus); outline-offset: 3px; }
+  .error-summary h3 { color: var(--danger); margin-bottom: 6px; }
+  .error-summary a { color: var(--ink); }
+  .success {
+    border: 2px solid var(--teal);
+    background: rgba(46,230,197,.08);
+    border-radius: 10px;
+    padding: 16px 20px;
+  }
+  .success:empty { display: none; }
+  .success:focus { outline: 3px solid var(--focus); outline-offset: 3px; }
+  fieldset { border: 0; margin: 0; padding: 0; }
+  .check {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    font-weight: 600;
+  }
+  .check input { width: 22px; height: 22px; min-height: 22px; accent-color: var(--teal); }
+
+  /* Visit */
+  .visit-grid { display: grid; gap: 24px; }
+  @media (min-width: 760px) { .visit-grid { grid-template-columns: 1fr 1fr; } }
+  .hours { width: 100%; background: transparent; border: 0; }
+  .hours th, .hours td { border-bottom: 1px solid var(--line); padding: 10px 0; font-family: var(--body); text-transform: none; font-size: 1rem; letter-spacing: 0; color: var(--ink); }
+  .hours th { color: var(--ink); font-weight: 700; }
+  .hours tr:last-child th, .hours tr:last-child td { border-bottom: 0; }
+  .hours td { text-align: right; color: var(--muted); }
+  address { font-style: normal; line-height: 1.8; }
+
+  footer.site {
+    border-top: 2px solid var(--line);
+    background: var(--panel);
+    padding-block: 32px;
+    color: var(--muted);
+    font-size: .95rem;
+  }
+  footer .bar { padding-block: 0; }
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0,0,0,0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site">
+  <div class="wrap bar">
+    <a class="logo" href="#top" aria-label="Meeple and Mug, back to top">Meeple <span aria-hidden="true">&amp;</span> Mug</a>
+    <nav class="main" aria-label="Main">
+      <ul>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#games">Games</a></li>
+        <li><a href="#dice">Dice</a></li>
+        <li><a href="#scores">Scores</a></li>
+        <li><a href="#reserve">Reserve</a></li>
+        <li><a href="#visit">Visit</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- Hero -->
+  <div class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Board-game cafe &middot; Est. 2019</p>
+        <h1>Meeple &amp; Mug<span class="sub">Player one, ready?</span></h1>
+        <p class="lede">Pour-over coffee, toasties, and a library of 240 board games. Pull up a chair, pick a box, and stay as long as the next round takes.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#reserve">Reserve a table</a>
+          <a class="btn btn-ghost" href="#menu">See the menu</a>
+        </div>
+        <p class="insert-coin" aria-hidden="true"><span class="blink">&#9654;</span> Insert coin to play</p>
+      </div>
+
+      <div class="cabinet" role="group" aria-label="Cafe at a glance">
+        <svg class="mug-art" viewBox="0 0 320 170" role="img" aria-hidden="true" focusable="false">
+          <rect x="0" y="0" width="320" height="170" fill="#221d47"/>
+          <g shape-rendering="crispEdges">
+            <rect x="70" y="40" width="130" height="100" fill="#ffb703"/>
+            <rect x="70" y="40" width="130" height="12" fill="#ffd166"/>
+            <rect x="200" y="62" width="28" height="12" fill="#ffb703"/>
+            <rect x="228" y="56" width="12" height="36" fill="#ffb703"/>
+            <rect x="200" y="86" width="28" height="12" fill="#ffb703"/>
+            <rect x="88" y="62" width="94" height="8" fill="#0d0b1e"/>
+            <rect x="88" y="78" width="94" height="8" fill="#0d0b1e"/>
+            <rect x="88" y="94" width="94" height="8" fill="#0d0b1e"/>
+            <rect x="40" y="144" width="220" height="10" fill="#ff5fa2"/>
+            <rect x="250" y="20" width="12" height="12" fill="#2ee6c5"/>
+            <rect x="262" y="32" width="12" height="12" fill="#2ee6c5"/>
+            <rect x="274" y="44" width="12" height="12" fill="#2ee6c5"/>
+            <rect x="26" y="26" width="12" height="12" fill="#ff5fa2"/>
+            <rect x="38" y="14" width="12" height="12" fill="#ff5fa2"/>
+          </g>
+        </svg>
+        <ul class="score-strip">
+          <li><strong>240+</strong><span>board games</span></li>
+          <li><strong>64</strong><span>seats</span></li>
+          <li><strong>18</strong><span>brews</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Menu -->
+  <section id="menu" aria-labelledby="menu-title">
+    <div class="wrap">
+      <p class="eyebrow">Level 1 &middot; Fuel</p>
+      <h2 id="menu-title">The menu</h2>
+      <p class="lede">Everything is made in-house. Prices in US dollars, tax included.</p>
+
+      <div class="menu-grid">
+        <article class="menu-card" aria-labelledby="brews-title">
+          <h3 id="brews-title">Brews</h3>
+          <ul>
+            <li><span>Espresso<span class="desc">Double shot, house blend</span></span><span class="price">$3.00</span></li>
+            <li><span>Flat white<span class="desc">Velvet milk, two shots</span></span><span class="price">$4.25</span></li>
+            <li><span>Pour-over of the day<span class="desc">Ask the barista</span></span><span class="price">$4.50</span></li>
+            <li><span>Matcha latte<span class="desc">Ceremonial grade, oat or dairy</span></span><span class="price">$5.00</span></li>
+            <li><span>Mug of cocoa<span class="desc">Dark chocolate, marshmallow optional</span></span><span class="price">$4.00</span></li>
+          </ul>
+        </article>
+
+        <article class="menu-card" aria-labelledby="bites-title">
+          <h3 id="bites-title">Bites</h3>
+          <ul>
+            <li><span>Melt-and-pull toastie<span class="desc">Aged cheddar, pickles, chili jam</span></span><span class="price">$8.50</span></li>
+            <li><span>Smashed avocado toast<span class="desc">Sourdough, chili, lime, seeds</span></span><span class="price">$9.00</span></li>
+            <li><span>Loaded fries<span class="desc">Crisp, salted, with house sauce</span></span><span class="price">$6.50</span></li>
+            <li><span>Bakery cookie<span class="desc">Brown butter, sea salt</span></span><span class="price">$3.50</span></li>
+            <li><span>Vegan chili bowl<span class="desc">Black bean, corn, rice</span></span><span class="price">$9.50</span></li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Library -->
+  <section id="games" aria-labelledby="games-title" style="background: var(--panel);">
+    <div class="wrap">
+      <p class="eyebrow">Level 2 &middot; Pick a cartridge</p>
+      <h2 id="games-title">The library</h2>
+      <p class="lede">A sample of the shelves. Filter by the kind of night you're having.</p>
+
+      <div class="filters" role="group" aria-label="Filter games by type">
+        <button type="button" class="filter" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" class="filter" data-filter="quick" aria-pressed="false">Quick (under 30 min)</button>
+        <button type="button" class="filter" data-filter="party" aria-pressed="false">Party</button>
+        <button type="button" class="filter" data-filter="strategy" aria-pressed="false">Strategy</button>
+        <button type="button" class="filter" data-filter="coop" aria-pressed="false">Co-op</button>
+      </div>
+      <p class="count" id="game-count" aria-live="polite">Showing 8 of 8 games</p>
+
+      <ul class="games" id="game-list">
+        <li data-cat="strategy">
+          <span class="tag strategy">Strategy</span>
+          <h3>Azul</h3>
+          <p class="meta">2&ndash;4 players &middot; 30&ndash;45 min</p>
+        </li>
+        <li data-cat="quick">
+          <span class="tag quick">Quick</span>
+          <h3>Splendor</h3>
+          <p class="meta">2&ndash;4 players &middot; 30 min</p>
+        </li>
+        <li data-cat="party">
+          <span class="tag party">Party</span>
+          <h3>Codenames</h3>
+          <p class="meta">2&ndash;8 players &middot; 15 min</p>
+        </li>
+        <li data-cat="coop">
+          <span class="tag coop">Co-op</span>
+          <h3>Pandemic</h3>
+          <p class="meta">1&ndash;4 players &middot; 45 min</p>
+        </li>
+        <li data-cat="strategy">
+          <span class="tag strategy">Strategy</span>
+          <h3>Wingspan</h3>
+          <p class="meta">1&ndash;5 players &middot; 40&ndash;70 min</p>
+        </li>
+        <li data-cat="party">
+          <span class="tag party">Party</span>
+          <h3>Just One</h3>
+          <p class="meta">3&ndash;7 players &middot; 20 min</p>
+        </li>
+        <li data-cat="coop">
+          <span class="tag coop">Co-op</span>
+          <h3>Hanabi</h3>
+          <p class="meta">2&ndash;5 players &middot; 25 min</p>
+        </li>
+        <li data-cat="quick">
+          <span class="tag quick">Quick</span>
+          <h3>Sushi Go!</h3>
+          <p class="meta">2&ndash;5 players &middot; 15 min</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Dice + leaderboard -->
+  <section id="dice" aria-labelledby="dice-title">
+    <div class="wrap arcade-split">
+      <div class="cabinet dice-box">
+        <p class="eyebrow">Mini game &middot; Tie-breaker</p>
+        <h2 id="dice-title" style="font-size: clamp(1.3rem, 3vw, 1.8rem);">Roll the die</h2>
+        <p class="lede" style="margin-inline: auto;">Can't decide who goes first? Roll one six-sided die and let fate pick.</p>
+        <div class="die" aria-hidden="true" id="die-face">?</div>
+        <div>
+          <button type="button" class="btn btn-primary" id="roll-btn">Roll the die</button>
+        </div>
+        <p class="roll-result" id="roll-result" role="status"></p>
+      </div>
+
+      <div id="scores" aria-labelledby="scores-title">
+        <p class="eyebrow">Level 3 &middot; Leaderboard</p>
+        <h2 id="scores-title" style="font-size: clamp(1.3rem, 3vw, 1.8rem);">High scores this week</h2>
+        <div class="table-wrap">
+          <table>
+            <caption>Top Wingspan ladder scores, week 49. Resets every Monday.</caption>
+            <thead>
+              <tr>
+                <th scope="col">Rank</th>
+                <th scope="col">Player</th>
+                <th scope="col" class="num">Points</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">1</th><td>NOVA_KIT</td><td class="num">184</td></tr>
+              <tr><th scope="row">2</th><td>BISHOP_BEE</td><td class="num">171</td></tr>
+              <tr><th scope="row">3</th><td>MOSS_OWL</td><td class="num">162</td></tr>
+              <tr><th scope="row">4</th><td>TOASTY_FOX</td><td class="num">158</td></tr>
+              <tr><th scope="row">5</th><td>LATTE_LYNX</td><td class="num">149</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reserve -->
+  <section id="reserve" aria-labelledby="reserve-title" style="background: var(--panel);">
+    <div class="wrap">
+      <p class="eyebrow">Continue? &middot; Save your seat</p>
+      <h2 id="reserve-title">Reserve a table</h2>
+      <p class="lede">Tables are held for 15 minutes past your booking time. Parties of 7 or more, please call the cafe.</p>
+
+      <div class="error-summary" id="error-summary" tabindex="-1" hidden>
+        <h3>Please fix the following</h3>
+        <ul id="error-list"></ul>
+      </div>
+
+      <form class="reserve" id="reserve-form" novalidate style="margin-top: 28px; max-width: 760px;">
+        <div class="row two">
+          <div class="field">
+            <label for="f-name">Full name <span aria-hidden="true">*</span><span class="sr-only">(required)</span></label>
+            <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="e-name">
+            <p class="error" id="e-name"></p>
+          </div>
+          <div class="field">
+            <label for="f-email">Email <span aria-hidden="true">*</span><span class="sr-only">(required)</span></label>
+            <input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="h-email e-email">
+            <span class="hint" id="h-email">We only use this to confirm your booking.</span>
+            <p class="error" id="e-email"></p>
+          </div>
+        </div>
+
+        <div class="row two">
+          <div class="field">
+            <label for="f-date">Date <span aria-hidden="true">*</span><span class="sr-only">(required)</span></label>
+            <input id="f-date" name="date" type="date" required aria-describedby="e-date">
+            <p class="error" id="e-date"></p>
+          </div>
+          <div class="field">
+            <label for="f-time">Arrival time <span aria-hidden="true">*</span><span class="sr-only">(required)</span></label>
+            <select id="f-time" name="time" required aria-describedby="e-time">
+              <option value="">Choose a time</option>
+              <option>11:00</option><option>11:30</option><option>12:00</option><option>12:30</option>
+              <option>13:00</option><option>13:30</option><option>14:00</option><option>15:00</option>
+              <option>16:00</option><option>17:00</option><option>18:00</option><option>19:00</option>
+              <option>20:00</option>
+            </select>
+            <p class="error" id="e-time"></p>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="f-party">Party size <span aria-hidden="true">*</span><span class="sr-only">(required)</span></label>
+          <select id="f-party" name="party" required aria-describedby="e-party" style="max-width: 260px;">
+            <option value="">Choose a size</option>
+            <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option>
+          </select>
+          <p class="error" id="e-party"></p>
+        </div>
+
+        <div class="field">
+          <label for="f-notes">Notes <span class="hint">(optional)</span></label>
+          <textarea id="f-notes" name="notes" aria-describedby="h-notes" maxlength="300"></textarea>
+          <span class="hint" id="h-notes">Allergies, accessibility needs, or a game you're hoping to play.</span>
+        </div>
+
+        <fieldset>
+          <legend class="legend">Booking preferences</legend>
+          <div class="check">
+            <input id="f-quiet" name="quiet" type="checkbox">
+            <label for="f-quiet" style="font-weight: 600;">Quiet corner, please</label>
+          </div>
+        </fieldset>
+
+        <div>
+          <button type="submit" class="btn btn-primary">Send booking request</button>
+        </div>
+        <div class="success" id="success" tabindex="-1" role="status"></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Visit -->
+  <section id="visit" aria-labelledby="visit-title">
+    <div class="wrap">
+      <p class="eyebrow">Final stage &middot; Find us</p>
+      <h2 id="visit-title">Visit</h2>
+      <div class="visit-grid" style="margin-top: 28px;">
+        <div class="cabinet">
+          <address>
+            <strong>Meeple &amp; Mug</strong><br>
+            12 Lantern Row<br>
+            Riverside, Portland<br>
+            <a href="tel:+15550100100">(555) 010-0100</a>
+          </address>
+          <p class="hint" style="margin-top: 12px;">Step-free entrance at the side door. Ask for an accessible table at booking.</p>
+        </div>
+        <div class="cabinet">
+          <table class="hours">
+            <caption style="padding: 0 0 12px; font-family: var(--pixel); text-transform: uppercase; color: var(--teal); letter-spacing: .08em; font-weight: 700;">Opening hours</caption>
+            <tbody>
+              <tr><th scope="row">Monday &ndash; Thursday</th><td>11:00 &ndash; 22:00</td></tr>
+              <tr><th scope="row">Friday &ndash; Saturday</th><td>11:00 &ndash; 23:30</td></tr>
+              <tr><th scope="row">Sunday</th><td>12:00 &ndash; 21:00</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap bar">
+    <p style="margin: 0;">&copy; 2026 Meeple &amp; Mug. Game on.</p>
+    <p style="margin: 0;">Please teach new players the rules. We have rulebooks.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  // Game library filter
+  var filters = document.querySelectorAll(".filter");
+  var items = document.querySelectorAll("#game-list > li");
+  var countEl = document.getElementById("game-count");
+
+  function applyFilter(name) {
+    var shown = 0;
+    items.forEach(function (li) {
+      var match = name === "all" || li.getAttribute("data-cat") === name;
+      li.hidden = !match;
+      if (match) shown++;
+    });
+    countEl.textContent = "Showing " + shown + " of " + items.length + " games";
+  }
+
+  filters.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      filters.forEach(function (b) { b.setAttribute("aria-pressed", "false"); });
+      btn.setAttribute("aria-pressed", "true");
+      applyFilter(btn.getAttribute("data-filter"));
+    });
+  });
+
+  // Dice roller
+  var rollBtn = document.getElementById("roll-btn");
+  var die = document.getElementById("die-face");
+  var rollResult = document.getElementById("roll-result");
+  rollBtn.addEventListener("click", function () {
+    var n = Math.floor(Math.random() * 6) + 1;
+    die.textContent = String(n);
+    rollResult.textContent = "You rolled a " + n + ".";
+  });
+
+  // Reservation form
+  var form = document.getElementById("reserve-form");
+  var summary = document.getElementById("error-summary");
+  var errorList = document.getElementById("error-list");
+  var success = document.getElementById("success");
+  var dateInput = document.getElementById("f-date");
+
+  // Earliest bookable date is today (local time)
+  var now = new Date();
+  var pad = function (v) { return (v < 10 ? "0" : "") + v; };
+  dateInput.min = now.getFullYear() + "-" + pad(now.getMonth() + 1) + "-" + pad(now.getDate());
+
+  var fields = {
+    name:  { el: document.getElementById("f-name"),  err: document.getElementById("e-name"),  label: "Full name" },
+    email: { el: document.getElementById("f-email"), err: document.getElementById("e-email"), label: "Email" },
+    date:  { el: dateInput,                           err: document.getElementById("e-date"),  label: "Date" },
+    time:  { el: document.getElementById("f-time"),  err: document.getElementById("e-time"),  label: "Arrival time" },
+    party: { el: document.getElementById("f-party"), err: document.getElementById("e-party"), label: "Party size" }
+  };
+
+  function validate() {
+    var errors = {};
+    var name = fields.name.el.value.trim();
+    var email = fields.email.el.value.trim();
+    var date = fields.date.el.value;
+    var time = fields.time.el.value;
+    var party = fields.party.el.value;
+
+    if (name.length < 2) errors.name = "Enter your full name, at least 2 characters.";
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errors.email = "Enter an email address in the form name@example.com.";
+    if (!date) {
+      errors.date = "Choose a date.";
+    } else if (date < dateInput.min) {
+      errors.date = "Choose today or a later date.";
+    }
+    if (!time) errors.time = "Choose an arrival time.";
+    if (!party) errors.party = "Choose a party size.";
+    return errors;
+  }
+
+  function clearErrors() {
+    Object.keys(fields).forEach(function (key) {
+      var f = fields[key];
+      f.err.textContent = "";
+      f.el.removeAttribute("aria-invalid");
+      f.el.setAttribute("aria-describedby", describedBy(key, false));
+    });
+  }
+
+  function describedBy(key, hasError) {
+    var ids = [];
+    if (key === "email") ids.push("h-email");
+    if (hasError) ids.push("e-" + key);
+    return ids.join(" ");
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    clearErrors();
+    success.textContent = "";
+
+    var errors = validate();
+    var keys = Object.keys(errors);
+
+    if (keys.length) {
+      errorList.innerHTML = "";
+      keys.forEach(function (key) {
+        var f = fields[key];
+        f.err.textContent = errors[key];
+        f.el.setAttribute("aria-invalid", "true");
+        f.el.setAttribute("aria-describedby", describedBy(key, true));
+
+        var li = document.createElement("li");
+        var a = document.createElement("a");
+        a.href = "#" + f.el.id;
+        a.textContent = f.label + ": " + errors[key];
+        a.addEventListener("click", function (ev) {
+          ev.preventDefault();
+          f.el.focus();
+        });
+        li.appendChild(a);
+        errorList.appendChild(li);
+      });
+      summary.hidden = false;
+      summary.focus();
+      return;
+    }
+
+    summary.hidden = true;
+    var name = fields.name.el.value.trim();
+    var party = fields.party.el.value;
+    success.textContent = "Thanks, " + name + ". Your request for a table for " + party +
+      " on " + fields.date.el.value + " at " + fields.time.el.value +
+      " has been received. We will confirm by email shortly.";
+    success.focus();
+    form.reset();
+    dateInput.min = now.getFullYear() + "-" + pad(now.getMonth() + 1) + "-" + pad(now.getDate());
+  });
+})();
+</script>
+</body>
+</html>

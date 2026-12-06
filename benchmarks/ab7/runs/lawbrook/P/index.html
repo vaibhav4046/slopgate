@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Brookfield &amp; Pryce, Family Law</title>
+<meta name="description" content="Brookfield &amp; Pryce is a private family law practice advising individuals and families on divorce, separation agreements, child arrangements, financial settlements and mediation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Italiana&family=Albert+Sans:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0a0907;--surface:#151411;--ink:#f6f1e7;--muted:#c1bdb5;--heading:#f6f1e7;--link:#cba773;--accent:#cba773;--fill:#cba773;--fill-hover:#deba85;--on-fill:#171008;--accent2:#7ea1d0;--line:#312d25;--font-display:"Italiana",Georgia,serif;--font-body:"Albert Sans",system-ui,sans-serif;--w-display:400;--step-n1:0.875rem;--step-0:clamp(1rem,0.9643rem + 0.1786vw,1.125rem);--step-1:clamp(1.05rem,0.9963rem + 0.2686vw,1.238rem);--step-2:clamp(1.05rem,0.9454rem + 0.5229vw,1.416rem);--step-3:clamp(1.146rem,0.8186rem + 1.6371vw,2.292rem);--step-4:clamp(1.854rem,1.3243rem + 2.6486vw,3.708rem);--step-5:clamp(3rem,2.1429rem + 4.2857vw,6rem);--lh-display:1.15;--lh-body:1.7;--s-2:0.5rem;--s-3:0.75rem;--s-4:1rem;--s-5:1.5rem;--s-6:2rem;--s-7:3rem;--s-8:4rem;--section-pad:clamp(3rem,2rem + 3vw,6rem);--hero-min:64svh;--d-fast:200ms;--d-slow:600ms;--e-out:cubic-bezier(.25,1,.5,1)}
+:root[data-theme="light"]{}
+*{box-sizing:border-box}
+body{margin:0;background-color:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:var(--step-0);line-height:var(--lh-body);text-wrap:pretty;overflow-x:clip}
+h1,h2,h3{font-family:var(--font-display);font-weight:var(--w-display);line-height:var(--lh-display);color:var(--heading);margin:0 0 var(--s-5);text-wrap:balance}
+h1{font-size:var(--step-5)}
+h2{font-size:var(--step-3)}
+h3{font-size:var(--step-1);font-family:var(--font-body);font-weight:600;line-height:1.3;margin-bottom:var(--s-3)}
+p,li{max-width:60ch}
+section{padding-block:var(--section-pad)}
+.wrap{max-inline-size:76rem;margin-inline:auto;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
+small,figcaption{font-size:var(--step-n1);color:var(--muted)}
+a{color:var(--link);text-underline-offset:.2em}
+a:hover{color:var(--ink)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:auto;z-index:20;padding:.75rem 1rem;background:var(--fill);color:var(--on-fill);font-weight:600}
+.skip:focus{left:1rem;top:1rem}
+.site-header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s-3);padding-block:var(--s-3);border-bottom:1px solid var(--line)}
+.brand{font-family:var(--font-display);font-size:var(--step-2);color:var(--heading);text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.brand:hover{color:var(--ink)}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-2)}
+nav a{display:inline-flex;align-items:center;min-height:44px;padding-inline:.5rem;color:var(--ink);text-decoration:none}
+nav a:hover{color:var(--link);text-decoration:underline}
+.hero{min-block-size:var(--hero-min);padding-block:clamp(3rem,6vw,6rem) clamp(4rem,7vw,8rem)}
+.g{display:grid;overflow:clip;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:var(--s-7);row-gap:var(--s-6);align-items:center}
+.g>:first-child :is(h1,h2){white-space:nowrap;margin-inline-start:-.04em;line-height:.9}
+.g>h1{grid-column:1/-1}
+.g>:nth-child(n+2){max-inline-size:40rem}
+.hero-text{grid-column:1;grid-row:2}
+.art-wrap{grid-column:2;grid-row:2}
+.hero .art{min-block-size:min(28rem,60svh);inline-size:100%;block-size:100%}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.75em 1.4em;border:1px solid var(--accent);border-radius:4px;background:transparent;color:var(--accent);font:600 var(--step-0)/1.2 var(--font-body);text-decoration:none;cursor:pointer;transition:transform var(--d-fast) var(--e-out),background-color var(--d-fast),color var(--d-fast)}
+.btn:hover{background:var(--fill);color:var(--on-fill)}
+.btn:active{transform:translate3d(0,1px,0)}
+img,svg{display:block;max-inline-size:100%;block-size:auto}
+.pillars{list-style:none;padding:0;margin:var(--s-6) 0 0;display:grid;gap:0;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));column-gap:var(--s-6)}
+.pillars li{border-top:1px solid var(--line);padding-block:var(--s-5);max-width:none}
+.pillars p{margin:0}
+.services{list-style:none;padding:0;margin:var(--s-6) 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));column-gap:var(--s-6)}
+.services li{border-top:1px solid var(--line);padding-block:var(--s-5);max-width:none}
+.services p{margin:0}
+.steps{padding-inline-start:1.5rem;margin:var(--s-6) 0 0;display:grid;gap:var(--s-5)}
+.steps li{max-width:65ch;padding-inline-start:var(--s-3)}
+.steps h3{margin-bottom:var(--s-2)}
+.steps p{margin:0}
+.consult{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s-7)}
+@media (min-width:56rem){.consult{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:start}}
+.consult .lede{font-family:var(--font-display);font-size:var(--step-2);line-height:1.7;color:var(--heading)}
+form{display:grid;gap:var(--s-5);background:var(--surface);padding:var(--s-6);border:1px solid var(--line);min-width:0}
+.field{display:grid;gap:var(--s-2);min-width:0}
+label{font-weight:600}
+input,textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--muted);border-radius:4px;padding:.7em .8em;min-height:44px;inline-size:100%;max-inline-size:100%}
+textarea{min-height:8rem;resize:vertical}
+input:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.hint{font-size:var(--step-n1);color:var(--muted)}
+#form-status{margin:0;color:var(--ink)}
+.site-footer{border-top:1px solid var(--line);padding-block:var(--s-7);display:grid;gap:var(--s-3)}
+.site-footer p{margin:0;color:var(--muted);font-size:clamp(1rem,.95rem + .25vw,1.125rem)}
+.site-footer .brand{min-height:0}
+@media (max-width:48rem){
+  .g{grid-template-columns:minmax(0,1fr)}
+  .g>*{grid-column:1/-1;grid-row:auto}
+  .g>:first-child :is(h1,h2){white-space:normal}
+  .g>:nth-child(n+2){max-inline-size:none}
+  .hero .art{min-block-size:16rem}
+  .site-header{align-items:flex-start}
+}
+@media (prefers-reduced-motion:no-preference){.btn{transition:none}}
+@media (prefers-reduced-motion:no-preference){.rv{animation:rise 600ms cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--i,0)*70ms)}@keyframes rise{from{opacity:0;transform:translate3d(0,1rem,0)}to{opacity:1;transform:none}}}
+@media (prefers-reduced-motion:no-preference){@supports (animation-timeline: view()){main section>*{animation:reveal linear forwards;animation-timeline:view();animation-range:entry 0% entry 40%}@keyframes reveal{from{opacity:0;transform:translate3d(0,1.5rem,0)}}}}
+body{font-size:clamp(1rem,.95rem + .25vw,1.125rem)}
+body,p,li{line-height:1.7}
+h1,h2,h3{line-height:1.15}
+p,li{max-width:65ch}
+@media (prefers-contrast:more){:root{--muted:var(--ink);--line:currentColor}}
+@media (forced-colors:active){.btn{border:1px solid}}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to main content</a>
+<header class="wrap site-header">
+  <a class="brand" href="#top">Brookfield &amp; Pryce</a>
+  <nav aria-label="Main">
+    <a href="#approach">Our approach</a>
+    <a href="#services">Practice areas</a>
+    <a href="#process">How we work</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div class="g">
+        <h1 id="hero-title" class="rv" style="--i:0">Family law,<br>handled with<br>quiet care.</h1>
+        <div class="hero-text rv" style="--i:1">
+          <p>Brookfield &amp; Pryce advises individuals and families through divorce, separation, child arrangements and financial settlements, with discretion and clear guidance at every step.</p>
+          <p><a class="btn" href="#contact">Arrange a confidential consultation</a></p>
+        </div>
+        <div class="art-wrap rv" style="--i:2">
+          <svg class="art" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect width="1200" height="640" fill="#0a0907"/><g fill="none" stroke="#cba773" stroke-width="1.2"><path d="M614 650L236 650" pathLength="1"/><path d="M614 643L79 590" pathLength="1"/><path d="M615 636L245 563" pathLength="1"/><path d="M617 630L102 474" pathLength="1"/><path d="M619 623L270 479" pathLength="1"/><path d="M622 617L148 363" pathLength="1"/><path d="M626 611L311 401" pathLength="1"/><path d="M630 606L214 264" pathLength="1"/><path d="M634 601L367 333" pathLength="1"/><path d="M640 596L298 180" pathLength="1"/><path d="M645 592L435 278" pathLength="1"/><path d="M651 588L397 114" pathLength="1"/><path d="M657 585L512 236" pathLength="1"/><path d="M664 583L507 68" pathLength="1"/><path d="M670 581L597 211" pathLength="1"/><path d="M677 580L624 45" pathLength="1"/><path d="M684 580L684 202" pathLength="1"/><path d="M691 580L744 45" pathLength="1"/><path d="M698 581L771 211" pathLength="1"/><path d="M704 583L860 68" pathLength="1"/><path d="M711 585L855 236" pathLength="1"/><path d="M717 588L971 114" pathLength="1"/><path d="M723 592L933 278" pathLength="1"/><path d="M728 596L1070 180" pathLength="1"/><path d="M733 601L1001 333" pathLength="1"/><path d="M738 606L1154 264" pathLength="1"/><path d="M742 611L1056 401" pathLength="1"/><path d="M746 617L1220 363" pathLength="1"/><path d="M749 623L1098 479" pathLength="1"/><path d="M751 630L1266 474" pathLength="1"/><path d="M753 636L1123 563" pathLength="1"/><path d="M754 643L1289 590" pathLength="1"/><path d="M754 650L1132 650" pathLength="1"/><path d="M505 650A179 179 0 0 1 863 650" pathLength="1"/><path d="M396 650A288 288 0 0 1 972 650" pathLength="1"/><path d="M287 650A397 397 0 0 1 1081 650" pathLength="1"/><rect x="22" y="22" width="1156" height="596" pathLength="1"/><rect x="34" y="34" width="1132" height="572" pathLength="1"/></g><polygon points="484,650 484,610 544,610 544,570 614,570 614,530 754,530 754,570 824,570 824,610 884,610 884,650" fill="#151411" stroke="#cba773" stroke-width="1.2"/></svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="approach" aria-labelledby="approach-title">
+    <div class="wrap">
+      <h2 id="approach-title">A private practice for personal matters.</h2>
+      <p>Family disputes are rarely only legal. We take the time to understand what matters most to you and your children, explain your options in plain language, and work towards outcomes you can live with.</p>
+      <ul class="pillars">
+        <li>
+          <h3>Plain language</h3>
+          <p>You will know where things stand, what comes next and what it is likely to involve before decisions are made.</p>
+        </li>
+        <li>
+          <h3>Discretion</h3>
+          <p>Your matter is handled by the people you speak with, and what you tell us is kept confidential.</p>
+        </li>
+        <li>
+          <h3>Constructive resolution</h3>
+          <p>Where it helps, we pursue negotiation and mediation first, with court advocacy ready if it becomes necessary.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="services" aria-labelledby="services-title">
+    <div class="wrap">
+      <h2 id="services-title">Practice areas</h2>
+      <ul class="services">
+        <li>
+          <h3>Divorce and dissolution</h3>
+          <p>Guidance on the process, the grounds for divorce and each step from application to final order.</p>
+        </li>
+        <li>
+          <h3>Separation agreements</h3>
+          <p>Written agreements on property, finances and arrangements, drafted to be clear and enforceable.</p>
+        </li>
+        <li>
+          <h3>Child arrangements</h3>
+          <p>Support for parents deciding where children live, how they spend time with each parent, and how decisions are made together.</p>
+        </li>
+        <li>
+          <h3>Financial settlements</h3>
+          <p>Full disclosure, careful valuation and negotiation of how assets, pensions and debts are divided.</p>
+        </li>
+        <li>
+          <h3>Mediation</h3>
+          <p>Structured, neutral sessions for couples who want to agree terms without going to court.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="process" aria-labelledby="process-title">
+    <div class="wrap">
+      <h2 id="process-title">How we work with you.</h2>
+      <ol class="steps">
+        <li>
+          <h3>A confidential first conversation</h3>
+          <p>We listen to your situation and tell you honestly what the law allows and what to expect.</p>
+        </li>
+        <li>
+          <h3>A clear plan</h3>
+          <p>We set out your options, likely timescales and costs in writing before you commit to anything.</p>
+        </li>
+        <li>
+          <h3>Steady progress</h3>
+          <p>We keep you informed at each stage and check decisions with you before we act on them.</p>
+        </li>
+        <li>
+          <h3>Resolution</h3>
+          <p>We aim to settle wherever that is sensible, and go to court only when it is the right route.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="contact" aria-labelledby="contact-title">
+    <div class="wrap consult">
+      <div>
+        <h2 id="contact-title">Speak with us in confidence.</h2>
+        <p class="lede">A first consultation is the simplest way to understand your options.</p>
+        <p>Tell us briefly what you are facing and we will arrange a time to talk. Fields marked required must be completed.</p>
+      </div>
+      <form id="consult-form" aria-describedby="form-status">
+        <div class="field">
+          <label for="name">Full name <span aria-hidden="true">(required)</span></label>
+          <input id="name" name="name" type="text" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="email">Email address <span aria-hidden="true">(required)</span></label>
+          <input id="email" name="email" type="email" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label for="phone">Telephone <span class="hint">(optional)</span></label>
+          <input id="phone" name="phone" type="tel" autocomplete="tel">
+        </div>
+        <div class="field">
+          <label for="message">What would you like to discuss? <span class="hint">(optional)</span></label>
+          <textarea id="message" name="message" rows="5"></textarea>
+        </div>
+        <div>
+          <button class="btn" type="submit">Request a consultation</button>
+        </div>
+        <p id="form-status" role="status"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap site-footer">
+  <p class="brand">Brookfield &amp; Pryce</p>
+  <p>Family law practice. The information on this website is general and does not constitute legal advice.</p>
+  <p>&copy; 2026 Brookfield &amp; Pryce. All rights reserved.</p>
+</footer>
+
+<script>
+(function () {
+  var form = document.getElementById('consult-form');
+  var status = document.getElementById('form-status');
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    status.textContent = 'Your request has not been sent, because this online form is not yet connected to the firm. Please contact the firm directly to arrange your consultation.';
+  });
+})();
+</script>
+</body>
+</html>

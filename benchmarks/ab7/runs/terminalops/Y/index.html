@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="tailwind-logs is an open-source terminal log tool. Tail, parse, and filter structured logs from one static binary.">
+<meta name="color-scheme" content="dark">
+<title>tailwind-logs: structured logs in your terminal</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #0a0d0b;
+    --panel: #0f1411;
+    --line: #2a3832;
+    --fg: #d7e3da;
+    --muted: #9fb3a6;
+    --dim: #7d9486;
+    --accent: #5ef0a0;
+    --accent-ink: #0a0d0b;
+    --warn: #ffc97a;
+    --err: #ff8a8a;
+    --info: #8fd3ff;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.6;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    background-image:
+      radial-gradient(60% 40% at 80% -10%, rgba(94, 240, 160, 0.10), transparent 70%),
+      radial-gradient(50% 35% at -10% 20%, rgba(143, 211, 255, 0.07), transparent 70%);
+    background-attachment: fixed;
+  }
+  img, svg { max-width: 100%; }
+
+  .skip {
+    position: absolute;
+    left: 16px;
+    top: 8px;
+    transform: translateY(-200%);
+    background: var(--accent);
+    color: var(--accent-ink);
+    padding: 10px 14px;
+    border-radius: 6px;
+    font-weight: 700;
+    text-decoration: none;
+    z-index: 100;
+  }
+  .skip:focus-visible { transform: translateY(0); }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+  a:hover { color: var(--fg); }
+
+  .wrap { max-width: 960px; margin: 0 auto; }
+
+  /* header */
+  .top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 24px;
+    padding-block: 20px;
+    border-bottom: 1px solid var(--line);
+  }
+  .brand {
+    font-family: var(--mono);
+    font-weight: 700;
+    color: var(--fg);
+    text-decoration: none;
+    font-size: 1.05rem;
+  }
+  .brand .prompt { color: var(--accent); }
+  .nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 20px;
+  }
+  .nav a { color: var(--muted); text-decoration: none; padding: 6px 0; display: inline-block; min-height: 24px; }
+  .nav a:hover, .nav a[aria-current="true"] { color: var(--fg); text-decoration: underline; }
+
+  /* hero */
+  .hero {
+    padding-block: clamp(40px, 8vw, 88px) 48px;
+    display: grid;
+    gap: 40px;
+  }
+  .eyebrow {
+    font-family: var(--mono);
+    color: var(--accent);
+    font-size: 0.875rem;
+    margin: 0 0 12px;
+    letter-spacing: 0.02em;
+  }
+  h1 {
+    font-size: clamp(2.25rem, 6vw, 3.75rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin: 0 0 20px;
+    font-weight: 800;
+    font-family: var(--mono);
+    overflow-wrap: anywhere;
+  }
+  .lede {
+    font-size: clamp(1.05rem, 2.4vw, 1.25rem);
+    color: var(--muted);
+    max-width: 58ch;
+    margin: 0 0 28px;
+  }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 10px 18px;
+    border-radius: 8px;
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: var(--accent-ink);
+    font: inherit;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .btn:hover { color: var(--accent-ink); filter: brightness(1.08); }
+  .btn.ghost { background: transparent; color: var(--fg); border-color: var(--line); }
+  .btn.ghost:hover { color: var(--fg); border-color: var(--muted); }
+
+  /* terminal */
+  .term {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 30px 80px -30px rgba(94, 240, 160, 0.18);
+    min-width: 0;
+  }
+  .term-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--line);
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    color: var(--dim);
+  }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--line); }
+  .term-bar .title { margin-left: 8px; }
+  .term pre {
+    margin: 0;
+    padding: 18px 18px 20px;
+    font-family: var(--mono);
+    font-size: 0.875rem;
+    line-height: 1.7;
+    white-space: pre;
+    overflow-x: auto;
+    color: var(--fg);
+  }
+  .term pre:focus-visible { border-radius: 0; }
+  .p { color: var(--accent); }
+  .ts { color: var(--dim); }
+  .lv-info { color: var(--info); }
+  .lv-warn { color: var(--warn); }
+  .lv-err { color: var(--err); }
+  .k { color: var(--muted); }
+  .caret-note { color: var(--dim); }
+
+  @media (max-width: 480px) {
+    .term pre { font-size: 0.78rem; padding: 14px; }
+  }
+
+  /* sections */
+  section.block {
+    padding-block: 56px;
+    border-top: 1px solid var(--line);
+  }
+  h2 {
+    font-family: var(--mono);
+    font-size: clamp(1.4rem, 3.4vw, 1.9rem);
+    margin: 0 0 8px;
+    letter-spacing: -0.01em;
+  }
+  h2::before { content: "# "; color: var(--accent); }
+  .sub { color: var(--muted); margin: 0 0 32px; max-width: 60ch; }
+
+  .features {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    gap: 16px;
+  }
+  .features li {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 22px;
+    min-width: 0;
+  }
+  .features h3 {
+    font-family: var(--mono);
+    font-size: 1rem;
+    margin: 0 0 8px;
+    color: var(--fg);
+  }
+  .features h3 .idx { color: var(--accent); margin-right: 6px; }
+  .features p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+  code.inline {
+    font-family: var(--mono);
+    font-size: 0.9em;
+    color: var(--fg);
+    background: rgba(94, 240, 160, 0.08);
+    padding: 1px 6px;
+    border-radius: 4px;
+    overflow-wrap: anywhere;
+  }
+
+  /* install */
+  .install {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 14px 16px;
+  }
+  .install .cmd {
+    flex: 1 1 260px;
+    min-width: 0;
+    font-family: var(--mono);
+    font-size: 0.95rem;
+    color: var(--fg);
+    overflow-wrap: anywhere;
+  }
+  .install .cmd .dollar { color: var(--accent); }
+  .status {
+    min-height: 1.6em;
+    margin: 12px 0 0;
+    color: var(--muted);
+    font-size: 0.9rem;
+    font-family: var(--mono);
+  }
+  .steps {
+    margin: 28px 0 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: step;
+    display: grid;
+    gap: 14px;
+  }
+  .steps li {
+    counter-increment: step;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 12px;
+    color: var(--muted);
+  }
+  .steps li::before {
+    content: counter(step);
+    font-family: var(--mono);
+    color: var(--bg);
+    background: var(--accent);
+    border-radius: 999px;
+    width: 26px;
+    height: 26px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.85rem;
+  }
+
+  /* footer */
+  footer {
+    border-top: 1px solid var(--line);
+    padding-block: 28px 40px;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+  footer .wrap {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px 24px;
+  }
+  footer ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 18px; }
+  footer a { color: var(--muted); }
+  footer a:hover { color: var(--fg); }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <div class="wrap">
+    <header class="top">
+      <a class="brand" href="#top" aria-label="tailwind-logs home"><span class="prompt" aria-hidden="true">$ </span>tailwind-logs</a>
+      <nav class="nav" aria-label="Primary">
+        <ul>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#install">Install</a></li>
+          <li><a href="#example">Example</a></li>
+          <li><a href="#docs">Docs</a></li>
+          <li><a href="#source">Source</a></li>
+        </ul>
+      </nav>
+    </header>
+  </div>
+
+  <main id="main">
+    <div class="wrap">
+      <section class="hero" aria-labelledby="hero-title">
+        <div>
+          <p class="eyebrow">open source · MIT licensed</p>
+          <h1 id="hero-title">tailwind-logs</h1>
+          <p class="lede">Tail, parse, and filter structured logs in your terminal. One static binary, no runtime, no daemon.</p>
+          <div class="cta">
+            <a class="btn" href="#install">Install tailwind-logs</a>
+            <a class="btn ghost" href="#source">View source</a>
+          </div>
+        </div>
+
+        <figure class="term" id="example" aria-labelledby="term-title" style="margin:0">
+          <div class="term-bar">
+            <span class="dot" aria-hidden="true"></span>
+            <span class="dot" aria-hidden="true"></span>
+            <span class="dot" aria-hidden="true"></span>
+            <span class="title" id="term-title">example session</span>
+          </div>
+          <pre tabindex="0" aria-label="Example terminal output: tailing an app log filtered to warnings and above"><span class="p">$</span> tail -f app.log | tlogs --level warn
+<span class="ts">12:04:11</span> <span class="lv-warn">WARN </span> <span class="k">auth</span>  token refresh slow <span class="k">(482ms)</span>
+<span class="ts">12:04:12</span> <span class="lv-err">ERROR</span> <span class="k">db</span>    connection reset, retry <span class="k">2/5</span>
+<span class="ts">12:04:14</span> <span class="lv-err">ERROR</span> <span class="k">db</span>    retry budget exhausted
+<span class="ts">12:04:15</span> <span class="lv-info">INFO </span> <span class="k">api</span>   GET /v1/health <span class="k">200 3ms</span>
+<span class="caret-note">3 lines matched · 1 hidden at info level</span></pre>
+        </figure>
+      </section>
+
+      <section class="block" id="features" aria-labelledby="features-title">
+        <h2 id="features-title">Features</h2>
+        <p class="sub">Everything runs locally against the files and pipes you already have.</p>
+        <ul class="features">
+          <li>
+            <h3><span class="idx" aria-hidden="true">01</span>Structured by default</h3>
+            <p>Reads JSON, logfmt, and plain text lines. Known fields become columns you can sort and filter on.</p>
+          </li>
+          <li>
+            <h3><span class="idx" aria-hidden="true">02</span>Filters that stream</h3>
+            <p>Combine <code class="inline">--level</code>, <code class="inline">--grep</code>, and <code class="inline">--since</code>. Matches apply as lines arrive, not after the file ends.</p>
+          </li>
+          <li>
+            <h3><span class="idx" aria-hidden="true">03</span>Follows rotation</h3>
+            <p>Keeps tailing across log rotation and truncation, so long-running services stay readable without restarts.</p>
+          </li>
+          <li>
+            <h3><span class="idx" aria-hidden="true">04</span>One static binary</h3>
+            <p>No runtime to install and no background process. Copy it onto a server, a laptop, or a container and run it.</p>
+          </li>
+        </ul>
+      </section>
+
+      <section class="block" id="install" aria-labelledby="install-title">
+        <h2 id="install-title">Install</h2>
+        <p class="sub">Pick one. Each command installs the same binary.</p>
+
+        <div class="install" role="group" aria-labelledby="install-cmd-label">
+          <span id="install-cmd-label" class="visually-hidden-label" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">Install command</span>
+          <code class="cmd" id="install-cmd"><span class="dollar" aria-hidden="true">$ </span>curl -fsSL https://example.com/install.sh | sh</code>
+          <button class="btn" type="button" id="copy-btn" aria-controls="install-cmd" aria-describedby="copy-status">Copy command</button>
+        </div>
+        <p class="status" id="copy-status" role="status" aria-live="polite"></p>
+
+        <ol class="steps">
+          <li><span>Install the binary with the command above, then confirm with <code class="inline">tlogs --version</code>.</span></li>
+          <li><span>Pipe any log stream into it, or pass a file path: <code class="inline">tlogs app.log</code>.</span></li>
+          <li><span>Add filters as you need them. Run <code class="inline">tlogs --help</code> to see every option.</span></li>
+        </ol>
+      </section>
+
+      <section class="block" id="docs" aria-labelledby="docs-title">
+        <h2 id="docs-title">Docs</h2>
+        <p class="sub">Reference pages for flags, the parser rules, and configuration.</p>
+        <ul class="features">
+          <li>
+            <h3>Command reference</h3>
+            <p><a href="#docs">Every flag, with examples</a></p>
+          </li>
+          <li>
+            <h3>Parser rules</h3>
+            <p><a href="#docs">How fields are detected in each format</a></p>
+          </li>
+          <li>
+            <h3>Configuration</h3>
+            <p><a href="#docs">Defaults and per-project files</a></p>
+          </li>
+        </ul>
+      </section>
+
+      <section class="block" id="source" aria-labelledby="source-title">
+        <h2 id="source-title">Source</h2>
+        <p class="sub">The code, issues, and release notes are public. Contributions are welcome.</p>
+        <p><a href="#source">Read the repository</a> · <a href="#source">Report an issue</a> · <a href="#source">Read the changelog</a></p>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p style="margin:0">tailwind-logs · MIT licensed</p>
+      <nav aria-label="Footer">
+        <ul>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#install">Install</a></li>
+          <li><a href="#docs">Docs</a></li>
+          <li><a href="#source">Source</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+
+<script>
+  (function () {
+    var btn = document.getElementById('copy-btn');
+    var status = document.getElementById('copy-status');
+    var text = 'curl -fsSL https://example.com/install.sh | sh';
+
+    function report(msg) {
+      status.textContent = msg;
+    }
+
+    function fallbackCopy() {
+      var cmd = document.getElementById('install-cmd');
+      var range = document.createRange();
+      range.selectNodeContents(cmd);
+      var sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      return false;
+    }
+
+    btn.addEventListener('click', function () {
+      var ok = false;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            report('Copied to clipboard.');
+          }, function () {
+            fallbackCopy();
+            report('Clipboard blocked. The command is selected; press Ctrl+C to copy it.');
+          });
+          ok = true;
+        }
+      } catch (e) {
+        ok = false;
+      }
+      if (!ok) {
+        fallbackCopy();
+        report('Clipboard unavailable. The command is selected; press Ctrl+C to copy it.');
+      }
+    });
+  })();
+</script>
+</body>
+</html>

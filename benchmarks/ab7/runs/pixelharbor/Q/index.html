@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pixel Harbor: a cozy fishing game</title>
+<meta name="description" content="Pixel Harbor is a cozy pixel-art fishing game about a small harbor, a slow tide and one more cast.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#0e1a2c;--surface:#18263b;--ink:#ddfcdf;--muted:#aec5af;--heading:#ddfcdf;
+  --link:#34bd54;--accent:#34bd54;--fill:#34bd54;--fill-hover:#4dd067;--on-fill:#0c140c;
+  --accent2:#c59714;--line:#344257;
+  --font-display:"Pixelify Sans",ui-monospace,monospace;
+  --font-body:"Atkinson Hyperlegible",Arial,sans-serif;
+  --w-display:700;
+  --step-n1:clamp(0.875rem,0.8679rem + 0.0357vw,0.9rem);
+  --step-0:clamp(1rem,0.9643rem + 0.1786vw,1.125rem);
+  --step-1:clamp(1.229rem,0.8779rem + 1.7557vw,2.458rem);
+  --step-2:clamp(1.536rem,1.0971rem + 2.1943vw,3.072rem);
+  --step-3:clamp(1.92rem,1.3714rem + 2.7429vw,3.84rem);
+  --step-5:clamp(3rem,2.1429rem + 4.2857vw,6rem);
+  --lh-display:1.15;--lh-body:1.7;
+  --s-2:.5rem;--s-3:.75rem;--s-4:1rem;--s-5:1.5rem;--s-6:2rem;--s-7:3rem;
+  --section-pad:clamp(4rem,3rem + 5vw,8rem);
+  --d-fast:180ms;--d-base:280ms;--d-slow:500ms;
+  --e-out:cubic-bezier(.22,1,.36,1);
+}
+@media (prefers-color-scheme:light){
+  :root:not([data-theme="dark"]){color-scheme:dark}
+}
+:root[data-theme="dark"]{color-scheme:dark}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:var(--font-body);font-size:var(--step-0);line-height:var(--lh-body);
+  overflow-x:clip;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background-image:radial-gradient(rgb(221 252 223/.08) 1px,transparent 1.6px);
+  background-size:7px 7px;
+}
+h1,h2,h3{
+  font-family:var(--font-display);font-weight:var(--w-display);line-height:var(--lh-display);
+  color:var(--heading);margin:0 0 var(--s-5);text-wrap:balance;
+}
+h1{font-size:clamp(2.5rem,1rem + 5vw,5rem);line-height:1.1;text-shadow:4px 4px 0 var(--accent2)}
+h2{font-size:var(--step-3)}
+h3{font-size:var(--step-1)}
+p{margin:0 0 var(--s-5);max-width:62ch;text-wrap:pretty}
+a{color:var(--link);text-underline-offset:.2em}
+a:hover{color:var(--ink)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+
+.wrap{
+  max-width:1200px;margin-inline:auto;
+  padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px));
+}
+section{padding-block:var(--section-pad)}
+.hero{padding-block:clamp(2.5rem,5vw,5rem) clamp(3rem,6vw,6rem);min-block-size:min(88svh,60rem)}
+
+.skip{position:absolute;left:-999px;top:0;z-index:5}
+.skip:focus{left:1rem;top:1rem;background:var(--fill);color:var(--on-fill);padding:.5rem 1rem;text-decoration:none}
+
+/* header */
+.site{border-block-end:3px solid var(--ink);background:var(--bg)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s-3);padding-block:var(--s-2)}
+.brand{
+  font-family:var(--font-display);font-weight:700;font-size:var(--step-1);color:var(--heading);
+  text-decoration:none;display:inline-flex;align-items:center;min-height:44px;
+}
+.brand:hover{color:var(--accent)}
+nav ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:var(--s-2)}
+nav a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;padding-inline:.75rem;color:var(--ink);text-decoration:none;font-weight:700}
+nav a:hover{color:var(--accent);text-decoration:underline}
+
+/* grid for hero */
+.g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--s-5);row-gap:var(--s-6);align-items:center}
+.g>*{min-inline-size:0}
+.hero .g>:first-child{grid-column:1/span 7}
+.hero .g>:nth-child(2){grid-column:8/-1}
+@media (max-width:48rem){
+  .g{grid-template-columns:minmax(0,1fr)}
+  .g>*{grid-column:1/-1 !important}
+}
+
+/* buttons: thick ink border, hard offset shadow, press drops into shadow */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;
+  padding:.75em 1.4em;border:3px solid var(--ink);border-radius:0;
+  background:var(--fill);color:var(--on-fill);font:700 var(--step-0)/1.2 var(--font-body);
+  text-decoration:none;cursor:pointer;box-shadow:5px 5px 0 var(--ink);
+  transition:transform var(--d-fast) var(--e-out),box-shadow var(--d-fast) var(--e-out),background-color var(--d-fast);
+}
+.btn:hover{background:var(--fill-hover);color:var(--on-fill);transform:translate3d(-2px,-2px,0);box-shadow:7px 7px 0 var(--ink)}
+.btn:active{transform:translate3d(5px,5px,0);box-shadow:0 0 0 var(--ink)}
+.btn[aria-pressed="true"]{background:var(--surface);color:var(--ink)}
+.hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-5)}
+.text-link{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+
+/* pixel art */
+.art{display:block;inline-size:100%;block-size:auto;max-inline-size:100%;shape-rendering:crispEdges}
+
+/* feature list */
+.feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-6);margin:0;padding:0;list-style:none}
+.feats li{border-block-start:3px solid var(--ink);padding-block-start:var(--s-5)}
+.feats li:first-child{grid-column:1/span 2}
+@media (max-width:48rem){
+  .feats{grid-template-columns:minmax(0,1fr)}
+  .feats li:first-child{grid-column:auto}
+}
+.feats p{color:var(--muted)}
+
+/* areas cards */
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-6);margin:0;padding:0;list-style:none}
+.card{
+  background:var(--surface);border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);
+  padding:var(--s-5);display:flex;flex-direction:column;gap:var(--s-3);min-width:0;
+}
+.card .sprite-box{background:var(--bg);border:3px solid var(--line);padding:var(--s-3);inline-size:fit-content}
+.card .sprite{width:72px;height:72px;display:block}
+.card p{color:var(--muted);margin:0}
+@media (max-width:48rem){.cards{grid-template-columns:minmax(0,1fr)}}
+@media (min-width:48rem) and (max-width:64rem){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (prefers-reduced-motion:no-preference){
+  .card:hover .sprite{animation:hop 480ms steps(2,end) 2}
+}
+@keyframes hop{
+  0%{transform:translate3d(0,0,0)}
+  50%{transform:translate3d(0,-8px,0)}
+  100%{transform:translate3d(0,0,0)}
+}
+
+/* play block */
+.play{border-block-start:3px solid var(--ink)}
+.status{min-height:1.7em;color:var(--muted);margin:0}
+
+/* footer */
+.foot{border-block-start:3px solid var(--ink);padding-block:var(--s-6)}
+.foot p{color:var(--muted);margin:0}
+
+/* motion: explain, do not decorate */
+@media (prefers-reduced-motion:no-preference){
+  .rv{animation:rise var(--d-slow) var(--e-out) both;animation-delay:calc(var(--i,0)*70ms)}
+  @keyframes rise{from{opacity:0;transform:translate3d(0,1rem,0)}}
+}
+@media (prefers-contrast:more){
+  :root{--muted:var(--ink);--line:currentColor}
+}
+@media (forced-colors:active){
+  .btn,.card{border:1px solid}
+}
+@media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){main section>*{animation:reveal linear forwards;animation-timeline:view();animation-range:entry 0% entry 40%}@keyframes reveal{from{transform:translate3d(0,1.5rem,0)}}}}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="#top">Pixel Harbor</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#areas">Harbor areas</a></li>
+        <li><a href="#play">Wishlist</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap g">
+      <div class="rv" style="--i:0">
+        <h1 id="hero-title">Pixel Harbor</h1>
+        <p class="rv" style="--i:1">A cozy fishing game about a small harbor, a slow tide and one more cast.</p>
+        <div class="hero-actions rv" style="--i:2">
+          <a class="btn" href="#play">Join the wishlist</a>
+          <a class="text-link" href="#areas">Explore the harbor areas</a>
+        </div>
+      </div>
+      <div class="rv" style="--i:3">
+        <svg class="art" viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+          <rect width="240" height="160" fill="#0e1a2c"/>
+          <rect x="18" y="14" width="2" height="2" fill="#aec5af"/>
+          <rect x="60" y="28" width="2" height="2" fill="#aec5af"/>
+          <rect x="96" y="10" width="2" height="2" fill="#aec5af"/>
+          <rect x="128" y="34" width="2" height="2" fill="#aec5af"/>
+          <rect x="206" y="22" width="2" height="2" fill="#aec5af"/>
+          <rect x="176" y="8" width="16" height="16" fill="#c59714"/>
+          <rect x="0" y="92" width="240" height="68" fill="#18263b"/>
+          <rect x="0" y="92" width="240" height="4" fill="#344257"/>
+          <rect x="10" y="108" width="14" height="2" fill="#344257"/>
+          <rect x="40" y="122" width="18" height="2" fill="#344257"/>
+          <rect x="96" y="112" width="14" height="2" fill="#344257"/>
+          <rect x="132" y="130" width="18" height="2" fill="#344257"/>
+          <rect x="20" y="78" width="110" height="8" fill="#c59714"/>
+          <rect x="24" y="86" width="4" height="14" fill="#aec5af"/>
+          <rect x="60" y="86" width="4" height="14" fill="#aec5af"/>
+          <rect x="96" y="86" width="4" height="14" fill="#aec5af"/>
+          <rect x="150" y="84" width="48" height="8" fill="#ddfcdf"/>
+          <rect x="166" y="72" width="16" height="12" fill="#ddfcdf"/>
+          <rect x="174" y="56" width="2" height="16" fill="#ddfcdf"/>
+          <rect x="176" y="56" width="10" height="6" fill="#34bd54"/>
+          <rect x="170" y="76" width="4" height="4" fill="#0e1a2c"/>
+          <rect x="194" y="120" width="12" height="6" fill="#34bd54"/>
+          <rect x="188" y="118" width="6" height="10" fill="#34bd54"/>
+          <rect x="202" y="122" width="2" height="2" fill="#0e1a2c"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section id="features" aria-labelledby="features-title">
+    <div class="wrap">
+      <h2 id="features-title">Slow days, good catches</h2>
+      <ul class="feats">
+        <li class="rv" style="--i:0">
+          <h3>Read the tide</h3>
+          <p>Watch the water change through the day and plan your casts around it.</p>
+        </li>
+        <li class="rv" style="--i:1">
+          <h3>Mend the dock</h3>
+          <p>Repair boats and stalls with what you catch, and watch the harbor grow with you.</p>
+        </li>
+        <li class="rv" style="--i:2">
+          <h3>Trade by lantern light</h3>
+          <p>Night markets open after dark, where you sell the day's haul to the harbor folk.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="areas" aria-labelledby="areas-title">
+    <div class="wrap">
+      <h2 id="areas-title">Three corners of the harbor</h2>
+      <ul class="cards">
+        <li class="card">
+          <div class="sprite-box">
+            <svg class="sprite" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false">
+              <rect x="2" y="6" width="8" height="4" fill="#34bd54"/>
+              <rect x="10" y="5" width="2" height="6" fill="#34bd54"/>
+              <rect x="12" y="4" width="2" height="2" fill="#34bd54"/>
+              <rect x="12" y="10" width="2" height="2" fill="#34bd54"/>
+              <rect x="4" y="7" width="1" height="1" fill="#0c140c"/>
+            </svg>
+          </div>
+          <h3>Harbor Town</h3>
+          <p>The busy quay where boats come in, stalls open, and the first casts of the morning begin.</p>
+        </li>
+        <li class="card">
+          <div class="sprite-box">
+            <svg class="sprite" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false">
+              <rect x="6" y="2" width="4" height="2" fill="#c59714"/>
+              <rect x="5" y="4" width="6" height="8" fill="#c59714"/>
+              <rect x="6" y="6" width="4" height="4" fill="#ddfcdf"/>
+              <rect x="6" y="12" width="4" height="2" fill="#c59714"/>
+            </svg>
+          </div>
+          <h3>Lantern Pier</h3>
+          <p>A long wooden pier lit by lanterns after dark, where the night markets set up their tables.</p>
+        </li>
+        <li class="card">
+          <div class="sprite-box">
+            <svg class="sprite" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false">
+              <rect x="2" y="10" width="12" height="2" fill="#aec5af"/>
+              <rect x="6" y="8" width="4" height="2" fill="#ddfcdf"/>
+              <rect x="7" y="2" width="2" height="6" fill="#ddfcdf"/>
+              <rect x="9" y="2" width="4" height="3" fill="#34bd54"/>
+            </svg>
+          </div>
+          <h3>Open Water</h3>
+          <p>Past the breakwater the sea gets wide and quiet, and the best catches wait out there.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="play" class="play" aria-labelledby="play-title">
+    <div class="wrap">
+      <h2 id="play-title">Pixel Harbor is coming</h2>
+      <p>Save Pixel Harbor to your wishlist on this device and we will mark it here once you have saved it.</p>
+      <button class="btn" type="button" id="wish" aria-pressed="false">Add to wishlist</button>
+      <p class="status" id="wish-status" role="status"></p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>Pixel Harbor, a cozy fishing game.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var btn = document.getElementById('wish');
+  var out = document.getElementById('wish-status');
+  var saved = false;
+  try { saved = localStorage.getItem('pixelharbor-wish') === '1'; } catch (e) {}
+  function paint(){
+    btn.setAttribute('aria-pressed', saved ? 'true' : 'false');
+    out.textContent = saved ? 'Saved to your wishlist on this device.' : '';
+  }
+  btn.addEventListener('click', function(){
+    saved = !saved;
+    try { localStorage.setItem('pixelharbor-wish', saved ? '1' : '0'); } catch (e) {}
+    paint();
+  });
+  paint();
+})();
+</script>
+</body>
+</html>

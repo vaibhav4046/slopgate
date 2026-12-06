@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salt &amp; Stone, seafood restaurant</title>
+<meta name="description" content="Salt &amp; Stone is a seafood restaurant serving the day's catch, simply prepared over fire and salt.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bellefair&amp;family=Jost:wght@400;600&amp;display=swap">
+<style>
+:root{color-scheme:dark;--bg:#070e0b;--surface:#111916;--ink:#e4f7ef;--muted:#b3c2bc;--heading:#e4f7ef;--link:#e4f7ef;--accent:#d5b983;--fill:#d5b983;--fill-hover:#e9cc95;--on-fill:#161107;--accent2:#c6916f;--line:#2a3430;--font-display:"Bellefair",Georgia,"Times New Roman",serif;--font-body:"Jost","Helvetica Neue",Arial,sans-serif;--w-display:400;--step-n1:clamp(0.875rem,0.875rem + 0vw,0.875rem);--step-0:clamp(1rem,0.9643rem + 0.1786vw,1.125rem);--step-1:clamp(1.05rem,0.9963rem + 0.2686vw,1.238rem);--step-2:clamp(1.05rem,0.9454rem + 0.5229vw,1.416rem);--step-3:clamp(1.146rem,0.8186rem + 1.6371vw,2.292rem);--step-4:clamp(1.854rem,1.3243rem + 2.6486vw,3.708rem);--step-5:clamp(3rem,2.1429rem + 4.2857vw,6rem);--lh-display:0.95;--track-display:-0.025em;--lh-body:1.5;--s-2:0.5rem;--s-3:0.75rem;--s-4:1rem;--s-5:1.5rem;--s-6:2rem;--s-7:3rem;--s-8:4rem;--section-pad:clamp(5rem,4rem + 6vw,10rem);--hero-min:88svh;--measure:62ch;--gap:var(--s-7);--r-card:0;--shadow:none;--d-fast:200ms;--d-base:300ms;--d-slow:600ms;--e-out:cubic-bezier(.25,1,.5,1);--e-inout:cubic-bezier(.45,0,.55,1)}
+*{box-sizing:border-box}
+body{margin:0;background-color:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:var(--step-0);line-height:var(--lh-body);text-wrap:pretty;overflow-x:clip}
+h1,h2,h3{font-family:var(--font-display);font-weight:var(--w-display);line-height:var(--lh-display);letter-spacing:var(--track-display);color:var(--heading);margin:0 0 var(--s-5);text-wrap:balance}
+h1{font-size:var(--step-5)}
+h2{font-size:var(--step-3)}
+h3{font-size:var(--step-1)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+section{padding-block:var(--section-pad)}
+.wrap{max-width:90rem;margin-inline:auto;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
+.hero{min-block-size:var(--hero-min);padding-block:clamp(3rem,6vw,6rem) clamp(4rem,7vw,8rem)}
+p,li,dd{max-width:62ch}
+a{color:var(--link);text-underline-offset:.2em}
+a:hover{color:var(--ink)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:.75em 1.4em;border:2px solid var(--ink);border-radius:0;background:var(--fill);color:var(--on-fill);font:600 var(--step-0)/1 var(--font-body);text-decoration:none;cursor:pointer;transition:transform var(--d-fast) var(--e-out),background-color var(--d-fast)}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn:active{transform:translate3d(0,1px,0)}
+.skip{position:absolute;left:-999px;top:auto;z-index:10;padding:.5rem 1rem;background:var(--fill);color:var(--on-fill)}
+.skip:focus{left:1rem;top:1rem}
+img,svg{display:block;max-inline-size:100%;block-size:auto}
+small,figcaption{font-size:var(--step-n1);color:var(--muted)}
+figure{margin:0}
+figcaption{margin-block-start:var(--s-3)}
+
+/* header */
+.site-header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--s-3);padding-block:var(--s-4)}
+.wordmark{font-family:var(--font-display);font-size:var(--step-2);color:var(--heading);text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.nav-list{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-3);list-style:none;margin:0;padding:0}
+.nav-list a{display:inline-flex;align-items:center;min-height:44px;padding-inline:.5rem}
+
+/* hero grid: headline over columns 1-9, art from column 4 to the edge */
+.g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--s-5);row-gap:var(--s-6);align-items:center}
+.g>*{min-inline-size:0}
+.g>:first-child{grid-column:1/span 9}
+.g>:nth-child(2){grid-column:4/-1}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-4) var(--s-5);margin-block-start:var(--s-6)}
+.hero-art img{inline-size:100%;block-size:auto;aspect-ratio:2509/1673;object-fit:cover}
+
+/* rest of the page */
+.split{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s-6);align-items:center}
+.split>*{min-inline-size:0}
+.split img{inline-size:100%;block-size:auto}
+.courses,.visit-list{margin:var(--s-6) 0 0;padding:0}
+.courses>div,.visit-list>div{display:grid;gap:var(--s-2);padding-block:var(--s-5);border-top:1px solid var(--line)}
+.courses>div:last-child,.visit-list>div:last-child{border-bottom:1px solid var(--line)}
+dt{font-family:var(--font-display);font-size:var(--step-2);color:var(--heading);line-height:1.1}
+dd{margin:0}
+.section-head{max-width:62ch;margin-block-end:var(--s-6)}
+.raw-bar img{inline-size:100%;block-size:auto;aspect-ratio:3264/2448;object-fit:cover}
+.close .wrap{text-align:start}
+.site-footer{border-top:1px solid var(--line);padding-block:var(--s-7)}
+.site-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--s-5)}
+.site-footer ul{display:flex;flex-wrap:wrap;gap:var(--s-3);list-style:none;margin:0;padding:0}
+.site-footer ul a{display:inline-flex;align-items:center;min-height:44px;padding-inline:.5rem}
+
+@media (min-width:48rem){
+  .split{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s-7)}
+  .courses>div,.visit-list>div{grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:var(--s-6);align-items:baseline}
+  .courses>div{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
+}
+@media (max-width:48rem){
+  .g{grid-template-columns:minmax(0,1fr)}
+  .g>*{grid-column:1/-1}
+}
+@media (prefers-reduced-motion:no-preference){
+  .rv{animation:fade var(--d-slow) var(--e-out) both;animation-delay:calc(var(--i,0)*90ms)}
+  @keyframes fade{from{opacity:0}}
+}
+@media (prefers-reduced-motion:no-preference){
+  @supports (animation-timeline:view()){
+    main section>*{animation:reveal linear forwards;animation-timeline:view();animation-range:entry 0% entry 40%}
+    @keyframes reveal{from{transform:translate3d(0,1.5rem,0)}}
+  }
+}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}}
+@media (prefers-contrast:more){:root{--muted:var(--ink);--line:currentColor}}
+@media (forced-colors:active){.btn{border:1px solid}}
+a.btn,nav a{display:inline-flex;align-items:center}
+a.btn,button,nav a,[class*=btn]{min-height:44px}
+.skip{display:inline-flex;align-items:center;min-height:44px}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="wordmark" href="#top">Salt &amp; Stone</a>
+    <nav aria-label="Primary">
+      <ul class="nav-list">
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#raw-bar">Raw bar</a></li>
+        <li><a href="#visit">Visit</a></li>
+        <li><a class="btn" href="#visit">Book a table</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div class="g">
+        <div>
+          <h1 id="hero-title" class="rv" style="--i:0">The sea, cooked over fire and finished with salt.</h1>
+          <p class="rv" style="--i:1">Salt &amp; Stone is a seafood restaurant serving the day's catch, simply prepared and served with care.</p>
+          <div class="actions rv" style="--i:2">
+            <a class="btn" href="#visit">Book a table</a>
+            <a href="#menu">See the menu</a>
+          </div>
+        </div>
+        <figure class="hero-art rv" style="--i:3">
+          <img src="https://cdn.stocksnap.io/img-thumbs/960w/47E77904CB.jpg" width="2509" height="1673" alt="A plated restaurant dish on a table" loading="eager" fetchpriority="high">
+          <figcaption>Photo: Jay Wennington, CC0 public domain, via Openverse (stocksnap.io, photo 47E77904CB)</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="menu" aria-labelledby="menu-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="menu-title">From the water to the fire</h2>
+        <p>The menu follows the boats. Each dish starts with what arrived that day, and the list changes with the catch.</p>
+      </div>
+      <dl class="courses">
+        <div>
+          <dt>Raw bar</dt>
+          <dd>Oysters, crudo and chilled shellfish, shucked to order.</dd>
+        </div>
+        <div>
+          <dt>From the grill</dt>
+          <dd>Whole fish and fillets cooked over open fire, finished with butter and salt.</dd>
+        </div>
+        <div>
+          <dt>Shared plates</dt>
+          <dd>Seafood platters and small dishes to pass around the table.</dd>
+        </div>
+        <div>
+          <dt>Catch of the day</dt>
+          <dd>Ask your server what came in this morning.</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section aria-labelledby="cooking-title">
+    <div class="wrap split">
+      <div>
+        <h2 id="cooking-title">Cooked plainly, served with care</h2>
+        <p>We let good seafood do the work: a hot grill, clean seasoning and few ingredients between the fish and the plate.</p>
+      </div>
+      <figure>
+        <img src="https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvaXM5NjMzLWltYWdlLWt3eXM1eDgzLmpwZw.jpg" width="5000" height="3333" alt="Grilled seafood dinner on a plate" loading="lazy">
+        <figcaption>Photo: <a href="https://www.rawpixel.com/image/5968293/grilled-seafood-dinner" rel="noopener">rawpixel</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license noopener">CC0</a>, via Openverse</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="raw-bar" class="raw-bar" aria-labelledby="raw-bar-title">
+    <div class="wrap split">
+      <figure>
+        <img src="https://cdn.stocksnap.io/img-thumbs/960w/DQ8XPSSTCB.jpg" width="3264" height="2448" alt="A platter of food arranged for sharing" loading="lazy">
+        <figcaption>Photo: <a href="https://stocksnap.io/photo/platter-food-DQ8XPSSTCB" rel="noopener">Tim Savage</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license noopener">CC0</a>, via Openverse</figcaption>
+      </figure>
+      <div>
+        <h2 id="raw-bar-title">The raw bar</h2>
+        <p>Shellfish and crudo, served cold and fresh. Pick a few to start, or build a platter for the table.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="visit" aria-labelledby="visit-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="visit-title">Visit us</h2>
+        <p>Reservations are recommended. Contact details and opening times are listed below.</p>
+      </div>
+      <dl class="visit-list">
+        <div>
+          <dt>Hours</dt>
+          <dd>To be confirmed</dd>
+        </div>
+        <div>
+          <dt>Address</dt>
+          <dd>To be confirmed</dd>
+        </div>
+        <div>
+          <dt>Reservations</dt>
+          <dd>Online or by phone. Contact details to be confirmed.</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="close" aria-labelledby="close-title">
+    <div class="wrap">
+      <h2 id="close-title">Reserve your table</h2>
+      <p>Reserve ahead for the evening you want, and let us plan the rest.</p>
+      <div class="actions">
+        <a class="btn" href="#visit">Book a table</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="wordmark" style="margin:0">Salt &amp; Stone</p>
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#raw-bar">Raw bar</a></li>
+        <li><a href="#visit">Visit</a></li>
+      </ul>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

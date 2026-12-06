@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ledgerly: bookkeeping for freelancers</title>
+<meta name="description" content="Ledgerly keeps invoices, expenses and tax-ready categories in one ledger, so your quarterly estimate is a review, not a rebuild.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400;700&family=Jost:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#091410;--surface:#141f1b;--ink:#e1f8ef;--muted:#b1c2bc;--heading:#e1f8ef;--link:#ccae7a;--accent:#ccae7a;--fill:#ccae7a;--fill-hover:#dfc18d;--on-fill:#161107;--accent2:#829fd1;--line:#2f3a36;--font-display:"Bodoni Moda",Georgia,serif;--font-body:"Jost",system-ui,sans-serif;--w-display:700;--step-0:clamp(1rem,0.9643rem + 0.1786vw,1.125rem);--step-1:clamp(1.229rem,0.8779rem + 1.7557vw,2.458rem);--step-2:clamp(1.536rem,1.0971rem + 2.1943vw,3.072rem);--step-3:clamp(1.92rem,1.3714rem + 2.7429vw,3.84rem);--step-5:clamp(3rem,2.1429rem + 4.2857vw,6rem);--lh-display:0.95;--track-display:-0.025em;--lh-body:1.5;--s-2:0.5rem;--s-3:0.75rem;--s-4:1rem;--s-5:1.5rem;--s-6:2rem;--s-7:3rem;--s-8:4rem;--section-pad:clamp(5rem,4rem + 6vw,10rem);--measure:62ch;--gap:var(--s-7);--d-fast:180ms;--d-slow:480ms;--e-out:cubic-bezier(.16,1,.3,1)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background-color:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:var(--step-0);line-height:var(--lh-body);text-wrap:pretty;overflow-x:clip}
+.wrap{max-width:72rem;margin-inline:auto;padding-inline:max(1rem,env(safe-area-inset-left,0px)) max(1rem,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--font-display);font-weight:var(--w-display);line-height:var(--lh-display);letter-spacing:var(--track-display);color:var(--heading);margin:0 0 var(--s-5);text-wrap:balance}
+h1{font-size:var(--step-5)}
+h2{font-size:var(--step-3)}
+h3{font-size:var(--step-1)}
+p,li{max-width:var(--measure)}
+section{padding-block:var(--section-pad)}
+small,figcaption{font-size:var(--step-0);color:var(--muted)}
+a{color:var(--link);text-underline-offset:.2em}
+a:hover{color:var(--ink)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:auto;background:var(--fill);color:var(--on-fill);padding:.5rem 1rem;z-index:10}
+.skip:focus{left:1rem;top:1rem}
+header.site{border-block-end:1px solid var(--line)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s-3);padding-block:var(--s-3)}
+.brand{font-family:var(--font-display);font-weight:700;font-size:var(--step-1);color:var(--heading);text-decoration:none}
+nav ul{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-3);list-style:none;margin:0;padding:0}
+nav a{display:inline-flex;align-items:center;min-height:44px;padding-inline:.5rem;color:var(--ink);text-decoration:none}
+nav a:hover{color:var(--link);text-decoration:underline}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.75em 1.4em;border:2px solid var(--ink);border-radius:0;background:var(--fill);color:var(--on-fill);font:600 var(--step-0)/1 var(--font-body);text-decoration:none;cursor:pointer;transition:transform var(--d-fast) var(--e-out),background-color var(--d-fast),color var(--d-fast)}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn:active{transform:translate3d(0,1px,0)}
+.hero{min-block-size:min(88svh,56rem);padding-block:clamp(3rem,6vw,6rem) clamp(4rem,7vw,8rem)}
+.hero-grid{display:grid;gap:var(--gap);align-items:center}
+.hero-grid>*{min-width:0}
+.hero .lede{font-size:var(--step-1);color:var(--muted);margin-block-end:var(--s-6)}
+.actions{display:flex;flex-wrap:wrap;gap:var(--s-4);align-items:center}
+figure{margin:0}
+.hero img{inline-size:100%;block-size:auto;aspect-ratio:3/2;object-fit:cover;max-inline-size:100%}
+.rule{border:0;border-block-start:1px solid var(--line);margin:0}
+.panel{background:var(--surface);border:1px solid var(--line);padding:var(--s-5)}
+.panel dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s-3) var(--s-4);margin:0}
+.panel dt{color:var(--muted)}
+.panel dd{margin:0;text-align:end;font-variant-numeric:tabular-nums;color:var(--heading)}
+.panel .total{border-block-start:1px solid var(--line);padding-block-start:var(--s-3)}
+.g{column-width:18rem;column-gap:var(--s-5)}
+.g>*{break-inside:avoid;margin-block-end:var(--s-5);min-width:0}
+.tbl-wrap{overflow-x:auto;max-inline-size:100%}
+table{border-collapse:collapse;inline-size:100%;min-inline-size:28rem}
+th,td{text-align:start;padding:var(--s-3);border-block-end:1px solid var(--line);vertical-align:top}
+th{color:var(--heading);font-weight:600}
+caption{text-align:start;color:var(--muted);padding-block-end:var(--s-3)}
+form{display:grid;gap:var(--s-3);max-inline-size:32rem}
+label{font-weight:600}
+input{font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--muted);padding:.7em .9em;min-height:44px;inline-size:100%;border-radius:0}
+input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.status{color:var(--muted)}
+footer{padding-block:var(--s-7);border-block-start:1px solid var(--line);color:var(--muted)}
+@media (min-width:48rem){.hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media (max-width:48rem){.g{display:grid;grid-template-columns:minmax(0,1fr);column-width:auto}.g>*{grid-column:1/-1}}
+@media (prefers-reduced-motion:no-preference){.rv{animation:rise var(--d-slow) var(--e-out) both;animation-delay:calc(var(--i,0)*70ms)}@keyframes rise{from{opacity:0;transform:translate3d(0,1rem,0)}}}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}}
+@media (prefers-contrast:more){:root{--muted:var(--ink);--line:currentColor}}
+@media (forced-colors:active){.btn{border:1px solid}}
+a.btn,nav a{display:inline-flex;align-items:center}a.btn,button,nav a,[class*=btn]{min-height:44px}
+.brand,.skip{display:inline-flex;align-items:center;min-height:44px}
+.btn--ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn--ghost:hover{background:var(--ink);color:var(--bg)}
+@media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){main section>*{animation:reveal linear forwards;animation-timeline:view();animation-range:entry 0% entry 40%}@keyframes reveal{from{opacity:0;transform:translate3d(0,1.5rem,0)}}}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="#top">Ledgerly</a>
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="#ledger">The ledger</a></li>
+        <li><a href="#details">Features</a></li>
+        <li><a href="#categories">Categories</a></li>
+        <li><a href="#start">Get access</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div>
+        <h1 id="hero-title" class="rv" style="--i:0">Your freelance books, kept in order.</h1>
+        <p class="lede rv" style="--i:1">Ledgerly holds your invoices, expenses and tax-ready categories in one ledger, so your quarterly estimate is a review, not a rebuild.</p>
+        <div class="actions rv" style="--i:2">
+          <a class="btn btn--primary" href="#start">Get access</a>
+          <a class="btn btn--ghost" href="#ledger">See a sample ledger</a>
+        </div>
+      </div>
+      <figure class="rv" style="--i:3">
+        <img src="https://cdn.stocksnap.io/img-thumbs/960w/S059QDGBOG.jpg" width="960" height="642" alt="A stack of books on a table" loading="eager" fetchpriority="high">
+        <figcaption>Hero photo: credit in the footer.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <hr class="rule">
+
+  <section id="ledger" aria-labelledby="ledger-title">
+    <div class="wrap">
+      <h2 id="ledger-title">A sample ledger</h2>
+      <p>The figures below are illustrative, to show how a quarter reads in Ledgerly.</p>
+      <div class="panel" style="max-inline-size:34rem">
+        <dl>
+          <dt>Invoices paid</dt><dd>$4,250.00</dd>
+          <dt>Invoices outstanding</dt><dd>$1,980.00</dd>
+          <dt>Expenses this quarter</dt><dd>$612.40</dd>
+          <dt class="total">Net for the quarter</dt><dd class="total">$3,637.60</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section id="details" aria-labelledby="details-title">
+    <div class="wrap">
+      <h2 id="details-title">Everything the quarter needs</h2>
+      <p>Three records, one ledger. Each entry you add is available to the next estimate.</p>
+      <div class="g" style="margin-block-start:var(--s-6)">
+        <article class="panel">
+          <h3>Invoices</h3>
+          <p>Send an invoice, see when it is paid, and watch what is still outstanding without opening a spreadsheet.</p>
+        </article>
+        <article class="panel">
+          <h3>Expenses</h3>
+          <p>Record a receipt the day you spend it. Each expense is filed against a category as you enter it.</p>
+        </article>
+        <article class="panel">
+          <h3>Quarterly estimates</h3>
+          <p>Ledgerly totals income and expenses by quarter, so your estimated payment is a figure you can check line by line.</p>
+        </article>
+        <article class="panel">
+          <h3>One record of the year</h3>
+          <p>Every invoice and expense sits in the same ledger, so the year-end export has nothing to reconcile by hand.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="categories" aria-labelledby="categories-title">
+    <div class="wrap">
+      <h2 id="categories-title">Categories for a freelance practice</h2>
+      <p>Expenses are filed into categories that match the lines a self-employed return asks for. Confirm the treatment of any item with your accountant.</p>
+      <div class="tbl-wrap" tabindex="0" role="region" aria-labelledby="categories-title" style="margin-block-start:var(--s-6)">
+        <table>
+          <caption>Common expense categories</caption>
+          <thead>
+            <tr><th scope="col">Category</th><th scope="col">What it covers</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Software and subscriptions</th><td>Tools you pay for to do the work</td></tr>
+            <tr><th scope="row">Equipment</th><td>Computers, monitors, desks and other gear</td></tr>
+            <tr><th scope="row">Travel</th><td>Trips made for client work</td></tr>
+            <tr><th scope="row">Meals</th><td>Business meals, recorded with who attended</td></tr>
+            <tr><th scope="row">Office costs</th><td>Rent, utilities and supplies for a workspace</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="start" aria-labelledby="start-title">
+    <div class="wrap">
+      <h2 id="start-title">Open the ledger</h2>
+      <p>Leave your work email and we will write when access opens.</p>
+      <form id="access" novalidate>
+        <div>
+          <label for="email">Work email</label>
+        </div>
+        <div>
+          <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-help email-status">
+          <small id="email-help">We use this address only to contact you about access.</small>
+        </div>
+        <div class="actions">
+          <button class="btn" type="submit">Request access</button>
+        </div>
+        <p id="email-status" class="status" role="status"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>&copy; 2026 Ledgerly. Ledgerly keeps records; it does not give tax advice.</p>
+    <p>Hero photo: <a href="https://stocksnap.io/photo/school-books-S059QDGBOG" rel="noopener">Krzysztof Puszczyński</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license noopener">CC0</a>, via Openverse</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var form = document.getElementById('access');
+  var email = document.getElementById('email');
+  var status = document.getElementById('email-status');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!email.value || !email.checkValidity()) {
+      status.textContent = 'Enter a valid email address to request access.';
+      email.setAttribute('aria-invalid', 'true');
+      email.focus();
+      return;
+    }
+    email.removeAttribute('aria-invalid');
+    status.textContent = 'Thanks. This preview page does not send email yet.';
+  });
+})();
+</script>
+</body>
+</html>

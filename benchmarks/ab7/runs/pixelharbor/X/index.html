@@ -1,0 +1,662 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pixel Harbor</title>
+<meta name="description" content="Pixel Harbor is a cozy pixel-art fishing game. Cast a line at dawn, meet the harbor folk, and fill your fish journal at your own pace.">
+<meta name="color-scheme" content="dark">
+<style>
+  :root {
+    --bg: #0b1220;
+    --panel: #131e34;
+    --panel-2: #1a2847;
+    --line: #34497a;
+    --fg: #f4ecd8;      /* cream text on navy: about 15:1 */
+    --muted: #b7c3d6;   /* about 9:1 on --bg */
+    --accent: #ffc857;  /* amber: about 12:1 on --bg */
+    --accent-ink: #0b1220;
+    --teal: #7fe3d2;    /* about 11:1 on --bg */
+    --err: #ff9d94;     /* about 8:1 on --bg */
+    --focus: #ffc857;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  img, svg { max-width: 100%; }
+  a { color: var(--teal); text-underline-offset: 3px; }
+  a:hover { color: var(--fg); }
+
+  :focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  .wrap {
+    width: 100%;
+    max-width: 1080px;
+    margin-inline: auto;
+    padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px));
+  }
+
+  .skip {
+    position: absolute;
+    left: 16px;
+    top: -100px;
+    background: var(--accent);
+    color: var(--accent-ink);
+    padding: 12px 16px;
+    font-weight: 700;
+    z-index: 100;
+    text-decoration: none;
+  }
+  .skip:focus { top: 16px; }
+
+  /* Pixel type */
+  .pixel {
+    font-family: "Courier New", Courier, ui-monospace, monospace;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  /* Header */
+  .site-header {
+    padding-block: 18px;
+    border-bottom: 2px solid var(--line);
+    background: var(--bg);
+  }
+  .site-header .wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--fg);
+    text-decoration: none;
+    font-size: 18px;
+  }
+  .brand:hover { color: var(--accent); }
+  .brand .sprite { width: 28px; height: 28px; }
+  .nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .nav-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 12px;
+    color: var(--fg);
+    text-decoration: none;
+    font-size: 15px;
+  }
+  .nav-links a:hover { color: var(--accent); text-decoration: underline; }
+  .nav-links a[aria-current="true"] { color: var(--accent); }
+
+  /* Hero */
+  .hero { padding-block: 40px 56px; }
+  .scene {
+    position: relative;
+    height: 340px;
+    overflow: hidden;
+    border: 4px solid var(--line);
+    background:
+      linear-gradient(180deg, #1b1240 0%, #4a2a6b 38%, #d9654f 62%, #ffb35c 70%, #ffe29a 72%);
+    box-shadow: 0 0 0 4px var(--bg), 0 24px 60px rgba(0, 0, 0, 0.45);
+  }
+  .stars {
+    position: absolute;
+    inset: 0 0 45% 0;
+    background-image:
+      radial-gradient(circle, #fff4e0 1px, transparent 1.5px),
+      radial-gradient(circle, #fff4e0 1px, transparent 1.5px);
+    background-size: 53px 41px, 71px 67px;
+    background-position: 0 0, 29px 31px;
+    opacity: 0.45;
+  }
+  .sea {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 32%;
+    background:
+      repeating-linear-gradient(90deg, rgba(255,255,255,0.08) 0 12px, transparent 12px 36px) 0 0 / 100% 14px,
+      linear-gradient(180deg, #1f6f8b 0%, #0f3d5c 100%);
+    background-repeat: repeat-y, no-repeat;
+    border-top: 4px solid #7fe3d2;
+  }
+  .sun {
+    position: absolute;
+    left: 14%;
+    bottom: 40%;
+    width: 84px;
+    height: 84px;
+    opacity: 0.95;
+  }
+  .lighthouse {
+    position: absolute;
+    right: 9%;
+    bottom: 26%;
+    width: 56px;
+  }
+  .boat {
+    position: absolute;
+    left: 50%;
+    bottom: 18%;
+    width: 120px;
+    transform: translateX(-50%);
+    animation: bob 3s steps(4, end) infinite;
+  }
+  @keyframes bob {
+    0%, 100% { transform: translate(-50%, 0); }
+    50% { transform: translate(-50%, -6px); }
+  }
+  .sprite svg { display: block; width: 100%; height: auto; }
+
+  .hero-panel {
+    position: relative;
+    margin: -110px auto 0;
+    width: calc(100% - 32px);
+    max-width: 640px;
+    padding: 28px 28px 30px;
+    background: rgba(11, 18, 32, 0.94);
+    border: 4px solid var(--accent);
+    box-shadow: 8px 8px 0 #000;
+  }
+  .eyebrow {
+    margin: 0 0 6px;
+    color: var(--accent);
+    font-size: 14px;
+  }
+  h1 {
+    margin: 0 0 12px;
+    font-size: clamp(40px, 8vw, 68px);
+    line-height: 1.02;
+    color: var(--fg);
+  }
+  .lede {
+    margin: 0 0 22px;
+    font-size: 18px;
+    color: var(--muted);
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 0 22px;
+    font: inherit;
+    font-weight: 700;
+    text-decoration: none;
+    border: 3px solid var(--accent);
+    cursor: pointer;
+    transition: transform 0.08s steps(2, end);
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: var(--accent-ink);
+    box-shadow: 4px 4px 0 #7a5a10;
+  }
+  .btn-primary:hover { color: var(--accent-ink); background: #ffd77a; }
+  .btn-ghost {
+    background: transparent;
+    color: var(--fg);
+    border-color: var(--line);
+  }
+  .btn-ghost:hover { color: var(--accent); border-color: var(--accent); }
+  .btn:active { transform: translate(2px, 2px); }
+  .meta-line {
+    margin: 18px 0 0;
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  /* Sections */
+  section.block {
+    padding-block: 56px;
+    border-top: 2px solid var(--line);
+  }
+  h2 {
+    margin: 0 0 10px;
+    font-size: clamp(26px, 4.5vw, 36px);
+    line-height: 1.15;
+  }
+  h2 + .intro {
+    margin: 0 0 32px;
+    max-width: 60ch;
+    color: var(--muted);
+  }
+  h3 { margin: 0 0 8px; font-size: 19px; line-height: 1.3; }
+
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .card {
+    background: var(--panel);
+    border: 3px solid var(--line);
+    padding: 22px;
+    min-width: 0;
+    box-shadow: 6px 6px 0 #05080f;
+  }
+  .card .icon { width: 48px; height: 48px; margin-bottom: 14px; }
+  .card p { margin: 0; color: var(--muted); }
+
+  /* Catch list */
+  .catch {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .catch li {
+    display: grid;
+    grid-template-columns: 64px 1fr;
+    gap: 16px;
+    align-items: center;
+    padding: 16px;
+    background: var(--panel-2);
+    border: 2px solid var(--line);
+    min-width: 0;
+  }
+  .catch .sprite { width: 64px; }
+  .catch .name { margin: 0; font-weight: 700; font-size: 17px; }
+  .catch .detail { margin: 2px 0 0; color: var(--muted); font-size: 15px; }
+  .badge {
+    display: inline-block;
+    margin-top: 6px;
+    padding: 2px 8px;
+    border: 2px solid currentColor;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .rarity-common { color: var(--teal); }
+  .rarity-rare { color: var(--accent); }
+  .rarity-legend { color: var(--err); }
+
+  /* Signup */
+  .signup {
+    background: var(--panel);
+    border: 4px solid var(--line);
+    padding: 28px;
+    display: grid;
+    gap: 16px;
+    max-width: 640px;
+  }
+  .field label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 700;
+  }
+  .field input {
+    width: 100%;
+    min-height: 48px;
+    padding: 10px 14px;
+    font: inherit;
+    color: var(--fg);
+    background: var(--bg);
+    border: 3px solid var(--line);
+  }
+  .field input::placeholder { color: #8f9bb3; opacity: 1; }
+  .field input:focus { border-color: var(--accent); }
+  .field input[aria-invalid="true"] { border-color: var(--err); }
+  .hint { margin: 6px 0 0; font-size: 14px; color: var(--muted); }
+  .error { margin: 6px 0 0; font-size: 15px; font-weight: 700; color: var(--err); }
+  .error[hidden] { display: none; }
+  .status { margin: 0; font-weight: 700; color: var(--teal); min-height: 1.6em; }
+  .signup .btn { justify-self: start; }
+
+  /* Footer */
+  .site-footer {
+    padding-block: 32px 40px;
+    border-top: 2px solid var(--line);
+    font-size: 15px;
+    color: var(--muted);
+  }
+  .site-footer .wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 32px;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .site-footer ul { display: flex; flex-wrap: wrap; gap: 4px; margin: 0; padding: 0; list-style: none; }
+  .site-footer a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; color: var(--fg); }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    .scene { height: 260px; }
+    .sun { width: 60px; height: 60px; left: 8%; }
+    .lighthouse { width: 40px; right: 6%; }
+    .boat { width: 92px; }
+    .hero-panel { margin-top: -80px; padding: 22px; }
+    .signup { padding: 22px; }
+    .catch li { grid-template-columns: 56px 1fr; }
+    .catch .sprite { width: 56px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .boat { animation: none; }
+    .btn { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand pixel" href="#top" aria-label="Pixel Harbor, back to top">
+      <span class="sprite" data-sprite="fish" data-tint="#ffc857" aria-hidden="true"></span>
+      Pixel Harbor
+    </a>
+    <nav aria-label="Primary">
+      <ul class="nav-links">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#catch">Catch list</a></li>
+        <li><a href="#signup">Get early access</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <div id="top"></div>
+
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div class="scene" role="presentation">
+        <div class="stars" aria-hidden="true"></div>
+        <div class="sprite sun" data-sprite="sun" aria-hidden="true"></div>
+        <div class="sprite lighthouse" data-sprite="light" aria-hidden="true"></div>
+        <div class="sea" aria-hidden="true"></div>
+        <div class="sprite boat" data-sprite="boat" aria-hidden="true"></div>
+      </div>
+
+      <div class="hero-panel">
+        <p class="eyebrow pixel">A cozy fishing game</p>
+        <h1 id="hero-title" class="pixel">Pixel Harbor</h1>
+        <p class="lede">Cast a line at dawn, trade stories with the harbor folk, and fill your fish journal one quiet morning at a time. No timers. No rush. Just the tide.</p>
+        <div class="actions">
+          <a class="btn btn-primary pixel" href="#signup">Get early access</a>
+          <a class="btn btn-ghost pixel" href="#features">See what's inside</a>
+        </div>
+        <p class="meta-line">Pixel art, gentle pacing, and a town that remembers you.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="features" aria-labelledby="features-title">
+    <div class="wrap">
+      <h2 id="features-title" class="pixel">What's inside</h2>
+      <p class="intro">Three ways to spend an afternoon in Pixel Harbor. Play any of them alone, or all of them in one slow week.</p>
+      <ul class="cards">
+        <li class="card">
+          <span class="sprite icon" data-sprite="boat" aria-hidden="true"></span>
+          <h3>Slow tides</h3>
+          <p>Rowing, drifting, and reeling in at your own speed. The sea changes with the hour, the weather, and the season, so every cast feels a little different.</p>
+        </li>
+        <li class="card">
+          <span class="sprite icon" data-sprite="light" aria-hidden="true"></span>
+          <h3>A town worth returning to</h3>
+          <p>Mend nets, open a bait shop, and get to know the keeper at the lighthouse. Small favors add up to a harbor that feels like home.</p>
+        </li>
+        <li class="card">
+          <span class="sprite icon" data-sprite="sun" aria-hidden="true"></span>
+          <h3>A fish journal, kept by hand</h3>
+          <p>Every catch gets an entry with its habitat, the hour it bites, and a short note from you. Look back on a season of mornings whenever you like.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block" id="catch" aria-labelledby="catch-title">
+    <div class="wrap">
+      <h2 id="catch-title" class="pixel">Today's catch</h2>
+      <p class="intro">A few of the fish you will meet. Rarity is shown as text as well as color, so you can read it at a glance.</p>
+      <ul class="catch">
+        <li>
+          <span class="sprite" data-sprite="fish" data-tint="#5fd4c0" aria-hidden="true"></span>
+          <div>
+            <p class="name">Silver Sprat</p>
+            <p class="detail">Shallow water, early morning</p>
+            <span class="badge rarity-common">Common</span>
+          </div>
+        </li>
+        <li>
+          <span class="sprite" data-sprite="fish" data-tint="#ff9f43" aria-hidden="true"></span>
+          <div>
+            <p class="name">Copper Bream</p>
+            <p class="detail">Reed beds, after light rain</p>
+            <span class="badge rarity-common">Common</span>
+          </div>
+        </li>
+        <li>
+          <span class="sprite" data-sprite="fish" data-tint="#ffc857" aria-hidden="true"></span>
+          <div>
+            <p class="name">Lantern Pike</p>
+            <p class="detail">Deep channel, the hour before dusk</p>
+            <span class="badge rarity-rare">Rare</span>
+          </div>
+        </li>
+        <li>
+          <span class="sprite" data-sprite="fish" data-tint="#e5484d" aria-hidden="true"></span>
+          <div>
+            <p class="name">Moonscale Koi</p>
+            <p class="detail">Only on clear nights at the breakwater</p>
+            <span class="badge rarity-legend">Legendary</span>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block" id="signup" aria-labelledby="signup-title">
+    <div class="wrap">
+      <h2 id="signup-title" class="pixel">Get early access</h2>
+      <p class="intro">Leave your email and we will send one note when the dock opens for testers. We will not share your address.</p>
+
+      <form class="signup" id="signup-form" novalidate>
+        <div class="field">
+          <label for="email">Email address</label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            autocomplete="email"
+            inputmode="email"
+            placeholder="you@example.com"
+            required
+            aria-describedby="email-hint email-error"
+            aria-invalid="false">
+          <p class="hint" id="email-hint">One email, once in a while. Unsubscribe at any time.</p>
+          <p class="error" id="email-error" hidden></p>
+        </div>
+        <button class="btn btn-primary pixel" type="submit">Join the waitlist</button>
+        <p class="status" id="form-status" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="pixel" style="margin:0;color:var(--fg)">Pixel Harbor &middot; &copy; 2026</p>
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#catch">Catch list</a></li>
+        <li><a href="#signup">Early access</a></li>
+        <li><a href="#top">Back to top</a></li>
+      </ul>
+    </nav>
+  </div>
+</footer>
+
+<script>
+  // Pixel sprites: each character maps to a palette color. "." is transparent.
+  var PAL = {
+    D: "#0b1220", // outline
+    "0": "#0e3b44",
+    A: "#5fd4c0", // body (overridable with data-tint)
+    E: "#0b1220", // eye
+    S: "#fff4e0", // sail
+    H: "#ff9f43", // hull
+    W: "#f4ecd8", // white trim
+    R: "#e5484d", // red
+    Y: "#ffc857", // yellow / sun
+    L: "#ffe08a"  // lantern light
+  };
+
+  var SPRITES = {
+    fish: [
+      "...0000.....",
+      "..0AAAAA0.00",
+      ".0AAAAAAA00.",
+      "0AAEAAAAAA0.",
+      "0AAAAAAAAA0.",
+      ".0AAAAAAA00.",
+      "..0AAAAA0.00",
+      "...0000....."
+    ],
+    boat: [
+      "......D.",
+      "......DSS",
+      "......DSSS",
+      "......DSSSS",
+      "......DSSSSS",
+      "......D",
+      "DDDDDDDDDDDDDD",
+      ".HHHHHHHHHHHH.",
+      "..HHHHHHHHHH..",
+      "...DDDDDDDDD..."
+    ],
+    light: [
+      "...Y...",
+      "..YYY..",
+      ".RRRRR.",
+      "..WWW..",
+      "..RWR..",
+      "..WLW..",
+      ".RRRRR.",
+      "..WWW..",
+      "..WRW..",
+      "..WWW..",
+      ".DDDDD."
+    ],
+    sun: [
+      "....YYYY....",
+      "..YYYYYYYY..",
+      ".YYYYYYYYYY.",
+      "YYYYYYYYYYYY",
+      "YYYYYYYYYYYY",
+      "YYYYYYYYYYYY",
+      "YYYYYYYYYYYY",
+      "YYYYYYYYYYYY",
+      ".YYYYYYYYYY.",
+      "..YYYYYYYY..",
+      "....YYYY...."
+    ]
+  };
+
+  function renderSprite(el) {
+    var rows = SPRITES[el.getAttribute("data-sprite")];
+    if (!rows) return;
+    var pal = {};
+    Object.keys(PAL).forEach(function (k) { pal[k] = PAL[k]; });
+    if (el.getAttribute("data-tint")) pal.A = el.getAttribute("data-tint");
+    var w = 0;
+    rows.forEach(function (r) { if (r.length > w) w = r.length; });
+    var h = rows.length;
+    var out = "";
+    rows.forEach(function (r, y) {
+      for (var x = 0; x < r.length; x++) {
+        var c = r.charAt(x);
+        if (c !== "." && pal[c]) {
+          out += '<rect x="' + x + '" y="' + y + '" width="1" height="1" fill="' + pal[c] + '"/>';
+        }
+      }
+    });
+    el.innerHTML =
+      '<svg viewBox="0 0 ' + w + " " + h + '" shape-rendering="crispEdges" focusable="false" aria-hidden="true">' +
+      out + "</svg>";
+  }
+
+  document.querySelectorAll("[data-sprite]").forEach(renderSprite);
+
+  // Waitlist form: client-side validation only. Nothing is sent anywhere.
+  var form = document.getElementById("signup-form");
+  var email = document.getElementById("email");
+  var errorEl = document.getElementById("email-error");
+  var statusEl = document.getElementById("form-status");
+  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+  function showError(msg) {
+    errorEl.textContent = msg;
+    errorEl.hidden = false;
+    email.setAttribute("aria-invalid", "true");
+    email.focus();
+  }
+
+  function clearError() {
+    errorEl.textContent = "";
+    errorEl.hidden = true;
+    email.setAttribute("aria-invalid", "false");
+  }
+
+  email.addEventListener("input", function () {
+    if (!errorEl.hidden && EMAIL_RE.test(email.value.trim())) clearError();
+  });
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    statusEl.textContent = "";
+    var value = email.value.trim();
+    if (value === "") {
+      showError("Please enter your email address.");
+      return;
+    }
+    if (!EMAIL_RE.test(value)) {
+      showError("That doesn't look like an email address. Try a format like name@example.com.");
+      return;
+    }
+    clearError();
+    statusEl.textContent = "Thanks! You're on the waitlist.";
+    form.reset();
+  });
+</script>
+</body>
+</html>

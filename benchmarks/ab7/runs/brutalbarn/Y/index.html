@@ -1,0 +1,778 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Barn &amp; Bolt — Furniture Made by Hand</title>
+<meta name="description" content="Barn & Bolt builds solid-wood tables, chairs, cabinets and benches in a small workshop, with exposed steel joinery.">
+<style>
+:root {
+  --paper: #F2EFE8;
+  --ink: #111111;
+  --rust: #9E3209;      /* 6.3:1 against paper and paper text on rust */
+  --mute: #4A4A46;      /* 7.7:1 against paper */
+  --paper-dim: #D6D2C8; /* 12:1 against ink */
+  --rule: 3px solid var(--ink);
+  --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Courier New", monospace;
+  --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html { -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 17px/1.55 var(--sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img, svg { max-width: 100%; }
+
+.wrap {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-left: max(20px, env(safe-area-inset-left, 0px));
+  padding-right: max(20px, env(safe-area-inset-right, 0px));
+}
+
+a { color: var(--ink); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+a:hover { background: var(--ink); color: var(--paper); }
+
+:focus-visible { outline: 3px solid var(--rust); outline-offset: 3px; }
+.dark :focus-visible { outline-color: var(--paper); }
+
+.skip {
+  position: absolute;
+  left: 12px;
+  top: -200px;
+  z-index: 10;
+  padding: 12px 16px;
+  background: var(--ink);
+  color: var(--paper);
+  font: 700 14px/1 var(--mono);
+  text-transform: uppercase;
+}
+.skip:focus { top: 12px; }
+
+/* ---------- header ---------- */
+.site-header {
+  border-bottom: var(--rule);
+  background: var(--paper);
+}
+.site-header .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+.logo {
+  font-weight: 900;
+  font-size: 22px;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 8px 0;
+}
+.logo:hover { background: none; color: var(--rust); }
+.site-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.site-nav a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 12px;
+  font: 700 13px/1 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+/* ---------- hero ---------- */
+.hero {
+  border-bottom: var(--rule);
+  padding-top: clamp(40px, 8vw, 88px);
+  padding-bottom: clamp(40px, 7vw, 72px);
+}
+.hero h1 {
+  margin: 0 0 32px;
+  font-size: clamp(64px, 17vw, 232px);
+  font-weight: 900;
+  line-height: 0.84;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+  overflow-wrap: break-word;
+}
+.hero h1 .amp { color: var(--rust); }
+.hero-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 28px;
+  border-top: var(--rule);
+  padding-top: 24px;
+}
+.lede {
+  max-width: 36ch;
+  margin: 0;
+  font-size: clamp(19px, 2.4vw, 24px);
+  line-height: 1.35;
+  font-weight: 500;
+}
+.actions { display: flex; flex-wrap: wrap; gap: 14px; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 12px 20px;
+  border: 3px solid var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+  font: 800 14px/1 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  box-shadow: 6px 6px 0 var(--rust);
+  cursor: pointer;
+}
+.btn:hover { background: var(--rust); border-color: var(--rust); color: var(--paper); }
+.btn.ghost { background: var(--paper); color: var(--ink); }
+.btn.ghost:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.dark .btn { background: var(--paper); color: var(--ink); border-color: var(--paper); box-shadow: 6px 6px 0 var(--rust); }
+.dark .btn:hover { background: var(--rust); color: var(--paper); border-color: var(--rust); }
+
+/* ---------- sections ---------- */
+section.block {
+  border-bottom: var(--rule);
+  padding-top: clamp(56px, 9vw, 104px);
+  padding-bottom: clamp(56px, 9vw, 104px);
+}
+.kicker {
+  margin: 0 0 16px;
+  font: 700 13px/1.3 var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--mute);
+}
+.dark .kicker { color: var(--paper-dim); }
+h2 {
+  margin: 0 0 48px;
+  font-size: clamp(40px, 7vw, 88px);
+  font-weight: 900;
+  line-height: 0.9;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+}
+.intro {
+  max-width: 60ch;
+  margin: -24px 0 48px;
+  font-size: 18px;
+  color: var(--mute);
+}
+
+/* ---------- catalogue ---------- */
+.catalogue {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  border-top: var(--rule);
+  border-left: var(--rule);
+}
+.piece {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 24px;
+  border-right: var(--rule);
+  border-bottom: var(--rule);
+}
+.piece figure { margin: 0 0 20px; }
+.piece svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+}
+.piece h3 {
+  margin: 0 0 4px;
+  font-size: 28px;
+  font-weight: 900;
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+}
+.material {
+  margin: 0 0 16px;
+  font: 500 15px/1.4 var(--sans);
+  color: var(--mute);
+}
+.specs {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 8px 16px;
+  margin: 0 0 24px;
+  padding-top: 16px;
+  border-top: 2px solid var(--ink);
+  font: 13px/1.4 var(--mono);
+}
+.specs dt { text-transform: uppercase; letter-spacing: 0.06em; color: var(--mute); }
+.specs dd { margin: 0; text-align: right; font-weight: 700; }
+.piece .foot {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.price { font-size: 26px; font-weight: 900; letter-spacing: -0.02em; }
+.enquire {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font: 700 13px/1.2 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+
+/* ---------- process ---------- */
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0;
+  border-left: var(--rule);
+}
+.steps li {
+  min-width: 0;
+  padding: 20px 20px 28px;
+  border-right: var(--rule);
+  border-bottom: var(--rule);
+}
+.step-no {
+  display: block;
+  margin-bottom: 36px;
+  font-size: 64px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--rust);
+}
+.steps h3 {
+  margin: 0 0 8px;
+  font-size: 22px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+}
+.steps p { margin: 0; color: var(--mute); }
+
+/* ---------- materials table ---------- */
+.table-wrap { border: var(--rule); }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 16px;
+}
+caption {
+  text-align: left;
+  padding: 16px 20px;
+  border-bottom: var(--rule);
+  font: 700 13px/1.3 var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  caption-side: top;
+}
+th, td {
+  padding: 14px 20px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 2px solid var(--ink);
+  overflow-wrap: break-word;
+}
+thead th {
+  font: 700 13px/1.3 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+tbody th { font-weight: 900; text-transform: uppercase; letter-spacing: -0.01em; }
+tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+td:last-child, th:last-child { text-align: left; }
+
+/* ---------- commission (dark band) ---------- */
+.dark {
+  background: var(--ink);
+  color: var(--paper);
+}
+.dark h2 { color: var(--paper); }
+.commission {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 48px;
+  align-items: start;
+}
+.commission p { margin: 0 0 16px; color: var(--paper-dim); max-width: 46ch; }
+.commission .aside-list { margin: 24px 0 0; padding: 0; list-style: none; font: 14px/1.6 var(--mono); }
+.commission .aside-list li { padding: 10px 0; border-top: 2px solid var(--paper); }
+
+form { min-width: 0; }
+fieldset {
+  min-width: 0;
+  margin: 0 0 28px;
+  padding: 0;
+  border: 0;
+}
+legend {
+  padding: 0;
+  margin-bottom: 12px;
+  font: 800 14px/1.3 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 10px;
+}
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 10px 12px;
+  border: 3px solid var(--paper);
+  cursor: pointer;
+  font-weight: 700;
+}
+.choice:has(input:checked) { background: var(--paper); color: var(--ink); }
+.choice input { width: 20px; height: 20px; margin: 0; accent-color: var(--rust); flex: none; }
+
+.field { display: block; margin-bottom: 24px; }
+.field-label {
+  display: block;
+  margin-bottom: 8px;
+  font: 800 14px/1.3 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.hint { display: block; margin: 0 0 8px; font-size: 15px; color: var(--paper-dim); }
+input[type="text"], input[type="email"], textarea {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  border: 3px solid var(--paper);
+  border-radius: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 500 17px/1.4 var(--sans);
+  -webkit-appearance: none;
+  appearance: none;
+}
+textarea { min-height: 128px; resize: vertical; }
+input:focus-visible, textarea:focus-visible { outline: 3px solid var(--rust); outline-offset: 2px; }
+
+.form-status {
+  min-height: 1.5em;
+  margin: 0 0 20px;
+  font-weight: 700;
+  color: var(--paper);
+}
+
+/* ---------- footer ---------- */
+.site-footer { padding-top: 56px; padding-bottom: 56px; }
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 32px;
+}
+.footer-grid h2 {
+  margin: 0 0 12px;
+  font: 800 13px/1.3 var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--mute);
+}
+.footer-grid p { margin: 0; font-size: 17px; }
+.footer-grid .big {
+  font-size: 34px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+.fine {
+  margin-top: 48px;
+  padding-top: 16px;
+  border-top: var(--rule);
+  font: 13px/1.5 var(--mono);
+  color: var(--mute);
+}
+
+/* ---------- small screens ---------- */
+@media (max-width: 480px) {
+  .site-nav a { padding: 0 8px; font-size: 12px; }
+  .piece { padding: 20px; }
+  .steps li { padding: 20px 16px 24px; }
+  .step-no { margin-bottom: 24px; }
+  caption, th, td { padding-left: 14px; padding-right: 14px; }
+  .btn { width: 100%; }
+  .actions .btn { flex: 1 1 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="#top">Barn &amp; Bolt</a>
+    <nav class="site-nav" aria-label="Primary">
+      <ul>
+        <li><a href="#catalogue">Catalogue</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#materials">Materials</a></li>
+        <li><a href="#commission">Commission</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="wrap">
+      <h1 id="hero-title">Barn &amp; Bolt</h1>
+      <div class="hero-foot">
+        <p class="lede">Solid wood, exposed steel. Tables, chairs, cabinets and benches made by hand in a small workshop, joined where it can be and bolted where you can see it.</p>
+        <div class="actions">
+          <a class="btn" href="#catalogue">See the catalogue</a>
+          <a class="btn ghost" href="#commission">Commission a piece</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="catalogue" aria-labelledby="catalogue-title">
+    <div class="wrap">
+      <p class="kicker">Standard pieces · Made to order</p>
+      <h2 id="catalogue-title">Catalogue</h2>
+      <p class="intro">Each piece below is a standard design. Any dimension, finish or wood can be changed when you commission it.</p>
+
+      <ul class="catalogue">
+
+        <li class="piece">
+          <figure>
+            <svg viewBox="0 0 300 200" role="img" aria-labelledby="dray-svg-title">
+              <title id="dray-svg-title">Line drawing of a rectangular table on four square legs</title>
+              <g fill="none" stroke="#111" stroke-width="4" stroke-linecap="square">
+                <rect x="40" y="62" width="220" height="16"/>
+                <line x1="62" y1="78" x2="62" y2="160"/>
+                <line x1="238" y1="78" x2="238" y2="160"/>
+                <line x1="62" y1="130" x2="238" y2="130"/>
+                <line x1="50" y1="160" x2="74" y2="160"/>
+                <line x1="226" y1="160" x2="250" y2="160"/>
+              </g>
+            </svg>
+          </figure>
+          <h3>Dray Table</h3>
+          <p class="material">White oak, hand-cut mortise and tenon, steel through-bolts</p>
+          <dl class="specs">
+            <dt>Size</dt><dd>2400 × 900 mm</dd>
+            <dt>Lead time</dt><dd>10 weeks</dd>
+          </dl>
+          <div class="foot">
+            <p class="price">$3,400</p>
+            <a class="enquire" href="#commission">Enquire about the Dray Table</a>
+          </div>
+        </li>
+
+        <li class="piece">
+          <figure>
+            <svg viewBox="0 0 300 200" role="img" aria-labelledby="hob-svg-title">
+              <title id="hob-svg-title">Line drawing of a dining chair with a tall straight back</title>
+              <g fill="none" stroke="#111" stroke-width="4" stroke-linecap="square">
+                <rect x="98" y="28" width="14" height="110"/>
+                <rect x="98" y="28" width="90" height="14"/>
+                <rect x="98" y="106" width="120" height="14"/>
+                <line x1="200" y1="120" x2="200" y2="172"/>
+                <line x1="104" y1="120" x2="104" y2="172"/>
+                <line x1="110" y1="120" x2="110" y2="172"/>
+              </g>
+            </svg>
+          </figure>
+          <h3>Hob Chair</h3>
+          <p class="material">Blackened steel frame, oak seat and back</p>
+          <dl class="specs">
+            <dt>Seat height</dt><dd>460 mm</dd>
+            <dt>Lead time</dt><dd>6 weeks</dd>
+          </dl>
+          <div class="foot">
+            <p class="price">$890</p>
+            <a class="enquire" href="#commission">Enquire about the Hob Chair</a>
+          </div>
+        </li>
+
+        <li class="piece">
+          <figure>
+            <svg viewBox="0 0 300 200" role="img" aria-labelledby="mortise-svg-title">
+              <title id="mortise-svg-title">Line drawing of a cabinet with two doors and two handles</title>
+              <g fill="none" stroke="#111" stroke-width="4" stroke-linecap="square">
+                <rect x="66" y="36" width="168" height="134"/>
+                <line x1="150" y1="36" x2="150" y2="170"/>
+                <line x1="136" y1="90" x2="136" y2="116"/>
+                <line x1="164" y1="90" x2="164" y2="116"/>
+                <line x1="50" y1="170" x2="250" y2="170"/>
+              </g>
+            </svg>
+          </figure>
+          <h3>Mortise Cabinet</h3>
+          <p class="material">Reclaimed pine, oak edges, brass pulls</p>
+          <dl class="specs">
+            <dt>Size</dt><dd>1200 × 1800 mm</dd>
+            <dt>Lead time</dt><dd>8 weeks</dd>
+          </dl>
+          <div class="foot">
+            <p class="price">$2,150</p>
+            <a class="enquire" href="#commission">Enquire about the Mortise Cabinet</a>
+          </div>
+        </li>
+
+        <li class="piece">
+          <figure>
+            <svg viewBox="0 0 300 200" role="img" aria-labelledby="bench-svg-title">
+              <title id="bench-svg-title">Line drawing of a long bench on crossed steel legs</title>
+              <g fill="none" stroke="#111" stroke-width="4" stroke-linecap="square">
+                <rect x="30" y="92" width="240" height="18"/>
+                <line x1="60" y1="110" x2="100" y2="170"/>
+                <line x1="100" y1="110" x2="60" y2="170"/>
+                <line x1="200" y1="110" x2="240" y2="170"/>
+                <line x1="240" y1="110" x2="200" y2="170"/>
+              </g>
+            </svg>
+          </figure>
+          <h3>Long Bench</h3>
+          <p class="material">Oak top, blackened steel X-frame legs</p>
+          <dl class="specs">
+            <dt>Length</dt><dd>1800 mm</dd>
+            <dt>Lead time</dt><dd>5 weeks</dd>
+          </dl>
+          <div class="foot">
+            <p class="price">$1,240</p>
+            <a class="enquire" href="#commission">Enquire about the Long Bench</a>
+          </div>
+        </li>
+
+      </ul>
+    </div>
+  </section>
+
+  <section class="block" id="process" aria-labelledby="process-title">
+    <div class="wrap">
+      <p class="kicker">Four stages</p>
+      <h2 id="process-title">Process</h2>
+      <ol class="steps">
+        <li>
+          <span class="step-no" aria-hidden="true">01</span>
+          <h3>Measure</h3>
+          <p>We visit, or you send measurements and a photo of the room. Nothing is quoted until we know the space.</p>
+        </li>
+        <li>
+          <span class="step-no" aria-hidden="true">02</span>
+          <h3>Draw</h3>
+          <p>A full-size drawing and one round of revisions are included before any wood is cut.</p>
+        </li>
+        <li>
+          <span class="step-no" aria-hidden="true">03</span>
+          <h3>Cut and join</h3>
+          <p>Joints are cut by hand. Steel is bolted where the bolt is part of the design.</p>
+        </li>
+        <li>
+          <span class="step-no" aria-hidden="true">04</span>
+          <h3>Finish</h3>
+          <p>Hard oil or wax, never lacquer. The piece is delivered ready to use the same day.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="block" id="materials" aria-labelledby="materials-title">
+    <div class="wrap">
+      <p class="kicker">What we use</p>
+      <h2 id="materials-title">Materials</h2>
+      <div class="table-wrap">
+        <table>
+          <caption>Woods, metals and finishes</caption>
+          <thead>
+            <tr>
+              <th scope="col">Material</th>
+              <th scope="col">Finish</th>
+              <th scope="col">Lead time</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">White oak</th>
+              <td>Hard oil</td>
+              <td>+0 weeks</td>
+            </tr>
+            <tr>
+              <th scope="row">Reclaimed pine</th>
+              <td>Wax</td>
+              <td>+1 week</td>
+            </tr>
+            <tr>
+              <th scope="row">Blackened steel</th>
+              <td>Oiled, heat-treated</td>
+              <td>+1 week</td>
+            </tr>
+            <tr>
+              <th scope="row">Solid brass</th>
+              <td>Left to patina</td>
+              <td>+2 weeks</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="block dark" id="commission" aria-labelledby="commission-title">
+    <div class="wrap commission">
+      <div>
+        <p class="kicker">Start a commission</p>
+        <h2 id="commission-title">Commission</h2>
+        <p>Tell us what you need and roughly where it will live. We reply within two working days with questions, a rough price and a date for a visit.</p>
+        <ul class="aside-list">
+          <li>Workshop visits by appointment, Tuesday to Saturday</li>
+          <li>Deposit of 30% to start drawing</li>
+          <li>Delivery and installation within 100 km</li>
+        </ul>
+      </div>
+
+      <form id="commission-form" novalidate>
+        <fieldset>
+          <legend>What are you commissioning?</legend>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="piece" value="Table" checked> Table</label>
+            <label class="choice"><input type="radio" name="piece" value="Chair"> Chair</label>
+            <label class="choice"><input type="radio" name="piece" value="Cabinet"> Cabinet</label>
+            <label class="choice"><input type="radio" name="piece" value="Bench"> Bench</label>
+            <label class="choice"><input type="radio" name="piece" value="Something else"> Other</label>
+          </div>
+        </fieldset>
+
+        <div class="field">
+          <label class="field-label" for="f-name">Name <span aria-hidden="true">*</span><span class="hint" style="display:inline; margin:0; text-transform:none; letter-spacing:0; font:500 15px/1.3 var(--sans);">(required)</span></label>
+          <input type="text" id="f-name" name="name" autocomplete="name" required aria-describedby="f-name-err">
+          <span class="hint" id="f-name-err" role="alert" hidden>Please enter your name.</span>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="f-email">Email <span aria-hidden="true">*</span><span class="hint" style="display:inline; margin:0; text-transform:none; letter-spacing:0; font:500 15px/1.3 var(--sans);">(required)</span></label>
+          <input type="email" id="f-email" name="email" autocomplete="email" required aria-describedby="f-email-hint f-email-err">
+          <span class="hint" id="f-email-hint">We only use this to reply to your enquiry.</span>
+          <span class="hint" id="f-email-err" role="alert" hidden>Please enter an email address we can reply to.</span>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="f-size">Size and room</label>
+          <span class="hint" id="f-size-hint">Width, depth and height in millimetres, and the room it is for.</span>
+          <input type="text" id="f-size" name="size" aria-describedby="f-size-hint">
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="f-notes">Notes</label>
+          <span class="hint" id="f-notes-hint">Wood, finish, budget or anything we should know.</span>
+          <textarea id="f-notes" name="notes" aria-describedby="f-notes-hint"></textarea>
+        </div>
+
+        <button class="btn" type="submit">Send enquiry</button>
+        <p class="form-status" id="form-status" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h2>Workshop</h2>
+        <p class="big">Barn &amp; Bolt</p>
+      </div>
+      <div>
+        <h2>Visit</h2>
+        <p>Unit 4, Millrace Yard<br>Hollin Vale</p>
+        <p>Tuesday to Saturday, 9 am to 5 pm, by appointment</p>
+      </div>
+      <div>
+        <h2>Write</h2>
+        <p><a href="mailto:hello@barnandbolt.example">hello@barnandbolt.example</a></p>
+      </div>
+    </div>
+    <p class="fine">© 2026 Barn &amp; Bolt. Prices in US dollars, excluding delivery.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var form = document.getElementById('commission-form');
+  var status = document.getElementById('form-status');
+  var name = document.getElementById('f-name');
+  var email = document.getElementById('f-email');
+  var nameErr = document.getElementById('f-name-err');
+  var emailErr = document.getElementById('f-email-err');
+
+  function setError(input, errEl, show) {
+    errEl.hidden = !show;
+    input.setAttribute('aria-invalid', show ? 'true' : 'false');
+  }
+
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    var nameOk = name.value.trim().length > 0;
+    var emailOk = email.checkValidity() && email.value.trim().length > 0;
+    setError(name, nameErr, !nameOk);
+    setError(email, emailErr, !emailOk);
+    if (!nameOk) { name.focus(); status.textContent = ''; return; }
+    if (!emailOk) { email.focus(); status.textContent = ''; return; }
+
+    // Front-end only: connect this handler to a mail or form endpoint before launch.
+    status.textContent = 'Thank you, ' + name.value.trim() + '. We will reply to ' + email.value.trim() + ' within two working days.';
+    form.reset();
+  });
+})();
+</script>
+</body>
+</html>

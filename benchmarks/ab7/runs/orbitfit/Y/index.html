@@ -1,0 +1,678 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>OrbitFit · Training Dashboard</title>
+<style>
+  :root{
+    --bg:#0A0C12;
+    --surface:#131722;
+    --surface-2:#1B2030;
+    --surface-3:#252C42;
+    --line:#2A3146;
+    --text:#EDF1FA;
+    --muted:#AEB6CA;
+    --volt:#C6F432;
+    --teal:#5EEAD4;
+    --amber:#FFD166;
+    --orange:#FF9F5A;
+    --coral:#FF8FA3;
+    --focus:#FFD166;
+    --z1:#5EEAD4; --z2:#C6F432; --z3:#FFD166; --z4:#FF9F5A; --z5:#FF8FA3;
+    --radius:18px;
+    --display:"Bahnschrift","DIN Alternate","Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;
+    --text-font:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:96px}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation:none!important;transition:none!important}
+  }
+  body{
+    margin:0;
+    min-height:100vh;
+    background:
+      radial-gradient(900px 480px at 8% -12%, rgba(198,244,50,.08), transparent 60%),
+      radial-gradient(760px 480px at 108% 8%, rgba(94,234,212,.06), transparent 60%),
+      var(--bg);
+    color:var(--text);
+    font:15px/1.55 var(--text-font);
+    -webkit-font-smoothing:antialiased;
+  }
+  img,svg{max-width:100%}
+
+  /* ---------- utilities ---------- */
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  .skip{position:absolute;left:12px;top:-80px;z-index:20;background:var(--volt);color:#0A0C12;padding:10px 16px;border-radius:10px;font-weight:700;text-decoration:none}
+  .skip:focus{top:12px}
+  :focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:6px}
+  main:focus{outline:none}
+  .muted{color:var(--muted)}
+  .num{text-align:right;font-variant-numeric:tabular-nums}
+  .eyebrow{margin:0 0 8px;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--volt)}
+  h1,h2{font-family:var(--display);font-weight:700;letter-spacing:-.01em;line-height:1.1;margin:0}
+  h1{font-size:clamp(30px,4.6vw,46px)}
+  h2{font-size:20px}
+
+  /* ---------- layout shell ---------- */
+  .wrap{
+    max-width:1220px;margin:0 auto;
+    padding-block:24px 48px;
+    padding-inline:max(16px, env(safe-area-inset-left,0px)) max(16px, env(safe-area-inset-right,0px));
+  }
+
+  /* ---------- header ---------- */
+  .topbar{
+    position:sticky;top:0;z-index:10;
+    background:rgba(10,12,18,.88);
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar-inner{
+    max-width:1220px;margin:0 auto;
+    display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;
+    padding-block:10px;
+    padding-inline:max(16px, env(safe-area-inset-left,0px)) max(16px, env(safe-area-inset-right,0px));
+  }
+  .brand{display:inline-flex;align-items:center;gap:10px;color:var(--text);text-decoration:none;font-family:var(--display);font-weight:700;font-size:20px;letter-spacing:.01em;min-height:40px}
+  .brand svg{flex:none}
+  .nav-list{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px}
+  .nav-list a{
+    display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;
+    color:var(--muted);text-decoration:none;font-weight:600;
+  }
+  .nav-list a:hover{color:var(--text);background:var(--surface-2)}
+  .athlete{margin:0 0 0 auto;display:flex;align-items:center;gap:10px;font-weight:600}
+  .avatar{
+    width:36px;height:36px;border-radius:50%;display:grid;place-items:center;
+    background:linear-gradient(135deg,var(--volt),var(--teal));color:#0A0C12;font-weight:800;font-size:13px;
+  }
+
+  /* ---------- hero ---------- */
+  .hero{
+    display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,340px);
+    gap:28px;align-items:center;padding-block:28px 12px;
+  }
+  .hero-copy{min-width:0}
+  .lede{margin:14px 0 22px;color:var(--muted);font-size:16px;max-width:52ch}
+  .seg{display:flex;flex-wrap:wrap;gap:8px}
+  .seg button{
+    min-height:44px;padding:0 18px;border-radius:999px;cursor:pointer;
+    border:1px solid var(--line);background:var(--surface-2);color:var(--text);
+    font:inherit;font-weight:600;
+  }
+  .seg button:hover{border-color:#44506F}
+  .seg button[aria-pressed="true"]{background:var(--volt);border-color:var(--volt);color:#0A0C12}
+
+  .ring-card{
+    position:relative;display:grid;place-items:center;padding:20px;margin:0;
+    background:radial-gradient(circle at 50% 0%, rgba(198,244,50,.12), transparent 70%), var(--surface);
+    border:1px solid var(--line);border-radius:var(--radius);
+  }
+  .ring-wrap{position:relative;width:min(240px,70vw);aspect-ratio:1}
+  .ring-wrap svg{width:100%;height:100%;display:block}
+  .ring-track{fill:none;stroke:var(--surface-3);stroke-width:12}
+  .ring-fill{fill:none;stroke:url(#ringGrad);stroke-width:12;stroke-linecap:round;transition:stroke-dashoffset .9s cubic-bezier(.2,.8,.2,1)}
+  .ring-center{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+  .ring-pct{font-family:var(--display);font-size:44px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+  .ring-center small{color:var(--muted);font-size:13px;margin-top:4px}
+
+  /* ---------- KPIs ---------- */
+  .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:8px}
+  .card{
+    min-width:0;
+    background:linear-gradient(180deg, rgba(255,255,255,.035), transparent 40%), var(--surface);
+    border:1px solid var(--line);border-radius:var(--radius);padding:22px;
+  }
+  .kpi{padding:18px 20px}
+  .kpi-label{margin:0;color:var(--muted);font-size:13px;font-weight:600;letter-spacing:.04em}
+  .kpi-value{margin:6px 0 4px;font-family:var(--display);font-size:34px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+  .unit{font-family:var(--text-font);font-size:14px;font-weight:600;color:var(--muted);margin-left:6px}
+  .kpi-delta{margin:0;font-size:13px}
+  .good{color:var(--teal);font-weight:600}
+  .bad{color:var(--coral);font-weight:600}
+
+  /* ---------- grid ---------- */
+  .grid-main{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:20px}
+  .span-2{grid-column:span 2}
+  .span-3{grid-column:1 / -1}
+  .card-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 16px;margin-bottom:16px}
+  .card-head p{margin:0;font-size:13px}
+  .pill{
+    display:inline-flex;align-items:center;min-height:28px;padding:0 12px;border-radius:999px;
+    background:var(--surface-2);border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--text);
+  }
+
+  /* chart */
+  .chart-fig{margin:0}
+  .chart-fig svg{width:100%;height:auto;display:block}
+  .chart-fig figcaption{margin-top:8px;font-size:13px;color:var(--muted)}
+  .chart-fig a{color:var(--volt)}
+  .ax{font-size:13px;fill:var(--muted)}
+  .val{font-size:13px;font-weight:700;fill:var(--text)}
+  .grid-line{stroke:var(--line);stroke-width:1}
+
+  /* pace */
+  .pace-svg{width:100%;height:auto;display:block}
+  .pace-svg .ax{font-size:12px}
+  .pace-range{display:flex;justify-content:space-between;gap:12px;margin:12px 0 0;font-size:13px;color:var(--muted)}
+  .pace-range strong{color:var(--text);font-variant-numeric:tabular-nums}
+
+  /* plan */
+  progress{
+    -webkit-appearance:none;appearance:none;width:100%;height:10px;border:0;border-radius:99px;
+    background:var(--surface-3);overflow:hidden;margin-bottom:10px;
+  }
+  progress::-webkit-progress-bar{background:var(--surface-3);border-radius:99px}
+  progress::-webkit-progress-value{background:linear-gradient(90deg,var(--volt),var(--teal));border-radius:99px}
+  progress::-moz-progress-bar{background:linear-gradient(90deg,var(--volt),var(--teal));border-radius:99px}
+  .sessions{list-style:none;margin:0;padding:0}
+  .sessions li+li{border-top:1px solid var(--line)}
+  .session{display:flex;align-items:center;gap:14px;min-height:56px;padding:10px 4px;cursor:pointer}
+  .session input{
+    flex:none;width:22px;height:22px;margin:0;cursor:pointer;accent-color:var(--volt);
+  }
+  .session:hover .s-name{text-decoration:underline;text-underline-offset:3px}
+  .s-body{display:flex;flex-direction:column;min-width:0}
+  .s-name{font-weight:600}
+  .s-meta{font-size:13px;color:var(--muted)}
+  .session input:checked + .s-body .s-name{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--muted)}
+
+  /* zones */
+  .zones{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+  .z-row{display:flex;justify-content:space-between;gap:12px;font-size:14px;font-weight:600;margin-bottom:6px}
+  .z-val{font-variant-numeric:tabular-nums;color:var(--text)}
+  .z-track{height:10px;background:var(--surface-3);border-radius:99px;overflow:hidden}
+  .z-track span{display:block;height:100%;border-radius:inherit}
+
+  /* race */
+  .race{
+    background:
+      radial-gradient(420px 220px at 100% 0%, rgba(198,244,50,.18), transparent 70%),
+      linear-gradient(160deg,#1E2A12 0%, var(--surface) 70%);
+    display:flex;flex-direction:column;justify-content:space-between;gap:14px;
+  }
+  .race h2{margin-top:2px}
+  .race-count{margin:0;font-size:16px;font-weight:600}
+  .race-count .big{font-family:var(--display);font-size:64px;font-weight:700;line-height:1;color:var(--volt);margin-right:6px;font-variant-numeric:tabular-nums}
+  .race p.meta{margin:0;color:var(--muted);font-size:14px}
+
+  /* table */
+  .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+  table{width:100%;min-width:600px;border-collapse:collapse;font-size:14px}
+  th,td{padding:13px 14px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+  thead th{color:var(--muted);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--surface-2)}
+  tbody th{font-weight:700}
+  tfoot th,tfoot td{font-weight:700;color:var(--text);background:var(--surface-2);border-bottom:0}
+  tbody tr:last-child th,tbody tr:last-child td{border-bottom:1px solid var(--line)}
+
+  footer{margin-top:28px;color:var(--muted);font-size:13px;text-align:center}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:1020px){
+    .hero{grid-template-columns:1fr}
+    .ring-card{max-width:360px;width:100%;justify-self:start}
+  }
+  @media (max-width:899px){
+    .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .grid-main{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .span-2{grid-column:1 / -1}
+  }
+  @media (max-width:599px){
+    .grid-main{grid-template-columns:minmax(0,1fr)}
+    .span-2,.span-3{grid-column:auto}
+    .card{padding:18px}
+    .kpi-value{font-size:30px}
+    .topbar{position:static}
+    .athlete{margin-left:0}
+    .nav-list a{padding:0 10px}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to dashboard</a>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#overview">
+      <svg width="30" height="30" viewBox="0 0 28 28" aria-hidden="true" focusable="false">
+        <circle cx="14" cy="14" r="5.5" fill="none" stroke="#EDF1FA" stroke-width="2.4"/>
+        <ellipse cx="14" cy="14" rx="13" ry="6" fill="none" stroke="#C6F432" stroke-width="2" transform="rotate(-20 14 14)"/>
+        <circle cx="24.2" cy="9.4" r="2.4" fill="#C6F432"/>
+      </svg>
+      <span>OrbitFit</span>
+    </a>
+    <nav aria-label="Dashboard sections">
+      <ul class="nav-list">
+        <li><a href="#overview">Overview</a></li>
+        <li><a href="#plan">Plan</a></li>
+        <li><a href="#zones">Zones</a></li>
+        <li><a href="#log">Daily log</a></li>
+      </ul>
+    </nav>
+    <p class="athlete"><span class="avatar" aria-hidden="true">MO</span><span>Maya Ortiz</span></p>
+  </div>
+</header>
+
+<div class="wrap">
+<main id="main" tabindex="-1">
+
+  <section id="overview" class="hero" aria-labelledby="hero-title">
+    <h2 class="sr-only">Week summary</h2>
+    <div class="hero-copy">
+      <p class="eyebrow" id="phase-label">Peak build</p>
+      <h1 id="hero-title">Week <span id="week-num">48</span> at a glance</h1>
+      <p class="lede" id="week-summary"></p>
+      <div class="seg" id="week-switch" role="group" aria-label="Choose training week"></div>
+      <p class="sr-only" id="announce" aria-live="polite"></p>
+    </div>
+
+    <div class="ring-card">
+      <div class="ring-wrap">
+        <svg id="ring" viewBox="0 0 160 160" role="img" aria-label="Weekly distance progress">
+          <defs>
+            <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#C6F432"/>
+              <stop offset="1" stop-color="#5EEAD4"/>
+            </linearGradient>
+          </defs>
+          <g transform="rotate(-90 80 80)">
+            <circle class="ring-track" cx="80" cy="80" r="68"/>
+            <circle class="ring-fill" id="ring-fill" cx="80" cy="80" r="68"/>
+          </g>
+        </svg>
+        <div class="ring-center" aria-hidden="true">
+          <span class="ring-pct" id="ring-pct">0%</span>
+          <small id="ring-sub">of weekly goal</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="kpis" id="kpis"></div>
+
+  <div class="grid-main">
+    <section class="card span-2" aria-labelledby="load-title">
+      <div class="card-head">
+        <h2 id="load-title">Daily distance</h2>
+        <p class="muted" id="load-note"></p>
+      </div>
+      <figure class="chart-fig" style="margin:0">
+        <svg id="load-chart" viewBox="0 0 640 260" role="img" aria-label="Daily distance chart">
+          <defs>
+            <linearGradient id="barGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#C6F432"/>
+              <stop offset="1" stop-color="#5EEAD4" stop-opacity=".5"/>
+            </linearGradient>
+          </defs>
+          <g id="load-grid"></g>
+          <g id="load-bars"></g>
+        </svg>
+        <figcaption>Exact values are listed in the <a href="#log">daily log</a>.</figcaption>
+      </figure>
+    </section>
+
+    <section class="card race" aria-labelledby="race-title">
+      <div>
+        <p class="eyebrow">Next goal</p>
+        <h2 id="race-title">Harbor Half Marathon</h2>
+      </div>
+      <p class="race-count" id="race-count"></p>
+      <p class="meta">21.1 km · Sun 20 Dec 2026 · 07:30 start</p>
+    </section>
+
+    <section class="card" aria-labelledby="pace-title">
+      <div class="card-head">
+        <h2 id="pace-title">Pace trend</h2>
+        <p class="muted">Last 8 weeks</p>
+      </div>
+      <svg id="pace-chart" class="pace-svg" viewBox="0 0 360 200" role="img" aria-label="Average pace trend">
+        <defs>
+          <linearGradient id="paceGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#C6F432" stop-opacity=".22"/>
+            <stop offset="1" stop-color="#C6F432" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <path id="pace-area" fill="url(#paceGrad)"/>
+        <path id="pace-line" fill="none" stroke="#C6F432" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+        <g id="pace-dots"></g>
+        <text class="ax" x="16" y="192">W41</text>
+        <text class="ax" x="344" y="192" text-anchor="end">W48</text>
+      </svg>
+      <p class="pace-range">
+        <span>Week 41 <strong id="pace-start"></strong></span>
+        <span>Week 48 <strong id="pace-now"></strong> /km</span>
+      </p>
+    </section>
+
+    <section class="card" id="plan" aria-labelledby="plan-title">
+      <div class="card-head">
+        <h2 id="plan-title">This week's plan</h2>
+        <span class="pill" id="plan-count" aria-live="polite"></span>
+      </div>
+      <progress id="plan-progress" max="1" value="0" aria-label="Sessions completed this week"></progress>
+      <ul class="sessions" id="sessions"></ul>
+    </section>
+
+    <section class="card" id="zones" aria-labelledby="zones-title">
+      <div class="card-head">
+        <h2 id="zones-title">Time in zones</h2>
+        <p class="muted" id="zones-note"></p>
+      </div>
+      <ul class="zones" id="zone-list"></ul>
+    </section>
+
+    <section class="card span-3" id="log" aria-labelledby="log-title">
+      <div class="card-head">
+        <h2 id="log-title">Daily log</h2>
+        <p class="muted" id="log-note"></p>
+      </div>
+      <div class="table-wrap" role="region" aria-labelledby="log-title" tabindex="0">
+        <table>
+          <caption class="sr-only">Training log for the selected week, one row per day</caption>
+          <thead>
+            <tr>
+              <th scope="col">Day</th>
+              <th scope="col">Session</th>
+              <th scope="col" class="num">Distance</th>
+              <th scope="col" class="num">Time</th>
+              <th scope="col" class="num">Avg heart rate</th>
+              <th scope="col" class="num">Elevation</th>
+            </tr>
+          </thead>
+          <tbody id="log-body"></tbody>
+          <tfoot id="log-foot"></tfoot>
+        </table>
+      </div>
+    </section>
+  </div>
+
+</main>
+
+<footer>
+  <p>OrbitFit training dashboard · Sample data for demonstration only.</p>
+</footer>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  const $ = (sel) => document.querySelector(sel);
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const day = (d, s, km, min, hr, m) => ({ day: d, s, km, min, hr, m });
+
+  const WEEKS = [
+    { n: 46, phase: 'Base build', goal: 50, zones: [18, 46, 22, 9, 5], days: [
+      day('Mon', 'Easy run', 8.0, 48, 138, 40),
+      day('Tue', 'Intervals 6 × 800 m', 9.5, 58, 166, 60),
+      day('Wed', 'Rest', 0, 0, 0, 0),
+      day('Thu', 'Tempo run', 10.0, 52, 158, 120),
+      day('Fri', 'Rest', 0, 0, 0, 0),
+      day('Sat', 'Long run', 16.0, 98, 146, 210),
+      day('Sun', 'Recovery jog', 5.0, 34, 128, 20)
+    ]},
+    { n: 47, phase: 'Build', goal: 55, zones: [16, 44, 24, 11, 5], days: [
+      day('Mon', 'Easy run', 8.5, 50, 137, 45),
+      day('Tue', 'Hill repeats', 8.0, 52, 164, 150),
+      day('Wed', 'Easy run', 6.0, 36, 135, 30),
+      day('Thu', 'Rest', 0, 0, 0, 0),
+      day('Fri', 'Tempo run', 9.5, 50, 160, 90),
+      day('Sat', 'Rest', 0, 0, 0, 0),
+      day('Sun', 'Long run', 18.0, 110, 145, 260)
+    ]},
+    { n: 48, phase: 'Peak build', goal: 58, zones: [14, 42, 25, 13, 6], days: [
+      day('Mon', 'Easy run', 8.0, 47, 136, 40),
+      day('Tue', 'Intervals 7 × 600 m', 9.0, 54, 168, 50),
+      day('Wed', 'Recovery jog', 5.5, 33, 126, 20),
+      day('Thu', 'Rest', 0, 0, 0, 0),
+      day('Fri', 'Tempo run', 11.0, 58, 160, 110),
+      day('Sat', 'Easy run', 6.0, 37, 134, 30),
+      day('Sun', 'Long run', 20.0, 126, 144, 280)
+    ]}
+  ];
+  // Average pace (sec/km) for weeks 41–45; weeks 46–48 are computed from WEEKS.
+  const PACE_HISTORY = [372, 368, 366, 363, 361];
+  const ZONE_NAMES = ['Zone 1 · Recovery', 'Zone 2 · Aerobic', 'Zone 3 · Tempo', 'Zone 4 · Threshold', 'Zone 5 · VO₂ max'];
+  const RACE = { date: new Date(2026, 11, 20) };
+
+  const state = { week: WEEKS.length - 1, done: {} };
+
+  function totals(w) {
+    const runs = w.days.filter((x) => x.km > 0);
+    const km = runs.reduce((a, x) => a + x.km, 0);
+    const min = runs.reduce((a, x) => a + x.min, 0);
+    const m = runs.reduce((a, x) => a + x.m, 0);
+    const hr = Math.round(runs.reduce((a, x) => a + x.hr, 0) / runs.length);
+    return { km, min, m, hr, sessions: runs.length, pace: (min * 60) / km };
+  }
+  const TOTALS = WEEKS.map(totals);
+
+  const fmtPace = (sec) => {
+    const s = Math.round(sec);
+    return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+  };
+  const fmtDur = (min) => Math.floor(min / 60) + 'h ' + String(min % 60).padStart(2, '0') + 'm';
+
+  function deltaHTML(cur, prev, lowerIsBetter, fmt) {
+    if (prev == null) return '<span class="muted">Baseline week</span>';
+    const diff = cur - prev;
+    if (Math.abs(diff) < 0.05) return '<span class="muted">No change vs last week</span>';
+    const up = diff > 0;
+    const good = lowerIsBetter ? !up : up;
+    const pct = (Math.abs(diff) / prev) * 100;
+    return '<span class="' + (good ? 'good' : 'bad') + '">' +
+      '<span aria-hidden="true">' + (up ? '▲' : '▼') + '</span> ' +
+      '<span class="sr-only">' + (up ? 'Up ' : 'Down ') + '</span>' +
+      esc(fmt(Math.abs(diff), pct)) + ' vs last week</span>';
+  }
+
+  function renderWeekButtons() {
+    const host = $('#week-switch');
+    host.innerHTML = WEEKS.map((w, i) =>
+      '<button type="button" data-week="' + i + '" aria-pressed="false">Week ' + w.n + '</button>'
+    ).join('');
+    host.addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-week]');
+      if (!btn) return;
+      state.week = Number(btn.dataset.week);
+      renderAll();
+      $('#announce').textContent = 'Showing week ' + WEEKS[state.week].n + '.';
+    });
+  }
+
+  function renderHero(w, t) {
+    const i = state.week;
+    document.querySelectorAll('#week-switch button').forEach((b) => {
+      b.setAttribute('aria-pressed', String(Number(b.dataset.week) === i));
+    });
+    $('#phase-label').textContent = w.phase;
+    $('#week-num').textContent = w.n;
+    $('#week-summary').textContent =
+      t.km.toFixed(1) + ' of ' + w.goal + ' km planned across ' + t.sessions + ' sessions, ' + fmtDur(t.min) + ' on the move.';
+
+    const pct = Math.min(100, (t.km / w.goal) * 100);
+    const C = 2 * Math.PI * 68;
+    const fill = $('#ring-fill');
+    fill.style.strokeDasharray = C.toFixed(2);
+    fill.style.strokeDashoffset = (C * (1 - pct / 100)).toFixed(2);
+    $('#ring').setAttribute('aria-label', 'Weekly distance ' + t.km.toFixed(1) + ' of ' + w.goal + ' km, ' + Math.round(pct) + ' percent complete');
+    $('#ring-pct').textContent = Math.round(pct) + '%';
+    $('#ring-sub').textContent = t.km.toFixed(1) + ' / ' + w.goal + ' km';
+  }
+
+  function renderKPIs(i, t) {
+    const p = i > 0 ? TOTALS[i - 1] : null;
+    const pct = (a, b) => b.toFixed(0) + '%';
+    const cards = [
+      { label: 'Distance', value: t.km.toFixed(1), unit: 'km', d: deltaHTML(t.km, p && p.km, false, pct) },
+      { label: 'Moving time', value: fmtDur(t.min), unit: '', d: deltaHTML(t.min, p && p.min, false, pct) },
+      { label: 'Avg pace', value: fmtPace(t.pace), unit: '/km', d: deltaHTML(t.pace, p && p.pace, true, (a) => Math.round(a) + ' sec/km') },
+      { label: 'Elevation gain', value: t.m.toLocaleString('en-US'), unit: 'm', d: deltaHTML(t.m, p && p.m, false, pct) }
+    ];
+    $('#kpis').innerHTML = cards.map((c) =>
+      '<div class="card kpi">' +
+        '<p class="kpi-label">' + esc(c.label) + '</p>' +
+        '<p class="kpi-value">' + esc(c.value) + (c.unit ? '<span class="unit">' + esc(c.unit) + '</span>' : '') + '</p>' +
+        '<p class="kpi-delta">' + c.d + '</p>' +
+      '</div>'
+    ).join('');
+  }
+
+  function renderLoadChart(w) {
+    const W = 640, H = 260, L = 44, R = 12, T = 16, B = 40;
+    const pw = W - L - R, ph = H - T - B;
+    const top = Math.max(10, Math.ceil(Math.max(...w.days.map((x) => x.km)) / 5) * 5);
+    const step = pw / 7;
+    const bw = Math.min(56, step * 0.56);
+    let grid = '';
+    for (let k = 0; k <= 4; k++) {
+      const v = (top / 4) * k;
+      const y = T + ph - (v / top) * ph;
+      grid += '<line class="grid-line" x1="' + L + '" x2="' + (W - R) + '" y1="' + y + '" y2="' + y + '"/>' +
+              '<text class="ax" x="' + (L - 8) + '" y="' + (y + 4) + '" text-anchor="end">' + v + '</text>';
+    }
+    let bars = '';
+    w.days.forEach((x, i) => {
+      const cx = L + i * step + step / 2;
+      const h = x.km > 0 ? Math.max(4, (x.km / top) * ph) : 2;
+      const y = T + ph - h;
+      bars += '<rect fill="url(#barGrad)" x="' + (cx - bw / 2) + '" y="' + y + '" width="' + bw + '" height="' + h + '" rx="6"/>' +
+              '<text class="val" x="' + cx + '" y="' + (y - 8) + '" text-anchor="middle">' + (x.km > 0 ? x.km.toFixed(1) : 'Rest') + '</text>' +
+              '<text class="ax" x="' + cx + '" y="' + (H - 12) + '" text-anchor="middle">' + x.day + '</text>';
+    });
+    $('#load-grid').innerHTML = grid;
+    $('#load-bars').innerHTML = bars;
+    $('#load-chart').setAttribute('aria-label', 'Daily distance, week ' + w.n + ': ' +
+      w.days.map((x) => x.day + ' ' + (x.km > 0 ? x.km.toFixed(1) + ' km' : 'rest')).join(', ') + '.');
+    $('#load-note').textContent = 'Kilometres per day · Week ' + w.n;
+  }
+
+  function renderPace() {
+    const vals = PACE_HISTORY.concat(TOTALS.map((t) => t.pace));
+    const W = 360, H = 200, L = 16, R = 16, Tp = 16, B = 34;
+    const lo = Math.min(...vals) - 4, hi = Math.max(...vals) + 4;
+    const x = (i) => L + (i * (W - L - R)) / (vals.length - 1);
+    const y = (v) => Tp + ((v - lo) / (hi - lo)) * (H - Tp - B);
+    const cur = PACE_HISTORY.length + state.week;
+    const line = vals.map((v, i) => (i ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(v).toFixed(1)).join(' ');
+    const last = vals.length - 1;
+    $('#pace-line').setAttribute('d', line);
+    $('#pace-area').setAttribute('d', line + ' L' + x(last).toFixed(1) + ' ' + (H - B) + ' L' + x(0).toFixed(1) + ' ' + (H - B) + ' Z');
+    $('#pace-dots').innerHTML = vals.map((v, i) => {
+      const isCur = i === cur;
+      return '<circle cx="' + x(i).toFixed(1) + '" cy="' + y(v).toFixed(1) + '" r="' + (isCur ? 7 : 4) +
+             '" fill="' + (isCur ? '#FFD166' : '#C6F432') + '" stroke="#0A0C12" stroke-width="2"/>';
+    }).join('');
+    $('#pace-chart').setAttribute('aria-label',
+      'Average pace per kilometre, weeks 41 to 48: from ' + fmtPace(vals[0]) + ' to ' + fmtPace(vals[last]) +
+      '. Week ' + WEEKS[state.week].n + ' is selected, at ' + fmtPace(vals[cur]) + ' per km.');
+    $('#pace-start').textContent = fmtPace(vals[0]) + '/km';
+    $('#pace-now').textContent = fmtPace(vals[last]);
+  }
+
+  function renderPlan(i) {
+    const w = WEEKS[i];
+    const done = (state.done[i] = state.done[i] || new Set());
+    const sessions = w.days.map((x, idx) => ({ x, idx })).filter((o) => o.x.km > 0);
+    $('#sessions').innerHTML = sessions.map(({ x, idx }) =>
+      '<li><label class="session">' +
+        '<input type="checkbox" value="' + idx + '"' + (done.has(idx) ? ' checked' : '') + '>' +
+        '<span class="s-body">' +
+          '<span class="s-name">' + esc(x.s) + '</span>' +
+          '<span class="s-meta">' + x.day + ' · ' + x.km.toFixed(1) + ' km · ' + fmtDur(x.min) + ' · ' + x.hr + ' bpm avg</span>' +
+        '</span>' +
+      '</label></li>'
+    ).join('');
+    $('#sessions').dataset.total = sessions.length;
+    updatePlanProgress();
+  }
+
+  function updatePlanProgress() {
+    const total = Number($('#sessions').dataset.total) || 0;
+    const done = state.done[state.week] ? state.done[state.week].size : 0;
+    const bar = $('#plan-progress');
+    bar.max = Math.max(total, 1);
+    bar.value = done;
+    $('#plan-count').textContent = done + ' of ' + total + ' sessions complete';
+  }
+
+  function renderZones(i) {
+    const w = WEEKS[i];
+    $('#zone-list').innerHTML = ZONE_NAMES.map((name, k) => {
+      const pct = w.zones[k];
+      return '<li>' +
+        '<div class="z-row"><span>' + esc(name) + '</span><span class="z-val">' + pct + '%<span class="sr-only"> of time</span></span></div>' +
+        '<div class="z-track" aria-hidden="true"><span style="width:' + pct + '%;background:var(--z' + (k + 1) + ')"></span></div>' +
+      '</li>';
+    }).join('');
+    $('#zones-note').textContent = 'Share of moving time · Week ' + w.n;
+  }
+
+  function renderRace() {
+    const a = new Date(); a.setHours(0, 0, 0, 0);
+    const b = new Date(RACE.date); b.setHours(0, 0, 0, 0);
+    const days = Math.round((b - a) / 86400000);
+    let text;
+    if (days > 1) text = '<span class="big">' + days + '</span> days to go';
+    else if (days === 1) text = '<span class="big">1</span> day to go';
+    else if (days === 0) text = 'Race day is today';
+    else text = 'Race completed';
+    $('#race-count').innerHTML = text;
+  }
+
+  function renderLog(i) {
+    const w = WEEKS[i], t = TOTALS[i];
+    $('#log-body').innerHTML = w.days.map((x) =>
+      '<tr>' +
+        '<th scope="row">' + x.day + '</th>' +
+        '<td>' + esc(x.s) + '</td>' +
+        '<td class="num">' + (x.km > 0 ? x.km.toFixed(1) + ' km' : '–') + '</td>' +
+        '<td class="num">' + (x.min > 0 ? fmtDur(x.min) : '–') + '</td>' +
+        '<td class="num">' + (x.hr > 0 ? x.hr + ' bpm' : '–') + '</td>' +
+        '<td class="num">' + (x.m > 0 ? x.m + ' m' : '–') + '</td>' +
+      '</tr>'
+    ).join('');
+    $('#log-foot').innerHTML =
+      '<tr>' +
+        '<th scope="row">Total</th>' +
+        '<td>' + t.sessions + ' sessions</td>' +
+        '<td class="num">' + t.km.toFixed(1) + ' km</td>' +
+        '<td class="num">' + fmtDur(t.min) + '</td>' +
+        '<td class="num">' + t.hr + ' bpm avg</td>' +
+        '<td class="num">' + t.m + ' m</td>' +
+      '</tr>';
+    $('#log-note').textContent = 'Week ' + w.n + ' · ' + w.phase;
+  }
+
+  function renderAll() {
+    const i = state.week;
+    const w = WEEKS[i], t = TOTALS[i];
+    renderHero(w, t);
+    renderKPIs(i, t);
+    renderLoadChart(w);
+    renderPace();
+    renderPlan(i);
+    renderZones(i);
+    renderLog(i);
+  }
+
+  $('#sessions').addEventListener('change', (e) => {
+    const box = e.target;
+    if (!(box instanceof HTMLInputElement) || box.type !== 'checkbox') return;
+    const set = state.done[state.week];
+    const idx = Number(box.value);
+    if (box.checked) set.add(idx); else set.delete(idx);
+    updatePlanProgress();
+  });
+
+  renderWeekButtons();
+  renderRace();
+  renderAll();
+})();
+</script>
+</body>
+</html>

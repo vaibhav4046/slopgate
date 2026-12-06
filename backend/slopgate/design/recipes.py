@@ -39,7 +39,7 @@ RECIPES: dict[str, dict] = {
     # ---- scroll and navigation
     "scroll-reveal": {"name": "Scroll reveal", "use": "Applies to every direct child of a section in main; nothing to add in HTML.",
                       "css": NOMO + "@supports (animation-timeline:view()){main section>*{animation:reveal linear forwards;animation-timeline:view();"
-                                    "animation-range:entry 0% entry 40%}@keyframes reveal{from{opacity:0;transform:translate3d(0,1.5rem,0)}}}}"},
+                                    "animation-range:entry 0% entry 40%}@keyframes reveal{from{transform:translate3d(0,1.5rem,0)}}}}"},
     "unveil": {"name": "Image unveil", "use": 'class="unveil" on images or framed art; they open top-down as they scroll in.',
                "css": NOMO + "@supports (animation-timeline:view()){.unveil{animation:unveil linear forwards;animation-timeline:view();"
                              "animation-range:entry 10% cover 35%}@keyframes unveil{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}}}"},

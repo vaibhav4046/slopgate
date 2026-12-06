@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>tailwind-logs — read your logs like they're live</title>
+<meta name="description" content="tailwind-logs is an open-source terminal tool for tailing, filtering and reading logs.">
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #0b0d10;
+    --surface: #12161b;
+    --surface-2: #1a2028;
+    --border: #2d3640;
+    --fg: #e6edf3;        /* 15.6:1 on --bg */
+    --muted: #a3afbc;     /* 8.1:1 on --surface */
+    --accent: #7ee787;    /* 13.4:1 on --bg */
+    --accent-ink: #0b0d10;
+    --info: #9cd4ff;
+    --warn: #f2cc60;
+    --error: #ff9a8f;
+    --debug: #9aa7b4;     /* 6.5:1 on --surface-2 */
+    --focus: #7ee787;
+    --mono: ui-monospace, "SFMono-Regular", "Cascadia Mono", Consolas, "Liberation Mono", Menlo, monospace;
+    --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background:
+      radial-gradient(1200px 600px at 80% -10%, rgba(126, 231, 135, 0.08), transparent 60%),
+      var(--bg);
+    color: var(--fg);
+    font: 16px/1.6 var(--sans);
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  img, svg { max-width: 100%; }
+
+  :focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  .skip {
+    position: absolute; left: 16px; top: -100px;
+    background: var(--accent); color: var(--accent-ink);
+    padding: 10px 16px; border-radius: 6px; font-weight: 600; z-index: 100;
+    text-decoration: none;
+  }
+  .skip:focus { top: 16px; }
+
+  .wrap { max-width: 1080px; margin: 0 auto; }
+  .eyebrow {
+    font-family: var(--mono); font-size: 13px; color: var(--accent);
+    letter-spacing: .04em; margin: 0 0 12px;
+  }
+  .eyebrow::before { content: "// "; color: var(--muted); }
+
+  /* ---------- header ---------- */
+  header.top {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    flex-wrap: wrap; padding-block: 20px;
+    border-bottom: 1px solid var(--border);
+  }
+  .brand {
+    font-family: var(--mono); font-weight: 700; font-size: 17px; color: var(--fg);
+    text-decoration: none; display: inline-flex; align-items: center; gap: 10px;
+    min-height: 32px;
+  }
+  .brand .prompt { color: var(--accent); }
+  nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 6px; flex-wrap: wrap; }
+  nav a {
+    display: inline-flex; align-items: center; min-height: 32px; padding: 4px 12px;
+    color: var(--muted); text-decoration: none; border-radius: 6px; font-size: 15px;
+  }
+  nav a:hover { color: var(--fg); background: var(--surface-2); }
+
+  /* ---------- hero ---------- */
+  .hero {
+    display: grid; gap: 48px; align-items: center;
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: 72px 56px;
+  }
+  @media (min-width: 900px) {
+    .hero { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); }
+  }
+  h1 {
+    font-size: clamp(2.2rem, 5.2vw, 3.6rem);
+    line-height: 1.08; letter-spacing: -0.025em; margin: 0 0 20px; font-weight: 750;
+  }
+  h1 em { font-style: normal; color: var(--accent); }
+  .lede { font-size: 1.125rem; color: var(--muted); margin: 0 0 28px; max-width: 34em; }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 44px; padding: 10px 18px; border-radius: 8px;
+    font: 600 15px/1 var(--sans); text-decoration: none; cursor: pointer;
+    border: 1px solid transparent;
+  }
+  .btn-primary { background: var(--accent); color: var(--accent-ink); }
+  .btn-primary:hover { filter: brightness(1.08); }
+  .btn-ghost { background: transparent; color: var(--fg); border-color: var(--border); }
+  .btn-ghost:hover { background: var(--surface-2); }
+  .cta { display: flex; gap: 12px; flex-wrap: wrap; }
+
+  .one-liner {
+    margin-top: 28px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    font-family: var(--mono); font-size: 14px;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+    padding: 10px 10px 10px 16px; max-width: 100%;
+  }
+  .one-liner code { color: var(--fg); white-space: nowrap; overflow-x: auto; max-width: 100%; }
+  .one-liner .dollar { color: var(--accent); }
+
+  /* ---------- terminal window ---------- */
+  .term {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+    box-shadow: 0 30px 80px -30px rgba(0, 0, 0, .7), 0 0 0 1px rgba(126, 231, 135, .04);
+    overflow: hidden; min-width: 0;
+  }
+  .term-bar {
+    display: flex; align-items: center; gap: 8px; padding: 12px 14px;
+    background: var(--surface-2); border-bottom: 1px solid var(--border);
+    font-family: var(--mono); font-size: 13px; color: var(--muted);
+  }
+  .dots { display: inline-flex; gap: 6px; margin-right: 8px; }
+  .dots span { width: 10px; height: 10px; border-radius: 50%; background: #3b4552; }
+  .term-bar .title { margin-left: auto; margin-right: auto; }
+  .term-body { padding: 16px 0; }
+
+  .toolbar {
+    display: flex; gap: 8px; flex-wrap: wrap; align-items: center;
+    padding: 0 16px 14px; border-bottom: 1px solid var(--border); margin-bottom: 10px;
+  }
+  .toolbar .lbl { font-family: var(--mono); font-size: 13px; color: var(--muted); }
+  .seg { display: inline-flex; gap: 4px; flex-wrap: wrap; }
+  .seg button {
+    min-height: 32px; min-width: 44px; padding: 4px 10px; border-radius: 6px;
+    background: transparent; color: var(--muted); border: 1px solid var(--border);
+    font: 600 13px var(--mono); cursor: pointer;
+  }
+  .seg button:hover { color: var(--fg); background: var(--surface-2); }
+  .seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+
+  .search { display: flex; align-items: center; gap: 8px; margin-left: auto; min-width: 0; }
+  .search label { font-family: var(--mono); font-size: 13px; color: var(--muted); }
+  .search input {
+    min-height: 32px; width: 170px; max-width: 100%; padding: 4px 10px; border-radius: 6px;
+    background: var(--bg); color: var(--fg); border: 1px solid var(--border);
+    font: 13px var(--mono);
+  }
+  .search input::placeholder { color: var(--muted); opacity: 1; }
+  .search input:focus-visible { outline: 3px solid var(--focus); outline-offset: 1px; }
+
+  ol.log { list-style: none; margin: 0; padding: 0 16px; font: 13.5px/1.75 var(--mono); }
+  ol.log li { white-space: pre-wrap; word-break: break-word; }
+  ol.log li[hidden] { display: none; }
+  .ts { color: var(--muted); }
+  .lvl { font-weight: 700; display: inline-block; min-width: 5.5ch; }
+  .lvl-debug { color: var(--debug); }
+  .lvl-info  { color: var(--info); }
+  .lvl-warn  { color: var(--warn); }
+  .lvl-error { color: var(--error); }
+  .svc { color: var(--accent); }
+  .key { color: var(--muted); }
+
+  .term-foot {
+    display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    padding: 12px 16px 0; border-top: 1px solid var(--border); margin-top: 10px;
+    font-family: var(--mono); font-size: 13px; color: var(--muted);
+  }
+  .caret {
+    display: inline-block; width: .6ch; height: 1em; background: var(--accent);
+    vertical-align: -0.15em; margin-left: 2px;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .caret { animation: blink 1.1s steps(1) infinite; }
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  /* ---------- sections ---------- */
+  section { padding-block: 64px; border-top: 1px solid var(--border); }
+  h2 { font-size: clamp(1.6rem, 3.4vw, 2.3rem); letter-spacing: -0.02em; line-height: 1.15; margin: 0 0 12px; }
+  .sec-lede { color: var(--muted); margin: 0 0 36px; max-width: 40em; }
+
+  .features {
+    list-style: none; margin: 0; padding: 0; display: grid; gap: 16px;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  }
+  .feature {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+    padding: 22px; min-width: 0;
+  }
+  .feature .idx { font-family: var(--mono); font-size: 13px; color: var(--accent); }
+  .feature h3 { font-size: 1.05rem; margin: 8px 0 6px; }
+  .feature p { margin: 0; color: var(--muted); font-size: 15px; }
+
+  .install-grid {
+    display: grid; gap: 24px; grid-template-columns: minmax(0, 1fr);
+  }
+  @media (min-width: 900px) { .install-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+  .block {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px; min-width: 0;
+  }
+  .block h3 { margin: 0; padding: 14px 16px; font-size: 15px; border-bottom: 1px solid var(--border); }
+  .block-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .block-head h3 { border-bottom: 0; padding-right: 0; }
+  .block-head .btn { min-height: 36px; font-size: 14px; margin-right: 10px; }
+  pre.cmd {
+    margin: 0; padding: 16px; overflow-x: auto; font: 14px/1.7 var(--mono);
+    color: var(--fg); background: var(--bg); border-radius: 0 0 12px 12px;
+  }
+  pre.cmd .dollar { color: var(--accent); user-select: none; }
+  pre.cmd .com { color: var(--debug); }
+  .status { min-height: 1.5em; font-family: var(--mono); font-size: 13px; color: var(--accent); margin: 8px 0 0; }
+
+  .note { color: var(--muted); font-size: 15px; margin-top: 16px; }
+  .note code, p code {
+    font-family: var(--mono); font-size: .92em; background: var(--surface-2);
+    padding: 1px 6px; border-radius: 4px; color: var(--fg);
+  }
+
+  footer.foot {
+    border-top: 1px solid var(--border); padding-block: 28px 40px;
+    display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    color: var(--muted); font-size: 14px;
+  }
+  footer.foot a { color: var(--fg); }
+  footer.foot a:hover { color: var(--accent); }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="#top" id="top" aria-label="tailwind-logs home">
+      <span class="prompt" aria-hidden="true">&gt;_</span>
+      <span>tailwind-logs</span>
+    </a>
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="#demo">Demo</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#install">Install</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <div class="hero">
+      <div>
+        <p class="eyebrow">open source · MIT · terminal-first</p>
+        <h1>Read your logs <em>as they happen.</em></h1>
+        <p class="lede">tailwind-logs tails, filters and colorizes log streams from files and pipes. Find the line that matters without leaving your shell.</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="#install">Install tailwind-logs</a>
+          <a class="btn btn-ghost" href="#demo">See it run</a>
+        </div>
+        <div class="one-liner" aria-label="Quick start command">
+          <span class="dollar" aria-hidden="true">$</span>
+          <code>tailwind-logs tail app.log --level warn</code>
+        </div>
+      </div>
+
+      <figure class="term" aria-labelledby="term-title" style="margin:0">
+        <div class="term-bar">
+          <span class="dots" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span class="title" id="term-title">tailwind-logs — api.log</span>
+        </div>
+        <div class="term-body">
+          <ol class="log" aria-label="Hero sample log lines">
+            <li><span class="ts">09:41:10.047</span> <span class="lvl lvl-error">ERROR</span> <span class="svc">payments</span> upstream timeout after 3000ms req=7ac1</li>
+            <li><span class="ts">09:41:12.876</span> <span class="lvl lvl-warn">WARN</span> <span class="svc">api</span>  rate limit near threshold client=acme</li>
+            <li><span class="ts">09:41:13.002</span> <span class="lvl lvl-error">ERROR</span> <span class="svc">db</span>   deadlock detected, transaction rolled back</li>
+          </ol>
+          <p class="term-foot" style="margin:12px 16px 0"><span><span style="color:var(--accent)" aria-hidden="true">$</span> 3 lines at level warn+</span></p>
+        </div>
+      </figure>
+    </div>
+
+    <section id="demo" aria-labelledby="demo-h">
+      <p class="eyebrow">live sample</p>
+      <h2 id="demo-h">Filter the noise. Keep the signal.</h2>
+      <p class="sec-lede">This is real output from a sample API log. Pick a minimum level, or type to filter lines. Everything runs in your browser.</p>
+
+      <div class="term" role="region" aria-labelledby="sample-title">
+        <div class="term-bar">
+          <span class="dots" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span class="title" id="sample-title">$ tailwind-logs tail api.log</span>
+        </div>
+
+        <div class="toolbar">
+          <span class="lbl" id="level-group-label">min level</span>
+          <div class="seg" role="group" aria-labelledby="level-group-label">
+            <button type="button" data-min="debug" aria-pressed="true">all</button>
+            <button type="button" data-min="info" aria-pressed="false">info</button>
+            <button type="button" data-min="warn" aria-pressed="false">warn</button>
+            <button type="button" data-min="error" aria-pressed="false">error</button>
+          </div>
+          <div class="search">
+            <label for="filter-text">Filter text</label>
+            <input id="filter-text" type="search" placeholder="e.g. timeout" autocomplete="off" spellcheck="false">
+          </div>
+        </div>
+
+        <ol class="log" id="log" aria-label="Sample log lines">
+          <li data-level="info"><span class="ts">09:41:02.118</span> <span class="lvl lvl-info">INFO</span> <span class="svc">api</span>  server listening on :8080</li>
+          <li data-level="debug"><span class="ts">09:41:02.402</span> <span class="lvl lvl-debug">DEBUG</span> <span class="svc">db</span>   pool warmed, 8 connections</li>
+          <li data-level="info"><span class="ts">09:41:05.771</span> <span class="lvl lvl-info">INFO</span> <span class="svc">api</span>  GET /v1/users 200 14ms</li>
+          <li data-level="info"><span class="ts">09:41:06.009</span> <span class="lvl lvl-info">INFO</span> <span class="svc">api</span>  POST /v1/orders 201 38ms</li>
+          <li data-level="warn"><span class="ts">09:41:09.330</span> <span class="lvl lvl-warn">WARN</span> <span class="svc">cache</span> redis slow response 412ms key=session:9f2</li>
+          <li data-level="debug"><span class="ts">09:41:09.511</span> <span class="lvl lvl-debug">DEBUG</span> <span class="svc">api</span>  retrying upstream request attempt=2</li>
+          <li data-level="error"><span class="ts">09:41:10.047</span> <span class="lvl lvl-error">ERROR</span> <span class="svc">payments</span> upstream timeout after 3000ms req=7ac1</li>
+          <li data-level="info"><span class="ts">09:41:10.289</span> <span class="lvl lvl-info">INFO</span> <span class="svc">api</span>  GET /v1/health 200 1ms</li>
+          <li data-level="warn"><span class="ts">09:41:12.876</span> <span class="lvl lvl-warn">WARN</span> <span class="svc">api</span>  rate limit near threshold client=acme</li>
+          <li data-level="error"><span class="ts">09:41:13.002</span> <span class="lvl lvl-error">ERROR</span> <span class="svc">db</span>   deadlock detected, transaction rolled back</li>
+          <li data-level="info"><span class="ts">09:41:14.640</span> <span class="lvl lvl-info">INFO</span> <span class="svc">api</span>  GET /v1/users/42 200 9ms</li>
+          <li data-level="debug"><span class="ts">09:41:15.118</span> <span class="lvl lvl-debug">DEBUG</span> <span class="svc">db</span>   query plan cache hit</li>
+        </ol>
+
+        <div class="term-foot" role="none">
+          <p id="count" role="status" aria-live="polite" style="margin:0">Showing 12 of 12 lines</p>
+          <p style="margin:0"><span class="dollar" style="color:var(--accent)" aria-hidden="true">$</span> <span class="caret" aria-hidden="true"></span></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" aria-labelledby="features-h">
+      <p class="eyebrow">what it does</p>
+      <h2 id="features-h">Built for the terminal you already use.</h2>
+      <p class="sec-lede">Small surface, sharp defaults. Plain text in, readable text out.</p>
+      <ul class="features">
+        <li class="feature">
+          <span class="idx">01</span>
+          <h3>Live tail</h3>
+          <p>Follow one file or many. Output keeps flowing as new lines arrive, and it survives log rotation.</p>
+        </li>
+        <li class="feature">
+          <span class="idx">02</span>
+          <h3>Level filters</h3>
+          <p>Set a minimum level once and keep only what you need. Lines are colored by severity so errors stand out.</p>
+        </li>
+        <li class="feature">
+          <span class="idx">03</span>
+          <h3>Structured aware</h3>
+          <p>Recognizes common JSON log shapes and surfaces the timestamp, level and service fields for you.</p>
+        </li>
+        <li class="feature">
+          <span class="idx">04</span>
+          <h3>Pipe friendly</h3>
+          <p>Reads from stdin, writes plain text when piped, and exits with conventional status codes for scripts.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section id="install" aria-labelledby="install-h">
+      <p class="eyebrow">get started</p>
+      <h2 id="install-h">Install in one command.</h2>
+      <p class="sec-lede">Copy a command, paste it in your shell, and start reading.</p>
+
+      <div class="install-grid">
+        <div class="block">
+          <div class="block-head">
+            <h3 id="cmd-install-h">Install</h3>
+            <button type="button" class="btn btn-ghost" data-copy="install-cmd" aria-describedby="cmd-install-h">Copy</button>
+          </div>
+          <pre class="cmd" tabindex="0" aria-labelledby="cmd-install-h"><span class="dollar" aria-hidden="true">$ </span><code id="install-cmd">cargo install tailwind-logs</code></pre>
+        </div>
+
+        <div class="block">
+          <div class="block-head">
+            <h3 id="cmd-usage-h">Usage</h3>
+            <button type="button" class="btn btn-ghost" data-copy="usage-cmd" aria-describedby="cmd-usage-h">Copy</button>
+          </div>
+          <pre class="cmd" tabindex="0" aria-labelledby="cmd-usage-h"><span class="com"># follow a file, show warnings and up</span>
+<span class="dollar" aria-hidden="true">$ </span><code id="usage-cmd">tailwind-logs tail app.log --level warn</code></pre>
+        </div>
+      </div>
+      <p class="status" id="copy-status" role="status" aria-live="polite"></p>
+      <p class="note">Prefer another install route? Check the project README for packages and prebuilt binaries. Using <code>--help</code> lists every flag.</p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>tailwind-logs is open source under the MIT license.</span>
+    <span><a href="#top">Back to top</a></span>
+  </footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  // ---- Level filter + text filter for the sample log ----
+  var RANK = { debug: 0, info: 1, warn: 2, error: 3 };
+  var log = document.getElementById("log");
+  var items = Array.prototype.slice.call(log.querySelectorAll("li"));
+  var buttons = Array.prototype.slice.call(document.querySelectorAll(".seg button[data-min]"));
+  var input = document.getElementById("filter-text");
+  var count = document.getElementById("count");
+  var minLevel = "debug";
+
+  function apply() {
+    var q = input.value.trim().toLowerCase();
+    var shown = 0;
+    items.forEach(function (li) {
+      var lvl = li.getAttribute("data-level");
+      var ok = RANK[lvl] >= RANK[minLevel] &&
+               (q === "" || li.textContent.toLowerCase().indexOf(q) !== -1);
+      li.hidden = !ok;
+      if (ok) shown++;
+    });
+    count.textContent = "Showing " + shown + " of " + items.length + " lines";
+  }
+
+  buttons.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      minLevel = btn.getAttribute("data-min");
+      buttons.forEach(function (b) {
+        b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+      });
+      apply();
+    });
+  });
+  input.addEventListener("input", apply);
+  apply();
+
+  // ---- Copy buttons ----
+  var status = document.getElementById("copy-status");
+
+  function selectText(el) {
+    var range = document.createRange();
+    range.selectNodeContents(el);
+    var sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+  }
+
+  document.querySelectorAll("button[data-copy]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var target = document.getElementById(btn.getAttribute("data-copy"));
+      var text = target.textContent.trim();
+      var done = function () { status.textContent = "Copied to clipboard."; };
+      var fallback = function () {
+        selectText(target);
+        status.textContent = "Copy is blocked here. The command is selected; press Ctrl+C to copy it.";
+      };
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, fallback);
+        } else {
+          fallback();
+        }
+      } catch (e) {
+        fallback();
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>

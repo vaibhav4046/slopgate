@@ -1,0 +1,555 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brookfield &amp; Pryce | Family Law</title>
+<meta name="description" content="Brookfield & Pryce is a small family law practice handling divorce, custody, support, property and agreements with care and precision.">
+<style>
+  :root {
+    color-scheme: light;
+    --paper: #F7F3EC;
+    --paper-2: #EFE8DB;
+    --card: #FBF9F4;
+    --ink: #1B2430;
+    --muted: #55606C;
+    --navy: #1B2B3A;
+    --navy-2: #142130;
+    --brass: #6F5222;
+    --brass-light: #D2B06A;
+    --line: #D6CBB6;
+    --field-border: #6B7480;
+    --error: #8E1F24;
+    --focus: #6F5222;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    --sans: "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  img, svg { max-width: 100%; }
+  a { color: var(--navy); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  a:hover { color: var(--brass); }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 400; color: var(--navy); line-height: 1.15; margin: 0; }
+  p { margin: 0 0 1em; }
+  p:last-child { margin-bottom: 0; }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 2px; }
+
+  .skip-link {
+    position: absolute; left: 16px; top: -100px; z-index: 100;
+    background: var(--navy); color: var(--paper); padding: 12px 18px; font-weight: 600;
+    text-decoration: none; border-radius: 2px;
+  }
+  .skip-link:focus { top: 12px; outline: 3px solid var(--brass-light); outline-offset: 2px; }
+
+  .wrap {
+    width: 100%;
+    max-width: 1140px;
+    margin-inline: auto;
+    padding-inline: max(20px, env(safe-area-inset-left, 0px)) max(20px, env(safe-area-inset-right, 0px));
+  }
+  section { scroll-margin-top: 16px; }
+  .section { padding-block: clamp(64px, 9vw, 112px); }
+  .section-alt { background: var(--paper-2); }
+
+  .eyebrow {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--brass);
+    margin-bottom: 18px;
+  }
+  .section-head { max-width: 680px; margin-bottom: clamp(40px, 6vw, 64px); }
+  .section-head h2 { font-size: clamp(2rem, 4vw, 2.75rem); margin-bottom: 16px; }
+  .section-head p { color: var(--muted); font-size: 1.1rem; }
+
+  /* Header */
+  .site-header { border-bottom: 1px solid var(--line); background: var(--paper); }
+  .header-inner {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 12px 32px; padding-block: 18px;
+  }
+  .brand { display: inline-flex; flex-direction: column; text-decoration: none; color: var(--navy); }
+  .brand:hover { color: var(--navy); }
+  .brand-name { font-family: var(--serif); font-size: 1.5rem; letter-spacing: 0.005em; line-height: 1.1; }
+  .brand-name .amp { color: var(--brass); font-style: italic; }
+  .brand-sub { font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); margin-top: 4px; }
+  .nav-list { display: flex; flex-wrap: wrap; list-style: none; margin: 0; padding: 0; gap: 4px 6px; }
+  .nav-list a {
+    display: inline-flex; align-items: center; min-height: 44px; padding: 8px 12px;
+    color: var(--navy); text-decoration: none; font-size: 0.95rem; border-radius: 2px;
+  }
+  .nav-list a:hover { color: var(--brass); text-decoration: underline; text-underline-offset: 4px; }
+  .nav-list .nav-cta {
+    background: var(--navy); color: var(--paper); font-weight: 600; padding-inline: 18px;
+  }
+  .nav-list .nav-cta:hover { background: var(--navy-2); color: var(--paper); text-decoration: none; }
+
+  /* Buttons */
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; min-height: 48px;
+    padding: 12px 26px; border: 1px solid var(--navy); border-radius: 2px;
+    background: var(--navy); color: var(--paper); font: inherit; font-weight: 600;
+    text-decoration: none; cursor: pointer; letter-spacing: 0.01em;
+  }
+  .btn:hover { background: var(--navy-2); border-color: var(--navy-2); color: var(--paper); }
+  .btn-ghost { background: transparent; color: var(--navy); }
+  .btn-ghost:hover { background: transparent; color: var(--brass); border-color: var(--brass); }
+
+  /* Hero */
+  .hero { padding-block: clamp(56px, 9vw, 120px) clamp(64px, 8vw, 104px); position: relative; }
+  .hero::before {
+    content: ""; position: absolute; left: 0; right: 0; top: 0; height: 6px; background: var(--navy);
+  }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr); gap: clamp(40px, 6vw, 88px); align-items: center; }
+  .hero h1 { font-size: clamp(2.5rem, 5.6vw, 4.25rem); line-height: 1.04; letter-spacing: -0.012em; }
+  .hero h1 em { font-style: italic; color: var(--brass); }
+  .lede { font-size: 1.2rem; color: var(--muted); max-width: 40em; margin-top: 28px; }
+
+  .hero-card {
+    background: var(--card); border: 1px solid var(--line); padding: clamp(28px, 4vw, 44px);
+    position: relative; box-shadow: 0 1px 0 var(--line), 0 24px 48px -28px rgba(27, 43, 58, 0.35);
+  }
+  .seal {
+    width: 124px; height: 124px; border-radius: 50%; border: 1px solid var(--brass);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    margin: 0 0 26px; outline: 1px solid var(--brass); outline-offset: 5px;
+  }
+  .seal span { font-family: var(--serif); font-size: 2rem; color: var(--navy); line-height: 1; }
+  .seal small { font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--brass); margin-top: 6px; font-weight: 600; }
+  .hero-card h2 { font-size: 1.5rem; margin-bottom: 18px; }
+  .check { list-style: none; margin: 0; padding: 0; }
+  .check li {
+    position: relative; padding: 14px 0 14px 30px; border-top: 1px solid var(--line); color: var(--ink);
+  }
+  .check li:last-child { border-bottom: 1px solid var(--line); }
+  .check li::before {
+    content: ""; position: absolute; left: 0; top: 22px; width: 12px; height: 2px; background: var(--brass);
+  }
+
+  /* Practice areas */
+  .practice-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 20px;
+    list-style: none; padding: 0; margin: 0;
+  }
+  .practice-card {
+    background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--navy);
+    padding: 32px 28px 30px; height: 100%;
+  }
+  .practice-num { font-family: var(--serif); font-style: italic; color: var(--brass); font-size: 1.05rem; display: block; margin-bottom: 14px; }
+  .practice-card h3 { font-size: 1.4rem; margin-bottom: 12px; }
+  .practice-card p { color: var(--muted); font-size: 1rem; }
+
+  /* Approach */
+  .approach { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: clamp(40px, 6vw, 88px); align-items: start; }
+  .steps { margin: 0; padding: 0 0 0 0; list-style: none; counter-reset: step; }
+  .steps li {
+    display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 0 16px;
+    padding-block: 28px; border-top: 1px solid var(--line);
+  }
+  .steps li:last-child { border-bottom: 1px solid var(--line); }
+  .step-num { font-family: var(--serif); font-size: 2.4rem; line-height: 1; color: var(--brass); }
+  .steps h3 { font-size: 1.45rem; margin-bottom: 8px; }
+  .steps p { color: var(--muted); }
+
+  /* Dark band */
+  .band { background: var(--navy); color: var(--paper); padding-block: clamp(64px, 9vw, 104px); }
+  .band :focus-visible { outline-color: var(--brass-light); }
+  .band .eyebrow { color: var(--brass-light); }
+  .band h2 { color: var(--paper); font-size: clamp(2rem, 4vw, 2.75rem); margin-bottom: 20px; }
+  .band p { color: #E6DFCF; font-size: 1.1rem; }
+  .band-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 80px); align-items: center; }
+  .band a { color: var(--brass-light); }
+  .band a:hover { color: var(--paper); }
+  .contact-dl { margin: 0; }
+  .contact-dl div { padding-block: 18px; border-top: 1px solid rgba(247, 243, 236, 0.22); }
+  .contact-dl div:last-child { border-bottom: 1px solid rgba(247, 243, 236, 0.22); }
+  .contact-dl dt { font-size: 0.78rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--brass-light); font-weight: 600; }
+  .contact-dl dd { margin: 4px 0 0; font-size: 1.25rem; font-family: var(--serif); }
+
+  /* Firm */
+  .firm-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 80px); }
+  .firm-grid h2 { font-size: clamp(2rem, 4vw, 2.75rem); }
+  .firm-grid .body p { color: var(--muted); font-size: 1.08rem; }
+  .firm-grid .body p:first-child { color: var(--ink); font-size: 1.22rem; font-family: var(--serif); line-height: 1.5; }
+
+  /* Contact form */
+  .contact-grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(40px, 6vw, 88px); align-items: start; }
+  .contact-note p { color: var(--muted); }
+  .contact-note h2 { font-size: clamp(2rem, 4vw, 2.75rem); margin-bottom: 18px; }
+  form.intake { background: var(--card); border: 1px solid var(--line); padding: clamp(24px, 4vw, 44px); }
+  .field { margin-bottom: 24px; }
+  .field label, .field .label-text { display: block; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+  .optional { font-weight: 400; color: var(--muted); }
+  .hint { display: block; font-size: 0.95rem; color: var(--muted); margin-bottom: 8px; }
+  input, select, textarea {
+    display: block; width: 100%; min-height: 48px; padding: 11px 14px;
+    font: inherit; font-size: 1rem; color: var(--ink); background: #FFFDF8;
+    border: 1.5px solid var(--field-border); border-radius: 2px;
+  }
+  textarea { min-height: 128px; resize: vertical; }
+  input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
+  input:hover, select:hover, textarea:hover { border-color: var(--navy); }
+  input[aria-invalid="true"], select[aria-invalid="true"], textarea[aria-invalid="true"] {
+    border-color: var(--error); border-width: 2px; background: #FFF8F6;
+  }
+  .field-error { color: var(--error); font-weight: 600; font-size: 0.97rem; margin-top: 8px; }
+  .error-summary {
+    border: 2px solid var(--error); background: #FFF8F6; padding: 18px 22px; margin-bottom: 28px;
+  }
+  .error-summary:focus { outline: 3px solid var(--error); outline-offset: 3px; }
+  .error-summary h3 { font-size: 1.2rem; color: var(--error); margin-bottom: 8px; }
+  .error-summary ul { margin: 0; padding-left: 20px; }
+  .error-summary a { color: var(--error); font-weight: 600; }
+  .form-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin-top: 8px; }
+  .form-status { font-weight: 600; color: var(--navy); margin: 0; }
+  .form-privacy { font-size: 0.92rem; color: var(--muted); margin-top: 20px; margin-bottom: 0; }
+
+  /* Footer */
+  .site-footer { background: var(--paper-2); border-top: 1px solid var(--line); padding-block: 48px 56px; }
+  .site-footer .footer-brand { font-family: var(--serif); font-size: 1.5rem; color: var(--navy); margin-bottom: 8px; }
+  .site-footer p { color: var(--muted); }
+  .site-footer .small { font-size: 0.9rem; margin-top: 20px; max-width: 760px; }
+  .site-footer a { color: var(--navy); }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .hero-grid, .approach, .band-grid, .firm-grid, .contact-grid { grid-template-columns: minmax(0, 1fr); }
+    .hero-card { max-width: 560px; }
+  }
+  @media (max-width: 560px) {
+    body { font-size: 1rem; }
+    .header-inner { padding-block: 14px; }
+    .nav-list a { padding-inline: 10px; }
+    .steps li { grid-template-columns: 48px minmax(0, 1fr); }
+    .step-num { font-size: 2rem; }
+    .seal { width: 104px; height: 104px; }
+    .seal span { font-size: 1.7rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; }
+  }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top">
+      <span class="brand-name">Brookfield <span class="amp">&amp;</span> Pryce</span>
+      <span class="brand-sub">Family Law</span>
+    </a>
+    <nav aria-label="Primary">
+      <ul class="nav-list">
+        <li><a href="#practice">Practice areas</a></li>
+        <li><a href="#approach">Our approach</a></li>
+        <li><a href="#firm">The firm</a></li>
+        <li><a href="#contact" class="nav-cta">Request a consultation</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Family law practice</span>
+        <h1 id="hero-title">Family matters, handled with <em>care</em> and <em>precision</em>.</h1>
+        <p class="lede">Divorce, custody, support and property questions are deeply personal. Brookfield &amp; Pryce is a small firm that gives each family a clear plan, candid advice and steady representation from the first call to the final order.</p>
+        <div class="actions">
+          <a class="btn" href="#contact">Request a consultation</a>
+          <a class="btn btn-ghost" href="#practice">View practice areas</a>
+        </div>
+      </div>
+
+      <aside class="hero-card" aria-labelledby="card-title">
+        <div class="seal" aria-hidden="true">
+          <span>B&amp;P</span>
+          <small>Family Law</small>
+        </div>
+        <h2 id="card-title">What to expect on your first call</h2>
+        <ul class="check">
+          <li>A confidential conversation with an attorney, not a call centre.</li>
+          <li>A plain-language summary of your options and a realistic timeline.</li>
+          <li>A written fee outline before we agree to act for you.</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <section id="practice" class="section section-alt" aria-labelledby="practice-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Practice areas</span>
+        <h2 id="practice-title">Seven kinds of family matter, one steady approach.</h2>
+        <p>We handle the legal side of family change so you can focus on the people and decisions that matter most.</p>
+      </div>
+
+      <ul class="practice-grid">
+        <li class="practice-card">
+          <span class="practice-num">i.</span>
+          <h3>Divorce and separation</h3>
+          <p>Uncontested and contested divorce, legal separation and the steps that take you from filing to final decree.</p>
+        </li>
+        <li class="practice-card">
+          <span class="practice-num">ii.</span>
+          <h3>Child custody and parenting time</h3>
+          <p>Parenting plans and schedules built around your children's routines, with a focus on stability.</p>
+        </li>
+        <li class="practice-card">
+          <span class="practice-num">iii.</span>
+          <h3>Child and spousal support</h3>
+          <p>Clear calculations, modification requests and enforcement when agreed payments are not being made.</p>
+        </li>
+        <li class="practice-card">
+          <span class="practice-num">iv.</span>
+          <h3>Property and debt division</h3>
+          <p>Fair division of homes, retirement accounts, businesses and shared debts, with full financial disclosure.</p>
+        </li>
+        <li class="practice-card">
+          <span class="practice-num">v.</span>
+          <h3>Prenuptial and postnuptial agreements</h3>
+          <p>Drafted in plain language and reviewed carefully, so both parties understand what they are agreeing to.</p>
+        </li>
+        <li class="practice-card">
+          <span class="practice-num">vi.</span>
+          <h3>Adoption</h3>
+          <p>Step-parent, relative and agency adoptions, guided from petition through to the final hearing.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="approach" class="section" aria-labelledby="approach-title">
+    <div class="wrap approach">
+      <div>
+        <span class="eyebrow">Our approach</span>
+        <h2 id="approach-title" style="font-size: clamp(2rem, 4vw, 2.75rem); margin-bottom: 16px;">Four steps, without surprises.</h2>
+        <p style="color: var(--muted);">Every matter follows the same unhurried path. You always know where you are and what comes next.</p>
+      </div>
+      <ol class="steps">
+        <li>
+          <span class="step-num" aria-hidden="true">1</span>
+          <div>
+            <h3>Listen</h3>
+            <p>We start by understanding your family, your goals and what is worrying you most.</p>
+          </div>
+        </li>
+        <li>
+          <span class="step-num" aria-hidden="true">2</span>
+          <div>
+            <h3>Clarify</h3>
+            <p>We review documents, finances and deadlines, and tell you honestly what the law allows.</p>
+          </div>
+        </li>
+        <li>
+          <span class="step-num" aria-hidden="true">3</span>
+          <div>
+            <h3>Plan</h3>
+            <p>We map realistic routes, from negotiated settlement to court, with costs and timing for each.</p>
+          </div>
+        </li>
+        <li>
+          <span class="step-num" aria-hidden="true">4</span>
+          <div>
+            <h3>Resolve</h3>
+            <p>We pursue the path you choose, keep you informed at every stage and carry it through to the order.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="band-title">
+    <div class="wrap band-grid">
+      <div>
+        <span class="eyebrow">Confidential</span>
+        <h2 id="band-title">Not sure you need a lawyer yet?</h2>
+        <p>Start with a conversation. We will tell you what we see, what the process could cost in time and money, and whether another option might suit you better.</p>
+      </div>
+      <dl class="contact-dl">
+        <div>
+          <dt>Telephone</dt>
+          <dd><a href="tel:+15550100148">(555) 010-0148</a></dd>
+        </div>
+        <div>
+          <dt>Email</dt>
+          <dd><a href="mailto:hello@brookfieldpryce.example">hello@brookfieldpryce.example</a></dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="firm" class="section" aria-labelledby="firm-title">
+    <div class="wrap firm-grid">
+      <div>
+        <span class="eyebrow">The firm</span>
+        <h2 id="firm-title">A small firm by design.</h2>
+      </div>
+      <div class="body">
+        <p>Brookfield &amp; Pryce is a family law practice deliberately kept small. We limit our caseload so that every client hears from the attorney who is actually handling their matter, not a rotating team.</p>
+        <p>Family cases are rarely only legal. We work alongside accountants, therapists and mediators when they will help, and we will tell you plainly when we think a court is the right place to settle a question.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="section section-alt" aria-labelledby="contact-title">
+    <div class="wrap contact-grid">
+      <div class="contact-note">
+        <span class="eyebrow">Get in touch</span>
+        <h2 id="contact-title">Request a consultation.</h2>
+        <p>Tell us a little about your situation and we will arrange a confidential first conversation. Please do not include sensitive details in this form; we will go through those together on the phone.</p>
+        <p>Office hours are Monday to Friday, 9&nbsp;am to 5&nbsp;pm.</p>
+      </div>
+
+      <div>
+        <div id="error-summary" class="error-summary" tabindex="-1" hidden>
+          <h3>Please fix the following before sending:</h3>
+          <ul id="error-list"></ul>
+        </div>
+
+        <form class="intake" id="intake" novalidate>
+          <div class="field">
+            <label for="name">Full name <span class="optional">(required)</span></label>
+            <input id="name" name="name" type="text" autocomplete="name" aria-required="true" aria-describedby="name-error">
+            <p class="field-error" id="name-error" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="email">Email address <span class="optional">(required)</span></label>
+            <input id="email" name="email" type="email" autocomplete="email" aria-required="true" aria-describedby="email-hint email-error">
+            <span class="hint" id="email-hint">For example, name@example.com</span>
+            <p class="field-error" id="email-error" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="phone">Telephone <span class="optional">(optional)</span></label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel" aria-describedby="phone-hint">
+            <span class="hint" id="phone-hint">Include the area code, if you would like a call back.</span>
+          </div>
+
+          <div class="field">
+            <label for="matter">Type of matter <span class="optional">(required)</span></label>
+            <select id="matter" name="matter" aria-required="true" aria-describedby="matter-error">
+              <option value="">Choose the closest match</option>
+              <option value="divorce">Divorce or separation</option>
+              <option value="custody">Child custody or parenting time</option>
+              <option value="support">Child or spousal support</option>
+              <option value="property">Property or debt division</option>
+              <option value="agreement">Prenuptial or postnuptial agreement</option>
+              <option value="adoption">Adoption</option>
+              <option value="unsure">Not sure yet</option>
+            </select>
+            <p class="field-error" id="matter-error" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="message">What would you like to discuss? <span class="optional">(optional)</span></label>
+            <span class="hint" id="message-hint">Please keep this brief and avoid sensitive details.</span>
+            <textarea id="message" name="message" rows="5" aria-describedby="message-hint"></textarea>
+          </div>
+
+          <div class="form-foot">
+            <button class="btn" type="submit">Send request</button>
+            <p class="form-status" id="form-status" role="status"></p>
+          </div>
+          <p class="form-privacy">Sending this form does not create an attorney-client relationship. We will only use your details to respond to your request.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="footer-brand">Brookfield &amp; Pryce</p>
+    <p>Suite 200, 100 Example Street, Your City. Monday to Friday, 9&nbsp;am to 5&nbsp;pm.</p>
+    <p class="small">This website provides general information only and is not legal advice. Reading it does not create an attorney-client relationship. &copy; 2026 Brookfield &amp; Pryce. <a href="#top">Back to top</a></p>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var form = document.getElementById('intake');
+    var summary = document.getElementById('error-summary');
+    var summaryList = document.getElementById('error-list');
+    var status = document.getElementById('form-status');
+
+    var rules = [
+      { id: 'name', message: 'Enter your full name.',
+        valid: function (v) { return v.trim().length > 1; } },
+      { id: 'email', message: 'Enter an email address in the form name@example.com.',
+        valid: function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()); } },
+      { id: 'matter', message: 'Choose the type of matter closest to your situation.',
+        valid: function (v) { return v !== ''; } }
+    ];
+
+    function setError(rule, message) {
+      var field = document.getElementById(rule.id);
+      var errorEl = document.getElementById(rule.id + '-error');
+      if (message) {
+        errorEl.textContent = 'Error: ' + message;
+        errorEl.hidden = false;
+        field.setAttribute('aria-invalid', 'true');
+      } else {
+        errorEl.textContent = '';
+        errorEl.hidden = true;
+        field.removeAttribute('aria-invalid');
+      }
+    }
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      var failures = [];
+
+      rules.forEach(function (rule) {
+        var value = document.getElementById(rule.id).value;
+        if (rule.valid(value)) {
+          setError(rule, '');
+        } else {
+          setError(rule, rule.message);
+          failures.push(rule);
+        }
+      });
+
+      summaryList.textContent = '';
+      if (failures.length) {
+        status.textContent = '';
+        failures.forEach(function (rule) {
+          var li = document.createElement('li');
+          var link = document.createElement('a');
+          link.href = '#' + rule.id;
+          link.textContent = rule.message;
+          li.appendChild(link);
+          summaryList.appendChild(li);
+        });
+        summary.hidden = false;
+        summary.focus();
+        return;
+      }
+
+      summary.hidden = true;
+      status.textContent = 'Thank you. This form is not connected to a mailbox yet, so nothing was sent. Please call (555) 010-0148 to speak with us directly.';
+      form.reset();
+    });
+  })();
+</script>
+</body>
+</html>

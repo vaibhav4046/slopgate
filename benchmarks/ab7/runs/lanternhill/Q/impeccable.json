@@ -1,0 +1,84 @@
+[
+  {
+    "antipattern": "hard-offset-shadow",
+    "name": "Hard offset shadow",
+    "description": "A visible, unblurred shadow displaced by at least 4px can belong to an intentional neobrutalist direction. Check whether it fits the intended design; this is a review prompt, not evidence of AI authorship or a request to remove it automatically. Waive intentional uses with data-impeccable-ignore=\"hard-offset-shadow\".",
+    "severity": "advisory",
+    "category": "quality",
+    "file": "D:\\project\\slopgate-v2\\benchmarks\\ab7\\runs\\lanternhill\\Q\\index.html",
+    "line": 109,
+    "snippet": "box-shadow: 5px 5px 0 #ffecf6: hard offset with no blur; check whether this belongs to the intended visual direction",
+    "advisory": true
+  },
+  {
+    "antipattern": "hard-offset-shadow",
+    "name": "Hard offset shadow",
+    "description": "A visible, unblurred shadow displaced by at least 4px can belong to an intentional neobrutalist direction. Check whether it fits the intended design; this is a review prompt, not evidence of AI authorship or a request to remove it automatically. Waive intentional uses with data-impeccable-ignore=\"hard-offset-shadow\".",
+    "severity": "advisory",
+    "category": "quality",
+    "file": "D:\\project\\slopgate-v2\\benchmarks\\ab7\\runs\\lanternhill\\Q\\index.html",
+    "line": 176,
+    "snippet": "box-shadow: 5px 5px 0 #ffecf6: hard offset with no blur; check whether this belongs to the intended visual direction",
+    "advisory": true
+  },
+  {
+    "antipattern": "cramped-padding",
+    "name": "Cramped padding",
+    "description": "Text is too close to the edge of its container. Two shapes: (1) an element with its own text where the space between the rendered text and the border box is too small for the font size, and (2) a wrapper whose children's text lands flush against a visible boundary (border, outline, or non-transparent background) with nothing to inset it. Add at least 8px (ideally 12–16px) of space inside bordered, outlined, or colored containers.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "D:\\project\\slopgate-v2\\benchmarks\\ab7\\runs\\lanternhill\\Q\\index.html",
+    "line": 116,
+    "snippet": "<section>: children flush against bg on top/bottom (no inset)"
+  },
+  {
+    "antipattern": "cramped-padding",
+    "name": "Cramped padding",
+    "description": "Text is too close to the edge of its container. Two shapes: (1) an element with its own text where the space between the rendered text and the border box is too small for the font size, and (2) a wrapper whose children's text lands flush against a visible boundary (border, outline, or non-transparent background) with nothing to inset it. Add at least 8px (ideally 12–16px) of space inside bordered, outlined, or colored containers.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "D:\\project\\slopgate-v2\\benchmarks\\ab7\\runs\\lanternhill\\Q\\index.html",
+    "line": 128,
+    "snippet": "<li>: children flush against border-top on top (no inset)"
+  },
+  {
+    "antipattern": "cramped-padding",
+    "name": "Cramped padding",
+    "description": "Text is too close to the edge of its container. Two shapes: (1) an element with its own text where the space between the rendered text and the border box is too small for the font size, and (2) a wrapper whose children's text lands flush against a visible boundary (border, outline, or non-transparent background) with nothing to inset it. Add at least 8px (ideally 12–16px) of space inside bordered, outlined, or colored containers.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "D:\\project\\slopgate-v2\\benchmarks\\ab7\\runs\\lanternhill\\Q\\index.html",
+    "line": 132,
+    "snippet": "<li>: children flush against border-top on top (no inset)"
+  },
+  {
+    "antipattern": "cramped-padding",
+    "name": "Cramped padding",
+    "description": "Text is too close to the edge of its container. Two shapes: (1) an element with its own text where the space between the rendered text and the border box is too small for the font size, and (2) a wrapper whose children's text lands flush against a visible boundary (border, outline, or non-transparent background) with nothing to inset it. Add at least 8px (ideally 12–16px) of space inside bordered, outlined, or colored containers.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "D:\\project\\slopgate-v2\\benchmarks\\ab7\\runs\\lanternhill\\Q\\index.html",
+    "line": 136,
+    "snippet": "<li>: children flush against border-top on top (no inset)"
+  },
+  {
+    "antipattern": "cramped-padding",
+    "name": "Cramped padding",
+    "description": "Text is too close to the edge of its container. Two shapes: (1) an element with its own text where the space between the rendered text and the border box is too small for the font size, and (2) a wrapper whose children's text lands flush against a visible boundary (border, outline, or non-transparent background) with nothing to inset it. Add at least 8px (ideally 12–16px) of space inside bordered, outlined, or colored containers.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "D:\\project\\slopgate-v2\\benchmarks\\ab7\\runs\\lanternhill\\Q\\index.html",
+    "line": 144,
+    "snippet": "<section>: children flush against bg on top/bottom (no inset)"
+  },
+  {
+    "antipattern": "cramped-padding",
+    "name": "Cramped padding",
+    "description": "Text is too close to the edge of its container. Two shapes: (1) an element with its own text where the space between the rendered text and the border box is too small for the font size, and (2) a wrapper whose children's text lands flush against a visible boundary (border, outline, or non-transparent background) with nothing to inset it. Add at least 8px (ideally 12–16px) of space inside bordered, outlined, or colored containers.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "D:\\project\\slopgate-v2\\benchmarks\\ab7\\runs\\lanternhill\\Q\\index.html",
+    "line": 181,
+    "snippet": "<section>: children flush against bg on top/bottom (no inset)"
+  }
+]

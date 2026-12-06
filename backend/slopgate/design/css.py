@@ -155,7 +155,7 @@ h2{font-size:var(--step-2);line-height:1.15}
 .art .dr{stroke-dasharray:1;animation:draw 700ms var(--m-ease) both;animation-delay:calc(var(--k,0) * 40ms)}
 .art .drift{transform-box:fill-box;transform-origin:center;animation:drift 30s ease-in-out infinite alternate}
 @supports (animation-timeline:view()){
-.sec .wrap>*,.closing .wrap>*{animation:m-in linear forwards;animation-timeline:view();animation-range:entry 0% entry 40%}
+.sec .wrap>*,.closing .wrap>*{animation:m-scroll linear forwards;animation-timeline:view();animation-range:entry 0% entry 40%}@keyframes m-scroll{from{transform:translate3d(0,1.2rem,0)}}
 .flow>li:not(:last-child)::after{animation:grow-y linear forwards;animation-timeline:view();animation-range:entry 10% cover 40%}
 }
 @supports (animation-timeline:view()){@media(min-width:48rem){.flow:not(.flow--v)>li:not(:last-child)::after{animation-name:grow-x}}}

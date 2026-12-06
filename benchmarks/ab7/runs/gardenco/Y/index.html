@@ -1,0 +1,654 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Allotment Co. is a member-run community garden co-op. Rent a plot, share tools and harvests, and grow with your neighbours.">
+<title>Allotment Co. | Community Garden Co-op</title>
+<style>
+  :root {
+    --paper: #F3EEE3;
+    --paper-2: #E9E2D2;
+    --sage-tint: #DDE5D3;
+    --ink: #1C2B22;
+    --muted: #4A5750;
+    --forest: #2D4A3A;
+    --forest-deep: #1E3328;
+    --rust: #94391A;
+    --line: #6E7A70;
+    --sage: #B7CFA0;
+    --on-dark: #F3EEE3;
+    --on-dark-muted: #B9C4BB;
+    --focus: #1C2B22;
+    --focus-on-dark: #F3EEE3;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color-scheme: light;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; animation: none !important; } }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 1rem;
+    line-height: 1.6;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    overflow-x: hidden;
+  }
+  img, svg { max-width: 100%; }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.15; margin: 0 0 0.5em; color: inherit; }
+  h1 { font-size: clamp(2.3rem, 6vw, 4.4rem); letter-spacing: -0.02em; }
+  h2 { font-size: clamp(1.8rem, 4vw, 2.7rem); letter-spacing: -0.01em; }
+  h3 { font-size: 1.35rem; }
+  p { margin: 0 0 1em; max-width: 66ch; }
+  a { color: var(--forest); text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+  a:hover { text-decoration-thickness: 2px; }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 2px; }
+  .skip-link {
+    position: absolute; left: 16px; top: -100px; z-index: 100;
+    background: var(--ink); color: var(--on-dark); padding: 12px 18px; border-radius: 6px; font-weight: 600; text-decoration: none;
+  }
+  .skip-link:focus { top: 12px; }
+  .wrap { max-width: 1180px; margin: 0 auto; }
+  .eyebrow {
+    font-family: var(--sans); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--rust); margin: 0 0 1rem;
+  }
+  section { padding-block: clamp(56px, 9vw, 110px); }
+  .section-head { display: grid; gap: 12px; margin-bottom: clamp(28px, 5vw, 48px); }
+
+  /* Header */
+  .site-header { padding-block: 20px; border-bottom: 1px solid rgba(28, 43, 34, 0.18); }
+  .site-header .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; }
+  .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-family: var(--serif); font-size: 1.35rem; font-weight: 600; }
+  .brand svg { width: 28px; height: 28px; flex: none; }
+  .site-nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 22px; }
+  .site-nav a { color: var(--ink); text-decoration: none; font-size: 0.95rem; font-weight: 500; display: inline-flex; align-items: center; min-height: 44px; padding-inline: 2px; }
+  .site-nav a:hover { text-decoration: underline; text-underline-offset: 0.25em; }
+  .site-nav a[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.25em; }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 48px; padding: 12px 24px; border-radius: 999px; border: 2px solid var(--forest);
+    font: inherit; font-weight: 650; text-decoration: none; cursor: pointer; background: var(--forest); color: var(--paper);
+    transition: background-color 160ms ease, color 160ms ease;
+  }
+  .btn:hover { background: var(--forest-deep); border-color: var(--forest-deep); }
+  .btn-ghost { background: transparent; color: var(--ink); border-color: var(--ink); }
+  .btn-ghost:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .btn-light { background: var(--paper); color: var(--forest-deep); border-color: var(--paper); }
+  .btn-light:hover { background: transparent; color: var(--paper); border-color: var(--paper); }
+  .dark :focus-visible { outline-color: var(--focus-on-dark); }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+
+  /* Hero */
+  .hero { padding-block: clamp(48px, 8vw, 96px) clamp(40px, 6vw, 72px); }
+  .hero-grid { display: grid; gap: 48px; align-items: center; }
+  .hero-lede { font-size: clamp(1.1rem, 2vw, 1.3rem); color: var(--muted); max-width: 40ch; margin-top: 20px; }
+  .plot-art { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; aspect-ratio: 1 / 1; max-width: 480px; width: 100%; justify-self: center; }
+  .plot-art span { border-radius: 10px; background: var(--sage-tint); position: relative; overflow: hidden; }
+  .plot-art span::after { content: ""; position: absolute; inset: 14% 14%; border-radius: 50%; background: var(--forest); opacity: 0.85; }
+  .plot-art span.s1::after { background: var(--rust); }
+  .plot-art span.s2 { background: var(--paper-2); }
+  .plot-art span.s2::after { background: var(--sage); clip-path: polygon(50% 0, 100% 100%, 0 100%); border-radius: 0; inset: 22% 18%; }
+  .plot-art span.s3 { background: var(--forest-deep); }
+  .plot-art span.s3::after { background: var(--sage); inset: 30% 30%; }
+  .plot-art span.s4::after { background: var(--sage-tint); inset: 0; border-radius: 0; clip-path: polygon(0 60%, 100% 20%, 100% 100%, 0 100%); }
+  .plot-art span.s5::after { background: var(--paper); inset: 10% 40% 10% 10%; border-radius: 999px; }
+
+  /* Stats */
+  .stats { background: var(--ink); color: var(--on-dark); }
+  .stats dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 28px; margin: 0; }
+  .stats div { border-top: 1px solid rgba(243, 238, 227, 0.28); padding-top: 18px; }
+  .stats dt { font-size: 0.9rem; color: var(--on-dark-muted); order: 2; margin-top: 6px; }
+  .stats dd { margin: 0; font-family: var(--serif); font-size: clamp(2.2rem, 4.5vw, 3.2rem); line-height: 1; order: 1; }
+  .stats div { display: flex; flex-direction: column; }
+
+  /* Principles */
+  .principles ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; counter-reset: p; }
+  .principles li { display: grid; grid-template-columns: 64px 1fr; gap: 16px; padding-block: 28px; border-top: 1px solid rgba(28, 43, 34, 0.18); }
+  .principles li:last-child { border-bottom: 1px solid rgba(28, 43, 34, 0.18); }
+  .num { font-family: var(--serif); font-size: 2rem; color: var(--rust); line-height: 1; }
+  .principles h3 { margin-bottom: 8px; }
+  .principles p { color: var(--muted); margin: 0; }
+  .split { display: grid; gap: 40px; }
+  @media (min-width: 880px) { .split { grid-template-columns: 0.9fr 1.1fr; gap: 80px; align-items: start; } .principles { position: sticky; top: 24px; } }
+
+  /* Plots table */
+  .sage { background: var(--sage-tint); }
+  .table-wrap { overflow-x: auto; border-radius: 14px; background: var(--paper); box-shadow: 0 1px 0 rgba(28,43,34,0.12), 0 18px 40px -28px rgba(28,43,34,0.5); }
+  table { width: 100%; border-collapse: collapse; min-width: 560px; }
+  caption { text-align: left; padding: 20px 24px 8px; font-family: var(--serif); font-size: 1.25rem; font-weight: 600; caption-side: top; }
+  th, td { text-align: left; padding: 16px 24px; border-bottom: 1px solid rgba(28, 43, 34, 0.14); vertical-align: top; }
+  th { font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+  tbody tr:last-child td { border-bottom: 0; }
+  .status { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 0.95rem; }
+  .status::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--forest); flex: none; }
+  .status.waiting { color: var(--rust); }
+  .status.waiting::before { background: var(--rust); }
+  .status.open::before { background: var(--forest); }
+  .table-note { margin-top: 18px; color: var(--muted); font-size: 0.95rem; }
+
+  /* Calendar */
+  .calendar ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+  .calendar li { display: grid; grid-template-columns: 110px 1fr; gap: 20px; align-items: baseline; padding: 20px 24px; background: var(--paper); border-radius: 12px; }
+  .calendar time { font-family: var(--serif); font-size: 1.2rem; color: var(--forest); font-weight: 600; }
+  .calendar h3 { font-size: 1.1rem; margin: 0 0 4px; font-family: var(--sans); font-weight: 650; }
+  .calendar p { margin: 0; color: var(--muted); font-size: 0.97rem; }
+  @media (max-width: 520px) { .calendar li { grid-template-columns: 1fr; gap: 6px; } }
+
+  /* Membership */
+  .tiers { display: grid; gap: 20px; }
+  @media (min-width: 760px) { .tiers { grid-template-columns: repeat(3, 1fr); } }
+  .tier { background: var(--paper); border-radius: 16px; padding: 32px 28px; display: flex; flex-direction: column; border: 1px solid rgba(28, 43, 34, 0.14); }
+  .tier.featured { background: var(--forest-deep); color: var(--on-dark); border-color: var(--forest-deep); }
+  .tier .price { font-family: var(--serif); font-size: 2.6rem; line-height: 1; margin: 12px 0 4px; }
+  .tier .price small { font-family: var(--sans); font-size: 0.95rem; font-weight: 500; }
+  .tier .tag { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--rust); margin: 0; }
+  .tier.featured .tag { color: var(--sage); }
+  .tier .for { color: var(--muted); margin-bottom: 20px; }
+  .tier.featured .for { color: var(--on-dark-muted); }
+  .tier ul { margin: 0 0 28px; padding: 0 0 0 1.2em; }
+  .tier li { margin-bottom: 8px; }
+  .tier .btn { margin-top: auto; width: 100%; }
+  .tier.featured .btn { background: var(--paper); color: var(--forest-deep); border-color: var(--paper); }
+  .tier.featured .btn:hover { background: transparent; color: var(--paper); }
+
+  /* Visit */
+  .visit-grid { display: grid; gap: 20px; }
+  @media (min-width: 760px) { .visit-grid { grid-template-columns: 1fr 1fr; } }
+  .card { background: var(--paper); border-radius: 16px; padding: 28px; }
+  .card h3 { font-size: 1.25rem; }
+  .card dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 8px 20px; }
+  .card dt { font-weight: 700; color: var(--muted); }
+  .card dd { margin: 0; }
+
+  /* Join form */
+  .dark { background: var(--forest-deep); color: var(--on-dark); }
+  .join-aside .eyebrow { color: var(--sage); }
+  .join-aside > p { color: var(--on-dark-muted); }
+  .contact-block p { color: var(--on-dark-muted); }
+  .contact-block p a { color: var(--sage); }
+  .join-grid { display: grid; gap: 48px; }
+  @media (min-width: 900px) { .join-grid { grid-template-columns: 1fr 1.1fr; gap: 80px; align-items: start; } }
+  form.join { display: grid; gap: 22px; background: var(--paper); color: var(--ink); padding: clamp(24px, 4vw, 40px); border-radius: 18px; }
+  form.join fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+  form.join legend { font-weight: 700; padding: 0; margin-bottom: 10px; font-size: 1rem; }
+  .field { display: grid; gap: 6px; }
+  .field label, .field .label { font-weight: 650; }
+  .hint { font-size: 0.9rem; color: var(--muted); margin: 0; }
+  .req { font-weight: 500; color: var(--muted); font-size: 0.9rem; }
+  input[type="text"], input[type="email"], input[type="tel"], select, textarea {
+    width: 100%; min-height: 48px; padding: 12px 14px; font: inherit; color: var(--ink); background: #FBF8F1;
+    border: 2px solid var(--line); border-radius: 10px;
+  }
+  textarea { min-height: 120px; resize: vertical; }
+  input:focus, select:focus, textarea:focus { outline: 3px solid var(--focus); outline-offset: 2px; border-color: var(--ink); }
+  .choices { display: grid; gap: 10px; }
+  @media (min-width: 520px) { .choices { grid-template-columns: repeat(3, 1fr); } }
+  .choice { position: relative; }
+  .choice input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+  .choice label {
+    display: block; min-height: 48px; padding: 12px 14px; border: 2px solid var(--line); border-radius: 10px; cursor: pointer; background: #FBF8F1;
+  }
+  .choice strong { display: block; font-weight: 650; }
+  .choice span { display: block; font-size: 0.88rem; color: var(--muted); }
+  .choice input:checked + label { border-color: var(--forest); background: var(--sage-tint); box-shadow: inset 0 0 0 1px var(--forest); }
+  .choice input:focus-visible + label { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .check { display: flex; gap: 12px; align-items: flex-start; }
+  .check input { width: 22px; height: 22px; margin: 2px 0 0; flex: none; accent-color: var(--forest); }
+  .check label { font-size: 0.97rem; }
+  .error { color: var(--rust); font-weight: 600; font-size: 0.92rem; margin: 0; min-height: 0; }
+  .error:empty { display: none; }
+  .form-status { font-weight: 600; color: var(--forest); margin: 0; }
+  .form-status:empty { display: none; }
+  .join-aside h2 { color: var(--on-dark); }
+  .join-aside ul { padding-left: 1.2em; color: var(--on-dark-muted); }
+  .join-aside li { margin-bottom: 10px; }
+  .contact-block { margin-top: 32px; padding-top: 24px; border-top: 1px solid rgba(243,238,227,0.25); }
+  .contact-block p { margin-bottom: 6px; }
+  .dark a { color: var(--sage); }
+  .dark a:focus-visible { outline-color: var(--focus-on-dark); }
+
+  /* Footer */
+  .site-footer { padding-block: 48px 40px; border-top: 1px solid rgba(28,43,34,0.18); }
+  .foot-grid { display: grid; gap: 28px; }
+  @media (min-width: 760px) { .foot-grid { grid-template-columns: 2fr 1fr 1fr; } }
+  .site-footer p { color: var(--muted); font-size: 0.95rem; margin-bottom: 8px; }
+  .site-footer h2 { font-family: var(--sans); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink); margin-bottom: 12px; }
+  .site-footer ul { list-style: none; margin: 0; padding: 0; }
+  .site-footer li { margin-bottom: 6px; }
+  .site-footer a { color: var(--ink); }
+  .fine { margin-top: 32px; font-size: 0.85rem; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Allotment Co., back to top">
+      <svg viewBox="0 0 28 28" aria-hidden="true" focusable="false">
+        <circle cx="14" cy="14" r="13" fill="#2D4A3A"/>
+        <path d="M14 22V12" stroke="#F3EEE3" stroke-width="2" stroke-linecap="round"/>
+        <path d="M14 13c-4 0-6-2.5-6-6 4 0 6 2.5 6 6zM14 15c4 0 6-2.5 6-6-4 0-6 2.5-6 6z" fill="#B7CFA0"/>
+      </svg>
+      <span>Allotment Co.</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="#plots">Plots</a></li>
+        <li><a href="#calendar">Season</a></li>
+        <li><a href="#membership">Membership</a></li>
+        <li><a href="#visit">Visit</a></li>
+        <li><a href="#join">Join</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+  <!-- Hero -->
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Member-run community garden co-op</p>
+        <h1 id="hero-title">Grow something with the people next door.</h1>
+        <p class="hero-lede">Allotment Co. shares 48 garden plots, one tool shed and one compost system between 212 members. We grow food, trade seedlings and keep a patch of city soil alive together.</p>
+        <div class="btn-row">
+          <a class="btn" href="#join">Reserve a plot</a>
+          <a class="btn btn-ghost" href="#visit">Visit on a Saturday</a>
+        </div>
+      </div>
+      <div class="plot-art" aria-hidden="true">
+        <span class="s1"></span><span></span><span class="s2"></span><span class="s3"></span>
+        <span class="s4"></span><span class="s5"></span><span></span><span class="s1"></span>
+        <span class="s2"></span><span></span><span class="s3"></span><span class="s4"></span>
+        <span class="s5"></span><span class="s3"></span><span></span><span class="s2"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <section class="stats" aria-label="Co-op at a glance">
+    <div class="wrap">
+      <dl>
+        <div><dt>Garden plots, each 25 m²</dt><dd>48</dd></div>
+        <div><dt>Member households</dt><dd>212</dd></div>
+        <div><dt>Acres of shared land</dt><dd>1.4</dd></div>
+        <div><dt>Kilograms of produce donated in 2026</dt><dd>3,900</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- About / principles -->
+  <section aria-labelledby="principles-title">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">How we work</p>
+        <h2 id="principles-title">A co-op, not a landlord.</h2>
+        <p>Every member has a vote at the spring meeting, a share in the shed and a say in how the water is used. Plots are rented, but the garden is owned by everyone who works it.</p>
+      </div>
+      <div class="principles">
+        <ol>
+          <li>
+            <span class="num" aria-hidden="true">01</span>
+            <div>
+              <h3>Work days, shared</h3>
+              <p>Four volunteer sessions a season keep paths, hedges and the shed in shape. Missed one? Swap it for a compost shift.</p>
+            </div>
+          </li>
+          <li>
+            <span class="num" aria-hidden="true">02</span>
+            <div>
+              <h3>Organic by default</h3>
+              <p>No synthetic pesticides on shared beds. Our compost is made on site from kitchen scraps and autumn leaves.</p>
+            </div>
+          </li>
+          <li>
+            <span class="num" aria-hidden="true">03</span>
+            <div>
+              <h3>Open to the street</h3>
+              <p>Half of every harvest from the community beds goes to the food pantry down the road, and the gate is open on Saturdays.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- Plots -->
+  <section class="sage" id="plots" aria-labelledby="plots-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Availability</p>
+        <h2 id="plots-title">Plots for the 2027 season</h2>
+        <p>Plots are 25 square metres. Sunny plots fill first, so put your name down early if you want a south-facing bed.</p>
+      </div>
+      <div class="table-wrap" role="region" tabindex="0" aria-label="Plot availability table, scrollable">
+        <table>
+          <caption>Plot availability, updated weekly</caption>
+          <thead>
+            <tr>
+              <th scope="col">Plot</th>
+              <th scope="col">Aspect</th>
+              <th scope="col">Water access</th>
+              <th scope="col">Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">A4</th>
+              <td>Full south sun</td>
+              <td>Tap within 10 m</td>
+              <td><span class="status open">Open now</span></td>
+            </tr>
+            <tr>
+              <th scope="row">C1</th>
+              <td>Morning sun, east edge</td>
+              <td>Rain butt on plot</td>
+              <td><span class="status open">Open now</span></td>
+            </tr>
+            <tr>
+              <th scope="row">D7</th>
+              <td>Partial shade, north wall</td>
+              <td>Tap within 10 m</td>
+              <td><span class="status waiting">Waiting list, about 4 weeks</span></td>
+            </tr>
+            <tr>
+              <th scope="row">F2</th>
+              <td>Full south sun</td>
+              <td>Tap within 10 m</td>
+              <td><span class="status waiting">Waiting list, about 9 weeks</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Not sure which plot suits you? Come to a Saturday open day and walk the rows with a member.</p>
+    </div>
+  </section>
+
+  <!-- Season calendar -->
+  <section id="calendar" aria-labelledby="calendar-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">The season</p>
+        <h2 id="calendar-title">What happens, and when</h2>
+      </div>
+      <div class="calendar">
+        <ol>
+          <li>
+            <time datetime="2027-03-13">Sat 13 Mar</time>
+            <div>
+              <h3>Spring general meeting</h3>
+              <p>Vote on the budget and the water plan. Coffee and seed swap from 10:00 in the shed.</p>
+            </div>
+          </li>
+          <li>
+            <time datetime="2027-04-03">Sat 3 Apr</time>
+            <div>
+              <h3>First work day</h3>
+              <p>Clear the paths, service the water butts and turn the community beds.</p>
+            </div>
+          </li>
+          <li>
+            <time datetime="2027-05-22">Sat 22 May</time>
+            <div>
+              <h3>Plant swap and open gate</h3>
+              <p>Bring surplus seedlings to trade. Open to the public from 09:00 to 13:00.</p>
+            </div>
+          </li>
+          <li>
+            <time datetime="2027-09-18">Sat 18 Sep</time>
+            <div>
+              <h3>Harvest share</h3>
+              <p>Members bring surplus produce to the pantry drop-off. Preserving workshop at noon.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- Membership -->
+  <section class="sage" id="membership" aria-labelledby="membership-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Membership</p>
+        <h2 id="membership-title">Three ways in</h2>
+        <p>Every tier includes shed access, the seed library and a vote at the spring meeting. Fees are per season and can be paid in two instalments.</p>
+      </div>
+      <div class="tiers">
+        <article class="tier">
+          <p class="tag">Community</p>
+          <h3>Shared bed</h3>
+          <p class="price">£40 <small>/ season</small></p>
+          <p class="for">For a few herbs, a bit of weekend digging, or a first try at growing.</p>
+          <ul>
+            <li>Access to the community beds</li>
+            <li>Seed library and tool loan</li>
+            <li>Two volunteer sessions</li>
+          </ul>
+          <a class="btn btn-ghost" href="#join">Choose Shared bed</a>
+        </article>
+        <article class="tier featured" aria-label="Most popular: Full plot">
+          <p class="tag">Most popular</p>
+          <h3>Full plot</h3>
+          <p class="price">£95 <small>/ season</small></p>
+          <p class="for">A 25 m² plot of your own, with water and shed access included.</p>
+          <ul>
+            <li>Your own 25 m² plot</li>
+            <li>Rain butt and tap access</li>
+            <li>Four volunteer sessions</li>
+          </ul>
+          <a class="btn btn-light" href="#join">Choose Full plot</a>
+        </article>
+        <article class="tier">
+          <p class="tag">Supporter</p>
+          <h3>Friend of the gate</h3>
+          <p class="price">£20 <small>/ season</small></p>
+          <p class="for">No plot, but full voice in the co-op and a place at every work day.</p>
+          <ul>
+            <li>Voting rights at general meetings</li>
+            <li>Newsletter and harvest share</li>
+            <li>Invitation to all open days</li>
+          </ul>
+          <a class="btn btn-ghost" href="#join">Choose Friend</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Visit -->
+  <section id="visit" aria-labelledby="visit-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Come and see</p>
+        <h2 id="visit-title">Visit the gardens</h2>
+        <p>The gate is open to visitors every Saturday from 09:00 to 13:00. Wear sturdy shoes; the paths are gravel and can be muddy after rain.</p>
+      </div>
+      <div class="visit-grid">
+        <div class="card">
+          <h3>Find us</h3>
+          <dl>
+            <dt>Address</dt>
+            <dd>Rookery Lane Allotments, gate 2<br>Millbrook, M14 6QT</dd>
+            <dt>By bus</dt>
+            <dd>Routes 42 and 88, stop “Rookery Lane”, five minutes’ walk</dd>
+            <dt>Cycle</dt>
+            <dd>Racks at the gate; bikes are welcome on the paths</dd>
+          </dl>
+        </div>
+        <div class="card">
+          <h3>Open days</h3>
+          <dl>
+            <dt>Saturdays</dt>
+            <dd>09:00 to 13:00, year round</dd>
+            <dt>Tea and tools</dt>
+            <dd>Shed hatch, 10:00 to 12:00</dd>
+            <dt>Accessibility</dt>
+            <dd>Step-free route from the gate to the shed. Raised beds on the south path.</dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Join -->
+  <section class="dark" id="join" aria-labelledby="join-title">
+    <div class="wrap join-grid">
+      <div class="join-aside">
+        <p class="eyebrow">Join the co-op</p>
+        <h2 id="join-title">Reserve your place</h2>
+        <p>Tell us a little about yourself and the kind of growing you have in mind. A membership officer replies within five working days.</p>
+        <ul>
+          <li>Waiting-list places are offered in the order they arrive.</li>
+          <li>You can change your membership tier at any time before 1 March.</li>
+          <li>Concessions are available on request, no questions asked.</li>
+        </ul>
+        <div class="contact-block">
+          <p>Prefer to talk? Ring the membership desk on Saturdays.</p>
+          <p><a href="tel:+441612345678">0161 234 5678</a></p>
+        </div>
+      </div>
+
+      <form class="join" id="join-form" novalidate>
+        <div class="field">
+          <label for="name">Full name <span class="req">(required)</span></label>
+          <input type="text" id="name" name="name" autocomplete="name" required aria-describedby="name-error">
+          <p class="error" id="name-error" role="alert"></p>
+        </div>
+
+        <div class="field">
+          <label for="email">Email address <span class="req">(required)</span></label>
+          <input type="email" id="email" name="email" autocomplete="email" required aria-describedby="email-hint email-error">
+          <p class="hint" id="email-hint">We only use this to send your membership details.</p>
+          <p class="error" id="email-error" role="alert"></p>
+        </div>
+
+        <div class="field">
+          <label for="phone">Phone <span class="req">(optional)</span></label>
+          <input type="tel" id="phone" name="phone" autocomplete="tel" aria-describedby="phone-hint">
+          <p class="hint" id="phone-hint">Only for urgent plot matters, such as a water shut-off.</p>
+        </div>
+
+        <fieldset aria-describedby="tier-error">
+          <legend>Membership tier <span class="req">(required)</span></legend>
+          <div class="choices">
+            <div class="choice">
+              <input type="radio" id="tier-shared" name="tier" value="shared">
+              <label for="tier-shared"><strong>Shared bed</strong><span>£40 a season</span></label>
+            </div>
+            <div class="choice">
+              <input type="radio" id="tier-full" name="tier" value="full">
+              <label for="tier-full"><strong>Full plot</strong><span>£95 a season</span></label>
+            </div>
+            <div class="choice">
+              <input type="radio" id="tier-friend" name="tier" value="friend">
+              <label for="tier-friend"><strong>Friend</strong><span>£20 a season</span></label>
+            </div>
+          </div>
+          <p class="error" id="tier-error" role="alert"></p>
+        </fieldset>
+
+        <div class="field">
+          <label for="notes">Anything we should know? <span class="req">(optional)</span></label>
+          <textarea id="notes" name="notes" rows="4" aria-describedby="notes-hint"></textarea>
+          <p class="hint" id="notes-hint">Mobility needs, growing experience, or a preferred plot.</p>
+        </div>
+
+        <div class="check">
+          <input type="checkbox" id="consent" name="consent" required aria-describedby="consent-error">
+          <label for="consent">I agree to the co-op rules and to attending one work day this season. <span class="req">(required)</span></label>
+        </div>
+        <p class="error" id="consent-error" role="alert"></p>
+
+        <div>
+          <button class="btn" type="submit">Send my application</button>
+        </div>
+        <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap foot-grid">
+    <div>
+      <p><strong>Allotment Co.</strong> is a registered community benefit society. Membership is open to anyone over 16 who lives in the city.</p>
+      <p class="fine">Photos of the gardens by members. Plot maps are indicative and may change between seasons.</p>
+    </div>
+    <div>
+      <h2>Explore</h2>
+      <ul>
+        <li><a href="#plots">Plot availability</a></li>
+        <li><a href="#calendar">Season calendar</a></li>
+        <li><a href="#membership">Membership tiers</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Contact</h2>
+      <ul>
+        <li><a href="mailto:hello@allotment.co">hello@allotment.co</a></li>
+        <li><a href="tel:+441612345678">0161 234 5678</a></li>
+        <li><a href="#visit">Visit and directions</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var form = document.getElementById('join-form');
+    var status = document.getElementById('form-status');
+
+    function setError(id, message) {
+      var el = document.getElementById(id);
+      el.textContent = message;
+    }
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      status.textContent = '';
+      var first = null;
+
+      var name = document.getElementById('name');
+      var email = document.getElementById('email');
+      var consent = document.getElementById('consent');
+      var tier = form.querySelector('input[name="tier"]:checked');
+
+      setError('name-error', name.value.trim() ? '' : 'Enter your full name.');
+      setError('email-error', /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim()) ? '' : 'Enter an email address, for example name@example.com.');
+      setError('tier-error', tier ? '' : 'Choose a membership tier.');
+      setError('consent-error', consent.checked ? '' : 'Tick the box to agree to the co-op rules.');
+
+      var fields = [
+        ['name-error', name],
+        ['email-error', email],
+        ['tier-error', form.querySelector('#tier-shared')],
+        ['consent-error', consent]
+      ];
+      fields.forEach(function (pair) {
+        if (document.getElementById(pair[0]).textContent && !first) first = pair[1];
+      });
+
+      if (first) {
+        first.focus();
+        status.textContent = '';
+        return;
+      }
+      form.reset();
+      status.textContent = 'Thanks, your application is in. A membership officer will be in touch within five working days.';
+    });
+  })();
+</script>
+</body>
+</html>

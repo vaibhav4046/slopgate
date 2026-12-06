@@ -224,6 +224,36 @@ that name a strong retro, neon, pixel or brutalist style.
 can flip a contrast result between runs. One run per request. The harness was changed after looking at the
 round-5 axe failures on these same 24 requests, so some of the gain may be fitting to them.
 
+## Round 7: new requests, and a plain axe-core loop as the baseline
+
+Rounds 1-6 reused the same 24 requests and Polira was tuned against them. Round 7 uses **24 new requests**
+(`benchmarks/ab7/prompts.tsv`, committed in `d358577` before any run) and adds the baseline the earlier rounds lacked.
+Every arm is Claude Haiku building the page from the one-line request, asked for WCAG 2.2 AA, with at most 3 passes:
+
+- **X** asked for WCAG AA, no tool.
+- **Y** asked for WCAG AA and given axe-core as a command (`benchmarks/ab7/axe.sh`: axe-core in a real browser at desktop and phone width).
+- **P** with Polira (design_brief, find_images, check_site, hear_page).
+- **Q** is P run again after a fix described below. It is **not held-out**: we changed the code after seeing P's failures.
+
+| | pages with no serious or critical axe failure | failing elements per page | cost per page | time per page |
+|---|---|---|---|---|
+| X, asked for WCAG AA | 15 of 24 | 0.75 | $0.017 | 88 s |
+| Y, plus an axe-core loop | **24 of 24** | 0.00 | $0.021 | 112 s |
+| P, plus Polira (held-out) | 22 of 24 | 0.54 | $0.046 | 148 s |
+| Q, Polira after the fix (not held-out) | 24 of 24 | 0.00 | $0.069 | 160 s |
+
+**What this says.**
+- Asking is not enough on new requests either: 9 of 24 pages still had a serious or critical failure (5 label-in-name, 4 contrast, 4 scroll areas, some pages with more than one).
+- **A plain axe-core loop fixes all of them, at about half Polira's cost.** On accessibility, as axe-core measures it, Polira did not beat that baseline: Y 24, P 22, Q 24. P against Y is 0 pages for P and 2 for Y (p = 0.50). P against X is 9 against 2 (p = 0.065), not significant at the usual 0.05. Q against X is 9 against 0 (p = 0.004), but Q is not held-out.
+- **Why P missed two pages.** Polira's own scroll-reveal motion faded text in from zero opacity, and axe-core flags text caught partway through the fade. Our checker did not catch it. We changed the reveal to move only, with no fade (`recipes.py`, `css.py`), and Q has no such failures. Measuring after a 3-second wait, or after scrolling the page, gave the same counts for P, so this was not a timing artefact.
+- **Design, judged blind in both orders** (each pair shown twice with the sides swapped, so screen side cannot decide it). Polira against the axe loop, Opus: Polira 22, axe loop 26 of 48 (p = 0.67). Polira against asking, Sonnet: 24 each of 48. No design edge shows up on new requests. Both judges' verdicts agreed across both orders for all 24 requests in each set, so position bias did not drive these results. Verdicts: `benchmarks/ab7/judge-*.json`; `python benchmarks/ab7/judge_summary.py`.
+- **Impeccable, an outside design detector:** 12.8 findings per page for X, 12.3 for Y, 4.9 for P and 4.8 for Q. Part of Polira's design lint is modelled on Impeccable's rules, so this is partly agreement, and the blind judges did not prefer Polira's pages.
+- **hear_page** found issues on 4 of 24 X pages, 1 of 24 Y pages and none of the P or Q pages. It is Polira's own approximation of a screen reader and P saw it while building, so this is not independent.
+
+**Where this leaves Polira.** On these 24 requests it matches a plain axe-core loop on accessibility, costs about 2 to 3 times as much, and shows no design preference. What it adds is not a measured accuracy gain. It is hosted: one URL any MCP client can use with nothing to install, while the axe-core arm needed a local browser and a script. It also reads the page back as a screen reader would (`hear_page`) and gives a design direction. We have not shown that either of those changes the result.
+
+**Limits of round 7.** One run per arm per request. Haiku only. axe-core measures the pages and Y's loop used it, so Y is measured by the tool it optimised against; Polira's checker is also modelled on axe-core, so neither arm is independent of it. Q's result comes from a fix made after seeing P's failures. Judges are language models. Raw runs, axe results (`axe.json`, plus `axe-settled.json` and `axe-scrolled.json`), Impeccable and hear_page results, judge verdicts and the unblinding key are in `benchmarks/ab7/`; `python benchmarks/ab7/summarize.py` recomputes the table.
+
 ## What these numbers do not show
 
 - **Judges.** The judges are language models, not people. Two of them agreeing is evidence, not proof of what
@@ -240,7 +270,6 @@ round-5 axe failures on these same 24 requests, so some of the gain may be fitti
   person tested these pages.
 - **The checker and the outside detector overlap.** Part of Polira's design lint is modelled on Impeccable's rules, so a low Impeccable count is partly agreement. axe-core, which we did not write, is the independent measure, and Polira's checks were tuned against its results on these same 24 requests.
 - **Significance.** Polira won 26 of 48 blind comparisons in round 6 (14 of 24 for Opus, 12 of 24 for Sonnet): about even, not a win. In round 5, 29 of 48 gives a two-sided sign-test p-value of about 0.19.
-- **Baselines not run.** Haiku given the free axe-core MCP server, and a 3-pass self-check loop without Polira's checks. Both would show how much of the gain is Polira's checks rather than a loop.
+- **Baselines.** Round 7 ran Haiku with a plain axe-core loop (above): it matched Polira on accessibility. A 3-pass self-check loop without any checker was not run.
 - **Reproduce.** Raw runs, axe results, judge verdicts and the unblinding key for round 6 are in `benchmarks/ab/data-r6/`; `python benchmarks/ab/rebuild_r6.py` recomputes the table above from them. Rounds 1 to 5 are summarised here but their raw runs are not in the repo.
-- **Tuning.** We changed the harness between rounds after reading the judges' reasons, and the same 24
-  requests were used each round. Some of the gain may be fitting to these 24 requests.
+- **Tuning.** Rounds 1-6 reused the same 24 requests and the harness was changed between rounds after reading the judges' reasons, so some of those rounds' gain may be fitting. Round 7 used 24 new requests fixed in advance.

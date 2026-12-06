@@ -1,0 +1,737 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Opal &amp; Ivory · Vintage Jewellery</title>
+<meta name="description" content="Opal &amp; Ivory is a vintage jewellery boutique offering hand-selected Art Deco and mid-century pieces, each with its provenance documented.">
+<style>
+  :root {
+    --ink: #0d0b09;
+    --ink-2: #17130f;
+    --ink-3: #241d17;
+    --gold: #d4af6a;
+    --gold-line: #a58a58;
+    --gold-deep: #6e4f16;
+    --ivory: #f6f1e4;
+    --ivory-2: #ece4cf;
+    --muted: #b9ae98;
+    --muted-l: #5c5245;
+    --teal: #7fd1c7;
+    --teal-deep: #1d5c57;
+    --bg: var(--ink);
+    --fg: var(--ivory);
+    --accent: var(--gold);
+    --focus: var(--teal);
+    --display: "Didot", "Bodoni 72", "Bodoni MT", "Playfair Display", Georgia, "Times New Roman", serif;
+    --body: "Gill Sans", "Gill Sans MT", Optima, Candara, "Segoe UI", system-ui, sans-serif;
+    color-scheme: dark;
+  }
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme="dark"]) { color-scheme: dark; }
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+  body {
+    margin: 0;
+    background: var(--ink);
+    color: var(--ivory);
+    font-family: var(--body);
+    font-size: 1rem;
+    line-height: 1.6;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  img, svg { max-width: 100%; display: block; }
+  a { color: inherit; }
+  h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.15; margin: 0; letter-spacing: 0.01em; }
+  p { margin: 0 0 1em; }
+
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 2px; }
+  .light :focus-visible { outline-color: var(--teal-deep); }
+
+  .skip-link {
+    position: absolute; left: 16px; top: -100px; z-index: 100;
+    background: var(--gold); color: var(--ink); padding: 12px 18px;
+    font-weight: 700; text-decoration: none; letter-spacing: 0.04em;
+  }
+  .skip-link:focus { top: 12px; }
+
+  .visually-hidden {
+    position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+
+  /* ---------- Buttons & links ---------- */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    min-height: 48px; padding: 12px 28px;
+    border: 1px solid var(--gold); background: var(--gold); color: var(--ink);
+    font: 700 0.9rem/1 var(--body); letter-spacing: 0.16em; text-transform: uppercase;
+    text-decoration: none; cursor: pointer;
+    transition: background-color .2s ease, color .2s ease;
+  }
+  .btn:hover { background: transparent; color: var(--gold); }
+  .btn-ghost { background: transparent; color: var(--gold); }
+  .btn-ghost:hover { background: var(--gold); color: var(--ink); }
+  .link {
+    color: var(--gold); text-decoration: underline; text-underline-offset: 5px;
+    text-decoration-thickness: 1px; font-weight: 700;
+  }
+  .light .link { color: var(--gold-deep); }
+
+  /* ---------- Header ---------- */
+  .site-header {
+    position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50;
+    background: rgba(13, 11, 9, 0.96);
+    border-bottom: 1px solid var(--gold-line);
+    margin-left: -16px; margin-right: -16px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  .header-inner {
+    max-width: 1200px; margin: 0 auto; min-height: 72px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  }
+  .brand { text-decoration: none; display: flex; flex-direction: column; line-height: 1; min-width: 0; }
+  .brand .name { font-family: var(--display); font-size: 1.55rem; letter-spacing: 0.04em; }
+  .brand .amp { color: var(--gold); font-style: italic; padding: 0 0.12em; }
+  .brand .tag { font: 600 0.62rem/1.4 var(--body); letter-spacing: 0.34em; text-transform: uppercase; color: var(--muted); margin-top: 6px; }
+
+  .nav-toggle {
+    display: inline-flex; align-items: center; gap: 10px;
+    min-height: 44px; min-width: 44px; padding: 8px 14px;
+    background: transparent; color: var(--gold); border: 1px solid var(--gold-line);
+    font: 700 0.8rem/1 var(--body); letter-spacing: 0.18em; text-transform: uppercase; cursor: pointer;
+  }
+  .site-nav ul { list-style: none; margin: 0; padding: 0; }
+  .site-nav a {
+    display: inline-flex; align-items: center; min-height: 44px; padding: 8px 4px;
+    text-decoration: none; font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ivory);
+  }
+  .site-nav a:hover { color: var(--gold); }
+  .site-nav a[aria-current="true"] { color: var(--gold); box-shadow: inset 0 -2px 0 var(--gold); }
+
+  .site-nav { position: absolute; left: 0; right: 0; top: 100%; background: var(--ink-2); border-bottom: 1px solid var(--gold-line); }
+  .site-nav ul { display: flex; flex-direction: column; padding: 8px 16px; }
+  .site-nav[hidden] { display: none !important; }
+  .site-header { position: sticky; }
+  .header-inner { position: relative; }
+
+  @media (min-width: 900px) {
+    .nav-toggle { display: none; }
+    .site-nav { position: static; border: 0; background: transparent; }
+    .site-nav[hidden] { display: block !important; }
+    .site-nav ul { flex-direction: row; gap: 28px; padding: 0; }
+  }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    position: relative; overflow: hidden;
+    max-width: 1200px; margin: 0 auto;
+    padding-block: 72px 80px;
+    display: grid; gap: 40px; align-items: center;
+  }
+  .hero-art { position: relative; justify-self: center; width: min(100%, 440px); }
+  .hero-art svg { width: 100%; height: auto; }
+  .eyebrow {
+    font: 700 0.72rem/1.4 var(--body); letter-spacing: 0.34em; text-transform: uppercase; color: var(--gold);
+    margin-bottom: 18px; display: block;
+  }
+  .hero h1 { font-size: clamp(2.5rem, 7vw, 4.6rem); margin-bottom: 22px; }
+  .hero h1 em { color: var(--gold); font-style: italic; }
+  .hero .lede { color: var(--muted); font-size: 1.1rem; max-width: 36ch; margin-bottom: 32px; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; }
+  @media (min-width: 900px) {
+    .hero { grid-template-columns: 1.1fr 0.9fr; padding-block: 96px 104px; }
+    .hero-art { order: 2; }
+  }
+
+  /* ---------- Deco divider ---------- */
+  .deco-rule { display: flex; align-items: center; gap: 14px; max-width: 1200px; margin: 0 auto; color: var(--gold); }
+  .deco-rule::before, .deco-rule::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--gold-line)); }
+  .deco-rule::after { background: linear-gradient(270deg, transparent, var(--gold-line)); }
+  .deco-rule svg { width: 44px; height: 22px; flex: none; }
+
+  /* ---------- Sections ---------- */
+  section { padding-block: 88px; }
+  .wrap { max-width: 1200px; margin: 0 auto; }
+  .section-head { text-align: center; max-width: 640px; margin: 0 auto 48px; }
+  .section-head h2 { font-size: clamp(2rem, 5vw, 3rem); margin-bottom: 14px; }
+  .section-head p { color: var(--muted); }
+
+  /* ---------- Collection ---------- */
+  .filters {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;
+    margin: 0 0 36px; padding: 0; list-style: none;
+  }
+  .filter-btn {
+    min-height: 44px; padding: 10px 18px;
+    background: transparent; color: var(--ivory); border: 1px solid var(--gold-line);
+    font: 700 0.75rem/1 var(--body); letter-spacing: 0.18em; text-transform: uppercase; cursor: pointer;
+  }
+  .filter-btn:hover { border-color: var(--gold); color: var(--gold); }
+  .filter-btn[aria-pressed="true"] { background: var(--gold); border-color: var(--gold); color: var(--ink); }
+  .count { text-align: center; color: var(--muted); font-size: 0.9rem; margin: -16px 0 32px; }
+
+  .grid { display: grid; gap: 28px; grid-template-columns: 1fr; list-style: none; padding: 0; margin: 0; }
+  @media (min-width: 560px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 960px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+
+  .piece {
+    background: var(--ink-2); border: 1px solid #3a2f22;
+    display: flex; flex-direction: column; min-width: 0;
+    transition: border-color .25s ease, transform .25s ease;
+  }
+  .piece:hover { border-color: var(--gold-line); transform: translateY(-3px); }
+  .piece-art { background: var(--ink-3); padding: 24px; aspect-ratio: 4 / 3; display: grid; place-items: center; border-bottom: 1px solid #3a2f22; }
+  .piece-art svg { width: 100%; height: 100%; max-width: 200px; }
+  .piece-body { padding: 22px 22px 24px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+  .piece-meta { font: 700 0.7rem/1.4 var(--body); letter-spacing: 0.24em; text-transform: uppercase; color: var(--teal); }
+  .piece h3 { font-size: 1.5rem; }
+  .piece p { color: var(--muted); font-size: 0.95rem; margin: 0; }
+  .piece-foot { margin-top: auto; padding-top: 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .price { font-family: var(--display); font-size: 1.35rem; color: var(--gold); }
+  .piece .link { font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase; min-height: 44px; display: inline-flex; align-items: center; }
+
+  /* ---------- Atelier (light band) ---------- */
+  .light { background: var(--ivory); color: #1a1714; }
+  .light h2, .light h3 { color: #1a1714; }
+  .light .eyebrow { color: var(--gold-deep); }
+  .light .muted { color: var(--muted-l); }
+  .light .deco-rule { color: var(--gold-deep); }
+  .light .deco-rule::before, .light .deco-rule::after { background: linear-gradient(90deg, transparent, #b8975c); }
+  .light .deco-rule::after { background: linear-gradient(270deg, transparent, #b8975c); }
+
+  .atelier { display: grid; gap: 48px; align-items: center; }
+  .atelier-text h2 { font-size: clamp(2rem, 4.5vw, 2.9rem); margin-bottom: 20px; }
+  .atelier-text p { color: var(--muted-l); }
+  .atelier-points { list-style: none; padding: 0; margin: 28px 0 0; display: grid; gap: 18px; }
+  .atelier-points li { display: grid; grid-template-columns: 40px 1fr; gap: 14px; align-items: start; }
+  .atelier-points svg { width: 40px; height: 40px; }
+  .atelier-points strong { display: block; font-family: var(--display); font-weight: 400; font-size: 1.2rem; color: #1a1714; }
+  .atelier-points span { color: var(--muted-l); font-size: 0.95rem; }
+  .atelier-art svg { width: 100%; height: auto; max-width: 480px; margin: 0 auto; }
+  @media (min-width: 900px) {
+    .atelier { grid-template-columns: 1fr 1fr; }
+    .atelier-art { order: -1; }
+  }
+
+  /* ---------- Visit ---------- */
+  .visit { display: grid; gap: 40px; }
+  .visit-card { border: 1px solid #8f7347; padding: 32px 28px; background: #fbf8ef; }
+  .visit-card h3 { font-size: 1.7rem; margin-bottom: 16px; color: #1a1714; }
+  .visit-card address { font-style: normal; color: #2d2620; margin-bottom: 22px; }
+  .visit-card a { color: var(--gold-deep); font-weight: 700; }
+  table.hours { width: 100%; border-collapse: collapse; font-size: 0.98rem; }
+  table.hours caption { text-align: left; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; font-size: 0.75rem; color: var(--gold-deep); padding-bottom: 12px; }
+  table.hours th, table.hours td { text-align: left; padding: 10px 0; border-bottom: 1px solid #d8c9a4; vertical-align: top; }
+  table.hours th { font-weight: 400; color: #2d2620; width: 55%; }
+  table.hours td { color: #1a1714; font-weight: 700; }
+  .visit-note { color: var(--muted-l); font-size: 0.95rem; }
+  @media (min-width: 900px) { .visit { grid-template-columns: 1fr 1fr; } }
+
+  /* ---------- Journal / Enquire form ---------- */
+  .enquire { display: grid; gap: 40px; }
+  .enquire-copy p { color: var(--muted); }
+  .enquire-copy ul { color: var(--muted); padding-left: 20px; margin: 0; }
+  form.form { display: grid; gap: 22px; background: var(--ink-2); border: 1px solid #3a2f22; padding: 32px 26px; }
+  .field { display: grid; gap: 8px; }
+  .field label, .field legend { font: 700 0.75rem/1.4 var(--body); letter-spacing: 0.2em; text-transform: uppercase; color: var(--ivory); }
+  .field .hint { color: var(--muted); font-size: 0.88rem; }
+  .field input, .field select, .field textarea {
+    width: 100%; min-height: 48px; padding: 12px 14px;
+    background: var(--ink); color: var(--ivory); border: 1px solid #a89670; border-radius: 0;
+    font: 1rem/1.4 var(--body);
+  }
+  .field textarea { min-height: 120px; resize: vertical; }
+  .field input::placeholder, .field textarea::placeholder { color: #9a8f7b; }
+  .field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
+  .field [aria-invalid="true"] { border-color: #ff9d8a; box-shadow: 0 0 0 1px #ff9d8a; }
+  .error { color: #ffb4a6; font-size: 0.9rem; min-height: 1.4em; }
+  .consent { display: grid; grid-template-columns: 24px 1fr; gap: 12px; align-items: start; color: var(--muted); font-size: 0.92rem; }
+  .consent input { width: 24px; height: 24px; margin: 2px 0 0; accent-color: var(--gold); }
+  .form-status { min-height: 1.6em; font-weight: 700; color: var(--teal); }
+  .form-status.is-error { color: #ffb4a6; }
+  @media (min-width: 900px) { .enquire { grid-template-columns: 0.9fr 1.1fr; align-items: start; } }
+
+  /* ---------- Footer ---------- */
+  .site-footer { background: #080706; border-top: 1px solid var(--gold-line); padding-block: 56px 36px; margin-left: -16px; margin-right: -16px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  .footer-grid { display: grid; gap: 36px; max-width: 1200px; margin: 0 auto; }
+  .footer-grid p { color: var(--muted); font-size: 0.95rem; margin: 0; }
+  .footer-title { font: 700 0.72rem/1.4 var(--body); letter-spacing: 0.26em; text-transform: uppercase; color: var(--gold); margin-bottom: 14px; }
+  .footer-grid ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+  .footer-grid a { display: inline-flex; align-items: center; min-height: 40px; color: var(--ivory); }
+  .footer-grid a:hover { color: var(--gold); }
+  .footer-base { max-width: 1200px; margin: 40px auto 0; padding-top: 24px; border-top: 1px solid #2c241b; color: var(--muted); font-size: 0.85rem; display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; }
+  @media (min-width: 900px) { .footer-grid { grid-template-columns: 1.4fr 1fr 1fr; } }
+
+  .sr-status { min-height: 1.4em; }
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="#top">
+      <span class="name">Opal<span class="amp"> &amp; </span>Ivory</span>
+      <span class="tag">Vintage Jewellery</span>
+    </a>
+
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" id="nav-toggle">
+      <span aria-hidden="true">&#9776;</span> <span id="nav-toggle-label">Menu</span>
+    </button>
+
+    <nav class="site-nav" id="site-nav" aria-label="Main" hidden>
+      <ul>
+        <li><a href="#collection" aria-current="true">Collection</a></li>
+        <li><a href="#atelier">Atelier</a></li>
+        <li><a href="#visit">Visit</a></li>
+        <li><a href="#enquire">Enquire</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- Hero -->
+  <div class="hero" id="top">
+    <div class="hero-copy">
+      <span class="eyebrow">Established 1994 · Mayfair, London</span>
+      <h1>Vintage jewellery, <em>chosen</em> with intent.</h1>
+      <p class="lede">Every piece in our salon is hand-selected from estates and private collections, examined under the loupe, and sold with its history written down.</p>
+      <div class="hero-actions">
+        <a class="btn" href="#collection">View the collection</a>
+        <a class="btn btn-ghost" href="#visit">Plan a visit</a>
+      </div>
+    </div>
+
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 440 440" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="gold-g" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#e8c985"/>
+            <stop offset="1" stop-color="#a5843f"/>
+          </linearGradient>
+        </defs>
+        <g fill="none" stroke="#a58a58" stroke-width="1">
+          <circle cx="220" cy="220" r="208"/>
+          <circle cx="220" cy="220" r="186"/>
+        </g>
+        <g stroke="#7a6240" stroke-width="1" opacity="0.8">
+          <line x1="220" y1="220" x2="220" y2="12"/><line x1="220" y1="220" x2="428" y2="220"/>
+          <line x1="220" y1="220" x2="220" y2="428"/><line x1="220" y1="220" x2="12" y2="220"/>
+          <line x1="220" y1="220" x2="63" y2="63"/><line x1="220" y1="220" x2="377" y2="63"/>
+          <line x1="220" y1="220" x2="63" y2="377"/><line x1="220" y1="220" x2="377" y2="377"/>
+          <line x1="220" y1="220" x2="144" y2="26"/><line x1="220" y1="220" x2="296" y2="26"/>
+          <line x1="220" y1="220" x2="144" y2="414"/><line x1="220" y1="220" x2="296" y2="414"/>
+          <line x1="220" y1="220" x2="26" y2="144"/><line x1="220" y1="220" x2="26" y2="296"/>
+          <line x1="220" y1="220" x2="414" y2="144"/><line x1="220" y1="220" x2="414" y2="296"/>
+        </g>
+        <path d="M220 96 L286 220 L220 344 L154 220 Z" fill="url(#gold-g)"/>
+        <path d="M220 96 L252 220 L220 344 L188 220 Z" fill="#0d0b09" opacity="0.35"/>
+        <path d="M220 150 L246 220 L220 290 L194 220 Z" fill="#7fd1c7" opacity="0.85"/>
+        <circle cx="220" cy="220" r="20" fill="#f6f1e4"/>
+        <path d="M60 60 L80 60 L80 80 M380 60 L360 60 L360 80 M60 380 L80 380 L80 360 M380 380 L360 380 L360 360" fill="none" stroke="#d4af6a" stroke-width="2"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="deco-rule" aria-hidden="true">
+    <svg viewBox="0 0 44 22"><path d="M22 2 L40 11 L22 20 L4 11 Z" fill="none" stroke="#d4af6a" stroke-width="1.5"/><circle cx="22" cy="11" r="3" fill="#d4af6a"/></svg>
+  </div>
+
+  <!-- Collection -->
+  <section id="collection" aria-labelledby="collection-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">The Salon Edit</span>
+        <h2 id="collection-title">Current collection</h2>
+        <p>Pieces are dated by period and checked for condition. Each entry lists its maker&rsquo;s marks where known.</p>
+      </div>
+
+      <ul class="filters" aria-label="Filter pieces by category">
+        <li><button class="filter-btn" type="button" data-filter="all" aria-pressed="true">All</button></li>
+        <li><button class="filter-btn" type="button" data-filter="rings" aria-pressed="false">Rings</button></li>
+        <li><button class="filter-btn" type="button" data-filter="necklaces" aria-pressed="false">Necklaces</button></li>
+        <li><button class="filter-btn" type="button" data-filter="earrings" aria-pressed="false">Earrings</button></li>
+        <li><button class="filter-btn" type="button" data-filter="bracelets" aria-pressed="false">Bracelets</button></li>
+        <li><button class="filter-btn" type="button" data-filter="brooches" aria-pressed="false">Brooches</button></li>
+      </ul>
+      <p class="count" id="count" role="status" aria-live="polite">Showing 6 of 6 pieces</p>
+
+      <ul class="grid" id="piece-grid">
+
+        <li class="piece" data-cat="bracelets">
+          <article aria-labelledby="p1">
+            <div class="piece-art" aria-hidden="true">
+              <svg viewBox="0 0 200 150"><ellipse cx="100" cy="75" rx="70" ry="52" fill="none" stroke="#d4af6a" stroke-width="3"/><g fill="#f6f1e4"><polygon points="100,22 108,30 100,38 92,30"/><polygon points="62,60 68,66 62,72 56,66"/><polygon points="138,60 144,66 138,72 132,66"/><polygon points="100,112 108,120 100,128 92,120"/></g></svg>
+            </div>
+            <div class="piece-body">
+              <span class="piece-meta">Circa 1928 · Bracelets</span>
+              <h3 id="p1">Platinum and diamond bracelet</h3>
+              <p>Articulated geometric links set with old-cut diamonds. Fitted box and certificate of authenticity included.</p>
+              <div class="piece-foot">
+                <span class="price">&pound;4,850</span>
+                <a class="link" href="#enquire" aria-label="Enquire about Platinum and diamond bracelet">Enquire</a>
+              </div>
+            </div>
+          </article>
+        </li>
+
+        <li class="piece" data-cat="rings">
+          <article aria-labelledby="p2">
+            <div class="piece-art" aria-hidden="true">
+              <svg viewBox="0 0 200 150"><circle cx="100" cy="92" r="40" fill="none" stroke="#d4af6a" stroke-width="5"/><path d="M92 40 L108 40 L114 54 L100 66 L86 54 Z" fill="#7fd1c7"/><ellipse cx="100" cy="46" rx="14" ry="12" fill="#e9e3d6" opacity="0.9"/></svg>
+            </div>
+            <div class="piece-body">
+              <span class="piece-meta">Circa 1935 · Rings</span>
+              <h3 id="p2">Opal cabochon ring in 18ct gold</h3>
+              <p>A fire-flecked Australian opal in a bezel setting with engraved shoulders. Size M, resizable.</p>
+              <div class="piece-foot">
+                <span class="price">&pound;2,300</span>
+                <a class="link" href="#enquire" aria-label="Enquire about Opal cabochon ring in 18ct gold">Enquire</a>
+              </div>
+            </div>
+          </article>
+        </li>
+
+        <li class="piece" data-cat="earrings">
+          <article aria-labelledby="p3">
+            <div class="piece-art" aria-hidden="true">
+              <svg viewBox="0 0 200 150"><path d="M70 30 L130 30 L130 42 L70 42 Z" fill="none" stroke="#d4af6a" stroke-width="3"/><circle cx="72" cy="78" r="14" fill="#f6f1e4"/><circle cx="128" cy="78" r="14" fill="#f6f1e4"/><path d="M72 92 L84 128 L72 132 L60 128 Z" fill="#0d0b09" stroke="#d4af6a" stroke-width="2"/><path d="M128 92 L140 128 L128 132 L116 128 Z" fill="#0d0b09" stroke="#d4af6a" stroke-width="2"/></svg>
+            </div>
+            <div class="piece-body">
+              <span class="piece-meta">Circa 1925 · Earrings</span>
+              <h3 id="p3">Pearl and onyx drop earrings</h3>
+              <p>Natural pearls suspended from onyx caps with a rose-cut detail. Screw-back fittings with a secure lock.</p>
+              <div class="piece-foot">
+                <span class="price">&pound;1,450</span>
+                <a class="link" href="#enquire" aria-label="Enquire about Pearl and onyx drop earrings">Enquire</a>
+              </div>
+            </div>
+          </article>
+        </li>
+
+        <li class="piece" data-cat="brooches">
+          <article aria-labelledby="p4">
+            <div class="piece-art" aria-hidden="true">
+              <svg viewBox="0 0 200 150"><rect x="60" y="34" width="80" height="80" transform="rotate(45 100 74)" fill="#1d5c57" stroke="#d4af6a" stroke-width="3"/><rect x="82" y="56" width="36" height="36" transform="rotate(45 100 74)" fill="none" stroke="#d4af6a" stroke-width="2"/><circle cx="100" cy="74" r="5" fill="#f6f1e4"/></svg>
+            </div>
+            <div class="piece-body">
+              <span class="piece-meta">Circa 1930 · Brooches</span>
+              <h3 id="p4">Enamel geometric clip brooch</h3>
+              <p>Teal guilloch&eacute; enamel within a gilt frame, with a central white-gold accent. Signed to the reverse.</p>
+              <div class="piece-foot">
+                <span class="price">&pound;980</span>
+                <a class="link" href="#enquire" aria-label="Enquire about Enamel geometric clip brooch">Enquire</a>
+              </div>
+            </div>
+          </article>
+        </li>
+
+        <li class="piece" data-cat="necklaces">
+          <article aria-labelledby="p5">
+            <div class="piece-art" aria-hidden="true">
+              <svg viewBox="0 0 200 150"><path d="M30 20 Q100 110 170 20" fill="none" stroke="#d4af6a" stroke-width="2"/><path d="M100 88 L118 112 L100 136 L82 112 Z" fill="#2f5fa8" stroke="#d4af6a" stroke-width="2"/><path d="M100 96 L110 112 L100 128 L90 112 Z" fill="#f6f1e4" opacity="0.7"/></svg>
+            </div>
+            <div class="piece-body">
+              <span class="piece-meta">Circa 1920 · Necklaces</span>
+              <h3 id="p5">Sapphire and rock-crystal pendant</h3>
+              <p>A pendant drop of Ceylon sapphire framed in rock crystal, hung on a fine gold chain of later date.</p>
+              <div class="piece-foot">
+                <span class="price">&pound;3,200</span>
+                <a class="link" href="#enquire" aria-label="Enquire about Sapphire and rock-crystal pendant">Enquire</a>
+              </div>
+            </div>
+          </article>
+        </li>
+
+        <li class="piece" data-cat="bracelets">
+          <article aria-labelledby="p6">
+            <div class="piece-art" aria-hidden="true">
+              <svg viewBox="0 0 200 150"><ellipse cx="100" cy="75" rx="68" ry="50" fill="none" stroke="#d4af6a" stroke-width="10"/><ellipse cx="100" cy="75" rx="68" ry="50" fill="none" stroke="#f1ead8" stroke-width="3" stroke-dasharray="6 10"/></svg>
+            </div>
+            <div class="piece-body">
+              <span class="piece-meta">Circa 1955 · Bracelets</span>
+              <h3 id="p6">Mother-of-pearl bangle</h3>
+              <p>A rigid bangle of iridescent shell with a gilt hinge. Lightweight and comfortable for everyday wear.</p>
+              <div class="piece-foot">
+                <span class="price">&pound;620</span>
+                <a class="link" href="#enquire" aria-label="Enquire about Mother-of-pearl bangle">Enquire</a>
+              </div>
+            </div>
+          </article>
+        </li>
+
+      </ul>
+    </div>
+  </section>
+
+  <!-- Atelier -->
+  <section class="light" id="atelier" aria-labelledby="atelier-title">
+    <div class="wrap atelier">
+      <div class="atelier-text">
+        <span class="eyebrow">The Atelier</span>
+        <h2 id="atelier-title">Restored by hand, never remade.</h2>
+        <p>Our bench jeweller has worked on period pieces for over thirty years. We clean, tighten and re-polish where a piece needs it, and we leave original work intact. Anything we change is recorded.</p>
+        <ul class="atelier-points">
+          <li>
+            <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4 L36 20 L20 36 L4 20 Z" fill="none" stroke="#6e4f16" stroke-width="2"/><circle cx="20" cy="20" r="4" fill="#6e4f16"/></svg>
+            <div><strong>Authenticated</strong><span>Each stone and metal is tested and the findings are written on the certificate.</span></div>
+          </li>
+          <li>
+            <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="6" width="28" height="28" fill="none" stroke="#6e4f16" stroke-width="2"/><path d="M6 20 H34 M20 6 V34" stroke="#6e4f16" stroke-width="2"/></svg>
+            <div><strong>Documented</strong><span>Provenance, period and maker&rsquo;s marks are recorded for every piece we sell.</span></div>
+          </li>
+          <li>
+            <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15" fill="none" stroke="#6e4f16" stroke-width="2"/><path d="M20 10 V20 L27 24" fill="none" stroke="#6e4f16" stroke-width="2"/></svg>
+            <div><strong>Lifetime care</strong><span>We will clean, inspect and service any piece bought from us, for as long as you own it.</span></div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="atelier-art" aria-hidden="true">
+        <svg viewBox="0 0 480 360" xmlns="http://www.w3.org/2000/svg">
+          <rect x="20" y="20" width="440" height="320" fill="none" stroke="#6e4f16" stroke-width="1.5"/>
+          <rect x="40" y="40" width="400" height="280" fill="#fbf8ef" stroke="#b8975c" stroke-width="1"/>
+          <g fill="none" stroke="#6e4f16" stroke-width="1.5">
+            <path d="M240 90 L300 180 L240 270 L180 180 Z"/>
+            <path d="M240 120 L272 180 L240 240 L208 180 Z" fill="#7fd1c7" fill-opacity="0.45"/>
+            <circle cx="240" cy="180" r="130" stroke-opacity="0.5"/>
+            <path d="M110 180 H170 M310 180 H370" stroke-width="2"/>
+            <path d="M60 60 L84 60 L84 84 M420 60 L396 60 L396 84 M60 300 L84 300 L84 276 M420 300 L396 300 L396 276"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- Visit -->
+  <section id="visit" aria-labelledby="visit-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Visit the Salon</span>
+        <h2 id="visit-title">Come and see it in hand</h2>
+        <p>Viewings are unhurried. Please book a time for the bench appointment or a private viewing.</p>
+      </div>
+
+      <div class="visit">
+        <div class="light visit-card" style="background:#fbf8ef;">
+          <h3>Mayfair Salon</h3>
+          <address>
+            14 Albemarle Passage<br>
+            Mayfair, London W1S 2EQ
+          </address>
+          <p><a href="tel:+442079460140">+44 20 7946 0140</a><br>
+          <a href="mailto:hello@opalandivory.example">hello@opalandivory.example</a></p>
+          <p class="visit-note">Step-free access is available from the street. Please let us know if you need assistance on arrival.</p>
+        </div>
+
+        <div class="light visit-card" style="background:#fbf8ef;">
+          <table class="hours">
+            <caption>Opening hours</caption>
+            <tbody>
+              <tr><th scope="row">Monday to Friday</th><td>10:00 to 18:30</td></tr>
+              <tr><th scope="row">Saturday</th><td>10:00 to 17:30</td></tr>
+              <tr><th scope="row">Sunday</th><td>Closed</td></tr>
+              <tr><th scope="row">Bank holidays</th><td>Closed</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Enquire -->
+  <section id="enquire" aria-labelledby="enquire-title">
+    <div class="wrap enquire">
+      <div class="enquire-copy">
+        <span class="eyebrow">Enquire</span>
+        <h2 id="enquire-title" style="font-size: clamp(2rem, 4.5vw, 2.8rem); margin-bottom: 18px;">Ask about a piece</h2>
+        <p>Tell us which piece interests you and we will reply within one working day with condition details, a full description and photographs.</p>
+        <ul>
+          <li>Reservations held for 48 hours</li>
+          <li>Trade-in and part-exchange welcome</li>
+          <li>Commissions for bespoke settings</li>
+        </ul>
+      </div>
+
+      <form class="form" id="enquire-form" novalidate>
+        <div class="field">
+          <label for="f-name">Full name</label>
+          <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="err-name">
+          <p class="error" id="err-name"></p>
+        </div>
+
+        <div class="field">
+          <label for="f-email">Email address</label>
+          <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="hint-email err-email">
+          <span class="hint" id="hint-email">We will only use this to reply to your enquiry.</span>
+          <p class="error" id="err-email"></p>
+        </div>
+
+        <div class="field">
+          <label for="f-piece">Piece of interest</label>
+          <select id="f-piece" name="piece">
+            <option value="">I am not sure yet</option>
+            <option>Platinum and diamond bracelet</option>
+            <option>Opal cabochon ring in 18ct gold</option>
+            <option>Pearl and onyx drop earrings</option>
+            <option>Enamel geometric clip brooch</option>
+            <option>Sapphire and rock-crystal pendant</option>
+            <option>Mother-of-pearl bangle</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="f-message">Message <span class="hint">(optional)</span></label>
+          <textarea id="f-message" name="message" rows="4" aria-describedby="hint-message"></textarea>
+          <span class="hint" id="hint-message">Let us know your budget, ring size or any occasion.</span>
+        </div>
+
+        <div class="consent">
+          <input id="f-consent" name="consent" type="checkbox" required aria-describedby="err-consent">
+          <label for="f-consent">I agree to be contacted about this enquiry.</label>
+        </div>
+        <p class="error" id="err-consent"></p>
+
+        <button class="btn" type="submit">Send enquiry</button>
+        <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div>
+      <p class="footer-title" style="font:700 1.4rem/1.2 var(--display);letter-spacing:.04em;color:var(--ivory);text-transform:none;">Opal <span style="color:var(--gold);font-style:italic;">&amp;</span> Ivory</p>
+      <p>Vintage and antique jewellery, authenticated and documented. Established 1994.</p>
+    </div>
+    <nav aria-labelledby="foot-shop">
+      <p class="footer-title" id="foot-shop">Explore</p>
+      <ul>
+        <li><a href="#collection">Collection</a></li>
+        <li><a href="#atelier">Atelier</a></li>
+        <li><a href="#visit">Visit</a></li>
+        <li><a href="#enquire">Enquire</a></li>
+      </ul>
+    </nav>
+    <div>
+      <p class="footer-title">Contact</p>
+      <ul>
+        <li><a href="tel:+442079460140">+44 20 7946 0140</a></li>
+        <li><a href="mailto:hello@opalandivory.example">hello@opalandivory.example</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-base">
+    <span>&copy; 2026 Opal &amp; Ivory Ltd.</span>
+    <span>14 Albemarle Passage, Mayfair, London</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // Mobile navigation
+  var toggle = document.getElementById('nav-toggle');
+  var nav = document.getElementById('site-nav');
+  var label = document.getElementById('nav-toggle-label');
+  var mq = window.matchMedia('(min-width: 900px)');
+
+  function setNav(open) {
+    toggle.setAttribute('aria-expanded', String(open));
+    label.textContent = open ? 'Close' : 'Menu';
+    if (!mq.matches) nav.hidden = !open;
+  }
+  function syncNav() {
+    if (mq.matches) { nav.hidden = false; } else { setNav(toggle.getAttribute('aria-expanded') === 'true'); }
+  }
+  toggle.addEventListener('click', function () {
+    setNav(toggle.getAttribute('aria-expanded') !== 'true');
+  });
+  nav.addEventListener('click', function (e) {
+    if (e.target.closest('a') && !mq.matches) { setNav(false); }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+      setNav(false);
+      toggle.focus();
+    }
+  });
+  mq.addEventListener ? mq.addEventListener('change', syncNav) : mq.addListener(syncNav);
+  syncNav();
+
+  // Collection filter
+  var buttons = document.querySelectorAll('.filter-btn');
+  var pieces = document.querySelectorAll('#piece-grid .piece');
+  var count = document.getElementById('count');
+  buttons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var f = btn.getAttribute('data-filter');
+      var shown = 0;
+      buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b === btn)); });
+      pieces.forEach(function (p) {
+        var match = f === 'all' || p.getAttribute('data-cat') === f;
+        p.hidden = !match;
+        if (match) shown++;
+      });
+      count.textContent = 'Showing ' + shown + ' of ' + pieces.length + ' pieces';
+    });
+  });
+
+  // Enquiry form validation
+  var form = document.getElementById('enquire-form');
+  var status = document.getElementById('form-status');
+
+  function setError(input, errId, msg) {
+    var err = document.getElementById(errId);
+    err.textContent = msg || '';
+    if (msg) { input.setAttribute('aria-invalid', 'true'); }
+    else { input.removeAttribute('aria-invalid'); }
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = document.getElementById('f-name');
+    var email = document.getElementById('f-email');
+    var consent = document.getElementById('f-consent');
+    var problems = [];
+
+    setError(name, 'err-name', name.value.trim() ? '' : 'Please enter your name.');
+    if (!name.value.trim()) problems.push(name);
+
+    var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim());
+    setError(email, 'err-email', emailOk ? '' : 'Please enter a valid email address, for example name@example.com.');
+    if (!emailOk) problems.push(email);
+
+    setError(consent, 'err-consent', consent.checked ? '' : 'Please tick the box to agree to be contacted.');
+    if (!consent.checked) problems.push(consent);
+
+    status.classList.remove('is-error');
+    if (problems.length) {
+      status.classList.add('is-error');
+      status.textContent = 'Please correct ' + problems.length + (problems.length === 1 ? ' field' : ' fields') + ' and try again.';
+      problems[0].focus();
+      return;
+    }
+    status.textContent = 'Thank you. Your enquiry has been noted and we will reply within one working day.';
+    form.reset();
+  });
+})();
+</script>
+</body>
+</html>

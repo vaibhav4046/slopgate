@@ -1,0 +1,598 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linewise — Regional Bus Timetables</title>
+<meta name="description" content="Linewise regional bus timetables, a direct-journey planner and current service notices.">
+<style>
+  :root{
+    --paper:#F3F1EC;
+    --ink:#101010;
+    --muted:#4A4A4A;
+    --red:#B3121B;
+    --hair:#C9C6BD;
+    --card:#FFFFFF;
+    --yellow:#FFD400;
+    color-scheme: light;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important;animation:none!important} }
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Helvetica Neue",Helvetica,Arial,"Liberation Sans",sans-serif;
+    font-size:16px;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px}
+  a:hover{text-decoration-thickness:3px}
+  h1,h2,h3,p{margin:0}
+  ul,ol{margin:0;padding:0;list-style:none}
+  .wrap{max-width:1200px;margin:0 auto;padding-inline:20px}
+  .tnum{font-variant-numeric:tabular-nums}
+
+  :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+  .on-dark :focus-visible,.top :focus-visible{outline-color:var(--yellow)}
+
+  .sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  .skip{position:absolute;left:12px;top:-100px;z-index:100;background:var(--yellow);color:var(--ink);padding:12px 16px;font-weight:700;text-decoration:none}
+  .skip:focus{top:12px}
+
+  /* ---------- Header ---------- */
+  .top{background:var(--ink);color:var(--paper);border-bottom:6px solid var(--red)}
+  .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;min-height:72px}
+  .brand{display:inline-flex;align-items:center;gap:12px;color:var(--paper);text-decoration:none;font-weight:800;font-size:22px;letter-spacing:-0.02em}
+  .brand:hover{text-decoration:underline}
+  .brand-mark{display:inline-grid;gap:3px;width:26px}
+  .brand-mark span{display:block;height:5px}
+  .brand-mark span:nth-child(1){background:var(--red)}
+  .brand-mark span:nth-child(2){background:#5B9BD5}
+  .brand-mark span:nth-child(3){background:#3FAE6A}
+  .top nav ul{display:flex;flex-wrap:wrap;gap:4px}
+  .top nav a{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;color:var(--paper);text-decoration:none;font-size:15px;font-weight:600;letter-spacing:.01em}
+  .top nav a:hover{text-decoration:underline;text-underline-offset:4px}
+
+  /* ---------- Hero ---------- */
+  .hero{padding-block:56px 40px}
+  .kicker{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:24px}
+  .hero h1{
+    font-size:clamp(2.6rem,8.4vw,7.6rem);
+    line-height:.92;
+    letter-spacing:-.045em;
+    font-weight:800;
+    max-width:12ch;
+  }
+  .hero h1 em{font-style:normal;color:var(--red)}
+  .hero-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;margin-top:48px;align-items:end}
+  .hero-lede{grid-column:1 / span 5;font-size:20px;line-height:1.4;font-weight:500}
+  .rails{grid-column:7 / span 6}
+  .rail-row{position:relative;height:14px;background:var(--c);margin-block:16px}
+  .rail-row i{position:absolute;top:50%;width:20px;height:20px;transform:translate(-50%,-50%);background:var(--paper);border:3px solid var(--ink);border-radius:50%}
+  .rail-legend{grid-column:7 / span 6;display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:8px;font-size:14px;font-weight:600}
+  .rail-legend li{display:flex;align-items:center;gap:8px}
+  .sw{display:inline-block;width:14px;height:14px;background:var(--c)}
+
+  /* ---------- Sections ---------- */
+  .section{padding-block:48px 56px;border-top:2px solid var(--ink)}
+  .sec-head{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;align-items:baseline;margin-bottom:32px}
+  .num{grid-column:1 / span 2;font-size:14px;font-weight:700;color:var(--red);letter-spacing:.06em}
+  .sec-head h2{grid-column:3 / span 10;font-size:clamp(2rem,4.6vw,3.4rem);letter-spacing:-.035em;font-weight:800;line-height:1}
+
+  /* ---------- Shared controls ---------- */
+  .field{display:flex;flex-direction:column;gap:6px;min-width:0}
+  .field label,legend{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+  select,input[type=time]{
+    min-height:48px;padding:10px 12px;font:inherit;font-size:16px;color:var(--ink);
+    background:var(--card);border:2px solid var(--ink);border-radius:0;width:100%;
+  }
+  .btn{
+    min-height:48px;padding:12px 22px;font:inherit;font-weight:700;font-size:16px;cursor:pointer;
+    background:var(--ink);color:var(--paper);border:2px solid var(--ink);border-radius:0;
+  }
+  .btn:hover{background:var(--red);border-color:var(--red)}
+
+  /* ---------- Planner ---------- */
+  .planner{
+    grid-column:1 / -1;
+    display:grid;grid-template-columns:repeat(12,1fr);gap:16px;align-items:end;
+  }
+  .planner .f-from{grid-column:span 4}
+  .planner .f-to{grid-column:span 4}
+  .planner .f-when{grid-column:span 2}
+  .planner .btn{grid-column:span 2;width:100%}
+  .planner-wrap{grid-column:1 / -1;display:contents}
+  .sec-body{grid-column:1 / -1}
+  .results{margin-top:32px;background:var(--card);border:2px solid var(--ink);padding:24px}
+  .results-title{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:16px}
+  .res{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;padding-block:16px;border-top:1px solid var(--hair)}
+  .res:first-of-type{border-top:0}
+  .res-name{font-weight:700;font-size:18px;letter-spacing:-.01em}
+  .res-meta{color:var(--muted);font-size:15px}
+  .res-times{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+  .res-times span{font-variant-numeric:tabular-nums;font-weight:700;font-size:17px;border:2px solid var(--ink);padding:4px 8px}
+  .msg{font-size:16px}
+  .msg.error{color:var(--red);font-weight:700}
+
+  /* ---------- Badges ---------- */
+  .badge{
+    display:inline-flex;align-items:center;justify-content:center;flex:none;
+    min-width:36px;height:36px;padding:0 8px;background:var(--c);color:#fff;
+    font-weight:800;font-size:18px;font-variant-numeric:tabular-nums;
+  }
+  .badge.xl{min-width:64px;height:64px;font-size:34px;letter-spacing:-.02em}
+
+  /* ---------- Lines ---------- */
+  .line-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:0;border-top:2px solid var(--ink);border-left:2px solid var(--ink)}
+  .line-list li{border-right:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+  .line-btn{
+    width:100%;min-height:112px;display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;
+    padding:18px;background:var(--card);color:var(--ink);border:0;font:inherit;text-align:left;cursor:pointer;
+  }
+  .line-btn:hover{background:#ECEAE3}
+  .line-btn[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+  .line-btn[aria-pressed="true"] .lb-meta{color:#D8D5CC}
+  .lb-name{display:block;font-weight:800;font-size:19px;letter-spacing:-.02em;line-height:1.15}
+  .lb-meta{display:block;font-size:14px;color:var(--muted);margin-top:6px;font-variant-numeric:tabular-nums}
+  .lb-go{font-size:22px;font-weight:700}
+
+  /* ---------- Timetable ---------- */
+  .tt-controls{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;align-items:end;margin-bottom:32px}
+  .tt-dir{grid-column:span 6}
+  .tt-day{grid-column:span 4}
+  fieldset{border:0;margin:0;padding:0;min-width:0}
+  legend{margin-bottom:6px;padding:0}
+  .seg{display:flex;gap:0}
+  .seg-opt{
+    position:relative;display:inline-flex;align-items:center;min-height:48px;padding:10px 20px;
+    border:2px solid var(--ink);margin-right:-2px;cursor:pointer;font-weight:700;background:var(--card);
+  }
+  .seg-opt input{position:absolute;opacity:0;width:24px;height:24px;margin:0;pointer-events:none}
+  .seg-opt:has(input:checked){background:var(--ink);color:var(--paper)}
+  .seg-opt:has(input:focus-visible){outline:3px solid var(--ink);outline-offset:3px;z-index:1}
+  .seg-opt:has(input:checked):has(input:focus-visible){outline-color:var(--ink)}
+  .seg-opt:hover{text-decoration:underline}
+
+  .tt-head{display:flex;align-items:center;gap:16px;margin-bottom:16px;flex-wrap:wrap}
+  .tt-head h3{font-size:clamp(1.4rem,3vw,2rem);letter-spacing:-.03em;font-weight:800;line-height:1.1}
+  .tt-scroll{
+    overflow-x:auto;background:var(--card);border:2px solid var(--ink);
+    -webkit-overflow-scrolling:touch;
+  }
+  table{border-collapse:collapse;width:100%;min-width:900px;font-variant-numeric:tabular-nums}
+  caption{caption-side:top;text-align:left;padding:16px 16px 12px;font-size:14px;font-weight:700;letter-spacing:.02em;color:var(--muted)}
+  th,td{padding:0;border-top:1px solid var(--hair);vertical-align:middle}
+  thead th{
+    position:sticky;top:0;background:var(--ink);color:var(--paper);
+    font-size:16px;font-weight:800;padding:12px 10px;text-align:left;min-width:66px;
+  }
+  thead th.corner{min-width:200px}
+  th.stop{
+    text-align:left;font-weight:700;font-size:16px;padding:12px 16px 12px 0;white-space:nowrap;
+    min-width:200px;position:sticky;left:0;background:var(--card);z-index:1;
+  }
+  .rail{display:inline-block;width:6px;height:18px;margin:0 16px 0 14px;background:var(--c);vertical-align:middle}
+  td{padding:12px 10px;font-size:16px;line-height:1.7;min-width:66px;font-weight:500}
+  td .mins{display:block;word-spacing:.15em;white-space:normal}
+  td.empty{color:var(--muted);font-weight:400}
+  tbody tr:hover td,tbody tr:hover th.stop{background:#F7F5F0}
+  .note{font-size:14px;color:var(--muted);margin-top:14px;max-width:70ch}
+
+  /* ---------- Notices ---------- */
+  .notices{display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
+  .notice{grid-column:span 4;border-top:6px solid var(--ink);padding-top:16px}
+  .notice:nth-child(1){border-top-color:var(--red)}
+  .notice time{display:block;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-variant-numeric:tabular-nums}
+  .notice h3{font-size:22px;letter-spacing:-.02em;line-height:1.2;margin-top:10px;font-weight:800}
+  .notice p{margin-top:10px;font-size:16px;color:var(--ink)}
+
+  /* ---------- Footer ---------- */
+  footer{background:var(--ink);color:var(--paper);padding-block:40px}
+  footer .wrap{display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
+  footer .f1{grid-column:span 6;font-size:20px;font-weight:800;letter-spacing:-.02em}
+  footer .f2{grid-column:7 / span 6;font-size:15px;color:#E4E1D8}
+  footer a{color:var(--paper)}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:900px){
+    .hero-lede,.rails,.rail-legend{grid-column:1 / -1}
+    .rails{margin-top:24px}
+    .num,.sec-head h2{grid-column:1 / -1}
+    .sec-head h2{margin-top:8px}
+    .planner .f-from,.planner .f-to{grid-column:span 6}
+    .planner .f-when{grid-column:span 6}
+    .planner .btn{grid-column:1 / -1}
+    .tt-dir,.tt-day{grid-column:1 / -1}
+    .notice{grid-column:1 / -1}
+    footer .f1,footer .f2{grid-column:1 / -1}
+  }
+  @media (max-width:560px){
+    .top nav a{padding:8px 10px;font-size:14px}
+    .planner .f-from,.planner .f-to,.planner .f-when{grid-column:1 / -1}
+    .res{grid-template-columns:auto 1fr}
+    .res-times{grid-column:1 / -1;justify-content:flex-start}
+    .hero{padding-block:40px 28px}
+  }
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to main content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Linewise, back to top">
+      <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+      Linewise
+    </a>
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="#planner">Journey planner</a></li>
+        <li><a href="#lines">Lines</a></li>
+        <li><a href="#timetable">Timetable</a></li>
+        <li><a href="#notices">Notices</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero wrap" id="top" aria-labelledby="hero-title">
+    <p class="kicker">Regional bus network · Timetable effective 13 December 2026</p>
+    <h1 id="hero-title">Every line. Every stop. <em>Every minute.</em></h1>
+
+    <div class="hero-grid">
+      <p class="hero-lede">Five lines connect the harbour, the airport, the valley and the university. Plan a direct journey, read a full timetable, or check what has changed.</p>
+
+      <div class="rails" aria-hidden="true">
+        <div class="rail-row" style="--c:#B3121B"><i style="left:2%"></i><i style="left:30%"></i><i style="left:58%"></i><i style="left:98%"></i></div>
+        <div class="rail-row" style="--c:#0B4EA2"><i style="left:4%"></i><i style="left:36%"></i><i style="left:60%"></i><i style="left:94%"></i></div>
+        <div class="rail-row" style="--c:#00703C"><i style="left:4%"></i><i style="left:34%"></i><i style="left:62%"></i><i style="left:92%"></i></div>
+        <div class="rail-row" style="--c:#8A5A00"><i style="left:6%"></i><i style="left:40%"></i><i style="left:90%"></i></div>
+        <div class="rail-row" style="--c:#5B2A86"><i style="left:2%"></i><i style="left:50%"></i><i style="left:96%"></i></div>
+      </div>
+      <ul class="rail-legend">
+        <li><span class="sw" style="--c:#B3121B" aria-hidden="true"></span>Line 1 Harbour – Central</li>
+        <li><span class="sw" style="--c:#0B4EA2" aria-hidden="true"></span>Line 2 North Ring</li>
+        <li><span class="sw" style="--c:#00703C" aria-hidden="true"></span>Line 3 Coastal Express</li>
+        <li><span class="sw" style="--c:#8A5A00" aria-hidden="true"></span>Line 4 Valley Local</li>
+        <li><span class="sw" style="--c:#5B2A86" aria-hidden="true"></span>Line 7 Airport Shuttle</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 01 Journey planner -->
+  <section class="wrap section" id="planner" aria-labelledby="planner-title">
+    <div class="sec-head">
+      <span class="num" aria-hidden="true">01</span>
+      <h2 id="planner-title">Journey planner</h2>
+    </div>
+
+    <form id="planForm" class="planner" novalidate>
+      <div class="field f-from">
+        <label for="from">From</label>
+        <select id="from" name="from"></select>
+      </div>
+      <div class="field f-to">
+        <label for="to">To</label>
+        <select id="to" name="to"></select>
+      </div>
+      <div class="field f-when">
+        <label for="when">Leave after</label>
+        <input id="when" name="when" type="time" value="08:00">
+      </div>
+      <button class="btn" type="submit">Find departures</button>
+    </form>
+
+    <div class="results" id="planResult" aria-live="polite">
+      <p class="msg">Choose a start stop, a destination and a time. Results show direct lines on the weekday timetable.</p>
+    </div>
+  </section>
+
+  <!-- 02 Lines -->
+  <section class="wrap section" id="lines" aria-labelledby="lines-title">
+    <div class="sec-head">
+      <span class="num" aria-hidden="true">02</span>
+      <h2 id="lines-title">Lines</h2>
+    </div>
+    <ul class="line-list" id="lineList"></ul>
+  </section>
+
+  <!-- 03 Timetable -->
+  <section class="wrap section" id="timetable" aria-labelledby="tt-title">
+    <div class="sec-head">
+      <span class="num" aria-hidden="true">03</span>
+      <h2 id="tt-title">Timetable</h2>
+    </div>
+
+    <div class="tt-controls">
+      <fieldset class="tt-dir">
+        <legend>Direction</legend>
+        <div class="seg">
+          <label class="seg-opt"><input type="radio" name="dir" value="out" checked> Outbound</label>
+          <label class="seg-opt"><input type="radio" name="dir" value="in"> Inbound</label>
+        </div>
+      </fieldset>
+      <div class="field tt-day">
+        <label for="dayType">Day</label>
+        <select id="dayType" name="dayType">
+          <option value="weekday">Monday to Friday</option>
+          <option value="sat">Saturday</option>
+          <option value="sun">Sunday and public holidays</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="tt-head">
+      <span class="badge xl" id="ttBadge" aria-hidden="true">1</span>
+      <h3 id="ttName">Harbour – Central</h3>
+    </div>
+
+    <div class="tt-scroll" role="region" aria-labelledby="ttCaption" tabindex="0">
+      <table id="tt">
+        <caption id="ttCaption">Timetable</caption>
+        <thead><tr id="ttHead"></tr></thead>
+        <tbody id="ttBody"></tbody>
+      </table>
+    </div>
+    <p class="note">Departure minutes for each stop, read across by hour. The hour is shown in the column heading and the minutes past it in each cell. Use the arrow keys or scroll to see later hours.</p>
+    <p class="sr" id="ttStatus" aria-live="polite"></p>
+  </section>
+
+  <!-- 04 Notices -->
+  <section class="wrap section" id="notices" aria-labelledby="notices-title">
+    <div class="sec-head">
+      <span class="num" aria-hidden="true">04</span>
+      <h2 id="notices-title">Service notices</h2>
+    </div>
+    <ul class="notices">
+      <li class="notice">
+        <time datetime="2026-12-14">From 14 December 2026</time>
+        <h3>Line 4 on diversion</h3>
+        <p>Valley Local serves Brookside through Mill Lane while bridge works continue. Brookside stop is moved 150 m east.</p>
+      </li>
+      <li class="notice">
+        <time datetime="2026-12-24">24 to 26 December 2026</time>
+        <h3>Holiday service</h3>
+        <p>Sunday timetable on all lines. Line 7 Airport Shuttle runs every 30 minutes from 06:00 to 20:00.</p>
+      </li>
+      <li class="notice">
+        <time datetime="2027-01-04">From 4 January 2027</time>
+        <h3>Low-floor vehicles</h3>
+        <p>Lines 1, 2 and 7 use step-free, low-floor vehicles at every departure. Ramp and priority seating are available at all stops.</p>
+      </li>
+    </ul>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="f1">Linewise Regional Bus</p>
+    <p class="f2">Times are scheduled and may change for roadworks or weather. Check the departure board at your stop before you travel. Timetables are shown for information and are correct at the time of publication.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+
+  var LINES = [
+    { id:'1', name:'Harbour – Central', color:'#B3121B', headway:12, first:330, last:1410,
+      stops:[['Harbour Quay',0],['Market Square',4],['Old Town',9],['Central Station',14],['University',19],['Riverside',24],['Stadium',30],['Airport Terminal',41]] },
+    { id:'2', name:'North Ring', color:'#0B4EA2', headway:20, first:360, last:1320,
+      stops:[['Northgate',0],['Hillview',6],['Central Station',13],['Hospital',18],['Lakeside Park',25],['Southfield',34]] },
+    { id:'3', name:'Coastal Express', color:'#00703C', headway:30, first:375, last:1305,
+      stops:[['Seaside Pier',0],['Fishmarket',5],['Central Station',12],['Business Park',20],['Mill Road',27]] },
+    { id:'4', name:'Valley Local', color:'#8A5A00', headway:45, first:390, last:1230,
+      stops:[['Valley Farm',0],['Brookside',7],['Market Square',16],['Central Station',22]] },
+    { id:'7', name:'Airport Shuttle', color:'#5B2A86', headway:15, first:285, last:1380,
+      stops:[['Central Station',0],['Exhibition Centre',8],['Airport Terminal',20]] }
+  ];
+
+  var DAYS = {
+    weekday: { label:'Monday to Friday', factor:1 },
+    sat:     { label:'Saturday', factor:1.5 },
+    sun:     { label:'Sunday and public holidays', factor:2 }
+  };
+
+  var state = { line:'1', dir:'out', day:'weekday' };
+
+  function $(s){ return document.querySelector(s); }
+  function pad(n){ return (n < 10 ? '0' : '') + n; }
+  function fmt(m){ m = ((Math.round(m) % 1440) + 1440) % 1440; return pad(Math.floor(m / 60)) + ':' + pad(m % 60); }
+  function toMin(s){ if(!s){ return 480; } var p = s.split(':'); return Number(p[0]) * 60 + Number(p[1]); }
+  function headway(l, day){ return Math.round(l.headway * DAYS[day].factor); }
+
+  function trips(l, day){
+    var h = headway(l, day), out = [];
+    for (var t = l.first; t <= l.last; t += h){ out.push(t); }
+    return out;
+  }
+
+  // Inbound reverses the stop order and recalculates offsets from the end of the route.
+  function stopsFor(l, dir){
+    if (dir === 'in'){
+      var total = l.stops[l.stops.length - 1][1];
+      return l.stops.slice().reverse().map(function(s){ return [s[0], total - s[1]]; });
+    }
+    return l.stops.slice();
+  }
+
+  function lineById(id){
+    for (var i = 0; i < LINES.length; i++){ if (LINES[i].id === id) return LINES[i]; }
+    return LINES[0];
+  }
+
+  function announce(text){ $('#ttStatus').textContent = text; }
+
+  /* ---------- Line list ---------- */
+  function renderLineList(){
+    $('#lineList').innerHTML = LINES.map(function(l){
+      var sel = state.line === l.id ? 'true' : 'false';
+      return '<li><button type="button" class="line-btn" data-id="' + l.id + '" aria-pressed="' + sel + '">' +
+        '<span class="badge xl" style="--c:' + l.color + '" aria-hidden="true">' + l.id + '</span>' +
+        '<span><span class="lb-name">Line ' + l.id + ' ' + l.name + '</span>' +
+        '<span class="lb-meta">First ' + fmt(l.first) + ' · last ' + fmt(l.last) + ' · every ' + headway(l, 'weekday') + ' min</span></span>' +
+        '<span class="lb-go" aria-hidden="true">→</span>' +
+        '</button></li>';
+    }).join('');
+  }
+
+  function updateLineButtons(){
+    var btns = document.querySelectorAll('.line-btn');
+    for (var i = 0; i < btns.length; i++){
+      btns[i].setAttribute('aria-pressed', String(btns[i].getAttribute('data-id') === state.line));
+    }
+  }
+
+  /* ---------- Timetable ---------- */
+  function renderTT(){
+    var l = lineById(state.line);
+    var stops = stopsFor(l, state.dir);
+    var ts = trips(l, state.day);
+    var dirTarget = stops[stops.length - 1][0];
+
+    var rows = [], minH = 99, maxH = -1;
+    stops.forEach(function(s){
+      var byH = {};
+      ts.forEach(function(t){
+        var m = t + s[1], h = Math.floor(m / 60);
+        if (!byH[h]) byH[h] = [];
+        byH[h].push(m % 60);
+        if (h < minH) minH = h;
+        if (h > maxH) maxH = h;
+      });
+      rows.push({ name:s[0], byH:byH });
+    });
+
+    var hours = [];
+    for (var h = minH; h <= maxH; h++){ hours.push(h); }
+
+    $('#ttHead').innerHTML = '<th scope="col" class="corner"><span class="sr">Stop</span></th>' +
+      hours.map(function(h){ return '<th scope="col">' + pad(h) + '<span class="sr"> o\'clock</span></th>'; }).join('');
+
+    $('#ttBody').innerHTML = rows.map(function(r){
+      var cells = hours.map(function(h){
+        var arr = r.byH[h];
+        if (!arr || !arr.length){
+          return '<td class="empty"><span aria-hidden="true">–</span><span class="sr">No departures</span></td>';
+        }
+        arr.sort(function(a, b){ return a - b; });
+        return '<td><span class="mins">' + arr.map(pad).join(' ') + '</span></td>';
+      }).join('');
+      return '<tr><th scope="row" class="stop"><span class="rail" style="--c:' + l.color + '" aria-hidden="true"></span>' +
+        r.name + '</th>' + cells + '</tr>';
+    }).join('');
+
+    var dirWord = state.dir === 'out' ? 'Outbound' : 'Inbound';
+    $('#ttCaption').textContent = 'Line ' + l.id + ' ' + l.name + ', ' + dirWord.toLowerCase() + ' towards ' + dirTarget + '. ' +
+      DAYS[state.day].label + '. Departure minutes by stop and hour.';
+    $('#ttBadge').textContent = l.id;
+    $('#ttBadge').style.setProperty('--c', l.color);
+    $('#ttName').textContent = dirWord + ' towards ' + dirTarget;
+    announce('Showing Line ' + l.id + ' ' + l.name + ', ' + dirWord.toLowerCase() + ', ' + DAYS[state.day].label + '.');
+  }
+
+  /* ---------- Planner ---------- */
+  function populateStops(){
+    var seen = {}, names = [];
+    LINES.forEach(function(l){ l.stops.forEach(function(s){ if (!seen[s[0]]){ seen[s[0]] = true; names.push(s[0]); } }); });
+    names.sort();
+    var opts = names.map(function(n){ return '<option>' + n + '</option>'; }).join('');
+    var ph = '<option value="" disabled>Choose a stop</option>';
+    $('#from').innerHTML = ph + opts;
+    $('#to').innerHTML = ph + opts;
+    $('#from').value = 'Harbour Quay';
+    $('#to').value = 'Airport Terminal';
+  }
+
+  function plan(){
+    var from = $('#from').value, dest = $('#to').value, after = toMin($('#when').value);
+    var box = $('#planResult');
+    if (!from || !dest){
+      box.innerHTML = '<p class="msg error" role="alert">Choose both a start stop and a destination.</p>';
+      return;
+    }
+    if (from === dest){
+      box.innerHTML = '<p class="msg error" role="alert">Choose two different stops.</p>';
+      return;
+    }
+
+    var res = [];
+    LINES.forEach(function(l){
+      ['out', 'in'].forEach(function(dir){
+        var st = stopsFor(l, dir);
+        var fi = -1, ti = -1;
+        st.forEach(function(s, i){ if (s[0] === from) fi = i; if (s[0] === dest) ti = i; });
+        if (fi < 0 || ti < 0 || fi >= ti) return;
+        var fo = st[fi][1], arrOff = st[ti][1];
+        var deps = trips(l, 'weekday').map(function(t){ return t + fo; }).filter(function(d){ return d >= after; }).slice(0, 3);
+        if (!deps.length) return;
+        res.push({ line:l, dir:dir, deps:deps, travel:arrOff - fo, dest:dest });
+      });
+    });
+    res.sort(function(a, b){ return a.deps[0] - b.deps[0]; });
+
+    if (!res.length){
+      box.innerHTML = '<p class="msg">No direct line runs from ' + from + ' to ' + dest + ' after ' + fmt(after) +
+        '. Try an earlier time, or check the timetable for connections.</p>';
+      return;
+    }
+
+    var items = res.map(function(r){
+      var dirWord = r.dir === 'out' ? 'Outbound' : 'Inbound';
+      return '<li class="res">' +
+        '<span class="badge" style="--c:' + r.line.color + '" aria-hidden="true">' + r.line.id + '</span>' +
+        '<div><p class="res-name">Line ' + r.line.id + ' ' + r.line.name + '</p>' +
+        '<p class="res-meta">' + dirWord + ' · ' + r.travel + ' min to ' + r.dest + ' · first departure arrives ' + fmt(r.deps[0] + r.travel) + '</p></div>' +
+        '<div class="res-times" role="group" aria-label="Departures from ' + from + '">' +
+        r.deps.map(function(d){ return '<span>' + fmt(d) + '</span>'; }).join('') +
+        '</div></li>';
+    }).join('');
+
+    box.innerHTML = '<p class="results-title">' + res.length + ' direct ' + (res.length === 1 ? 'line' : 'lines') +
+      ' from ' + from + ' to ' + dest + ', weekday</p><ol>' + items + '</ol>';
+  }
+
+  /* ---------- Events ---------- */
+  $('#lineList').addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('button[data-id]') : null;
+    if (!b) return;
+    state.line = b.getAttribute('data-id');
+    updateLineButtons();
+    renderTT();
+    document.getElementById('timetable').scrollIntoView({ block:'start' });
+  });
+
+  var radios = document.querySelectorAll('input[name="dir"]');
+  for (var i = 0; i < radios.length; i++){
+    radios[i].addEventListener('change', function(e){
+      state.dir = e.target.value;
+      renderTT();
+    });
+  }
+
+  $('#dayType').addEventListener('change', function(e){
+    state.day = e.target.value;
+    renderTT();
+  });
+
+  $('#planForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    plan();
+  });
+
+  /* ---------- Init ---------- */
+  populateStops();
+  renderLineList();
+  renderTT();
+  plan();
+})();
+</script>
+</body>
+</html>

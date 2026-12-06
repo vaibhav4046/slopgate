@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="The Hollis Archive: a university rare-books library holding manuscripts, early printed books and bindings for teaching and research.">
+<title>The Hollis Archive</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English&family=Crimson+Pro:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#1e140e;--surface:#2b1f18;--ink:#ffeee5;--muted:#cbbab0;--heading:#ffeee5;--link:#c57773;--accent:#c57773;--fill:#904946;--fill-hover:#7d3836;--on-fill:#ffffff;--accent2:#b59b63;--line:#473a34;--font-display:"IM Fell English",Georgia,serif;--font-body:"Crimson Pro",Georgia,serif;--font-mono:"Courier Prime",monospace;--w-display:400;--step-n1:clamp(0.875rem,0.857rem + 0.09vw,0.938rem);--step-0:clamp(1rem,0.9643rem + 0.1786vw,1.125rem);--step-1:clamp(1.447rem,1.0336rem + 2.0671vw,2.894rem);--step-2:clamp(1.736rem,1.24rem + 2.48vw,3.472rem);--step-3:clamp(2.083rem,1.4876rem + 2.9771vw,4.167rem);--step-4:clamp(2.5rem,1.7857rem + 3.5714vw,5rem);--step-5:clamp(3rem,2.1429rem + 4.2857vw,6rem);--lh-display:0.95;--track-display:-0.025em;--lh-body:1.5;--s-1:0.25rem;--s-2:0.5rem;--s-3:0.75rem;--s-4:1rem;--s-5:1.5rem;--s-6:2rem;--s-7:3rem;--s-8:4rem;--section-pad:clamp(2rem,1.5rem + 2vw,3.5rem);--measure:72ch;--gap:var(--s-4);--r-card:2px;--d-fast:180ms;--d-base:260ms;--d-slow:480ms;--e-out:cubic-bezier(.16,1,.3,1)}
+:root[data-theme="dark"]{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background-color:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:var(--step-0);line-height:var(--lh-body);text-wrap:pretty;overflow-x:clip;padding-inline-start:max(var(--s-4),env(safe-area-inset-left,0px));padding-inline-end:max(var(--s-4),env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--font-display);font-weight:var(--w-display);line-height:var(--lh-display);letter-spacing:var(--track-display);color:var(--heading);margin:0 0 var(--s-4);text-wrap:balance}
+h1{font-size:var(--step-5)}
+h2{font-size:var(--step-3)}
+h3{font-size:var(--step-1)}
+p,li{max-width:var(--measure)}
+p{margin:0 0 var(--s-4)}
+ul{margin:0;padding:0 0 0 var(--s-5)}
+li{margin-block:var(--s-1)}
+section{padding-block:var(--section-pad);border-top:1px solid var(--line)}
+a{color:var(--link);text-underline-offset:.2em}
+a:hover{color:var(--ink)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.skip{position:absolute;inset-inline-start:-999px;top:0;background:var(--surface);color:var(--ink);padding:var(--s-2) var(--s-4);z-index:20}
+.skip:focus{inset-inline-start:var(--s-4);top:var(--s-4)}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s-3);padding-block:var(--s-3);border-bottom:1px solid var(--line)}
+header nav{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-3)}
+nav a{display:inline-flex;align-items:center;min-height:44px;padding-inline:var(--s-2);color:var(--ink);text-decoration:none;font-size:var(--step-n1);letter-spacing:.02em}
+nav a:hover{color:var(--link);text-decoration:underline}
+.brand{font-family:var(--font-display);font-size:var(--step-1);color:var(--heading);text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.brand:hover{color:var(--link)}
+.rule{position:fixed;top:0;left:0;right:0;height:3px;background:var(--accent2);transform-origin:left center;z-index:30;pointer-events:none}
+.hero{padding-block:clamp(2rem,4vw,4rem) clamp(3rem,5vw,5rem)}
+.g{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--s-4);margin-block-start:var(--s-5)}
+.g>*{min-inline-size:0;background:var(--surface);border:1px solid var(--line);padding:var(--s-5);border-radius:var(--r-card);margin:0}
+.g>:first-child{grid-column:span 4;grid-row:span 2;padding:clamp(var(--s-5),3vw,var(--s-7));display:flex;flex-direction:column;justify-content:center;background:var(--surface);border-color:var(--accent2)}
+.g>:nth-child(2){grid-column:span 2;padding:0;overflow:hidden;background:var(--bg)}
+.g>:nth-child(3){grid-column:span 2}
+.g>:nth-child(n+4){grid-column:span 3}
+.hero h1{font-size:clamp(3.5rem,1rem + 7vw,7rem);line-height:1;font-weight:600;margin-block-end:var(--s-5)}
+.hero h1::after{content:"";display:block;inline-size:min(12rem,60%);block-size:2px;background:var(--fill);margin-block-start:var(--s-4)}
+.hero .lead{font-size:var(--step-1);line-height:1.3;margin-block-end:var(--s-6);max-width:34ch}
+.hero .art{min-block-size:min(28rem,60svh);inline-size:100%;block-size:100%;max-inline-size:none}
+.g h2{font-size:var(--step-1);margin-block-end:var(--s-3)}
+.g p:last-child{margin-block-end:0}
+.tile-link{display:inline-flex;align-items:center;min-height:44px;margin-block-start:var(--s-3);font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:var(--s-3) var(--s-5);border:2px solid var(--ink);border-radius:0;background:var(--fill);color:var(--on-fill);font:600 var(--step-0)/1 var(--font-body);text-decoration:none;cursor:pointer;transition:transform var(--d-fast) var(--e-out),background-color var(--d-fast),color var(--d-fast);align-self:flex-start}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn:active{transform:translate3d(0,1px,0)}
+.btn:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+figure{margin:0}
+figure img{display:block;max-inline-size:100%;block-size:auto;border:1px solid var(--line)}
+figcaption{font-size:var(--step-n1);color:var(--muted);margin-block-start:var(--s-2)}
+figcaption a{color:var(--link)}
+.split{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:var(--s-7);align-items:center}
+.split>*{min-inline-size:0}
+.items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s-5);margin-block-start:var(--s-5)}
+.items>div{border-top:1px solid var(--accent2);padding-block-start:var(--s-3)}
+.items p{color:var(--muted);margin:0}
+.close{text-align:start}
+.close .btn{margin-block-start:var(--s-3)}
+footer{border-top:1px solid var(--line);padding-block:var(--s-6);color:var(--muted)}
+footer nav{display:flex;flex-wrap:wrap;gap:var(--s-3);margin-block-end:var(--s-4)}
+footer a{color:var(--link)}
+@media (prefers-reduced-motion:no-preference){
+  .rv{animation:rise var(--d-slow) var(--e-out) both;animation-delay:calc(var(--i,0)*70ms)}
+  @keyframes rise{from{opacity:0;transform:translate3d(0,1rem,0)}}
+  @supports (animation-timeline:view()){
+    .unveil{animation:unveil linear forwards;animation-timeline:view();animation-range:entry 10% cover 35%}
+    @keyframes unveil{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+  }
+  @supports (animation-timeline:scroll()){
+    .rule{transform:scaleX(0);animation:fillrule linear both;animation-timeline:scroll(root)}
+    @keyframes fillrule{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  }
+}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}}
+@media (prefers-contrast:more){:root{--muted:var(--ink);--line:currentColor}}
+@media (forced-colors:active){.btn{border:1px solid}}
+@media (max-width:48rem){
+  .g{grid-template-columns:minmax(0,1fr)}
+  .g>*{grid-column:1/-1!important;grid-row:auto!important}
+  .split{grid-template-columns:minmax(0,1fr);gap:var(--s-5)}
+  .items{grid-template-columns:minmax(0,1fr)}
+}
+body{font-size:clamp(1rem,.95rem + .25vw,1.125rem)}
+a.btn,button,nav a,[class*=btn]{min-height:44px}
+a.btn,nav a,a.skip{display:inline-flex;align-items:center}
+.skip{min-height:44px}
+</style>
+</head>
+<body id="top">
+<div class="rule" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to content</a>
+
+<header>
+  <a class="brand" href="#top">The Hollis Archive</a>
+  <nav aria-label="Primary">
+    <a href="#collections">Collections</a>
+    <a href="#exhibitions">Exhibitions</a>
+    <a href="#access">Planning a visit</a>
+    <a href="#close">Contact</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="hero-title" style="border-top:0">
+    <div class="g">
+      <div class="rv" style="--i:0">
+        <h1 id="hero-title">The Hollis Archive</h1>
+        <p class="lead">Rare books, manuscripts and bindings held in trust by the university, consulted in our reading room for teaching and research.</p>
+        <a class="btn" href="#access">Request a reading room visit</a>
+      </div>
+      <div class="rv" style="--i:1">
+        <svg class="art draw" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><defs><radialGradient id="w42192" cx=".5" cy=".75" r=".8"><stop offset="0" stop-color="#b59b63"/><stop offset="1" stop-color="#b59b63" stop-opacity=".25"/></radialGradient><radialGradient id="h42192"><stop offset="0" stop-color="#b59b63" stop-opacity=".45"/><stop offset="1" stop-color="#b59b63" stop-opacity="0"/></radialGradient></defs><rect width="1200" height="640" fill="#1e140e"/><circle cx="508" cy="330" r="323" fill="url(#h42192)"/><path d="M361 490V207A147 147 0 0 1 655 207V490Z" fill="url(#w42192)" stroke="#904946" stroke-width="6"/><path d="M508 68V490M361 242H655M361 369H655M361 486H655" stroke="#1e140e" stroke-width="9"/><rect x="241" y="490" width="534" height="16" fill="#2b1f18" stroke="#ffeee5" stroke-width="2"/><path d="M0 506H1200" stroke="#473a34" stroke-width="2"/><circle cx="301" cy="360" r="70" fill="url(#h42192)"/><rect x="291" y="378" width="20" height="112" fill="#2b1f18" stroke="#ffeee5" stroke-width="2"/><ellipse cx="301" cy="362" rx="7" ry="15" fill="#b59b63"/><circle cx="715" cy="395" r="70" fill="url(#h42192)"/><rect x="705" y="413" width="20" height="77" fill="#2b1f18" stroke="#ffeee5" stroke-width="2"/><ellipse cx="715" cy="397" rx="7" ry="15" fill="#b59b63"/><rect x="765" y="394" width="22" height="96" fill="#904946" stroke="#ffeee5" stroke-width="2"/><rect x="791" y="370" width="22" height="120" fill="#2b1f18" stroke="#ffeee5" stroke-width="2"/><rect x="817" y="406" width="22" height="84" fill="#cbbab0" stroke="#ffeee5" stroke-width="2"/></svg>
+      </div>
+      <div class="rv" style="--i:2">
+        <h2>Collections</h2>
+        <p>Medieval manuscripts, early printed books, bindings and maps, catalogued for in-person study.</p>
+      </div>
+      <div class="rv" style="--i:3">
+        <h2>Exhibitions</h2>
+        <p>Displays drawn from the stacks, with object labels written for specialists and visitors alike.</p>
+      </div>
+      <div class="rv" style="--i:4">
+        <h2>The reading room</h2>
+        <p>Staff explain the handling rules before you open anything, so the material stays safe for the next reader.</p>
+      </div>
+      <div class="rv" style="--i:5">
+        <h2>Access requests</h2>
+        <p>Tell us what you intend to study and we will have the material ready before your visit.</p>
+        <a class="tile-link" href="#access">Plan a visit</a>
+      </div>
+      <div class="rv" style="--i:6">
+        <h2>Hours and contact</h2>
+        <p>Opening times are confirmed with the reading room before each visit.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="proof" aria-labelledby="proof-title">
+    <div class="split">
+      <figure>
+        <img class="unveil" src="https://cdn.stocksnap.io/img-thumbs/960w/S059QDGBOG.jpg" width="960" height="643" loading="lazy" alt="Open and closed books stacked on a wooden surface, lit warmly from one side.">
+        <figcaption>Photo: <a href="https://stocksnap.io/photo/school-books-S059QDGBOG" rel="noopener">Krzysztof Puszczyński</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license noopener">CC0</a>, via Openverse</figcaption>
+      </figure>
+      <div>
+        <h2 id="proof-title">Held in trust for the university</h2>
+        <p>The Hollis Archive looks after the rare and fragile part of the university library. Items are kept under controlled conditions and made available to students, teachers and visiting researchers who need to study the object itself rather than a copy.</p>
+        <p>Every volume is described in the catalogue with its physical details, so a scholar can judge what a book is before asking to see it.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="collections" aria-labelledby="collections-title">
+    <h2 id="collections-title">Collection areas</h2>
+    <p>Our holdings are grouped by the kind of object and the questions it can answer.</p>
+    <div class="items">
+      <div>
+        <h3>Medieval manuscripts</h3>
+        <p>Vellum codices, books of hours and annotated legal texts, with their original bindings where they survive.</p>
+      </div>
+      <div>
+        <h3>Early printed books</h3>
+        <p>Incunabula and sixteenth-century editions, including copies with marginal notes by former readers.</p>
+      </div>
+      <div>
+        <h3>Bindings and binding tools</h3>
+        <p>Decorated leather and blind-tooled covers, alongside the brasses and rolls used to make them.</p>
+      </div>
+      <div>
+        <h3>Maps and atlases</h3>
+        <p>Hand-coloured charts and engraved atlases, many folded and stored flat for careful handling.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="exhibitions" aria-labelledby="exhibitions-title">
+    <div class="split">
+      <div>
+        <h2 id="exhibitions-title">On display</h2>
+        <p>Exhibitions change through the year. Each one is built around a question, such as how a text travelled between printers or how a reader marked up a page.</p>
+        <p>Object labels give the title, date and place of origin, and explain what to look for in the physical book.</p>
+      </div>
+      <figure>
+        <img class="unveil" src="https://cdn.stocksnap.io/img-thumbs/960w/ANC5ACJ7V0.jpg" width="960" height="608" loading="lazy" alt="A wall of bookshelves filled with bound volumes in muted colours.">
+        <figcaption>Photo: <a href="https://stocksnap.io/photo/books-wall-ANC5ACJ7V0" rel="noopener">Patrick Tomasso</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license noopener">CC0</a>, via Openverse</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="access" aria-labelledby="access-title">
+    <h2 id="access-title">Planning a visit</h2>
+    <p>Reading room access is arranged in advance so that the material can be retrieved and checked before you arrive.</p>
+    <ul>
+      <li>Describe your research topic and the items you want to see, using catalogue references where you have them.</li>
+      <li>Give your institution and the status of your research, so staff can confirm the right level of access.</li>
+      <li>Expect staff to review the request and to suggest comparable items if the originals are unavailable.</li>
+      <li>On arrival, bring the reference you were sent and follow the handling instructions given at the desk.</li>
+    </ul>
+  </section>
+
+  <section id="close" class="close" aria-labelledby="close-title">
+    <h2 id="close-title">Bring a question</h2>
+    <p>If you are not yet sure which collection fits your work, ask the reading room. Staff can point you to the right material and tell you what is worth requesting.</p>
+    <a class="btn" href="#access">Request a reading room visit</a>
+  </section>
+</main>
+
+<footer>
+  <nav aria-label="Footer">
+    <a href="#collections">Collections</a>
+    <a href="#exhibitions">Exhibitions</a>
+    <a href="#access">Planning a visit</a>
+    <a href="#close">Contact</a>
+  </nav>
+  <p>&copy; 2026 The Hollis Archive, special collections of the university library.</p>
+</footer>
+</body>
+</html>

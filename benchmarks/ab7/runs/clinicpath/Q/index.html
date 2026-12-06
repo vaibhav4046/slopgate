@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Northgate Physio, Manchester</title>
+<meta name="description" content="Northgate Physio is a physiotherapy clinic in Manchester for back and joint pain, injury, post-surgery recovery and sport.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400;700&family=Jost:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0c110e;--surface:#161d19;--ink:#e6f7ed;--muted:#b5c1ba;--heading:#e39a77;--link:#d9bb8b;--accent:#d9bb8b;--fill:#d9bb8b;--fill-hover:#ecce9d;--on-fill:#161107;--accent2:#c98f74;--line:#2f3833;--font-display:"Bodoni Moda",Georgia,serif;--font-body:"Jost",sans-serif;--w-display:700;--step-n1:0.875rem;--step-0:clamp(1rem,0.9643rem + 0.1786vw,1.125rem);--step-1:clamp(1.05rem,0.9963rem + 0.2686vw,1.238rem);--step-2:clamp(1.05rem,0.842rem + 1.04vw,1.778rem);--step-3:clamp(1.333rem,0.9519rem + 1.9057vw,2.667rem);--step-4:clamp(2rem,1.4286rem + 2.8571vw,4rem);--step-5:clamp(3rem,2.1429rem + 4.2857vw,6rem);--lh-display:0.95;--track-display:-0.025em;--lh-body:1.5;--s-2:0.5rem;--s-3:0.75rem;--s-4:1rem;--s-5:1.5rem;--s-6:2rem;--s-7:3rem;--s-8:4rem;--section-pad:clamp(5rem,4rem + 6vw,10rem);--hero-min:88svh;--measure:62ch;--gap:var(--s-7);--d-fast:200ms;--d-base:300ms;--d-slow:600ms;--e-out:cubic-bezier(.25,1,.5,1)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background-color:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:var(--step-0);line-height:var(--lh-body);text-wrap:pretty}
+h1,h2,h3{font-family:var(--font-display);font-weight:var(--w-display);line-height:var(--lh-display);letter-spacing:var(--track-display);color:var(--heading);margin:0 0 var(--s-5);text-wrap:balance}
+h1{font-size:var(--step-5)}
+h2{font-size:var(--step-3)}
+h3{font-size:var(--step-1)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+p,li{max-width:var(--measure)}
+section{padding-block:var(--section-pad)}
+main>section,.site-header,.site-footer{max-inline-size:1200px;margin-inline:auto}
+main,.site-header,.site-footer{padding-inline-start:max(20px,env(safe-area-inset-left,0px));padding-inline-end:max(20px,env(safe-area-inset-right,0px))}
+.hero{min-block-size:var(--hero-min);padding-block:clamp(3rem,6vw,6rem) clamp(4rem,7vw,8rem)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:var(--s-7);align-items:center}
+.hero-copy{min-width:0}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-5)}
+.hero .art{min-block-size:min(28rem,60svh);inline-size:100%;block-size:auto;max-inline-size:100%}
+.site-header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--s-3);padding-block:var(--s-5);border-bottom:1px solid var(--line)}
+.brand{font-family:var(--font-display);font-size:var(--step-1);color:var(--ink);text-decoration:none}
+nav ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:var(--s-3)}
+nav a{display:inline-flex;align-items:center;min-height:44px;padding-inline:.5rem;color:var(--link)}
+a{color:var(--link);text-underline-offset:.2em}
+a:hover{color:var(--ink)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:auto;z-index:20;background:var(--fill);color:var(--on-fill);padding:.5rem 1rem}
+.skip:focus{left:1rem;top:1rem}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:.75em 1.4em;border:2px solid var(--ink);border-radius:0;background:var(--fill);color:var(--on-fill);font:600 var(--step-0)/1 var(--font-body);text-decoration:none;cursor:pointer;transition:transform var(--d-fast) var(--e-out),background-color var(--d-fast)}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn:active{transform:translate3d(0,1px,0)}
+.g{column-width:18rem;column-gap:var(--s-5)}
+.g>*{break-inside:avoid;margin-block-end:var(--s-5);min-width:0}
+.tile{background:var(--surface);border:1px solid var(--line);padding:var(--s-6)}
+.tile p{margin:0 0 var(--s-5)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s-7)}
+.split>*{min-width:0}
+.steps{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.steps li{padding-block:var(--s-5);border-bottom:1px solid var(--line)}
+.steps h3{margin-bottom:var(--s-3)}
+.steps p{margin:0}
+.note{color:var(--muted)}
+.contact-list{list-style:none;padding:0;margin:0}
+.contact-list li{padding-block:var(--s-3);border-bottom:1px solid var(--line)}
+.site-footer{padding-block:var(--s-7);border-top:1px solid var(--line);color:var(--muted);font-size:var(--step-n1)}
+.site-footer p{margin:0}
+img,svg{display:block;max-inline-size:100%;block-size:auto}
+@media (max-width:48rem){
+  .hero-grid,.split{grid-template-columns:minmax(0,1fr)}
+  .g{display:grid;grid-template-columns:minmax(0,1fr);column-width:auto}
+  .g>*{grid-column:1/-1}
+  .hero{min-block-size:auto}
+}
+@media (prefers-reduced-motion:no-preference){
+  .rv{animation:fade var(--d-slow) var(--e-out) both;animation-delay:calc(var(--i,0)*90ms)}
+  @keyframes fade{from{opacity:0}}
+  .draw path{stroke-dasharray:1;animation:draw var(--d-slow) var(--e-out) both;animation-delay:calc(var(--k,0)*40ms)}
+  @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+  @supports (animation-timeline: view()) {
+    main>section>*{animation:reveal linear forwards;animation-timeline:view();animation-range:entry 0% entry 40%}
+  }
+  @keyframes reveal{from{transform:translate3d(0,1.5rem,0)}}
+}
+@media (prefers-contrast:more){:root{--muted:var(--ink);--line:currentColor}}
+@media (forced-colors:active){.btn{border:1px solid}}
+a.btn,nav a{display:inline-flex;align-items:center}a.btn,button,nav a,[class*=btn]{min-height:44px}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site-header">
+  <a class="brand" href="#top">Northgate Physio</a>
+  <nav aria-label="Main">
+    <ul>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#first-visit">First visit</a></li>
+      <li><a href="#visit">Visit us</a></li>
+      <li><a href="#book">Book</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <h1 id="hero-title" class="rv" style="--i:0">Physiotherapy that starts with understanding you.</h1>
+        <p class="rv" style="--i:1">Northgate Physio is a Manchester clinic for back and joint pain, injury, recovery after surgery and sport. Every course of treatment begins with a proper assessment.</p>
+        <div class="actions rv" style="--i:2">
+          <a class="btn" href="#book">Book an assessment</a>
+          <a href="#services">See our services</a>
+        </div>
+      </div>
+      <svg class="art draw rv" style="--i:1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect width="1200" height="640" fill="#0c110e"/><g fill="none" stroke="#d9bb8b" stroke-width="1.2"><path d="M575 650L197 650" pathLength="1" style="--k:0"/><path d="M576 642L41 582" pathLength="1" style="--k:1"/><path d="M577 634L209 550" pathLength="1" style="--k:2"/><path d="M579 627L71 449" pathLength="1" style="--k:3"/><path d="M582 620L242 456" pathLength="1" style="--k:4"/><path d="M586 613L131 327" pathLength="1" style="--k:5"/><path d="M591 606L295 371" pathLength="1" style="--k:6"/><path d="M596 601L215 220" pathLength="1" style="--k:7"/><path d="M602 595L366 300" pathLength="1" style="--k:8"/><path d="M608 591L322 135" pathLength="1" style="--k:9"/><path d="M615 587L451 246" pathLength="1" style="--k:10"/><path d="M622 584L445 76" pathLength="1" style="--k:11"/><path d="M630 582L546 213" pathLength="1" style="--k:12"/><path d="M638 580L577 46" pathLength="1" style="--k:13"/><path d="M645 580L645 202" pathLength="1" style="--k:14"/><path d="M653 580L713 46" pathLength="1" style="--k:15"/><path d="M661 582L745 213" pathLength="1" style="--k:16"/><path d="M668 584L846 76" pathLength="1" style="--k:17"/><path d="M676 587L840 246" pathLength="1" style="--k:18"/><path d="M683 591L969 135" pathLength="1" style="--k:19"/><path d="M689 595L925 300" pathLength="1" style="--k:20"/><path d="M695 601L1075 220" pathLength="1" style="--k:21"/><path d="M700 606L996 371" pathLength="1" style="--k:22"/><path d="M705 613L1160 327" pathLength="1" style="--k:23"/><path d="M708 620L1049 456" pathLength="1" style="--k:24"/><path d="M711 627L1219 449" pathLength="1" style="--k:25"/><path d="M714 634L1082 550" pathLength="1" style="--k:26"/><path d="M715 642L1250 582" pathLength="1" style="--k:27"/><path d="M715 650L1093 650" pathLength="1" style="--k:28"/><path d="M466 650A179 179 0 0 1 825 650" pathLength="1" style="--k:28"/><path d="M357 650A288 288 0 0 1 933 650" pathLength="1" style="--k:29"/><path d="M249 650A397 397 0 0 1 1042 650" pathLength="1" style="--k:30"/><rect x="22" y="22" width="1156" height="596" pathLength="1" style="--k:32"/><rect x="34" y="34" width="1132" height="572" pathLength="1" style="--k:33"/></g><polygon points="445,650 445,610 505,610 505,570 575,570 575,530 715,530 715,570 785,570 785,610 845,610 845,650" fill="#161d19" stroke="#d9bb8b" stroke-width="1.2"/></svg>
+    </div>
+  </section>
+
+  <section id="services" aria-labelledby="services-title">
+    <h2 id="services-title">Services</h2>
+    <div class="g">
+      <article class="tile">
+        <h3>Back and neck pain</h3>
+        <p>Stiffness, ache or pain that keeps coming back. We find out what is driving it and build a plan you can carry into daily life.</p>
+        <a href="#book">Book an assessment for back or neck pain</a>
+      </article>
+      <article class="tile">
+        <h3>Joint pain</h3>
+        <p>Knees, hips, shoulders and other joints that catch, swell or ache when you move. Treatment focuses on strength, movement and load.</p>
+        <a href="#book">Book an assessment for joint pain</a>
+      </article>
+      <article class="tile">
+        <h3>Recovery after surgery</h3>
+        <p>Rehabilitation planned around your procedure and your goals, with clear steps for each stage of getting back to normal activity.</p>
+        <a href="#book">Book an assessment for post-surgery recovery</a>
+      </article>
+      <article class="tile">
+        <h3>Sports injuries</h3>
+        <p>Strains, sprains and overuse injuries, assessed and managed so you can return to training with confidence and without rushing it.</p>
+        <a href="#book">Book an assessment for a sports injury</a>
+      </article>
+      <article class="tile">
+        <h3>Work and posture</h3>
+        <p>Desk-based or physically demanding work causing strain? We look at how you move through the working day and adjust what you can change.</p>
+        <a href="#book">Book an assessment for work-related strain</a>
+      </article>
+    </div>
+  </section>
+
+  <section id="first-visit" class="split" aria-labelledby="first-title">
+    <div>
+      <h2 id="first-title">What happens at your first visit</h2>
+      <p class="note">Your first appointment is a full assessment, not a quick check. There is time to talk, time to move, and time to agree what happens next.</p>
+    </div>
+    <ol class="steps">
+      <li>
+        <h3>We listen</h3>
+        <p>You tell us what happened, what you have tried so far, and what you want to be able to do again.</p>
+      </li>
+      <li>
+        <h3>We examine</h3>
+        <p>We test how the affected area moves, loads and responds, and look at the wider picture that may be contributing.</p>
+      </li>
+      <li>
+        <h3>We agree a plan</h3>
+        <p>You leave with a clear explanation of what we found and a plan you have helped to shape.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section id="visit" class="split" aria-labelledby="visit-title">
+    <div>
+      <h2 id="visit-title">Visit us in Manchester</h2>
+      <p>Northgate Physio, [street address], Manchester, [postcode].</p>
+    </div>
+    <div>
+      <p class="note">Directions and nearby transport options will appear here once the address is confirmed.</p>
+    </div>
+  </section>
+
+  <section id="hours" aria-labelledby="hours-title">
+    <h2 id="hours-title">Opening hours</h2>
+    <p>[Opening hours to be confirmed before publishing.]</p>
+  </section>
+
+  <section id="book" aria-labelledby="book-title">
+    <h2 id="book-title">Book your assessment</h2>
+    <p>Tell us where it hurts, what you have already done about it, and what you want to get back to. Then get in touch and we will arrange a time.</p>
+    <ul class="contact-list">
+      <li>Phone: [phone number]</li>
+      <li>Email: [email address]</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p>&copy; 2026 Northgate Physio, Manchester.</p>
+</footer>
+</body>
+</html>

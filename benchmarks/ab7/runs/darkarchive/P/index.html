@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Hollis Archive | Rare Books and Manuscripts</title>
+<meta name="description" content="The Hollis Archive is the university rare-books library: manuscripts, early printed books and archives, open to scholars and visitors in the reading room.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Spectral:wght@400;600&display=swap">
+<style>
+:root{--s-1:.25rem;color-scheme:dark;--bg:#190d06;--surface:#26180f;--ink:#ffeee5;--muted:#cbbab0;--heading:#c9aa60;--link:#bc726a;--accent:#bc726a;--fill:#88443d;--fill-hover:#76332d;--on-fill:#ffffff;--accent2:#b49c63;--line:#42332a;--font-display:"Cinzel",Georgia,serif;--font-body:"Spectral",Georgia,serif;--w-display:700;--step-n1:clamp(0.875rem,0.857rem + 0.09vw,0.938rem);--step-0:clamp(1rem,0.9643rem + 0.1786vw,1.125rem);--step-1:clamp(1.085rem,0.775rem + 1.55vw,2.17rem);--step-2:clamp(1.302rem,0.93rem + 1.86vw,2.604rem);--step-3:clamp(1.562rem,1.1154rem + 2.2329vw,3.125rem);--step-5:clamp(2.25rem,1.6071rem + 3.2143vw,4.5rem);--lh-display:1.05;--track-display:-0.01em;--lh-body:1.6;--s-2:0.5rem;--s-3:0.75rem;--s-4:1rem;--s-5:1.5rem;--s-6:2rem;--s-7:3rem;--s-8:4rem;--section-pad:clamp(2rem,1.5rem + 2vw,3.5rem);--d-fast:180ms;--d-base:280ms;--d-slow:500ms;--e-out:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box}
+body{margin:0;background-color:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:var(--step-0);line-height:var(--lh-body);text-wrap:pretty;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+h1,h2,h3{font-family:var(--font-display);font-weight:var(--w-display);line-height:var(--lh-display);letter-spacing:var(--track-display);color:var(--heading);margin:0 0 var(--s-5);text-wrap:balance}
+h1{font-size:var(--step-5)}
+h2{font-size:var(--step-3)}
+h3{font-size:var(--step-1)}
+p,li,dd{max-width:72ch}
+p{margin:0 0 var(--s-4)}
+ul,ol{margin:0 0 var(--s-4);padding-inline-start:1.25rem}
+li{margin-block-end:var(--s-2)}
+a{color:var(--link);text-underline-offset:.2em}
+a:hover{color:var(--ink)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+small,figcaption{font-size:var(--step-n1);color:var(--muted)}
+figure{margin:0}
+img,svg{display:block;max-inline-size:100%;block-size:auto}
+section{padding-block:var(--section-pad)}
+.wrap{max-inline-size:1200px;margin-inline:auto;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
+.skip{position:absolute;left:-999px;top:0;z-index:5;min-height:44px;display:inline-flex;align-items:center;padding:var(--s-2) var(--s-4);background:var(--surface);color:var(--ink)}
+.skip:focus{left:1rem;top:1rem}
+header.wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s-3);padding-block:var(--s-4);border-block-end:1px solid var(--line)}
+.brand{display:inline-flex;align-items:center;min-height:44px;font-family:var(--font-display);font-weight:700;font-size:var(--step-1);color:var(--heading);text-decoration:none}
+.brand:hover{color:var(--ink)}
+nav ul{display:flex;flex-wrap:wrap;gap:var(--s-2);list-style:none;margin:0;padding:0}
+nav a{display:inline-flex;align-items:center;min-height:44px;padding-inline:.5rem;color:var(--ink);text-decoration:none}
+nav a:hover{color:var(--heading);text-decoration:underline}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:.75em 1.4em;border:1px solid currentColor;border-radius:4px;background:transparent;color:var(--accent);font:600 var(--step-0)/1 var(--font-body);text-decoration:none;cursor:pointer;transition:transform var(--d-fast) var(--e-out),background-color var(--d-fast),color var(--d-fast)}
+.btn:hover{background:var(--fill);color:var(--on-fill)}
+.btn:active{transform:translate3d(0,1px,0)}
+.btn.solid{background:var(--fill);border-color:var(--fill);color:var(--on-fill)}
+.btn.solid:hover{background:var(--fill-hover);border-color:var(--fill-hover)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:var(--s-7);align-items:center}
+.hero h1{font-size:clamp(2.6rem,1.2rem + 6vw,6rem);line-height:1;font-weight:600;padding-block-end:var(--s-5);border-block-end:2px solid var(--fill);margin-block-end:var(--s-5);overflow-wrap:break-word}
+.hero .lede{font-size:var(--step-1);line-height:1.4;color:var(--ink);max-width:36ch}
+.hero .art{min-block-size:min(28rem,60svh);inline-size:100%;block-size:100%}
+.hero-links{margin-block-start:var(--s-5);display:flex;flex-wrap:wrap;gap:var(--s-2) var(--s-5)}
+.g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s-5);border-block:3px double var(--ink);padding-block:var(--s-5)}
+.g>*{min-inline-size:0}
+.g>:first-child{grid-column:span 3;column-count:2;column-gap:var(--s-5)}
+.g>:first-child>*{break-inside:avoid}
+.g>:first-child h2{column-span:all}
+.g .brief{padding-block-end:var(--s-5);border-block-end:1px solid var(--line);margin-block-end:var(--s-5)}
+.g .brief:last-child{border-block-end:0}
+.g .brief h3{font-size:var(--step-0);margin-block-end:var(--s-2)}
+.lead-photo{margin-block-end:var(--s-5)}
+.lead-photo img{inline-size:100%;block-size:auto;aspect-ratio:3/2;object-fit:cover;border:1px solid var(--line)}
+.specs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:var(--s-3) var(--s-6);margin:0}
+.specs dt{font-family:var(--font-display);color:var(--heading);font-weight:700}
+.specs dd{margin:0}
+.steps{padding:0;margin:0;list-style:none;border-block-start:1px solid var(--line)}
+.steps li{padding-block:var(--s-4);border-block-end:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s-2);margin:0}
+.ornament{display:block;inline-size:min(14rem,60%);margin:var(--s-5) auto;color:var(--accent2)}
+form{display:grid;gap:var(--s-5);max-inline-size:40rem}
+.field{display:grid;gap:var(--s-2)}
+label{font-weight:600}
+input,textarea{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--accent2);border-radius:2px;padding:var(--s-3) var(--s-4);min-block-size:44px;inline-size:100%;max-inline-size:100%}
+textarea{min-block-size:8rem;resize:vertical}
+input:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.hint{color:var(--muted);font-size:var(--step-n1)}
+.status{min-block-size:1.5em;color:var(--ink)}
+footer.wrap{border-block-start:3px double var(--ink);padding-block:var(--s-6);display:grid;gap:var(--s-4)}
+footer nav ul{gap:var(--s-3)}
+.rv{}
+@media (prefers-reduced-motion:no-preference){.rv{animation:rise var(--d-slow) var(--e-out) both;animation-delay:calc(var(--i,0)*70ms)}@keyframes rise{from{opacity:0;transform:translate3d(0,1rem,0)}}}
+@media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){main section>*{animation:reveal linear forwards;animation-timeline:view();animation-range:entry 0% entry 40%}@keyframes reveal{from{opacity:0;transform:translate3d(0,1.5rem,0)}}}}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}}
+@media (prefers-contrast:more){:root{--muted:var(--ink);--line:currentColor}}
+@media (forced-colors:active){.btn{border:1px solid}}
+@media (max-width:48rem){
+  .hero-grid{grid-template-columns:minmax(0,1fr);gap:var(--s-6)}
+  .g{grid-template-columns:minmax(0,1fr)}
+  .g>:first-child{grid-column:1/-1;column-count:1}
+  .specs{grid-template-columns:minmax(0,1fr)}
+}
+@media (min-width:48rem){
+  .steps li{grid-template-columns:minmax(0,1fr)}
+}
+a.btn,nav a{display:inline-flex;align-items:center}a.btn,button,nav a,[class*=btn]{min-height:44px}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<header class="wrap">
+  <a class="brand" href="#top">The Hollis Archive</a>
+  <nav aria-label="Primary">
+    <ul>
+      <li><a href="#collections">Collections</a></li>
+      <li><a href="#reading-room">Reading room</a></li>
+      <li><a href="#using">Using the archive</a></li>
+      <li><a href="#request">Request access</a></li>
+      <li><a href="#visit">Visit</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+
+  <section class="wrap hero" id="top" aria-labelledby="hero-title">
+    <div class="hero-grid">
+      <div>
+        <p class="lede rv" style="--i:0">Manuscripts, early printed books and university archives, held for study and open to qualified readers in the reading room.</p>
+        <h1 id="hero-title" class="rv" style="--i:1">The Hollis Archive</h1>
+        <div class="hero-links rv" style="--i:2">
+          <a class="btn solid" href="#request">Request access to the collections</a>
+          <a class="btn" href="#visit">Plan your visit</a>
+        </div>
+      </div>
+      <svg class="art rv" style="--i:3" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><defs><radialGradient id="w42368" cx=".5" cy=".75" r=".8"><stop offset="0" stop-color="#b49c63"/><stop offset="1" stop-color="#b49c63" stop-opacity=".25"/></radialGradient><radialGradient id="h42368"><stop offset="0" stop-color="#b49c63" stop-opacity=".45"/><stop offset="1" stop-color="#b49c63" stop-opacity="0"/></radialGradient></defs><rect width="1200" height="640" fill="#190d06"/><circle cx="567" cy="330" r="295" fill="url(#h42368)"/><path d="M433 490V194A134 134 0 0 1 701 194V490Z" fill="url(#w42368)" stroke="#88443d" stroke-width="6"/><path d="M567 68V490M433 226H701M433 341H701M433 449H701" stroke="#190d06" stroke-width="9"/><rect x="313" y="490" width="508" height="16" fill="#26180f" stroke="#ffeee5" stroke-width="2"/><path d="M0 506H1200" stroke="#42332a" stroke-width="2"/><circle cx="373" cy="396" r="70" fill="url(#h42368)"/><rect x="363" y="414" width="20" height="76" fill="#26180f" stroke="#ffeee5" stroke-width="2"/><ellipse cx="373" cy="398" rx="7" ry="15" fill="#b49c63"/><circle cx="761" cy="354" r="70" fill="url(#h42368)"/><rect x="751" y="372" width="20" height="118" fill="#26180f" stroke="#ffeee5" stroke-width="2"/><ellipse cx="761" cy="356" rx="7" ry="15" fill="#b49c63"/><rect x="811" y="394" width="22" height="96" fill="#88443d" stroke="#ffeee5" stroke-width="2"/><rect x="837" y="370" width="22" height="120" fill="#26180f" stroke="#ffeee5" stroke-width="2"/><rect x="863" y="406" width="22" height="84" fill="#cbbab0" stroke="#ffeee5" stroke-width="2"/></svg>
+    </div>
+  </section>
+
+  <section class="wrap" id="collections" aria-labelledby="collections-title">
+    <div class="g">
+      <div>
+        <h2 id="collections-title">Collections</h2>
+        <figure class="lead-photo">
+          <img src="https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvdXB3azYyMjk1NTQ0LXdpa2ltZWRpYS1pbWFnZS1rb3dtdXQ4OC5qcGc.jpg" width="1024" height="683" alt="A stack of old leather-bound books with worn spines" loading="eager" fetchpriority="high">
+          <figcaption>Photo: <a href="https://www.rawpixel.com/image/3296008/free-photo-image-old-book-couch-reading" rel="noopener">rawpixel</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license noopener">CC0</a>, via Openverse</figcaption>
+        </figure>
+        <p>The library holds rare printed books, manuscripts and archival records gathered by the university over its history. Items are kept in climate-controlled stacks and are consulted under supervision, so that the material outlasts the people who read it.</p>
+        <p>Holdings are described in the catalogue, and staff can advise on which items suit a particular line of research. Digital surrogates exist for some works, but many items can only be studied in person.</p>
+        <p>Each item is handled with clean hands, on supported cradles and with weights where needed. Readers are asked to bring pencils and notebooks rather than pens.</p>
+        <dl class="specs">
+          <dt>Manuscripts</dt>
+          <dd>Letters, account books, lecture notes and other hand-written material from the university and its benefactors.</dd>
+          <dt>Early printed books</dt>
+          <dd>Works printed before the close of the early modern period, including bindings, marginalia and printers' errata.</dd>
+          <dt>Maps and atlases</dt>
+          <dd>Large-format sheets that are consulted flat, on request, under the supervision of reading room staff.</dd>
+          <dt>University archives</dt>
+          <dd>Records of the institution's governing bodies, departments and student life.</dd>
+        </dl>
+      </div>
+      <aside aria-labelledby="briefs-title">
+        <h2 id="briefs-title" style="font-size:var(--step-1)">In brief</h2>
+        <div class="brief" id="reading-room">
+          <h3>Reading room</h3>
+          <p>Materials are consulted at the reading room tables. Lockers are provided for bags and coats.</p>
+          <a href="#visit">Visiting information</a>
+        </div>
+        <div class="brief">
+          <h3>Requesting materials</h3>
+          <p>Items are retrieved from the stacks on request and usually arrive within the working day.</p>
+          <a href="#using">How to request</a>
+        </div>
+        <div class="brief">
+          <h3>Conservation</h3>
+          <p>The conservation studio treats damaged items and advises on safe handling for readers.</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="wrap" id="using" aria-labelledby="using-title">
+    <h2 id="using-title">Using the archive</h2>
+    <p>Access is granted to researchers, students and members of the public who need to consult primary sources. Please read the steps below before you arrive.</p>
+    <ol class="steps">
+      <li><strong>Register as a reader.</strong> Complete the access request below with your name, institution and a short description of your research.</li>
+      <li><strong>Search the catalogue.</strong> Note the shelfmarks of the items you want to see, so staff can retrieve them without delay.</li>
+      <li><strong>Book a reading room seat.</strong> Requests for materials are made for a specific date and time.</li>
+      <li><strong>Handle with care.</strong> Use the supports provided, turn pages from the corner and keep food and drink outside the room.</li>
+    </ol>
+    <img class="ornament" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 280 40'%3E%3Cpath d='M10 20H110M170 20H270' stroke='%23b49c63' stroke-width='1.5' fill='none'/%3E%3Cpath d='M140 6C128 14 128 26 140 34C152 26 152 14 140 6Z' fill='%23b49c63'/%3E%3C/svg%3E" width="280" height="40" alt="" aria-hidden="true">
+  </section>
+
+  <section class="wrap" id="request" aria-labelledby="request-title">
+    <h2 id="request-title">Request access</h2>
+    <p>Tell us who you are and what you intend to study. Staff will reply with the reading room arrangements for your visit.</p>
+    <form id="access-form" novalidate>
+      <div class="field">
+        <label for="f-name">Full name</label>
+        <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-hint">
+        <span id="f-name-hint" class="hint">Required.</span>
+      </div>
+      <div class="field">
+        <label for="f-email">Email address</label>
+        <input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="f-email-hint">
+        <span id="f-email-hint" class="hint">Required. We reply to this address.</span>
+      </div>
+      <div class="field">
+        <label for="f-inst">Institution or affiliation</label>
+        <input id="f-inst" name="institution" type="text" autocomplete="organization">
+      </div>
+      <div class="field">
+        <label for="f-topic">Research topic</label>
+        <textarea id="f-topic" name="topic" rows="5" aria-describedby="f-topic-hint"></textarea>
+        <span id="f-topic-hint" class="hint">A few sentences are enough.</span>
+      </div>
+      <div>
+        <button class="btn solid" type="submit">Send request</button>
+      </div>
+      <p class="status" id="form-status" role="status"></p>
+    </form>
+  </section>
+
+  <section class="wrap" id="visit" aria-labelledby="visit-title">
+    <h2 id="visit-title">Visit</h2>
+    <p>Opening times, step-free access and the route to the reading room are listed on the visit page. Please allow time to register on arrival.</p>
+    <p><a class="btn" href="#top">Return to the top</a></p>
+  </section>
+
+</main>
+
+<footer class="wrap">
+  <p>The Hollis Archive is the rare-books library of the university. Contact details are published on the visit page.</p>
+  <nav aria-label="Footer">
+    <ul>
+      <li><a href="#collections">Collections</a></li>
+      <li><a href="#using">Using the archive</a></li>
+      <li><a href="#request">Request access</a></li>
+      <li><a href="#visit">Visit</a></li>
+    </ul>
+  </nav>
+</footer>
+
+<script>
+(function () {
+  var form = document.getElementById('access-form');
+  var status = document.getElementById('form-status');
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    var name = document.getElementById('f-name');
+    var email = document.getElementById('f-email');
+    var problems = [];
+    if (!name.value.trim()) problems.push('Full name is required.');
+    if (!email.value.trim() || email.value.indexOf('@') < 1) problems.push('Enter a valid email address.');
+    if (problems.length) {
+      status.textContent = problems.join(' ');
+      (name.value.trim() ? email : name).focus();
+      return;
+    }
+    status.textContent = 'Thank you. This page does not send requests yet; please use the contact details on the visit page.';
+  });
+})();
+</script>
+</body>
+</html>

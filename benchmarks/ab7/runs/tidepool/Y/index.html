@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tidepool Trust | Protecting the coast that protects us</title>
+<meta name="description" content="Tidepool Trust restores shorelines, kelp forests and seagrass meadows, and trains communities to monitor the coast they depend on.">
+<meta name="theme-color" content="#0B2330">
+<style>
+  :root {
+    --paper: #F6F3EC;
+    --paper-2: #EEE8DA;
+    --ink: #0E2A38;
+    --muted: #4A5E66;
+    --sea: #0F5C6E;
+    --sea-deep: #0A4452;
+    --coral: #A8402B;
+    --line: #D9D2C3;
+    --white: #FFFFFF;
+    --night: #0B2330;
+    --night-2: #113241;
+    --glass: #7FD1C7;
+    --night-text: #EAF4F2;
+    --night-muted: #A9C4C6;
+    --radius: 18px;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color-scheme: light;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 400 1.0625rem/1.6 var(--sans);
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    overflow-x: hidden;
+  }
+  img, svg { max-width: 100%; display: block; }
+  a { color: var(--sea); text-underline-offset: 3px; }
+  a:hover { color: var(--sea-deep); }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 500; line-height: 1.12; margin: 0 0 0.5em; letter-spacing: -0.01em; }
+  h1 { font-size: clamp(2.3rem, 6vw, 4.4rem); }
+  h2 { font-size: clamp(1.8rem, 3.6vw, 2.8rem); }
+  h3 { font-size: 1.35rem; }
+  p { margin: 0 0 1em; }
+  .wrap { max-width: 1180px; margin: 0 auto; }
+  .eyebrow {
+    font: 600 0.8rem/1.2 var(--sans);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--sea);
+    margin: 0 0 1rem;
+  }
+
+  /* Focus: visible on every surface */
+  :focus-visible { outline: 3px solid var(--coral); outline-offset: 3px; border-radius: 4px; }
+  .on-night :focus-visible { outline-color: var(--glass); }
+
+  .skip {
+    position: absolute; left: 16px; top: -100px; z-index: 100;
+    background: var(--ink); color: var(--white); padding: 12px 18px; border-radius: 10px; text-decoration: none; font-weight: 600;
+  }
+  .skip:focus { top: 12px; }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+    min-height: 48px; padding: 0.7rem 1.3rem; border-radius: 999px;
+    font: 600 1rem/1.2 var(--sans); text-decoration: none; border: 2px solid transparent; cursor: pointer;
+    transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+  }
+  .btn-primary { background: var(--sea); color: var(--white); }
+  .btn-primary:hover { background: var(--sea-deep); color: var(--white); }
+  .btn-ghost { border-color: var(--ink); color: var(--ink); background: transparent; }
+  .btn-ghost:hover { background: var(--ink); color: var(--paper); }
+  .btn-glass { background: var(--glass); color: var(--night); }
+  .btn-glass:hover { background: var(--white); color: var(--night); }
+
+  /* Header */
+  .site-header {
+    position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50;
+    background: rgba(246, 243, 236, 0.94);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .site-header .wrap {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 20px;
+    padding-block: 10px;
+  }
+  .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-family: var(--serif); font-size: 1.3rem; min-height: 44px; }
+  .brand:hover { color: var(--ink); }
+  .brand small { display: block; font: 600 0.68rem/1 var(--sans); letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); margin-top: 3px; }
+  .primary-nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 4px; }
+  .primary-nav a {
+    display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px;
+    color: var(--ink); text-decoration: none; font-weight: 500; border-radius: 8px;
+  }
+  .primary-nav a:not(.btn):hover { background: var(--paper-2); color: var(--ink); }
+  .primary-nav a.btn-primary, .primary-nav a.btn-primary:hover { color: var(--white); }
+  .primary-nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; }
+  .primary-nav .btn { margin-left: 6px; min-height: 44px; padding: 0.4rem 1.1rem; font-size: 0.95rem; }
+
+  /* Hero */
+  .hero { padding-block: clamp(48px, 9vw, 110px) clamp(56px, 8vw, 96px); position: relative; overflow: hidden; }
+  .hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: clamp(32px, 5vw, 64px); align-items: center; }
+  .hero-grid > * { min-width: 0; }
+  .hero h1 em { color: var(--sea); font-style: italic; }
+  .lead { font-size: clamp(1.1rem, 2vw, 1.3rem); color: var(--muted); max-width: 36ch; margin-bottom: 2rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .hero-art { width: 100%; height: auto; aspect-ratio: 1 / 1; max-width: 520px; margin-inline: auto; }
+  .hero-art .drift { animation: drift 14s ease-in-out infinite alternate; }
+  .hero-art .drift-2 { animation: drift 18s ease-in-out infinite alternate-reverse; }
+  @keyframes drift { from { transform: translateX(-12px); } to { transform: translateX(12px); } }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .hero-art .drift, .hero-art .drift-2 { animation: none; }
+    * { transition: none !important; }
+  }
+
+  /* Night band: stats */
+  .night { background: var(--night); color: var(--night-text); }
+  .night a { color: var(--glass); }
+  .night .eyebrow { color: var(--glass); }
+  .stats { padding-block: clamp(48px, 7vw, 80px); }
+  .stats-head { max-width: 640px; margin-bottom: 40px; }
+  .stats-head h2 { color: var(--white); }
+  .stats-head p { color: var(--night-muted); }
+  .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0; margin: 0; border-top: 1px solid rgba(127, 209, 199, 0.3); }
+  .stat { padding: 28px 24px 28px 0; border-bottom: 1px solid rgba(127, 209, 199, 0.3); }
+  .stat { display: flex; flex-direction: column; }
+  .stat dt { font: 500 0.95rem/1.4 var(--sans); color: var(--night-muted); order: 2; margin: 8px 0 0; }
+  .stat dd { order: 1; margin: 0; font-family: var(--serif); font-size: clamp(2.4rem, 5vw, 3.4rem); line-height: 1; color: var(--white); }
+  .visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: -1px; padding: 0; border: 0; }
+  .sample-note { margin-top: 20px; font-size: 0.9rem; color: var(--night-muted); }
+
+  /* Sections */
+  section.block { padding-block: clamp(64px, 9vw, 112px); }
+  .section-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px 40px; margin-bottom: 48px; }
+  .section-head > div { max-width: 640px; }
+  .section-head p { color: var(--muted); margin: 0; }
+
+  .programs { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; list-style: none; padding: 0; margin: 0; }
+  .program {
+    background: var(--white); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 32px 28px; display: flex; flex-direction: column; min-width: 0;
+    box-shadow: 0 1px 0 rgba(14, 42, 56, 0.04), 0 18px 40px -28px rgba(14, 42, 56, 0.35);
+  }
+  .program .icon { width: 56px; height: 56px; border-radius: 14px; background: var(--paper-2); display: grid; place-items: center; margin-bottom: 24px; }
+  .program p { color: var(--muted); }
+  .program .more { margin-top: auto; font-weight: 600; text-decoration: none; color: var(--sea); display: inline-flex; min-height: 44px; align-items: center; }
+  .program .more::after { content: " \2192"; }
+
+  /* Quote */
+  .quote { background: var(--paper-2); }
+  .quote-inner { display: grid; grid-template-columns: 1fr; gap: 24px; max-width: 880px; margin-inline: auto; text-align: left; }
+  blockquote { margin: 0; font-family: var(--serif); font-size: clamp(1.5rem, 3vw, 2.2rem); line-height: 1.3; color: var(--ink); }
+  blockquote::before { content: "\201C"; color: var(--coral); }
+  blockquote::after { content: "\201D"; color: var(--coral); }
+  figcaption { color: var(--muted); font-weight: 500; margin-top: 16px; }
+
+  /* Get involved */
+  .involve { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: clamp(28px, 5vw, 64px); align-items: start; }
+  .involve > * { min-width: 0; }
+  .paths { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
+  .paths li { border-top: 1px solid var(--line); padding-top: 18px; }
+  .paths h3 { font-size: 1.2rem; margin-bottom: 4px; }
+  .paths p { color: var(--muted); margin-bottom: 8px; }
+  .signup {
+    background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(24px, 4vw, 40px);
+    box-shadow: 0 24px 60px -36px rgba(14, 42, 56, 0.45);
+  }
+  .signup h3 { font-size: 1.6rem; }
+  .field { display: grid; gap: 8px; margin-bottom: 18px; }
+  .field label { font-weight: 600; }
+  .field input {
+    font: 1rem/1.4 var(--sans); min-height: 48px; padding: 10px 14px; border: 2px solid #6B7D83; border-radius: 12px;
+    background: var(--white); color: var(--ink); width: 100%;
+  }
+  .field input:focus { border-color: var(--sea); outline: 3px solid var(--coral); outline-offset: 2px; }
+  .field input[aria-invalid="true"] { border-color: var(--coral); }
+  .hint { font-size: 0.92rem; color: var(--muted); margin: 0; }
+  .form-status { min-height: 1.5em; margin: 14px 0 0; font-weight: 600; }
+  .form-status.error { color: var(--coral); }
+  .form-status.ok { color: var(--sea); }
+  .check { display: flex; gap: 10px; align-items: flex-start; font-size: 0.95rem; color: var(--muted); margin: 0 0 18px; }
+  .check input { width: 22px; height: 22px; margin: 2px 0 0; flex: none; accent-color: var(--sea); }
+  .check label { cursor: pointer; }
+
+  /* Footer */
+  .site-footer { background: var(--ink); color: var(--night-text); padding-block: 56px 32px; }
+  .site-footer a { color: var(--white); }
+  .footer-grid { display: grid; grid-template-columns: 1.4fr repeat(2, 1fr); gap: 32px; }
+  .footer-grid > * { min-width: 0; }
+  .footer-grid h2 { font: 600 0.8rem/1.2 var(--sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--glass); margin-bottom: 14px; }
+  .footer-grid ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+  .footer-grid li a { display: inline-flex; min-height: 40px; align-items: center; text-decoration: none; }
+  .footer-grid li a:hover { text-decoration: underline; }
+  .footer-brand { font-family: var(--serif); font-size: 1.6rem; color: var(--white); margin-bottom: 8px; }
+  .legal { margin-top: 40px; padding-top: 22px; border-top: 1px solid rgba(234, 244, 242, 0.18); font-size: 0.9rem; color: var(--night-muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
+
+  /* Narrow screens */
+  @media (max-width: 900px) {
+    .hero-grid, .involve { grid-template-columns: 1fr; }
+    .hero-art { max-width: 420px; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .footer-grid > :first-child { grid-column: 1 / -1; }
+  }
+  @media (max-width: 560px) {
+    .primary-nav .btn { margin-left: 0; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .actions .btn { width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true" focusable="false">
+        <circle cx="18" cy="18" r="17" fill="#0F5C6E"/>
+        <path d="M5 20c4-4 8-4 13 0s9 4 13 0" fill="none" stroke="#7FD1C7" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M5 26c4-4 8-4 13 0s9 4 13 0" fill="none" stroke="#F6F3EC" stroke-width="2.2" stroke-linecap="round" opacity="0.9"/>
+        <circle cx="18" cy="12" r="3.2" fill="#F6F3EC"/>
+      </svg>
+      <span>Tidepool Trust<small>Marine conservation</small></span>
+    </a>
+    <nav class="primary-nav" aria-label="Primary">
+      <ul>
+        <li><a href="#work">Our work</a></li>
+        <li><a href="#impact">Impact</a></li>
+        <li><a href="#stories">Stories</a></li>
+        <li><a href="#get-involved">Get involved</a></li>
+        <li><a class="btn btn-primary" href="#donate">Donate</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- Hero -->
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Shoreline, kelp and seagrass restoration</p>
+        <h1 id="hero-title">Protect the coast that <em>protects us.</em></h1>
+        <p class="lead">Tidepool Trust restores the reefs, kelp forests and seagrass meadows that buffer storms, store carbon and feed coastal communities. We do the work with the people who live beside the water.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#get-involved">Volunteer on the shore</a>
+          <a class="btn btn-ghost" href="#work">See our programmes</a>
+        </div>
+      </div>
+
+      <svg class="hero-art" viewBox="0 0 520 520" role="img" aria-label="Layered abstract waves in sea-green and teal above a pale sandy shore" focusable="false">
+        <defs>
+          <linearGradient id="sky" x1="0" x2="0" y1="0" y2="1">
+            <stop offset="0" stop-color="#E9E1CC"/>
+            <stop offset="1" stop-color="#F6F3EC"/>
+          </linearGradient>
+          <linearGradient id="deep" x1="0" x2="0" y1="0" y2="1">
+            <stop offset="0" stop-color="#0F5C6E"/>
+            <stop offset="1" stop-color="#0B2330"/>
+          </linearGradient>
+        </defs>
+        <rect width="520" height="520" rx="260" fill="url(#sky)"/>
+        <circle cx="360" cy="150" r="54" fill="#A8402B" opacity="0.88"/>
+        <g class="drift">
+          <path d="M0 230 C90 190 160 270 260 232 S430 196 520 240 V520 H0Z" fill="#7FD1C7" opacity="0.7"/>
+        </g>
+        <g class="drift-2">
+          <path d="M0 290 C100 252 180 330 280 292 S440 258 520 300 V520 H0Z" fill="#2E8A9A"/>
+        </g>
+        <path d="M0 350 C110 318 190 384 300 348 S460 318 520 352 V520 H0Z" fill="url(#deep)"/>
+        <g fill="none" stroke="#F6F3EC" stroke-width="3" stroke-linecap="round" opacity="0.55">
+          <path d="M110 404 q24 -18 48 0 t48 0"/>
+          <path d="M300 430 q24 -18 48 0 t48 0"/>
+          <path d="M190 470 q24 -18 48 0 t48 0"/>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <!-- Impact -->
+  <section class="night stats on-night" id="impact" aria-labelledby="impact-title">
+    <div class="wrap">
+      <div class="stats-head">
+        <p class="eyebrow">Impact</p>
+        <h2 id="impact-title">Measured in metres of living shoreline.</h2>
+        <p>Every project is surveyed before we start and again after. These are the headline totals across our current programmes.</p>
+      </div>
+      <dl class="stat-grid">
+        <div class="stat">
+          <dt>Shoreline restored or stabilised</dt>
+          <dd>42 km</dd>
+        </div>
+        <div class="stat">
+          <dt>Kelp and seagrass under active recovery</dt>
+          <dd>180 ha</dd>
+        </div>
+        <div class="stat">
+          <dt>Volunteer survey hours logged this year</dt>
+          <dd>1,650</dd>
+        </div>
+        <div class="stat">
+          <dt>Coastal communities with a trained monitor</dt>
+          <dd>26</dd>
+        </div>
+      </dl>
+      <p class="sample-note">Figures shown are sample values for this design and must be replaced with verified programme data before publication.</p>
+    </div>
+  </section>
+
+  <!-- Programmes -->
+  <section class="block" id="work" aria-labelledby="work-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Our work</p>
+          <h2 id="work-title">Three ways we bring the coast back.</h2>
+        </div>
+        <p>Each programme pairs hands-on restoration with long-term monitoring, so we can show what works and share it openly.</p>
+      </div>
+
+      <ul class="programs">
+        <li class="program">
+          <span class="icon" aria-hidden="true">
+            <svg width="30" height="30" viewBox="0 0 30 30" focusable="false"><path d="M3 20c3-3 6-3 9 0s6 3 9 0 4-2 6-1" fill="none" stroke="#0F5C6E" stroke-width="2.4" stroke-linecap="round"/><path d="M3 26c3-3 6-3 9 0s6 3 9 0" fill="none" stroke="#A8402B" stroke-width="2.4" stroke-linecap="round"/></svg>
+          </span>
+          <h3>Living shorelines</h3>
+          <p>We replace concrete seawalls with oyster reefs, dune grasses and sediment-friendly structures that absorb wave energy and rebuild habitat.</p>
+          <a class="more" href="#work">Learn about shoreline projects</a>
+        </li>
+        <li class="program">
+          <span class="icon" aria-hidden="true">
+            <svg width="30" height="30" viewBox="0 0 30 30" focusable="false"><path d="M9 27V10c0-3 2-5 5-5s5 2 5 5v17" fill="none" stroke="#0F5C6E" stroke-width="2.4" stroke-linecap="round"/><path d="M9 14c-4 0-6-2-6-5 4 0 6 2 6 5zM21 18c4 0 6-2 6-5-4 0-6 2-6 5z" fill="#7FD1C7"/></svg>
+          </span>
+          <h3>Kelp and seagrass recovery</h3>
+          <p>Our divers and boat crews outplant kelp and seagrass in cleared areas, then track growth, grazing pressure and water clarity season by season.</p>
+          <a class="more" href="#work">Learn about marine forests</a>
+        </li>
+        <li class="program">
+          <span class="icon" aria-hidden="true">
+            <svg width="30" height="30" viewBox="0 0 30 30" focusable="false"><circle cx="15" cy="15" r="11" fill="none" stroke="#0F5C6E" stroke-width="2.4"/><circle cx="15" cy="15" r="3.5" fill="#A8402B"/></svg>
+          </span>
+          <h3>Community tide surveys</h3>
+          <p>We train residents to run simple, standardised surveys of rock pools and mudflats. Their data feeds open records used by councils and researchers.</p>
+          <a class="more" href="#work">Learn about tide surveys</a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Story -->
+  <section class="quote block" id="stories" aria-labelledby="stories-title">
+    <div class="wrap">
+      <h2 id="stories-title" class="visually-hidden">Stories from the shore</h2>
+      <figure class="quote-inner" style="margin-inline:auto">
+        <blockquote>We used to see the tide go out and find nothing. Now there are crabs, young fish and a reef we can name. The bay feels like it is ours again.</blockquote>
+        <figcaption>Amara Okafor, volunteer tide monitor, Saltmarsh Cove</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Get involved -->
+  <section class="block" id="get-involved" aria-labelledby="involve-title">
+    <div class="wrap involve">
+      <div>
+        <p class="eyebrow">Get involved</p>
+        <h2 id="involve-title">Lend a hand, a boat or a voice.</h2>
+        <p>Whether you can spare a Saturday or a monthly gift, there is a role for you on the coast.</p>
+        <ul class="paths">
+          <li>
+            <h3>Volunteer</h3>
+            <p>Join a beach clean, a planting day or a survey walk. Training is free and provided on site.</p>
+            <a href="#get-involved">Find a local day</a>
+          </li>
+          <li>
+            <h3>Become a tide monitor</h3>
+            <p>A half-day course teaches you the standard survey method so your records count.</p>
+            <a href="#get-involved">Book a course</a>
+          </li>
+          <li>
+            <h3>Give</h3>
+            <p>Monthly support funds boats, seed stock and the survey equipment our volunteers use.</p>
+            <a href="#donate" id="donate">Support our work</a>
+          </li>
+        </ul>
+      </div>
+
+      <form class="signup" id="signup" novalidate aria-labelledby="signup-title">
+        <h3 id="signup-title">Stay in the tide line</h3>
+        <p class="hint" style="margin-bottom:20px">A monthly letter with survey results, volunteer dates and what the coast is telling us. Unsubscribe any time.</p>
+
+        <div class="field">
+          <label for="name">Name</label>
+          <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-hint">
+          <p class="hint" id="name-hint">Only used to address your letter.</p>
+        </div>
+
+        <div class="field">
+          <label for="email">Email address</label>
+          <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-hint">
+          <p class="hint" id="email-hint">For example, name@example.com</p>
+        </div>
+
+        <div class="check">
+          <input id="consent" name="consent" type="checkbox" required>
+          <label for="consent">I agree to receive email from Tidepool Trust and understand I can unsubscribe at any time.</label>
+        </div>
+
+        <button class="btn btn-primary" type="submit" style="width:100%">Subscribe</button>
+        <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <p class="footer-brand">Tidepool Trust</p>
+        <p>Restoring coastal habitats and the communities that depend on them.</p>
+      </div>
+      <nav aria-labelledby="foot-nav-1">
+        <h2 id="foot-nav-1">Explore</h2>
+        <ul>
+          <li><a href="#work">Our work</a></li>
+          <li><a href="#impact">Impact</a></li>
+          <li><a href="#stories">Stories</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="foot-nav-2">
+        <h2 id="foot-nav-2">Take part</h2>
+        <ul>
+          <li><a href="#get-involved">Volunteer</a></li>
+          <li><a href="#get-involved">Become a monitor</a></li>
+          <li><a href="#donate">Donate</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="legal">
+      <span>&copy; 2026 Tidepool Trust</span>
+      <span>Registered charity details to be added.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var form = document.getElementById('signup');
+    var status = document.getElementById('form-status');
+    var fields = {
+      name: document.getElementById('name'),
+      email: document.getElementById('email'),
+      consent: document.getElementById('consent')
+    };
+
+    function setError(input, message) {
+      input.setAttribute('aria-invalid', 'true');
+      return message;
+    }
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      var problems = [];
+      var first = null;
+
+      fields.name.removeAttribute('aria-invalid');
+      fields.email.removeAttribute('aria-invalid');
+
+      if (!fields.name.value.trim()) {
+        problems.push(setError(fields.name, 'Please enter your name.'));
+        first = first || fields.name;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fields.email.value.trim())) {
+        problems.push(setError(fields.email, 'Please enter an email address in the form name@example.com.'));
+        first = first || fields.email;
+      }
+      if (!fields.consent.checked) {
+        problems.push('Please tick the box to agree to receive email.');
+        first = first || fields.consent;
+      }
+
+      if (problems.length) {
+        status.className = 'form-status error';
+        status.textContent = problems.join(' ');
+        first.focus();
+        return;
+      }
+
+      status.className = 'form-status ok';
+      status.textContent = 'Thank you, ' + fields.name.value.trim() + '. Your first letter is on its way.';
+      form.reset();
+    });
+  })();
+</script>
+
+</body>
+</html>

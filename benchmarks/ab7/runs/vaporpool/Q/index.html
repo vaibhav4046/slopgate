@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pool Party 95</title>
+<meta name="description" content="Pool Party 95: a rollerskating night. Details, skate rules, FAQ and ticket sign-up.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee+Shade&family=Figtree:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#2c0947;--surface:#3a1459;--ink:#f5eeff;--muted:#f0e6fa;--heading:#f5eeff;--link:#f5eeff;--accent:#e78bdb;--fill:#e78bdb;--fill-hover:#fb9eef;--on-fill:#170e16;--accent2:#cf8e4f;--line:#563676;--font-display:"Bungee Shade",sans-serif;--font-body:"Figtree",sans-serif;--w-display:400;--step-n1:0.875rem;--step-0:clamp(1rem,0.9643rem + 0.1786vw,1.125rem);--step-1:clamp(1.05rem,0.9963rem + 0.2686vw,1.238rem);--step-2:clamp(1.05rem,0.9691rem + 0.4043vw,1.333rem);--step-3:clamp(1.05rem,0.7786rem + 1.3571vw,2rem);--step-5:clamp(2.25rem,1.6071rem + 3.2143vw,4.5rem);--lh-display:1.05;--track-display:-0.01em;--lh-body:1.6;--s-2:0.5rem;--s-3:0.75rem;--s-4:1rem;--s-5:1.5rem;--s-6:2rem;--s-7:3rem;--s-8:4rem;--section-pad:clamp(3rem,2rem + 3vw,6rem);--hero-min:64svh;--measure:60ch;--gap:var(--s-5);--shadow:8px 8px 0 var(--accent2);--d-fast:200ms;--d-base:300ms;--d-slow:600ms;--e-out:cubic-bezier(.25,1,.5,1)}
+*{box-sizing:border-box}
+body{margin:0;background-color:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:var(--step-0);line-height:var(--lh-body);text-wrap:pretty;overflow-x:clip}
+h1,h2,h3{font-family:var(--font-display);font-weight:var(--w-display);line-height:var(--lh-display);letter-spacing:var(--track-display);color:var(--heading);margin:0 0 var(--s-5);text-wrap:balance}
+h1{font-size:var(--step-5)}h2{font-size:var(--step-3)}h3{font-size:var(--step-1)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:#b3261e}
+body{padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
+section{padding-block:var(--section-pad)}
+.hero{min-block-size:var(--hero-min);padding-block:clamp(3rem,6vw,6rem) clamp(4rem,7vw,8rem)}
+p,li{max-width:60ch}
+a{color:var(--link);text-underline-offset:.2em}
+a:hover{color:var(--ink)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:0;z-index:5;padding:var(--s-3) var(--s-4);background:var(--fill);color:var(--on-fill);font-weight:600;text-decoration:none}
+.skip:focus{left:1rem;top:1rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:.75em 1.4em;border-radius:0;border:2px solid var(--ink);background:var(--fill);color:var(--on-fill);font:600 var(--step-0)/1 var(--font-body);text-decoration:none;cursor:pointer;transition:transform var(--d-fast) var(--e-out),background-color var(--d-fast)}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn:active{transform:translate3d(0,1px,0)}
+.site-header{padding-block:var(--s-4)}
+.site-header nav{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-3)}
+.site-header nav a{display:inline-flex;align-items:center;min-height:44px;padding-inline:.5rem}
+.brand{font-family:var(--font-display);color:var(--heading);font-size:var(--step-1);text-decoration:none}
+.g{display:grid;overflow:clip}
+.g>:first-child :is(h1,h2),.g>:is(h1,h2):first-child{white-space:nowrap;margin-inline-start:-.04em;line-height:.9}
+.g>:nth-child(n+2){max-inline-size:40rem}
+.g>*{min-inline-size:0}
+.hero h1{font-size:clamp(3.5rem,1rem + 8vw,8rem);line-height:.95;letter-spacing:.06em;text-transform:uppercase;color:var(--heading);text-shadow:0 0 .04em #fff,0 0 .14em var(--accent),0 0 .4em var(--accent),0 0 .8em var(--accent2)}
+.hero h1 span{display:block}
+.hero h1 span+span{margin-inline-start:clamp(1rem,8vw,9rem)}
+.hero .art{display:block;inline-size:min(100%,56rem);block-size:auto;max-block-size:22rem;margin:var(--s-5) auto 0}
+.band{display:flex;flex-wrap:wrap;gap:.5rem 2rem;padding:.75rem var(--s-5);border-block:2px solid var(--accent);font-family:var(--font-display);text-transform:uppercase;letter-spacing:.08em;color:var(--accent)}
+small,figcaption{font-size:var(--step-n1);color:var(--muted)}
+img,svg{display:block;max-inline-size:100%;block-size:auto}
+.facts{list-style:none;padding:0;margin:0;display:grid;gap:var(--s-6)}
+.facts li{border-inline-start:6px solid var(--accent);padding-inline-start:var(--s-4)}
+.facts h3{margin-block-end:var(--s-2)}
+.facts p{margin:0}
+.rules{padding-inline-start:1.25rem;display:grid;gap:var(--s-3)}
+.faq details{border-block-end:2px solid var(--line);padding-block:var(--s-3)}
+.faq summary{font-family:var(--font-display);color:var(--heading);cursor:pointer;min-block-size:44px;display:flex;align-items:center}
+.faq details p{margin:var(--s-3) 0 0}
+.notify{display:flex;flex-wrap:wrap;align-items:flex-end;gap:var(--s-3);margin-block-start:var(--s-5)}
+.field{display:grid;gap:var(--s-2);flex:1 1 16rem;min-inline-size:0}
+.field label{font-weight:600}
+.field input{min-block-size:44px;padding:.6em .8em;min-inline-size:0;width:100%;background:var(--surface);color:var(--ink);border:2px solid var(--ink);font:inherit;border-radius:0}
+.status{margin-block-start:var(--s-3);color:var(--muted);min-block-size:1.6em}
+footer{padding-block:var(--s-7);border-block-start:2px solid var(--line)}
+footer p{margin:0;color:var(--muted)}
+@media (max-width:48rem){
+  .g>:first-child :is(h1,h2),.g>:is(h1,h2):first-child{white-space:normal}
+  .g{display:grid;grid-template-columns:minmax(0,1fr)}
+  .g>*{grid-column:1/-1}
+  .hero h1{font-size:clamp(2.5rem,1.5rem + 9vw,4.5rem)}
+  .hero h1 span+span{margin-inline-start:0}
+}
+@media (prefers-reduced-motion:no-preference){.rv{animation:fade var(--d-slow) var(--e-out) both;animation-delay:calc(var(--i,0)*90ms)}@keyframes fade{from{opacity:0}}}
+@media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){main section>*{animation:reveal linear forwards;animation-timeline:view();animation-range:entry 0% entry 40%}@keyframes reveal{from{transform:translate3d(0,1.5rem,0)}}}}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}}
+@media (prefers-contrast:more){:root{--muted:var(--ink);--line:currentColor}}
+@media (forced-colors:active){.btn{border:1px solid}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header" id="top">
+  <nav aria-label="Primary">
+    <a class="brand" href="#top">Pool Party 95</a>
+    <a href="#about">About</a>
+    <a href="#rules">Skate rules</a>
+    <a href="#faq">FAQ</a>
+    <a href="#tickets">Tickets</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="hero g" aria-labelledby="hero-title">
+    <h1 id="hero-title" class="rv" style="--i:0"><span>Pool Party</span><span>95</span></h1>
+    <p class="rv" style="--i:1">A rollerskating night under a sliced sunset. Glide, spin and stay out late.</p>
+    <div class="rv" style="--i:2"><a class="btn" href="#tickets">Get tickets</a></div>
+    <div class="band rv" style="--i:3">
+      <span>Date: to be announced</span>
+      <span>Venue: to be announced</span>
+      <span>Times and ages: to be confirmed</span>
+    </div>
+    <svg class="art draw" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><defs><mask id="m44917"><rect width="1200" height="640" fill="#fff"/><g fill="#000"><rect y="299" width="1200" height="4"/><rect y="329" width="1200" height="6"/><rect y="358" width="1200" height="8"/><rect y="388" width="1200" height="11"/><rect y="417" width="1200" height="13"/><rect y="446" width="1200" height="15"/></g></mask></defs><rect width="1200" height="640" fill="#2c0947"/><circle cx="1109" cy="120" r="2" fill="#c1baca"/><circle cx="747" cy="212" r="3" fill="#c1baca"/><circle cx="1020" cy="50" r="2" fill="#c1baca"/><circle cx="320" cy="41" r="1.5" fill="#c1baca"/><circle cx="249" cy="161" r="1.5" fill="#c1baca"/><circle cx="986" cy="199" r="2" fill="#c1baca"/><circle cx="231" cy="307" r="2" fill="#c1baca"/><circle cx="166" cy="205" r="1.5" fill="#c1baca"/><circle cx="572" cy="16" r="1.5" fill="#c1baca"/><circle cx="998" cy="169" r="2" fill="#c1baca"/><g class="drift"><circle cx="536" cy="299" r="184" fill="#cf8e4f" mask="url(#m44917)"/></g><polygon points="0,364 0,356 100,352 200,332 300,333 400,344 500,327 600,303 700,304 800,324 900,324 1000,346 1100,337 1200,358 1200,364" fill="#3a1459"/><rect y="364" width="1200" height="276" fill="#2c0947"/><path d="M356 364L-1180 640M378 364L-1030 640M400 364L-880 640M422 364L-730 640M444 364L-580 640M466 364L-430 640M488 364L-280 640M510 364L-130 640M532 364L20 640M554 364L170 640M576 364L320 640M598 364L470 640M620 364L620 640M642 364L770 640M664 364L920 640M686 364L1070 640M708 364L1220 640M730 364L1370 640M752 364L1520 640M774 364L1670 640M796 364L1820 640M818 364L1970 640M840 364L2120 640M862 364L2270 640M884 364L2420 640M0 369H1200M0 382H1200M0 402H1200M0 428H1200M0 460H1200M0 497H1200M0 539H1200M0 587H1200M0 640H1200" fill="none" stroke="#e78bdb" stroke-opacity=".5" stroke-width="1.5" pathLength="1" style="--k:0"/><path d="M0 364H1200" stroke="#e78bdb" stroke-width="3" pathLength="1" style="--k:1"/></svg>
+  </section>
+
+  <section id="about" aria-labelledby="about-title">
+    <h2 id="about-title">What to expect</h2>
+    <ul class="facts">
+      <li>
+        <h3>Open skate, with music on the floor</h3>
+        <p>Skate to a mix of songs chosen for the room. Beginners and regulars share the same floor.</p>
+      </li>
+      <li>
+        <h3>Lights, fog and a sunset</h3>
+        <p>The rink is lit for the night, with the striped sun and grid floor in full view.</p>
+      </li>
+      <li>
+        <h3>Floor marshals on every lap</h3>
+        <p>Staff are on the floor to help with falls, lost bags and questions.</p>
+      </li>
+    </ul>
+  </section>
+
+  <section id="rules" aria-labelledby="rules-title">
+    <h2 id="rules-title">Skate rules</h2>
+    <ol class="rules">
+      <li>Helmets and wrist guards are recommended for everyone.</li>
+      <li>Skate in the direction the floor marshal shows you.</li>
+      <li>Keep bags, bottles and phones off the skating floor.</li>
+      <li>Follow marshal instructions the first time they are given.</li>
+    </ol>
+  </section>
+
+  <section id="faq" class="faq" aria-labelledby="faq-title">
+    <h2 id="faq-title">FAQ</h2>
+    <details>
+      <summary>Do I need my own skates?</summary>
+      <p>Bring your own if you have them. Rental options are to be confirmed before the night.</p>
+    </details>
+    <details>
+      <summary>Can I come if I am new to skating?</summary>
+      <p>Yes. Beginners are welcome. Ask a floor marshal for a quick tip before you start.</p>
+    </details>
+    <details>
+      <summary>What ages is the event for?</summary>
+      <p>Age policy and any family sessions are to be confirmed.</p>
+    </details>
+  </section>
+
+  <section id="tickets" aria-labelledby="tickets-title">
+    <h2 id="tickets-title">Tickets</h2>
+    <p>Tickets are not on sale yet. Leave your email and we will send the link when they open.</p>
+    <form class="notify" id="notify-form" novalidate>
+      <div class="field">
+        <label for="email">Email address</label>
+        <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="status">
+      </div>
+      <button class="btn" type="submit">Notify me</button>
+    </form>
+    <p class="status" id="status" role="status"></p>
+  </section>
+</main>
+
+<footer>
+  <p>Pool Party 95. Event details on this page are placeholders until they are confirmed.</p>
+</footer>
+
+<script>
+(function () {
+  var form = document.getElementById('notify-form');
+  var email = document.getElementById('email');
+  var status = document.getElementById('status');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!email.checkValidity()) {
+      status.textContent = 'Enter an email address in the format name@example.com.';
+      email.focus();
+      return;
+    }
+    status.textContent = 'Thanks. The ticket link will go to this address when tickets open.';
+  });
+})();
+</script>
+</body>
+</html>

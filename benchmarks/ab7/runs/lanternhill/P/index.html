@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Hill Primary School</title>
+<meta name="description" content="Lantern Hill Primary School, a village primary school. Welcome, admissions, news and contact details.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600&family=Albert+Sans:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light;--bg:#fafafa;--surface:#eeeeee;--ink:#191511;--muted:#585551;--heading:#823f26;--link:#6a6f26;--accent:#6a6f26;--fill:#6a6f26;--fill-hover:#595e10;--on-fill:#ffffff;--accent2:#e5a790;--line:#cfc8bf;--font-display:"Lora",Georgia,serif;--font-body:"Albert Sans",system-ui,sans-serif;--w-display:600;--step-n1:clamp(0.875rem,0.8679rem + 0.0357vw,0.9rem);--step-0:clamp(1rem,0.9643rem + 0.1786vw,1.125rem);--step-1:clamp(1.229rem,0.8779rem + 1.7557vw,2.458rem);--step-2:clamp(1.536rem,1.0971rem + 2.1943vw,3.072rem);--step-3:clamp(1.92rem,1.3714rem + 2.7429vw,3.84rem);--step-4:clamp(2.4rem,1.7143rem + 3.4286vw,4.8rem);--step-5:clamp(3rem,2.1429rem + 4.2857vw,6rem);--lh-display:1.05;--track-display:-0.01em;--lh-body:1.6;--s-2:0.5rem;--s-3:0.75rem;--s-4:1rem;--s-5:1.5rem;--s-6:2rem;--s-7:3rem;--s-8:4rem;--section-pad:clamp(4rem,3rem + 5vw,8rem);--hero-min:88svh;--measure:62ch;--gap:var(--s-7);--r-card:32px 12px 32px 12px;--d-fast:200ms;--d-base:300ms;--d-slow:600ms;--e-out:cubic-bezier(.25,1,.5,1)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background-color:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:var(--step-0);line-height:var(--lh-body);text-wrap:pretty;overflow-x:clip;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--font-display);font-weight:var(--w-display);line-height:var(--lh-display);letter-spacing:var(--track-display);color:var(--heading);margin:0 0 var(--s-5);text-wrap:balance}
+h1{font-size:var(--step-5)}
+h2{font-size:var(--step-3)}
+h3{font-size:var(--step-1)}
+p,li{max-width:62ch}
+p{margin:0 0 var(--s-4)}
+section{padding-block:var(--section-pad)}
+.wrap{max-width:72rem;margin-inline:auto}
+.skip{position:absolute;left:-999px;top:0;background:var(--fill);color:var(--on-fill);padding:.75rem 1rem;border-radius:4px;z-index:10;text-decoration:none;font-weight:600}
+.skip:focus{left:1rem;top:1rem}
+header.site{padding-block:var(--s-5);border-bottom:1px solid var(--line)}
+header.site .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s-3) var(--s-5)}
+.wordmark{font-family:var(--font-display);font-weight:600;font-size:var(--step-1);line-height:1.1;color:var(--heading);text-decoration:none}
+.wordmark{display:inline-flex;align-items:center;min-height:44px}
+.wordmark:hover{color:var(--ink)}
+nav ul{display:flex;flex-wrap:wrap;list-style:none;margin:0;padding:0;gap:var(--s-2) var(--s-3);align-items:center}
+nav a{display:inline-flex;align-items:center;min-height:44px;padding-inline:.5rem;color:var(--ink);text-decoration:none;font-weight:600}
+nav a:hover{color:var(--link);text-decoration:underline;text-underline-offset:.2em}
+a{color:var(--link);text-underline-offset:.2em}
+a:hover{color:var(--ink)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.75em 1.4em;border-radius:4px;border:1px solid var(--accent);background:transparent;color:var(--accent);font:600 var(--step-0)/1 var(--font-body);text-decoration:none;cursor:pointer;transition:transform var(--d-fast) var(--e-out),background-color var(--d-fast),color var(--d-fast)}
+.btn:hover{background:var(--fill);border-color:var(--fill);color:var(--on-fill)}
+.btn:active{transform:translate3d(0,1px,0)}
+.btn-fill{background:var(--fill);border-color:var(--fill);color:var(--on-fill)}
+.btn-fill:hover{background:var(--fill-hover);border-color:var(--fill-hover);color:var(--on-fill)}
+.hero{min-block-size:var(--hero-min);padding-block:clamp(3rem,6vw,6rem) clamp(4rem,7vw,8rem)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s-7);align-items:center}
+@media (min-width:56rem){.hero .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}}
+.hero .lead{font-size:var(--step-1);line-height:1.4;max-width:34ch;color:var(--ink);margin:0 0 var(--s-6)}
+.actions{display:flex;flex-wrap:wrap;gap:var(--s-4) var(--s-5);align-items:center}
+.hero .art{min-block-size:min(28rem,60svh);inline-size:100%;block-size:100%}
+.hero .art-cell{min-width:0}
+.draw{display:block;max-inline-size:100%;block-size:auto}
+.drift{animation:none}
+@media (prefers-reduced-motion:no-preference){.drift{animation:drift 14s var(--e-inout) infinite alternate}@keyframes drift{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,-10px,0)}}}
+.rv{}
+@media (prefers-reduced-motion:no-preference){.rv{animation:fade var(--d-slow) var(--e-out) both;animation-delay:calc(var(--i,0)*90ms)}@keyframes fade{from{opacity:0}}}
+@media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){main section>*{animation:reveal linear forwards;animation-timeline:view();animation-range:entry 0% entry 40%}@keyframes reveal{from{opacity:0;transform:translate3d(0,1.5rem,0)}}}}
+.g{column-width:18rem;column-gap:var(--s-5)}
+.g>*{break-inside:avoid;margin-block-end:var(--s-5);min-width:0}
+.tile{border:1px solid var(--line);border-radius:var(--r-card);padding:var(--s-6);background:var(--bg)}
+.tile.tint{background:var(--surface)}
+.tile.lead-tile{column-span:none}
+@media (min-width:48rem){.g{column-width:20rem}}
+@media (max-width:48rem){.g{display:grid;grid-template-columns:minmax(0,1fr);column-width:auto}.g>*{grid-column:1/-1}}
+.points{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.points li{padding-block:var(--s-5);border-bottom:1px solid var(--line);display:grid;gap:var(--s-2)}
+.points h3{margin:0}
+.facts{display:grid;gap:0;margin:0}
+.facts>div{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s-2);padding-block:var(--s-5);border-bottom:1px solid var(--line)}
+.facts dt{font-weight:600;color:var(--heading)}
+.facts dd{margin:0}
+@media (min-width:40rem){.facts>div{grid-template-columns:minmax(10rem,14rem) minmax(0,1fr);gap:var(--s-5)}}
+.table-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:24rem}
+th,td{text-align:start;padding:var(--s-4);border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--heading);font-family:var(--font-display);font-weight:600}
+figure{margin:0}
+figcaption{font-size:var(--step-n1);color:var(--muted);margin-block-start:var(--s-3)}
+.close{text-align:start;padding-inline-start:clamp(0rem,8vw,8rem)}
+.close h2{max-width:22ch}
+footer.site{border-top:1px solid var(--line);padding-block:var(--s-7);font-size:var(--step-n1)}
+footer.site .wrap{display:grid;gap:var(--s-5)}
+footer.site nav ul{gap:var(--s-2) var(--s-4)}
+footer.site nav a{font-size:var(--step-0);min-height:44px}
+footer.site small{font-size:var(--step-n1)}
+@media (prefers-contrast:more){:root{--muted:var(--ink);--line:currentColor}}
+@media (forced-colors:active){.btn{border:1px solid}}
+a.btn,nav a{display:inline-flex;align-items:center}a.btn,button,nav a,[class*=btn]{min-height:44px}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<header class="site">
+  <div class="wrap">
+    <a class="wordmark" href="#top">Lantern Hill Primary School</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#about">About us</a></li>
+        <li><a href="#day">Our school</a></li>
+        <li><a href="#admissions">Admissions</a></li>
+        <li><a href="#news">News</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <h1 class="rv" style="--i:0">A village school where every child is known by name</h1>
+      <p class="lead rv" style="--i:1">Lantern Hill Primary School welcomes children and families from our village and the surrounding area into a small, caring community.</p>
+      <div class="actions rv" style="--i:2">
+        <a class="btn btn-fill" href="#contact">Contact the school office</a>
+        <a class="btn" href="#admissions">Find out about admissions</a>
+      </div>
+    </div>
+    <div class="art-cell rv" style="--i:3">
+      <svg class="art draw" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect width="1200" height="640" fill="#fafafa"/><ellipse cx="772" cy="551" rx="180" ry="22" fill="#191511" fill-opacity=".08"/><g class="drift"><path d="M572 412C571 447 589 491 565 508C541 524 457 520 427 510C397 500 401 472 387 447C373 422 330 385 343 361C355 337 424 315 462 304C499 293 549 276 567 294C585 312 572 376 572 412Z" fill="#e5a790"/></g><path d="M1067 208C1069 230 1060 238 1042 248C1024 259 983 273 960 272C937 270 912 258 906 238C900 218 915 173 924 150C933 128 941 108 959 102C977 96 1014 97 1032 115C1050 132 1065 185 1067 208Z" fill="#eeeeee" stroke="#cfc8bf" stroke-width="2"/><path d="M963 369C967 426 937 455 897 480C856 504 766 524 722 518C678 512 653 495 632 443C611 392 581 250 595 208C609 166 668 203 714 192C761 182 832 114 873 143C915 173 959 313 963 369Z" fill="#6a6f26"/></svg>
+    </div>
+  </div>
+</section>
+
+<section id="about" aria-labelledby="about-h">
+  <div class="wrap">
+    <h2 id="about-h">Welcome to our school</h2>
+    <div class="g">
+      <div class="tile lead-tile">
+        <p>We are a village primary school, and we know that a good start matters. Our classrooms are places where children are encouraged to ask questions, try things out and look after one another.</p>
+        <p>We work closely with families, because children learn best when home and school share the same expectations and encouragement.</p>
+      </div>
+      <div class="tile tint">
+        <h3>Our values</h3>
+        <p>Kindness, curiosity and taking responsibility. We talk about these every day, in lessons, in assemblies and on the playground.</p>
+      </div>
+      <div class="tile">
+        <h3>Part of the village</h3>
+        <p>We are proud to be at the heart of Lantern Hill. Our pupils take part in village life, and the village takes an interest in them.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="day" aria-labelledby="day-h">
+  <div class="wrap">
+    <h2 id="day-h">What school life looks like</h2>
+    <ul class="points">
+      <li>
+        <h3>Learning together</h3>
+        <p>Lessons are planned so that pupils build on what they already know, with time to talk, make and check their own work.</p>
+      </li>
+      <li>
+        <h3>Reading every day</h3>
+        <p>Reading is at the centre of the curriculum. Pupils read in class, with adults and at home, and we share books that children enjoy.</p>
+      </li>
+      <li>
+        <h3>Outdoors and active</h3>
+        <p>Children have regular time outside to play, explore and move, whatever the weather in our village.</p>
+      </li>
+      <li>
+        <h3>Looking after each other</h3>
+        <p>Staff know every child. If something is worrying a pupil or a family, we want to hear about it early and work on it together.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section id="admissions" aria-labelledby="adm-h">
+  <div class="wrap">
+    <h2 id="adm-h">Admissions and key information</h2>
+    <p>Please contact the school office for up-to-date information about applying for a place, starting dates and the admission arrangements for the current year.</p>
+    <dl class="facts">
+      <div>
+        <dt>Applying for a place</dt>
+        <dd>Ask the school office how to apply, and what documents are needed for your child.</dd>
+      </div>
+      <div>
+        <dt>Visiting the school</dt>
+        <dd>Families who would like to see the school are welcome to arrange a visit through the office.</dd>
+      </div>
+      <div>
+        <dt>Term dates</dt>
+        <dd>The school office can confirm the current term dates and closure days.</dd>
+      </div>
+      <div>
+        <dt>Dinners and after-school arrangements</dt>
+        <dd>Ask the office about lunch arrangements and any before- or after-school care available this year.</dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+<section id="news" aria-labelledby="news-h">
+  <div class="wrap">
+    <h2 id="news-h">News from the school</h2>
+    <div class="g">
+      <article class="tile tint">
+        <h3>Latest news</h3>
+        <p>Updates, letters and reminders from the school will be posted here. For anything urgent, please telephone the school office.</p>
+      </article>
+      <article class="tile">
+        <h3>Letters home</h3>
+        <p>Letters for families are sent home and shared with parents and carers through the school office.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="contact" aria-labelledby="contact-h">
+  <div class="wrap">
+    <h2 id="contact-h">Contact us</h2>
+    <dl class="facts">
+      <div>
+        <dt>School name</dt>
+        <dd>Lantern Hill Primary School</dd>
+      </div>
+      <div>
+        <dt>Address</dt>
+        <dd>Lantern Hill, village address to be added by the school office</dd>
+      </div>
+      <div>
+        <dt>Telephone</dt>
+        <dd>Number to be added by the school office</dd>
+      </div>
+      <div>
+        <dt>Email</dt>
+        <dd>Address to be added by the school office</dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+<section class="close" aria-labelledby="close-h">
+  <div class="wrap">
+    <h2 id="close-h">We would be glad to hear from you</h2>
+    <p>Call or write to the school office, and we will help with any question about your child's place with us.</p>
+    <div class="actions">
+      <a class="btn btn-fill" href="#contact">Get in touch</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="#about">About us</a></li>
+        <li><a href="#day">Our school</a></li>
+        <li><a href="#admissions">Admissions</a></li>
+        <li><a href="#news">News</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <p><small>&copy; Lantern Hill Primary School. Details on this page are to be confirmed by the school office.</small></p>
+  </div>
+</footer>
+</body>
+</html>

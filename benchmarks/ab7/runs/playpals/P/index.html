@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Splash Pals | Swimming lessons for children</title>
+<meta name="description" content="Splash Pals is a playful swimming school for children aged 3 to 12. Book a trial lesson.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;700;800&family=Andika:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#9ec9fe;--surface:#b5d5fe;--ink:#05162c;--muted:#415166;--heading:#05162c;--link:#02595c;--accent:#02595c;--fill:#05162c;--fill-hover:#415166;--on-fill:#9ec9fe;--accent2:#1dd0d6;--line:#5699e9;--font-display:"Baloo 2",system-ui,sans-serif;--font-body:"Andika",Verdana,sans-serif;--font-mono:"Space Mono",monospace;--w-display:700;--step-n1:clamp(0.875rem,0.875rem + 0vw,0.875rem);--step-0:clamp(1rem,0.9643rem + 0.1786vw,1.125rem);--step-1:clamp(1.05rem,0.8071rem + 1.2143vw,1.9rem);--step-2:clamp(1.267rem,0.9053rem + 1.8086vw,2.533rem);--step-3:clamp(1.688rem,1.2054rem + 2.4129vw,3.377rem);--step-4:clamp(2.251rem,1.6081rem + 3.2143vw,4.501rem);--step-5:clamp(3rem,2.1429rem + 4.2857vw,6rem);--lh-display:1.15;--track-display:0em;--lh-body:1.7;--s-2:0.5rem;--s-3:0.75rem;--s-4:1rem;--s-5:1.5rem;--s-6:2rem;--s-7:3rem;--s-8:4rem;--section-pad:clamp(5rem,4rem + 6vw,10rem);--hero-min:88svh;--measure:62ch;--gap:var(--s-7);--r-card:20px;--shadow:0 4px 0 var(--ink);--d-fast:180ms;--d-base:260ms;--d-slow:480ms;--e-out:cubic-bezier(.16,1,.3,1);--e-inout:cubic-bezier(.65,0,.35,1)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){color-scheme:light}}
+:root[data-theme="dark"]{color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background-color:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:var(--step-0);line-height:var(--lh-body);text-wrap:pretty;overflow-x:clip}
+h1,h2,h3{font-family:var(--font-display);font-weight:var(--w-display);line-height:var(--lh-display);letter-spacing:var(--track-display);color:var(--heading);margin:0 0 var(--s-5);text-wrap:balance}
+h1{font-size:var(--step-5)}
+h2{font-size:var(--step-3)}
+h3{font-size:var(--step-1)}
+p,li{max-width:62ch}
+section{padding-block:var(--section-pad)}
+small,figcaption{font-size:var(--step-n1);color:var(--muted)}
+a{color:var(--link);text-underline-offset:.2em}
+a:hover{color:var(--ink)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:auto;background:var(--fill);color:var(--on-fill);padding:.5rem 1rem;border-radius:999px;z-index:5}
+.skip:focus{left:1rem;top:1rem}
+img,svg{display:block;max-inline-size:100%;block-size:auto}
+.wrap{max-width:72rem;margin-inline:auto;padding-inline-start:max(16px, env(safe-area-inset-left, 0px));padding-inline-end:max(16px, env(safe-area-inset-right, 0px))}
+.g>*{min-inline-size:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.75em 1.4em;border:0;background:var(--fill);color:var(--on-fill);font:600 var(--step-0)/1 var(--font-body);text-decoration:none;cursor:pointer;transition:transform var(--d-fast) var(--e-out),background-color var(--d-fast)}
+.btn:hover{background:var(--fill-hover);color:var(--on-fill)}
+.btn:active{transform:translate3d(0,3px,0)}
+.btn{border-radius:999px;padding:1rem 2rem;font-size:var(--step-1);font-weight:800;box-shadow:inset 0 1px 0 rgb(255 255 255/.35),0 3px 0 var(--line),0 8px 18px -10px rgb(0 0 0/.4)}
+.btn:active{box-shadow:inset 0 1px 0 rgb(255 255 255/.2),0 0 0 var(--line)}
+.btn:focus-visible{color:var(--on-fill)}
+nav a{display:inline-flex;align-items:center;min-height:44px;padding-inline:.5rem;font-size:var(--step-0)}
+header nav{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-3)}
+.site-header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s-3);padding-block:var(--s-4)}
+.brand{font-family:var(--font-display);font-weight:800;font-size:var(--step-2);color:var(--heading);text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.brand:hover{color:var(--ink)}
+.hero{min-block-size:var(--hero-min);padding-block:clamp(2rem,4vw,4rem) clamp(4rem,7vw,8rem)}
+.hero .art{min-block-size:min(28rem,60svh);inline-size:100%;block-size:100%;border-radius:2rem;object-fit:cover}
+.g{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--s-4)}
+.g>:first-child{grid-column:span 4;grid-row:span 2}
+.g>:nth-child(2){grid-column:span 2}
+.g>:nth-child(3){grid-column:span 2}
+.g>:nth-child(n+4){grid-column:span 3}
+.tile{background:var(--surface);border-radius:var(--r-card);padding:var(--s-6);display:flex;flex-direction:column;justify-content:center;gap:var(--s-3);box-shadow:0 6px 0 var(--line)}
+.tile p{margin:0}
+.tile.lead{padding:clamp(var(--s-6),4vw,var(--s-8))}
+.tile.lead h1{margin-bottom:var(--s-4)}
+.tile.lead p.lead-copy{font-size:var(--step-1);line-height:1.4;margin-bottom:var(--s-5)}
+.tile.dark{background:var(--fill);color:var(--on-fill)}
+.tile.dark h3{color:var(--on-fill)}
+.tile.dark p{color:var(--on-fill)}
+.tile.art{padding:0;background:transparent;box-shadow:none;overflow:hidden}
+.tile.art svg{block-size:100%;min-block-size:100%}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-4)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s-6);align-items:center}
+.split>*{min-width:0}
+figure{margin:0}
+figure img{border-radius:var(--r-card);width:100%;height:auto}
+.checklist{padding-inline-start:1.25rem;margin:0}
+.checklist li{margin-block:var(--s-3)}
+.section-head{max-width:var(--measure);margin-bottom:var(--s-7)}
+.section-head p{margin:0}
+footer{padding-block:var(--s-7);background:var(--surface)}
+footer nav{display:flex;flex-wrap:wrap;gap:var(--s-3)}
+footer p{margin:0}
+.rv{}
+@media (prefers-reduced-motion:no-preference){.rv{animation:rise var(--d-slow) var(--e-out) both;animation-delay:calc(var(--i,0)*70ms)}@keyframes rise{from{opacity:0;transform:translate3d(0,1rem,0)}}}
+@media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){.unveil{animation:unveil linear forwards;animation-timeline:view();animation-range:entry 10% cover 35%}@keyframes unveil{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}}}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}}
+@media (prefers-contrast:more){:root{--muted:var(--ink);--line:currentColor}}
+@media (forced-colors:active){.btn{border:1px solid}}
+@media (max-width:48rem){
+  .g{grid-template-columns:minmax(0,1fr)}
+  .g>*{grid-column:1/-1 !important;grid-row:auto !important}
+  .cards,.split{grid-template-columns:minmax(0,1fr)}
+  .hero{min-block-size:auto}
+  .tile.lead{padding:var(--s-6) var(--s-5)}
+}
+a.btn,nav a{display:inline-flex;align-items:center}a.btn,button,nav a,[class*=btn]{min-height:44px}
+li:first-child{grid-column:span 2;font-size:1.5rem}li{border-top:1px solid #ddd;padding-block:1rem;border-radius:0;box-shadow:none}
+.hero h2{font-size:var(--step-1)}
+body{color:#05162c;background-color:#9ec9fe}p,li,span,small,figcaption,label{color:inherit}h1,h2,h3{color:#05162c}a{color:#02595c}
+.tile.dark h2{color:var(--on-fill)}
+.skip{min-height:44px;display:inline-flex;align-items:center}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="wrap">
+  <header class="site-header">
+    <a class="brand" href="#top" id="top">Splash Pals</a>
+    <nav aria-label="Main">
+      <a href="#classes">Classes</a>
+      <a href="#proof">Our approach</a>
+      <a href="#safety">Questions to ask</a>
+      <a href="#trial">Trial lesson</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="g">
+        <div class="tile lead rv" style="--i:0">
+          <h1 id="hero-title">Swimming lessons kids actually love</h1>
+          <p class="lead-copy">Small, playful classes for children aged 3 to 12, with a trial lesson so you can see it for yourself first.</p>
+          <div><a class="btn" href="#trial">Book a trial lesson</a></div>
+        </div>
+
+        <div class="tile art rv" style="--i:1">
+          <svg class="art" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><defs><pattern id="p28789" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="3" fill="#05162c"/></pattern></defs><rect width="1200" height="640" fill="#9ec9fe"/><path d="M733 640A220 220 0 0 1 1173 640Z" fill="#05162c" fill-opacity=".9"/><g transform="rotate(-8 200 140)"><rect x="80" y="60" width="240" height="160" fill="#b5d5fe"/><rect x="90" y="70" width="220" height="140" fill="url(#p28789)"/></g><path d="M400 500q17 -19 34 0t34 0t34 0t34 0t34 0t34 0t34 0t34 0" fill="none" stroke="#05162c" stroke-width="6" stroke-linecap="round" pathLength="1" style="--k:0"/><path d="M434 575q17 -24 33 0t33 0t33 0t33 0t33 0t33 0t33 0t33 0" fill="none" stroke="#05162c" stroke-width="6" stroke-linecap="round" pathLength="1" style="--k:1"/><path d="M245 190q15 -24 29 0t29 0t29 0t29 0t29 0t29 0t29 0t29 0" fill="none" stroke="#05162c" stroke-width="6" stroke-linecap="round" pathLength="1" style="--k:2"/><path d="M548 267l30 -30l30 30l30 -30l30 30l30 -30l30 30l30 -30l30 30l30 -30l30 30" fill="none" stroke="#1dd0d6" stroke-width="6" stroke-linejoin="round" pathLength="1" style="--k:3"/><path d="M202 167L232 226H172Z" fill="#05162c" transform="rotate(76 202 196)"/><circle cx="1000" cy="606" r="21" fill="#1dd0d6"/><circle cx="583" cy="181" r="19" fill="none" stroke="#05162c" stroke-width="5"/><path d="M118 48h52" stroke="#05162c" stroke-width="7" stroke-linecap="round" transform="rotate(37 144 48)"/><path d="M507 338L526 376H488Z" fill="#1dd0d6" transform="rotate(47 507 357)"/><circle cx="1127" cy="275" r="15" fill="#05162c"/><circle cx="1025" cy="172" r="22" fill="none" stroke="#05162c" stroke-width="5"/><path d="M598 513h40" stroke="#1dd0d6" stroke-width="7" stroke-linecap="round" transform="rotate(47 618 513)"/><path d="M796 559L826 619H766Z" fill="#05162c" transform="rotate(3 796 589)"/></svg>
+        </div>
+
+        <div class="tile rv" style="--i:2">
+          <h2>What children do</h2>
+          <p>Floating games, bubble blowing, kicking races and relay splashes, paced to each child.</p>
+        </div>
+
+        <div class="tile dark rv" style="--i:3">
+          <h2>Ages</h2>
+          <p>3 to 12. Classes are grouped by water confidence, not only by age.</p>
+        </div>
+
+        <div class="tile rv" style="--i:4">
+          <h2>When</h2>
+          <p>Weekday and weekend sessions. Ask us for the current timetable when you get in touch.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="classes" aria-labelledby="classes-title">
+      <div class="section-head">
+        <h2 id="classes-title">Three ways to swim</h2>
+        <p>Every child starts where they are, from a first splash to their first laps.</p>
+      </div>
+      <div class="cards">
+        <div class="tile">
+          <h3>Splash Starters</h3>
+          <p>For children new to the water. Face in the water, floating and confident kicks.</p>
+        </div>
+        <div class="tile">
+          <h3>Water Explorers</h3>
+          <p>Breath control, back floats and the first strokes, built through games.</p>
+        </div>
+        <div class="tile">
+          <h3>Stroke Squad</h3>
+          <p>Freestyle and backstroke technique for children ready to swim lengths.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="proof" aria-labelledby="proof-title">
+      <div class="split">
+        <figure class="unveil">
+          <img src="https://cdn.stocksnap.io/img-thumbs/960w/EQOZK44067.jpg" width="960" height="540" loading="lazy" alt="Swimming pool with clear blue water">
+          <figcaption>Photo: <a href="https://stocksnap.io/photo/swimming-pool-EQOZK44067" rel="noopener">Ian Prince</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license noopener">CC0</a>, via Openverse</figcaption>
+        </figure>
+        <div>
+          <h2 id="proof-title">Built around the child, not the timetable</h2>
+          <p>Lessons move at the child's pace. Nobody is pushed past the point where they feel ready, and every session ends on a win they can see.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="safety" aria-labelledby="safety-title">
+      <div class="section-head">
+        <h2 id="safety-title">Questions to ask any swim school</h2>
+        <p>Good questions help you choose well. Ask us these, and any others you have.</p>
+      </div>
+      <ul class="checklist">
+        <li>How many children share one instructor in the water?</li>
+        <li>How are children grouped, and can we move up or down a group?</li>
+        <li>What happens when a child is nervous or upset in the water?</li>
+        <li>How will I know what my child is working on between lessons?</li>
+      </ul>
+    </section>
+
+    <section id="trial" aria-labelledby="trial-title">
+      <div class="split">
+        <div>
+          <h2 id="trial-title">Your first trial lesson</h2>
+          <ul class="checklist">
+            <li>A short chat with the instructor about your child.</li>
+            <li>A gentle splash in the shallow end, with games.</li>
+            <li>A plain-language note on what comes next, and why.</li>
+          </ul>
+          <p style="margin-top:var(--s-6)"><a class="btn" href="#contact">Ask about a trial lesson</a></p>
+        </div>
+        <figure class="unveil">
+          <img src="https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvcHg2MzU3MzEtaW1hZ2Uta3d2eG02Z2EuanBn.jpg" width="1024" height="683" loading="lazy" alt="Indoor swimming pool with blue water">
+          <figcaption>Photo: <a href="https://www.rawpixel.com/image/5922205/photo-image-public-domain-blue-water" rel="noopener">rawpixel</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license noopener">CC0</a>, via Openverse</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="contact" aria-labelledby="contact-title">
+      <div class="tile dark" style="padding:clamp(var(--s-6),4vw,var(--s-8))">
+        <h2 id="contact-title" style="color:var(--on-fill)">Ready for a splash?</h2>
+        <p>Tell us your child's age and any swimming experience they have, and we will reply with trial times that suit you.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <nav aria-label="Footer">
+      <a href="#classes">Classes</a>
+      <a href="#proof">Our approach</a>
+      <a href="#safety">Questions to ask</a>
+      <a href="#trial">Trial lesson</a>
+    </nav>
+    <p><small>&copy; 2026 Splash Pals</small></p>
+  </footer>
+</div>
+</body>
+</html>

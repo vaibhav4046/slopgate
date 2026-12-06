@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spoken Word Tuesdays: a weekly poetry open mic</title>
+<meta name="description" content="Spoken Word Tuesdays is a weekly poetry and spoken word open mic. Three minutes on the mic, a room that listens, and a sign-up that takes a minute.">
+<meta name="color-scheme" content="dark">
+<style>
+  /* ---------- Tokens ---------- */
+  :root {
+    --bg: #14110f;          /* espresso ground */
+    --bg-2: #1d1814;        /* raised surface */
+    --line: #3a3129;        /* hairlines, decorative only */
+    --fg: #f4ede3;          /* primary text: 16.9:1 on --bg */
+    --muted: #c4b8a8;       /* secondary text: about 9.9:1 on --bg */
+    --accent: #e8905a;      /* ember: 7.4:1 on --bg, large UI */
+    --accent-ink: #14110f;  /* text on accent buttons: 7.4:1 */
+    --focus: #ffd1a6;       /* focus ring, high contrast on all surfaces */
+    --error: #ffb4a2;       /* error text on --bg-2 */
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    --sans: system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color-scheme: dark;
+  }
+
+  /* ---------- Base ---------- */
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    overflow-x: hidden;
+  }
+  img, svg { max-width: 100%; }
+  a { color: var(--fg); text-decoration-thickness: 1px; text-underline-offset: 4px; }
+  a:hover { color: var(--accent); }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 2px; }
+  [hidden] { display: none !important; }
+
+  .wrap { max-width: 1120px; margin-inline: auto; }
+  .eyebrow {
+    font-family: var(--sans);
+    font-size: 0.8125rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 600;
+    margin: 0 0 1rem;
+  }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 1.08; margin: 0; letter-spacing: -0.01em; }
+  h2 { font-size: clamp(2rem, 4.5vw, 3rem); }
+  h3 { font-size: 1.375rem; }
+  p { margin: 0 0 1rem; }
+  .lede { font-size: clamp(1.125rem, 2vw, 1.3125rem); color: var(--muted); max-width: 36em; }
+
+  /* ---------- Skip link ---------- */
+  .skip {
+    position: absolute;
+    left: 16px;
+    top: -100px;
+    background: var(--focus);
+    color: var(--accent-ink);
+    padding: 12px 18px;
+    border-radius: 6px;
+    font-weight: 600;
+    z-index: 100;
+    text-decoration: none;
+  }
+  .skip:focus { top: 12px; }
+
+  /* ---------- Buttons ---------- */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    min-height: 48px;
+    padding: 12px 24px;
+    border-radius: 999px;
+    font: inherit;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+  }
+  .btn-primary { background: var(--accent); color: var(--accent-ink); }
+  .btn-primary:hover { background: #f0a577; color: var(--accent-ink); }
+  .btn-ghost { border-color: var(--muted); color: var(--fg); background: transparent; }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* ---------- Header ---------- */
+  .site-header { padding-block: 22px; border-bottom: 1px solid var(--line); }
+  .site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .brand { font-family: var(--serif); font-size: 1.25rem; text-decoration: none; color: var(--fg); display: inline-flex; align-items: center; gap: 10px; }
+  .brand-mark { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px rgba(232,144,90,.18); }
+  .nav ul { list-style: none; display: flex; gap: 6px; margin: 0; padding: 0; flex-wrap: wrap; }
+  .nav a {
+    display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px;
+    text-decoration: none; color: var(--muted); border-radius: 999px; font-size: 0.9375rem;
+  }
+  .nav a:hover, .nav a[aria-current="true"] { color: var(--fg); background: var(--bg-2); }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    position: relative;
+    padding-block: clamp(64px, 12vw, 136px) clamp(56px, 9vw, 104px);
+    background:
+      radial-gradient(60% 70% at 85% 10%, rgba(232,144,90,.16), transparent 70%),
+      radial-gradient(50% 60% at 0% 100%, rgba(120,90,70,.20), transparent 70%);
+    border-bottom: 1px solid var(--line);
+    overflow: hidden;
+  }
+  .hero-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 48px; align-items: end; }
+  .hero h1 { font-size: clamp(3rem, 9vw, 6.75rem); }
+  .hero h1 em { font-style: italic; color: var(--accent); }
+  .hero .lede { margin-top: 28px; }
+  .cta-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 36px; }
+  .next-card {
+    border: 1px solid var(--line);
+    background: var(--bg-2);
+    border-radius: 20px;
+    padding: 28px;
+  }
+  .next-card .time {
+    font-family: var(--serif);
+    font-size: clamp(3rem, 6vw, 4.25rem);
+    line-height: 1;
+    margin: 6px 0 4px;
+  }
+  .next-card dl { margin: 22px 0 0; display: grid; gap: 14px; }
+  .next-card dt { font-size: 0.8125rem; text-transform: uppercase; letter-spacing: .14em; color: var(--muted); }
+  .next-card dd { margin: 2px 0 0; font-size: 1.0625rem; }
+  .rule { border: 0; border-top: 1px solid var(--line); margin: 22px 0; }
+
+  /* ---------- Sections ---------- */
+  section.block { padding-block: clamp(64px, 9vw, 112px); border-bottom: 1px solid var(--line); }
+  section.block:last-of-type { border-bottom: 0; }
+  .split { display: grid; grid-template-columns: 1fr 1.3fr; gap: 56px; align-items: start; }
+  .section-head { margin-bottom: 40px; max-width: 40em; }
+
+  /* Principles */
+  .principles { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; counter-reset: p; }
+  .principles li {
+    display: grid; grid-template-columns: 64px 1fr; gap: 16px;
+    padding-block: 26px; border-top: 1px solid var(--line);
+  }
+  .principles li:last-child { border-bottom: 1px solid var(--line); }
+  .num { font-family: var(--serif); font-size: 2.25rem; color: var(--accent); line-height: 1; }
+  .principles p { color: var(--muted); margin: 6px 0 0; }
+
+  /* Steps */
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; list-style: none; padding: 0; margin: 0; }
+  .steps li { background: var(--bg-2); border: 1px solid var(--line); border-radius: 18px; padding: 28px; }
+  .steps .num { display: block; margin-bottom: 18px; }
+  .steps p { color: var(--muted); margin: 10px 0 0; }
+
+  /* Lineup table */
+  .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 16px; background: var(--bg-2); }
+  table { width: 100%; border-collapse: collapse; min-width: 520px; }
+  caption { text-align: left; padding: 18px 22px; color: var(--muted); font-size: 0.9375rem; }
+  th, td { text-align: left; padding: 16px 22px; border-top: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 0.8125rem; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); font-weight: 600; border-top: 0; }
+  td.name { font-family: var(--serif); font-size: 1.1875rem; }
+
+  /* Sign-up form */
+  .signup-card { background: var(--bg-2); border: 1px solid var(--line); border-radius: 24px; padding: clamp(24px, 4vw, 44px); }
+  form.signup { display: grid; gap: 22px; }
+  .field { display: grid; gap: 8px; }
+  .field label, .field legend { font-weight: 600; font-size: 0.9375rem; }
+  .hint { color: var(--muted); font-size: 0.875rem; margin: 0; }
+  input[type="text"], input[type="email"] {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 14px;
+    font: inherit;
+    color: var(--fg);
+    background: var(--bg);
+    border: 1px solid #6e6255;   /* 3.2:1 against --bg, meets 1.4.11 */
+    border-radius: 12px;
+  }
+  input::placeholder { color: #9d9082; opacity: 1; }
+  input:hover { border-color: var(--muted); }
+  input[aria-invalid="true"] { border-color: var(--error); box-shadow: 0 0 0 1px var(--error); }
+  fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .choice {
+    display: flex; align-items: center; gap: 12px;
+    min-height: 48px; padding: 10px 14px;
+    border: 1px solid #6e6255; border-radius: 12px; cursor: pointer;
+  }
+  .choice input { width: 22px; height: 22px; margin: 0; accent-color: var(--accent); flex: none; }
+  .choice:has(input:checked) { border-color: var(--accent); background: rgba(232,144,90,.08); }
+  .errors {
+    border: 1px solid var(--error); border-radius: 12px; padding: 14px 18px;
+    color: var(--error); background: rgba(255,180,162,.06);
+  }
+  .errors ul { margin: 6px 0 0; padding-left: 20px; }
+  .status { min-height: 1.6em; color: var(--fg); font-weight: 600; margin: 0; }
+  .form-foot { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+
+  /* Visit */
+  .visit-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 18px; }
+  .visit-list li { display: grid; gap: 2px; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+  .visit-list span.k { font-size: 0.8125rem; text-transform: uppercase; letter-spacing: .14em; color: var(--muted); }
+
+  /* Footer */
+  footer.site-footer { padding-block: 40px 56px; color: var(--muted); font-size: 0.9375rem; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  footer a { color: var(--muted); }
+  footer a:hover { color: var(--accent); }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 900px) {
+    .hero-grid, .split { grid-template-columns: 1fr; gap: 40px; }
+    .steps { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) {
+    .nav a { padding: 0 10px; }
+    .cta-row .btn { width: 100%; justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#top" id="top"><span class="brand-mark" aria-hidden="true"></span>Spoken Word Tuesdays</a>
+    <nav class="nav" aria-label="Main">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#lineup">Lineup</a></li>
+        <li><a href="#visit">Visit</a></li>
+        <li><a href="#signup">Sign up</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">A weekly open mic for poetry and spoken word</p>
+        <h1>Spoken <em>Word</em> Tuesdays</h1>
+        <p class="lede">Every Tuesday a room fills with people who came to read something true out loud. Three minutes on the mic. A room that listens. Sign-up takes less time than the poem.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#signup">Claim a slot</a>
+          <a class="btn btn-ghost" href="#visit">Find the room</a>
+        </div>
+      </div>
+
+      <aside class="next-card" aria-labelledby="next-heading">
+        <p class="eyebrow" id="next-heading">Next open mic</p>
+        <p class="time" id="next-time">Tuesday 7:00 pm</p>
+        <p id="next-date" style="margin:0;color:var(--muted)">Every Tuesday, doors at 6:30</p>
+        <hr class="rule">
+        <dl>
+          <div><dt>Sign-up opens</dt><dd>Sunday at 9:00 am, online or at the door</dd></div>
+          <div><dt>Slots</dt><dd>14 per night, 3 minutes each</dd></div>
+          <div><dt>Cost</dt><dd>Free. Hat is passed for the host.</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </div>
+
+  <!-- About -->
+  <section class="block" id="about" aria-labelledby="about-heading">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">What we are</p>
+        <h2 id="about-heading">A room for voices that are still finding their shape.</h2>
+      </div>
+      <ol class="principles">
+        <li>
+          <span class="num" aria-hidden="true">01</span>
+          <div>
+            <h3>Three minutes, honestly kept</h3>
+            <p>A bell rings at three minutes. Finish the line you are on, then stop. Brevity is part of the craft, and it keeps the night moving for everyone.</p>
+          </div>
+        </li>
+        <li>
+          <span class="num" aria-hidden="true">02</span>
+          <div>
+            <h3>Listening is the price of admission</h3>
+            <p>Phones down while someone reads. Applause is welcome; talking over a poem is not. The host will ask you to step out if the room stops working for others.</p>
+          </div>
+        </li>
+        <li>
+          <span class="num" aria-hidden="true">03</span>
+          <div>
+            <h3>First time, hundredth time, both welcome</h3>
+            <p>You do not need a book, a credential, or a finished poem. Read something you wrote, something you love, or something you are scared of. The mic is for beginners as much as veterans.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="block" aria-labelledby="how-heading">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">How a night works</p>
+        <h2 id="how-heading">From sign-up to the mic in three steps.</h2>
+      </div>
+      <ol class="steps">
+        <li>
+          <span class="num" aria-hidden="true">i.</span>
+          <h3>Sign up</h3>
+          <p>Claim a slot online before Tuesday, or put your name on the list at the door before 7:00 pm. Slots are first come, first served.</p>
+        </li>
+        <li>
+          <span class="num" aria-hidden="true">ii.</span>
+          <h3>Wait your turn</h3>
+          <p>The host calls names in order. Need to move your slot? Tell the host at the door and they will sort it out with you directly.</p>
+        </li>
+        <li>
+          <span class="num" aria-hidden="true">iii.</span>
+          <h3>Read</h3>
+          <p>Step up, say your name and the title if you want, and read. Afterwards the room gives you a moment, then the next voice.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Lineup -->
+  <section class="block" id="lineup" aria-labelledby="lineup-heading">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Recent nights</p>
+        <h2 id="lineup-heading">Featured readers and the themes they brought.</h2>
+        <p class="lede" style="margin-top:16px">Each night closes with a featured reader and a loose theme. Themes are suggestions, never rules.</p>
+      </div>
+      <div class="table-wrap" tabindex="0" role="region" aria-labelledby="lineup-caption">
+        <table>
+          <caption id="lineup-caption">Featured readers, most recent first. Scroll sideways on small screens.</caption>
+          <thead>
+            <tr><th scope="col">Date</th><th scope="col">Featured reader</th><th scope="col">Theme</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Tue, 1 Dec</td><td class="name">Priya Raman</td><td>Water that remembers</td></tr>
+            <tr><td>Tue, 24 Nov</td><td class="name">Marcus Hale</td><td>Inheritance</td></tr>
+            <tr><td>Tue, 17 Nov</td><td class="name">Lena Ostrowski</td><td>Night shifts</td></tr>
+            <tr><td>Tue, 10 Nov</td><td class="name">Dev Mehta</td><td>Borrowed names</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Visit -->
+  <section class="block" id="visit" aria-labelledby="visit-heading">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">Find the room</p>
+        <h2 id="visit-heading">The back room, every Tuesday.</h2>
+        <p class="lede" style="margin-top:16px">Come early for a seat near the front, or late and stay for the whole list. Both are good nights.</p>
+      </div>
+      <ul class="visit-list">
+        <li><span class="k">Where</span><span>The Back Room, 214 Alder Street</span></li>
+        <li><span class="k">When</span><span>Every Tuesday. Doors 6:30 pm, readings 7:00 to 10:00 pm.</span></li>
+        <li><span class="k">Access</span><span>Step-free entrance on the side door. Accessible restroom on the ground floor. Seating is available at every table; ask the host for a chair near the front.</span></li>
+        <li><span class="k">Captions and interpretation</span><span>Readings are not captioned by default. Ask the host before the night starts and we will display the text on the screen when a reader requests it.</span></li>
+        <li><span class="k">Questions</span><span>hello@spokenwordtuesdays.example</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Sign-up -->
+  <section class="block" id="signup" aria-labelledby="signup-heading">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">Claim a slot</p>
+        <h2 id="signup-heading">Sign up for Tuesday.</h2>
+        <p class="lede" style="margin-top:16px">Online sign-up opens Sunday at 9:00 am and closes at 6:00 pm on Tuesday. We will confirm by email. Fields marked required must be filled in.</p>
+      </div>
+
+      <div class="signup-card">
+        <div id="errors" class="errors" tabindex="-1" hidden aria-labelledby="errors-title">
+          <p id="errors-title" style="margin:0;font-weight:600">Please fix the following:</p>
+          <ul id="error-list"></ul>
+        </div>
+
+        <form class="signup" id="signup-form" novalidate>
+          <div class="field">
+            <label for="f-name">Your name or stage name <span aria-hidden="true">(required)</span></label>
+            <input type="text" id="f-name" name="name" autocomplete="name" required aria-describedby="f-name-hint">
+            <p class="hint" id="f-name-hint">As you would like it announced.</p>
+          </div>
+
+          <div class="field">
+            <label for="f-email">Email for confirmation <span aria-hidden="true">(required)</span></label>
+            <input type="email" id="f-email" name="email" autocomplete="email" required aria-describedby="f-email-hint">
+            <p class="hint" id="f-email-hint">We will only write to you about open mic nights.</p>
+          </div>
+
+          <div class="field">
+            <label for="f-title">Title of the piece <span aria-hidden="true">(required)</span></label>
+            <input type="text" id="f-title" name="title" required aria-describedby="f-title-hint">
+            <p class="hint" id="f-title-hint">Write “Untitled” if you prefer.</p>
+          </div>
+
+          <fieldset aria-describedby="length-hint">
+            <legend>Set length</legend>
+            <p class="hint" id="length-hint">Every slot is capped at three minutes, but you can pick a shorter set.</p>
+            <label class="choice"><input type="radio" name="length" value="2" > <span>Two minutes</span></label>
+            <label class="choice"><input type="radio" name="length" value="3" checked> <span>Three minutes (full slot)</span></label>
+          </fieldset>
+
+          <div class="field">
+            <label class="choice" style="min-height:48px">
+              <input type="checkbox" name="mature"> <span>My piece contains strong language or mature themes</span>
+            </label>
+          </div>
+
+          <div class="form-foot">
+            <button class="btn btn-primary" type="submit">Claim my slot</button>
+            <p class="status" id="status" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p style="margin:0">Spoken Word Tuesdays, a weekly open mic. Free to attend.</p>
+    <p style="margin:0"><a href="#top">Back to top</a></p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---- Next Tuesday, computed in the visitor's timezone ---- */
+  try {
+    var now = new Date();
+    var next = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var offset = (2 - next.getDay() + 7) % 7;      // 2 = Tuesday
+    if (offset === 0 && now.getHours() >= 22) offset = 7;
+    next.setDate(next.getDate() + offset);
+    var dateText = new Intl.DateTimeFormat(undefined, { weekday: "long", month: "long", day: "numeric" }).format(next);
+    document.getElementById("next-time").textContent = dateText + ", 7:00 pm";
+    document.getElementById("next-date").textContent = "Doors open at 6:30 pm";
+  } catch (e) {
+    /* Fallback text already in the markup. */
+  }
+
+  /* ---- Sign-up form validation ---- */
+  var form = document.getElementById("signup-form");
+  var errorsBox = document.getElementById("errors");
+  var errorList = document.getElementById("error-list");
+  var status = document.getElementById("status");
+
+  function setError(input, message) {
+    input.setAttribute("aria-invalid", "true");
+    var hint = input.getAttribute("aria-describedby") || "";
+    if (hint.indexOf("err-" + input.id) === -1) {
+      input.setAttribute("aria-describedby", (hint + " err-" + input.id).trim());
+    }
+    var p = document.getElementById("err-" + input.id);
+    if (!p) {
+      p = document.createElement("p");
+      p.id = "err-" + input.id;
+      p.className = "hint";
+      p.style.color = "var(--error)";
+      input.parentNode.appendChild(p);
+    }
+    p.textContent = message;
+  }
+
+  function clearError(input) {
+    input.removeAttribute("aria-invalid");
+    var p = document.getElementById("err-" + input.id);
+    if (p) p.remove();
+    var hint = (input.getAttribute("aria-describedby") || "").replace("err-" + input.id, "").trim();
+    input.setAttribute("aria-describedby", hint);
+  }
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    var fields = [
+      { el: document.getElementById("f-name"), label: "Your name or stage name", msg: "Enter your name or stage name." },
+      { el: document.getElementById("f-email"), label: "Email for confirmation", msg: "Enter an email address, for example name@example.com." },
+      { el: document.getElementById("f-title"), label: "Title of the piece", msg: "Enter a title, or write “Untitled”." }
+    ];
+    var problems = [];
+
+    fields.forEach(function (f) {
+      var value = f.el.value.trim();
+      var bad = !value;
+      if (!bad && f.el.type === "email") {
+        bad = !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+      }
+      if (bad) {
+        setError(f.el, f.msg);
+        problems.push({ id: f.el.id, text: f.label + ": " + f.msg });
+      } else {
+        clearError(f.el);
+      }
+    });
+
+    status.textContent = "";
+
+    if (problems.length) {
+      errorList.innerHTML = "";
+      problems.forEach(function (p) {
+        var li = document.createElement("li");
+        var a = document.createElement("a");
+        a.href = "#" + p.id;
+        a.textContent = p.text;
+        li.appendChild(a);
+        errorList.appendChild(li);
+      });
+      errorsBox.hidden = false;
+      errorsBox.focus();
+      return;
+    }
+
+    errorsBox.hidden = true;
+    errorList.innerHTML = "";
+    /* A real deployment posts these values to a mailing list or backend here. */
+    status.textContent = "Thank you. You are on the list for Tuesday. We will email you to confirm.";
+    form.reset();
+    document.getElementById("f-name").focus();
+  });
+
+  /* Error summary links move focus to the field they describe. */
+  errorList.addEventListener("click", function (event) {
+    var a = event.target.closest("a");
+    if (!a) return;
+    event.preventDefault();
+    var target = document.getElementById(a.getAttribute("href").slice(1));
+    if (target) target.focus();
+  });
+})();
+</script>
+</body>
+</html>

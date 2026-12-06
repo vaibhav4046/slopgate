@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ledgerly: bookkeeping for freelancers</title>
+<meta name="description" content="Ledgerly keeps invoices, expenses and quarterly tax estimates in one ledger, so freelancers can run their books without an accountant.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bellefair&family=Jost:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#060d0a;--surface:#101914;--ink:#e4f7ed;--muted:#b3c2ba;--heading:#e7958e;--link:#e6b495;--accent:#e6b495;--fill:#e6b495;--fill-hover:#fbc7a7;--on-fill:#190f09;--accent2:#cc8b85;--line:#2a332e;--font-display:"Bellefair",Georgia,serif;--font-body:"Jost",system-ui,sans-serif;--w-display:400;--step-n1:0.875rem;--step-0:clamp(1rem,0.9643rem + 0.1786vw,1.125rem);--step-1:clamp(1.05rem,0.9963rem + 0.2686vw,1.238rem);--step-2:clamp(1.05rem,0.9454rem + 0.5229vw,1.416rem);--step-3:clamp(1.146rem,0.8186rem + 1.6371vw,2.292rem);--lh-display:0.95;--track-display:-0.025em;--lh-body:1.5;--s-2:0.5rem;--s-3:0.75rem;--s-4:1rem;--s-5:1.5rem;--s-6:2rem;--s-7:3rem;--s-8:4rem;--section-pad:clamp(4rem,3rem + 4vw,7rem);--measure:66ch;--d-fast:200ms;--d-base:300ms;--d-slow:600ms;--e-out:cubic-bezier(.25,1,.5,1)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){color-scheme:dark}}
+:root[data-theme="dark"]{color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background-color:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:var(--step-0);line-height:var(--lh-body);text-wrap:pretty;overflow-x:clip;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--font-display);font-weight:var(--w-display);line-height:var(--lh-display);letter-spacing:var(--track-display);color:var(--heading);margin:0 0 var(--s-5);text-wrap:balance}
+h1{font-size:clamp(2rem,1.4rem + 2vw,3rem)}
+h2{font-size:var(--step-3)}
+h3{font-size:var(--step-1);letter-spacing:0}
+p,li{max-width:var(--measure)}
+p{margin:0 0 var(--s-5)}
+ul{padding:0;margin:0;list-style:none}
+section{padding-block:var(--section-pad)}
+.wrap{max-width:72rem;margin-inline:auto}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+small,figcaption{font-size:var(--step-n1);color:var(--muted)}
+a{color:var(--link);text-underline-offset:.2em}
+a:hover{color:var(--ink)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:0;z-index:5;background:var(--fill);color:var(--on-fill);padding:.75em 1em;min-height:44px}
+.skip:focus{left:1rem;top:1rem}
+.g{display:grid;overflow:clip}
+.g>:first-child :is(h1,h2){white-space:nowrap;margin-inline-start:-.04em;line-height:.9}
+.g>:nth-child(n+2){max-inline-size:40rem}
+.g>*{min-inline-size:0}
+/* header */
+header{padding-block:var(--s-4)}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s-3)}
+.brand{font-family:var(--font-display);font-size:var(--step-2);color:var(--ink);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+header nav{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-3)}
+nav a{display:inline-flex;align-items:center;min-height:44px;padding-inline:.5rem;color:var(--ink);text-decoration:none}
+nav a:hover{color:var(--link);text-decoration:underline}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.75em 1.4em;border:2px solid var(--ink);border-radius:0;background:var(--fill);color:var(--on-fill);font:600 var(--step-0)/1 var(--font-body);text-decoration:none;cursor:pointer;transition:transform var(--d-fast) var(--e-out),background-color var(--d-fast),color var(--d-fast)}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn:active{transform:translate3d(0,1px,0)}
+/* hero */
+.hero{min-block-size:70svh;padding-block:clamp(2.5rem,6vw,5rem) clamp(4rem,7vw,7rem)}
+.hero-grid{grid-template-columns:minmax(0,1fr);gap:var(--s-6);align-items:start}
+.hero-grid>h1{grid-column:1/-1}
+.hero-copy{display:grid;gap:var(--s-5);justify-items:start}
+.hero-copy p{font-size:var(--step-1)}
+.app{border:1px solid var(--line);background:var(--surface);padding:var(--s-5);display:grid;gap:var(--s-5);min-width:0}
+.app-head{display:flex;justify-content:space-between;flex-wrap:wrap;gap:var(--s-2);align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:var(--s-3)}
+.app-head h2{font-size:var(--step-1);margin:0;color:var(--ink)}
+.balance{font-family:var(--font-display);font-size:var(--step-3);line-height:1;color:var(--ink);margin:0}
+.bar{display:flex;height:.75rem;background:var(--line);overflow:hidden}
+.bar span{display:block;height:100%}
+.bar .b1{background:var(--fill);width:28%}
+.bar .b2{background:var(--accent2);width:34%}
+.bar .b3{background:var(--muted);width:38%}
+.legend{display:grid;gap:var(--s-2);margin:0;padding:0}
+.legend li{display:flex;justify-content:space-between;gap:var(--s-3);max-width:none;border-bottom:1px solid var(--line);padding-block:var(--s-2)}
+.acct{background:linear-gradient(105deg,transparent 35%,rgba(230,180,149,.18) 50%,transparent 65%) no-repeat;background-size:250% 100%;background-position:120% 0;transition:background-position var(--d-slow) var(--e-out);padding-inline:var(--s-2)}
+.acct:hover{background-position:-20% 0}
+.acct strong{font-weight:600}
+/* tables */
+.scroll{overflow-x:auto;border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;max-width:60rem;min-width:0;font-size:var(--step-n1)}
+caption{text-align:start;padding:var(--s-3);color:var(--muted)}
+th,td{text-align:start;padding:var(--s-3) var(--s-4);border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--heading);font-weight:600}
+td.num,th.num{text-align:right}
+/* sections */
+.proof-list{display:grid;gap:var(--s-7);grid-template-columns:minmax(0,1fr)}
+.proof-list li{border-top:1px solid var(--line);padding-top:var(--s-5)}
+.proof-list p{color:var(--muted)}
+.details-grid{display:grid;gap:var(--s-6);grid-template-columns:minmax(0,1fr)}
+.split{display:grid;gap:var(--s-6);grid-template-columns:minmax(0,1fr)}
+.note{color:var(--muted)}
+.close{border-top:1px solid var(--line)}
+form{display:grid;gap:var(--s-4);max-width:32rem}
+label{display:block;font-weight:600;margin-bottom:var(--s-2)}
+input[type="email"]{width:100%;min-height:44px;padding:.6em .8em;background:var(--surface);color:var(--ink);border:2px solid var(--muted);border-radius:0;font:inherit}
+input[type="email"]:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.form-row{display:grid;gap:var(--s-3);grid-template-columns:minmax(0,1fr)}
+.status{color:var(--ink);min-height:1.5em}
+footer{border-top:1px solid var(--line);padding-block:var(--s-6)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:var(--s-4);justify-content:space-between;align-items:center}
+footer nav{display:flex;flex-wrap:wrap;gap:var(--s-3)}
+/* wide */
+@media (min-width:48rem){
+  .hero-grid{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+  .proof-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-6)}
+  .details-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+  .split{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}
+  .form-row{grid-template-columns:minmax(0,1fr) auto;align-items:end}
+}
+@media (max-width:48rem){
+  .g{display:grid;grid-template-columns:minmax(0,1fr)}
+  .g>*{grid-column:1/-1;grid-row:auto;grid-area:auto}
+  .g>:first-child :is(h1,h2){white-space:normal}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .btn,.acct{transition:none}
+}
+@media (prefers-reduced-motion:no-preference){.rv{animation:fade var(--d-slow) var(--e-out) both;animation-delay:calc(var(--i,0)*90ms)}@keyframes fade{from{opacity:0}}}
+@media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){main section>*{animation:reveal linear forwards;animation-timeline:view();animation-range:entry 0% entry 40%}@keyframes reveal{from{transform:translate3d(0,1.5rem,0)}}}}
+@media (prefers-contrast:more){:root{--muted:var(--ink);--line:currentColor}}
+@media (forced-colors:active){.btn{border:1px solid}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top">Ledgerly</a>
+    <nav aria-label="Primary">
+      <a href="#details">Invoices and expenses</a>
+      <a href="#specifics">Tax estimates</a>
+      <a href="#close">Start</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero" id="top">
+  <div class="wrap g hero-grid">
+    <h1 class="rv" style="--i:0"><span style="display:block">Your books,</span><span style="display:block">in order.</span></h1>
+    <div class="hero-copy rv" style="--i:1">
+      <p>Ledgerly keeps your invoices, expenses and quarterly tax estimate in one ledger, so you can run the business side without an accountant.</p>
+      <a class="btn" href="#close">Start your books</a>
+    </div>
+    <div class="app rv" style="--i:2">
+      <div class="app-head">
+        <h2>Sample ledger</h2>
+        <small>Sample figures, not your data</small>
+      </div>
+      <p class="balance">$14,280.40 <small>set aside for tax</small></p>
+      <div class="bar" aria-hidden="true"><span class="b1"></span><span class="b2"></span><span class="b3"></span></div>
+      <ul class="legend">
+        <li><span>Tax reserve</span><strong>28%</strong></li>
+        <li><span>Business expenses</span><strong>34%</strong></li>
+        <li><span>Kept as income</span><strong>38%</strong></li>
+      </ul>
+      <ul>
+        <li class="acct"><strong>Studio checking</strong> <small>Synced 2 hours ago</small></li>
+        <li class="acct"><strong>Card ending 4417</strong> <small>3 expenses to review</small></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="proof" aria-labelledby="proof-h">
+  <div class="wrap">
+    <h2 id="proof-h">Built for one person's books</h2>
+    <ul class="proof-list">
+      <li>
+        <h3>Invoices that get sent</h3>
+        <p>Create an invoice in a minute, send it to your client, and see which ones are still open at a glance.</p>
+      </li>
+      <li>
+        <h3>Expenses that get filed</h3>
+        <p>Connect your bank and card. Ledgerly lists each transaction and asks you about the ones it cannot place.</p>
+      </li>
+      <li>
+        <h3>A tax number you can trust</h3>
+        <p>Your quarterly estimate updates as the ledger changes, so there are no surprises in April.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section id="details" aria-labelledby="details-h">
+  <div class="wrap details-grid">
+    <div>
+      <h2 id="details-h">Every invoice in one ledger</h2>
+      <p>Everything you bill and everything you pay sits in the same place, with the status of each item always visible.</p>
+    </div>
+    <div class="scroll" tabindex="0" role="region" aria-labelledby="table-cap">
+      <table>
+        <caption id="table-cap">Sample invoices (sample data)</caption>
+        <thead>
+          <tr>
+            <th scope="col">Client</th>
+            <th scope="col">Invoice</th>
+            <th scope="col">Issued</th>
+            <th scope="col" class="num">Amount</th>
+            <th scope="col">Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Harlow Studio</th><td>INV-1042</td><td>Nov 2</td><td class="num">$3,200.00</td><td>Paid</td></tr>
+          <tr><th scope="row">Mira Quinn</th><td>INV-1043</td><td>Nov 18</td><td class="num">$1,850.00</td><td>Open</td></tr>
+          <tr><th scope="row">Northfield Labs</th><td>INV-1044</td><td>Dec 1</td><td class="num">$4,600.00</td><td>Overdue</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="specifics" aria-labelledby="specifics-h">
+  <div class="wrap split">
+    <div>
+      <h2 id="specifics-h">Know what to set aside, every quarter</h2>
+      <p>Ledgerly splits each payment into tax, expenses and income, so the money you owe is never spent by accident.</p>
+      <p class="note">The split above is a sample. Your percentages depend on your own income and costs.</p>
+    </div>
+    <div>
+      <div class="bar" aria-hidden="true"><span class="b1"></span><span class="b2"></span><span class="b3"></span></div>
+      <ul class="legend">
+        <li><span>Tax reserve</span><strong>28%</strong></li>
+        <li><span>Business expenses</span><strong>34%</strong></li>
+        <li><span>Kept as income</span><strong>38%</strong></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="close" id="close" aria-labelledby="close-h">
+  <div class="wrap">
+    <h2 id="close-h">Close this quarter's books</h2>
+    <p>Enter your work email to start. We will only use it to set up your ledger.</p>
+    <form id="start-form" novalidate>
+      <div class="form-row">
+        <div>
+          <label for="email">Work email</label>
+          <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-hint">
+          <small id="email-hint">For example, name@studio.example</small>
+        </div>
+        <button class="btn" type="submit">Start your books</button>
+      </div>
+      <p class="status" id="form-status" role="status"></p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Ledgerly. Bookkeeping for freelancers.</p>
+    <nav aria-label="Footer">
+      <a href="#details">Invoices and expenses</a>
+      <a href="#specifics">Tax estimates</a>
+      <a href="#close">Start</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var form = document.getElementById('start-form');
+  var email = document.getElementById('email');
+  var status = document.getElementById('form-status');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!email.value || email.validity.typeMismatch || !email.checkValidity()) {
+      status.textContent = 'Enter a valid email address to continue.';
+      email.setAttribute('aria-invalid', 'true');
+      email.focus();
+      return;
+    }
+    email.removeAttribute('aria-invalid');
+    status.textContent = 'Thanks. Sign-up is not connected in this preview.';
+  });
+})();
+</script>
+</body>
+</html>

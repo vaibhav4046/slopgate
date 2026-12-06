@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Platform: Live Train Delays</title>
+<meta name="description" content="Platform shows live train delays, platform changes and cancellations for the routes you take.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Italiana&family=Albert+Sans:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0a120e;--surface:#141d18;--ink:#e4f7ec;--muted:#b3c2ba;--heading:#e29b75;--link:#cbaa78;--accent:#cbaa78;--fill:#cbaa78;--fill-hover:#dfbd8b;--on-fill:#171007;--accent2:#c89072;--line:#2f3833;--font-display:"Italiana",Georgia,serif;--font-body:"Albert Sans",system-ui,sans-serif;--font-mono:"Red Hat Mono",monospace;--w-display:400;--step-n1:clamp(0.875rem,0.8679rem + 0.0357vw,0.9rem);--step-0:clamp(1rem,0.9643rem + 0.1786vw,1.125rem);--step-1:clamp(1.229rem,0.8779rem + 1.7557vw,2.458rem);--step-2:clamp(1.536rem,1.0971rem + 2.1943vw,3.072rem);--step-3:clamp(1.92rem,1.3714rem + 2.7429vw,3.84rem);--step-4:clamp(2.4rem,1.7143rem + 3.4286vw,4.8rem);--step-5:clamp(3rem,2.1429rem + 4.2857vw,6rem);--lh-display:1.05;--track-display:-0.01em;--lh-body:1.6;--s-2:0.5rem;--s-3:0.75rem;--s-4:1rem;--s-5:1.5rem;--s-6:2rem;--s-7:3rem;--s-8:4rem;--section-pad:clamp(4rem,3rem + 4vw,7rem);--hero-min:70svh;--measure:66ch;--gap:var(--s-6);--r-card:0;--shadow:none;--d-fast:200ms;--d-base:300ms;--d-slow:600ms;--e-out:cubic-bezier(.25,1,.5,1);--e-inout:cubic-bezier(.45,0,.55,1)}
+*{box-sizing:border-box}
+body{margin:0;background-color:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:var(--step-0);line-height:var(--lh-body);text-wrap:pretty;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px));overflow-x:clip}
+h1,h2,h3{font-family:var(--font-display);font-weight:var(--w-display);line-height:var(--lh-display);letter-spacing:var(--track-display);color:var(--heading);margin:0 0 var(--s-5);text-wrap:balance}
+h1{font-size:var(--step-5)}h2{font-size:var(--step-3)}h3{font-size:var(--step-1)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+section{padding-block:var(--section-pad)}
+.hero{min-block-size:var(--hero-min);padding-block:clamp(3rem,6vw,6rem) clamp(4rem,7vw,8rem);display:grid;gap:var(--s-7);align-items:center;grid-template-columns:minmax(0,1fr)}
+@media (min-width:60rem){.hero{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}.hero .art{grid-column:1/-1}}
+.hero>*{min-width:0}
+p,li{max-width:66ch}
+header.site{padding-block:var(--s-5)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s-3)}
+.brand{font-family:var(--font-display);font-size:var(--step-2);color:var(--heading);text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+nav a{display:inline-flex;align-items:center;min-height:44px;padding-inline:.5rem}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-3)}
+a{color:var(--link);text-underline-offset:.2em}
+a:hover{color:var(--ink)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:0}
+.skip:focus{left:1rem;top:1rem;z-index:5;background:var(--fill);color:var(--on-fill);padding:.5rem 1rem;min-height:44px;display:inline-flex;align-items:center}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:.75em 1.4em;border:1px solid currentColor;border-radius:4px;background:transparent;color:var(--accent);font:600 var(--step-0)/1 var(--font-body);text-decoration:none;cursor:pointer;transition:transform var(--d-fast) var(--e-out),background-color var(--d-fast),color var(--d-fast)}
+.btn:hover{background:var(--fill);color:var(--on-fill)}
+.btn:active{transform:translate3d(0,1px,0)}
+small,figcaption,.note{font-size:var(--step-n1);color:var(--muted)}
+.board{border:1px solid var(--line);background:var(--surface);padding:var(--s-5)}
+.board-scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:var(--step-n1);min-width:30rem}
+caption{text-align:start;caption-side:top;padding-bottom:var(--s-4);color:var(--ink);font-family:var(--font-display);font-size:var(--step-1);line-height:var(--lh-display)}
+th,td{text-align:start;padding:var(--s-3) var(--s-2);border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--muted)}
+.status-late{color:var(--heading);font-weight:600}
+.board .note{margin-block-start:var(--s-4)}
+.g{column-width:18rem;column-gap:var(--s-5)}
+.g>*{break-inside:avoid;margin-block-end:var(--s-5)}
+.card{position:relative;overflow:hidden;background:var(--surface);border:1px solid var(--line);padding:var(--s-5)}
+.card::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(100deg,transparent 30%,rgba(203,170,120,.12) 50%,transparent 70%);transform:translateX(-100%)}
+.card:hover::after{transform:translateX(100%);transition:transform var(--d-slow) var(--e-inout)}
+.card p:last-child{margin-block-end:0}
+@media (max-width:48rem){.g{display:grid;grid-template-columns:minmax(0,1fr);column-width:auto}.g>*{grid-column:1/-1;grid-row:auto;grid-area:auto;rotate:none}}
+.g>*{min-width:0}
+ul.plain{padding-inline-start:1.25rem;margin:0 0 var(--s-5)}
+ul.plain li{margin-block-end:var(--s-3)}
+.art{display:block;width:100%;max-width:60rem;height:auto;margin-inline:auto;margin-block-start:var(--s-6)}
+footer{border-top:1px solid var(--line);padding-block:var(--s-6)}
+footer .bar p{margin:0;color:var(--muted);font-size:var(--step-n1)}
+@media (prefers-reduced-motion:no-preference){.rv{animation:fade var(--d-slow) var(--e-out) both;animation-delay:calc(var(--i,0)*90ms)}@keyframes fade{from{opacity:0}}}
+@media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){main section>*{animation:reveal linear forwards;animation-timeline:view();animation-range:entry 0% entry 40%}@keyframes reveal{from{transform:translate3d(0,1.5rem,0)}}}}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}.card:hover::after{transition:none}}
+@media (prefers-contrast:more){:root{--muted:var(--ink);--line:currentColor}}
+@media (forced-colors:active){.btn{border:1px solid}}
+:root{--step-0:1rem;--step-1:1.25rem;--step-2:1.563rem;--step-3:1.953rem;--step-4:2.441rem;--step-5:3.052rem;}
+body{font-size:clamp(1rem,.95rem + .25vw,1.125rem)}
+h1{font-size:clamp(2.75rem,1rem + 6vw,6rem);line-height:1.05}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site">
+  <div class="bar">
+    <a class="brand" href="#top">Platform</a>
+    <nav aria-label="Main">
+      <a href="#details">How it works</a>
+      <a href="#specifics">Reading the board</a>
+      <a href="#close">Check before you leave</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div>
+      <h1 id="hero-title" class="rv" style="--i:0">Know your platform before you reach the station.</h1>
+      <p class="rv" style="--i:1">Platform shows live train delays, cancellations and platform changes for the routes you take, updated as each operator reports them.</p>
+      <p class="rv" style="--i:2"><a class="btn" href="#details">See how it works</a></p>
+    </div>
+
+    <div class="board rv" style="--i:3">
+      <div class="board-scroll" tabindex="0" role="region" aria-label="Sample departure board, scrollable">
+        <table>
+          <caption>Sample board: Central</caption>
+          <thead>
+            <tr>
+              <th scope="col">Time</th>
+              <th scope="col">Destination</th>
+              <th scope="col">Platform</th>
+              <th scope="col">Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>08:14</td>
+              <td>Harbour Quay</td>
+              <td>3</td>
+              <td>On time</td>
+            </tr>
+            <tr>
+              <td>08:21</td>
+              <td>Northgate</td>
+              <td>1</td>
+              <td class="status-late">Delayed 6 min</td>
+            </tr>
+            <tr>
+              <td>08:30</td>
+              <td>Riverside</td>
+              <td>4 (was 2)</td>
+              <td class="status-late">Platform changed</td>
+            </tr>
+            <tr>
+              <td>08:42</td>
+              <td>Airport Link</td>
+              <td>2</td>
+              <td class="status-late">Cancelled</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Sample data for illustration. These services are not live.</p>
+    </div>
+
+    <svg class="art rv" style="--i:4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect width="1200" height="640" fill="#0a120e"/><g fill="none" stroke="#cbaa78" stroke-width="1.2"><path d="M519 650L141 650" pathLength="1"/><path d="M520 641L-14 571" pathLength="1"/><path d="M521 632L156 534" pathLength="1"/><path d="M524 623L27 417" pathLength="1"/><path d="M528 615L201 426" pathLength="1"/><path d="M533 607L107 280" pathLength="1"/><path d="M539 601L272 333" pathLength="1"/><path d="M546 594L219 168" pathLength="1"/><path d="M554 589L365 262" pathLength="1"/><path d="M562 585L356 88" pathLength="1"/><path d="M571 582L473 217" pathLength="1"/><path d="M580 581L510 47" pathLength="1"/><path d="M589 580L589 202" pathLength="1"/><path d="M598 581L668 47" pathLength="1"/><path d="M607 582L705 217" pathLength="1"/><path d="M616 585L822 88" pathLength="1"/><path d="M624 589L813 262" pathLength="1"/><path d="M632 594L959 168" pathLength="1"/><path d="M638 601L906 333" pathLength="1"/><path d="M644 607L1071 280" pathLength="1"/><path d="M650 615L977 426" pathLength="1"/><path d="M654 623L1151 417" pathLength="1"/><path d="M657 632L1022 534" pathLength="1"/><path d="M658 641L1192 571" pathLength="1"/><path d="M659 650L1037 650" pathLength="1"/><path d="M410 650A179 179 0 0 1 768 650" pathLength="1"/><path d="M301 650A288 288 0 0 1 877 650" pathLength="1"/><path d="M192 650A397 397 0 0 1 986 650" pathLength="1"/><rect x="22" y="22" width="1156" height="596" pathLength="1"/><rect x="34" y="34" width="1132" height="572" pathLength="1"/></g><polygon points="389,650 389,610 449,610 449,570 519,570 519,530 659,530 659,570 729,570 729,610 789,610 789,650" fill="#141d18" stroke="#cbaa78" stroke-width="1.2"/></svg>
+  </section>
+
+  <section id="details" aria-labelledby="details-title">
+    <h2 id="details-title">How it works</h2>
+    <div class="g">
+      <article class="card">
+        <h3>Live for each train</h3>
+        <p>Each row updates when the operator reports a change, so you see the delay on the train you are about to catch, not the timetable it started with.</p>
+      </article>
+      <article class="card">
+        <h3>Platform first</h3>
+        <p>The platform number sits in the first columns and any change is written into the row, so you can walk to the right place without reading the whole board.</p>
+      </article>
+      <article class="card">
+        <h3>Alerts when it matters</h3>
+        <p>One notification when your train changes platform or is cancelled. Nothing for services that run as planned.</p>
+      </article>
+      <article class="card">
+        <h3>Your routes, saved</h3>
+        <p>Save the journeys you make each week. The next departure for each one is ready when you open the app.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="specifics" aria-labelledby="specifics-title">
+    <h2 id="specifics-title">Reading the board</h2>
+    <p>Every row carries a time, a destination, a platform and one status in plain words. Colour supports the word; it never replaces it.</p>
+    <ul class="plain">
+      <li>Time and platform sit in the first two columns.</li>
+      <li>Status is written out: On time, Delayed, Platform changed, Cancelled.</li>
+      <li>A change to a platform is shown next to the new number, with the old one still readable.</li>
+    </ul>
+  </section>
+
+  <section id="close" aria-labelledby="close-title">
+    <h2 id="close-title">Check before you leave.</h2>
+    <p>Look at the next departure from your station before you leave the house, and again if the board changes on the way.</p>
+    <p><a class="btn" href="#top">Back to the sample board</a></p>
+  </section>
+</main>
+
+<footer>
+  <div class="bar">
+    <p>Platform. Sample data shown on this page is illustrative.</p>
+    <nav aria-label="Footer">
+      <a href="#details">How it works</a>
+      <a href="#close">Check before you leave</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

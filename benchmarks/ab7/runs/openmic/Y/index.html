@@ -1,0 +1,681 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spoken Word Tuesdays</title>
+<meta name="description" content="A weekly open mic for poetry and spoken word. Every Tuesday, free to attend. Sign up to read.">
+<style>
+:root {
+  color-scheme: dark;
+  --ink: #0e0c0a;
+  --ink-2: #17130f;
+  --ink-3: #221c16;
+  --paper: #f5eee2;
+  --muted: #c4baa9;
+  --amber: #e6b06a;
+  --amber-hover: #f0c07c;
+  --amber-ink: #15100a;
+  --rule: #4a4137;
+  --field-border: #8d8274;
+  --focus: #ffd98a;
+  --error: #ffb4a8;
+  --ok: #b9e3a6;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--ink);
+  color: var(--paper);
+  font: 400 1.0625rem/1.65 var(--sans);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  overflow-wrap: break-word;
+}
+
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
+
+a { color: var(--amber); text-underline-offset: 3px; }
+a:hover { color: var(--amber-hover); }
+
+.wrap { max-width: 1120px; margin-inline: auto; }
+
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: 12px;
+  transform: translateY(-200%);
+  background: var(--paper);
+  color: var(--ink);
+  padding: 12px 18px;
+  border-radius: 8px;
+  font-weight: 600;
+  text-decoration: none;
+  z-index: 10;
+}
+.skip-link:focus { transform: none; }
+
+/* Header */
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  max-width: 1120px;
+  margin-inline: auto;
+  padding-block: 16px;
+  border-bottom: 1px solid var(--rule);
+}
+.brand {
+  font-family: var(--serif);
+  font-size: 1.3rem;
+  color: var(--paper);
+  text-decoration: none;
+  letter-spacing: 0.01em;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+.site-nav ul { display: flex; flex-wrap: wrap; list-style: none; margin: 0; padding: 0; gap: 0 4px; }
+.site-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 10px;
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+.site-nav a:hover { color: var(--paper); text-decoration: underline; text-underline-offset: 4px; }
+
+/* Hero */
+.hero {
+  padding-block: clamp(56px, 10vw, 120px) clamp(48px, 8vw, 96px);
+  background: radial-gradient(900px 480px at 88% -8%, rgba(230, 176, 106, 0.12), transparent 65%);
+}
+.hero-grid { display: grid; gap: 56px; align-items: center; }
+@media (min-width: 900px) { .hero-grid { grid-template-columns: 1.25fr 1fr; } }
+.hero-grid > * { min-width: 0; }
+
+.eyebrow {
+  font-family: var(--sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--amber);
+  margin: 0 0 20px;
+}
+h1 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(3rem, 9.5vw, 7.25rem);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  margin: 0 0 28px;
+}
+h1 em { font-style: italic; color: var(--amber); }
+.lede { font-size: clamp(1.125rem, 2.2vw, 1.3rem); color: var(--muted); max-width: 34em; margin: 0 0 36px; }
+
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 12px 22px;
+  border-radius: 999px;
+  border: 1.5px solid transparent;
+  font: 600 1rem/1.2 var(--sans);
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn-primary { background: var(--amber); color: var(--amber-ink); }
+.btn-primary:hover { background: var(--amber-hover); color: var(--amber-ink); }
+.btn-ghost { border-color: var(--paper); color: var(--paper); background: transparent; }
+.btn-ghost:hover { background: var(--ink-3); color: var(--paper); }
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 36px;
+  list-style: none;
+  margin: 48px 0 0;
+  padding: 20px 0 0;
+  border-top: 1px solid var(--rule);
+}
+.facts span { display: block; font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.facts strong { font-family: var(--serif); font-weight: 400; font-size: 1.25rem; }
+
+.card {
+  background: var(--ink-2);
+  border: 1px solid var(--rule);
+  border-radius: 20px;
+  padding: clamp(28px, 4vw, 44px);
+  margin: 0;
+}
+.card blockquote {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  line-height: 1.25;
+}
+.card figcaption { margin-top: 20px; color: var(--muted); font-size: 0.95rem; }
+
+/* Sections */
+section.block { padding-block: clamp(56px, 8vw, 104px); border-top: 1px solid var(--rule); }
+h2 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(2rem, 4.5vw, 3.25rem);
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  margin: 0 0 16px;
+}
+h3 { font-family: var(--serif); font-weight: 400; font-size: 1.5rem; line-height: 1.2; margin: 0 0 10px; }
+.intro { color: var(--muted); max-width: 42em; margin: 0 0 40px; }
+
+.pillars {
+  display: grid;
+  gap: 24px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+}
+.pillars li {
+  background: var(--ink-2);
+  border: 1px solid var(--rule);
+  border-radius: 16px;
+  padding: 28px;
+  min-width: 0;
+}
+.pillars p { margin: 0; color: var(--muted); }
+.num { display: block; font-family: var(--serif); color: var(--amber); font-size: 1rem; letter-spacing: 0.1em; margin-bottom: 14px; }
+
+/* Schedule */
+.schedule-table { width: 100%; border-collapse: collapse; }
+.schedule-table caption { text-align: left; color: var(--muted); padding-bottom: 14px; }
+.schedule-table th,
+.schedule-table td { text-align: left; padding: 18px 12px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+.schedule-table thead th { font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.schedule-table tbody th {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 1.2rem;
+  color: var(--amber);
+  white-space: nowrap;
+  width: 1%;
+  padding-right: 24px;
+}
+.schedule-table td small { display: block; color: var(--muted); margin-top: 4px; }
+
+/* Sign-up form */
+.signup-layout { display: grid; gap: 48px; }
+@media (min-width: 900px) { .signup-layout { grid-template-columns: 1fr 1.4fr; } }
+.signup-layout > * { min-width: 0; }
+
+.form-card {
+  background: var(--ink-2);
+  border: 1px solid var(--rule);
+  border-radius: 20px;
+  padding: clamp(24px, 4vw, 40px);
+}
+.field { margin: 0 0 22px; }
+.field > label, .field > legend {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 8px;
+  padding: 0;
+}
+.hint { display: block; color: var(--muted); font-size: 0.92rem; margin-top: 4px; }
+.error { display: block; color: var(--error); font-size: 0.95rem; margin-top: 6px; min-height: 0; }
+.error:empty { display: none; }
+
+input[type="text"],
+input[type="email"],
+textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  background: var(--ink);
+  color: var(--paper);
+  border: 1.5px solid var(--field-border);
+  border-radius: 10px;
+  font: inherit;
+}
+textarea { min-height: 120px; resize: vertical; }
+input[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: var(--error); }
+input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
+
+fieldset { border: 1.5px solid var(--field-border); border-radius: 12px; padding: 14px 18px 8px; margin: 0 0 22px; min-width: 0; }
+fieldset legend { font-weight: 600; padding: 0 6px; }
+fieldset .error { margin-bottom: 6px; }
+
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  cursor: pointer;
+}
+.choice input { width: 24px; height: 24px; margin: 0; flex: none; accent-color: var(--amber); }
+
+.consent { display: flex; gap: 12px; align-items: flex-start; cursor: pointer; }
+.consent input { width: 24px; height: 24px; margin: 2px 0 0; flex: none; accent-color: var(--amber); }
+
+.error-summary {
+  background: var(--ink-3);
+  border: 1.5px solid var(--error);
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin: 0 0 24px;
+}
+.error-summary h3 { font-size: 1.25rem; margin-bottom: 8px; }
+.error-summary ul { margin: 0; padding-left: 20px; }
+.error-summary a { color: var(--paper); }
+
+.form-status { margin: 16px 0 0; min-height: 1.6em; color: var(--ok); }
+
+.submit { width: 100%; margin-top: 8px; }
+
+/* Visit */
+.visit-grid { display: grid; gap: 24px; }
+@media (min-width: 700px) { .visit-grid { grid-template-columns: 1fr 1fr; } }
+.visit-grid > * { min-width: 0; }
+.visit-card { background: var(--ink-2); border: 1px solid var(--rule); border-radius: 16px; padding: 28px; }
+address { font-style: normal; font-family: var(--serif); font-size: 1.4rem; line-height: 1.4; }
+.visit-card p { color: var(--muted); margin: 0 0 12px; }
+
+/* FAQ */
+.faq { max-width: 52em; }
+.faq details { border-bottom: 1px solid var(--rule); padding-block: 18px; }
+.faq details:first-of-type { border-top: 1px solid var(--rule); }
+.faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 44px;
+  cursor: pointer;
+  list-style: none;
+  font-family: var(--serif);
+  font-size: clamp(1.2rem, 2.4vw, 1.4rem);
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; color: var(--amber); font: 400 1.6rem/1 var(--sans); flex: none; }
+.faq details[open] summary::after { content: "\2212"; }
+.faq details p { color: var(--muted); margin: 12px 0 0; max-width: 40em; }
+
+/* Footer */
+.site-footer {
+  border-top: 1px solid var(--rule);
+  padding-block: 40px 48px;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+.site-footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; }
+.site-footer p { margin: 0; }
+.site-footer .brand { font-size: 1.1rem; min-height: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <a class="brand" href="#top">Spoken Word Tuesdays</a>
+  <nav class="site-nav" aria-label="Primary">
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#schedule">Running order</a></li>
+      <li><a href="#sign-up">Sign up</a></li>
+      <li><a href="#visit">Visit</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">A weekly open mic for poetry and spoken word</p>
+        <h1 id="hero-title">Spoken Word <em>Tuesdays</em></h1>
+        <p class="lede">Every Tuesday evening, a room opens for poems, stories and half-finished thoughts. Bring a page or bring nothing. Three minutes is enough to be heard.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#sign-up">Sign up to read</a>
+          <a class="btn btn-ghost" href="#schedule">See the running order</a>
+        </div>
+        <ul class="facts">
+          <li><span>When</span><strong>Tuesdays, 7:30 pm</strong></li>
+          <li><span>Doors</span><strong>7:00 pm</strong></li>
+          <li><span>Entry</span><strong>Free</strong></li>
+        </ul>
+      </div>
+      <figure class="card">
+        <blockquote>
+          <p>The room goes quiet because somebody is about to say the true thing, and everyone in it is willing to listen.</p>
+        </blockquote>
+        <figcaption>From the host’s opening words, every week</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="block" id="about" aria-labelledby="about-title">
+    <div class="wrap">
+      <h2 id="about-title">What happens here</h2>
+      <p class="intro">Spoken Word Tuesdays is a listening room first. Readers sign up on the night, go up in order, and get the same warm, attentive hearing whether it is their first time or their fiftieth.</p>
+      <ul class="pillars">
+        <li>
+          <span class="num" aria-hidden="true">01</span>
+          <h3>Open list</h3>
+          <p>Sign-up sheets open at 7:00 pm and close when the first reader steps up. No audition, no booking ahead.</p>
+        </li>
+        <li>
+          <span class="num" aria-hidden="true">02</span>
+          <h3>Three to five minutes</h3>
+          <p>Every slot is timed. A soft bell rings at the one-minute mark so you can land the last line.</p>
+        </li>
+        <li>
+          <span class="num" aria-hidden="true">03</span>
+          <h3>Credit the writers</h3>
+          <p>Reading someone else’s work is welcome. Name the author before you begin, and read what you have the right to share.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block" id="schedule" aria-labelledby="schedule-title">
+    <div class="wrap">
+      <h2 id="schedule-title">A Tuesday, start to finish</h2>
+      <p class="intro">The order below is the usual shape of a night. The host may shift times slightly, but the open list always runs in sign-up order.</p>
+      <table class="schedule-table">
+        <caption>Running order for a typical Tuesday</caption>
+        <thead>
+          <tr>
+            <th scope="col">Time</th>
+            <th scope="col">What happens</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">7:00 pm</th>
+            <td>Doors open and the sign-up sheet goes live<small>Pick a slot, grab a drink, find a seat.</small></td>
+          </tr>
+          <tr>
+            <th scope="row">7:30 pm</th>
+            <td>Welcome from the host<small>House notes, a poem to begin, and the first name called.</small></td>
+          </tr>
+          <tr>
+            <th scope="row">7:40 pm</th>
+            <td>First round of open readings<small>Sign-up order, three to five minutes each.</small></td>
+          </tr>
+          <tr>
+            <th scope="row">8:30 pm</th>
+            <td>Intermission<small>Stretch, talk, and add your name to next week’s list.</small></td>
+          </tr>
+          <tr>
+            <th scope="row">8:45 pm</th>
+            <td>Featured reader<small>One invited poet, about twenty minutes.</small></td>
+          </tr>
+          <tr>
+            <th scope="row">9:15 pm</th>
+            <td>Open floor<small>Anyone who has not read yet gets a last call.</small></td>
+          </tr>
+          <tr>
+            <th scope="row">10:00 pm</th>
+            <td>Close<small>Stay for conversation while the room empties slowly.</small></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="block" id="sign-up" aria-labelledby="signup-title">
+    <div class="wrap signup-layout">
+      <div>
+        <h2 id="signup-title">Sign up to read</h2>
+        <p class="intro">Tell us what you plan to read and roughly how long it runs. We will hold your place on the list for the night. Not sure yet? Come anyway and sign up at the door.</p>
+      </div>
+
+      <div class="form-card">
+        <div class="error-summary" id="form-errors" role="alert" tabindex="-1" hidden>
+          <h3 id="form-errors-title">Please fix the following</h3>
+          <ul id="form-errors-list"></ul>
+        </div>
+
+        <form id="signup" novalidate aria-describedby="signup-note">
+          <p id="signup-note" class="hint" style="margin:0 0 22px">Fields marked required must be filled in before you can join the list.</p>
+
+          <div class="field">
+            <label for="name">Your name <span aria-hidden="true">(required)</span></label>
+            <input type="text" id="name" name="name" autocomplete="name" required aria-describedby="name-hint name-error">
+            <span id="name-hint" class="hint">The name the host will call when your turn comes.</span>
+            <span id="name-error" class="error"></span>
+          </div>
+
+          <div class="field">
+            <label for="email">Email address <span aria-hidden="true">(required)</span></label>
+            <input type="email" id="email" name="email" autocomplete="email" required aria-describedby="email-hint email-error">
+            <span id="email-hint" class="hint">Used only for this series. Never shared.</span>
+            <span id="email-error" class="error"></span>
+          </div>
+
+          <div class="field">
+            <label for="title">Title of the piece <span aria-hidden="true">(required)</span></label>
+            <input type="text" id="title" name="title" required aria-describedby="title-error">
+            <span id="title-error" class="error"></span>
+          </div>
+
+          <fieldset aria-describedby="length-error">
+            <legend>Roughly how long is it? <span aria-hidden="true">(required)</span></legend>
+            <label class="choice" for="len-short">
+              <input type="radio" id="len-short" name="length" value="short" required>
+              <span>Under 3 minutes</span>
+            </label>
+            <label class="choice" for="len-mid">
+              <input type="radio" id="len-mid" name="length" value="mid">
+              <span>3 to 5 minutes</span>
+            </label>
+            <span id="length-error" class="error"></span>
+          </fieldset>
+
+          <div class="field">
+            <label for="notes">Anything the host should know <span class="hint" style="display:inline">(optional)</span></label>
+            <textarea id="notes" name="notes" rows="4" aria-describedby="notes-hint"></textarea>
+            <span id="notes-hint" class="hint">Content warnings, accessibility needs, or a seat near the front.</span>
+          </div>
+
+          <div class="field">
+            <label class="consent" for="consent">
+              <input type="checkbox" id="consent" name="consent" required aria-describedby="consent-error">
+              <span>I agree to the house guidelines: listen fully, credit the writers, and keep the room safe. <span aria-hidden="true">(required)</span></span>
+            </label>
+            <span id="consent-error" class="error"></span>
+          </div>
+
+          <button type="submit" class="btn btn-primary submit">Add me to Tuesday’s list</button>
+          <p class="form-status" id="form-status" role="status"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="visit" aria-labelledby="visit-title">
+    <div class="wrap">
+      <h2 id="visit-title">Find the room</h2>
+      <p class="intro">Free to attend, open to anyone who wants to listen or read. Arrive early for a good seat and the best chance at an early slot.</p>
+      <div class="visit-grid">
+        <div class="visit-card">
+          <address>
+            The Lantern Room<br>
+            214 Harbor Street, Unit B
+          </address>
+          <p style="margin-top:20px">Doors 7:00 pm · Show 7:30 pm · Every Tuesday</p>
+        </div>
+        <div class="visit-card">
+          <h3>Access</h3>
+          <p>If you need step-free access, a seat near the stage, a reading aid, or a sign-language interpreter, email the host before you come and we will arrange it together.</p>
+          <p><a href="mailto:hello@spokenwordtuesdays.example">hello@spokenwordtuesdays.example</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <h2 id="faq-title">Questions</h2>
+      <div class="faq">
+        <details>
+          <summary>Do I have to have performed before?</summary>
+          <p>No. Many of our regulars started in the same chair you are in now. If you can speak clearly into a room, you are ready.</p>
+        </details>
+        <details>
+          <summary>How long do I get?</summary>
+          <p>Three to five minutes per slot. The host times each set and rings a soft bell at the one-minute mark. Feature sets are longer and are announced in advance.</p>
+        </details>
+        <details>
+          <summary>Can I read someone else’s poem?</summary>
+          <p>Yes, with credit. Name the author before you begin and read only work you have permission to share.</p>
+        </details>
+        <details>
+          <summary>Is it free?</summary>
+          <p>Entry is free. A hat goes round for the featured reader, and giving is entirely optional.</p>
+        </details>
+        <details>
+          <summary>Is there content warning or language guidance?</summary>
+          <p>Work is welcome across many subjects and voices. Anything with strong language or sensitive material should be flagged to the host before your slot so the room can be prepared.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="brand">Spoken Word Tuesdays</p>
+    <p>Every Tuesday · Free to attend · © 2026</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var form = document.getElementById('signup');
+  if (!form) return;
+
+  var summary = document.getElementById('form-errors');
+  var summaryList = document.getElementById('form-errors-list');
+  var status = document.getElementById('form-status');
+
+  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  // Each rule names the control to focus, its error element, and its message.
+  var rules = [
+    {
+      id: 'name',
+      errId: 'name-error',
+      check: function (el) { return el.value.trim().length > 0; },
+      msg: 'Enter your name.'
+    },
+    {
+      id: 'email',
+      errId: 'email-error',
+      check: function (el) { return EMAIL_RE.test(el.value.trim()); },
+      msg: 'Enter an email address, for example name@example.com.'
+    },
+    {
+      id: 'title',
+      errId: 'title-error',
+      check: function (el) { return el.value.trim().length > 0; },
+      msg: 'Enter the title of the piece you plan to read.'
+    },
+    {
+      id: 'len-short',
+      errId: 'length-error',
+      group: 'length',
+      check: function () { return !!form.elements.namedItem('length') && !!form.querySelector('input[name="length"]:checked'); },
+      msg: 'Choose roughly how long your piece runs.'
+    },
+    {
+      id: 'consent',
+      errId: 'consent-error',
+      check: function (el) { return el.checked; },
+      msg: 'Agree to the house guidelines to join the list.'
+    }
+  ];
+
+  function clearErrors() {
+    rules.forEach(function (rule) {
+      var target = document.getElementById(rule.id);
+      var errEl = document.getElementById(rule.errId);
+      if (errEl) errEl.textContent = '';
+      if (rule.group) {
+        form.querySelectorAll('input[name="' + rule.group + '"]').forEach(function (r) {
+          r.removeAttribute('aria-invalid');
+        });
+      } else if (target) {
+        target.removeAttribute('aria-invalid');
+      }
+    });
+  }
+
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    clearErrors();
+    status.textContent = '';
+
+    var failures = [];
+    rules.forEach(function (rule) {
+      var el = document.getElementById(rule.id);
+      if (rule.check(el)) return;
+      failures.push(rule);
+      var errEl = document.getElementById(rule.errId);
+      errEl.textContent = rule.msg;
+      if (rule.group) {
+        form.querySelectorAll('input[name="' + rule.group + '"]').forEach(function (r) {
+          r.setAttribute('aria-invalid', 'true');
+        });
+      } else {
+        el.setAttribute('aria-invalid', 'true');
+      }
+    });
+
+    if (failures.length) {
+      summaryList.textContent = '';
+      failures.forEach(function (rule) {
+        var li = document.createElement('li');
+        var a = document.createElement('a');
+        a.href = '#' + rule.id;
+        a.textContent = rule.msg;
+        li.appendChild(a);
+        summaryList.appendChild(li);
+      });
+      summary.hidden = false;
+      summary.focus();
+      return;
+    }
+
+    summary.hidden = true;
+    // Front-end only: connect this step to your sign-up endpoint before going live.
+    var name = document.getElementById('name').value.trim();
+    status.textContent = 'Thanks, ' + name + '. You are on the list for Tuesday.';
+    form.reset();
+  });
+})();
+</script>
+</body>
+</html>

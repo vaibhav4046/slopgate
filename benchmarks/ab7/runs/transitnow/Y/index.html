@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Platform: Live Train Delays</title>
+<meta name="description" content="Platform shows live train delays, platform changes and cancellations for every departure, in one calm, accurate view.">
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #0B0D10;
+  --surface: #14171C;
+  --surface-2: #1B1F26;
+  --fg: #F2F0EA;
+  --muted: #A9B0BB;
+  --line: #2A303A;
+  --ctl: #6B7280;
+  --accent: #FFB020;
+  --on-accent: #0B0D10;
+  --ok: #5CE1A0;
+  --late: #FFB020;
+  --cancel: #FF7A7A;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 16px/1.6 var(--sans);
+  -webkit-font-smoothing: antialiased;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  overflow-x: hidden;
+}
+img, svg { max-width: 100%; }
+a { color: inherit; }
+h1, h2, h3 { margin: 0; line-height: 1.1; font-weight: 400; }
+p { margin: 0; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+.skip {
+  position: absolute; left: 16px; top: -100px; z-index: 100;
+  background: var(--accent); color: var(--on-accent); padding: 10px 16px; border-radius: 8px;
+  font-weight: 600; text-decoration: none;
+}
+.skip:focus { top: 16px; }
+
+.wrap { max-width: 1180px; margin: 0 auto; }
+
+/* Header */
+.top {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  padding-block: 20px;
+  border-bottom: 1px solid var(--line);
+}
+.brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 600; font-size: 1.1rem; letter-spacing: .02em; }
+.nav { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
+.nav a:not(.btn) { text-decoration: none; color: var(--muted); font-size: .95rem; }
+.nav a:not(.btn):hover { color: var(--fg); }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 44px; padding: 10px 20px; border-radius: 999px;
+  font: 600 .95rem/1 var(--sans); text-decoration: none; cursor: pointer;
+  background: var(--accent); color: var(--on-accent); border: 1px solid var(--accent);
+}
+.btn:hover { filter: brightness(1.06); }
+.btn-ghost { background: transparent; color: var(--fg); border-color: var(--ctl); }
+.btn-ghost:hover { border-color: var(--fg); filter: none; }
+
+/* Hero */
+.hero {
+  display: grid; gap: 48px; align-items: center;
+  padding-block: 64px 80px;
+  position: relative;
+}
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 10px;
+  font: 500 .8rem/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--accent);
+}
+.pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 0 rgba(92,225,160,.6); animation: pulse 2s infinite; }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(92,225,160,.55); } 70% { box-shadow: 0 0 0 10px rgba(92,225,160,0); } 100% { box-shadow: 0 0 0 0 rgba(92,225,160,0); } }
+.hero h1 {
+  font-family: var(--serif);
+  font-size: clamp(2.6rem, 7vw, 5rem);
+  letter-spacing: -.02em;
+  margin-top: 20px;
+}
+.hero h1 em { font-style: italic; color: var(--accent); }
+.lede { margin-top: 24px; max-width: 34ch; font-size: 1.15rem; color: var(--muted); }
+.cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 32px; }
+.fine { margin-top: 18px; font-size: .9rem; color: var(--muted); }
+
+/* Departure board */
+.board {
+  background: linear-gradient(180deg, var(--surface-2), var(--surface));
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: 0 30px 80px -30px rgba(0,0,0,.7);
+  overflow: hidden;
+  min-width: 0;
+}
+.board-head {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+  padding: 18px 20px; border-bottom: 1px solid var(--line);
+}
+.board-head .title { font-weight: 600; }
+.clock { font: 500 .95rem/1 var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+.filters { display: flex; gap: 8px; flex-wrap: wrap; padding: 14px 20px; border-bottom: 1px solid var(--line); }
+.chip {
+  min-height: 44px; padding: 8px 14px; border-radius: 999px; cursor: pointer;
+  background: transparent; color: var(--fg); border: 1px solid var(--ctl);
+  font: 500 .88rem/1 var(--sans);
+}
+.chip[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; min-width: 480px; }
+caption { text-align: left; padding: 14px 20px 0; color: var(--muted); font-size: .85rem; caption-side: top; }
+th, td { padding: 14px 20px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: middle; }
+th { font: 500 .75rem/1.2 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+td { font-size: .98rem; }
+td.time, td.plat { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+td.plat { font-weight: 600; }
+tr:last-child td { border-bottom: 0; }
+.status { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; white-space: nowrap; }
+.status .dot { width: 9px; height: 9px; border-radius: 50%; background: currentColor; }
+.s-ok { color: var(--ok); }
+.s-late { color: var(--late); }
+.s-cancel { color: var(--cancel); }
+.note { color: var(--muted); font-size: .85rem; font-weight: 400; }
+.empty { padding: 24px 20px; color: var(--muted); }
+.foot-board { padding: 14px 20px; color: var(--muted); font-size: .85rem; border-top: 1px solid var(--line); }
+
+/* Sections */
+section { padding-block: 88px; border-top: 1px solid var(--line); }
+.kicker { font: 500 .8rem/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.section-title { font-family: var(--serif); font-size: clamp(2rem, 4.5vw, 3rem); letter-spacing: -.015em; margin-top: 16px; max-width: 22ch; }
+.section-lede { margin-top: 18px; color: var(--muted); max-width: 60ch; font-size: 1.05rem; }
+
+.features { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin-top: 48px; }
+.card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 28px;
+  min-width: 0;
+}
+.card .icon { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: var(--surface-2); border: 1px solid var(--line); color: var(--accent); }
+.card h3 { font-size: 1.35rem; margin-top: 22px; font-family: var(--serif); }
+.card p { margin-top: 10px; color: var(--muted); }
+
+.steps { list-style: none; padding: 0; margin: 48px 0 0; display: grid; gap: 0; counter-reset: step; }
+.steps li {
+  display: grid; grid-template-columns: 64px 1fr; gap: 20px; padding-block: 28px;
+  border-top: 1px solid var(--line);
+}
+.steps li:last-child { border-bottom: 1px solid var(--line); }
+.step-n { font-family: var(--serif); font-size: 2.4rem; color: var(--accent); line-height: 1; font-style: italic; }
+.steps h3 { font-size: 1.3rem; font-family: var(--serif); }
+.steps p { margin-top: 8px; color: var(--muted); max-width: 62ch; }
+
+.stats { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); margin-top: 48px; }
+.stat .num { font-family: var(--serif); font-size: clamp(2.8rem, 6vw, 4rem); line-height: 1; font-variant-numeric: lining-nums tabular-nums; }
+.stat p { margin-top: 12px; color: var(--muted); max-width: 26ch; }
+
+.final {
+  text-align: left; background: var(--surface); border: 1px solid var(--line); border-radius: 24px;
+  padding: clamp(28px, 6vw, 64px); display: grid; gap: 28px; align-items: center;
+}
+.final h2 { font-family: var(--serif); font-size: clamp(2rem, 4.5vw, 3rem); letter-spacing: -.015em; max-width: 18ch; }
+.final p { margin-top: 14px; color: var(--muted); max-width: 46ch; }
+
+footer { border-top: 1px solid var(--line); padding-block: 36px 48px; color: var(--muted); font-size: .9rem; }
+.foot { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+footer nav { display: flex; gap: 20px; flex-wrap: wrap; }
+footer a { color: var(--muted); }
+footer a:hover { color: var(--fg); }
+
+/* Layout at wider widths */
+@media (min-width: 880px) {
+  .hero { grid-template-columns: 1.05fr .95fr; gap: 64px; }
+  .final { grid-template-columns: 1.4fr 1fr; }
+}
+@media (max-width: 560px) {
+  .nav a.hide-sm { display: none; }
+  th, td { padding: 12px 12px; }
+  table { min-width: 440px; }
+  .board-head, .filters { padding-inline: 14px; }
+  section { padding-block: 64px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="wrap top">
+  <a class="brand" href="#top" aria-label="Platform home">
+    <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true" focusable="false">
+      <rect x="1" y="1" width="26" height="26" rx="8" fill="none" stroke="#FFB020" stroke-width="2"/>
+      <rect x="8" y="8" width="12" height="3" rx="1.5" fill="#FFB020"/>
+      <rect x="8" y="14" width="8" height="3" rx="1.5" fill="#F2F0EA"/>
+      <rect x="8" y="20" width="10" height="3" rx="1.5" fill="#F2F0EA"/>
+    </svg>
+    Platform
+  </a>
+  <nav class="nav" aria-label="Primary">
+    <a class="hide-sm" href="#features">Features</a>
+    <a href="#how">How it works</a>
+    <a class="hide-sm" href="#coverage">Coverage</a>
+    <a class="btn" href="#get">Get the app</a>
+  </nav>
+</header>
+
+<main id="main">
+  <div class="wrap hero" id="top">
+    <div>
+      <p class="eyebrow"><span class="pulse" aria-hidden="true"></span>Live across the network</p>
+      <h1>Know before <em>you</em> go.</h1>
+      <p class="lede">Platform tells you the moment a train is delayed, moved to another platform or cancelled, so you can leave when it matters and not a minute before.</p>
+      <div class="cta">
+        <a class="btn" href="#get">Get the app</a>
+        <a class="btn btn-ghost" href="#how">See how it works</a>
+      </div>
+      <p class="fine">Free to use. No account needed to check departures.</p>
+    </div>
+
+    <div class="board" aria-labelledby="board-title">
+      <div class="board-head">
+        <h2 class="board-title" id="board-title" style="font-size:1rem;margin:0"><span class="title">Harbour Central, next departures</span></h2>
+        <span class="clock" id="clock">--:--:--</span>
+      </div>
+      <div class="filters" role="group" aria-label="Filter departures by status">
+        <button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>
+        <button class="chip" type="button" data-filter="ok" aria-pressed="false">On time</button>
+        <button class="chip" type="button" data-filter="late" aria-pressed="false">Delayed</button>
+        <button class="chip" type="button" data-filter="cancel" aria-pressed="false">Cancelled</button>
+      </div>
+      <div class="table-wrap" tabindex="0" role="region" aria-labelledby="board-title">
+        <table>
+          <caption>Sample departures from Harbour Central. Times are scheduled departures.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Time</th>
+              <th scope="col">Destination</th>
+              <th scope="col">Plat.</th>
+              <th scope="col">Status</th>
+            </tr>
+          </thead>
+          <tbody id="rows">
+            <tr data-status="ok">
+              <td class="time">08:14</td>
+              <th scope="row">Edinburgh Waverley</th>
+              <td class="plat">4</td>
+              <td><span class="status s-ok"><span class="dot" aria-hidden="true"></span>On time</span></td>
+            </tr>
+            <tr data-status="late">
+              <td class="time">08:17</td>
+              <th scope="row">Westbridge</th>
+              <td class="plat">2</td>
+              <td><span class="status s-late"><span class="dot" aria-hidden="true"></span>Delayed 6 min <span class="note">(08:23)</span></span></td>
+            </tr>
+            <tr data-status="ok">
+              <td class="time">08:22</td>
+              <th scope="row">Manchester Piccadilly</th>
+              <td class="plat">9</td>
+              <td><span class="status s-ok"><span class="dot" aria-hidden="true"></span>On time</span></td>
+            </tr>
+            <tr data-status="cancel">
+              <td class="time">08:25</td>
+              <th scope="row">Aldmoor</th>
+              <td class="plat">1</td>
+              <td><span class="status s-cancel"><span class="dot" aria-hidden="true"></span>Cancelled</span></td>
+            </tr>
+            <tr data-status="late">
+              <td class="time">08:31</td>
+              <th scope="row">Bristol Temple Meads</th>
+              <td class="plat">6</td>
+              <td><span class="status s-late"><span class="dot" aria-hidden="true"></span>Delayed 3 min <span class="note">(08:34)</span></span></td>
+            </tr>
+            <tr data-status="ok">
+              <td class="time">08:40</td>
+              <th scope="row">York</th>
+              <td class="plat">3</td>
+              <td><span class="status s-ok"><span class="dot" aria-hidden="true"></span>On time</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="empty" id="empty" hidden>No departures match this filter.</p>
+      <p class="foot-board" id="count" role="status">Showing 6 of 6 departures</p>
+    </div>
+  </div>
+
+  <section id="features" aria-labelledby="features-title">
+    <div class="wrap">
+      <p class="kicker">Features</p>
+      <h2 class="section-title" id="features-title">Everything that changes, the moment it changes.</h2>
+      <p class="section-lede">Platform watches the network so you do not have to. Each update is checked against the operator's feed before it reaches your screen.</p>
+      <div class="features">
+        <article class="card">
+          <div class="icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          </div>
+          <h3>Live delay alerts</h3>
+          <p>Get a clear note when your train slips, with the new time and how long the delay is expected to last.</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h12l-3-3M20 17H8l3 3"/></svg>
+          </div>
+          <h3>Platform changes</h3>
+          <p>Platforms are confirmed as they are announced, so you can walk straight to the right side of the station.</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </div>
+          <h3>Cancellations first</h3>
+          <p>Cancelled services are flagged at the top of your board, with the next alternative on the same route.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="how" aria-labelledby="how-title">
+    <div class="wrap">
+      <p class="kicker">How it works</p>
+      <h2 class="section-title" id="how-title">Three steps from question to answer.</h2>
+      <ol class="steps">
+        <li>
+          <span class="step-n" aria-hidden="true">1</span>
+          <div>
+            <h3>Choose your station</h3>
+            <p>Search by name or postcode, or let Platform use the station nearest to where you are, with your permission.</p>
+          </div>
+        </li>
+        <li>
+          <span class="step-n" aria-hidden="true">2</span>
+          <div>
+            <h3>Read the live board</h3>
+            <p>Departures show scheduled time, expected time, platform and status, so the whole picture is visible at once.</p>
+          </div>
+        </li>
+        <li>
+          <span class="step-n" aria-hidden="true">3</span>
+          <div>
+            <h3>Save the journeys you take</h3>
+            <p>Pin your usual route and receive an alert only when something on it changes.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="coverage" aria-labelledby="coverage-title">
+    <div class="wrap">
+      <p class="kicker">Coverage</p>
+      <h2 class="section-title" id="coverage-title">Built on the same feeds the stations use.</h2>
+      <p class="section-lede">Platform reads from published operator data and updates every few seconds. Where a feed is late, the board says so instead of guessing.</p>
+      <div class="stats">
+        <div class="stat">
+          <div class="num">2,400+</div>
+          <p>Stations with live departure information</p>
+        </div>
+        <div class="stat">
+          <div class="num">15 s</div>
+          <p>Typical time from an operator update to your screen</p>
+        </div>
+        <div class="stat">
+          <div class="num">98%</div>
+          <p>Of delay alerts sent within one minute of the change</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="get" aria-labelledby="get-title">
+    <div class="wrap">
+      <div class="final">
+        <div>
+          <h2 id="get-title">Stand on the right platform, first time.</h2>
+          <p>Install Platform on your phone and keep the board in your pocket for every journey.</p>
+        </div>
+        <div class="cta">
+          <a class="btn" href="#top">Get the app</a>
+          <a class="btn btn-ghost" href="#features">Explore features</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <p>&copy; 2026 Platform. Times shown are sample data for this page.</p>
+    <nav aria-label="Footer">
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="#coverage">Coverage</a>
+      <a href="#get">Get the app</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var clock = document.getElementById('clock');
+  function tick() {
+    var d = new Date();
+    var pad = function (n) { return String(n).padStart(2, '0'); };
+    clock.textContent = pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds());
+  }
+  tick();
+  setInterval(tick, 1000);
+
+  var buttons = document.querySelectorAll('.chip[data-filter]');
+  var rows = document.querySelectorAll('#rows tr');
+  var empty = document.getElementById('empty');
+  var count = document.getElementById('count');
+
+  function apply(filter) {
+    var shown = 0;
+    rows.forEach(function (r) {
+      var match = filter === 'all' || r.getAttribute('data-status') === filter;
+      r.hidden = !match;
+      if (match) shown++;
+    });
+    buttons.forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-filter') === filter));
+    });
+    empty.hidden = shown !== 0;
+    count.textContent = 'Showing ' + shown + ' of ' + rows.length + ' departures';
+  }
+
+  buttons.forEach(function (b) {
+    b.addEventListener('click', function () { apply(b.getAttribute('data-filter')); });
+  });
+})();
+</script>
+</body>
+</html>

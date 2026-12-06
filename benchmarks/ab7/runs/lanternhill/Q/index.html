@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Hill Primary School</title>
+<meta name="description" content="Lantern Hill Primary School: a village primary school for children from Reception to Year 6.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Rubik:wght@400;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#52013c;--surface:#3b002a;--ink:#ffecf6;--muted:#cab8c2;--heading:#ffecf6;--link:#0aa977;--accent:#0aa977;--fill:#ffecf6;--fill-hover:#cab8c2;--on-fill:#52013c;--accent2:#09ba84;--line:#8e256c;--font-display:"Shrikhand",sans-serif;--font-body:"Rubik",sans-serif;--w-display:400;--step-n1:clamp(0.875rem,0.875rem + 0vw,0.875rem);--step-0:clamp(1rem,0.9643rem + 0.1786vw,1.125rem);--step-1:clamp(1.05rem,0.9963rem + 0.2686vw,1.238rem);--step-2:clamp(1.05rem,0.9454rem + 0.5229vw,1.416rem);--step-3:clamp(1.146rem,0.8186rem + 1.6371vw,2.292rem);--step-4:clamp(1.854rem,1.3243rem + 2.6486vw,3.708rem);--step-5:clamp(3rem,2.1429rem + 4.2857vw,6rem);--lh-display:1.15;--track-display:0em;--lh-body:1.7;--s-2:0.5rem;--s-3:0.75rem;--s-4:1rem;--s-5:1.5rem;--s-6:2rem;--s-7:3rem;--s-8:4rem;--section-pad:clamp(3rem,2rem + 3vw,6rem);--hero-min:64svh;--measure:60ch;--gap:var(--s-5);--r-card:16px;--shadow:5px 5px 0 var(--ink);--d-fast:180ms;--d-base:280ms;--d-slow:500ms;--e-out:cubic-bezier(.22,1,.36,1);--e-inout:cubic-bezier(.65,0,.35,1)}
+*{box-sizing:border-box}
+body{margin:0;background-color:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:var(--step-0);line-height:var(--lh-body);text-wrap:pretty;overflow-x:clip}
+h1,h2,h3{font-family:var(--font-display);font-weight:var(--w-display);line-height:var(--lh-display);letter-spacing:var(--track-display);color:var(--heading);margin:0 0 var(--s-5);text-wrap:balance}
+h1{font-size:var(--step-5)}
+h2{font-size:var(--step-3)}
+h3{font-size:var(--step-1)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+section{padding-block:var(--section-pad)}
+p,li,dd{max-width:60ch}
+small,figcaption{font-size:var(--step-n1);color:var(--muted)}
+a{color:var(--link);text-underline-offset:.2em}
+a:hover{color:var(--ink)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-inline-size:72rem;margin-inline:auto;padding-inline:max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px))}
+.wrap>*{min-inline-size:0}
+.site-header{padding-block:var(--s-4)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s-3)}
+.wordmark{font-family:var(--font-display);color:var(--heading);text-decoration:none;font-size:var(--step-1);display:inline-flex;align-items:center;min-height:44px}
+nav ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-2)}
+nav a{display:inline-flex;align-items:center;min-height:44px;padding-inline:.5rem;color:var(--ink);text-decoration:none;font-weight:700}
+nav a:hover{color:var(--link);text-decoration:underline}
+.skip{position:absolute;left:-999px;top:auto}
+.skip:focus{left:1rem;top:1rem;z-index:10;background:var(--fill);color:var(--on-fill);padding:.5rem 1rem;min-height:44px;display:inline-flex;align-items:center}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:.75em 1.4em;border:3px solid var(--ink);border-radius:0;background:var(--fill);color:var(--on-fill);font:700 var(--step-0)/1 var(--font-body);text-decoration:none;cursor:pointer;box-shadow:5px 5px 0 var(--ink);transition:transform var(--d-fast) var(--e-out),box-shadow var(--d-fast) var(--e-out),background-color var(--d-fast)}
+.btn:hover{background:var(--fill-hover);color:var(--on-fill);transform:translate3d(-2px,-2px,0);box-shadow:7px 7px 0 var(--ink)}
+.btn:active{transform:translate3d(5px,5px,0);box-shadow:0 0 0 var(--ink)}
+.hero{min-block-size:var(--hero-min);padding-block:clamp(3rem,6vw,6rem) clamp(4rem,7vw,8rem)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:var(--s-6);align-items:center}
+.lead{font-size:var(--step-1);margin-block-end:var(--s-6)}
+.hero .art{min-block-size:min(28rem,60svh);inline-size:100%;block-size:100%;max-inline-size:100%}
+.hero-meta{margin-block-start:var(--s-5)}
+.rule-list{list-style:none;margin:0;padding:0}
+.rule-list>li{border-block-start:3px solid var(--line);padding-block:var(--s-4)}
+.rule-list>li:last-child{border-block-end:3px solid var(--line)}
+.tiles{list-style:none;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:0;margin-block-start:var(--s-6)}
+.tiles li{border-top:1px solid #ddd;padding-block:1rem;border-radius:0;box-shadow:none;min-inline-size:0}
+.tiles li p{margin-block-end:0}
+@media (min-width:48rem){.tiles li:first-child{grid-column:span 2;font-size:1.5rem}}
+dl{margin:0}
+.facts{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s-5);margin-block-start:var(--s-5)}
+.facts div{border-block-start:3px solid var(--line);padding-block-start:var(--s-4)}
+.facts dt{font-family:var(--font-display);font-size:var(--step-1);color:var(--heading);margin-block-end:var(--s-2)}
+.facts dd{margin:0}
+.close{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s-5);align-items:center}
+.close-inner{margin-inline-start:min(12vw,8rem)}
+.contact-list{margin-block-start:var(--s-5)}
+.site-footer{padding-block:var(--s-7);border-block-start:3px solid var(--line)}
+.footer-nav ul{padding:0}
+.footer-nav a{min-height:44px}
+.footer-note{margin-block-start:var(--s-5)}
+.g>*{clip-path:polygon(0 0,100% 4vw,100% 100%,0 calc(100% - 4vw));padding-block:calc(var(--s-8) + 4vw)}
+main>section:nth-child(even){background:var(--surface)}
+section.hero{padding-block:clamp(3rem,6vw,6rem) clamp(4rem,7vw,8rem)}
+@media (min-width:48rem){
+  .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .close{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
+}
+@media (max-width:48rem){
+  .hero-grid{grid-template-columns:minmax(0,1fr)}
+  .g{display:grid;grid-template-columns:minmax(0,1fr);column-width:auto}
+  .g>*{grid-column:1/-1;grid-row:auto;grid-area:auto;rotate:none}
+  .close-inner{margin-inline-start:0}
+}
+img,svg{display:block;max-inline-size:100%;block-size:auto}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}}
+@media (prefers-contrast:more){:root{--muted:var(--ink);--line:currentColor}}
+@media (forced-colors:active){.btn{border:1px solid}}
+@media (prefers-reduced-motion:no-preference){.rv{animation:rise var(--d-slow) var(--e-out) both;animation-delay:calc(var(--i,0)*70ms)}@keyframes rise{from{opacity:0;transform:translate3d(0,1rem,0)}}}
+@media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){main section>*{animation:reveal linear forwards;animation-timeline:view();animation-range:entry 0% entry 40%}@keyframes reveal{from{transform:translate3d(0,1.5rem,0)}}}}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="wordmark" href="#top">Lantern Hill Primary School</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#day">A day at school</a></li>
+        <li><a href="#admissions">Admissions</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="g" tabindex="-1">
+
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div>
+        <h1 id="hero-title" class="rv" style="--i:0">Lantern Hill Primary School</h1>
+        <p class="lead rv" style="--i:1">A village school for children from Reception to Year 6, where reading, curiosity and kindness are taught side by side and every child is known by name.</p>
+        <p class="rv" style="--i:2"><a class="btn" href="#visit">Book a visit</a></p>
+        <p class="hero-meta small rv" style="--i:3">Ages 4 to 11. Learning through play, books and the outdoors.</p>
+      </div>
+      <svg class="art draw rv" style="--i:1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><defs><pattern id="p64837" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="3" fill="#ffecf6"/></pattern></defs><rect width="1200" height="640" fill="#52013c"/><path d="M696 640A220 220 0 0 1 1136 640Z" fill="#ffecf6" fill-opacity=".9"/><g transform="rotate(-8 200 140)"><rect x="80" y="60" width="240" height="160" fill="#3b002a"/><rect x="90" y="70" width="220" height="140" fill="url(#p64837)"/></g><path d="M545 168q16 -21 33 0t33 0t33 0t33 0t33 0t33 0t33 0t33 0" fill="none" stroke="#ffecf6" stroke-width="6" stroke-linecap="round" pathLength="1" style="--k:0"/><path d="M533 204q15 -26 29 0t29 0t29 0t29 0t29 0t29 0t29 0t29 0" fill="none" stroke="#ffecf6" stroke-width="6" stroke-linecap="round" pathLength="1" style="--k:1"/><path d="M273 93q15 -18 30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0" fill="none" stroke="#ffecf6" stroke-width="6" stroke-linecap="round" pathLength="1" style="--k:2"/><path d="M611 320l30 -30l30 30l30 -30l30 30l30 -30l30 30l30 -30l30 30l30 -30l30 30" fill="none" stroke="#09ba84" stroke-width="6" stroke-linejoin="round" pathLength="1" style="--k:3"/><path d="M774 52L796 95H753Z" fill="#ffecf6" transform="rotate(36 774 74)"/><circle cx="676" cy="390" r="20" fill="#09ba84"/><circle cx="818" cy="527" r="30" fill="none" stroke="#ffecf6" stroke-width="5"/><path d="M281 393h38" stroke="#ffecf6" stroke-width="7" stroke-linecap="round" transform="rotate(-22 300 393)"/><path d="M254 24L273 62H235Z" fill="#09ba84" transform="rotate(3 254 43)"/><circle cx="677" cy="347" r="16" fill="#ffecf6"/><circle cx="975" cy="81" r="26" fill="none" stroke="#ffecf6" stroke-width="5"/><path d="M1148 478h29" stroke="#09ba84" stroke-width="7" stroke-linecap="round" transform="rotate(-54 1163 478)"/><path d="M574 404L595 448H552Z" fill="#ffecf6" transform="rotate(8 574 426)"/></svg>
+    </div>
+  </section>
+
+  <section id="about" aria-labelledby="about-title">
+    <div class="wrap">
+      <h2 id="about-title">A small school at the heart of the village</h2>
+      <p>Lantern Hill is a village primary school. Children walk in from the lanes and the new houses alike, and they leave knowing their classmates, their teachers and the streets around them. We keep classes small enough that every adult knows every child well.</p>
+      <p>Our aim is simple: children who read with confidence, ask good questions, look after each other and feel at home in their school.</p>
+    </div>
+  </section>
+
+  <section id="day" aria-labelledby="day-title">
+    <div class="wrap">
+      <h2 id="day-title">A day at Lantern Hill</h2>
+      <ul class="tiles">
+        <li>
+          <h3>Learning through play and talk</h3>
+          <p>In Reception, children learn through building, painting, counting and telling stories. Play is planned so that each activity has a purpose and a clear next step, and talk runs through the whole day.</p>
+        </li>
+        <li>
+          <h3>Reading every day</h3>
+          <p>Every class reads together and alone. Books go home, and adults listen to each child read so that help arrives early.</p>
+        </li>
+        <li>
+          <h3>Learning outdoors</h3>
+          <p>When the weather allows, lessons move outside. Our grounds are used for science, art, maths and games.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="admissions" aria-labelledby="admissions-title">
+    <div class="wrap">
+      <h2 id="admissions-title">Admissions and key facts</h2>
+      <p>Everything a family needs to know before applying is set out below. If something is unclear, the school office is happy to help.</p>
+      <dl class="facts">
+        <div>
+          <dt>Age range</dt>
+          <dd>Reception (age 4 to 5) to Year 6 (age 10 to 11).</dd>
+        </div>
+        <div>
+          <dt>How to apply</dt>
+          <dd>Apply for a place through your local council. Ask the school office for the current application deadline.</dd>
+        </div>
+        <div>
+          <dt>Visiting</dt>
+          <dd>Families are welcome to visit before they apply. Book a tour through the office.</dd>
+        </div>
+        <div>
+          <dt>Who to ask</dt>
+          <dd>The school office can answer questions about places, uniform, meals and term dates.</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="visit" aria-labelledby="visit-title">
+    <div class="wrap close">
+      <div class="close-inner">
+        <h2 id="visit-title">Come and see us</h2>
+        <p>The best way to understand Lantern Hill is to walk through the classrooms on a school day. Book a tour and a member of the office team will show you around.</p>
+      </div>
+      <div>
+        <p><a class="btn" href="#contact">Ask to book a tour</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <h2 id="contact-title">Contact the school office</h2>
+      <dl class="facts contact-list">
+        <div>
+          <dt>Telephone</dt>
+          <dd>[Add school telephone number]</dd>
+        </div>
+        <div>
+          <dt>Email</dt>
+          <dd>[Add school email address]</dd>
+        </div>
+        <div>
+          <dt>Address</dt>
+          <dd>[Add school postal address]</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="wordmark">Lantern Hill Primary School</p>
+    <nav class="footer-nav" aria-label="Footer">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#day">A day at school</a></li>
+        <li><a href="#admissions">Admissions</a></li>
+        <li><a href="#visit">Visit</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#top">Back to top</a></li>
+      </ul>
+    </nav>
+    <p class="footer-note small">&copy; 2026 Lantern Hill Primary School.</p>
+  </div>
+</footer>
+</body>
+</html>

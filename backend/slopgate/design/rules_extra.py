@@ -245,7 +245,7 @@ def _stagger(d: Doc):
 
 @rule("scroll-reveal", 2, "Sections have no scroll-driven reveal.",
       "Add `@media (prefers-reduced-motion: no-preference) { @supports (animation-timeline: view()) { main section > * { animation: rise linear forwards; "
-      "animation-timeline: view(); animation-range: entry 0% entry 40%; } } }` with `@keyframes rise { from { opacity: 0; transform: translate3d(0,1rem,0); } to { opacity: 1; transform: none; } }`. Use `forwards`, not `both`: with `both` every section below the fold is invisible in full-page screenshots, print and link previews.",
+      "animation-timeline: view(); animation-range: entry 0% entry 40%; } } }` with `@keyframes rise { from { transform: translate3d(0,1rem,0); } }`: move only, do not fade, because text that is partly transparent below the fold fails colour contrast checks such as axe. Use `forwards`, not `both`: with `both` every section below the fold is invisible in full-page screenshots, print and link previews.",
       "MDN: CSS scroll-driven animations (animation-timeline: view())")
 def _reveal(d: Doc):
     if not _css(d) or len(_sections(d)) < 3:

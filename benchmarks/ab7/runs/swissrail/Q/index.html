@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Linewise Timetables</title>
+<meta name="description" content="Linewise regional bus routes, timetables and fares. Sample timetable data for illustration.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&family=Albert+Sans:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light;--bg:#f6f6f4;--surface:#eaeae9;--ink:#181610;--muted:#57554f;--heading:#a10a17;--link:#ce1023;--accent:#ce1023;--fill:#d40a23;--fill-hover:#b50a1d;--on-fill:#ffffff;--accent2:#fe978d;--line:#c9c4ba;--font-display:"Hanken Grotesk",Arial,sans-serif;--font-body:"Albert Sans",Arial,sans-serif;--font-mono:"IBM Plex Mono",monospace;--w-display:600;--step-n1:clamp(0.875rem,0.875rem + 0vw,0.875rem);--step-0:clamp(1rem,0.9643rem + 0.1786vw,1.125rem);--step-1:clamp(1.05rem,0.9963rem + 0.2686vw,1.238rem);--step-2:clamp(1.05rem,0.9454rem + 0.5229vw,1.416rem);--step-3:clamp(1.146rem,0.8186rem + 1.6371vw,2.292rem);--step-4:clamp(1.854rem,1.3243rem + 2.6486vw,3.708rem);--step-5:clamp(3rem,2.1429rem + 4.2857vw,6rem);--lh-display:0.95;--track-display:-0.025em;--lh-body:1.5;--s-2:0.5rem;--s-3:0.75rem;--s-4:1rem;--s-5:1.5rem;--s-6:2rem;--s-7:3rem;--s-8:4rem;--section-pad:clamp(4rem,3rem + 4vw,7rem);--measure:66ch;--gap:var(--s-6);--d-fast:150ms;--d-base:180ms;--d-slow:320ms;--e-out:cubic-bezier(.23,1,.32,1)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:light}}
+*{box-sizing:border-box}
+body{margin:0;background-color:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:var(--step-0);line-height:var(--lh-body);text-wrap:pretty;overflow-x:clip;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--font-display);font-weight:var(--w-display);line-height:var(--lh-display);letter-spacing:var(--track-display);color:var(--heading);margin:0 0 var(--s-5);text-wrap:balance}
+h1{font-size:var(--step-5)}h2{font-size:var(--step-3)}h3{font-size:var(--step-1)}
+p,li{max-width:var(--measure)}
+section{padding-block:var(--section-pad)}
+a{color:var(--link);text-underline-offset:.2em}
+a:hover{color:var(--ink)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:0;background:var(--fill);color:var(--on-fill);padding:var(--s-3) var(--s-4);border-radius:12px;z-index:20;text-decoration:none}
+.skip:focus{left:1rem;top:1rem}
+.site-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s-3);padding-block:var(--s-4);border-bottom:1px solid var(--line)}
+.wordmark{font-family:var(--font-display);font-weight:var(--w-display);font-size:var(--step-1);color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.wordmark span{color:var(--fill)}
+.site-head nav{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-3)}
+.site-head nav a{display:inline-flex;align-items:center;min-height:44px;padding-inline:.5rem;color:var(--ink);text-decoration:none}
+.site-head nav a:hover{color:var(--link);text-decoration:underline}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.75em 1.4em;border:0;border-radius:12px;background:var(--fill);color:var(--on-fill);font:600 var(--step-0)/1 var(--font-body);text-decoration:none;cursor:pointer;transition:transform var(--d-fast) var(--e-out),background-color var(--d-fast)}
+.btn:hover{background:var(--fill-hover);color:var(--on-fill)}
+.btn:active{transform:translate3d(0,1px,0)}
+.hero{min-block-size:70svh;padding-block:clamp(3rem,6vw,6rem) clamp(3rem,5vw,5rem)}
+.hero h1{max-inline-size:none;font-size:clamp(5rem,2rem + 13vw,15rem);line-height:.85;letter-spacing:-.045em;margin:0 0 var(--s-7)}
+.hero h1 .num{display:block;color:var(--fill)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-4);border-top:2px solid var(--ink);margin:0;padding:0;list-style:none}
+.facts li{padding-block:var(--s-4);border-bottom:1px solid var(--line);max-width:none}
+.facts strong{display:block;font-family:var(--font-display);font-weight:var(--w-display);font-size:var(--step-2);color:var(--heading);line-height:1.1}
+.g{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--s-4)}
+.g>*{min-inline-size:0}
+.g>:first-child{grid-column:span 4;grid-row:span 2}
+.g>:nth-child(2),.g>:nth-child(3){grid-column:span 2}
+.g>:nth-child(n+4){grid-column:span 3}
+.tile{background:var(--surface);padding:var(--s-5);border-radius:0}
+.tile--lead{background:var(--ink);color:var(--bg)}
+.tile--lead h2{color:var(--bg)}
+.tile--lead p{color:var(--bg)}
+.tile--lead .btn{background:var(--fill)}
+.tile p{margin:0 0 var(--s-4)}
+.tile--lead p{color:var(--bg)}
+.tile--lead a{color:var(--bg)}
+.tile--lead a:hover{color:var(--accent2)}
+.field{display:flex;flex-direction:column;gap:var(--s-2);margin-block-end:var(--s-4)}
+.field label{font-weight:600}
+.field input{font:inherit;min-height:44px;padding:.6em .8em;border:1px solid var(--ink);border-radius:0;background:var(--bg);color:var(--ink);max-inline-size:100%}
+.field input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.tile--lead .field label{color:var(--bg)}
+.tile--lead .field input{background:var(--bg);color:var(--ink);border-color:var(--bg)}
+.tile--lead .btn{min-inline-size:44px}
+.status{margin-top:var(--s-3);min-height:1.5em}
+.tile--lead .status{color:var(--bg)}
+.figure{margin:0;display:grid;gap:var(--s-3)}
+.art{width:100%;height:auto}
+.rules{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.rules li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:var(--s-4);padding-block:var(--s-5);border-bottom:1px solid var(--line)}
+.rules h3{margin:0}
+.rules p{margin:0}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border-top:2px solid var(--ink)}
+table{border-collapse:collapse;width:100%;min-inline-size:34rem;font-size:var(--step-n1)}
+caption{text-align:start;font-family:var(--font-display);font-weight:var(--w-display);font-size:var(--step-1);color:var(--heading);padding-block:var(--s-4);caption-side:top}
+th,td{text-align:start;padding:var(--s-3) var(--s-4);border-bottom:1px solid var(--line);vertical-align:top}
+thead th{border-bottom:2px solid var(--ink)}
+td.t{font-variant-numeric:tabular-nums}
+tbody th{font-weight:600}
+.dl{margin:0;display:grid;grid-template-columns:minmax(0,1fr) auto;border-top:2px solid var(--ink)}
+.dl dt,.dl dd{padding-block:var(--s-3);border-bottom:1px solid var(--line);margin:0}
+.dl dd{text-align:end;font-variant-numeric:tabular-nums;font-weight:600}
+.lead-line{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s-6);align-items:end}
+.close{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--s-4)}
+.close>div{grid-column:3 / span 4}
+.close p{font-family:var(--font-display);font-weight:var(--w-display);font-size:var(--step-3);line-height:var(--lh-display);letter-spacing:var(--track-display);margin:0 0 var(--s-5);max-width:none}
+footer{border-top:2px solid var(--ink);padding-block:var(--s-7);font-size:var(--step-0)}
+.foot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-6)}
+.foot ul{list-style:none;margin:0;padding:0}
+.foot li{min-height:44px;display:flex;align-items:center}
+.foot h2{font-size:var(--step-1);margin-bottom:var(--s-3)}
+.foot p{margin:0}
+@media (max-width:48rem){
+  .facts{grid-template-columns:minmax(0,1fr)}
+  .g{grid-template-columns:minmax(0,1fr)}
+  .g>*{grid-column:1/-1!important;grid-row:auto!important}
+  .rules li{grid-template-columns:minmax(0,1fr)}
+  .lead-line{grid-template-columns:minmax(0,1fr)}
+  .close>div{grid-column:1/-1}
+  .foot{grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-contrast:more){:root{--muted:var(--ink);--line:currentColor}}
+@media (forced-colors:active){.btn{border:1px solid}}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}}
+@media (prefers-reduced-motion:no-preference){.rv{animation:rise var(--d-slow) var(--e-out) both;animation-delay:calc(var(--i,0)*70ms)}@keyframes rise{from{opacity:0;transform:translate3d(0,1rem,0)}}}
+@media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){main section>*{animation:reveal linear forwards;animation-timeline:view();animation-range:entry 0% entry 40%}@keyframes reveal{from{transform:translate3d(0,1.5rem,0)}}}}
+p,li{max-width:65ch}
+a.btn,nav a{display:inline-flex;align-items:center}a.btn,button,nav a,[class*=btn]{min-height:44px}
+body{font-family:"Albert Sans",sans-serif}h1,h2,h3{font-family:"Hanken Grotesk",sans-serif}
+.foot a{display:inline-flex;align-items:center;min-height:44px}
+.hero-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s-6);align-items:start}
+.board{display:block;width:100%;height:auto;max-width:100%}
+@media (max-width:48rem){.hero-row{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<header class="site-head">
+  <a class="wordmark" href="#top">Linewise<span>.</span></a>
+  <nav aria-label="Main">
+    <a href="#timetable">Timetable</a>
+    <a href="#routes">Routes</a>
+    <a href="#fares">Fares</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <a class="btn" href="#find">Find a departure</a>
+</header>
+
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <h1 id="hero-title" class="rv" style="--i:0">Linewise<span class="num">Timetables.</span></h1>
+    <div class="hero-row">
+    <ul class="facts">
+      <li class="rv" style="--i:1"><strong>14 routes</strong>Sample network covering the city and its outer towns.</li>
+      <li class="rv" style="--i:2"><strong>Step-free</strong>Low-floor buses, with accessible routes marked in every table.</li>
+      <li class="rv" style="--i:3"><strong>Sample data</strong>Times and fares on this page are illustrative, not live.</li>
+    </ul>
+    <img class="board" alt="Sample departure board showing Route 14 to Riverside Park at 06:10, 06:40 and 07:10" width="600" height="360" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 360'%3E%3Crect width='600' height='360' fill='%23181610'/%3E%3Crect y='0' width='600' height='8' fill='%23d40a23'/%3E%3Ctext x='32' y='58' fill='%23f6f6f4' font-family='sans-serif' font-size='26' font-weight='600'%3ELINEWISE SAMPLE%3C/text%3E%3Cline x1='32' y1='84' x2='568' y2='84' stroke='%2357554f' stroke-width='2'/%3E%3Crect x='32' y='104' width='72' height='48' fill='%23d40a23'/%3E%3Ctext x='68' y='138' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-size='26' font-weight='600'%3E14%3C/text%3E%3Ctext x='124' y='138' fill='%23f6f6f4' font-family='sans-serif' font-size='26'%3ERiverside Park%3C/text%3E%3Ctext x='568' y='138' text-anchor='end' fill='%23f6f6f4' font-family='sans-serif' font-size='26'%3E06:10%3C/text%3E%3Crect x='32' y='174' width='72' height='48' fill='%23d40a23'/%3E%3Ctext x='68' y='208' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-size='26' font-weight='600'%3E14%3C/text%3E%3Ctext x='124' y='208' fill='%23f6f6f4' font-family='sans-serif' font-size='26'%3ERiverside Park%3C/text%3E%3Ctext x='568' y='208' text-anchor='end' fill='%23f6f6f4' font-family='sans-serif' font-size='26'%3E06:40%3C/text%3E%3Crect x='32' y='244' width='72' height='48' fill='%23d40a23'/%3E%3Ctext x='68' y='278' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-size='26' font-weight='600'%3E14%3C/text%3E%3Ctext x='124' y='278' fill='%23f6f6f4' font-family='sans-serif' font-size='26'%3ERiverside Park%3C/text%3E%3Ctext x='568' y='278' text-anchor='end' fill='%23f6f6f4' font-family='sans-serif' font-size='26'%3E07:10%3C/text%3E%3C/svg%3E">
+    </div>
+  </section>
+
+  <section aria-labelledby="bento-title">
+    <h2 id="bento-title" class="visually-hidden" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Plan your journey</h2>
+    <div class="g">
+      <div class="tile tile--lead">
+        <h2>Find a departure</h2>
+        <p>Type a route number or a stop name to narrow the route list below.</p>
+        <form id="find" role="search" aria-label="Search routes">
+          <div class="field">
+            <label for="q">Route number or stop name</label>
+            <input id="q" name="q" type="text" autocomplete="off" placeholder="For example 14 or Market Square">
+          </div>
+          <button class="btn" type="submit">Search routes</button>
+          <p class="status" id="status" role="status"></p>
+        </form>
+      </div>
+      <div class="tile">
+        <h3>Accessible travel</h3>
+        <p>Every route is low-floor. Wheelchair spaces and audio announcements are available on all sample routes.</p>
+        <a href="#details">Read our accessibility notes</a>
+      </div>
+      <div class="tile">
+        <h3>Printable timetables</h3>
+        <p>Each route has a timetable that prints on one A4 sheet.</p>
+        <a href="#timetable">See Route 14</a>
+      </div>
+      <div class="tile">
+        <h3>Fares at a glance</h3>
+        <p>Single, day and weekly tickets, with one fare table.</p>
+        <a href="#fares">View fares</a>
+      </div>
+      <div class="tile">
+        <h3>Contact the team</h3>
+        <p>Questions about a route or a missed bus? Call our sample customer line.</p>
+        <a href="#contact">Contact details</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="details" aria-labelledby="details-title">
+    <h2 id="details-title">Why Linewise</h2>
+    <figure class="figure">
+      <svg class="art" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect width="1200" height="640" fill="#f6f6f4"/><path d="M100 0V640M200 0V640M300 0V640M400 0V640M500 0V640M600 0V640M700 0V640M800 0V640M900 0V640M1000 0V640M1100 0V640M0 107H1200M0 213H1200M0 320H1200M0 427H1200M0 533H1200" stroke="#c9c4ba" stroke-width="1"/><circle cx="900" cy="427" r="172" fill="#d40a23"/><rect x="0" y="97" width="400" height="20" fill="#181610"/><rect x="190" y="0" width="20" height="213" fill="#181610"/><rect x="900" y="533" width="100" height="100" fill="#fe978d"/><circle cx="900" cy="427" r="6" fill="#181610"/></svg>
+      <figcaption>Route map motif: one line, one stop, one decision per screen. Illustration only.</figcaption>
+    </figure>
+    <ul class="rules" style="margin-top:var(--s-7)">
+      <li><h3>Times you can read</h3><p>Each timetable uses one typeface, one row per stop and one column per trip, so you can follow a bus from start to finish.</p></li>
+      <li><h3>Keyboard friendly</h3><p>Every control on this site can be reached and used with a keyboard, and focus is always visible.</p></li>
+      <li><h3>Plain language</h3><p>Route names say where the bus goes. No jargon, and no hidden fees on the fares page.</p></li>
+    </ul>
+  </section>
+
+  <section id="timetable" aria-labelledby="tt-title">
+    <h2 id="tt-title">Route 14, weekday timetable</h2>
+    <p>Sample times for illustration. Central Station to Riverside Park.</p>
+    <div class="scroll" tabindex="0" role="region" aria-labelledby="tt-title">
+      <table>
+        <caption>Route 14 weekday departures (sample)</caption>
+        <thead>
+          <tr>
+            <th scope="col">Stop</th>
+            <th scope="col">Trip 1</th>
+            <th scope="col">Trip 2</th>
+            <th scope="col">Trip 3</th>
+            <th scope="col">Trip 4</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Central Station</th><td class="t">06:10</td><td class="t">06:40</td><td class="t">07:10</td><td class="t">07:40</td></tr>
+          <tr><th scope="row">Market Square</th><td class="t">06:16</td><td class="t">06:46</td><td class="t">07:16</td><td class="t">07:46</td></tr>
+          <tr><th scope="row">Hospital North</th><td class="t">06:24</td><td class="t">06:54</td><td class="t">07:24</td><td class="t">07:54</td></tr>
+          <tr><th scope="row">University Gate</th><td class="t">06:31</td><td class="t">07:01</td><td class="t">07:31</td><td class="t">08:01</td></tr>
+          <tr><th scope="row">Riverside Park</th><td class="t">06:40</td><td class="t">07:10</td><td class="t">07:40</td><td class="t">08:10</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="routes" aria-labelledby="routes-title">
+    <h2 id="routes-title">Routes this week</h2>
+    <p>Use the search above to narrow this list. Sample network.</p>
+    <div class="scroll" tabindex="0" role="region" aria-labelledby="routes-title">
+      <table id="route-table">
+        <caption>Linewise routes (sample)</caption>
+        <thead>
+          <tr><th scope="col">Route</th><th scope="col">From</th><th scope="col">To</th><th scope="col">Every</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Route 14</th><td>Central Station</td><td>Riverside Park</td><td>30 min</td></tr>
+          <tr><th scope="row">Route 7</th><td>Market Square</td><td>Hillcrest</td><td>15 min</td></tr>
+          <tr><th scope="row">Route 3</th><td>Hospital North</td><td>Oakfield</td><td>20 min</td></tr>
+          <tr><th scope="row">Route 22</th><td>University Gate</td><td>Lakeside</td><td>60 min</td></tr>
+          <tr><th scope="row">Route 9</th><td>Central Station</td><td>Westbridge</td><td>25 min</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="fares" aria-labelledby="fares-title">
+    <h2 id="fares-title">Fares</h2>
+    <p>Sample fares for illustration. Prices in pounds.</p>
+    <dl class="dl">
+      <dt>Single journey</dt><dd>2.00</dd>
+      <dt>Day ticket</dt><dd>4.50</dd>
+      <dt>Weekly ticket</dt><dd>16.00</dd>
+      <dt>Child single</dt><dd>1.00</dd>
+    </dl>
+  </section>
+
+  <section id="contact" aria-labelledby="close-title">
+    <div class="close">
+      <div>
+        <h2 id="close-title" class="visually-hidden" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Contact</h2>
+        <p>Missed a bus or need help planning? Start a search and we will show the next departure.</p>
+        <a class="btn" href="#find">Find a departure</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="foot">
+    <div>
+      <h2>Linewise</h2>
+      <p>Regional bus operator. Sample site for illustration.</p>
+    </div>
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="#timetable">Timetables</a></li>
+        <li><a href="#routes">Routes</a></li>
+        <li><a href="#fares">Fares</a></li>
+      </ul>
+    </nav>
+    <div>
+      <h2>Contact</h2>
+      <p>Customer line: 0300 000 0000 (sample number)</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var form=document.getElementById('find');
+  var input=document.getElementById('q');
+  var status=document.getElementById('status');
+  var rows=document.querySelectorAll('#route-table tbody tr');
+  function apply(){
+    var q=input.value.trim().toLowerCase();
+    var n=0;
+    rows.forEach(function(r){
+      var show=!q||r.textContent.toLowerCase().indexOf(q)!==-1;
+      r.hidden=!show;
+      if(show)n++;
+    });
+    status.textContent=n?(n+(n===1?' route shown.':' routes shown.')):'No routes match. Try a route number or a stop name.';
+  }
+  form.addEventListener('submit',function(e){e.preventDefault();apply();});
+  input.addEventListener('input',function(){if(!input.value.trim())apply();});
+})();
+</script>
+</body>
+</html>

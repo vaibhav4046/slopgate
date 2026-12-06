@@ -1,0 +1,698 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lantern Hill Primary School</title>
+<meta name="description" content="Lantern Hill Primary School is a village primary for children aged 4 to 11. Curious, kind and small enough to know every name.">
+<meta name="color-scheme" content="light">
+<style>
+  /* ---------- Design tokens ---------- */
+  :root {
+    --paper: #f7f2e8;      /* page ground */
+    --card: #fffdf8;       /* raised surfaces */
+    --ink: #1c2633;        /* primary text, night bands */
+    --muted: #5a6470;      /* secondary text on paper (5.4:1) */
+    --amber: #e8a33d;      /* decorative accent, buttons with ink text (7.1:1) */
+    --amber-text: #8a5a00; /* amber for text on paper (5.3:1) */
+    --sage: #3f5c4e;       /* secondary accent text (6.6:1) */
+    --link: #1f4e79;       /* links on paper (7.8:1) */
+    --line: #d9cfbd;       /* decorative rules only */
+    --field-border: #6b6255; /* form control borders (5.4:1) */
+    --error: #9b1c1c;      /* error text (8:1 on card) */
+    --cream-on-ink: #f7f2e8;
+    --soft-on-ink: #d8cfc0; /* body text on night bands (9.9:1) */
+    --display: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    --sans: system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    /* The page is designed as a single light look; keep tokens stable. */
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 96px; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 400 1.0625rem/1.65 var(--sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  img, svg { max-width: 100%; display: block; }
+  a { color: var(--link); text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+  a:hover { text-decoration-thickness: 2px; }
+  p { margin: 0 0 1em; }
+  h1, h2, h3 { line-height: 1.15; margin: 0 0 0.5em; font-weight: 400; }
+  h1 { font-family: var(--display); font-size: clamp(2.3rem, 5.4vw, 3.9rem); letter-spacing: -0.01em; }
+  h2 { font-family: var(--display); font-size: clamp(1.9rem, 3.6vw, 2.6rem); }
+  h3 { font-family: var(--display); font-size: 1.35rem; }
+
+  :focus-visible { outline: 3px solid var(--link); outline-offset: 3px; border-radius: 4px; }
+  .on-ink :focus-visible, .site-footer :focus-visible, .hero :focus-visible { outline-color: var(--amber); }
+
+  .skip {
+    position: absolute; left: 16px; top: -100px; z-index: 100;
+    background: var(--ink); color: var(--cream-on-ink);
+    padding: 12px 18px; border-radius: 6px; font-weight: 600;
+  }
+  .skip:focus { top: 12px; }
+
+  .wrap {
+    max-width: 1120px; margin: 0 auto;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  section { padding-block: clamp(56px, 9vw, 104px); scroll-margin-top: 0; }
+  .eyebrow {
+    font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--amber-text); font-weight: 700; margin-bottom: 1rem;
+  }
+  .on-ink .eyebrow, .hero .eyebrow { color: var(--amber); }
+  .lede { font-size: clamp(1.1rem, 2vw, 1.25rem); color: var(--muted); max-width: 40em; }
+  .on-ink { background: var(--ink); color: var(--cream-on-ink); }
+  .on-ink .lede, .on-ink p { color: var(--soft-on-ink); }
+  .section-head { max-width: 44rem; margin-bottom: clamp(32px, 5vw, 56px); }
+
+  /* ---------- Buttons ---------- */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 48px; padding: 0.7rem 1.4rem; border-radius: 999px;
+    font: 600 1rem/1.2 var(--sans); text-decoration: none; cursor: pointer;
+    border: 2px solid transparent; transition: background-color .2s, color .2s, border-color .2s;
+  }
+  .btn-primary { background: var(--amber); color: var(--ink); }
+  .btn-primary:hover { background: #f0b458; }
+  .btn-ghost { border-color: currentColor; color: var(--cream-on-ink); background: transparent; }
+  .btn-ghost:hover { background: rgba(247,242,232,.1); }
+  .btn-dark { background: var(--ink); color: var(--cream-on-ink); }
+  .btn-dark:hover { background: #2c3a4d; }
+  .btn-dark:focus-visible { outline-color: var(--link); }
+
+  /* ---------- Header ---------- */
+  .site-header {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(247,242,232,.94);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+  .header-inner { display: flex; align-items: center; justify-content: space-between; min-height: 72px; gap: 16px; }
+  .brand { display: inline-flex; align-items: center; gap: 12px; color: var(--ink); text-decoration: none; font-family: var(--display); font-size: 1.2rem; line-height: 1.1; }
+  .brand small { display: block; font-family: var(--sans); font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--sage); font-weight: 700; }
+  .brand svg { width: 34px; height: 44px; flex: none; }
+  .nav-list { list-style: none; margin: 0; padding: 0; display: flex; gap: 4px; flex-wrap: wrap; }
+  .nav-list a {
+    display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px;
+    color: var(--ink); text-decoration: none; border-radius: 999px; font-weight: 500;
+  }
+  .nav-list a:hover { background: rgba(28,38,51,.07); }
+  .nav-list a[aria-current="true"] { box-shadow: inset 0 -2px 0 var(--amber-text); }
+  .menu-toggle {
+    display: none; min-height: 44px; min-width: 44px; padding: 0 16px;
+    background: var(--ink); color: var(--cream-on-ink); border: 0; border-radius: 999px;
+    font: 600 1rem var(--sans); cursor: pointer;
+  }
+
+  @media (max-width: 860px) {
+    .menu-toggle { display: inline-flex; align-items: center; }
+    .nav-list {
+      display: none; position: absolute; left: 0; right: 0; top: 100%;
+      flex-direction: column; gap: 0; background: var(--card);
+      border-bottom: 1px solid var(--line); padding: 8px max(16px, env(safe-area-inset-right,0px)) 16px max(16px, env(safe-area-inset-left,0px));
+      box-shadow: 0 16px 30px rgba(28,38,51,.12);
+    }
+    .nav-list.open { display: flex; }
+    .nav-list a { width: 100%; min-height: 48px; font-size: 1.05rem; }
+    .site-header { position: sticky; }
+    .header-inner { position: relative; }
+  }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    position: relative; overflow: hidden; color: var(--cream-on-ink);
+    background:
+      radial-gradient(60% 70% at 85% 20%, rgba(232,163,61,.28), transparent 60%),
+      radial-gradient(50% 60% at 10% 100%, rgba(63,92,78,.55), transparent 70%),
+      var(--ink);
+    padding-block: clamp(56px, 9vw, 110px) clamp(40px, 6vw, 72px);
+  }
+  .hero::after {
+    content: ""; position: absolute; inset: auto 0 0 0; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(232,163,61,.7), transparent);
+  }
+  .hero-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: clamp(24px, 5vw, 64px); align-items: center; }
+  .hero .lede { color: var(--soft-on-ink); }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+  .hero-art { margin: 0; justify-self: center; width: min(300px, 80%); }
+  .hero-art svg { width: 100%; height: auto; }
+  .flame { transform-origin: 100px 150px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .flame { animation: flicker 3.6s ease-in-out infinite; }
+    @keyframes flicker {
+      0%, 100% { opacity: .92; transform: scale(1); }
+      40% { opacity: 1; transform: scale(1.03); }
+      70% { opacity: .85; transform: scale(.985); }
+    }
+  }
+  .facts {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 0;
+    margin-top: clamp(40px, 6vw, 72px); border-top: 1px solid rgba(247,242,232,.2);
+  }
+  .facts div { padding: 22px 16px 0 0; }
+  .facts dt { font-size: 0.8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--amber); font-weight: 700; }
+  .facts dd { margin: 4px 0 0; font-family: var(--display); font-size: clamp(1.4rem, 3vw, 1.9rem); color: var(--cream-on-ink); }
+  @media (max-width: 760px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero-art { order: -1; width: 180px; justify-self: start; }
+    .facts { grid-template-columns: 1fr; }
+    .facts div { padding: 16px 0; border-bottom: 1px solid rgba(247,242,232,.15); }
+  }
+
+  /* ---------- Approach ---------- */
+  .pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; list-style: none; margin: 0; padding: 0; }
+  .pillar {
+    background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+    padding: 32px 28px; box-shadow: 0 1px 0 rgba(28,38,51,.04), 0 18px 40px -24px rgba(28,38,51,.25);
+  }
+  .pillar .num { font-family: var(--display); font-size: 2.4rem; color: var(--amber-text); line-height: 1; margin-bottom: 14px; display: block; }
+  .pillar p { color: var(--muted); margin: 0; }
+  @media (max-width: 860px) { .pillars { grid-template-columns: 1fr; } }
+
+  /* ---------- Day timeline ---------- */
+  .day { list-style: none; margin: 0; padding: 0; position: relative; max-width: 760px; }
+  .day::before { content: ""; position: absolute; left: 92px; top: 8px; bottom: 8px; width: 1px; background: rgba(247,242,232,.22); }
+  .day li { display: grid; grid-template-columns: 80px 1fr; gap: 36px; padding: 14px 0; position: relative; }
+  .day time { font-family: var(--display); font-size: 1.25rem; color: var(--amber); text-align: right; padding-top: 2px; }
+  .day li::before {
+    content: ""; position: absolute; left: 88px; top: 24px; width: 9px; height: 9px;
+    border-radius: 50%; background: var(--amber); box-shadow: 0 0 0 5px var(--ink);
+  }
+  .day h3 { color: var(--cream-on-ink); margin-bottom: 2px; font-size: 1.2rem; }
+  .day p { margin: 0; color: var(--soft-on-ink); }
+  @media (max-width: 560px) {
+    .day::before { left: 14px; }
+    .day li { grid-template-columns: 1fr; gap: 4px; padding-left: 40px; }
+    .day time { text-align: left; font-size: 1.1rem; }
+    .day li::before { left: 10px; top: 22px; }
+  }
+
+  /* ---------- Tables ---------- */
+  .table-wrap { overflow-x: auto; border-radius: 16px; border: 1px solid var(--line); background: var(--card); }
+  table { width: 100%; border-collapse: collapse; min-width: 480px; }
+  caption { text-align: left; padding: 18px 22px 10px; font-family: var(--display); font-size: 1.3rem; color: var(--ink); }
+  th, td { text-align: left; padding: 14px 22px; border-top: 1px solid var(--line); vertical-align: top; }
+  thead th { border-top: 0; font-size: 0.8rem; letter-spacing: .1em; text-transform: uppercase; color: var(--sage); font-weight: 700; }
+  td { color: var(--ink); }
+  td.muted { color: var(--muted); }
+  .classes-section { background: #efe7d6; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 5vw, 56px); align-items: start; }
+  @media (max-width: 860px) { .two-col { grid-template-columns: 1fr; } }
+
+  /* ---------- News ---------- */
+  .news { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; list-style: none; margin: 0; padding: 0; }
+  .news article { height: 100%; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 28px; }
+  .news time { display: block; font-size: 0.85rem; color: var(--sage); font-weight: 700; letter-spacing: .04em; margin-bottom: 10px; }
+  .news p { color: var(--muted); margin: 0; }
+  @media (max-width: 860px) { .news { grid-template-columns: 1fr; } }
+
+  /* ---------- Visit form ---------- */
+  .visit-copy ul { padding-left: 1.2em; color: var(--muted); }
+  .visit-copy li { margin-bottom: .4em; }
+  .form-card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: clamp(24px, 4vw, 40px); box-shadow: 0 24px 50px -30px rgba(28,38,51,.35); }
+  .form-card h3 { margin-bottom: 4px; }
+  .form-card > p { color: var(--muted); margin-bottom: 24px; }
+  .field { margin-bottom: 20px; }
+  .field label, .field legend { display: block; font-weight: 600; margin-bottom: 6px; }
+  .hint { display: block; font-size: 0.92rem; color: var(--muted); margin-bottom: 6px; }
+  .error { display: block; color: var(--error); font-weight: 600; font-size: 0.95rem; margin-top: 6px; }
+  .error:empty { display: none; }
+  input[type="text"], input[type="email"], input[type="tel"], input[type="date"], select, textarea {
+    width: 100%; min-height: 48px; padding: 10px 14px; font: 1rem var(--sans); color: var(--ink);
+    background: #fff; border: 2px solid var(--field-border); border-radius: 10px;
+  }
+  textarea { min-height: 120px; resize: vertical; }
+  input:focus, select:focus, textarea:focus { outline: 3px solid var(--link); outline-offset: 2px; border-color: var(--link); }
+  [aria-invalid="true"] { border-color: var(--error); background: #fff8f7; }
+  .check { display: flex; gap: 12px; align-items: flex-start; }
+  .check input { width: 24px; height: 24px; margin: 2px 0 0; flex: none; accent-color: var(--link); }
+  .check label { font-weight: 400; }
+  .error-summary {
+    border: 2px solid var(--error); border-radius: 12px; background: #fff5f4;
+    padding: 16px 20px; margin-bottom: 24px;
+  }
+  .error-summary:focus { outline: 3px solid var(--link); outline-offset: 3px; }
+  .error-summary h4 { margin: 0 0 6px; font-size: 1.05rem; color: var(--error); }
+  .error-summary ul { margin: 0; padding-left: 1.2em; }
+  .status { margin-top: 18px; font-weight: 600; color: var(--sage); min-height: 1.5em; }
+  .status:empty { display: none; }
+
+  /* ---------- Contact & footer ---------- */
+  .contact-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .contact-grid div { border-top: 2px solid var(--ink); padding-top: 18px; }
+  .contact-grid h3 { font-size: 1.15rem; }
+  .contact-grid p { color: var(--muted); margin: 0; }
+  @media (max-width: 860px) { .contact-grid { grid-template-columns: 1fr; } }
+
+  .site-footer { background: var(--ink); color: var(--soft-on-ink); padding-block: 48px 36px; font-size: 0.95rem; }
+  .site-footer a { color: var(--cream-on-ink); }
+  .site-footer .footer-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; padding-bottom: 28px; border-bottom: 1px solid rgba(247,242,232,.15); }
+  .site-footer .brand { color: var(--cream-on-ink); }
+  .site-footer .brand small { color: var(--amber); }
+  .site-footer .safeguard { max-width: 44rem; margin: 24px 0 0; font-size: .92rem; }
+  .site-footer .small { margin-top: 20px; font-size: .85rem; }
+  .footer-links { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 20px; }
+  .footer-links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--cream-on-ink); }
+</style>
+</head>
+<body id="top">
+
+<a class="skip" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="Lantern Hill Primary School, back to top">
+      <svg viewBox="0 0 34 44" aria-hidden="true" focusable="false">
+        <path d="M11 6 Q17 0 23 6" fill="none" stroke="#e8a33d" stroke-width="2.2" stroke-linecap="round"/>
+        <rect x="9" y="7" width="16" height="3" rx="1.5" fill="#e8a33d"/>
+        <path d="M11 11 H23 L27 32 H7 Z" fill="#e8a33d" fill-opacity=".3" stroke="#8a5a00" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M13 14 H21 L24 30 H10 Z" fill="#e8a33d"/>
+        <rect x="6" y="32" width="22" height="3" rx="1.5" fill="#1c2633"/>
+        <rect x="11" y="35" width="12" height="4" rx="1" fill="#1c2633"/>
+      </svg>
+      <span>Lantern Hill<small>Primary School</small></span>
+    </a>
+
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-list">Menu</button>
+
+    <nav aria-label="Main">
+      <ul class="nav-list" id="nav-list">
+        <li><a href="#approach">Our approach</a></li>
+        <li><a href="#day">A day here</a></li>
+        <li><a href="#classes">Classes</a></li>
+        <li><a href="#news">News</a></li>
+        <li><a href="#terms">Term dates</a></li>
+        <li><a href="#visit">Visit &amp; apply</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="hero-title" style="padding-block: clamp(56px, 9vw, 110px) clamp(40px, 6vw, 72px);">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <p class="eyebrow">Village primary school · Ages 4 to 11</p>
+          <h1 id="hero-title">Every child deserves a light of their own.</h1>
+          <p class="lede">At Lantern Hill we help children read the world with curiosity, kindness and courage, in a school small enough to know every name.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#visit">Book a visit</a>
+            <a class="btn btn-ghost" href="#approach">Our approach</a>
+          </div>
+        </div>
+
+        <figure class="hero-art">
+          <svg viewBox="0 0 200 260" aria-hidden="true" focusable="false">
+            <defs>
+              <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+                <stop offset="0" stop-color="#ffd27a" stop-opacity=".85"/>
+                <stop offset="1" stop-color="#ffd27a" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <circle cx="100" cy="140" r="98" fill="url(#glow)"/>
+            <path d="M70 60 Q100 8 130 60" fill="none" stroke="#e8a33d" stroke-width="6" stroke-linecap="round"/>
+            <rect x="60" y="58" width="80" height="10" rx="5" fill="#e8a33d"/>
+            <path d="M70 68 H130 L142 200 H58 Z" fill="#e8a33d" fill-opacity=".18" stroke="#e8a33d" stroke-width="3" stroke-linejoin="round"/>
+            <path class="flame" d="M80 84 Q100 62 120 84 L128 186 Q100 204 72 186 Z" fill="#ffd27a"/>
+            <path d="M92 110 Q100 96 108 110 L110 172 Q100 182 90 172 Z" fill="#fff4cf" opacity=".9"/>
+            <rect x="48" y="200" width="104" height="13" rx="5" fill="#e8a33d"/>
+            <rect x="80" y="213" width="40" height="16" rx="4" fill="#e8a33d"/>
+          </svg>
+        </figure>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <dl class="facts">
+        <div><dt>Pupils on roll</dt><dd>212</dd></div>
+        <div><dt>Mixed-age classes</dt><dd>7</dd></div>
+        <div><dt>Breakfast club from</dt><dd>7:45 am</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- Approach -->
+  <section id="approach" aria-labelledby="approach-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Our approach</p>
+        <h2 id="approach-title">Three things we hold on to.</h2>
+        <p class="lede">Lessons matter, but so does the person learning them. Our whole school is organised around three habits we teach every day.</p>
+      </div>
+      <ol class="pillars">
+        <li class="pillar">
+          <span class="num" aria-hidden="true">01</span>
+          <h3>Curiosity</h3>
+          <p>We ask better questions than we answer. Pupils keep notebooks of things they wonder about and follow them into the library, the garden and the village.</p>
+        </li>
+        <li class="pillar">
+          <span class="num" aria-hidden="true">02</span>
+          <h3>Kindness</h3>
+          <p>Every class has a daily circle to talk, listen and repair. Older pupils read with younger ones, and nobody is left to find their way alone.</p>
+        </li>
+        <li class="pillar">
+          <span class="num" aria-hidden="true">03</span>
+          <h3>Craft</h3>
+          <p>We slow down for work done properly. Handwriting, woodwork, drawing and careful editing are taught as skills worth a lifetime of practice.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- A day -->
+  <section id="day" class="on-ink" aria-labelledby="day-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">A day at Lantern Hill</p>
+        <h2 id="day-title">From the first lantern to the last bell.</h2>
+        <p class="lede">A typical school day, from breakfast club to home time.</p>
+      </div>
+      <ol class="day">
+        <li><time datetime="07:45">7:45</time><div><h3>Breakfast club</h3><p>Toast, conversation and a calm start for early arrivals.</p></div></li>
+        <li><time datetime="08:50">8:50</time><div><h3>Morning circle</h3><p>Every class gathers, takes the register and shares one good thing.</p></div></li>
+        <li><time datetime="09:00">9:00</time><div><h3>Core learning</h3><p>Reading and mathematics come first, taught in focused blocks.</p></div></li>
+        <li><time datetime="10:30">10:30</time><div><h3>Break outdoors</h3><p>Whatever the weather, pupils spend time outside in our orchard and wild corner.</p></div></li>
+        <li><time datetime="13:00">1:00</time><div><h3>Topic and craft</h3><p>History, science, art and design, often built around a question from a notebook.</p></div></li>
+        <li><time datetime="15:15">3:15</time><div><h3>Celebration assembly</h3><p>The whole school meets to recognise effort, kindness and new learning.</p></div></li>
+        <li><time datetime="15:30">3:30</time><div><h3>Home time</h3><p>Pupils leave with a reading book and a plan for tomorrow.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Classes -->
+  <section id="classes" class="classes-section" aria-labelledby="classes-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Classes</p>
+        <h2 id="classes-title">Mixed-age classes, one shared village.</h2>
+        <p class="lede">Children learn alongside pupils at different stages, which gives them time to lead, to be led and to grow at their own pace.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <caption>Class structure, 2026 to 2027</caption>
+          <thead>
+            <tr><th scope="col">Class</th><th scope="col">Year groups</th><th scope="col">Pupil ages</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Robin</th><td>Reception</td><td class="muted">4 to 5</td></tr>
+            <tr><th scope="row">Kestrel</th><td>Years 1 and 2</td><td class="muted">5 to 7</td></tr>
+            <tr><th scope="row">Heron</th><td>Years 3 and 4</td><td class="muted">7 to 9</td></tr>
+            <tr><th scope="row">Otter</th><td>Years 5 and 6</td><td class="muted">9 to 11</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- News -->
+  <section id="news" aria-labelledby="news-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">News from the lane</p>
+        <h2 id="news-title">What has been happening.</h2>
+      </div>
+      <ul class="news">
+        <li>
+          <article>
+            <time datetime="2026-12-03">3 December 2026</time>
+            <h3>Carol evening in the church hall</h3>
+            <p>Robin and Kestrel classes sang for families, with mince pies and lantern-making at the door.</p>
+          </article>
+        </li>
+        <li>
+          <article>
+            <time datetime="2026-11-20">20 November 2026</time>
+            <h3>New orchard beds planted</h3>
+            <p>Heron and Otter pupils planted apple and pear trees with volunteers from the parish council.</p>
+          </article>
+        </li>
+        <li>
+          <article>
+            <time datetime="2026-11-06">6 November 2026</time>
+            <h3>Reading Journey launched</h3>
+            <p>Every pupil now chooses a book for the term from a list written by their own class.</p>
+          </article>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Term dates -->
+  <section id="terms" class="classes-section" aria-labelledby="terms-title" style="background: var(--paper);">
+    <div class="wrap two-col">
+      <div>
+        <p class="eyebrow">Calendar</p>
+        <h2 id="terms-title">Term dates.</h2>
+        <p class="lede">Dates for the coming spring and summer. Inset days are shown in our newsletter and on the calendar in the school office.</p>
+      </div>
+      <div class="table-wrap">
+        <table id="terms-table">
+          <caption>Dates for 2027</caption>
+          <thead>
+            <tr><th scope="col">Term</th><th scope="col">School days</th><th scope="col">Half term</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Spring</th><td>Monday 4 January to Friday 26 March</td><td class="muted">15 to 19 February</td></tr>
+            <tr><th scope="row">Summer</th><td>Monday 19 April to Friday 23 July</td><td class="muted">31 May to 4 June</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Visit & apply -->
+  <section id="visit" aria-labelledby="visit-title">
+    <div class="wrap two-col">
+      <div class="visit-copy">
+        <p class="eyebrow">Visit &amp; apply</p>
+        <h2 id="visit-title">Come and see us in lantern light.</h2>
+        <p class="lede">Tours run on weekday mornings, when the school is at its busiest and most itself. You are welcome to bring your child.</p>
+        <ul>
+          <li>Tours last about 45 minutes and include a classroom visit.</li>
+          <li>Families are welcome to ask any question, however small.</li>
+          <li>Applications for Reception open each autumn term.</li>
+        </ul>
+      </div>
+
+      <div class="form-card">
+        <h3>Book a visit</h3>
+        <p>Fields marked required must be filled in. We reply within two working days.</p>
+
+        <div class="error-summary" id="error-summary" tabindex="-1" hidden>
+          <h4>There is a problem with the form</h4>
+          <ul id="error-list"></ul>
+        </div>
+
+        <form id="visit-form" novalidate>
+          <div class="field">
+            <label for="parent-name">Parent or carer name <span aria-hidden="true">(required)</span></label>
+            <span class="hint" id="parent-name-hint">Your full name</span>
+            <input type="text" id="parent-name" name="parent-name" autocomplete="name" required aria-describedby="parent-name-hint parent-name-error">
+            <span class="error" id="parent-name-error"></span>
+          </div>
+
+          <div class="field">
+            <label for="email">Email address <span aria-hidden="true">(required)</span></label>
+            <span class="hint" id="email-hint">For example, name@example.com</span>
+            <input type="email" id="email" name="email" autocomplete="email" required aria-describedby="email-hint email-error">
+            <span class="error" id="email-error"></span>
+          </div>
+
+          <div class="field">
+            <label for="phone">Phone number (optional)</label>
+            <input type="tel" id="phone" name="phone" autocomplete="tel">
+          </div>
+
+          <div class="field">
+            <label for="child-class">Class your child would join <span aria-hidden="true">(required)</span></label>
+            <span class="hint" id="child-class-hint">Choose the year group that matches your child's age in September</span>
+            <select id="child-class" name="child-class" required aria-describedby="child-class-hint child-class-error">
+              <option value="">Choose a year group</option>
+              <option>Reception (age 4 to 5)</option>
+              <option>Years 1 and 2 (age 5 to 7)</option>
+              <option>Years 3 and 4 (age 7 to 9)</option>
+              <option>Years 5 and 6 (age 9 to 11)</option>
+              <option>Not sure yet</option>
+            </select>
+            <span class="error" id="child-class-error"></span>
+          </div>
+
+          <div class="field">
+            <label for="visit-date">Preferred visit date (optional)</label>
+            <input type="date" id="visit-date" name="visit-date">
+          </div>
+
+          <div class="field">
+            <label for="message">Anything you would like us to know (optional)</label>
+            <textarea id="message" name="message" rows="4"></textarea>
+          </div>
+
+          <div class="field">
+            <div class="check">
+              <input type="checkbox" id="consent" name="consent" required aria-describedby="consent-error">
+              <label for="consent">I agree that Lantern Hill Primary School may contact me about this visit. <span aria-hidden="true">(required)</span></label>
+            </div>
+            <span class="error" id="consent-error"></span>
+          </div>
+
+          <button class="btn btn-dark" type="submit">Request my visit</button>
+          <p class="status" id="form-status" role="status"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="on-ink" aria-labelledby="contact-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Contact</p>
+        <h2 id="contact-title">Find us on the hill.</h2>
+      </div>
+      <div class="contact-grid">
+        <div>
+          <h3>Address</h3>
+          <p>Lantern Hill Primary School<br>1 School Lane<br>Hillcombe, Westshire<br>AB1 2CD</p>
+        </div>
+        <div>
+          <h3>Office</h3>
+          <p>Telephone: <a href="tel:+441234567890">01234 567890</a><br>Email: <a href="mailto:office@lanternhill.example">office@lanternhill.example</a><br>Office hours: 8:30 am to 4:00 pm</p>
+        </div>
+        <div>
+          <h3>Getting here</h3>
+          <p>A short walk from the village green. Cycle racks sit by the north gate, and the bus stops on Church Road.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <a class="brand" href="#top">
+        <svg viewBox="0 0 34 44" aria-hidden="true" focusable="false" width="34" height="44">
+          <path d="M11 6 Q17 0 23 6" fill="none" stroke="#e8a33d" stroke-width="2.2" stroke-linecap="round"/>
+          <rect x="9" y="7" width="16" height="3" rx="1.5" fill="#e8a33d"/>
+          <path d="M11 11 H23 L27 32 H7 Z" fill="#e8a33d" fill-opacity=".3" stroke="#e8a33d" stroke-width="1.6" stroke-linejoin="round"/>
+          <path d="M13 14 H21 L24 30 H10 Z" fill="#e8a33d"/>
+          <rect x="6" y="32" width="22" height="3" rx="1.5" fill="#f7f2e8"/>
+          <rect x="11" y="35" width="12" height="4" rx="1" fill="#f7f2e8"/>
+        </svg>
+        <span>Lantern Hill<small>Primary School</small></span>
+      </a>
+      <nav aria-label="Footer">
+        <ul class="footer-links">
+          <li><a href="#approach">Our approach</a></li>
+          <li><a href="#terms">Term dates</a></li>
+          <li><a href="#visit">Visit &amp; apply</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+    <p class="safeguard"><strong>Safeguarding.</strong> Our Designated Safeguarding Lead is the headteacher, supported by trained deputies. If you are worried about a child, contact the school office on 01234 567890 or call 999 in an emergency.</p>
+    <p class="small">&copy; 2026 Lantern Hill Primary School. Registered charity in England and Wales.</p>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    // ---- Mobile menu (disclosure pattern) ----
+    var toggle = document.querySelector('.menu-toggle');
+    var list = document.getElementById('nav-list');
+
+    function setMenu(open) {
+      list.classList.toggle('open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+    }
+    toggle.addEventListener('click', function () {
+      setMenu(!list.classList.contains('open'));
+    });
+    list.addEventListener('click', function (e) {
+      if (e.target.closest('a')) setMenu(false);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && list.classList.contains('open')) {
+        setMenu(false);
+        toggle.focus();
+      }
+    });
+
+    // ---- Visit form validation ----
+    var form = document.getElementById('visit-form');
+    var summary = document.getElementById('error-summary');
+    var errorList = document.getElementById('error-list');
+    var status = document.getElementById('form-status');
+
+    var rules = [
+      { id: 'parent-name', label: 'Parent or carer name', test: function (el) {
+          return el.value.trim() ? '' : 'Enter your name.'; } },
+      { id: 'email', label: 'Email address', test: function (el) {
+          return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim())
+            ? '' : 'Enter an email address in the form name@example.com.'; } },
+      { id: 'child-class', label: 'Class your child would join', test: function (el) {
+          return el.value ? '' : 'Choose a year group.'; } },
+      { id: 'consent', label: 'Consent', test: function (el) {
+          return el.checked ? '' : 'Tick the box to agree to us contacting you.'; } }
+    ];
+
+    function setError(rule, message) {
+      var el = document.getElementById(rule.id);
+      var err = document.getElementById(rule.id + '-error');
+      err.textContent = message ? 'Error: ' + message : '';
+      if (message) {
+        el.setAttribute('aria-invalid', 'true');
+      } else {
+        el.removeAttribute('aria-invalid');
+      }
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      status.textContent = '';
+      var problems = [];
+
+      rules.forEach(function (rule) {
+        var el = document.getElementById(rule.id);
+        var message = rule.test(el);
+        setError(rule, message);
+        if (message) problems.push({ id: rule.id, label: rule.label, message: message });
+      });
+
+      if (problems.length) {
+        errorList.innerHTML = '';
+        problems.forEach(function (p) {
+          var li = document.createElement('li');
+          var a = document.createElement('a');
+          a.href = '#' + p.id;
+          a.textContent = p.label + ': ' + p.message;
+          li.appendChild(a);
+          errorList.appendChild(li);
+        });
+        summary.hidden = false;
+        summary.focus();
+        return;
+      }
+
+      summary.hidden = true;
+      form.reset();
+      status.textContent = 'Thank you. Your visit request has been noted, and the office will be in touch within two working days.';
+    });
+  })();
+</script>
+</body>
+</html>

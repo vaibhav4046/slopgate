@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tidepool Trust</title>
+<meta name="description" content="Tidepool Trust protects rocky shores and kelp forests through surveys, restoration and community monitoring.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400;700&family=Jost:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0e0c08;--surface:#191713;--ink:#f7f1e4;--muted:#c1bdb3;--heading:#e29b75;--link:#cfaa75;--accent:#cfaa75;--fill:#cfaa75;--fill-hover:#e3bd87;--on-fill:#171008;--accent2:#c89072;--line:#353129;--font-display:"Bodoni Moda",Georgia,serif;--font-body:"Jost",system-ui,sans-serif;--w-display:700;--step-n1:0.875rem;--step-0:clamp(1rem,0.9643rem + 0.1786vw,1.125rem);--step-1:clamp(1.05rem,0.8071rem + 1.2143vw,1.9rem);--step-2:clamp(1.267rem,0.9053rem + 1.8086vw,2.533rem);--step-3:clamp(1.688rem,1.2054rem + 2.4129vw,3.377rem);--step-4:clamp(2.251rem,1.6081rem + 3.2143vw,4.501rem);--step-5:clamp(3rem,2.1429rem + 4.2857vw,6rem);--lh-display:0.95;--track-display:-0.025em;--lh-body:1.5;--s-2:0.5rem;--s-3:0.75rem;--s-4:1rem;--s-5:1.5rem;--s-6:2rem;--s-7:3rem;--s-8:4rem;--section-pad:clamp(4rem,3rem + 4vw,7rem);--hero-min:70svh;--measure:66ch;--gap:var(--s-6);--r-card:0;--d-fast:180ms;--d-base:280ms;--d-slow:500ms;--e-out:cubic-bezier(.22,1,.36,1)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark}}
+@media (prefers-contrast:more){:root{--muted:var(--ink);--line:currentColor}}
+*{box-sizing:border-box}
+body{margin:0;background-color:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:var(--step-0);line-height:var(--lh-body);text-wrap:pretty;overflow-x:clip}
+h1,h2,h3{font-family:var(--font-display);font-weight:var(--w-display);line-height:var(--lh-display);letter-spacing:var(--track-display);color:var(--heading);margin:0 0 var(--s-5);text-wrap:balance}
+h1{font-size:var(--step-5)}
+h2{font-size:var(--step-3)}
+h3{font-size:var(--step-1)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+p,li{max-width:65ch}
+section{padding-block:var(--section-pad)}
+.wrap{padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
+.hero{min-block-size:var(--hero-min);padding-block:clamp(3rem,6vw,6rem) clamp(4rem,7vw,8rem)}
+.g{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--s-4)}
+.g>*{min-inline-size:0}
+.g>:first-child{grid-column:span 4;grid-row:span 2}
+.g>:nth-child(2){grid-column:span 2}
+.g>:nth-child(3){grid-column:span 2}
+.g>:nth-child(n+4){grid-column:span 3}
+.tile{background:var(--surface);padding:var(--s-5);margin:0}
+.lead{display:flex;flex-direction:column;gap:var(--s-5);padding:var(--s-7)}
+.lead h1{margin:0}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s-7);align-items:start}
+.g2>*{min-inline-size:0}
+small,figcaption{font-size:var(--step-n1);color:var(--muted)}
+figure{margin:0}
+figure img{display:block;inline-size:100%;block-size:auto;max-inline-size:100%}
+figcaption{margin-top:var(--s-3)}
+.hero .art{display:block;min-block-size:min(28rem,60svh);inline-size:100%;block-size:auto;max-inline-size:100%}
+a{color:var(--link);text-underline-offset:.2em}
+a:hover{color:var(--ink)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:0;z-index:5;background:var(--fill);color:var(--on-fill);padding:.75rem 1rem;min-height:44px;display:inline-flex;align-items:center}
+.skip:focus{left:1rem;top:1rem}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:.75em 0;border:0;border-radius:0;background-color:transparent;color:var(--accent);font:600 var(--step-0)/1 var(--font-body);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.3em;cursor:pointer;transition:transform var(--d-fast) var(--e-out),color var(--d-fast)}
+.btn:hover{color:var(--ink)}
+.btn:active{transform:translate3d(0,1px,0)}
+.btn.solid{background-color:var(--fill);color:var(--on-fill);padding:.75em 1.4em;text-decoration:none}
+.btn.solid:hover{background-color:var(--fill-hover);color:var(--on-fill)}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-4) var(--s-6)}
+header.bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--s-3);padding-block:var(--s-4);border-block-end:1px solid var(--line)}
+.brand{font-family:var(--font-display);font-weight:var(--w-display);font-size:var(--step-1);color:var(--ink);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+nav ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-2) var(--s-4)}
+nav a{display:inline-flex;align-items:center;min-height:44px;padding-inline:.5rem;color:var(--ink);text-decoration:none}
+nav a:hover{color:var(--accent);text-decoration:underline;text-underline-offset:.3em}
+.rules{list-style:none;margin:0;padding:0;border-block-start:1px solid var(--line)}
+.rules li{padding-block:var(--s-5);border-block-end:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:var(--s-5)}
+.rules h3{margin:0}
+.rules p{margin:0}
+.band{border-block:1px solid var(--line)}
+.closing{text-align:start}
+.closing p{margin-block-end:var(--s-5)}
+footer{padding-block:var(--s-7);border-block-start:1px solid var(--line)}
+footer nav ul{gap:var(--s-2) var(--s-5)}
+footer p{margin:0}
+a.btn,nav a{display:inline-flex;align-items:center}a.btn,button,nav a,[class*=btn]{min-height:44px}
+.rv{animation:none}
+@media (prefers-reduced-motion:no-preference){.rv{animation:rise var(--d-slow) var(--e-out) both;animation-delay:calc(var(--i,0)*70ms)}@keyframes rise{from{opacity:0;transform:translate3d(0,1rem,0)}}}
+@media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){main section>*{animation:reveal linear forwards;animation-timeline:view();animation-range:entry 0% entry 40%}@keyframes reveal{from{transform:translate3d(0,1.5rem,0)}}}}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}}
+@media (forced-colors:active){.btn.solid{border:1px solid}}
+@media (max-width:48rem){
+  .g{grid-template-columns:minmax(0,1fr)}
+  .g>*{grid-column:1/-1!important;grid-row:auto!important}
+  .lead{padding:var(--s-5)}
+  .g2{grid-template-columns:minmax(0,1fr);gap:var(--s-6)}
+  .rules li{grid-template-columns:minmax(0,1fr)}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap bar">
+  <a class="brand" href="#top">Tidepool Trust</a>
+  <nav aria-label="Main">
+    <ul>
+      <li><a href="#work">Our work</a></li>
+      <li><a href="#shore">The shore</a></li>
+      <li><a href="#kelp">Kelp forests</a></li>
+      <li><a href="#get-involved">Volunteer</a></li>
+      <li><a href="#donate">Donate</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="hero wrap" id="top" aria-labelledby="hero-title">
+    <div class="g">
+      <div class="tile lead rv" style="--i:0">
+        <h1 id="hero-title">Protecting the living edge of our coast</h1>
+        <p>Tidepool Trust works to protect rocky shores and kelp forests, the places where land meets sea and where much of the ocean's life begins.</p>
+        <div class="actions">
+          <a class="btn solid" href="#donate">Donate to protect the shore</a>
+          <a class="btn" href="#get-involved">Volunteer with us</a>
+        </div>
+        <svg class="art draw" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect width="1200" height="640" fill="#0e0c08"/><g fill="none" stroke="#cfaa75" stroke-width="1.2"><path d="M459 650L81 650" pathLength="1" style="--k:0"/><path d="M460 643L-76 590" pathLength="1" style="--k:1"/><path d="M461 636L90 563" pathLength="1" style="--k:2"/><path d="M462 630L-53 474" pathLength="1" style="--k:3"/><path d="M465 623L115 479" pathLength="1" style="--k:4"/><path d="M467 617L-7 363" pathLength="1" style="--k:5"/><path d="M471 611L157 401" pathLength="1" style="--k:6"/><path d="M475 606L59 264" pathLength="1" style="--k:7"/><path d="M480 601L212 333" pathLength="1" style="--k:8"/><path d="M485 596L144 180" pathLength="1" style="--k:9"/><path d="M490 592L280 278" pathLength="1" style="--k:10"/><path d="M496 588L243 114" pathLength="1" style="--k:11"/><path d="M502 585L358 236" pathLength="1" style="--k:12"/><path d="M509 583L353 68" pathLength="1" style="--k:13"/><path d="M516 581L442 211" pathLength="1" style="--k:14"/><path d="M522 580L470 45" pathLength="1" style="--k:15"/><path d="M529 580L529 202" pathLength="1" style="--k:16"/><path d="M536 580L589 45" pathLength="1" style="--k:17"/><path d="M543 581L617 211" pathLength="1" style="--k:18"/><path d="M550 583L706 68" pathLength="1" style="--k:19"/><path d="M556 585L701 236" pathLength="1" style="--k:20"/><path d="M562 588L816 114" pathLength="1" style="--k:21"/><path d="M568 592L778 278" pathLength="1" style="--k:22"/><path d="M574 596L915 180" pathLength="1" style="--k:23"/><path d="M579 601L846 333" pathLength="1" style="--k:24"/><path d="M583 606L999 264" pathLength="1" style="--k:25"/><path d="M587 611L902 401" pathLength="1" style="--k:26"/><path d="M591 617L1065 363" pathLength="1" style="--k:27"/><path d="M594 623L943 479" pathLength="1" style="--k:28"/><path d="M596 630L1111 474" pathLength="1" style="--k:29"/><path d="M598 636L969 563" pathLength="1" style="--k:30"/><path d="M599 643L1134 590" pathLength="1" style="--k:31"/><path d="M599 650L977 650" pathLength="1" style="--k:32"/><path d="M350 650A179 179 0 0 1 708 650" pathLength="1" style="--k:32"/><path d="M241 650A288 288 0 0 1 817 650" pathLength="1" style="--k:33"/><path d="M132 650A397 397 0 0 1 926 650" pathLength="1" style="--k:34"/><rect x="22" y="22" width="1156" height="596" pathLength="1" style="--k:36"/><rect x="34" y="34" width="1132" height="572" pathLength="1" style="--k:37"/></g><polygon points="329,650 329,610 389,610 389,570 459,570 459,530 599,530 599,570 669,570 669,610 729,610 729,650" fill="#191713" stroke="#cfaa75" stroke-width="1.2"/></svg>
+      </div>
+      <figure class="tile rv" style="--i:1">
+        <img src="https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIzLTAxL3ljYmF0bXM5NDAzLWltYWdlLmpwZw.jpg" width="4096" height="2741" loading="eager" fetchpriority="high" alt="Rocky shoreline exposed at low tide">
+        <figcaption>Photo: rawpixel, CC0, via Openverse</figcaption>
+      </figure>
+      <div class="tile rv" style="--i:2">
+        <h2>Why the shore matters</h2>
+        <p>Rock pools are small worlds. Anemones, crabs, limpets and seaweeds all live within a few metres of each other, and what happens on the shore reaches the sea beyond it.</p>
+      </div>
+      <figure class="tile rv" style="--i:3">
+        <img src="https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvZmw5NjY3OTkxMzcxLWltYWdlLWt0d3AyczRwLmpwZw.jpg" width="2400" height="1563" loading="lazy" alt="Kelp fronds rising through clear water">
+        <figcaption>Photo: rawpixel, CC0, via Openverse</figcaption>
+      </figure>
+      <div class="tile rv" style="--i:4">
+        <h2>How we work</h2>
+        <p>We survey habitats, restore the species that hold them together, and train local people to keep watch over the coast they depend on.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="work" class="wrap" aria-labelledby="work-title">
+    <h2 id="work-title">What we do</h2>
+    <ul class="rules">
+      <li>
+        <h3>Shore surveys</h3>
+        <p>Regular, repeatable counts of the animals and plants on rocky shores, so that change is noticed early.</p>
+      </li>
+      <li>
+        <h3>Kelp restoration</h3>
+        <p>Work with divers and researchers to help kelp recover in places where it has been lost.</p>
+      </li>
+      <li>
+        <h3>Community monitoring</h3>
+        <p>Training volunteers and coastal groups to record what they see, and to share the results openly.</p>
+      </li>
+    </ul>
+  </section>
+
+  <section id="shore" class="wrap g2" aria-labelledby="shore-title">
+    <div>
+      <h2 id="shore-title">The shore</h2>
+      <p>Rocky shores are shaped twice a day by the tide. Only the animals and plants able to cope with drying, battering and changing temperature can make a home there, which is why these places are so sensitive to pressure from people.</p>
+      <p>We focus on the places where that balance is most visible, and on the simple, steady observation that tells us whether it is holding.</p>
+    </div>
+    <div>
+      <p>Our shore work starts with a question: what is here now, and what was here before? Careful records answer it, and they make it possible to act before a loss becomes permanent.</p>
+    </div>
+  </section>
+
+  <section id="kelp" class="wrap g2" aria-labelledby="kelp-title">
+    <figure>
+      <img src="https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIyLTA1L2ZsMzQyNDU1NTQ0MDEtaW1hZ2Uta3R3amxtd3kuanBn.jpg" width="3917" height="2289" loading="lazy" alt="Bull kelp fronds growing in shallow water">
+      <figcaption>Photo: <a href="https://www.rawpixel.com/image/4021237/photo-image-plant-painting-nature" rel="noopener">rawpixel</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license noopener">CC0</a>, via Openverse</figcaption>
+    </figure>
+    <div>
+      <h2 id="kelp-title">Kelp forests</h2>
+      <p>Kelp forests are among the most productive habitats in the ocean. They shelter fish and invertebrates, and they steady the water that reaches the shore.</p>
+      <p>Where kelp disappears, the life that depends on it goes too. We support recovery work that is led by the science and by the communities who live beside these forests.</p>
+    </div>
+  </section>
+
+  <section id="get-involved" class="wrap" aria-labelledby="volunteer-title">
+    <h2 id="volunteer-title">Get involved</h2>
+    <ul class="rules">
+      <li>
+        <h3>Join a shore walk</h3>
+        <p>Learn to identify the species in a rock pool and take part in a guided survey near you.</p>
+      </li>
+      <li>
+        <h3>Train as a recorder</h3>
+        <p>Get the skills to record habitat change consistently, with support from our team.</p>
+      </li>
+      <li>
+        <h3>Share what you see</h3>
+        <p>Tell us about changes on your local coast. Your observations help us spot problems early.</p>
+      </li>
+    </ul>
+  </section>
+
+  <section id="donate" class="wrap band closing" aria-labelledby="close-title">
+    <h2 id="close-title">Help keep the shore alive</h2>
+    <p>Every donation pays for the surveys, restoration and training that keep these habitats healthy.</p>
+    <p><a class="btn solid" href="#donate">Make a donation</a></p>
+  </section>
+</main>
+
+<footer class="wrap">
+  <nav aria-label="Footer">
+    <ul>
+      <li><a href="#work">Our work</a></li>
+      <li><a href="#shore">The shore</a></li>
+      <li><a href="#kelp">Kelp forests</a></li>
+      <li><a href="#get-involved">Volunteer</a></li>
+      <li><a href="#donate">Donate</a></li>
+    </ul>
+  </nav>
+  <p>Image credits: <a href="https://www.rawpixel.com/image/9206727/devon-river-low-tide-june-16-1859" rel="noopener">low tide shoreline</a> and <a href="https://www.rawpixel.com/image/4022127/bull-kelp" rel="noopener">bull kelp</a> photos by rawpixel, <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license noopener">CC0</a>.</p>
+  <p>&copy; 2026 Tidepool Trust</p>
+</footer>
+</body>
+</html>

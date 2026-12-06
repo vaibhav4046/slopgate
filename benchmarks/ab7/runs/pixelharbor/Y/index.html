@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pixel Harbor: a cozy pixel-art fishing village</title>
+<meta name="description" content="Pixel Harbor is a cozy pixel-art fishing game. Cast at dawn, trade gossip on the pier, and rebuild a sleepy harbor one plank at a time.">
+<style>
+:root{
+  color-scheme: dark;
+  --bg:#0b1624;
+  --panel:#12233a;
+  --panel-2:#1a2f4d;
+  --text:#f5ecd7;
+  --muted:#c3cedb;
+  --amber:#ffc25c;
+  --teal:#5fd3c4;
+  --coral:#ff8f6b;
+  --ink:#14100a;
+  --edge:#05090f;
+  --line:#2e4a70;
+  --ghost:#5b7aa6;
+}
+*{box-sizing:border-box}
+@media (prefers-reduced-motion: no-preference){ html{scroll-behavior:smooth} }
+body{
+  margin:0;
+  background-color:var(--bg);
+  background-image:radial-gradient(rgba(245,236,215,.05) 1px, transparent 1px);
+  background-size:4px 4px;
+  color:var(--text);
+  font:400 16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));
+  padding-right:max(16px, env(safe-area-inset-right, 0px));
+}
+h1,h2,h3{font-family:ui-monospace,"Cascadia Mono",Consolas,"Courier New",monospace;line-height:1.1;margin:0;letter-spacing:.01em;text-shadow:3px 3px 0 var(--edge)}
+h1{font-size:clamp(44px,9vw,88px);font-weight:700}
+h2{font-size:clamp(28px,4vw,44px);font-weight:700;margin-bottom:16px}
+h3{font-size:20px;font-weight:700;margin-bottom:8px}
+p{margin:0 0 16px}
+a{color:var(--amber)}
+.wrap{max-width:1120px;margin:0 auto}
+.section{padding-block:88px}
+.eyebrow{font:700 13px/1.4 ui-monospace,Consolas,"Courier New",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);margin-bottom:12px}
+.fine{font-size:14px;color:var(--muted)}
+
+/* skip link */
+.skip{position:absolute;left:16px;top:-100px;z-index:10;background:var(--amber);color:var(--ink);padding:12px 18px;font-weight:700;text-decoration:none}
+.skip:focus{top:12px}
+
+/* focus */
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+
+/* header */
+.top{padding-block:20px}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px}
+.brand{font:700 18px/1 ui-monospace,Consolas,"Courier New",monospace;letter-spacing:.12em;color:var(--text);text-decoration:none;text-shadow:2px 2px 0 var(--edge)}
+.brand::before{content:"";display:inline-block;width:12px;height:12px;background:var(--teal);margin-right:10px;vertical-align:0;box-shadow:3px 3px 0 var(--edge)}
+.links{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 8px}
+.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;color:var(--text);text-decoration:none;font-weight:600}
+.links a:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 22px;border:0;border-radius:0;font:700 14px/1 ui-monospace,Consolas,"Courier New",monospace;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:transform .08s ease}
+.btn:active{transform:translateY(2px)}
+.btn-primary{background:var(--amber);color:var(--ink);box-shadow:0 5px 0 #9a6410}
+.btn-primary:hover{background:#ffd27e}
+.btn-ghost{background:transparent;color:var(--text);box-shadow:inset 0 0 0 3px var(--ghost)}
+.btn-ghost:hover{background:var(--panel-2)}
+.actions{display:flex;flex-wrap:wrap;gap:14px;margin:28px 0 16px}
+
+/* hero */
+.hero{padding-block:56px 80px}
+.hero-grid{display:grid;gap:44px;align-items:center;grid-template-columns:1fr}
+@media (min-width:880px){.hero-grid{grid-template-columns:1.02fr .98fr;gap:56px}}
+.lede{font-size:clamp(17px,2vw,20px);max-width:50ch;color:var(--text)}
+.scene{margin:0}
+.scene canvas{display:block;width:100%;max-width:100%;height:auto;aspect-ratio:16/9;image-rendering:pixelated;image-rendering:crisp-edges;background:#162447;box-shadow:0 0 0 4px var(--edge),0 0 0 8px var(--line),0 28px 60px rgba(0,0,0,.45)}
+.scene figcaption{margin-top:20px;font-size:14px;color:var(--muted)}
+
+/* feature cards */
+.cards{list-style:none;margin:0;padding:0;display:grid;gap:20px;grid-template-columns:1fr}
+@media (min-width:800px){.cards{grid-template-columns:repeat(3,1fr)}}
+.card{background:var(--panel);padding:28px;box-shadow:inset 0 0 0 2px var(--line);min-width:0}
+.num{display:inline-block;font:700 14px/1 ui-monospace,Consolas,"Courier New",monospace;color:var(--teal);padding:6px 8px;background:var(--edge);margin-bottom:20px}
+.card p{color:var(--muted)}
+
+/* fish */
+.fish-list{list-style:none;margin:0;padding:0;display:grid;gap:16px;grid-template-columns:1fr}
+@media (min-width:800px){.fish-list{grid-template-columns:1fr 1fr}}
+.fish-card{display:grid;grid-template-columns:88px minmax(0,1fr);gap:20px;align-items:start;background:var(--panel);padding:22px;min-width:0}
+.art{display:block;background:var(--edge);padding:10px}
+.art svg{display:block;width:100%;height:auto}
+.meta{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;font-size:14px;color:var(--muted);margin-bottom:10px}
+.tag{display:inline-block;padding:4px 8px;background:var(--panel-2);font:700 12px/1.2 ui-monospace,Consolas,"Courier New",monospace;letter-spacing:.06em;text-transform:uppercase}
+.t-common{color:var(--teal)}
+.t-uncommon{color:var(--text)}
+.t-rare{color:var(--coral)}
+.t-legendary{color:var(--amber)}
+.fish-card p:last-child{margin-bottom:0;color:var(--muted)}
+
+/* day cycle */
+.days{list-style:none;margin:0;padding:0;display:grid;gap:18px;grid-template-columns:1fr}
+@media (min-width:800px){.days{grid-template-columns:repeat(4,1fr)}}
+.days li{background:var(--panel);padding:24px;border-top:6px solid var(--c);min-width:0}
+.days p{color:var(--muted);margin:0}
+
+/* faq */
+.faq{max-width:820px}
+.faq details{background:var(--panel);padding:4px 22px;margin-bottom:12px}
+.faq summary{cursor:pointer;min-height:52px;display:flex;align-items:center;font-weight:700;font-size:17px;list-style-position:outside}
+.faq details[open] summary{margin-bottom:4px}
+.faq details p{color:var(--muted);padding-bottom:18px;margin:0}
+
+/* get */
+.pixel-frame{background:var(--panel);box-shadow:0 0 0 4px var(--edge),0 0 0 8px var(--line);padding:clamp(28px,5vw,56px);text-align:center;max-width:820px;margin:0 auto}
+.pixel-frame p{color:var(--muted);max-width:52ch;margin-inline:auto}
+.pixel-frame .actions{justify-content:center}
+.status{min-height:1.6em;color:var(--text);font-size:15px;margin-top:8px}
+
+/* footer */
+.foot{border-top:2px solid var(--line);padding-block:32px;color:var(--muted);font-size:14px}
+.foot p{margin:0}
+
+@media (max-width:420px){
+  .section{padding-block:64px}
+  .fish-card{grid-template-columns:72px minmax(0,1fr);gap:16px;padding:18px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top" id="top">
+  <div class="wrap bar">
+    <a class="brand" href="#top">PIXEL HARBOR</a>
+    <nav aria-label="Primary">
+      <ul class="links">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#fish">Fish</a></li>
+        <li><a href="#days">Days</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">A cozy pixel-art fishing game</p>
+      <h1 id="hero-title">Pixel Harbor</h1>
+      <p class="lede">Cast a line at dawn, trade gossip on the pier, and rebuild a sleepy harbor one plank at a time. Every catch tells a small story.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#get">Join the wishlist</a>
+        <a class="btn btn-ghost" href="#fish">Meet the fish</a>
+      </div>
+      <p class="fine">Concept page. Release details may change.</p>
+    </div>
+    <figure class="scene">
+      <canvas id="scene" width="192" height="108" role="img" aria-label="Pixel-art harbor at sunset. A small coral fishing boat floats beside a wooden dock. A bobber drifts on calm teal water while a fish leaps from the waves."></canvas>
+      <figcaption>Dusk at the pier, animated.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="features" class="section" aria-labelledby="features-title">
+  <div class="wrap">
+    <p class="eyebrow">What you do</p>
+    <h2 id="features-title">Three ways to spend a morning</h2>
+    <ul class="cards">
+      <li class="card">
+        <span class="num" aria-hidden="true">01</span>
+        <h3>Cast and reel</h3>
+        <p>Time your cast to the ripple, then keep the line steady as the fish runs. Easy to learn, with room to get good.</p>
+      </li>
+      <li class="card">
+        <span class="num" aria-hidden="true">02</span>
+        <h3>Build your harbor</h3>
+        <p>Lay planks, hang lanterns, and raise a dock that suits you. Every upgrade shows up in the view from your window.</p>
+      </li>
+      <li class="card">
+        <span class="num" aria-hidden="true">03</span>
+        <h3>Know the village</h3>
+        <p>Villagers remember who shared a catch and who fed the harbor cats. Friendships unlock recipes, boats, and quiet favors.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section id="fish" class="section" aria-labelledby="fish-title">
+  <div class="wrap">
+    <p class="eyebrow">The catch</p>
+    <h2 id="fish-title">Four fish, four moods</h2>
+    <ul class="fish-list">
+      <li class="fish-card">
+        <span class="art" data-body="#9fd8e0" data-belly="#5fa6b8"></span>
+        <div>
+          <h3>Moonlit Bream</h3>
+          <p class="meta"><span class="tag t-common">Common</span><span>Dusk, near the pier lights</span></p>
+          <p>Shoals gather under the lanterns. The friendliest place to learn the reel.</p>
+        </div>
+      </li>
+      <li class="fish-card">
+        <span class="art" data-body="#e0873a" data-belly="#b5622a"></span>
+        <div>
+          <h3>Copper Carp</h3>
+          <p class="meta"><span class="tag t-uncommon">Uncommon</span><span>Mornings, slow channels</span></p>
+          <p>Patient and heavy. Wait for the mist to lift before you set the hook.</p>
+        </div>
+      </li>
+      <li class="fish-card">
+        <span class="art" data-body="#8f7cf0" data-belly="#5d4fb0"></span>
+        <div>
+          <h3>Glimmer Eel</h3>
+          <p class="meta"><span class="tag t-rare">Rare</span><span>Rain only, deep water</span></p>
+          <p>It glows faintly in the rain. Bring a lantern and a steady hand.</p>
+        </div>
+      </li>
+      <li class="fish-card">
+        <span class="art" data-body="#ffc25c" data-belly="#c98a2b"></span>
+        <div>
+          <h3>Harbor Tuna</h3>
+          <p class="meta"><span class="tag t-legendary">Legendary</span><span>Storm nights only</span></p>
+          <p>The harbor's oldest story. Rumor says the whole village turns out to watch.</p>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section id="days" class="section" aria-labelledby="days-title">
+  <div class="wrap">
+    <p class="eyebrow">The day cycle</p>
+    <h2 id="days-title">A day in the harbor</h2>
+    <ol class="days">
+      <li style="--c:#ffb37f">
+        <h3>Dawn</h3>
+        <p>Mist on the water. Fish bite hardest before the sun clears the hills.</p>
+      </li>
+      <li style="--c:#ffd36b">
+        <h3>Midday</h3>
+        <p>The market bell rings. Sell your morning catch and swap gossip with the ferry crew.</p>
+      </li>
+      <li style="--c:#ff8f6b">
+        <h3>Dusk</h3>
+        <p>Lanterns come on along the pier. Night eels rise where the light touches the water.</p>
+      </li>
+      <li style="--c:#86a8ff">
+        <h3>Night</h3>
+        <p>The harbor goes quiet. Rare fish keep to the deep until the village sleeps.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section id="faq" class="section" aria-labelledby="faq-title">
+  <div class="wrap">
+    <p class="eyebrow">Questions</p>
+    <h2 id="faq-title">Before you cast off</h2>
+    <div class="faq">
+      <details>
+        <summary>Is there farming too?</summary>
+        <p>There is light gardening on the side, but fishing and village life lead the way.</p>
+      </details>
+      <details>
+        <summary>Will the game be accessible?</summary>
+        <p>That is a priority. The plan includes remappable controls, adjustable timing windows, and captions for all dialogue.</p>
+      </details>
+      <details>
+        <summary>Is it multiplayer?</summary>
+        <p>No. The harbor is a single-player place. Visiting friends' harbors may come later.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section id="get" class="section" aria-labelledby="get-title">
+  <div class="wrap">
+    <div class="pixel-frame">
+      <p class="eyebrow">Come aboard</p>
+      <h2 id="get-title">Join the wishlist</h2>
+      <p>Pixel Harbor is in development. Join the wishlist to hear about the release date and platforms first.</p>
+      <div class="actions">
+        <button type="button" class="btn btn-primary" id="wish" aria-pressed="false">Join the wishlist</button>
+        <a class="btn btn-ghost" href="#top">Back to top</a>
+      </div>
+      <p id="wish-status" class="status" role="status"></p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>&copy; 2026 Pixel Harbor. Concept page.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  /* ---------- Animated pixel scene (192 x 108 canvas, scaled up by CSS) ---------- */
+  var canvas = document.getElementById('scene');
+  var g = canvas.getContext('2d');
+  var W = 192, H = 108, HZ = 66, SUN_X = 146, SUN_Y = 62;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function px(x, y, w, h, c) { g.fillStyle = c; g.fillRect(Math.round(x), Math.round(y), w, h); }
+
+  function cloud(x, y, w, c) {
+    px(x + 3, y, w - 6, 2, c);
+    px(x, y + 2, w, 3, c);
+    px(x + 4, y - 2, 6, 2, c);
+    px(x + w - 10, y - 3, 5, 3, c);
+  }
+
+  var SKY = ['#162447', '#1f3463', '#2a4479', '#3d5590', '#5b5f9c', '#86679f', '#b9739a', '#e88f8a', '#ffb37f', '#ffd39a'];
+  var STARS = [[10, 6], [28, 14], [58, 5], [84, 17], [118, 9], [166, 6], [180, 22], [24, 26]];
+  var CLOUDS = [
+    { x: 20, y: 24, w: 30, s: 0.08, c: '#7d6ea6' },
+    { x: 120, y: 34, w: 24, s: 0.05, c: '#a77aa5' },
+    { x: 60, y: 40, w: 18, s: 0.11, c: '#8c7aa8' }
+  ];
+
+  function drawScene(t) {
+    g.clearRect(0, 0, W, H);
+
+    // sky bands
+    var bh = HZ / SKY.length;
+    for (var i = 0; i < SKY.length; i++) px(0, i * bh, W, Math.ceil(bh) + 1, SKY[i]);
+
+    // stars twinkle
+    for (var s = 0; s < STARS.length; s++) {
+      if (((t >> 2) + s * 3) % 7 < 5) px(STARS[s][0], STARS[s][1], 1, 1, '#fff6d6');
+    }
+
+    // sun with halo (the water cuts it off at the horizon)
+    var R = 10;
+    for (var dy = -R - 3; dy <= R + 3; dy++) {
+      for (var dx = -R - 3; dx <= R + 3; dx++) {
+        var d = dx * dx + dy * dy;
+        if (d <= R * R) px(SUN_X + dx, SUN_Y + dy, 1, 1, '#fff0c4');
+        else if (d <= (R + 3) * (R + 3)) px(SUN_X + dx, SUN_Y + dy, 1, 1, '#ffe2a8');
+      }
+    }
+
+    // drifting clouds
+    for (var c = 0; c < CLOUDS.length; c++) {
+      var cl = CLOUDS[c];
+      var cx = ((cl.x + t * cl.s) % (W + 60)) - 30;
+      cloud(cx, cl.y, cl.w, cl.c);
+    }
+
+    // far hills, cut at the horizon
+    for (var x = 0; x < W; x++) {
+      var h1 = 6 + Math.round(4 * Math.sin(x / 17) + 2 * Math.sin(x / 7 + 1));
+      px(x, HZ - h1, 1, h1, '#2a4a6e');
+      var h2 = 3 + Math.round(2 * Math.sin(x / 11 + 2));
+      px(x, HZ - h2, 1, h2, '#1d3b5a');
+    }
+
+    // water with moving wave dashes
+    px(0, HZ, W, H - HZ, '#1c6a7c');
+    for (var y = HZ + 2; y < H; y += 4) {
+      px(0, y, W, 1, '#25808f');
+      var off = Math.round(t * (0.6 + (y - HZ) / 30)) % 16;
+      for (var wx = -off; wx < W; wx += 16) px(wx, y + 1, 5, 1, '#7fd0c8');
+    }
+
+    // sun reflection
+    for (var ry = HZ + 1; ry < HZ + 24; ry += 2) {
+      var rw = Math.max(2, 14 - (ry - HZ) / 2);
+      if ((ry + t) % 4 < 3) px(SUN_X - rw / 2, ry, rw, 1, '#ffc25c');
+    }
+
+    // dock
+    px(0, 74, 58, 3, '#8a5a34');
+    for (var dxp = 0; dxp < 58; dxp += 6) px(dxp, 74, 1, 3, '#5e3a20');
+    px(3, 77, 2, 12, '#5e3a20');
+    px(44, 77, 2, 12, '#5e3a20');
+
+    // boat, bobbing
+    var bob = Math.round(Math.sin(t / 10));
+    var bx = 92, by = 72 + bob;
+    px(bx - 12, by, 30, 4, '#d9674a');
+    px(bx - 12, by, 30, 1, '#f5ecd7');
+    px(bx - 12, by + 3, 30, 1, '#b04a35');
+    px(bx + 18, by, 2, 4, '#d9674a');
+    px(bx - 6, by - 8, 14, 8, '#f5ecd7');
+    px(bx - 7, by - 9, 16, 2, '#ffc25c');
+    px(bx - 2, by - 5, 4, 3, '#1b2a52');
+
+    // fisher on deck
+    px(bx + 11, by - 10, 3, 1, '#3b2a1a');
+    px(bx + 11, by - 9, 3, 3, '#f2c9a0');
+    px(bx + 10, by - 6, 5, 6, '#3b7d6f');
+
+    // rod and line to bobber
+    for (var i2 = 0; i2 <= 20; i2++) px(bx + 15 + i2, by - 5 - i2, 1, 1, '#3a2a1a');
+    var tipX = bx + 35, tipY = by - 25;
+    var bobX = bx + 36 + Math.round(Math.sin(t / 14)), bobY = HZ + 12 + Math.round(Math.sin(t / 9));
+    var steps = Math.max(1, bobY - tipY);
+    for (var li = 0; li <= steps; li++) {
+      px(Math.round(tipX + (bobX - tipX) * li / steps), tipY + li, 1, 1, '#f5ecd7');
+    }
+    px(bobX - 1, bobY - 1, 3, 2, '#ff8f6b');
+    px(bobX - 1, bobY + 1, 3, 1, '#f5ecd7');
+
+    // leaping fish every few seconds
+    var P = 200, p = t % P;
+    if (p < 36) {
+      var u = p / 36;
+      var fx = Math.round(136 + u * 22);
+      var fy = Math.round(84 - Math.sin(u * Math.PI) * 20);
+      px(fx, fy, 5, 2, '#ffa86b');
+      px(fx - 2, fy - 1, 2, 1, '#ffa86b');
+      px(fx - 2, fy + 2, 2, 1, '#ffa86b');
+      px(fx + 3, fy, 1, 1, '#14100a');
+    }
+  }
+
+  var tick = 0;
+  drawScene(0);
+  if (!reduce) {
+    var last = 0;
+    var step = function (ts) {
+      if (ts - last >= 110) { last = ts; tick++; drawScene(tick); }
+      requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
+  /* ---------- Fish sprites (decorative, aria-hidden) ---------- */
+  function fishSVG(body, belly) {
+    var out = '';
+    for (var y = 0; y < 7; y++) {
+      for (var x = 0; x < 12; x++) {
+        var fill = null;
+        var dx = (x + 0.5 - 6) / 5, dy = (y + 0.5 - 3.5) / 2.6;
+        if (dx * dx + dy * dy <= 1) fill = (y === 5) ? belly : body;
+        if (x === 0 && (y === 1 || y === 2 || y === 4 || y === 5)) fill = body;
+        if (x === 1 && (y === 1 || y === 5)) fill = body;
+        if (x === 8 && y === 2) fill = '#14100a';
+        if (fill) out += '<rect x="' + x + '" y="' + y + '" width="1" height="1" fill="' + fill + '"/>';
+      }
+    }
+    return '<svg viewBox="0 0 12 7" shape-rendering="crispEdges" aria-hidden="true" focusable="false">' + out + '</svg>';
+  }
+  var arts = document.querySelectorAll('[data-body]');
+  for (var a = 0; a < arts.length; a++) {
+    arts[a].innerHTML = fishSVG(arts[a].getAttribute('data-body'), arts[a].getAttribute('data-belly'));
+  }
+
+  /* ---------- Wishlist toggle (remembered in this browser only) ---------- */
+  var wish = document.getElementById('wish');
+  var wishStatus = document.getElementById('wish-status');
+  var KEY = 'pixel-harbor-wishlist';
+  var on = false;
+  try { on = window.localStorage.getItem(KEY) === '1'; } catch (e) { on = false; }
+
+  function paintWish() {
+    wish.setAttribute('aria-pressed', on ? 'true' : 'false');
+    wishStatus.textContent = on
+      ? 'You are on the wishlist. This is saved in this browser only.'
+      : 'Not on the wishlist yet.';
+  }
+  wish.addEventListener('click', function () {
+    on = !on;
+    try { window.localStorage.setItem(KEY, on ? '1' : '0'); } catch (e) { /* storage unavailable */ }
+    paintWish();
+  });
+  paintWish();
+})();
+</script>
+</body>
+</html>

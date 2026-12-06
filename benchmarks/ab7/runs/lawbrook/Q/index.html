@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Brookfield &amp; Pryce is a family law firm advising on divorce, separation, child custody and estate planning.">
+<title>Brookfield &amp; Pryce</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Italiana&family=Albert+Sans:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0a1311;--surface:#151f1c;--ink:#e2f8f0;--muted:#b1c2bd;--heading:#e2f8f0;--link:#ebb496;--accent:#ebb496;--fill:#ebb496;--fill-hover:#fec7aa;--on-fill:#190f0a;--accent2:#cb8c81;--line:#303a37;--font-display:"Italiana",Georgia,serif;--font-body:"Albert Sans",sans-serif;--w-display:400;--step-n1:clamp(0.875rem,0.8679rem + 0.0357vw,0.9rem);--step-0:clamp(1rem,0.9643rem + 0.1786vw,1.125rem);--step-1:clamp(1.229rem,0.8779rem + 1.7557vw,2.458rem);--step-2:clamp(1.536rem,1.0971rem + 2.1943vw,3.072rem);--step-3:clamp(1.92rem,1.3714rem + 2.7429vw,3.84rem);--step-4:clamp(2.4rem,1.7143rem + 3.4286vw,4.8rem);--step-5:clamp(3rem,2.1429rem + 4.2857vw,6rem);--lh-display:1.05;--track-display:-0.01em;--lh-body:1.6;--s-2:0.5rem;--s-3:0.75rem;--s-4:1rem;--s-5:1.5rem;--s-6:2rem;--s-7:3rem;--s-8:4rem;--section-pad:clamp(4rem,3rem + 4vw,7rem);--hero-min:70svh;--measure:66ch;--gap:var(--s-6);--d-fast:200ms;--d-base:300ms;--d-slow:600ms;--e-out:cubic-bezier(.25,1,.5,1)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){color-scheme:dark}}
+:root[data-theme="dark"]{color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background-color:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:var(--step-0);line-height:var(--lh-body);text-wrap:pretty}h1,h2,h3{font-family:var(--font-display);font-weight:var(--w-display);line-height:var(--lh-display);letter-spacing:var(--track-display);color:var(--heading);margin:0 0 var(--s-5);text-wrap:balance}h1{font-size:var(--step-5)}h2{font-size:var(--step-3)}h3{font-size:var(--step-1)}body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+p,li{max-width:66ch}
+a{color:var(--link);text-underline-offset:.2em}a:hover{color:var(--ink)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+small,figcaption{font-size:var(--step-n1);color:var(--muted)}
+body{overflow-x:clip}
+img,svg{display:block;max-inline-size:100%;block-size:auto}
+.skip{position:absolute;left:-999px;top:0;z-index:20;background:var(--fill);color:var(--on-fill);padding:var(--s-3) var(--s-5);text-decoration:none}
+.skip:focus{left:var(--s-4);top:var(--s-4)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:.75em 1.4em;border:2px solid var(--ink);border-radius:0;background:var(--fill);color:var(--on-fill);font:600 var(--step-0)/1 var(--font-body);text-decoration:none;cursor:pointer;transition:transform var(--d-fast) var(--e-out),background-color var(--d-fast)}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn:active{transform:translate3d(0,1px,0)}
+.g{display:grid;grid-template-columns:[full-start] minmax(var(--s-5),1fr) [content-start] minmax(0,72rem) [content-end] minmax(var(--s-5),1fr) [full-end]}
+.g>*{grid-column:content;min-inline-size:0}
+.g>.bleed{grid-column:full}
+@media (max-width:48rem){.g{display:grid;grid-template-columns:minmax(0,1fr)}.g>*{grid-column:1/-1}}
+
+/* header */
+.site{border-block-end:1px solid var(--line)}
+.bar{max-inline-size:72rem;margin-inline:auto;padding-block:var(--s-3);padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px));display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s-3)}
+.brand{font-family:var(--font-display);font-size:var(--step-1);color:var(--heading);text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.brand:hover{color:var(--link)}
+.site-nav ul{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-2);list-style:none;margin:0;padding:0}
+.site-nav a{display:inline-flex;align-items:center;min-height:44px;padding-inline:.5rem;color:var(--ink);text-decoration:none}
+.site-nav a:hover{color:var(--link);text-decoration:underline}
+.menu-toggle{display:none;min-height:44px;min-width:44px;padding:0 var(--s-4);background:transparent;color:var(--ink);border:2px solid var(--ink);border-radius:0;font:600 var(--step-0)/1 var(--font-body);cursor:pointer}
+@media (max-width:48rem){
+  .js .menu-toggle{display:inline-flex;align-items:center}
+  .js .site-nav{display:none;inline-size:100%}
+  .js .site-nav.open{display:block}
+  .js .site-nav ul{flex-direction:column;align-items:stretch;padding-block-end:var(--s-3)}
+}
+
+/* sections */
+main>section{padding-block:var(--section-pad)}
+main>section:not(.bleed){padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
+.hero{min-block-size:var(--hero-min);padding-block:clamp(3rem,6vw,6rem) clamp(4rem,7vw,8rem)}
+.hero-grid{display:grid;gap:var(--s-7);align-items:center}
+@media (min-width:64rem){.hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.hero .art{min-block-size:min(28rem,60svh);inline-size:100%;block-size:100%}
+.hero-art{min-inline-size:0}
+.hero .lede{font-size:var(--step-0);color:var(--muted)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+h1{max-inline-size:18ch}
+.btn-row{margin-block-start:var(--s-5)}
+.link-plain{font-weight:600}
+
+.areas{list-style:none;margin:0;padding:0;display:grid;gap:0;border-block-start:1px solid var(--line)}
+.areas li{padding-block:var(--s-6);border-block-end:1px solid var(--line)}
+.areas h3{margin-block-end:var(--s-3)}
+.areas p{margin:0;color:var(--muted)}
+@media (min-width:48rem){.areas{grid-template-columns:1fr 1fr;column-gap:var(--s-7)}}
+
+.band{background:var(--surface);border-block:1px solid var(--line)}
+.band .inner{max-inline-size:72rem;margin-inline:auto;padding-block:var(--section-pad);padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
+.checks{list-style:none;margin:var(--s-5) 0 0;padding:0;display:grid;gap:var(--s-4)}
+.checks li{padding-inline-start:var(--s-5);position:relative}
+.checks li::before{content:"";position:absolute;left:0;top:.6em;inline-size:.6rem;block-size:.6rem;background:var(--accent2)}
+@media (min-width:48rem){.checks{grid-template-columns:1fr 1fr;column-gap:var(--s-7)}}
+
+.steps{list-style:none;margin:var(--s-5) 0 0;padding:0;display:grid;gap:var(--s-5);border-inline-start:1px solid var(--line);padding-inline-start:var(--s-6)}
+.steps li strong{display:block;color:var(--heading);font-family:var(--font-display);font-weight:400;font-size:var(--step-1);line-height:1.2;margin-block-end:var(--s-2)}
+
+/* form */
+.form{margin-block-start:var(--s-6);display:grid;gap:var(--s-5);max-inline-size:40rem}
+.field{display:grid;gap:var(--s-2)}
+.field label{font-weight:600}
+.hint{color:var(--muted);font-size:var(--step-n1);margin:0}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--muted);border-radius:0;padding:.7em .8em;min-block-size:44px;inline-size:100%;max-inline-size:100%}
+textarea{min-block-size:9rem;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+fieldset{border:0;margin:0;padding:0}
+#form-status{min-block-size:1.6em;color:var(--ink);margin:0}
+
+.site-footer{border-block-start:1px solid var(--line);padding-block:var(--s-7)}
+.site-footer .inner{max-inline-size:72rem;margin-inline:auto;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px));display:grid;gap:var(--s-3)}
+.site-footer p{margin:0;color:var(--muted)}
+
+/* motion: reduced-motion safe */
+@media (prefers-reduced-motion:no-preference){.rv{animation:fade var(--d-slow) var(--e-out) both;animation-delay:calc(var(--i,0)*90ms)}@keyframes fade{from{opacity:0}}}
+@media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){main section>*{animation:reveal linear forwards;animation-timeline:view();animation-range:entry 0% entry 40%}@keyframes reveal{from{transform:translate3d(0,1.5rem,0)}}}}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}}
+@media (prefers-contrast:more){:root{--muted:var(--ink);--line:currentColor}}
+@media (forced-colors:active){.btn{border:1px solid}}
+a.btn,nav a{display:inline-flex;align-items:center}a.btn,button,nav a,[class*=btn]{min-height:44px}
+body,p,li{line-height:1.6}h1,h2,h3{line-height:1.05}
+body{font-family:"Albert Sans",sans-serif}h1,h2,h3{font-family:"Italiana",Georgia,serif}
+h1{font-size:clamp(2.75rem,1rem + 6vw,6rem);line-height:1.05;} body{font-size:1rem;}
+</style>
+</head>
+<body>
+<script>document.body.classList.add('js')</script>
+
+<a class="skip" href="#main">Skip to main content</a>
+
+<header class="site">
+  <div class="bar">
+    <a class="brand" href="#top">Brookfield &amp; Pryce</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="#practice">Practice areas</a></li>
+        <li><a href="#approach">How we work</a></li>
+        <li><a href="#first-consultation">First consultation</a></li>
+        <li><a href="#consultation">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="g" tabindex="-1">
+
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="hero-grid">
+      <div class="hero-text">
+        <h1 id="hero-title" class="rv" style="--i:0">Careful counsel for families through change.</h1>
+        <p class="lede rv" style="--i:1">Brookfield &amp; Pryce advises on divorce, separation, child custody and estate planning. We explain each step in plain language and keep your matter in view from the first call to the last.</p>
+        <div class="btn-row rv" style="--i:2">
+          <a class="btn" href="#consultation">Request a consultation</a>
+        </div>
+      </div>
+      <div class="hero-art">
+        <svg class="art" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect width="1200" height="640" fill="#0a1311"/><g fill="none" stroke="#ebb496" stroke-width="1.2"><path d="M628 650L250 650" pathLength="1"/><path d="M628 641L95 571" pathLength="1"/><path d="M630 632L265 534" pathLength="1"/><path d="M633 623L136 417" pathLength="1"/><path d="M637 615L310 426" pathLength="1"/><path d="M642 607L215 280" pathLength="1"/><path d="M648 601L381 333" pathLength="1"/><path d="M655 594L328 168" pathLength="1"/><path d="M663 589L474 262" pathLength="1"/><path d="M671 585L465 88" pathLength="1"/><path d="M680 582L582 217" pathLength="1"/><path d="M689 581L618 47" pathLength="1"/><path d="M698 580L698 202" pathLength="1"/><path d="M707 581L777 47" pathLength="1"/><path d="M716 582L814 217" pathLength="1"/><path d="M724 585L930 88" pathLength="1"/><path d="M733 589L922 262" pathLength="1"/><path d="M740 594L1068 168" pathLength="1"/><path d="M747 601L1014 333" pathLength="1"/><path d="M753 607L1180 280" pathLength="1"/><path d="M758 615L1086 426" pathLength="1"/><path d="M762 623L1259 417" pathLength="1"/><path d="M765 632L1130 534" pathLength="1"/><path d="M767 641L1300 571" pathLength="1"/><path d="M768 650L1146 650" pathLength="1"/><path d="M518 650A179 179 0 0 1 877 650" pathLength="1"/><path d="M410 650A288 288 0 0 1 986 650" pathLength="1"/><path d="M301 650A397 397 0 0 1 1094 650" pathLength="1"/><rect x="22" y="22" width="1156" height="596" pathLength="1"/><rect x="34" y="34" width="1132" height="572" pathLength="1"/></g><polygon points="498,650 498,610 558,610 558,570 628,570 628,530 768,530 768,570 838,570 838,610 898,610 898,650" fill="#151f1c" stroke="#ebb496" stroke-width="1.2"/></svg>
+      </div>
+    </div>
+  </section>
+
+  <section id="practice" aria-labelledby="practice-title">
+    <h2 id="practice-title">Practice areas</h2>
+    <p>We handle the family matters below, and we will tell you early if another route would serve you better.</p>
+    <ul class="areas">
+      <li>
+        <h3>Divorce</h3>
+        <p>Guidance through the legal process, from the first filing to the final order, with attention to what matters most to you and your children.</p>
+      </li>
+      <li>
+        <h3>Separation agreements</h3>
+        <p>Written terms that settle property, finances and responsibilities, drafted so that both parties understand what they have agreed.</p>
+      </li>
+      <li>
+        <h3>Child custody and parenting plans</h3>
+        <p>Arrangements built around a child's routine, schooling and relationships, and presented clearly when a court needs to see them.</p>
+      </li>
+      <li>
+        <h3>Estate planning</h3>
+        <p>Wills, trusts and powers of attorney, prepared so that your wishes are recorded clearly and your family is not left guessing.</p>
+      </li>
+    </ul>
+  </section>
+
+  <section class="bleed band" id="approach" aria-labelledby="approach-title">
+    <div class="inner">
+      <h2 id="approach-title">How we work</h2>
+      <p>Family matters are personal, and they are rarely only legal. We aim for a steady pace, honest assessments of your options and costs, and one point of contact who knows your file.</p>
+      <ul class="checks">
+        <li>Plain-language explanations at every stage</li>
+        <li>Honest assessments of likely outcomes and costs before you commit</li>
+        <li>Respect for the privacy of your family and your children</li>
+        <li>Negotiated and mediated routes considered first where they suit the matter</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="first-consultation" aria-labelledby="consult-what-title">
+    <h2 id="consult-what-title">What a first consultation covers</h2>
+    <p>The first meeting is for you to be heard and for us to understand where things stand. Nothing is decided in that meeting.</p>
+    <ul class="steps">
+      <li><strong>Your situation</strong>The people involved, the timing, and what has already happened.</li>
+      <li><strong>Your options</strong>The legal routes that apply to your matter, with their advantages and limits.</li>
+      <li><strong>The likely steps</strong>What to expect, in what order, and roughly how long each stage takes.</li>
+      <li><strong>Fees in writing</strong>How fees are charged, explained before any engagement begins.</li>
+    </ul>
+  </section>
+
+  <section id="consultation" aria-labelledby="consult-title">
+    <h2 id="consult-title">Request a consultation</h2>
+    <p>Tell us a little about your matter and we will reply to arrange a time to talk. Please keep the detail of your situation for the consultation itself.</p>
+    <form class="form" id="consult-form" novalidate>
+      <fieldset>
+        <legend class="sr-only">Your details</legend>
+        <div class="field">
+          <label for="f-name">Full name</label>
+          <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="err-name">
+          <p class="hint" id="err-name" hidden>Please enter your full name.</p>
+        </div>
+        <div class="field">
+          <label for="f-email">Email address</label>
+          <input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="err-email">
+          <p class="hint" id="err-email" hidden>Please enter an email address we can reply to.</p>
+        </div>
+        <div class="field">
+          <label for="f-phone">Phone number (optional)</label>
+          <input id="f-phone" name="phone" type="tel" autocomplete="tel">
+        </div>
+        <div class="field">
+          <label for="f-matter">What is your matter?</label>
+          <select id="f-matter" name="matter" required aria-describedby="err-matter">
+            <option value="">Choose one</option>
+            <option>Divorce</option>
+            <option>Separation agreement</option>
+            <option>Child custody or parenting plan</option>
+            <option>Estate planning</option>
+            <option>Something else</option>
+          </select>
+          <p class="hint" id="err-matter" hidden>Please choose the matter that is closest to yours.</p>
+        </div>
+        <div class="field">
+          <label for="f-message">Briefly, what would you like to discuss? (optional)</label>
+          <textarea id="f-message" name="message" rows="5"></textarea>
+        </div>
+      </fieldset>
+      <div>
+        <button class="btn" type="submit">Send request</button>
+      </div>
+      <p id="form-status" role="status"></p>
+    </form>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <p>Brookfield &amp; Pryce, family law.</p>
+    <p>General information on this website is not legal advice. Contact a lawyer about your own situation.</p>
+    <p>&copy; 2026 Brookfield &amp; Pryce</p>
+  </div>
+</footer>
+</body>
+</html>
+
+<script>
+(function () {
+  var btn = document.querySelector('.menu-toggle');
+  var nav = document.getElementById('site-nav');
+  btn.addEventListener('click', function () {
+    var open = nav.classList.toggle('open');
+    btn.setAttribute('aria-expanded', String(open));
+  });
+
+  var form = document.getElementById('consult-form');
+  var status = document.getElementById('form-status');
+  var checks = [
+    ['f-name', 'err-name'],
+    ['f-email', 'err-email'],
+    ['f-matter', 'err-matter']
+  ];
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var first = null;
+    checks.forEach(function (pair) {
+      var input = document.getElementById(pair[0]);
+      var err = document.getElementById(pair[1]);
+      var ok = input.checkValidity();
+      input.setAttribute('aria-invalid', String(!ok));
+      err.hidden = ok;
+      if (!ok && !first) first = input;
+    });
+    if (first) {
+      status.textContent = 'Please correct the highlighted fields.';
+      first.focus();
+      return;
+    }
+    status.textContent = 'This form is not connected yet, so your request has not been sent.';
+  });
+})();
+</script>

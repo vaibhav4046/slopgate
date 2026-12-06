@@ -1,0 +1,1008 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Opal &amp; Ivory is a vintage jewellery boutique specialising in Art Deco, Retro and opal pieces, each with documented provenance and a written condition report.">
+<title>Opal &amp; Ivory · Vintage Jewellery</title>
+<style>
+  /* ---------- Tokens ---------- */
+  :root {
+    --onyx: #0E0E11;
+    --onyx-2: #17171C;
+    --onyx-3: #101015;
+    --ivory: #F5EFE0;
+    --ivory-2: #ECE4CE;
+    --gold: #C9A96B;
+    --gold-hi: #F0D9A0;
+    --gold-deep: #7A5C22;
+    --opal: #7FD1C4;
+    --opal-deep: #1F6B63;
+    --error-dark: #FF9B8A;
+    --error-light: #9B1C0E;
+
+    /* default (dark) theme tokens */
+    --bg: var(--onyx);
+    --bg-alt: var(--onyx-2);
+    --fg: var(--ivory);
+    --muted: #BDB6A6;
+    --accent: var(--gold);
+    --focus: var(--gold-hi);
+    --field-bg: #111116;
+    --field-border: #A39B8A;
+    --error: var(--error-dark);
+    --line: rgba(201, 169, 107, 0.35);
+
+    --display: Didot, "Bodoni MT", "Playfair Display", "Times New Roman", Georgia, serif;
+    --sans: "Century Gothic", Futura, "Avenir Next", "Segoe UI", Arial, sans-serif;
+
+    color-scheme: dark;
+  }
+
+  /* light (ivory) bands redefine the same tokens */
+  .light {
+    --bg: var(--ivory);
+    --bg-alt: var(--ivory-2);
+    --fg: #1A1915;
+    --muted: #5B5548;
+    --accent: var(--gold-deep);
+    --focus: var(--opal-deep);
+    --field-bg: #FFFBF2;
+    --field-border: #6B6253;
+    --error: var(--error-light);
+    --line: rgba(122, 92, 34, 0.45);
+    color-scheme: light;
+  }
+
+  /* ---------- Base ---------- */
+  *, *::before, *::after { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+  body {
+    margin: 0;
+    background: var(--onyx);
+    color: var(--ivory);
+    font-family: var(--sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0 0 auto;
+    height: env(safe-area-inset-top, 0px);
+    background: var(--onyx);
+    z-index: 10;
+  }
+  img, svg { max-width: 100%; display: block; }
+  a { color: inherit; }
+  p { margin: 0 0 1em; }
+  h1, h2, h3 { margin: 0; font-weight: 400; }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+  .sr-only {
+    position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+
+  .skip-link {
+    position: absolute; left: 16px; top: -100px; z-index: 100;
+    background: var(--gold-hi); color: #0E0E11; padding: 12px 18px;
+    font-weight: 700; text-decoration: none; min-height: 44px;
+  }
+  .skip-link:focus { top: 12px; }
+
+  .wrap {
+    width: 100%;
+    max-width: 1180px;
+    margin-inline: auto;
+    padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px));
+  }
+  .band { background: var(--bg); color: var(--fg); padding-block: clamp(56px, 9vw, 116px); }
+  .band--alt { background: var(--bg-alt); }
+
+  /* deco ornament divider */
+  .rule {
+    display: flex; align-items: center; justify-content: center; gap: 14px;
+    margin: 0 0 22px; color: var(--accent);
+  }
+  .rule::before, .rule::after { content: ""; height: 1px; width: min(18vw, 130px); background: currentColor; }
+  .rule span { width: 10px; height: 10px; background: currentColor; transform: rotate(45deg); }
+
+  .eyebrow {
+    font-size: 0.8rem; letter-spacing: 0.32em; text-transform: uppercase;
+    color: var(--accent); font-weight: 700; margin-bottom: 18px;
+  }
+  .h2 {
+    font-family: var(--display); font-size: clamp(1.9rem, 4.2vw, 3rem);
+    letter-spacing: 0.08em; text-transform: uppercase; line-height: 1.15;
+    text-align: center; margin-bottom: 14px;
+  }
+  .lead { color: var(--muted); max-width: 60ch; }
+  .center { text-align: center; }
+  .center .lead { margin-inline: auto; }
+
+  /* ---------- Buttons & links ---------- */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    min-height: 48px; padding: 12px 26px; font: inherit; font-weight: 700;
+    letter-spacing: 0.12em; text-transform: uppercase; font-size: 0.82rem;
+    text-decoration: none; cursor: pointer; border: 1px solid transparent;
+    transition: background-color .2s ease, color .2s ease;
+  }
+  .btn-primary { background: var(--gold); color: #0E0E11; border-color: var(--gold); }
+  .btn-primary:hover { background: var(--gold-hi); border-color: var(--gold-hi); }
+  .btn-ghost { background: transparent; color: var(--fg); border-color: var(--accent); }
+  .btn-ghost:hover { background: var(--accent); color: var(--bg); }
+  .light .btn-primary { background: var(--onyx); color: var(--ivory); border-color: var(--onyx); }
+  .light .btn-primary:hover { background: #2A2A30; border-color: #2A2A30; }
+  .light .btn-ghost:hover { color: var(--ivory); }
+  .text-link { color: var(--accent); text-underline-offset: 4px; font-weight: 600; }
+
+  /* ---------- Header ---------- */
+  .site-header {
+    position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5;
+    background: rgba(14, 14, 17, 0.96);
+    border-bottom: 1px solid var(--line);
+    backdrop-filter: blur(6px);
+  }
+  .header-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    min-height: 72px; gap: 16px; position: relative;
+  }
+  .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; min-height: 44px; }
+  .brand-mark { width: 38px; height: 38px; color: var(--gold); flex: none; }
+  .brand-text { display: flex; flex-direction: column; line-height: 1.1; }
+  .brand-name { font-family: var(--display); font-size: 1.35rem; letter-spacing: 0.06em; color: var(--ivory); }
+  .brand-sub { font-size: 0.66rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); }
+
+  .menu-toggle {
+    display: inline-flex; align-items: center; gap: 10px; min-height: 44px; min-width: 44px;
+    padding: 8px 14px; background: transparent; color: var(--ivory);
+    border: 1px solid var(--gold); font: inherit; letter-spacing: 0.14em;
+    text-transform: uppercase; font-size: 0.8rem; font-weight: 700; cursor: pointer;
+  }
+  .menu-toggle svg { width: 18px; height: 18px; }
+  .menu-toggle .bar { transition: transform .2s ease, opacity .2s ease; transform-origin: center; }
+  .menu-toggle[aria-expanded="true"] .bar-mid { opacity: 0; }
+  .menu-toggle[aria-expanded="true"] .bar-top { transform: translateY(6px) rotate(45deg); }
+  .menu-toggle[aria-expanded="true"] .bar-bot { transform: translateY(-6px) rotate(-45deg); }
+
+  #primary-nav {
+    position: absolute; top: 100%; left: 0; right: 0;
+    background: var(--onyx); border-bottom: 1px solid var(--gold);
+    box-shadow: 0 16px 30px rgba(0, 0, 0, 0.45);
+  }
+  .nav-list { list-style: none; margin: 0; padding: 8px max(16px, env(safe-area-inset-left, 0px)); }
+  .nav-list a {
+    display: flex; align-items: center; min-height: 48px; padding: 8px 4px;
+    text-decoration: none; letter-spacing: 0.14em; text-transform: uppercase;
+    font-size: 0.82rem; border-bottom: 1px solid rgba(201, 169, 107, 0.15);
+  }
+  .nav-list a:hover { color: var(--gold-hi); }
+
+  @media (min-width: 760px) {
+    .menu-toggle { display: none; }
+    #primary-nav { position: static; background: none; border: 0; box-shadow: none; }
+    .nav-list { display: flex; gap: 28px; padding: 0; }
+    .nav-list a { border: 0; min-height: 44px; padding: 8px 0; position: relative; }
+    .nav-list a::after {
+      content: ""; position: absolute; left: 0; right: 0; bottom: 2px; height: 1px;
+      background: var(--gold); transform: scaleX(0); transition: transform .25s ease;
+    }
+    .nav-list a:hover::after, .nav-list a:focus-visible::after { transform: scaleX(1); }
+  }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    position: relative; overflow: hidden; background-color: var(--onyx);
+    background-image:
+      radial-gradient(ellipse at 72% 100%, rgba(201, 169, 107, 0.22) 0%, transparent 55%),
+      repeating-conic-gradient(from 270deg at 72% 100%, rgba(201, 169, 107, 0.07) 0deg 4deg, transparent 4deg 9deg);
+    padding-block: clamp(48px, 8vw, 104px);
+  }
+  .hero-grid { display: grid; gap: 48px; align-items: center; }
+  .hero h1 {
+    font-family: var(--display); font-size: clamp(2.4rem, 6.2vw, 4.8rem);
+    line-height: 1.04; letter-spacing: 0.02em; margin-bottom: 22px;
+  }
+  .hero h1 em { color: var(--gold-hi); font-style: italic; }
+  .hero .lead { font-size: 1.12rem; color: #D9D2C1; margin-bottom: 32px; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 14px; }
+  .hero-art {
+    position: relative; justify-self: center; width: min(100%, 420px);
+    padding: 22px; border: 1px solid var(--gold); background: var(--onyx-3);
+    box-shadow: 0 0 0 6px var(--onyx), 0 0 0 7px var(--gold);
+    margin: 10px;
+  }
+  .hero-art svg { width: 100%; height: auto; }
+  .hero-caption {
+    margin-top: 18px; text-align: center; font-size: 0.74rem;
+    letter-spacing: 0.26em; text-transform: uppercase; color: var(--gold);
+  }
+  @media (min-width: 900px) {
+    .hero-grid { grid-template-columns: 1.1fr 0.9fr; }
+  }
+
+  /* ---------- Collections ---------- */
+  .filters {
+    display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;
+    margin: 0 0 14px; padding: 0; border: 0;
+  }
+  .chip {
+    min-height: 44px; padding: 10px 18px; font: inherit; font-size: 0.8rem;
+    letter-spacing: 0.12em; text-transform: uppercase; font-weight: 700;
+    background: transparent; color: var(--fg); border: 1px solid var(--gold); cursor: pointer;
+  }
+  .chip:hover { background: rgba(201, 169, 107, 0.12); }
+  .chip[aria-pressed="true"] { background: var(--gold); color: #0E0E11; }
+  .count { text-align: center; color: var(--muted); font-size: 0.92rem; margin: 10px 0 36px; }
+
+  .grid {
+    display: grid; gap: 26px; grid-template-columns: 1fr; list-style: none; margin: 0; padding: 0;
+  }
+  @media (min-width: 600px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 980px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+  .piece {
+    min-width: 0; display: flex; flex-direction: column;
+    background: var(--onyx-2); border: 1px solid var(--line);
+    position: relative;
+  }
+  .piece::before {
+    content: ""; position: absolute; inset: 6px; border: 1px solid rgba(201, 169, 107, 0.16);
+    pointer-events: none;
+  }
+  .piece-art {
+    aspect-ratio: 4 / 3; display: grid; place-items: center;
+    background: radial-gradient(circle at 50% 35%, #26221A 0%, var(--onyx-3) 70%);
+    border-bottom: 1px solid var(--line);
+  }
+  .piece-art svg { width: 62%; height: auto; }
+  .piece-body { padding: 22px 22px 24px; display: flex; flex-direction: column; flex: 1; }
+  .era {
+    font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 8px; font-weight: 700;
+  }
+  .piece h3 { font-family: var(--display); font-size: 1.5rem; line-height: 1.2; margin-bottom: 10px; color: var(--ivory); }
+  .piece p.desc { color: #CFC8B7; font-size: 0.97rem; }
+  .piece-foot {
+    margin-top: auto; padding-top: 16px; display: flex; align-items: center;
+    justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  }
+  .price { font-family: var(--display); font-size: 1.4rem; color: var(--ivory); margin: 0; }
+
+  /* ---------- Story ---------- */
+  .story-grid { display: grid; gap: 48px; align-items: center; }
+  .story-text p { color: #3B372E; }
+  .story-text h2 { font-family: var(--display); font-size: clamp(1.9rem, 4vw, 2.8rem); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 20px; line-height: 1.15; }
+  .story-text .lead { color: var(--muted); }
+  .stats {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px;
+    margin: 28px 0 0; padding: 0;
+  }
+  .stats > div { border-top: 1px solid var(--accent); padding-top: 14px; min-width: 0; }
+  .stats dt { font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
+  .stats dd { margin: 4px 0 0; font-family: var(--display); font-size: clamp(1.4rem, 3vw, 2rem); color: var(--fg); }
+  .story-panel {
+    position: relative; padding: 40px 28px; background: #FFFBF2; border: 1px solid var(--accent);
+    box-shadow: 0 0 0 6px var(--ivory), 0 0 0 7px var(--accent); text-align: center;
+  }
+  .story-panel blockquote { margin: 0; font-family: var(--display); font-size: clamp(1.4rem, 3vw, 1.9rem); line-height: 1.35; color: #1A1915; }
+  .story-panel cite { display: block; margin-top: 18px; font-style: normal; font-size: 0.74rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+  @media (min-width: 900px) { .story-grid { grid-template-columns: 1fr 0.85fr; } }
+
+  /* ---------- Craft ---------- */
+  .tenets { display: grid; gap: 22px; grid-template-columns: 1fr; margin-top: 44px; list-style: none; padding: 0; }
+  @media (min-width: 760px) { .tenets { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .tenet {
+    min-width: 0; padding: 34px 26px; text-align: center; background: var(--onyx-3);
+    border: 1px solid var(--line); position: relative;
+  }
+  .tenet-num {
+    display: inline-grid; place-items: center; width: 52px; height: 52px; margin-bottom: 18px;
+    border: 1px solid var(--gold); transform: rotate(45deg);
+    font-family: var(--display); font-size: 1.2rem; color: var(--gold);
+  }
+  .tenet-num span { transform: rotate(-45deg); }
+  .tenet h3 { font-family: var(--display); font-size: 1.55rem; margin-bottom: 10px; letter-spacing: 0.04em; }
+  .tenet p { color: #CFC8B7; margin: 0; }
+
+  /* ---------- Forms ---------- */
+  .appt-grid { display: grid; gap: 48px; }
+  @media (min-width: 900px) { .appt-grid { grid-template-columns: 0.8fr 1.2fr; align-items: start; } }
+  .appt-intro h2 { font-family: var(--display); font-size: clamp(1.9rem, 4vw, 2.8rem); letter-spacing: 0.06em; text-transform: uppercase; line-height: 1.15; margin-bottom: 18px; }
+  .appt-intro .lead { color: var(--muted); }
+  .form {
+    display: grid; gap: 22px; padding: clamp(22px, 4vw, 40px);
+    background: #FFFBF2; border: 1px solid var(--accent);
+    box-shadow: 0 0 0 6px var(--ivory), 0 0 0 7px var(--accent);
+    margin: 6px;
+  }
+  .form-row { display: grid; gap: 22px; grid-template-columns: 1fr; }
+  @media (min-width: 620px) { .form-row { grid-template-columns: 1fr 1fr; } }
+  .field { display: grid; gap: 8px; min-width: 0; }
+  .field label, .field legend, .legend {
+    font-weight: 700; font-size: 0.92rem; color: var(--fg); padding: 0;
+  }
+  .hint { font-size: 0.88rem; color: var(--muted); margin: 0; }
+  .req-tag {
+    display: inline-block; margin-left: 8px; padding: 1px 8px; font-size: 0.7rem;
+    letter-spacing: 0.1em; text-transform: uppercase; color: var(--fg); border: 1px solid var(--field-border);
+    font-weight: 700; vertical-align: 2px;
+  }
+  .field input, .field select, .field textarea {
+    width: 100%; min-height: 48px; padding: 12px 14px; font: inherit; color: var(--fg);
+    background: var(--field-bg); border: 1px solid var(--field-border); border-radius: 0;
+  }
+  .field textarea { min-height: 120px; resize: vertical; }
+  .field input[aria-invalid="true"], .field select[aria-invalid="true"], .field textarea[aria-invalid="true"] {
+    border: 2px solid var(--error);
+  }
+  .error { min-height: 1.3em; color: var(--error); font-size: 0.9rem; font-weight: 700; margin: 0; }
+  fieldset.field { border: 0; padding: 0; margin: 0; }
+  .radios { display: flex; flex-wrap: wrap; gap: 12px; }
+  .radio {
+    display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 10px 16px;
+    border: 1px solid var(--field-border); background: var(--field-bg); cursor: pointer; color: var(--fg);
+  }
+  .radio input { width: 20px; height: 20px; margin: 0; accent-color: var(--opal-deep); }
+  .status { min-height: 1.6em; font-weight: 700; margin: 0; }
+  .status.ok { color: var(--opal-deep); }
+  .status.err { color: var(--error); }
+  .form .btn { justify-self: start; }
+
+  /* ---------- Visit & footer ---------- */
+  .visit-grid { display: grid; gap: 22px; grid-template-columns: 1fr; list-style: none; margin: 40px 0 0; padding: 0; }
+  @media (min-width: 760px) { .visit-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .visit-card { min-width: 0; padding: 30px 26px; border: 1px solid var(--line); background: var(--onyx-2); }
+  .visit-card h3 { font-family: var(--display); font-size: 1.5rem; margin-bottom: 12px; color: var(--gold-hi); }
+  .visit-card dl { margin: 0; display: grid; gap: 10px; }
+  .visit-card dt { font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); }
+  .visit-card dd { margin: 0; color: #E4DDCC; }
+  .visit-card address { font-style: normal; color: #E4DDCC; }
+
+  .site-footer { background: var(--onyx-3); border-top: 1px solid var(--gold); padding-block: 44px 36px; }
+  .footer-grid { display: grid; gap: 28px; align-items: center; }
+  @media (min-width: 760px) { .footer-grid { grid-template-columns: 1fr auto; } }
+  .footer-nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 22px; }
+  .footer-nav a { display: inline-flex; align-items: center; min-height: 44px; color: #E4DDCC; text-decoration: underline; text-underline-offset: 4px; }
+  .footer-note { font-size: 0.85rem; color: var(--muted); margin: 0; }
+
+  /* ---------- Enquiry dialog ---------- */
+  dialog {
+    width: min(92vw, 520px); max-height: 90vh; padding: 0; overflow: auto;
+    background: var(--onyx-2); color: var(--ivory); border: 1px solid var(--gold);
+    box-shadow: 0 0 0 6px var(--onyx), 0 0 0 7px var(--gold);
+    color-scheme: dark;
+  }
+  dialog::backdrop { background: rgba(8, 8, 10, 0.82); }
+  .dialog-inner { padding: clamp(22px, 4vw, 34px); display: grid; gap: 18px; }
+  .dialog-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+  .dialog-head h2 { font-family: var(--display); font-size: 1.7rem; line-height: 1.2; letter-spacing: 0.03em; }
+  .dialog-head .era { margin-bottom: 4px; }
+  .icon-btn {
+    flex: none; width: 44px; height: 44px; display: inline-grid; place-items: center;
+    background: transparent; color: var(--ivory); border: 1px solid var(--gold); cursor: pointer;
+  }
+  .icon-btn svg { width: 18px; height: 18px; }
+  dialog .field input, dialog .field textarea { background: #111116; color: var(--ivory); border-color: var(--field-dark, #A39B8A); }
+  dialog .field label { color: var(--ivory); }
+  dialog .error { color: var(--error-dark); }
+  dialog .status.ok { color: var(--opal); }
+  dialog .status.err { color: var(--error-dark); }
+  dialog .form-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  dialog .btn-ghost { color: var(--ivory); }
+
+  /* ---------- Motion preference ---------- */
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+  }
+
+  /* ---------- Hero/section small-screen tweaks ---------- */
+  @media (max-width: 380px) {
+    .brand-sub { letter-spacing: 0.18em; }
+    .stats { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body id="top">
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+        <path d="M20 3 L37 20 L20 37 L3 20Z" fill="none" stroke="currentColor" stroke-width="1.4"/>
+        <path d="M20 9 L31 20 L20 31 L9 20Z" fill="none" stroke="currentColor" stroke-width="0.8" opacity=".6"/>
+        <path d="M20 14 L26 20 L20 26 L14 20Z" fill="#7FD1C4"/>
+      </svg>
+      <span class="brand-text">
+        <span class="brand-name">Opal &amp; Ivory</span>
+        <span class="brand-sub">Vintage Jewellery</span>
+      </span>
+    </a>
+
+    <button type="button" class="menu-toggle" id="nav-toggle" aria-expanded="false" aria-controls="primary-nav">
+      <svg viewBox="0 0 18 18" aria-hidden="true" focusable="false">
+        <rect class="bar bar-top" x="2" y="4" width="14" height="2" fill="currentColor"/>
+        <rect class="bar bar-mid" x="2" y="8" width="14" height="2" fill="currentColor"/>
+        <rect class="bar bar-bot" x="2" y="12" width="14" height="2" fill="currentColor"/>
+      </svg>
+      <span>Menu</span>
+    </button>
+
+    <nav id="primary-nav" aria-label="Main" hidden>
+      <ul class="nav-list">
+        <li><a href="#collections">Collections</a></li>
+        <li><a href="#story">Our Story</a></li>
+        <li><a href="#craft">Craftsmanship</a></li>
+        <li><a href="#appointment">Appointments</a></li>
+        <li><a href="#visit">Visit</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Art Deco · Retro · Opal</p>
+        <h1 id="hero-title">Jewels of the Jazz Age, <em>kept radiant</em></h1>
+        <p class="lead">Hand-selected vintage jewellery from the 1920s to the 1940s, each piece verified for provenance, graded for condition and cared for by people who love stone and metal as much as you will.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#collections">View the collection</a>
+          <a class="btn btn-ghost" href="#appointment">Book a private viewing</a>
+        </div>
+      </div>
+
+      <figure class="hero-art" style="margin-inline:auto">
+        <svg viewBox="0 0 400 420" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="opal-g" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#7FD1C4"/>
+              <stop offset=".4" stop-color="#C9E9F0"/>
+              <stop offset=".7" stop-color="#F4C7B8"/>
+              <stop offset="1" stop-color="#9FB8E0"/>
+            </linearGradient>
+          </defs>
+          <g fill="none" stroke="#C9A96B" stroke-width="1.5">
+            <path d="M20 400 A180 180 0 0 1 380 400"/>
+            <path d="M55 400 A145 145 0 0 1 345 400"/>
+            <path d="M90 400 A110 110 0 0 1 310 400"/>
+            <path d="M125 400 A75 75 0 0 1 275 400"/>
+          </g>
+          <g stroke="#C9A96B" stroke-width="1" opacity=".45">
+            <line x1="200" y1="400" x2="200" y2="20" transform="rotate(-60 200 400)"/>
+            <line x1="200" y1="400" x2="200" y2="20" transform="rotate(-45 200 400)"/>
+            <line x1="200" y1="400" x2="200" y2="20" transform="rotate(-30 200 400)"/>
+            <line x1="200" y1="400" x2="200" y2="20" transform="rotate(-15 200 400)"/>
+            <line x1="200" y1="400" x2="200" y2="20" transform="rotate(15 200 400)"/>
+            <line x1="200" y1="400" x2="200" y2="20" transform="rotate(30 200 400)"/>
+            <line x1="200" y1="400" x2="200" y2="20" transform="rotate(45 200 400)"/>
+            <line x1="200" y1="400" x2="200" y2="20" transform="rotate(60 200 400)"/>
+          </g>
+          <path d="M200 70 L232 110 L200 150 L168 110Z" fill="url(#opal-g)" stroke="#F0D9A0" stroke-width="1.5"/>
+          <path d="M150 170 L250 170 L236 186 L164 186Z" fill="#C9A96B"/>
+          <circle cx="200" cy="260" r="6" fill="#F5EFE0"/>
+          <circle cx="160" cy="300" r="3" fill="#F0D9A0"/>
+          <circle cx="240" cy="300" r="3" fill="#F0D9A0"/>
+          <line x1="20" y1="402" x2="380" y2="402" stroke="#C9A96B" stroke-width="1.5"/>
+        </svg>
+        <figcaption class="hero-caption">Sunburst Rising · Study No. 1</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- COLLECTIONS -->
+  <section class="band band--alt" id="collections" aria-labelledby="collections-title">
+    <div class="wrap">
+      <div class="rule" aria-hidden="true"><span></span></div>
+      <p class="eyebrow center">The Collection</p>
+      <h2 class="h2" id="collections-title">Current Pieces</h2>
+      <p class="lead center">Each piece carries a written condition report and a provenance note. Filter by era to browse.</p>
+
+      <div class="filters" role="group" aria-label="Filter pieces by era">
+        <button type="button" class="chip" data-filter="all" aria-pressed="true">All pieces</button>
+        <button type="button" class="chip" data-filter="deco" aria-pressed="false">Art Deco 1920s</button>
+        <button type="button" class="chip" data-filter="retro" aria-pressed="false">Retro 1940s</button>
+        <button type="button" class="chip" data-filter="opal" aria-pressed="false">Opal Edit</button>
+      </div>
+      <p class="count" id="count" aria-live="polite">Showing 6 pieces</p>
+
+      <ul class="grid">
+        <!-- 1 -->
+        <li class="piece" data-era="deco">
+          <div class="piece-art">
+            <svg viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+              <circle cx="100" cy="100" r="88" fill="none" stroke="#C9A96B" stroke-width=".8" stroke-dasharray="2 6"/>
+              <circle cx="100" cy="132" r="44" fill="none" stroke="#C9A96B" stroke-width="9"/>
+              <path d="M100 34 L120 64 L100 94 L80 64Z" fill="#F5EFE0"/>
+              <path d="M100 34 L120 64 L100 94 L80 64Z" fill="none" stroke="#C9A96B" stroke-width="1"/>
+              <path d="M70 52 L80 64 M130 52 L120 64" stroke="#C9A96B" stroke-width="1.5"/>
+            </svg>
+          </div>
+          <div class="piece-body">
+            <p class="era">1925 · Art Deco</p>
+            <h3>Sunburst Diamond Ring</h3>
+            <p class="desc">Eighteen-carat white gold set with old-cut diamonds in a radiating crown and stepped shoulders.</p>
+            <div class="piece-foot">
+              <p class="price">£2,850</p>
+              <button type="button" class="btn btn-ghost" data-enquire="Sunburst Diamond Ring">Enquire<span class="sr-only"> about the Sunburst Diamond Ring</span></button>
+            </div>
+          </div>
+        </li>
+
+        <!-- 2 -->
+        <li class="piece" data-era="opal">
+          <div class="piece-art">
+            <svg viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+              <path d="M30 30 Q100 120 170 30" fill="none" stroke="#C9A96B" stroke-width="1.6"/>
+              <path d="M30 30 Q100 120 170 30" fill="none" stroke="#C9A96B" stroke-width="4" stroke-dasharray="1 6" opacity=".7"/>
+              <path d="M100 84 C78 112 78 152 100 168 C122 152 122 112 100 84Z" fill="url(#opal-g)" stroke="#F0D9A0" stroke-width="1.5"/>
+              <path d="M100 100 L100 150" stroke="#F5EFE0" stroke-width=".8" opacity=".6"/>
+              <circle cx="100" cy="84" r="5" fill="#C9A96B"/>
+            </svg>
+          </div>
+          <div class="piece-body">
+            <p class="era">1928 · Opal Edit</p>
+            <h3>Opal Cascade Pendant</h3>
+            <p class="desc">A tear-shaped Australian opal with living play-of-colour, suspended from a fine gold chain.</p>
+            <div class="piece-foot">
+              <p class="price">£1,640</p>
+              <button type="button" class="btn btn-ghost" data-enquire="Opal Cascade Pendant">Enquire<span class="sr-only"> about the Opal Cascade Pendant</span></button>
+            </div>
+          </div>
+        </li>
+
+        <!-- 3 -->
+        <li class="piece" data-era="deco">
+          <div class="piece-art">
+            <svg viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+              <g stroke="#C9A96B" stroke-width="1.2" fill="none">
+                <path d="M100 170 L30 70"/><path d="M100 170 L55 52"/><path d="M100 170 L80 36"/>
+                <path d="M100 170 L100 30"/><path d="M100 170 L120 36"/><path d="M100 170 L145 52"/><path d="M100 170 L170 70"/>
+                <path d="M30 70 A140 140 0 0 1 170 70"/>
+              </g>
+              <g fill="#7FD1C4" stroke="#F0D9A0" stroke-width=".8">
+                <circle cx="55" cy="52" r="6"/><circle cx="100" cy="30" r="7"/><circle cx="145" cy="52" r="6"/>
+              </g>
+              <circle cx="100" cy="170" r="10" fill="#1F3A7A" stroke="#C9A96B" stroke-width="1.5"/>
+            </svg>
+          </div>
+          <div class="piece-body">
+            <p class="era">1931 · Art Deco</p>
+            <h3>Fan Brooch in Platinum</h3>
+            <p class="desc">A seven-ray fan brooch with calibré sapphires and a central step-cut stone on a pierced platinum mount.</p>
+            <div class="piece-foot">
+              <p class="price">£3,920</p>
+              <button type="button" class="btn btn-ghost" data-enquire="Fan Brooch in Platinum">Enquire<span class="sr-only"> about the Fan Brooch in Platinum</span></button>
+            </div>
+          </div>
+        </li>
+
+        <!-- 4 -->
+        <li class="piece" data-era="retro">
+          <div class="piece-art">
+            <svg viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+              <line x1="70" y1="30" x2="70" y2="62" stroke="#C9A96B" stroke-width="1.5"/>
+              <line x1="130" y1="30" x2="130" y2="62" stroke="#C9A96B" stroke-width="1.5"/>
+              <circle cx="70" cy="84" r="20" fill="#F5EFE0" stroke="#C9A96B" stroke-width="1.5"/>
+              <circle cx="130" cy="84" r="20" fill="#F5EFE0" stroke="#C9A96B" stroke-width="1.5"/>
+              <path d="M70 104 C58 130 58 150 70 166 C82 150 82 130 70 104Z" fill="#F5EFE0" stroke="#C9A96B" stroke-width="1"/>
+              <path d="M130 104 C118 130 118 150 130 166 C142 150 142 130 130 104Z" fill="#F5EFE0" stroke="#C9A96B" stroke-width="1"/>
+            </svg>
+          </div>
+          <div class="piece-body">
+            <p class="era">1946 · Retro 1940s</p>
+            <h3>Ivory Pearl Drop Earrings</h3>
+            <p class="desc">Cultured pearl drops on gold posts with a faceted cap, pairing well with both evening and day wear.</p>
+            <div class="piece-foot">
+              <p class="price">£960</p>
+              <button type="button" class="btn btn-ghost" data-enquire="Ivory Pearl Drop Earrings">Enquire<span class="sr-only"> about the Ivory Pearl Drop Earrings</span></button>
+            </div>
+          </div>
+        </li>
+
+        <!-- 5 -->
+        <li class="piece" data-era="retro">
+          <div class="piece-art">
+            <svg viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+              <path d="M100 120 C80 80 40 60 20 84 C40 92 56 110 100 120Z" fill="#C9A96B" stroke="#F0D9A0" stroke-width="1"/>
+              <path d="M100 120 C120 80 160 60 180 84 C160 92 144 110 100 120Z" fill="#C9A96B" stroke="#F0D9A0" stroke-width="1"/>
+              <path d="M100 120 L90 150 L100 176 L110 150Z" fill="#17171C" stroke="#C9A96B" stroke-width="1.5"/>
+              <circle cx="100" cy="132" r="7" fill="#7FD1C4"/>
+              <path d="M52 92 L60 100 M148 92 L140 100" stroke="#F5EFE0" stroke-width="1"/>
+            </svg>
+          </div>
+          <div class="piece-body">
+            <p class="era">1944 · Retro 1940s</p>
+            <h3>Winged Clip Brooch</h3>
+            <p class="desc">Gold-tone wings in a wartime-era silhouette, with a sapphire centre and original clip fitting.</p>
+            <div class="piece-foot">
+              <p class="price">£780</p>
+              <button type="button" class="btn btn-ghost" data-enquire="Winged Clip Brooch">Enquire<span class="sr-only"> about the Winged Clip Brooch</span></button>
+            </div>
+          </div>
+        </li>
+
+        <!-- 6 -->
+        <li class="piece" data-era="opal">
+          <div class="piece-art">
+            <svg viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+              <path d="M70 40 L130 40 L152 62 L152 118 L130 140 L70 140 L48 118 L48 62Z" fill="url(#opal-g)" stroke="#F0D9A0" stroke-width="1.5"/>
+              <path d="M70 40 L130 40 L152 62 L48 62Z" fill="#FFFFFF" opacity=".25"/>
+              <path d="M40 150 L160 150 L150 166 L50 166Z" fill="none" stroke="#C9A96B" stroke-width="7"/>
+            </svg>
+          </div>
+          <div class="piece-body">
+            <p class="era">1938 · Opal Edit</p>
+            <h3>Fire Opal Step-Cut Ring</h3>
+            <p class="desc">A rectangular step-cut fire opal with a warm orange body, set in a low-profile gold band.</p>
+            <div class="piece-foot">
+              <p class="price">£2,200</p>
+              <button type="button" class="btn btn-ghost" data-enquire="Fire Opal Step-Cut Ring">Enquire<span class="sr-only"> about the Fire Opal Step-Cut Ring</span></button>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- STORY -->
+  <section class="band light" id="story" aria-labelledby="story-title">
+    <div class="wrap story-grid">
+      <div class="story-text">
+        <p class="eyebrow">Our Story</p>
+        <h2 id="story-title">A Boutique Built on Patience</h2>
+        <p>Opal &amp; Ivory opened in 1987 with a single display case and a conviction that old jewellery deserves the same scrutiny as new. We still work that way: every stone is examined under a loupe, every setting is checked for wear, and every piece leaves with its history on paper.</p>
+        <p>We buy from private estates, longstanding collectors and workshops we have known for decades. When we cannot verify a piece, we say so plainly.</p>
+        <dl class="stats">
+          <div><dt>Founded</dt><dd>1987</dd></div>
+          <div><dt>Years sourcing</dt><dd>35+</dd></div>
+          <div><dt>Condition reports</dt><dd>Every piece</dd></div>
+        </dl>
+      </div>
+      <figure class="story-panel" style="margin:0">
+        <blockquote>
+          <p style="margin:0">“Good jewellery is a conversation between a maker, a stone and whoever wears it next.”</p>
+        </blockquote>
+        <figcaption><cite>The founding principle</cite></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- CRAFT -->
+  <section class="band" id="craft" aria-labelledby="craft-title">
+    <div class="wrap center">
+      <div class="rule" aria-hidden="true"><span></span></div>
+      <p class="eyebrow">Craftsmanship</p>
+      <h2 class="h2" id="craft-title">Three Principles</h2>
+      <p class="lead">What we check before a piece reaches the cabinet, and how we keep it looking its best afterwards.</p>
+      <ul class="tenets">
+        <li class="tenet">
+          <span class="tenet-num" aria-hidden="true"><span>I</span></span>
+          <h3>Provenance</h3>
+          <p>Where we can, we trace each piece to its maker, its era and its prior owners, and we record what we could not confirm.</p>
+        </li>
+        <li class="tenet">
+          <span class="tenet-num" aria-hidden="true"><span>II</span></span>
+          <h3>Condition</h3>
+          <p>Every stone is tested, every claw and hinge is inspected, and each report notes restoration, replacement and wear in plain language.</p>
+        </li>
+        <li class="tenet">
+          <span class="tenet-num" aria-hidden="true"><span>III</span></span>
+          <h3>Care</h3>
+          <p>Each purchase includes a cleaning guide for its metal and stone, and our workshop will re-polish or re-tension for life.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- APPOINTMENT -->
+  <section class="band light" id="appointment" aria-labelledby="appt-title">
+    <div class="wrap appt-grid">
+      <div class="appt-intro">
+        <p class="eyebrow">Private Appointments</p>
+        <h2 id="appt-title">Arrange a Viewing</h2>
+        <p class="lead">Visit the boutique, or join us by video for a walk through the cabinet. Tell us what interests you and we will prepare the pieces in advance.</p>
+        <p class="lead">Fields marked <strong>Required</strong> are needed to confirm your booking.</p>
+      </div>
+
+      <form class="form" id="appointment-form" novalidate>
+        <div class="form-row">
+          <div class="field">
+            <label for="apt-name">Full name <span class="req-tag">Required</span></label>
+            <input id="apt-name" name="name" type="text" autocomplete="name" data-required data-label="full name" aria-describedby="apt-name-error" aria-invalid="false">
+            <p class="error" id="apt-name-error"></p>
+          </div>
+          <div class="field">
+            <label for="apt-email">Email address <span class="req-tag">Required</span></label>
+            <input id="apt-email" name="email" type="email" autocomplete="email" inputmode="email" data-required data-email data-label="email address" aria-describedby="apt-email-hint apt-email-error" aria-invalid="false">
+            <p class="hint" id="apt-email-hint">We will reply from our salon address.</p>
+            <p class="error" id="apt-email-error"></p>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="apt-phone">Telephone <span class="hint" style="display:inline">(optional)</span></label>
+            <input id="apt-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel">
+          </div>
+          <div class="field">
+            <label for="apt-date">Preferred date <span class="hint" style="display:inline">(optional)</span></label>
+            <input id="apt-date" name="date" type="date">
+          </div>
+        </div>
+
+        <fieldset class="field">
+          <legend class="legend">Appointment type</legend>
+          <div class="radios">
+            <label class="radio"><input type="radio" name="type" value="boutique" checked> In the boutique</label>
+            <label class="radio"><input type="radio" name="type" value="video"> Video consultation</label>
+          </div>
+        </fieldset>
+
+        <div class="field">
+          <label for="apt-piece">Piece of interest</label>
+          <select id="apt-piece" name="piece">
+            <option value="">Not sure yet</option>
+            <option>Sunburst Diamond Ring</option>
+            <option>Opal Cascade Pendant</option>
+            <option>Fan Brooch in Platinum</option>
+            <option>Ivory Pearl Drop Earrings</option>
+            <option>Winged Clip Brooch</option>
+            <option>Fire Opal Step-Cut Ring</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="apt-msg">Message <span class="hint" style="display:inline">(optional)</span></label>
+          <textarea id="apt-msg" name="message" rows="4"></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Request appointment</button>
+        <p class="status" id="apt-status" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- VISIT -->
+  <section class="band" id="visit" aria-labelledby="visit-title">
+    <div class="wrap center">
+      <div class="rule" aria-hidden="true"><span></span></div>
+      <p class="eyebrow">Visit</p>
+      <h2 class="h2" id="visit-title">The Boutique</h2>
+      <p class="lead">A small, quiet room with a long memory. Step in and see the stones by daylight.</p>
+      <ul class="visit-grid">
+        <li class="visit-card">
+          <h3>Find Us</h3>
+          <address>Lantern Passage<br>Old Town Arcade, Unit 7</address>
+        </li>
+        <li class="visit-card">
+          <h3>Opening Hours</h3>
+          <dl>
+            <div><dt>Tuesday to Saturday</dt><dd>10:30 to 18:00</dd></div>
+            <div><dt>Sunday and Monday</dt><dd>By appointment</dd></div>
+          </dl>
+        </li>
+        <li class="visit-card">
+          <h3>Get in Touch</h3>
+          <dl>
+            <div><dt>Email</dt><dd><a class="text-link" href="mailto:hello@opalandivory.example">hello@opalandivory.example</a></dd></div>
+            <div><dt>Telephone</dt><dd>Shared when you book</dd></div>
+          </dl>
+        </li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <nav class="footer-nav" aria-label="Footer">
+      <ul>
+        <li><a href="#collections">Collections</a></li>
+        <li><a href="#story">Our Story</a></li>
+        <li><a href="#craft">Craftsmanship</a></li>
+        <li><a href="#appointment">Appointments</a></li>
+        <li><a href="#visit">Visit</a></li>
+        <li><a href="#top">Back to top</a></li>
+      </ul>
+    </nav>
+    <p class="footer-note">© 2026 Opal &amp; Ivory. Vintage jewellery, sold with provenance and condition reports.</p>
+  </div>
+</footer>
+
+<!-- Enquiry dialog -->
+<dialog id="enquiry" aria-labelledby="enq-title">
+  <form class="dialog-inner" id="enquiry-form" novalidate>
+    <div class="dialog-head">
+      <div>
+        <p class="era" style="margin:0">Enquiry</p>
+        <h2 id="enq-title">Ask about this piece</h2>
+      </div>
+      <button type="button" class="icon-btn" data-close aria-label="Close enquiry">
+        <svg viewBox="0 0 18 18" aria-hidden="true" focusable="false"><path d="M3 3 L15 15 M15 3 L3 15" stroke="currentColor" stroke-width="2"/></svg>
+      </button>
+    </div>
+
+    <div class="field">
+      <label for="enq-product">Piece</label>
+      <input id="enq-product" name="piece" type="text" readonly>
+    </div>
+
+    <div class="field">
+      <label for="enq-name">Full name <span class="req-tag">Required</span></label>
+      <input id="enq-name" name="name" type="text" autocomplete="name" data-required data-label="full name" aria-describedby="enq-name-error" aria-invalid="false">
+      <p class="error" id="enq-name-error"></p>
+    </div>
+
+    <div class="field">
+      <label for="enq-email">Email address <span class="req-tag">Required</span></label>
+      <input id="enq-email" name="email" type="email" autocomplete="email" inputmode="email" data-required data-email data-label="email address" aria-describedby="enq-email-error" aria-invalid="false">
+      <p class="error" id="enq-email-error"></p>
+    </div>
+
+    <div class="field">
+      <label for="enq-message">Your question <span class="req-tag">Required</span></label>
+      <textarea id="enq-message" name="message" rows="4" data-required data-label="question" aria-describedby="enq-message-error" aria-invalid="false"></textarea>
+      <p class="error" id="enq-message-error"></p>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary">Send enquiry</button>
+      <button type="button" class="btn btn-ghost" data-close>Cancel</button>
+    </div>
+    <p class="status" id="enq-status" role="status"></p>
+  </form>
+</dialog>
+
+<script>
+(function () {
+  "use strict";
+
+  var $ = function (sel, root) { return (root || document).querySelector(sel); };
+  var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+
+  /* ---------- Mobile navigation (disclosure pattern) ---------- */
+  var toggle = $("#nav-toggle");
+  var nav = $("#primary-nav");
+  var mobileMQ = window.matchMedia("(max-width: 759px)");
+  var menuOpen = false;
+
+  function syncNav() {
+    if (mobileMQ.matches) {
+      nav.hidden = !menuOpen;
+    } else {
+      nav.hidden = false;
+    }
+  }
+  function setMenu(open) {
+    menuOpen = open;
+    toggle.setAttribute("aria-expanded", String(open));
+    syncNav();
+  }
+  toggle.addEventListener("click", function () { setMenu(!menuOpen); });
+  nav.addEventListener("click", function (e) {
+    if (e.target.closest("a") && mobileMQ.matches) { setMenu(false); }
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && menuOpen && mobileMQ.matches) {
+      setMenu(false);
+      toggle.focus();
+    }
+  });
+  if (mobileMQ.addEventListener) { mobileMQ.addEventListener("change", function () { setMenu(false); }); }
+  syncNav();
+
+  /* ---------- Collection filter ---------- */
+  var chips = $$("[data-filter]");
+  var pieces = $$(".piece");
+  var count = $("#count");
+
+  chips.forEach(function (chip) {
+    chip.addEventListener("click", function () {
+      var f = chip.getAttribute("data-filter");
+      var shown = 0;
+      chips.forEach(function (c) { c.setAttribute("aria-pressed", String(c === chip)); });
+      pieces.forEach(function (p) {
+        var match = f === "all" || p.getAttribute("data-era") === f;
+        p.hidden = !match;
+        if (match) { shown++; }
+      });
+      count.textContent = "Showing " + shown + (shown === 1 ? " piece" : " pieces");
+    });
+  });
+
+  /* ---------- Validation (shared) ---------- */
+  function validate(form) {
+    var first = null;
+    $$("[data-required], [data-email]", form).forEach(function (field) {
+      var v = field.value.trim();
+      var msg = "";
+      if (field.hasAttribute("data-required") && !v) {
+        msg = "Please enter your " + field.getAttribute("data-label") + ".";
+      } else if (field.hasAttribute("data-email") && v && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) {
+        msg = "Please enter an email address in the form name@example.com.";
+      }
+      var err = document.getElementById(field.id + "-error");
+      field.setAttribute("aria-invalid", msg ? "true" : "false");
+      if (err) { err.textContent = msg; }
+      if (msg && !first) { first = field; }
+    });
+    if (first) { first.focus(); }
+    return !first;
+  }
+
+  /* ---------- Appointment form ---------- */
+  var aptForm = $("#appointment-form");
+  var aptDate = $("#apt-date");
+  if (aptDate) { aptDate.min = new Date().toISOString().slice(0, 10); }
+
+  aptForm.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var status = $("#apt-status");
+    if (!validate(aptForm)) {
+      status.className = "status err";
+      status.textContent = "Please correct the highlighted fields.";
+      return;
+    }
+    var name = $("#apt-name").value.trim();
+    status.className = "status ok";
+    status.textContent = "Thank you, " + name + ". A member of our salon will confirm your appointment within one working day.";
+    // Hook your booking backend here.
+    aptForm.reset();
+  });
+
+  /* ---------- Enquiry dialog ---------- */
+  var dialog = $("#enquiry");
+  var enqForm = $("#enquiry-form");
+  var lastTrigger = null;
+
+  $$("[data-enquire]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      lastTrigger = btn;
+      $("#enq-product").value = btn.getAttribute("data-enquire");
+      $("#enq-status").textContent = "";
+      $("#enq-status").className = "status";
+      $$(".error", enqForm).forEach(function (el) { el.textContent = ""; });
+      $$("[aria-invalid]", enqForm).forEach(function (el) { el.setAttribute("aria-invalid", "false"); });
+      if (typeof dialog.showModal === "function") { dialog.showModal(); }
+      else { dialog.setAttribute("open", ""); }
+      $("#enq-name").focus();
+    });
+  });
+
+  $$("[data-close]", dialog).forEach(function (btn) {
+    btn.addEventListener("click", function () { dialog.close(); });
+  });
+
+  dialog.addEventListener("close", function () {
+    if (lastTrigger) { lastTrigger.focus(); }
+  });
+
+  enqForm.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var status = $("#enq-status");
+    if (!validate(enqForm)) {
+      status.className = "status err";
+      status.textContent = "Please correct the highlighted fields.";
+      return;
+    }
+    status.className = "status ok";
+    status.textContent = "Thank you. We have received your question about " + $("#enq-product").value + " and will reply shortly.";
+    // Hook your enquiry backend here.
+    enqForm.reset();
+    $("#enq-product").value = lastTrigger ? lastTrigger.getAttribute("data-enquire") : "";
+  });
+})();
+</script>
+</body>
+</html>

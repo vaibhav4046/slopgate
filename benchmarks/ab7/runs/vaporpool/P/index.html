@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pool Party 95: Roller Skating Night</title>
+<meta name="description" content="Pool Party 95, a retro roller skating night. Join the list for the date, venue and tickets.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee+Shade&family=Figtree:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#2c0c53;--surface:#3a1767;--ink:#f3efff;--muted:#bfbbcc;--heading:#1bc6c4;--link:#ec99e3;--accent:#ec99e3;--fill:#ec99e3;--fill-hover:#ffadf6;--on-fill:#170e16;--accent2:#3db2b0;--line:#553b84;--font-display:"Bungee Shade",sans-serif;--font-body:"Figtree",sans-serif;--w-display:400;--step-n1:clamp(0.875rem,0.875rem + 0vw,0.875rem);--step-0:clamp(1rem,0.9643rem + 0.1786vw,1.125rem);--step-1:clamp(1.05rem,0.9963rem + 0.2686vw,1.238rem);--step-2:clamp(1.05rem,0.9691rem + 0.4043vw,1.333rem);--step-3:clamp(1.05rem,0.7786rem + 1.3571vw,2rem);--step-4:clamp(1.5rem,1.0714rem + 2.1429vw,3rem);--step-5:clamp(2.25rem,1.6071rem + 3.2143vw,4.5rem);--lh-display:1.05;--track-display:-0.01em;--lh-body:1.6;--s-2:0.5rem;--s-3:0.75rem;--s-4:1rem;--s-5:1.5rem;--s-6:2rem;--s-7:3rem;--s-8:4rem;--section-pad:clamp(4rem,3rem + 4vw,7rem);--hero-min:70svh;--measure:66ch;--gap:var(--s-6);--d-fast:200ms;--d-base:300ms;--d-slow:600ms;--e-out:cubic-bezier(.25,1,.5,1)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background-color:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:var(--step-0);line-height:var(--lh-body);text-wrap:pretty;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px));overflow-x:clip}
+h1,h2,h3{font-family:var(--font-display);font-weight:var(--w-display);line-height:var(--lh-display);letter-spacing:var(--track-display);color:var(--heading);margin:0 0 var(--s-5);text-wrap:balance}
+h1{font-size:var(--step-5)}
+h2{font-size:var(--step-3)}
+h3{font-size:var(--step-1)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:repeating-linear-gradient(0deg,rgb(0 0 0/.14) 0 1px,transparent 1px 3px)}
+section{padding-block:var(--section-pad)}
+p,li{max-width:66ch}
+a{color:var(--link);text-underline-offset:.2em}
+a:hover{color:var(--ink)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:auto;z-index:20;background:var(--fill);color:var(--on-fill);padding:.75em 1em;min-height:44px}
+.skip:focus{left:1rem;top:1rem}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s-3);padding-block:var(--s-4)}
+.brand{font-family:var(--font-display);color:var(--heading);text-decoration:none;font-size:var(--step-1)}
+.brand:hover{color:var(--ink)}
+nav ul{display:flex;flex-wrap:wrap;gap:var(--s-3);list-style:none;margin:0;padding:0}
+nav a{display:inline-flex;align-items:center;min-height:44px;padding-inline:.5rem;color:var(--ink);text-decoration:none}
+nav a:hover{color:var(--link);text-decoration:underline}
+.g{display:grid;overflow:clip}
+.g>*{min-inline-size:0}
+.g>:nth-child(n+2){max-inline-size:40rem}
+.hero{min-block-size:var(--hero-min);padding-block:clamp(3rem,6vw,6rem) clamp(4rem,7vw,8rem)}
+.hero h1{font-size:clamp(3.5rem,1rem + 8vw,8rem);line-height:.95;letter-spacing:.06em;color:var(--heading);text-shadow:0 0 .04em #fff,0 0 .14em var(--accent),0 0 .4em var(--accent),0 0 .8em var(--accent2);white-space:nowrap;margin-inline-start:-.04em}
+.hero .lede{font-size:var(--step-2);margin-block:var(--s-5) var(--s-6)}
+.hero .art{display:block;inline-size:min(100%,56rem);block-size:auto;max-block-size:22rem;margin:var(--s-5) auto 0}
+.actions{display:flex;flex-wrap:wrap;gap:var(--s-4);align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-inline-size:44px;padding:.75em 1.4em;border-radius:4px;border:1px solid currentColor;background:transparent;color:var(--accent);font:600 var(--step-0)/1 var(--font-body);text-decoration:none;cursor:pointer;transition:transform var(--d-fast) var(--e-out),background-color var(--d-fast),color var(--d-fast)}
+.btn:hover{background:var(--fill);color:var(--on-fill)}
+.btn:active{transform:translate3d(0,1px,0)}
+.band{display:flex;flex-wrap:wrap;gap:.5rem 2rem;padding:.75rem var(--s-5);border-block:2px solid var(--accent);font-family:var(--font-display);text-transform:uppercase;letter-spacing:.08em;color:var(--accent);margin:0}
+.band li{list-style:none}
+.panel{background:var(--surface);border:1px solid var(--line);padding:var(--s-6);max-inline-size:100%}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:var(--gap);padding:0;margin:0;list-style:none}
+.facts h3{margin-bottom:var(--s-3)}
+.facts p{margin:0}
+.lines{padding:0;margin:0;list-style:none;display:grid;gap:var(--s-4)}
+.lines li{border-inline-start:3px solid var(--accent2);padding-inline-start:var(--s-4)}
+form{display:grid;gap:var(--s-4);max-inline-size:36rem}
+.field{display:grid;gap:var(--s-2)}
+label{font-weight:600}
+input[type="email"]{min-height:44px;padding:.6em .8em;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--muted);border-radius:4px;inline-size:100%;min-inline-size:0}
+input[type="email"]::placeholder{color:var(--muted);opacity:1}
+.hint{font-size:var(--step-n1);color:var(--muted)}
+.status{min-block-size:1.6em;margin:0}
+footer{border-block-start:1px solid var(--line);padding-block:var(--s-6);color:var(--muted);font-size:var(--step-n1)}
+footer p{margin:0 0 var(--s-2)}
+@media (max-width:48rem){
+  .g{grid-template-columns:minmax(0,1fr)}
+  .g>*{grid-column:1/-1}
+  .hero h1{white-space:normal;font-size:clamp(3rem,2.2rem + 9vw,5rem)}
+}
+@media (prefers-reduced-motion:no-preference){
+  .rv{animation:fade var(--d-slow) var(--e-out) both;animation-delay:calc(var(--i,0)*90ms)}
+  @keyframes fade{from{opacity:0}}
+  @supports (animation-timeline:view()){
+    main section>*{animation:reveal linear forwards;animation-timeline:view();animation-range:entry 0% entry 40%}
+    @keyframes reveal{from{opacity:0;transform:translate3d(0,1.5rem,0)}}
+  }
+}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}}
+@media (prefers-contrast:more){:root{--muted:var(--ink);--line:currentColor}}
+@media (forced-colors:active){.btn{border:1px solid}}
+:root{--step-0:1rem;--step-1:1.25rem;--step-2:1.563rem;--step-3:1.953rem;--step-4:2.441rem;--step-5:3.052rem}
+a.btn,nav a{display:inline-flex;align-items:center}a.btn,button,nav a,[class*=btn],footer a{min-height:44px}footer a{display:inline-flex;align-items:center}
+.floor-photo{margin:var(--s-6) 0 0;max-inline-size:min(100%,48rem)}
+.floor-photo img{inline-size:100%;block-size:auto;border:1px solid var(--line)}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header>
+  <a class="brand" href="#top">Pool Party 95</a>
+  <nav aria-label="Main">
+    <ul>
+      <li><a href="#details">Details</a></li>
+      <li><a href="#floor">The floor</a></li>
+      <li><a href="#join">Join the list</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="hero g" id="top" aria-labelledby="hero-title">
+    <h1 id="hero-title" class="rv" style="--i:0">Pool Party <span>95</span></h1>
+    <p class="lede rv" style="--i:1">A retro roller skating night. Lace up, turn the lights down, and skate until the neon runs out.</p>
+    <ul class="band rv" style="--i:2" aria-label="Event highlights">
+      <li>Roller skating</li>
+      <li>Retro 95 night</li>
+      <li>Date and venue soon</li>
+    </ul>
+    <div class="actions rv" style="--i:3">
+      <a class="btn" href="#join">Get on the list</a>
+    </div>
+    <svg class="art rv" style="--i:4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><defs><mask id="m340"><rect width="1200" height="640" fill="#fff"/><g fill="#000"><rect y="291" width="1200" height="4"/><rect y="318" width="1200" height="6"/><rect y="345" width="1200" height="8"/><rect y="372" width="1200" height="11"/><rect y="399" width="1200" height="13"/><rect y="427" width="1200" height="15"/></g></mask></defs><rect width="1200" height="640" fill="#2c0c53"/><circle cx="471" cy="26" r="3" fill="#bfbbcc"/><circle cx="292" cy="178" r="3" fill="#bfbbcc"/><circle cx="640" cy="139" r="3" fill="#bfbbcc"/><circle cx="291" cy="204" r="1.5" fill="#bfbbcc"/><circle cx="438" cy="232" r="1.5" fill="#bfbbcc"/><circle cx="472" cy="80" r="1.5" fill="#bfbbcc"/><circle cx="478" cy="163" r="3" fill="#bfbbcc"/><circle cx="613" cy="208" r="3" fill="#bfbbcc"/><circle cx="1016" cy="217" r="2" fill="#bfbbcc"/><circle cx="1186" cy="46" r="3" fill="#bfbbcc"/><g class="drift"><circle cx="535" cy="291" r="170" fill="#3db2b0" mask="url(#m340)"/></g><polygon points="0,350 0,312 100,314 200,303 300,323 400,333 500,289 600,320 700,302 800,338 900,319 1000,317 1100,316 1200,339 1200,350" fill="#3a1767"/><rect y="350" width="1200" height="290" fill="#2c0c53"/><path d="M483 350L-1053 640M505 350L-903 640M527 350L-753 640M549 350L-603 640M571 350L-453 640M593 350L-303 640M615 350L-153 640M637 350L-3 640M659 350L147 640M681 350L297 640M703 350L447 640M725 350L597 640M747 350L747 640M769 350L897 640M791 350L1047 640M813 350L1197 640M835 350L1347 640M857 350L1497 640M879 350L1647 640M901 350L1797 640M923 350L1947 640M945 350L2097 640M967 350L2247 640M989 350L2397 640M1011 350L2547 640M0 356H1200M0 369H1200M0 390H1200M0 417H1200M0 451H1200M0 490H1200M0 535H1200M0 585H1200M0 640H1200" fill="none" stroke="#ec99e3" stroke-opacity=".5" stroke-width="1.5" pathLength="1" style="--k:0"/><path d="M0 350H1200" stroke="#ec99e3" stroke-width="3" pathLength="1" style="--k:1"/></svg>
+  </section>
+
+  <section id="details" aria-labelledby="details-title">
+    <h2 id="details-title">Details</h2>
+    <ul class="facts">
+      <li class="panel">
+        <h3>When</h3>
+        <p>The date is not announced yet. Join the list and it comes to you first.</p>
+      </li>
+      <li class="panel">
+        <h3>Where</h3>
+        <p>The venue is not announced yet. Join the list and it comes to you first.</p>
+      </li>
+      <li class="panel">
+        <h3>Tickets</h3>
+        <p>Ticket details are not on sale yet. Join the list for the release.</p>
+      </li>
+    </ul>
+  </section>
+
+  <section id="floor" aria-labelledby="floor-title">
+    <h2 id="floor-title">The floor</h2>
+    <ul class="lines">
+      <li>Skate rental and your own pair are both welcome. Bring your own if you have them.</li>
+      <li>A neon floor, a sunset backdrop and a little bit of 1995 in every corner.</li>
+      <li>Dress in whatever feels like a pool party. Bright colours are encouraged.</li>
+    </ul>
+    <figure class="floor-photo">
+      <img src="https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIyLTA5L2xvYzIwMjE3NTU3NzItaW1hZ2UuanBn.jpg" width="1024" height="615" alt="Indoor roller-skating rink, a public domain photograph" loading="lazy">
+      <figcaption>Photo: <a href="https://www.rawpixel.com/image/8066261/photo-image-sky-road-public-domain" rel="noopener">Carol M Highsmith</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license noopener">CC0</a>, via Openverse</figcaption>
+    </figure>
+  </section>
+
+  <section id="join" aria-labelledby="join-title">
+    <h2 id="join-title">Join the list</h2>
+    <p>Leave your email and we will send the date, venue and tickets as soon as they are set.</p>
+    <form id="signup" novalidate>
+      <div class="field">
+        <label for="email">Email address</label>
+        <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-hint email-error" spellcheck="false">
+        <span id="email-hint" class="hint">Example: name@example.com</span>
+        <span id="email-error" class="hint" role="alert" hidden></span>
+      </div>
+      <div class="actions">
+        <button class="btn" type="submit">Keep me posted</button>
+      </div>
+      <p class="status" id="status" role="status"></p>
+    </form>
+  </section>
+</main>
+
+<footer>
+  <p>Pool Party 95. A roller skating night.</p>
+  <p><a href="#top">Back to top</a></p>
+</footer>
+
+<script>
+(function () {
+  var form = document.getElementById('signup');
+  var input = document.getElementById('email');
+  var error = document.getElementById('email-error');
+  var status = document.getElementById('status');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var value = input.value.trim();
+    var ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+    if (!ok) {
+      error.textContent = 'Enter an email address like name@example.com.';
+      error.hidden = false;
+      input.setAttribute('aria-invalid', 'true');
+      input.focus();
+      status.textContent = '';
+      return;
+    }
+    error.hidden = true;
+    error.textContent = '';
+    input.removeAttribute('aria-invalid');
+    status.textContent = 'Thanks. Your address is valid, but this page does not save sign-ups yet.';
+    form.reset();
+  });
+})();
+</script>
+</body>
+</html>

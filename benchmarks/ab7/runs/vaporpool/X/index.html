@@ -1,0 +1,631 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pool Party 95 · Neon Rollerskating Night</title>
+<meta name="description" content="Pool Party 95: a neon rollerskating night with a mirror ball, a synth-pop DJ set, and four hours of glide.">
+<style>
+  :root {
+    --bg: #140a26;
+    --panel: #1f1138;
+    --panel-2: #2a1749;
+    --line: #5a3a8f;
+    --ink: #f6eaff;
+    --muted: #c9b6e6;
+    --pink: #ff8ad8;
+    --cyan: #6ff3ff;
+    --yellow: #ffe27a;
+    --danger: #ffb3c1;
+    --focus: #6ff3ff;
+    color-scheme: dark;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Trebuchet MS", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+    font-size: 1rem;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+  img, svg { max-width: 100%; }
+  a { color: var(--cyan); text-underline-offset: 3px; }
+  a:hover { color: var(--yellow); }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
+  .skip {
+    position: absolute; left: 16px; top: -100px; z-index: 100;
+    background: var(--yellow); color: var(--bg); padding: 12px 18px; font-weight: 700;
+    border-radius: 6px; text-decoration: none;
+  }
+  .skip:focus { top: 12px; }
+  .wrap {
+    width: 100%;
+    max-width: 1080px;
+    margin-inline: auto;
+    padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px));
+  }
+  section { scroll-margin-top: 96px; }
+  .section { padding-block: 72px; position: relative; }
+  .section + .section { border-top: 1px solid var(--line); }
+  h1, h2, h3 { font-family: "Trebuchet MS", system-ui, sans-serif; line-height: 1.1; margin: 0 0 16px; }
+  h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); letter-spacing: .02em; text-transform: uppercase; }
+  h2 .accent { color: var(--pink); }
+  h3 { font-size: 1.2rem; color: var(--cyan); }
+  p { margin: 0 0 16px; }
+  .eyebrow {
+    display: inline-block; color: var(--yellow); text-transform: uppercase;
+    letter-spacing: .18em; font-size: .85rem; font-weight: 700; margin-bottom: 12px;
+  }
+
+  /* ---------- Header ---------- */
+  .site-header {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(20, 10, 38, .97);
+    border-bottom: 1px solid var(--line);
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+  .site-header .wrap {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 8px 24px; padding-block: 10px;
+  }
+  .brand {
+    font-family: "Trebuchet MS", system-ui, sans-serif; font-weight: 700; font-size: 1.4rem;
+    color: var(--ink); text-decoration: none; letter-spacing: .08em;
+    min-height: 44px; display: inline-flex; align-items: center;
+  }
+  .brand span { color: var(--pink); }
+  .site-header nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: 4px; margin: 0; padding: 0; }
+  .site-header nav a {
+    display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px;
+    color: var(--ink); text-decoration: none; border-radius: 6px; font-weight: 600;
+  }
+  .site-header nav a:hover, .site-header nav a[aria-current="true"] { color: var(--cyan); background: var(--panel); }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    position: relative; overflow: hidden; isolation: isolate;
+    min-height: min(100vh, 860px);
+    display: flex; flex-direction: column; justify-content: center;
+    padding-block: 72px 56px;
+    background:
+      linear-gradient(180deg, #0d0618 0%, #241042 45%, #3a1a63 70%, #140a26 100%);
+  }
+  .sun {
+    position: absolute; left: 50%; bottom: 14%; transform: translateX(-50%);
+    width: min(70vw, 360px); aspect-ratio: 1; border-radius: 50%; z-index: -1;
+    background: linear-gradient(180deg, #ffe27a 0%, #ff9ad5 50%, #9b5cff 100%);
+    opacity: .55;
+    -webkit-mask-image: repeating-linear-gradient(180deg, #000 0 72%, transparent 72% 80%, #000 80% 88%, transparent 88% 92%, #000 92%);
+            mask-image: repeating-linear-gradient(180deg, #000 0 72%, transparent 72% 80%, #000 80% 88%, transparent 88% 92%, #000 92%);
+  }
+  .floor-wrap {
+    position: absolute; left: 0; right: 0; bottom: 0; height: 46%;
+    perspective: 320px; overflow: hidden; z-index: -2; pointer-events: none;
+  }
+  .floor {
+    position: absolute; inset: -50% -20% 0 -20%;
+    transform: rotateX(62deg); transform-origin: 50% 100%;
+    background-image:
+      linear-gradient(90deg, rgba(255,138,216,.55) 2px, transparent 2px),
+      linear-gradient(0deg, rgba(111,243,255,.5) 2px, transparent 2px);
+    background-size: 64px 64px;
+    animation: drift 2.4s linear infinite;
+  }
+  @keyframes drift { from { background-position: 0 0; } to { background-position: 0 64px; } }
+  .hero-inner { position: relative; }
+  .hero .eyebrow { color: var(--yellow); }
+  .hero h1 {
+    font-size: clamp(3.2rem, 14vw, 9.5rem);
+    font-weight: 900; text-transform: uppercase; letter-spacing: -.01em;
+    line-height: .92; margin-bottom: 20px;
+    color: var(--ink);
+  }
+  .hero h1 .t1 {
+    display: block;
+    background: linear-gradient(180deg, #ffffff 0%, #d9f7ff 45%, #b9a4ff 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 4px 0 #3a1a63);
+  }
+  .hero h1 .t2 {
+    display: block; color: var(--pink);
+    text-shadow: 0 0 18px rgba(255,138,216,.6), 4px 4px 0 #3a1a63;
+  }
+  .lede { font-size: clamp(1.05rem, 2.2vw, 1.25rem); max-width: 40ch; color: var(--ink); }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; margin: 28px 0 40px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 48px; padding: 12px 24px; border-radius: 999px;
+    font: 700 1rem/1 "Trebuchet MS", system-ui, sans-serif; letter-spacing: .06em; text-transform: uppercase;
+    text-decoration: none; cursor: pointer; border: 2px solid transparent;
+    transition: transform .15s ease, background-color .15s ease;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-primary { background: var(--pink); color: var(--bg); }
+  .btn-primary:hover { background: var(--yellow); color: var(--bg); }
+  .btn-ghost { background: transparent; color: var(--cyan); border-color: var(--cyan); }
+  .btn-ghost:hover { background: rgba(111,243,255,.12); color: var(--cyan); }
+
+  .countdown {
+    display: inline-block; background: var(--panel); border: 1px solid var(--line);
+    border-radius: 16px; padding: 18px 20px; max-width: 100%;
+  }
+  .countdown .cd-label { margin: 0 0 8px; color: var(--muted); font-size: .9rem; text-transform: uppercase; letter-spacing: .12em; }
+  .cd-list { list-style: none; display: flex; flex-wrap: wrap; gap: 12px; margin: 0; padding: 0; }
+  .cd-list li { display: flex; flex-direction: column; align-items: center; min-width: 64px; }
+  .cd-num {
+    font-family: "Trebuchet MS", system-ui, sans-serif; font-weight: 900;
+    font-size: clamp(1.8rem, 5vw, 2.6rem); color: var(--yellow); font-variant-numeric: tabular-nums; line-height: 1;
+  }
+  .cd-unit { font-size: .8rem; color: var(--muted); text-transform: uppercase; letter-spacing: .1em; }
+  .cd-status { margin: 10px 0 0; color: var(--ink); font-weight: 600; }
+
+  /* ---------- About ---------- */
+  .features {
+    display: grid; gap: 16px; list-style: none; padding: 0; margin: 32px 0 0;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  }
+  .features li {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 24px;
+    border-top: 4px solid var(--pink);
+  }
+  .features li:nth-child(2n) { border-top-color: var(--cyan); }
+  .features li:nth-child(3n) { border-top-color: var(--yellow); }
+  .features p { color: var(--muted); margin: 0; }
+  .lead { font-size: 1.15rem; max-width: 60ch; }
+
+  /* ---------- Schedule ---------- */
+  .table-scroll { overflow-x: auto; border-radius: 16px; border: 1px solid var(--line); margin-top: 24px; }
+  table { width: 100%; border-collapse: collapse; background: var(--panel); min-width: 420px; }
+  caption { text-align: left; padding: 16px 20px; color: var(--muted); font-size: .95rem; }
+  th, td { text-align: left; padding: 14px 20px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  thead th { background: var(--panel-2); color: var(--yellow); text-transform: uppercase; letter-spacing: .1em; font-size: .85rem; }
+  tbody tr:last-child td { border-bottom: 0; }
+  td.time { font-weight: 700; color: var(--cyan); white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+  /* ---------- Tickets ---------- */
+  .tickets-layout { display: grid; gap: 32px; grid-template-columns: 1fr; }
+  @media (min-width: 880px) { .tickets-layout { grid-template-columns: 1.1fr .9fr; align-items: start; } }
+  fieldset { border: 0; padding: 0; margin: 0 0 24px; min-width: 0; }
+  legend { font-weight: 700; color: var(--ink); padding: 0; margin-bottom: 12px; font-size: 1.05rem; }
+  .ticket-options { display: grid; gap: 12px; }
+  .ticket-card {
+    position: relative; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 4px 14px;
+    background: var(--panel); border: 2px solid var(--line); border-radius: 14px; padding: 16px 18px; cursor: pointer;
+    min-height: 44px;
+  }
+  .ticket-card:hover { border-color: var(--cyan); }
+  .ticket-card:has(input:checked) { border-color: var(--pink); background: var(--panel-2); }
+  .ticket-card:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 3px; }
+  .ticket-card input { width: 22px; height: 22px; accent-color: var(--pink); margin: 0; }
+  .ticket-card .name { font-weight: 700; font-size: 1.05rem; }
+  .ticket-card .desc { grid-column: 2 / 3; color: var(--muted); font-size: .95rem; }
+  .ticket-card .price { font-family: "Trebuchet MS", system-ui, sans-serif; font-weight: 900; font-size: 1.3rem; color: var(--yellow); }
+  .ticket-card .price small { font-size: .75rem; color: var(--muted); font-weight: 400; display: block; text-align: right; }
+
+  .summary {
+    margin: 0 0 24px; padding: 14px 18px; border-radius: 12px; background: var(--panel-2);
+    border: 1px dashed var(--cyan); color: var(--ink); font-weight: 600;
+  }
+
+  .form-card { background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 28px; }
+  .field { margin-bottom: 20px; }
+  .field label, .field .label-text { display: block; font-weight: 700; margin-bottom: 6px; }
+  .hint { display: block; color: var(--muted); font-size: .9rem; margin-top: 4px; }
+  input[type="text"], input[type="email"], select {
+    width: 100%; min-height: 48px; padding: 10px 14px; font: inherit; color: var(--ink);
+    background: var(--bg); border: 2px solid var(--line); border-radius: 10px;
+  }
+  input[type="text"]:hover, input[type="email"]:hover, select:hover { border-color: var(--cyan); }
+  input[type="text"]:focus-visible, input[type="email"]:focus-visible, select:focus-visible { outline-offset: 2px; border-color: var(--cyan); }
+  input[aria-invalid="true"], select[aria-invalid="true"] { border-color: var(--danger); }
+  .err { color: var(--danger); font-weight: 600; font-size: .95rem; margin: 6px 0 0; }
+  .err[hidden] { display: none; }
+  .check { display: flex; gap: 12px; align-items: flex-start; font-weight: 400; }
+  .check input { width: 22px; height: 22px; margin-top: 3px; accent-color: var(--pink); flex: 0 0 auto; }
+  .error-summary {
+    border: 2px solid var(--danger); border-radius: 12px; padding: 14px 18px; margin-bottom: 20px;
+    background: rgba(255,179,193,.08); color: var(--ink);
+  }
+  .error-summary:focus { outline-offset: 3px; }
+  .error-summary h3 { color: var(--danger); margin-bottom: 8px; }
+  .error-summary ul { margin: 0; padding-left: 20px; }
+  .error-summary a { color: var(--ink); font-weight: 600; }
+  .form-status {
+    margin-top: 18px; padding: 14px 18px; border-radius: 12px; background: var(--panel-2);
+    border: 1px solid var(--cyan); color: var(--ink);
+  }
+  .form-status[hidden] { display: none; }
+  .form-card .btn { width: 100%; margin-top: 4px; }
+  .note { color: var(--muted); font-size: .9rem; margin-top: 14px; }
+
+  /* ---------- FAQ ---------- */
+  .faq { display: grid; gap: 12px; margin-top: 24px; max-width: 760px; }
+  details {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 0 20px;
+  }
+  details[open] { border-color: var(--pink); }
+  summary {
+    cursor: pointer; font-weight: 700; min-height: 52px; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; list-style: none;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; font-size: 1.5rem; color: var(--pink); line-height: 1; flex: 0 0 auto; }
+  details[open] summary::after { content: "−"; }
+  summary:focus-visible { outline-offset: -3px; border-radius: 8px; }
+  details p { color: var(--muted); padding-bottom: 18px; margin: 0; }
+
+  /* ---------- Footer ---------- */
+  .site-footer {
+    border-top: 1px solid var(--line); background: #0d0618; color: var(--muted);
+    padding-block: 40px 56px; font-size: .95rem;
+  }
+  .site-footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
+  .site-footer a { color: var(--cyan); }
+
+  /* ---------- Motion & small screens ---------- */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  }
+  @media (max-width: 560px) {
+    .site-header nav a { padding: 0 8px; }
+    .form-card { padding: 20px; }
+    .section { padding-block: 56px; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Pool Party 95, back to top">Pool Party <span>95</span></a>
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#schedule">Schedule</a></li>
+        <li><a href="#tickets">Tickets</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- Hero -->
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="sun" aria-hidden="true"></div>
+    <div class="floor-wrap" aria-hidden="true"><div class="floor"></div></div>
+
+    <div class="wrap hero-inner">
+      <p class="eyebrow">Neon rollerskating night · Saturday, December 19, 2026</p>
+      <h1 id="hero-title">
+        <span class="t1">Pool Party</span>
+        <span class="t2">95</span>
+      </h1>
+      <p class="lede">Four hours of glide, gradients, and a DJ set tuned to a summer that never quite happened. Bring your wheels or rent a pair at the door.</p>
+
+      <div class="cta">
+        <a class="btn btn-primary" href="#tickets">Get tickets</a>
+        <a class="btn btn-ghost" href="#schedule">See the night</a>
+      </div>
+
+      <div class="countdown" role="group" aria-labelledby="cd-label">
+        <p class="cd-label" id="cd-label">Doors open in</p>
+        <ul class="cd-list" aria-describedby="cd-status">
+          <li><span class="cd-num" id="cd-days">0</span><span class="cd-unit">days</span></li>
+          <li><span class="cd-num" id="cd-hours">0</span><span class="cd-unit">hours</span></li>
+          <li><span class="cd-num" id="cd-mins">0</span><span class="cd-unit">minutes</span></li>
+        </ul>
+        <p class="cd-status" id="cd-status"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="section" id="about" aria-labelledby="about-title">
+    <div class="wrap">
+      <span class="eyebrow">The idea</span>
+      <h2 id="about-title">Glide like <span class="accent">it's 1995</span></h2>
+      <p class="lead">Pool Party 95 is an all-ages neon rink night: a mirror ball over the floor, a synth-pop DJ, a snack bar serving blue slushies, and an arcade corner by the exit. Skate laps, dance, or just sit at the rail and watch the lights go.</p>
+      <ul class="features">
+        <li>
+          <h3>Mirror-ball laps</h3>
+          <p>Lights go down at 10:15 for the slow skate. Bring a friend and hold hands on the long curve.</p>
+        </li>
+        <li>
+          <h3>Rentals on site</h3>
+          <p>Quad and inline rentals in sizes youth to adult. Helmets and wrist guards are available to borrow.</p>
+        </li>
+        <li>
+          <h3>Sensory-friendly hour</h3>
+          <p>From 7:30 to 8:00 the lights stay low, the music is quieter, and a calm room is open by the snack bar.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Schedule -->
+  <section class="section" id="schedule" aria-labelledby="schedule-title">
+    <div class="wrap">
+      <span class="eyebrow">Run of show</span>
+      <h2 id="schedule-title">The <span class="accent">night</span>, in order</h2>
+      <p>Times are approximate and run on rink time. Announcements happen over the PA before each block.</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-labelledby="schedule-caption">
+        <table>
+          <caption id="schedule-caption">Pool Party 95 schedule, Saturday, December 19, 2026</caption>
+          <thead>
+            <tr>
+              <th scope="col">Time</th>
+              <th scope="col">What's happening</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="time">7:00 PM</td><td>Doors open, rental desk and helmet check</td></tr>
+            <tr><td class="time">7:30 PM</td><td>Sensory-friendly hour, lights low</td></tr>
+            <tr><td class="time">8:00 PM</td><td>Crew skate: "Sunset Loop" warm-up lap</td></tr>
+            <tr><td class="time">8:45 PM</td><td>Limbo on Wheels dance contest</td></tr>
+            <tr><td class="time">9:30 PM</td><td>Synth-pop DJ set, full floor</td></tr>
+            <tr><td class="time">10:15 PM</td><td>Mirror-ball slow skate</td></tr>
+            <tr><td class="time">11:00 PM</td><td>Last call and closing lap</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tickets -->
+  <section class="section" id="tickets" aria-labelledby="tickets-title">
+    <div class="wrap tickets-layout">
+      <div>
+        <span class="eyebrow">Tickets</span>
+        <h2 id="tickets-title">Save your <span class="accent">spot</span></h2>
+        <p>Pick a ticket, add your details, and we'll confirm by email. Skate rental is included with the Pool Pass and the Crew pack.</p>
+
+        <form id="ticket-form" novalidate>
+          <div id="form-errors" class="error-summary" tabindex="-1" hidden>
+            <h3>Please fix these before submitting</h3>
+            <ul id="form-error-list"></ul>
+          </div>
+
+          <fieldset id="ticket-group" aria-describedby="ticket-err">
+            <legend>Choose a ticket</legend>
+            <div class="ticket-options">
+              <label class="ticket-card">
+                <input type="radio" name="ticket" value="General" data-price="35">
+                <span class="name">General</span>
+                <span class="price">$35<small>+ tax</small></span>
+                <span class="desc">Floor access for the full night. Rentals extra.</span>
+              </label>
+              <label class="ticket-card">
+                <input type="radio" name="ticket" value="Pool Pass" data-price="55">
+                <span class="name">Pool Pass</span>
+                <span class="price">$55<small>+ tax</small></span>
+                <span class="desc">Skate rental included, plus one blue slushie token.</span>
+              </label>
+              <label class="ticket-card">
+                <input type="radio" name="ticket" value="Crew (4-pack)" data-price="120">
+                <span class="name">Crew 4-pack</span>
+                <span class="price">$120<small>+ tax</small></span>
+                <span class="desc">Four Pool Pass tickets, saves $100 against singles.</span>
+              </label>
+            </div>
+            <p class="err" id="ticket-err" hidden>Choose one ticket type.</p>
+          </fieldset>
+
+          <p class="summary" id="ticket-summary" aria-live="polite">No ticket selected yet.</p>
+
+          <div class="field">
+            <label for="f-name">Full name</label>
+            <input type="text" id="f-name" name="name" autocomplete="name" required aria-describedby="f-name-err">
+            <p class="err" id="f-name-err" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="f-email">Email address</label>
+            <input type="email" id="f-email" name="email" autocomplete="email" inputmode="email" required aria-describedby="f-email-hint f-email-err">
+            <span class="hint" id="f-email-hint">We only use this to send your confirmation.</span>
+            <p class="err" id="f-email-err" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="f-size">Skate size (for rental)</label>
+            <select id="f-size" name="size" required aria-describedby="f-size-hint f-size-err">
+              <option value="">Choose a size</option>
+              <option value="youth">Youth (1–6)</option>
+              <option value="adult-s">Adult small (women 5–7, men 4–6)</option>
+              <option value="adult-m">Adult medium (women 8–9, men 7–9)</option>
+              <option value="adult-l">Adult large (women 10–11, men 10–12)</option>
+              <option value="none">I'll bring my own</option>
+            </select>
+            <span class="hint" id="f-size-hint">Pick "I'll bring my own" if you skate in your own wheels.</span>
+            <p class="err" id="f-size-err" hidden></p>
+          </div>
+
+          <div class="field">
+            <label class="check" for="f-consent">
+              <input type="checkbox" id="f-consent" name="consent" required aria-describedby="f-consent-err">
+              <span>I agree to the house rules: helmets for under-18s, no running on the floor, and respect for the crew.</span>
+            </label>
+            <p class="err" id="f-consent-err" hidden></p>
+          </div>
+
+          <button class="btn btn-primary" type="submit">Request my spot</button>
+          <p class="note">Doors and pricing are final on confirmation. Refunds are available up to 7 days before the event.</p>
+
+          <div id="form-success" class="form-status" role="status" hidden></div>
+        </form>
+      </div>
+
+      <aside aria-labelledby="venue-title" style="padding-top: 8px;">
+        <h3 id="venue-title">Venue and getting there</h3>
+        <p>The address is shared with confirmed ticket holders the day before, so the floor stays a surprise.</p>
+        <p>Step-free entry is available at the main door. Accessible parking is on the east lot. Service animals are welcome.</p>
+        <p><a href="#faq">Questions about access, rentals or age limits?</a></p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <span class="eyebrow">Good to know</span>
+      <h2 id="faq-title">Questions, <span class="accent">answered</span></h2>
+      <div class="faq">
+        <details>
+          <summary>Do I need to bring my own skates?</summary>
+          <p>No. Rentals are $8 at the desk and include quad or inline options. Reserve a size in the form to make sure we have your pair ready.</p>
+        </details>
+        <details>
+          <summary>Who can come?</summary>
+          <p>Pool Party 95 is all ages. Under-16s must be accompanied by an adult who stays on site for the whole night.</p>
+        </details>
+        <details>
+          <summary>Is it accessible?</summary>
+          <p>The main entrance and rental desk are step-free. There is a quiet room, a sensory-friendly hour from 7:30 to 8:00 PM, and a rail along the floor for skaters who want a steady hand.</p>
+        </details>
+        <details>
+          <summary>What is the policy on falls and protective gear?</summary>
+          <p>Helmets are strongly recommended and required for under-18s. Wrist guards and knee pads can be borrowed at the desk. Staff are trained in basic first aid.</p>
+        </details>
+        <details>
+          <summary>Can I get a refund?</summary>
+          <p>Yes, up to 7 days before the event. After that, tickets can be transferred to a friend by emailing the box office.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p><strong>Pool Party 95</strong> · Neon rollerskating night</p>
+    <p>Questions? <a href="#faq">Read the FAQ</a> or check the schedule above.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // ----- Countdown to doors (7:00 PM, viewer's local time) -----
+  var target = new Date(2026, 11, 19, 19, 0, 0);
+  var els = {
+    days: document.getElementById('cd-days'),
+    hours: document.getElementById('cd-hours'),
+    mins: document.getElementById('cd-mins'),
+    status: document.getElementById('cd-status')
+  };
+
+  function tick() {
+    var diff = target.getTime() - Date.now();
+    if (diff <= 0) {
+      els.days.textContent = '0';
+      els.hours.textContent = '0';
+      els.mins.textContent = '0';
+      els.status.textContent = 'The doors are open. See you on the floor.';
+      return;
+    }
+    var mins = Math.floor(diff / 60000);
+    els.days.textContent = String(Math.floor(mins / 1440));
+    els.hours.textContent = String(Math.floor((mins % 1440) / 60));
+    els.mins.textContent = String(mins % 60);
+    els.status.textContent = '';
+  }
+  tick();
+  setInterval(tick, 30000);
+
+  // ----- Ticket selection summary -----
+  var form = document.getElementById('ticket-form');
+  var summary = document.getElementById('ticket-summary');
+  form.addEventListener('change', function (e) {
+    if (e.target.name !== 'ticket') return;
+    var label = e.target.value;
+    summary.textContent = 'Selected: ' + label + ', $' + e.target.dataset.price + ' plus tax.';
+  });
+
+  // ----- Validation -----
+  function setError(input, errEl, message) {
+    if (message) {
+      errEl.textContent = message;
+      errEl.hidden = false;
+      if (input && input.setAttribute) input.setAttribute('aria-invalid', 'true');
+    } else {
+      errEl.textContent = '';
+      errEl.hidden = true;
+      if (input && input.setAttribute) input.removeAttribute('aria-invalid');
+    }
+    return !message;
+  }
+
+  var errorBox = document.getElementById('form-errors');
+  var errorList = document.getElementById('form-error-list');
+  var success = document.getElementById('form-success');
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    success.hidden = true;
+
+    var name = document.getElementById('f-name');
+    var email = document.getElementById('f-email');
+    var size = document.getElementById('f-size');
+    var consent = document.getElementById('f-consent');
+    var ticket = form.querySelector('input[name="ticket"]:checked');
+    var ticketGroup = document.getElementById('ticket-group');
+
+    var checks = [
+      { id: 'ticket-group', ok: setError(null, document.getElementById('ticket-err'), ticket ? '' : 'Choose one ticket type.'),
+        msg: 'Choose one ticket type.', target: 'ticket-group' },
+      { id: 'f-name', ok: setError(name, document.getElementById('f-name-err'),
+          name.value.trim().length >= 2 ? '' : 'Enter your name (at least 2 characters).'),
+        msg: 'Enter your name (at least 2 characters).', target: 'f-name' },
+      { id: 'f-email', ok: setError(email, document.getElementById('f-email-err'),
+          /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim()) ? '' : 'Enter an email address like name@example.com.'),
+        msg: 'Enter an email address like name@example.com.', target: 'f-email' },
+      { id: 'f-size', ok: setError(size, document.getElementById('f-size-err'),
+          size.value ? '' : 'Choose a skate size, or "I\'ll bring my own".'),
+        msg: 'Choose a skate size, or "I\'ll bring my own".', target: 'f-size' },
+      { id: 'f-consent', ok: setError(consent, document.getElementById('f-consent-err'),
+          consent.checked ? '' : 'Agree to the house rules to continue.'),
+        msg: 'Agree to the house rules to continue.', target: 'f-consent' }
+    ];
+
+    var failed = checks.filter(function (c) { return !c.ok; });
+    ticketGroup.removeAttribute('aria-invalid');
+
+    if (failed.length) {
+      errorList.innerHTML = '';
+      failed.forEach(function (c) {
+        var li = document.createElement('li');
+        var a = document.createElement('a');
+        a.href = '#' + c.target;
+        a.textContent = c.msg;
+        a.addEventListener('click', function (ev) {
+          ev.preventDefault();
+          var t = document.getElementById(c.target);
+          t.focus();
+          t.scrollIntoView({ block: 'center' });
+        });
+        li.appendChild(a);
+        errorList.appendChild(li);
+      });
+      errorBox.hidden = false;
+      errorBox.focus();
+      return;
+    }
+
+    errorBox.hidden = true;
+    errorList.innerHTML = '';
+    success.textContent = 'Thanks, ' + name.value.trim() + '. Your ' + ticket.value +
+      ' request is in. We will confirm by email at ' + email.value.trim() + '.';
+    success.hidden = false;
+    success.focus && success.setAttribute('tabindex', '-1');
+    success.focus();
+  });
+})();
+</script>
+</body>
+</html>

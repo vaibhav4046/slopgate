@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Kiln Works is a small pottery studio making stoneware tableware, vessels and drinkware by hand.">
+<title>Kiln Works — Shop</title>
+<style>
+  :root {
+    --paper: #F5EFE6;
+    --card: #FBF8F3;
+    --ink: #2A211C;
+    --muted: #6B5B50;          /* 5.7:1 on paper */
+    --clay: #9E4A2B;           /* 5.3:1 on paper, text and accents */
+    --clay-hover: #7F3A20;
+    --line: #D9CDBB;           /* decorative rules only */
+    --line-strong: #8A7A6C;    /* 3.6:1 on paper, control borders */
+    --night: #1E1915;
+    --night-muted: #BFB2A3;    /* 8.4:1 on night */
+    --gold: #D9A07A;           /* 7.7:1 on night */
+    --focus: #2A211C;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color-scheme: light;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 400 1rem/1.6 var(--sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  img, svg { max-width: 100%; display: block; }
+  a { color: inherit; }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 500; line-height: 1.15; margin: 0; }
+  p { margin: 0; }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 2px; }
+
+  .wrap { width: min(1120px, 100%); margin-inline: auto; padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px)); }
+  @media (min-width: 720px) { .wrap { padding-inline: max(32px, env(safe-area-inset-left, 0px)) max(32px, env(safe-area-inset-right, 0px)); } }
+
+  .sr-only {
+    position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+
+  .skip {
+    position: absolute; left: 16px; top: -100px; z-index: 100;
+    background: var(--ink); color: var(--paper); padding: 12px 18px; border-radius: 4px; text-decoration: none;
+  }
+  .skip:focus { top: 16px; }
+
+  /* Header */
+  .top { position: sticky; top: 0; z-index: 20; background: rgba(245, 239, 230, 0.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-block: 14px; }
+  .brand { font-family: var(--serif); font-size: 1.5rem; text-decoration: none; letter-spacing: 0.02em; }
+  .brand small { display: block; font: 600 0.72rem/1 var(--sans); letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); margin-top: 4px; }
+  .nav { display: flex; gap: 4px; flex-wrap: wrap; }
+  .nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; text-decoration: none; font-size: 0.95rem; border-radius: 4px; }
+  .nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+  .cart-btn {
+    display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px;
+    background: var(--ink); color: var(--paper); border: 0; border-radius: 999px; font: 600 0.95rem var(--sans); cursor: pointer;
+  }
+  .cart-btn:hover { background: #3d3129; }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 22px;
+    border-radius: 999px; border: 1px solid transparent; font: 600 0.98rem var(--sans); text-decoration: none; cursor: pointer;
+  }
+  .btn-primary { background: var(--clay); color: #fff; }
+  .btn-primary:hover { background: var(--clay-hover); }
+  .btn-ghost { background: transparent; color: var(--ink); border-color: var(--line-strong); }
+  .btn-ghost:hover { background: var(--ink); color: var(--paper); }
+
+  /* Hero */
+  .hero { padding-block: clamp(48px, 9vw, 110px); }
+  .hero .wrap { display: grid; gap: 48px; align-items: center; }
+  @media (min-width: 880px) { .hero .wrap { grid-template-columns: 1.1fr 0.9fr; } }
+  .eyebrow { font: 600 0.78rem/1.4 var(--sans); letter-spacing: 0.22em; text-transform: uppercase; color: var(--clay); margin-bottom: 18px; }
+  .hero h1 { font-size: clamp(2.5rem, 6vw, 4.4rem); letter-spacing: -0.01em; }
+  .hero h1 em { color: var(--clay); font-style: italic; }
+  .hero .lede { margin-top: 22px; max-width: 34em; font-size: 1.12rem; color: var(--muted); }
+  .hero .actions { margin-top: 32px; display: flex; gap: 12px; flex-wrap: wrap; }
+  .hero-art {
+    position: relative; aspect-ratio: 1; width: min(100%, 460px); margin-inline: auto; border-radius: 50%;
+    background:
+      radial-gradient(circle at 50% 38%, #F3B07E 0%, #C4623A 28%, #5A2A1A 58%, #1E1915 74%);
+    box-shadow: 0 30px 60px -30px rgba(42, 33, 28, 0.55);
+    display: grid; place-items: center; overflow: hidden;
+  }
+  .hero-art::after {
+    content: ""; position: absolute; inset: 9%; border-radius: 50%;
+    border: 1px solid rgba(245, 239, 230, 0.25);
+  }
+  .hero-art .flame {
+    width: 42%; aspect-ratio: 2 / 3; background: linear-gradient(#FBE2C2, #E08A52);
+    border-radius: 50% 50% 40% 40% / 18% 18% 30% 30%; opacity: 0.92;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-art .flame { animation: breathe 6s ease-in-out infinite; }
+    @keyframes breathe { 50% { transform: scale(1.04); } }
+  }
+
+  /* Shop */
+  section { scroll-margin-top: 96px; }
+  .shop { padding-block: clamp(40px, 7vw, 80px); }
+  .shop-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; margin-bottom: 28px; }
+  .shop-head h2 { font-size: clamp(2rem, 4vw, 2.8rem); }
+  .toolbar { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; justify-content: space-between; padding-block: 16px; border-block: 1px solid var(--line); margin-bottom: 32px; }
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; }
+  .filter {
+    min-height: 44px; padding: 0 16px; border-radius: 999px; cursor: pointer;
+    background: transparent; color: var(--ink); border: 1px solid var(--line-strong); font: 500 0.95rem var(--sans);
+  }
+  .filter:hover { background: #EDE4D6; }
+  .filter[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .sort { display: flex; align-items: center; gap: 10px; }
+  .sort label { font-size: 0.95rem; color: var(--muted); }
+  .sort select {
+    min-height: 44px; padding: 0 36px 0 12px; border-radius: 6px; border: 1px solid var(--line-strong);
+    background: var(--card); color: var(--ink); font: 500 0.95rem var(--sans); appearance: auto;
+  }
+  .count { font-size: 0.92rem; color: var(--muted); margin-bottom: 20px; }
+
+  .grid { list-style: none; padding: 0; margin: 0; display: grid; gap: 24px; grid-template-columns: 1fr; }
+  @media (min-width: 560px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 900px) { .grid { grid-template-columns: repeat(4, 1fr); } }
+
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; height: 100%; transition: transform .25s ease, box-shadow .25s ease; }
+  .card:hover { transform: translateY(-3px); box-shadow: 0 18px 36px -24px rgba(42, 33, 28, 0.45); }
+  @media (prefers-reduced-motion: reduce) { .card, html { transition: none; scroll-behavior: auto; } .card:hover { transform: none; } }
+  .stage { aspect-ratio: 4 / 3.2; display: grid; place-items: center; background: var(--tint, #EAE2D3); position: relative; }
+  .vessel {
+    background: var(--glaze); position: relative;
+    box-shadow: inset -14px -16px 0 rgba(0, 0, 0, 0.08), inset 10px 10px 0 rgba(255, 255, 255, 0.12);
+  }
+  .shape-bowl     { width: 66%; aspect-ratio: 2 / 1; border-radius: 0 0 999px 999px; }
+  .shape-vase     { width: 36%; aspect-ratio: 3 / 4.5; border-radius: 50% 50% 40% 40% / 18% 18% 30% 30%; }
+  .shape-mug      { width: 40%; aspect-ratio: 4 / 4.6; border-radius: 6px 6px 22px 22px; }
+  .shape-plate    { width: 72%; aspect-ratio: 1; border-radius: 50%; }
+  .shape-plate::after { content: ""; position: absolute; inset: 16%; border-radius: 50%; border: 2px solid rgba(0, 0, 0, 0.08); }
+  .shape-carafe   { width: 36%; aspect-ratio: 3 / 5.2; border-radius: 40% 40% 22% 22% / 30% 30% 15% 15%; }
+  .shape-planter  { width: 56%; aspect-ratio: 5 / 3.6; border-radius: 4px 4px 30px 30px / 4px 4px 20px 20px; }
+  .shape-bud      { width: 20%; aspect-ratio: 1 / 3.2; border-radius: 50% 50% 30% 30%; }
+  .shape-tumbler  { width: 32%; aspect-ratio: 2 / 3; border-radius: 4px 4px 16px 16px; }
+
+  .card-body { padding: 20px 20px 22px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+  .cat { font: 600 0.72rem/1.4 var(--sans); letter-spacing: 0.16em; text-transform: uppercase; color: var(--clay); }
+  .card h3 { font-size: 1.4rem; margin-top: 2px; }
+  .card .desc { color: var(--muted); font-size: 0.95rem; flex: 1; }
+  .card .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px; }
+  .price { font: 600 1.1rem var(--sans); }
+  .add {
+    min-height: 44px; padding: 0 16px; border-radius: 999px; cursor: pointer;
+    background: var(--ink); color: var(--paper); border: 0; font: 600 0.92rem var(--sans);
+  }
+  .add:hover { background: #3d3129; }
+
+  /* Studio */
+  .studio { background: var(--night); color: var(--paper); padding-block: clamp(64px, 10vw, 120px); }
+  .studio .wrap { display: grid; gap: 40px; }
+  @media (min-width: 880px) { .studio .wrap { grid-template-columns: 1fr 1fr; align-items: start; } }
+  .studio .eyebrow { color: var(--gold); }
+  .studio h2 { font-size: clamp(2rem, 4.2vw, 3rem); }
+  .studio p { color: var(--night-muted); margin-top: 16px; max-width: 36em; }
+  .values { list-style: none; padding: 0; margin: 0; display: grid; gap: 0; }
+  .values li { padding-block: 22px; border-top: 1px solid rgba(245, 239, 230, 0.16); }
+  .values li:last-child { border-bottom: 1px solid rgba(245, 239, 230, 0.16); }
+  .values h3 { font-size: 1.3rem; color: var(--gold); }
+  .values p { margin-top: 6px; }
+
+  /* Visit */
+  .visit { padding-block: clamp(56px, 8vw, 96px); }
+  .visit .wrap { display: grid; gap: 32px; }
+  @media (min-width: 880px) { .visit .wrap { grid-template-columns: 1fr 1fr; align-items: start; } }
+  .visit h2 { font-size: clamp(2rem, 4vw, 2.8rem); }
+  .visit address { font-style: normal; margin-top: 18px; line-height: 1.8; font-size: 1.05rem; }
+  .hours { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 10px 28px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 26px; }
+  .hours dt { font-weight: 600; }
+  .hours dd { margin: 0; color: var(--muted); }
+
+  /* Footer */
+  footer { background: var(--night); color: var(--night-muted); padding-block: 36px; font-size: 0.92rem; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: center; }
+  footer a { color: var(--paper); }
+  footer a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  footer :focus-visible { outline-color: var(--gold); }
+
+  /* Cart dialog */
+  dialog#cart {
+    width: min(440px, calc(100% - 32px)); max-height: calc(100dvh - 32px); margin: auto; padding: 0;
+    border: 1px solid var(--line-strong); border-radius: 16px; background: var(--card); color: var(--ink);
+    box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.5);
+  }
+  dialog#cart::backdrop { background: rgba(30, 25, 21, 0.55); }
+  dialog#cart[open] { display: flex; flex-direction: column; }
+  .dlg-head { display: flex; justify-content: space-between; align-items: center; padding: 20px 22px; border-bottom: 1px solid var(--line); }
+  .dlg-head h2 { font-size: 1.6rem; }
+  .icon-btn {
+    min-width: 44px; min-height: 44px; border-radius: 999px; border: 1px solid var(--line-strong);
+    background: transparent; color: var(--ink); cursor: pointer; font: 500 0.92rem var(--sans); padding: 0 14px;
+  }
+  .icon-btn:hover { background: #EDE4D6; }
+  .dlg-body { padding: 8px 22px; overflow-y: auto; }
+  .lines { list-style: none; margin: 0; padding: 0; }
+  .lines li { display: grid; grid-template-columns: 1fr auto; gap: 8px 12px; padding-block: 16px; border-bottom: 1px solid var(--line); }
+  .lines .name { font-weight: 600; }
+  .lines .meta { color: var(--muted); font-size: 0.9rem; }
+  .qty { display: inline-flex; align-items: center; gap: 6px; grid-column: 1 / -1; justify-self: start; }
+  .qty button { min-width: 44px; min-height: 44px; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--paper); color: var(--ink); font: 600 1rem var(--sans); cursor: pointer; }
+  .qty button:hover { background: #EDE4D6; }
+  .qty output { min-width: 2.5em; text-align: center; font-weight: 600; }
+  .remove { grid-column: 2; grid-row: 1; background: none; border: 0; color: var(--clay); text-decoration: underline; text-underline-offset: 4px; min-height: 44px; cursor: pointer; font: 500 0.92rem var(--sans); }
+  .empty { padding: 28px 0; color: var(--muted); }
+  .dlg-foot { padding: 20px 22px 22px; border-top: 1px solid var(--line); display: grid; gap: 14px; }
+  .subtotal { display: flex; justify-content: space-between; font-weight: 600; font-size: 1.05rem; }
+  .checkout-note { color: var(--muted); font-size: 0.9rem; min-height: 1.4em; }
+  .dlg-foot .btn-primary { width: 100%; }
+</style>
+</head>
+<body>
+<a class="skip" href="#shop">Skip to shop</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top">Kiln Works<small>Pottery Studio</small></a>
+    <nav class="nav" aria-label="Main">
+      <a href="#shop">Shop</a>
+      <a href="#studio">Studio</a>
+      <a href="#visit">Visit</a>
+    </nav>
+    <button class="cart-btn" type="button" id="cart-open" aria-haspopup="dialog">
+      Cart <span id="cart-count">(0)</span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Stoneware, made by hand</p>
+        <h1 id="hero-title">Made slowly, fired once, <em>kept for good.</em></h1>
+        <p class="lede">Every piece at Kiln Works is thrown, trimmed and glazed in our studio, then fired in a wood-burning kiln that we tend ourselves. Small batches mean some pieces are one of a kind.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#shop">Shop the collection</a>
+          <a class="btn btn-ghost" href="#studio">Our process</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="flame"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="shop" id="shop" aria-labelledby="shop-title">
+    <div class="wrap">
+      <div class="shop-head">
+        <h2 id="shop-title">The Collection</h2>
+      </div>
+
+      <div class="toolbar">
+        <div class="filters" role="group" aria-label="Filter by category">
+          <button type="button" class="filter" data-filter="All" aria-pressed="true">All</button>
+          <button type="button" class="filter" data-filter="Tableware" aria-pressed="false">Tableware</button>
+          <button type="button" class="filter" data-filter="Vessels" aria-pressed="false">Vessels</button>
+          <button type="button" class="filter" data-filter="Drinkware" aria-pressed="false">Drinkware</button>
+        </div>
+        <div class="sort">
+          <label for="sort">Sort by</label>
+          <select id="sort">
+            <option value="featured">Featured</option>
+            <option value="low">Price: low to high</option>
+            <option value="high">Price: high to low</option>
+          </select>
+        </div>
+      </div>
+
+      <p class="count" id="count" role="status" aria-live="polite"></p>
+
+      <ul class="grid" id="grid"></ul>
+    </div>
+  </section>
+
+  <section class="studio" id="studio" aria-labelledby="studio-title">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">The studio</p>
+        <h2 id="studio-title">Small batches, honest clay.</h2>
+        <p>We work with local clays and mix our own glazes from minerals and ash. Each firing is a small negotiation with the kiln, and we think the results carry that conversation.</p>
+      </div>
+      <ul class="values">
+        <li>
+          <h3>Thrown by hand</h3>
+          <p>Every bowl, mug and vase starts on the wheel. No molds, no shortcuts.</p>
+        </li>
+        <li>
+          <h3>Fired in wood</h3>
+          <p>Our kiln runs on seasoned hardwood, so flame and ash leave marks no two pieces share.</p>
+        </li>
+        <li>
+          <h3>Made to last</h3>
+          <p>Stoneware is fired hot enough to be dishwasher safe and oven safe. It is meant for daily use.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="visit" id="visit" aria-labelledby="visit-title">
+    <div class="wrap">
+      <div>
+        <h2 id="visit-title">Visit the studio</h2>
+        <address>
+          Kiln Works Pottery Studio<br>
+          214 Foundry Lane<br>
+          Riverside, Unit 3
+        </address>
+      </div>
+      <dl class="hours">
+        <dt>Tuesday to Friday</dt><dd>10:00 to 18:00</dd>
+        <dt>Saturday</dt><dd>10:00 to 16:00</dd>
+        <dt>Sunday and Monday</dt><dd>Closed</dd>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>&copy; Kiln Works. Hand-thrown stoneware.</p>
+    <nav aria-label="Footer">
+      <a href="#shop">Shop</a> &middot; <a href="#studio">Studio</a> &middot; <a href="#visit">Visit</a>
+    </nav>
+  </div>
+</footer>
+
+<dialog id="cart" aria-labelledby="cart-title">
+  <div class="dlg-head">
+    <h2 id="cart-title">Your cart</h2>
+    <button type="button" class="icon-btn" id="cart-close">Close</button>
+  </div>
+  <div class="dlg-body">
+    <p class="empty" id="cart-empty">Your cart is empty. Browse the collection to add a piece.</p>
+    <ul class="lines" id="cart-lines"></ul>
+  </div>
+  <div class="dlg-foot" id="cart-foot" hidden>
+    <div class="subtotal"><span>Subtotal</span><span id="subtotal">$0</span></div>
+    <button type="button" class="btn btn-primary" id="checkout">Checkout</button>
+    <p class="checkout-note" id="checkout-note"></p>
+  </div>
+</dialog>
+
+<p class="sr-only" id="announce" role="status" aria-live="polite"></p>
+
+<script>
+  const PRODUCTS = [
+    { id: 1, name: "Ember Bowl", cat: "Tableware", price: 58, shape: "shape-bowl", glaze: "#B5583A", tint: "#E8D3C4", desc: "Wide stoneware bowl with a rust-red ember glaze." },
+    { id: 2, name: "Tide Vase", cat: "Vessels", price: 124, shape: "shape-vase", glaze: "#5E7D86", tint: "#D5DEDD", desc: "Hand-thrown vase in a slow blue tide glaze." },
+    { id: 3, name: "Field Mug", cat: "Drinkware", price: 32, shape: "shape-mug", glaze: "#C9B79C", tint: "#EAE2D3", desc: "Everyday mug in oatmeal stoneware, sized for two hands." },
+    { id: 4, name: "Dune Plate Set", cat: "Tableware", price: 96, shape: "shape-plate", glaze: "#D6C2A0", tint: "#F0E8DA", desc: "Set of two dinner plates in a matte sand glaze." },
+    { id: 5, name: "Ash Carafe", cat: "Vessels", price: 88, shape: "shape-carafe", glaze: "#8F8B84", tint: "#E2E0DB", desc: "Tall carafe with a soft ash finish and a pouring lip." },
+    { id: 6, name: "Moss Planter", cat: "Vessels", price: 72, shape: "shape-planter", glaze: "#8C9A7B", tint: "#DCE2D3", desc: "Low planter in sage glaze, with a drainage hole." },
+    { id: 7, name: "Bud Vase Trio", cat: "Vessels", price: 54, shape: "shape-bud", glaze: "#A8694D", tint: "#EBD9CC", desc: "Three small vases for single stems, glazed in clay." },
+    { id: 8, name: "Coast Tumbler Pair", cat: "Drinkware", price: 44, shape: "shape-tumbler", glaze: "#9FB8B0", tint: "#DDE8E4", desc: "Pair of tumblers in a pale seafoam crackle glaze." }
+  ];
+
+  const state = { filter: "All", sort: "featured", cart: new Map() };
+
+  const $ = (id) => document.getElementById(id);
+  const grid = $("grid"), count = $("count"), announce = $("announce");
+  const cartDlg = $("cart"), cartOpen = $("cart-open"), cartLines = $("cart-lines");
+  const money = (n) => "$" + n.toLocaleString("en-US");
+
+  function setAnnounce(msg) {
+    announce.textContent = "";
+    requestAnimationFrame(() => { announce.textContent = msg; });
+  }
+
+  function visibleProducts() {
+    let items = PRODUCTS.filter((p) => state.filter === "All" || p.cat === state.filter);
+    if (state.sort === "low") items = [...items].sort((a, b) => a.price - b.price);
+    if (state.sort === "high") items = [...items].sort((a, b) => b.price - a.price);
+    return items;
+  }
+
+  function renderGrid() {
+    const items = visibleProducts();
+    grid.innerHTML = items.map((p) => `
+      <li>
+        <article class="card">
+          <div class="stage" style="--tint:${p.tint}" aria-hidden="true">
+            <div class="vessel ${p.shape}" style="--glaze:${p.glaze}"></div>
+          </div>
+          <div class="card-body">
+            <p class="cat">${p.cat}</p>
+            <h3>${p.name}</h3>
+            <p class="desc">${p.desc}</p>
+            <div class="row">
+              <span class="price">${money(p.price)}</span>
+              <button type="button" class="add" data-add="${p.id}">Add to cart<span class="sr-only"> ${p.name}</span></button>
+            </div>
+          </div>
+        </article>
+      </li>`).join("");
+    count.textContent = `Showing ${items.length} ${items.length === 1 ? "piece" : "pieces"}`;
+  }
+
+  function cartTotals() {
+    let qty = 0, total = 0;
+    for (const [id, n] of state.cart) {
+      const p = PRODUCTS.find((x) => x.id === id);
+      qty += n; total += p.price * n;
+    }
+    return { qty, total };
+  }
+
+  function renderCart() {
+    const { qty, total } = cartTotals();
+    $("cart-count").textContent = `(${qty})`;
+    cartOpen.setAttribute("aria-label", `Cart, ${qty} ${qty === 1 ? "item" : "items"}`);
+    $("cart-empty").hidden = qty > 0;
+    $("cart-foot").hidden = qty === 0;
+    $("subtotal").textContent = money(total);
+    cartLines.innerHTML = [...state.cart].map(([id, n]) => {
+      const p = PRODUCTS.find((x) => x.id === id);
+      return `
+        <li>
+          <div>
+            <p class="name">${p.name}</p>
+            <p class="meta">${money(p.price)} each</p>
+          </div>
+          <button type="button" class="remove" data-act="rm" data-id="${id}" aria-label="Remove ${p.name} from cart">Remove</button>
+          <div class="qty" role="group" aria-label="Quantity for ${p.name}">
+            <button type="button" data-act="dec" data-id="${id}" aria-label="Decrease quantity of ${p.name}">&minus;</button>
+            <output aria-live="polite">${n}</output>
+            <button type="button" data-act="inc" data-id="${id}" aria-label="Increase quantity of ${p.name}">+</button>
+          </div>
+        </li>`;
+    }).join("");
+  }
+
+  function addToCart(id) {
+    const p = PRODUCTS.find((x) => x.id === id);
+    state.cart.set(id, (state.cart.get(id) || 0) + 1);
+    renderCart();
+    setAnnounce(`${p.name} added to cart. ${cartTotals().qty} items in cart.`);
+  }
+
+  // Events: filters, sort, add buttons (delegated)
+  document.querySelector(".filters").addEventListener("click", (e) => {
+    const btn = e.target.closest("button[data-filter]");
+    if (!btn) return;
+    state.filter = btn.dataset.filter;
+    document.querySelectorAll(".filter").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+    renderGrid();
+  });
+
+  $("sort").addEventListener("change", (e) => {
+    state.sort = e.target.value;
+    renderGrid();
+  });
+
+  grid.addEventListener("click", (e) => {
+    const btn = e.target.closest("button[data-add]");
+    if (btn) addToCart(Number(btn.dataset.add));
+  });
+
+  // Cart dialog
+  cartOpen.addEventListener("click", () => {
+    $("checkout-note").textContent = "";
+    cartDlg.showModal();
+  });
+  $("cart-close").addEventListener("click", () => cartDlg.close());
+  cartDlg.addEventListener("close", () => cartOpen.focus());
+
+  cartLines.addEventListener("click", (e) => {
+    const btn = e.target.closest("button[data-act]");
+    if (!btn) return;
+    const id = Number(btn.dataset.id);
+    const p = PRODUCTS.find((x) => x.id === id);
+    const act = btn.dataset.act;
+    let n = state.cart.get(id) || 0;
+    if (act === "inc") n += 1;
+    if (act === "dec") n -= 1;
+    if (act === "rm") n = 0;
+
+    // Keep focus sensible when a row disappears or a quantity changes
+    const focusTarget = act === "rm" ? null : btn.dataset.act;
+    if (n <= 0) state.cart.delete(id); else state.cart.set(id, n);
+    renderCart();
+
+    if (act === "rm") {
+      setAnnounce(`${p.name} removed from cart.`);
+      const first = cartLines.querySelector("button");
+      (first || $("cart-close")).focus();
+    } else {
+      const restore = cartLines.querySelector(`button[data-act="${focusTarget}"][data-id="${id}"]`);
+      if (restore) restore.focus();
+      else (cartLines.querySelector("button") || $("cart-close")).focus();
+      setAnnounce(n > 0 ? `${p.name}, quantity ${n}.` : `${p.name} removed from cart.`);
+    }
+  });
+
+  $("checkout").addEventListener("click", () => {
+    $("checkout-note").textContent = "Checkout is not connected in this preview.";
+    setAnnounce("Checkout is not connected in this preview.");
+  });
+
+  renderGrid();
+  renderCart();
+</script>
+</body>
+</html>

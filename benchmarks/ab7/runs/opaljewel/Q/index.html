@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Opal &amp; Ivory: Vintage Jewellery</title>
+<meta name="description" content="Opal & Ivory, a boutique of vintage and antique jewellery chosen for its Art Deco lines.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Italiana&family=Jost:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#110a04;--surface:#1d150b;--ink:#ffefdd;--muted:#c8bcae;--heading:#ffefdd;--link:#d9af61;--accent:#d9af61;--fill:#d9af61;--fill-hover:#edc374;--on-fill:#161107;--accent2:#b59b62;--line:#372f26;--font-display:"Italiana",Georgia,serif;--font-body:"Jost",sans-serif;--font-mono:"Red Hat Mono",monospace;--w-display:400;--step-n1:clamp(0.875rem,0.875rem + 0vw,0.875rem);--step-0:clamp(1rem,0.9643rem + 0.1786vw,1.125rem);--step-1:clamp(1.05rem,0.8071rem + 1.2143vw,1.9rem);--step-2:clamp(1.267rem,0.9053rem + 1.8086vw,2.533rem);--step-3:clamp(1.688rem,1.2054rem + 2.4129vw,3.377rem);--step-4:clamp(2.251rem,1.6081rem + 3.2143vw,4.501rem);--step-5:clamp(3rem,2.1429rem + 4.2857vw,6rem);--lh-display:1.15;--track-display:0em;--lh-body:1.7;--s-2:0.5rem;--s-3:0.75rem;--s-4:1rem;--s-5:1.5rem;--s-6:2rem;--s-7:3rem;--s-8:4rem;--section-pad:clamp(3rem,2rem + 3vw,6rem);--hero-min:64svh;--measure:60ch;--gap:var(--s-5);--r-card:0;--shadow:none;--d-fast:200ms;--d-base:300ms;--d-slow:600ms;--e-out:cubic-bezier(.25,1,.5,1);--e-inout:cubic-bezier(.45,0,.55,1)}
+*{box-sizing:border-box}body{margin:0;background-color:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:var(--step-0);line-height:var(--lh-body);text-wrap:pretty;overflow-x:clip}h1,h2,h3{font-family:var(--font-display);font-weight:var(--w-display);line-height:var(--lh-display);letter-spacing:var(--track-display);color:var(--heading);margin:0 0 var(--s-5);text-wrap:balance}h1{font-size:var(--step-5)}h2{font-size:var(--step-3)}h3{font-size:var(--step-1)}section{padding-block:var(--section-pad)}.hero{min-block-size:var(--hero-min);padding-block:clamp(3rem,6vw,6rem) clamp(4rem,7vw,8rem)}p,li{max-width:60ch}nav a{display:inline-flex;align-items:center;min-height:44px;padding-inline:.5rem}@media (min-width:48rem){.menu-btn{display:none!important}}.g>*{min-inline-size:0}small,figcaption{font-size:var(--step-n1);color:var(--muted)}a{color:var(--link);text-underline-offset:.2em}a:hover{color:var(--ink)}:focus-visible{outline:3px solid var(--accent);outline-offset:3px}.btn{display:inline-flex;align-items:center;min-height:44px;padding:.75em 1.4em;border:0;background:var(--fill);color:var(--on-fill);font:600 var(--step-0)/1 var(--font-body);text-decoration:none;cursor:pointer;transition:transform var(--d-fast) var(--e-out),background-color var(--d-fast)}.btn:hover{background:var(--fill-hover);color:var(--on-fill)}.btn:active{transform:translate3d(0,1px,0)}.btn{border-radius:0;border:2px solid var(--ink);background:var(--fill);color:var(--on-fill)}.btn:hover{background:var(--ink);color:var(--bg)}pre{white-space:pre-wrap;overflow-wrap:anywhere;max-inline-size:100%}header nav{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-3)}.menu-toggle{display:none}@media (max-width:48rem){.menu-toggle{display:inline-flex}}.skip{position:absolute;left:-999px;top:auto;background:var(--fill);color:var(--on-fill);padding:.5rem 1rem;z-index:10}.skip:focus{left:1rem;top:1rem}img,svg{display:block;max-inline-size:100%;block-size:auto}@media (prefers-reduced-motion:reduce){.btn{transition:none}}@media (prefers-contrast:more){:root{--muted:var(--ink);--line:currentColor}}@media (forced-colors:active){.btn{border:1px solid}}
+:root body h1{font-size:clamp(1.25rem,1rem + .8vw,1.75rem);margin:0}.hero{min-block-size:0;padding-block:var(--s-4)}
+
+/* ---- layout ---- */
+.wrap{width:100%;max-width:72rem;margin-inline:auto;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
+.top{border-block-end:1px solid var(--line)}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s-3);padding-block:var(--s-3)}
+.brand{font-family:var(--font-display);font-size:var(--step-1);color:var(--heading);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.top nav a{color:var(--ink);text-decoration:none}
+.top nav a:hover{color:var(--link);text-decoration:underline}
+.menu-toggle{align-items:center;min-height:44px;padding:.5rem 1rem;background:transparent;color:var(--ink);border:2px solid var(--ink);font:600 var(--step-0)/1 var(--font-body);cursor:pointer}
+@media (max-width:48rem){nav.is-closed{display:none}}
+@media (min-width:48rem){nav.is-closed{display:flex}}
+.hero-row{display:grid;gap:var(--s-5);align-items:center}
+@media (min-width:48rem){.hero-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.hero-row>*{min-width:0}
+.lede{font-size:var(--step-0);color:var(--muted);margin:0 0 var(--s-5)}
+.art{inline-size:100%;block-size:auto;max-block-size:12rem}
+.cards{display:grid;gap:var(--s-5);grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));list-style:none;padding:0;margin:0}
+.cards>li{min-width:0}
+.card{background:var(--surface);border:1px solid var(--line);display:flex;flex-direction:column;height:100%}
+.card figure{margin:0}
+.card img{inline-size:100%;block-size:12rem;object-fit:cover}
+.card figcaption{padding:var(--s-2) var(--s-3)}
+.card-body{padding:var(--s-4);display:flex;flex-direction:column;gap:var(--s-3);flex:1}
+.card-body h3{margin:0}
+.price{margin:0;color:var(--muted)}
+.card-body .btn{margin-top:auto;justify-content:center}
+.feature{display:grid;gap:var(--s-6);align-items:center}
+@media (min-width:48rem){.feature{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.feature>*{min-width:0}
+.frame{border:1px solid var(--accent2);padding:var(--s-2);margin:0}
+.frame img{inline-size:100%}
+.rule{border:0;block-size:1px;background:var(--line);position:relative;margin-block:var(--s-5)}
+.rule::after{content:"";position:absolute;left:50%;top:50%;inline-size:.6rem;block-size:.6rem;background:var(--accent2);transform:translate(-50%,-50%) rotate(45deg)}
+.list{list-style:none;padding:0;margin:0 0 var(--s-5)}
+.list li{border-block-end:1px solid var(--line);padding-block:var(--s-2)}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-3)}
+.linkbtn{background:none;border:0;color:var(--link);text-decoration:underline;text-underline-offset:.2em;min-height:44px;padding:0 .5rem;font:inherit;cursor:pointer}
+.linkbtn:hover{color:var(--ink)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.foot{border-block-start:1px solid var(--line);padding-block:var(--s-6);font-size:var(--step-n1);color:var(--muted)}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:var(--s-4);justify-content:space-between;align-items:center}
+
+/* ---- motion (reduced-motion safe) ---- */
+@media (prefers-reduced-motion:no-preference){.rv{animation:fade var(--d-slow) var(--e-out) both;animation-delay:calc(var(--i,0)*90ms)}@keyframes fade{from{opacity:0}}}
+@media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){main section>*{animation:reveal linear forwards;animation-timeline:view();animation-range:entry 0% entry 40%}@keyframes reveal{from{transform:translate3d(0,1.5rem,0)}}}}
+@media (prefers-reduced-motion:no-preference){.draw path,.draw rect{stroke-dasharray:1;stroke-dashoffset:1;animation:draw var(--d-slow) var(--e-out) forwards;animation-delay:calc(var(--k,0)*25ms)}@keyframes draw{to{stroke-dashoffset:0}}}
+/* ---- surgical delta, check pass 1 ---- */
+h1{font-size:clamp(2.75rem,1rem + 6vw,6rem);line-height:1.05;}
+body{font-size:1rem;}
+a.btn,button,nav a,[class*=btn]{min-height:44px}
+a.btn,nav a{display:inline-flex;align-items:center}
+section{padding-block:clamp(4rem,7vw,8rem)}
+section#top{padding-block:clamp(3rem,6vw,6rem) clamp(4rem,7vw,8rem)}
+.cards{gap:1.5rem}
+.skip{min-height:44px;display:inline-flex;align-items:center}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top">Opal &amp; Ivory</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="is-closed" aria-label="Main">
+      <a href="#catalogue">Catalogue</a>
+      <a href="#about">About</a>
+      <a href="#visit">Visit</a>
+      <a href="#enquiry">Enquiry list: <span id="count">0</span> pieces</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="wrap hero-row">
+      <div>
+        <h1 id="hero-title" class="rv" style="--i:0">Opal &amp; Ivory</h1>
+        <p class="lede rv" style="--i:1">Vintage and antique jewellery chosen for its Art Deco lines: rings, brooches, pendants and earrings.</p>
+      </div>
+      <div class="rv" style="--i:2">
+        <svg class="art draw" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect width="1200" height="640" fill="#110a04"/><g fill="none" stroke="#d9af61" stroke-width="2"><path d="M478 650L100 650" pathLength="1" style="--k:0"/><path d="M478 643L-57 590" pathLength="1" style="--k:1"/><path d="M479 636L108 563" pathLength="1" style="--k:2"/><path d="M481 630L-34 474" pathLength="1" style="--k:3"/><path d="M483 623L134 479" pathLength="1" style="--k:4"/><path d="M486 617L11 363" pathLength="1" style="--k:5"/><path d="M489 611L175 401" pathLength="1" style="--k:6"/><path d="M493 606L78 264" pathLength="1" style="--k:7"/><path d="M498 601L231 333" pathLength="1" style="--k:8"/><path d="M503 596L162 180" pathLength="1" style="--k:9"/><path d="M509 592L299 278" pathLength="1" style="--k:10"/><path d="M515 588L261 114" pathLength="1" style="--k:11"/><path d="M521 585L376 236" pathLength="1" style="--k:12"/><path d="M527 583L371 68" pathLength="1" style="--k:13"/><path d="M534 581L460 211" pathLength="1" style="--k:14"/><path d="M541 580L488 45" pathLength="1" style="--k:15"/><path d="M548 580L548 202" pathLength="1" style="--k:16"/><path d="M554 580L607 45" pathLength="1" style="--k:17"/><path d="M561 581L635 211" pathLength="1" style="--k:18"/><path d="M568 583L724 68" pathLength="1" style="--k:19"/><path d="M574 585L719 236" pathLength="1" style="--k:20"/><path d="M581 588L834 114" pathLength="1" style="--k:21"/><path d="M586 592L796 278" pathLength="1" style="--k:22"/><path d="M592 596L933 180" pathLength="1" style="--k:23"/><path d="M597 601L864 333" pathLength="1" style="--k:24"/><path d="M602 606L1018 264" pathLength="1" style="--k:25"/><path d="M606 611L920 401" pathLength="1" style="--k:26"/><path d="M609 617L1084 363" pathLength="1" style="--k:27"/><path d="M612 623L961 479" pathLength="1" style="--k:28"/><path d="M615 630L1129 474" pathLength="1" style="--k:29"/><path d="M616 636L987 563" pathLength="1" style="--k:30"/><path d="M617 643L1153 590" pathLength="1" style="--k:31"/><path d="M618 650L996 650" pathLength="1" style="--k:32"/><path d="M368 650A179 179 0 0 1 727 650" pathLength="1" style="--k:32"/><path d="M260 650A288 288 0 0 1 836 650" pathLength="1" style="--k:33"/><path d="M151 650A397 397 0 0 1 944 650" pathLength="1" style="--k:34"/><rect x="22" y="22" width="1156" height="596" pathLength="1" style="--k:36"/><rect x="34" y="34" width="1132" height="572" pathLength="1" style="--k:37"/></g><polygon points="348,650 348,610 408,610 408,570 478,570 478,530 618,530 618,570 688,570 688,610 748,610 748,650" fill="#1d150b" stroke="#d9af61" stroke-width="2"/></svg>
+      </div>
+    </div>
+  </section>
+
+  <section id="catalogue" class="catalogue" aria-labelledby="cat-title">
+    <div class="wrap">
+      <h2 id="cat-title" class="rv" style="--i:0">The catalogue</h2>
+      <ul class="cards">
+        <li>
+          <article class="card">
+            <figure>
+              <img src="https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9zdGF0aWMvaW1hZ2VzL3dlYnNpdGUvMjAyMy0wMi9sYWNtYTIwNDg3My1pbWFnZS5qcGc.jpg" width="1858" height="1464" alt="Silver ring set with a carnelian stone" loading="eager" fetchpriority="high">
+              <figcaption>Photo: <a href="https://www.rawpixel.com/image/11801429/ring" rel="noopener">lacma</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license noopener">CC0</a>, via Openverse</figcaption>
+            </figure>
+            <div class="card-body">
+              <h3>Silver ring with carnelian</h3>
+              <p class="price">Price on enquiry</p>
+              <button class="btn" type="button" data-item="Silver ring with carnelian">Add to enquiry<span class="sr-only">: Silver ring with carnelian</span></button>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="card">
+            <figure>
+              <img src="https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9zdGF0aWMvZmlsZXMvd2Vic2l0ZS8yMDIzLTA0L3dhbTIwMjE1LWltYWdlLmpwZw.jpg" width="1800" height="1488" alt="Ring carved with an intaglio of the god Mercury" loading="lazy">
+              <figcaption>Photo: <a href="https://www.rawpixel.com/image/10145982/photo-image-person-vintage-design" rel="noopener">rawpixel</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license noopener">CC0</a>, via Openverse</figcaption>
+            </figure>
+            <div class="card-body">
+              <h3>Mercury intaglio ring</h3>
+              <p class="price">Price on enquiry</p>
+              <button class="btn" type="button" data-item="Mercury intaglio ring">Add to enquiry<span class="sr-only">: Mercury intaglio ring</span></button>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="card">
+            <figure>
+              <img src="https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIzLTAzL2NsZTE5MTYtLTIyMy1pbWFnZS5qcGc.jpg" width="3296" height="2717" alt="Ring photographed against a plain background" loading="lazy">
+              <figcaption>Photo: <a href="https://www.rawpixel.com/image/9630135/ring" rel="noopener">clevelandart</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license noopener">CC0</a>, via Openverse</figcaption>
+            </figure>
+            <div class="card-body">
+              <h3>Archive ring study</h3>
+              <p class="price">Price on enquiry</p>
+              <button class="btn" type="button" data-item="Archive ring study">Add to enquiry<span class="sr-only">: Archive ring study</span></button>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="card">
+            <figure>
+              <img src="https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIyLTEwL21ldDQ0MzA1LWltYWdlLmpwZw.jpg" width="4000" height="3197" alt="Ring set with a carved jade stone" loading="lazy">
+              <figcaption>Photo: <a href="https://www.rawpixel.com/image/8467317/jade-ring" rel="noopener">themet</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license noopener">CC0</a>, via Openverse</figcaption>
+            </figure>
+            <div class="card-body">
+              <h3>Jade ring</h3>
+              <p class="price">Price on enquiry</p>
+              <button class="btn" type="button" data-item="Jade ring">Add to enquiry<span class="sr-only">: Jade ring</span></button>
+            </div>
+          </article>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="about" aria-labelledby="about-title">
+    <div class="wrap feature">
+      <div class="rv" style="--i:0">
+        <h2 id="about-title">About the boutique</h2>
+        <p>Opal &amp; Ivory gathers vintage jewellery in the Art Deco spirit: geometric settings, stepped forms and the gold and gemstones of the 1920s and 1930s.</p>
+        <p>Each piece is shown with its own photograph and description. Prices are given on enquiry.</p>
+      </div>
+      <figure class="frame rv" style="--i:1">
+        <img src="https://cdn.stocksnap.io/img-thumbs/960w/VHIX76K7EH.jpg" width="960" height="640" alt="A hand displaying a piece of jewellery" loading="lazy">
+        <figcaption>Illustrative photograph. Photo: <a href="https://stocksnap.io/photo/hand-jewelry-VHIX76K7EH" rel="noopener">Kristin Hardwick</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license noopener">CC0</a>, via Openverse</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="visit" aria-labelledby="visit-title">
+    <div class="wrap">
+      <h2 id="visit-title">Visit and enquire</h2>
+      <p>Choose a piece and add it to your enquiry list. Copy the list and send it to the boutique to ask about price and availability.</p>
+      <hr class="rule">
+    </div>
+  </section>
+
+  <section id="enquiry" aria-labelledby="enquiry-title">
+    <div class="wrap">
+      <h2 id="enquiry-title">Your enquiry list</h2>
+      <ul class="list" id="list" aria-label="Pieces in your enquiry list"></ul>
+      <p id="empty" class="price">No pieces yet.</p>
+      <div class="actions">
+        <button class="btn" type="button" id="copy">Copy list</button>
+        <button class="linkbtn" type="button" id="clear">Clear list</button>
+      </div>
+      <p id="status" role="status" class="price"></p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Opal &amp; Ivory, vintage jewellery. &copy; 2026</span>
+    <nav aria-label="Footer">
+      <a href="#catalogue">Catalogue</a> <a href="#visit">Visit</a> <a href="#top">Back to top</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var list = [];
+  var ul = document.getElementById('list');
+  var count = document.getElementById('count');
+  var empty = document.getElementById('empty');
+  var status = document.getElementById('status');
+  var nav = document.getElementById('site-nav');
+  var toggle = document.querySelector('.menu-toggle');
+
+  function render() {
+    ul.innerHTML = '';
+    list.forEach(function (name) {
+      var li = document.createElement('li');
+      li.textContent = name;
+      ul.appendChild(li);
+    });
+    count.textContent = String(list.length);
+    empty.hidden = list.length > 0;
+  }
+
+  document.querySelectorAll('button[data-item]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var name = btn.getAttribute('data-item');
+      if (list.indexOf(name) === -1) {
+        list.push(name);
+        render();
+        status.textContent = name + ' added to your enquiry list.';
+      } else {
+        status.textContent = name + ' is already in your enquiry list.';
+      }
+    });
+  });
+
+  document.getElementById('copy').addEventListener('click', function () {
+    if (!list.length) { status.textContent = 'Add a piece before copying the list.'; return; }
+    var text = 'Enquiry for Opal & Ivory:\n- ' + list.join('\n- ');
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        status.textContent = 'List copied.';
+      }).catch(function () {
+        status.textContent = 'Copy is not available here. Select the list above and copy it.';
+      });
+    } else {
+      status.textContent = 'Copy is not available here. Select the list above and copy it.';
+    }
+  });
+
+  document.getElementById('clear').addEventListener('click', function () {
+    list = [];
+    render();
+    status.textContent = 'Enquiry list cleared.';
+  });
+
+  if (toggle && nav) {
+    toggle.addEventListener('click', function () {
+      var open = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', String(!open));
+      nav.classList.toggle('is-closed', open);
+    });
+  }
+  render();
+})();
+</script>
+</body>
+</html>

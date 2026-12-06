@@ -1,0 +1,564 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Platform shows live train delays, platform changes and cancellations in one calm, accurate view.">
+<meta name="color-scheme" content="dark">
+<title>Platform: Live Train Delays</title>
+<style>
+  :root {
+    --bg: #0B0D10;
+    --surface: #12151A;
+    --surface-2: #191D24;
+    --line: #2A303B;
+    --fg: #F2F0EA;
+    --muted: #AEB4BE;      /* 9:1 on --bg */
+    --accent: #FFB547;     /* 11:1 on --bg */
+    --accent-ink: #0B0D10;
+    --ok: #6EE0A4;
+    --late: #FFB547;
+    --cancel: #FF8A7A;
+    --radius: 18px;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --mono: ui-monospace, "SF Mono", Consolas, "Liberation Mono", monospace;
+    color-scheme: dark;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font: 400 1rem/1.6 var(--sans);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  img, svg { max-width: 100%; display: block; }
+  h1, h2, h3 { margin: 0; line-height: 1.1; font-weight: 400; }
+  p { margin: 0; }
+  ul, ol { margin: 0; padding: 0; }
+  a { color: inherit; }
+  a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  .skip {
+    position: absolute; left: 16px; top: -100px; z-index: 100;
+    background: var(--accent); color: var(--accent-ink);
+    padding: 12px 18px; border-radius: 10px; font-weight: 600; text-decoration: none;
+  }
+  .skip:focus { top: 16px; }
+  .sr-only {
+    position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+
+  .wrap {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  section { padding-block: clamp(64px, 9vw, 120px); }
+  .eyebrow {
+    font: 600 0.8rem/1 var(--sans);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 18px;
+  }
+  .lead { color: var(--muted); font-size: clamp(1.05rem, 1.4vw, 1.2rem); max-width: 56ch; }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 48px; padding: 12px 22px; border-radius: 999px;
+    font: 600 1rem/1 var(--sans); text-decoration: none; cursor: pointer;
+    border: 1px solid transparent; transition: background-color .2s, border-color .2s, color .2s;
+  }
+  .btn-primary { background: var(--accent); color: var(--accent-ink); }
+  .btn-primary:hover { background: #FFC46B; }
+  .btn-ghost { border-color: #6B7383; color: var(--fg); background: transparent; }
+  .btn-ghost:hover { border-color: var(--fg); }
+
+  /* Header */
+  .site {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(11, 13, 16, .86);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+  .site .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 72px; flex-wrap: wrap; padding-block: 10px; }
+  .brand { display: inline-flex; align-items: center; gap: 10px; font: 400 1.5rem/1 var(--serif); text-decoration: none; letter-spacing: .01em; }
+  .brand-mark { width: 14px; height: 14px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px rgba(255,181,71,.18); }
+  .nav { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+  .nav a {
+    display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px;
+    color: var(--muted); text-decoration: none; border-radius: 10px; font-size: .95rem;
+  }
+  .nav a:hover { color: var(--fg); }
+  .nav .btn { margin-left: 8px; min-height: 44px; padding: 10px 18px; font-size: .95rem; }
+
+  /* Hero */
+  .hero { position: relative; padding-block: clamp(56px, 8vw, 110px) clamp(64px, 9vw, 120px); overflow: hidden; }
+  .hero::before {
+    content: ""; position: absolute; inset: -20% -10% auto auto; width: min(780px, 90vw); height: 780px;
+    background: radial-gradient(closest-side, rgba(255,181,71,.16), transparent 70%);
+    pointer-events: none;
+  }
+  .hero-grid { position: relative; display: grid; gap: clamp(40px, 6vw, 80px); grid-template-columns: minmax(0, 1fr); align-items: center; }
+  @media (min-width: 960px) { .hero-grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); } }
+  h1 { font-family: var(--serif); font-size: clamp(2.6rem, 6.4vw, 5.2rem); letter-spacing: -.01em; }
+  h1 em { font-style: italic; color: var(--accent); }
+  .hero .lead { margin-top: 24px; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
+  .fine { margin-top: 18px; color: var(--muted); font-size: .9rem; }
+
+  /* Board */
+  .board-card {
+    background: linear-gradient(180deg, var(--surface-2), var(--surface));
+    border: 1px solid var(--line); border-radius: var(--radius);
+    box-shadow: 0 30px 80px -30px rgba(0,0,0,.7);
+    overflow: hidden;
+  }
+  .board-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    padding: 18px 20px; border-bottom: 1px solid var(--line);
+  }
+  .board-head h2 { font: 400 1.35rem/1.2 var(--serif); }
+  .board-meta { color: var(--muted); font-size: .85rem; }
+  .live { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: .85rem; color: var(--ok); }
+  .live::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--ok); }
+  @media (prefers-reduced-motion: no-preference) {
+    .live::before { animation: pulse 2s ease-in-out infinite; }
+    @keyframes pulse { 50% { opacity: .35; } }
+  }
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; min-width: 480px; font-variant-numeric: tabular-nums; }
+  caption { text-align: left; padding: 0 0 0; height: 0; overflow: hidden; }
+  th, td { text-align: left; padding: 14px 20px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  th { font: 600 .75rem/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  tbody tr:last-child td { border-bottom: 0; }
+  td.time { font: 500 1.05rem/1 var(--mono); }
+  td.plat { font: 600 1.05rem/1 var(--mono); }
+  .status { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: .92rem; white-space: nowrap; }
+  .status::before { content: ""; width: 9px; height: 9px; border-radius: 2px; background: currentColor; }
+  .status.ok { color: var(--ok); }
+  .status.late { color: var(--late); }
+  .status.cancel { color: var(--cancel); }
+  .status.cancel::before { transform: rotate(45deg); border-radius: 0; }
+  .board-foot {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    padding: 14px 20px; border-top: 1px solid var(--line); background: rgba(0,0,0,.2);
+  }
+  .clock { font: 500 .95rem/1 var(--mono); color: var(--fg); }
+  .pause {
+    min-height: 44px; padding: 10px 16px; border-radius: 999px; cursor: pointer;
+    background: transparent; color: var(--fg); border: 1px solid #6B7383; font: 600 .9rem/1 var(--sans);
+  }
+  .pause:hover { border-color: var(--fg); }
+  .sample-note { color: var(--muted); font-size: .85rem; margin-top: 14px; }
+
+  /* Features */
+  .features { background: var(--surface); border-block: 1px solid var(--line); }
+  .section-head { max-width: 680px; margin-bottom: clamp(40px, 6vw, 64px); }
+  .section-head h2 { font-family: var(--serif); font-size: clamp(2rem, 4vw, 3.2rem); }
+  .section-head .lead { margin-top: 16px; }
+  .cards { display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr); list-style: none; }
+  @media (min-width: 760px) { .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .card {
+    background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 28px; height: 100%;
+  }
+  .card-icon {
+    width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center;
+    background: rgba(255,181,71,.12); color: var(--accent); margin-bottom: 22px;
+  }
+  .card h3 { font: 400 1.5rem/1.2 var(--serif); margin-bottom: 10px; }
+  .card p { color: var(--muted); }
+
+  /* How it works */
+  .steps { display: grid; gap: 0; counter-reset: step; list-style: none; grid-template-columns: minmax(0,1fr); }
+  @media (min-width: 860px) { .steps { grid-template-columns: repeat(3, minmax(0,1fr)); gap: 32px; } }
+  .step { padding: 28px 0; border-top: 1px solid var(--line); }
+  @media (min-width: 860px) { .step { padding-top: 32px; } }
+  .step-num { font: 500 .95rem/1 var(--mono); color: var(--accent); margin-bottom: 18px; display: block; }
+  .step h3 { font: 400 1.6rem/1.2 var(--serif); margin-bottom: 10px; }
+  .step p { color: var(--muted); }
+
+  /* FAQ */
+  .faq { border-top: 1px solid var(--line); }
+  details { border-bottom: 1px solid var(--line); }
+  summary {
+    cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 16px;
+    min-height: 56px; padding-block: 18px; font: 400 1.3rem/1.3 var(--serif);
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after {
+    content: "+"; flex: none; width: 36px; height: 36px; border-radius: 50%;
+    border: 1px solid var(--line); display: grid; place-items: center; font: 400 1.25rem/1 var(--sans); color: var(--accent);
+  }
+  details[open] summary::after { content: "\2212"; }
+  details p { color: var(--muted); padding-bottom: 22px; max-width: 70ch; }
+
+  /* Get / signup */
+  .get { background: radial-gradient(120% 90% at 100% 0%, rgba(255,181,71,.14), transparent 60%), var(--bg); }
+  .get-box {
+    display: grid; gap: 32px; align-items: center; grid-template-columns: minmax(0,1fr);
+    border: 1px solid var(--line); border-radius: 24px; padding: clamp(28px, 5vw, 56px); background: var(--surface);
+  }
+  @media (min-width: 900px) { .get-box { grid-template-columns: minmax(0,1.1fr) minmax(0,1fr); } }
+  .get-box h2 { font-family: var(--serif); font-size: clamp(2rem, 4vw, 3rem); }
+  .get-box .lead { margin-top: 16px; }
+  form { display: grid; gap: 12px; }
+  label { font-weight: 600; font-size: .95rem; }
+  .field-row { display: flex; gap: 10px; flex-wrap: wrap; }
+  input[type="email"] {
+    flex: 1 1 240px; min-height: 48px; padding: 12px 16px; border-radius: 12px;
+    background: var(--bg); color: var(--fg); border: 1px solid #6B7383; font: 1rem var(--sans);
+  }
+  input[type="email"]::placeholder { color: #8D95A3; }
+  input[type="email"][aria-invalid="true"] { border-color: var(--cancel); }
+  .hint { color: var(--muted); font-size: .9rem; }
+  .error { color: var(--cancel); font-size: .9rem; font-weight: 600; }
+  .success { color: var(--ok); font-weight: 600; }
+
+  /* Footer */
+  footer { padding-block: 48px 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: .92rem; }
+  footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
+  footer nav { display: flex; gap: 6px; flex-wrap: wrap; }
+  footer nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; color: var(--muted); border-radius: 10px; }
+  footer nav a:hover { color: var(--fg); }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  }
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Platform home">
+      <span class="brand-mark" aria-hidden="true"></span>
+      Platform
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#board">Live board</a>
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="#faq">FAQ</a>
+      <a class="btn btn-primary" href="#get">Get the app</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- Hero -->
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Live train information</p>
+        <h1 id="hero-title">Trains run late. <em>You shouldn&rsquo;t</em> find out on the platform.</h1>
+        <p class="lead">Platform brings live delays, platform changes and cancellations for your routes into one calm, accurate view, so you leave at the right time and walk to the right place.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#get">Get the app</a>
+          <a class="btn btn-ghost" href="#board">See a live board</a>
+        </div>
+        <p class="fine">Free to use. Works offline with your saved timetables.</p>
+      </div>
+
+      <div class="board-card">
+        <!-- Board rendered by script; static fallback below -->
+        <div class="board-head">
+          <h2>Departures</h2>
+          <span class="live">Live</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <caption>Sample departures from Central Station</caption>
+            <thead>
+              <tr>
+                <th scope="col">Time</th>
+                <th scope="col">Destination</th>
+                <th scope="col">Plat.</th>
+                <th scope="col">Status</th>
+              </tr>
+            </thead>
+            <tbody id="rows">
+              <tr><td colspan="4">Loading sample departures&hellip;</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="board-foot">
+          <span class="clock" id="clock" aria-hidden="true"></span>
+          <button class="pause" type="button" id="pause" aria-controls="rows">Pause updates</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Live board explainer -->
+  <section id="board" aria-labelledby="board-title" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">The live board</p>
+        <h2 id="board-title">Every change, the moment it matters.</h2>
+        <p class="lead">Each departure shows its scheduled time, the expected time, the platform and a status written in words as well as colour, so nothing depends on seeing a colour.</p>
+      </div>
+      <p class="sample-note">The board above shows sample data for illustration, not real services.</p>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="features" id="features" aria-labelledby="features-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Features</p>
+        <h2 id="features-title">Built for the minute before you leave.</h2>
+        <p class="lead">Less scrolling, fewer surprises, and no guessing which platform is which.</p>
+      </div>
+      <ul class="cards">
+        <li class="card">
+          <div class="card-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>
+          </div>
+          <h3>Live delays</h3>
+          <p>Expected times update as operators publish them, with the reason shown when one is given.</p>
+        </li>
+        <li class="card">
+          <div class="card-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>
+          </div>
+          <h3>Platform changes</h3>
+          <p>Get a clear notice when a platform moves, so you can change course before the announcement.</p>
+        </li>
+        <li class="card">
+          <div class="card-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          </div>
+          <h3>Offline timetables</h3>
+          <p>Your saved routes stay available without a signal, underground or on a crowded platform.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section id="how" aria-labelledby="how-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">How it works</p>
+        <h2 id="how-title">Three steps to a calmer commute.</h2>
+      </div>
+      <ol class="steps">
+        <li class="step">
+          <span class="step-num">01</span>
+          <h3>Save your routes</h3>
+          <p>Choose the stations you use most. Platform keeps those in front of you.</p>
+        </li>
+        <li class="step">
+          <span class="step-num">02</span>
+          <h3>Check the live board</h3>
+          <p>See expected times, platforms and status for each departure in one list.</p>
+        </li>
+        <li class="step">
+          <span class="step-num">03</span>
+          <h3>Leave with confidence</h3>
+          <p>Get a notice only when something changes that affects your trip.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" aria-labelledby="faq-title" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Questions</p>
+        <h2 id="faq-title">Good questions, straight answers.</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>Where does the information come from?</summary>
+          <p>Platform uses the timetable and service updates that rail operators publish. Where a figure is an estimate, the app labels it as one.</p>
+        </details>
+        <details>
+          <summary>Does it work without a connection?</summary>
+          <p>Yes. Your saved routes and timetables are stored on your device, so you can check scheduled services offline. Live expected times need a connection to refresh.</p>
+        </details>
+        <details>
+          <summary>Can I use it with a screen reader or keyboard only?</summary>
+          <p>Yes. Every control can be reached and operated with a keyboard, labels are announced by screen readers, and motion can be paused or reduced in the app.</p>
+        </details>
+        <details>
+          <summary>Is my location tracked?</summary>
+          <p>Platform does not need your location to show departures. You choose the stations you care about, and that is all the app uses.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Get the app / signup -->
+  <section class="get" id="get" aria-labelledby="get-title">
+    <div class="wrap">
+      <div class="get-box">
+        <div>
+          <p class="eyebrow">Get Platform</p>
+          <h2 id="get-title">Take the platform with you.</h2>
+          <p class="lead">Leave your email and we will tell you when Platform is ready for your phone.</p>
+        </div>
+        <form id="signup" novalidate>
+          <label for="email">Email address</label>
+          <div class="field-row">
+            <input type="email" id="email" name="email" autocomplete="email" required
+                   placeholder="you@example.com" aria-describedby="email-hint email-error">
+            <button class="btn btn-primary" type="submit">Notify me</button>
+          </div>
+          <p class="hint" id="email-hint">We will only use this to tell you about the launch.</p>
+          <p class="error" id="email-error" hidden>Enter an email address in the form name@example.com.</p>
+          <p class="success" id="signup-status" role="status"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>&copy; 2026 Platform. Train information is indicative and may change.</p>
+    <nav aria-label="Footer">
+      <a href="#top">Top</a>
+      <a href="#features">Features</a>
+      <a href="#faq">FAQ</a>
+      <a href="#get">Get the app</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var STATUS = {
+    on:     { label: "On time",     cls: "ok" },
+    board:  { label: "Boarding",    cls: "ok" },
+    late:   { label: "Delayed",     cls: "late" },
+    cancel: { label: "Cancelled",   cls: "cancel" }
+  };
+
+  var departures = [
+    { time: "08:04", exp: "08:04", dest: "Northgate Central", plat: "4",  status: "board" },
+    { time: "08:11", exp: "08:11", dest: "Riverside",        plat: "2",  status: "on" },
+    { time: "08:18", exp: "08:24", dest: "Harbour Junction", plat: "7",  status: "late", mins: 6 },
+    { time: "08:26", exp: "08:26", dest: "Westfield Park",   plat: "1",  status: "on" },
+    { time: "08:33", exp: "08:33", dest: "Oakhurst",         plat: "5",  status: "on" },
+    { time: "08:40", exp: "08:40", dest: "Lakeside Express", plat: "3",  status: "cancel" }
+  ];
+
+  var rowsEl = document.getElementById("rows");
+  var clockEl = document.getElementById("clock");
+  var pauseBtn = document.getElementById("pause");
+  var paused = false;
+
+  function addMinutes(hhmm, mins) {
+    var parts = hhmm.split(":");
+    var total = (+parts[0]) * 60 + (+parts[1]) + mins;
+    var h = Math.floor(total / 60) % 24, m = total % 60;
+    return (h < 10 ? "0" : "") + h + ":" + (m < 10 ? "0" : "") + m;
+  }
+
+  function cell(text, cls) {
+    var td = document.createElement("td");
+    if (cls) td.className = cls;
+    td.textContent = text;
+    return td;
+  }
+
+  function render() {
+    rowsEl.textContent = "";
+    departures.forEach(function (d) {
+      var tr = document.createElement("tr");
+      var timeText = d.status === "late" ? d.time + " → " + d.exp : d.time;
+      tr.appendChild(cell(timeText, "time"));
+      tr.appendChild(cell(d.dest));
+      tr.appendChild(cell(d.plat, "plat"));
+
+      var td = document.createElement("td");
+      var s = STATUS[d.status];
+      var span = document.createElement("span");
+      span.className = "status " + s.cls;
+      span.textContent = d.status === "late" ? "Delayed " + d.mins + " min" : s.label;
+      td.appendChild(span);
+      tr.appendChild(td);
+      rowsEl.appendChild(tr);
+    });
+  }
+
+  function tick() {
+    if (paused) return;
+    var d = departures[Math.floor(Math.random() * departures.length)];
+    if (d.status === "cancel") return;
+    if (d.status === "on" && Math.random() < 0.5) {
+      d.status = "late";
+      d.mins = 3 + Math.floor(Math.random() * 12);
+      d.exp = addMinutes(d.time, d.mins);
+    } else if (d.status === "late") {
+      d.status = "on";
+      d.mins = 0;
+      d.exp = d.time;
+    }
+    render();
+  }
+
+  function setClock() {
+    var now = new Date();
+    var pad = function (n) { return (n < 10 ? "0" : "") + n; };
+    clockEl.textContent = pad(now.getHours()) + ":" + pad(now.getMinutes()) + ":" + pad(now.getSeconds());
+  }
+
+  pauseBtn.addEventListener("click", function () {
+    paused = !paused;
+    pauseBtn.textContent = paused ? "Resume updates" : "Pause updates";
+    pauseBtn.setAttribute("aria-label", paused ? "Resume sample board updates" : "Pause sample board updates");
+  });
+
+  render();
+  setClock();
+  setInterval(setClock, 1000);
+  setInterval(tick, 6000);
+
+  // Signup: client-side validation only. Connect a real endpoint before launch.
+  var form = document.getElementById("signup");
+  var email = document.getElementById("email");
+  var err = document.getElementById("email-error");
+  var status = document.getElementById("signup-status");
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var value = email.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value)) {
+      err.hidden = false;
+      email.setAttribute("aria-invalid", "true");
+      status.textContent = "";
+      email.focus();
+      return;
+    }
+    err.hidden = true;
+    email.removeAttribute("aria-invalid");
+    status.textContent = "Thanks. You are on the list.";
+    form.reset();
+  });
+})();
+</script>
+</body>
+</html>

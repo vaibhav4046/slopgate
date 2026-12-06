@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Volta — Electric Bike Rental in Lisbon</title>
+<meta name="description" content="Volta rents electric bikes across Lisbon. Climb Alfama and Príncipe Real without the burn, and ride the riverfront at your own pace.">
+<meta name="theme-color" content="#0C110D">
+<style>
+  :root {
+    color-scheme: light;
+    --paper: #F3F0E8;
+    --ink: #101410;
+    --muted: #4B5249;
+    --line: #D5D0C3;
+    --volt: #C5F23A;
+    --night: #0C110D;
+    --night-2: #161D17;
+    --night-ink: #F3F0E8;
+    --night-muted: #BEC6BA;
+    --night-line: #2C372D;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --max: 1180px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; animation: none !important; } }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 1rem;
+    line-height: 1.6;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    overflow-x: hidden;
+  }
+  img, svg { max-width: 100%; display: block; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 2px; }
+  .wrap { max-width: var(--max); margin: 0 auto; }
+  .skip {
+    position: absolute; left: 16px; top: -100px; z-index: 100;
+    background: var(--ink); color: var(--paper); padding: 10px 16px; border-radius: 6px; text-decoration: none; font-weight: 600;
+  }
+  .skip:focus { top: 12px; }
+
+  /* Header */
+  .site-header { border-bottom: 1px solid var(--line); }
+  .site-header .wrap {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    padding-block: 14px;
+  }
+  .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-family: var(--serif); font-size: 1.5rem; font-weight: 700; letter-spacing: 0.02em; }
+  .brand-mark { width: 26px; height: 26px; flex: none; }
+  .nav-links { display: flex; flex-wrap: wrap; gap: 4px 20px; list-style: none; margin: 0; padding: 0; }
+  .nav-links a { text-decoration: none; font-size: 0.95rem; padding: 8px 2px; display: inline-block; min-height: 44px; line-height: 28px; }
+  .nav-links a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .nav-links a[aria-current="page"] { font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 48px; padding: 12px 22px; border-radius: 999px;
+    font: inherit; font-weight: 700; text-decoration: none; cursor: pointer;
+    border: 2px solid var(--ink); background: transparent; color: var(--ink);
+    transition: background-color .2s ease, color .2s ease;
+  }
+  .btn-primary { background: var(--ink); color: var(--paper); }
+  .btn-primary:hover { background: #2A322B; }
+  .btn-ghost:hover { background: var(--ink); color: var(--paper); }
+  .btn-volt { background: var(--volt); color: var(--ink); border-color: var(--volt); }
+  .btn-volt:hover { background: #D6FF55; border-color: #D6FF55; }
+  .btn-ghost-night { border-color: var(--night-ink); color: var(--night-ink); }
+  .btn-ghost-night:hover { background: var(--night-ink); color: var(--night); }
+  .btn-ghost-night:focus-visible, .band-night :focus-visible, .hero :focus-visible { outline-color: var(--volt); }
+  .btn-volt:focus-visible { outline-color: var(--ink); }
+
+  /* Hero */
+  .hero { background: var(--night); color: var(--night-ink); position: relative; overflow: hidden; }
+  .hero .wrap { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 40px; align-items: center; padding-block: clamp(56px, 9vw, 120px); }
+  .eyebrow { font-size: 0.8rem; letter-spacing: 0.22em; text-transform: uppercase; font-weight: 700; color: var(--volt); margin: 0 0 18px; }
+  .hero h1 {
+    font-family: var(--serif); font-weight: 600; font-size: clamp(2.5rem, 7vw, 5.25rem);
+    line-height: 1.02; letter-spacing: -0.015em; margin: 0 0 24px;
+  }
+  .hero h1 em { font-style: italic; color: var(--volt); font-weight: 500; }
+  .lede { font-size: clamp(1.05rem, 2vw, 1.25rem); color: var(--night-muted); max-width: 34em; margin: 0 0 32px; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+  .hero-note { margin-top: 28px; font-size: 0.9rem; color: var(--night-muted); }
+  .hero-art { position: relative; aspect-ratio: 4 / 5; border-radius: 28px; background: var(--night-2); border: 1px solid var(--night-line); display: grid; place-items: center; overflow: hidden; }
+  .hero-art svg { width: 84%; height: auto; }
+  .hero-tag {
+    position: absolute; left: 16px; bottom: 16px; background: var(--volt); color: var(--ink);
+    padding: 10px 14px; border-radius: 12px; font-weight: 700; font-size: 0.9rem; line-height: 1.3;
+  }
+
+  /* Sections */
+  section { padding-block: clamp(64px, 9vw, 116px); }
+  .section-head { display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: clamp(32px, 5vw, 56px); max-width: 44em; }
+  .kicker { font-size: 0.8rem; letter-spacing: 0.22em; text-transform: uppercase; font-weight: 700; color: var(--muted); margin: 0; }
+  h2 { font-family: var(--serif); font-weight: 600; font-size: clamp(2rem, 4.6vw, 3.25rem); line-height: 1.08; letter-spacing: -0.01em; margin: 0; }
+  h3 { font-family: var(--serif); font-weight: 600; font-size: 1.5rem; line-height: 1.2; margin: 0 0 8px; }
+  .section-head p { margin: 0; color: var(--muted); font-size: 1.05rem; }
+
+  .band-night { background: var(--night); color: var(--night-ink); }
+  .band-night .section-head p, .band-night .kicker { color: var(--night-muted); }
+  .band-night .kicker { color: var(--volt); }
+
+  /* How it works */
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); counter-reset: step; }
+  .steps li { border-top: 2px solid var(--ink); padding-top: 22px; }
+  .step-num { font-family: var(--serif); font-size: 2.5rem; font-weight: 600; line-height: 1; display: block; margin-bottom: 14px; }
+  .steps p { margin: 0; color: var(--muted); }
+
+  /* Fleet */
+  .fleet { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); margin: 0; padding: 0; list-style: none; }
+  .bike-card { background: #FBFAF6; border: 1px solid var(--line); border-radius: 22px; padding: 28px; display: flex; flex-direction: column; min-width: 0; }
+  .bike-card .art { background: var(--paper); border-radius: 14px; padding: 18px; margin-bottom: 22px; }
+  .bike-card .art svg { width: 100%; height: auto; }
+  .bike-card p { margin: 0 0 16px; color: var(--muted); }
+  .specs { margin: auto 0 0; display: grid; grid-template-columns: auto 1fr; gap: 8px 16px; font-size: 0.95rem; border-top: 1px solid var(--line); padding-top: 16px; }
+  .specs dt { color: var(--muted); }
+  .specs dd { margin: 0; font-weight: 600; }
+  .band-night .specs { border-top-color: var(--night-line); }
+  .band-night .specs dt { color: var(--night-muted); }
+  .band-night .specs dd { color: var(--night-ink); }
+
+  /* Stations */
+  .stations { display: grid; gap: 0; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--night-line); }
+  .stations li { border-bottom: 1px solid var(--night-line); padding: 24px 0; display: grid; gap: 4px; }
+  .stations li strong { font-family: var(--serif); font-size: 1.35rem; font-weight: 600; }
+  .stations li span { color: var(--muted); font-size: 0.95rem; }
+
+  /* Pricing */
+  .plans { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); list-style: none; margin: 0; padding: 0; }
+  .plan { border: 1px solid var(--line); border-radius: 22px; padding: 32px 28px; background: #FBFAF6; display: flex; flex-direction: column; gap: 14px; }
+  .plan.featured { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .plan.featured p, .plan.featured .plan-list { color: var(--night-muted); }
+  .plan .badge { align-self: flex-start; background: var(--volt); color: var(--ink); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; padding: 6px 10px; border-radius: 999px; }
+  .plan p { margin: 0; color: var(--muted); }
+  .price { font-family: var(--serif); font-size: 3rem; font-weight: 600; line-height: 1; margin: 6px 0; }
+  .price small { font-family: var(--sans); font-size: 0.95rem; font-weight: 400; }
+  .plan-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 0.95rem; color: var(--muted); }
+  .plan-list li::before { content: "—  "; color: var(--muted); }
+  .plan .btn { margin-top: auto; width: 100%; }
+  .plan.featured .btn-volt { border-color: var(--volt); }
+
+  /* FAQ */
+  .faq { max-width: 52em; border-top: 1px solid var(--line); }
+  .faq details { border-bottom: 1px solid var(--line); }
+  .faq summary {
+    cursor: pointer; list-style: none; padding: 20px 40px 20px 0; position: relative;
+    font-family: var(--serif); font-size: 1.3rem; font-weight: 600; min-height: 44px;
+  }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after {
+    content: "+"; position: absolute; right: 4px; top: 50%; transform: translateY(-50%);
+    font-family: var(--sans); font-size: 1.6rem; font-weight: 300; line-height: 1;
+  }
+  .faq details[open] summary::after { content: "−"; }
+  .faq details p { margin: 0 0 22px; color: var(--muted); max-width: 46em; }
+
+  /* Footer */
+  footer { background: var(--night); color: var(--night-muted); padding-block: 48px 40px; }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; align-items: flex-start; }
+  footer .brand { color: var(--night-ink); }
+  footer nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 20px; }
+  footer nav a { display: inline-block; min-height: 44px; line-height: 28px; padding: 8px 0; color: var(--night-ink); }
+  footer small { display: block; width: 100%; margin-top: 8px; font-size: 0.85rem; }
+
+  /* Layout breakpoints */
+  @media (max-width: 880px) {
+    .hero .wrap { grid-template-columns: 1fr; }
+    .hero-art { aspect-ratio: 16 / 11; }
+  }
+  @media (max-width: 520px) {
+    .hero-art { aspect-ratio: 1 / 1; }
+    .cta-row .btn { flex: 1 1 100%; }
+    .bike-card, .plan { padding: 24px 20px; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Volta home">
+      <svg class="brand-mark" viewBox="0 0 26 26" aria-hidden="true" focusable="false"><circle cx="13" cy="13" r="12" fill="#C5F23A"/><path d="M8 7l5 12 5-12" fill="none" stroke="#101410" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/></svg>
+      Volta
+    </a>
+    <nav aria-label="Primary">
+      <ul class="nav-links">
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#fleet">Fleet</a></li>
+        <li><a href="#stations">Stations</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <div class="hero" id="top">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Electric bikes · Lisboa</p>
+        <h1>Ride Lisbon's hills <em>without</em> earning them.</h1>
+        <p class="lede">Volta is an electric bike rental across the city. Take the climb to Miradouro da Senhora do Monte at an easy pace, then coast the riverfront back down to the Tejo.</p>
+        <div class="cta-row">
+          <a class="btn btn-volt" href="#pricing">Book a bike</a>
+          <a class="btn btn-ghost-night" href="#stations">Find a station</a>
+        </div>
+        <p class="hero-note">Unlock with the Volta app or a contactless card. Helmets are included on every ride.</p>
+      </div>
+
+      <div class="hero-art">
+        <svg viewBox="0 0 400 320" aria-hidden="true" focusable="false">
+          <g fill="none" stroke="#F3F0E8" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="98" cy="214" r="62"/>
+            <circle cx="302" cy="214" r="62"/>
+            <path d="M98 214 L172 128 L262 128 L302 214"/>
+            <path d="M172 128 L196 214 L98 214"/>
+            <path d="M262 128 L240 92 L222 92"/>
+            <path d="M196 214 L262 128"/>
+          </g>
+          <circle cx="98" cy="214" r="8" fill="#C5F23A"/>
+          <circle cx="302" cy="214" r="8" fill="#C5F23A"/>
+          <rect x="150" y="52" width="58" height="20" rx="10" fill="#C5F23A"/>
+          <rect x="206" y="62" width="10" height="36" rx="5" fill="#C5F23A"/>
+        </svg>
+        <p class="hero-tag">Assist up to 25 km/h<br>Battery for 70 km</p>
+      </div>
+    </div>
+  </div>
+
+  <section id="how" aria-labelledby="how-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">How it works</p>
+        <h2 id="how-title">From kerb to coast in three steps.</h2>
+        <p>No depot queues and no paperwork. Your bike is waiting at the nearest station.</p>
+      </div>
+      <ol class="steps">
+        <li>
+          <span class="step-num" aria-hidden="true">01</span>
+          <h3>Find a bike</h3>
+          <p>Open the map and locate a station near you. Each dock shows how many bikes and charged batteries are free.</p>
+        </li>
+        <li>
+          <span class="step-num" aria-hidden="true">02</span>
+          <h3>Unlock and ride</h3>
+          <p>Scan the code on the handlebar or tap your card. Pick the assist level that suits the hill in front of you.</p>
+        </li>
+        <li>
+          <span class="step-num" aria-hidden="true">03</span>
+          <h3>Return anywhere in zone</h3>
+          <p>Park in any marked Volta bay inside the service area. Lock the bike and the ride ends automatically.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="fleet" class="band-night" aria-labelledby="fleet-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">The fleet</p>
+        <h2 id="fleet-title">Three bikes, one purpose.</h2>
+        <p>Every Volta is serviced between rides and charged at the station, so the one you pick is ready to go.</p>
+      </div>
+      <ul class="fleet">
+        <li class="bike-card" style="background:var(--night-2);border-color:var(--night-line);color:var(--night-ink)">
+          <div class="art" style="background:var(--night)">
+            <svg viewBox="0 0 240 150" aria-hidden="true" focusable="false">
+              <g fill="none" stroke="#F3F0E8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="56" cy="104" r="36"/><circle cx="184" cy="104" r="36"/>
+                <path d="M56 104 L104 52 L160 52 L184 104"/><path d="M104 52 L116 104 L56 104"/><path d="M160 52 L150 36 L140 36"/>
+              </g>
+            </svg>
+          </div>
+          <h3>Cruiser</h3>
+          <p style="color:var(--night-muted)">Upright and steady for the flat riverside run from Belém to Parque das Nações.</p>
+          <dl class="specs" style="color:var(--night-muted)">
+            <dt>Motor</dt><dd style="color:var(--night-ink)">250 W rear hub</dd>
+            <dt>Range</dt><dd style="color:var(--night-ink)">60 km</dd>
+            <dt>Weight</dt><dd style="color:var(--night-ink)">24 kg</dd>
+          </dl>
+        </li>
+        <li class="bike-card" style="background:var(--night-2);border-color:var(--night-line);color:var(--night-ink)">
+          <div class="art" style="background:var(--night)">
+            <svg viewBox="0 0 240 150" aria-hidden="true" focusable="false">
+              <g fill="none" stroke="#C5F23A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="56" cy="104" r="36"/><circle cx="184" cy="104" r="36"/>
+                <path d="M56 104 L108 60 L168 60 L184 104"/><path d="M108 60 L120 104 L56 104"/><path d="M168 60 L156 34 L146 34"/>
+              </g>
+            </svg>
+          </div>
+          <h3>Hill&nbsp;Climber</h3>
+          <p style="color:var(--night-muted)">A mid-drive motor with a higher torque curve for Alfama, Graça and Príncipe Real.</p>
+          <dl class="specs" style="color:var(--night-muted)">
+            <dt>Motor</dt><dd style="color:var(--night-ink)">Mid-drive 350 W</dd>
+            <dt>Range</dt><dd style="color:var(--night-ink)">70 km</dd>
+            <dt>Weight</dt><dd style="color:var(--night-ink)">22 kg</dd>
+          </dl>
+        </li>
+        <li class="bike-card" style="background:var(--night-2);border-color:var(--night-line);color:var(--night-ink)">
+          <div class="art" style="background:var(--night)">
+            <svg viewBox="0 0 240 150" aria-hidden="true" focusable="false">
+              <g fill="none" stroke="#F3F0E8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="56" cy="104" r="36"/><circle cx="184" cy="104" r="36"/>
+                <path d="M56 104 L120 84 L170 84 L184 104"/><path d="M120 84 L104 104 L56 104"/><path d="M170 84 L176 58 L192 58"/>
+              </g>
+            </svg>
+          </div>
+          <h3>Step-Through</h3>
+          <p style="color:var(--night-muted)">A low frame that is easy to mount in a skirt, a coat or a hurry.</p>
+          <dl class="specs" style="color:var(--night-muted)">
+            <dt>Motor</dt><dd style="color:var(--night-ink)">250 W front hub</dd>
+            <dt>Range</dt><dd style="color:var(--night-ink)">55 km</dd>
+            <dt>Weight</dt><dd style="color:var(--night-ink)">21 kg</dd>
+          </dl>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="stations" aria-labelledby="stations-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Stations</p>
+        <h2 id="stations-title">Docks across the seven hills.</h2>
+        <p>Stations sit near the places you are most likely to start or end a ride. The service area covers the historic centre and the waterfront.</p>
+      </div>
+      <ul class="stations" style="border-top-color:var(--line)">
+        <li style="border-bottom-color:var(--line)"><strong>Cais do Sodré</strong><span>Ferry terminal and the start of the riverfront path.</span></li>
+        <li style="border-bottom-color:var(--line)"><strong>Baixa-Chiado</strong><span>Central squares, shopping streets and the metro.</span></li>
+        <li style="border-bottom-color:var(--line)"><strong>Alfama</strong><span>Near Miradouro de Santa Luzia, at the foot of the old quarter.</span></li>
+        <li style="border-bottom-color:var(--line)"><strong>Príncipe Real</strong><span>Leafy gardens and the cafés of the upper town.</span></li>
+        <li style="border-bottom-color:var(--line)"><strong>Belém</strong><span>Riverside monuments and the flat run east along the Tejo.</span></li>
+        <li style="border-bottom-color:var(--line)"><strong>Parque das Nações</strong><span>Modern waterfront, the Oceanário and the cable car.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="pricing" class="band-night" aria-labelledby="pricing-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Pricing</p>
+        <h2 id="pricing-title">Pay for the ride, not the wait.</h2>
+        <p>Unlock fees are charged once per trip. Passes apply automatically when you ride.</p>
+      </div>
+      <ul class="plans">
+        <li class="plan" style="background:var(--night-2);border-color:var(--night-line);color:var(--night-ink)">
+          <h3>Pay as you go</h3>
+          <p style="color:var(--night-muted)">For the occasional climb.</p>
+          <div class="price">€2<small> unlock + €0.20/min</small></div>
+          <ul class="plan-list" style="color:var(--night-muted)">
+            <li>No commitment</li>
+            <li>Helmet included</li>
+            <li>Return to any station in zone</li>
+          </ul>
+          <a class="btn btn-ghost-night" href="#faq">Start a ride</a>
+        </li>
+        <li class="plan featured" style="background:var(--volt);border-color:var(--volt);color:var(--ink)">
+          <span class="badge" style="background:var(--ink);color:var(--volt)">Most chosen</span>
+          <h3>Volta Day</h3>
+          <p style="color:var(--ink)">Unlimited rides for 24 hours.</p>
+          <div class="price">€14<small> per day</small></div>
+          <ul class="plan-list" style="color:var(--ink)">
+            <li>Rides up to 45 minutes each</li>
+            <li>Priority battery swaps</li>
+            <li>Free return to any station</li>
+          </ul>
+          <a class="btn btn-primary" href="#faq">Get a day pass</a>
+        </li>
+        <li class="plan" style="background:var(--night-2);border-color:var(--night-line);color:var(--night-ink)">
+          <h3>Volta Month</h3>
+          <p style="color:var(--night-muted)">For residents and long stays.</p>
+          <div class="price">€59<small> per month</small></div>
+          <ul class="plan-list" style="color:var(--night-muted)">
+            <li>Unlimited 60-minute rides</li>
+            <li>Choose any bike model</li>
+            <li>Pause for up to 14 days a year</li>
+          </ul>
+          <a class="btn btn-ghost-night" href="#faq">Subscribe</a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Questions</p>
+        <h2 id="faq-title">Before you ride.</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>What do I need to ride?</summary>
+          <p>A smartphone with the Volta app or a contactless debit or credit card, and a valid ID. You must be 18 or older. A helmet is always included.</p>
+        </details>
+        <details>
+          <summary>Can I return the bike to any station?</summary>
+          <p>You can end a ride at any station or any marked Volta bay inside the service area. The app shows the zone boundary on the map before you finish.</p>
+        </details>
+        <details>
+          <summary>What happens if the battery runs low?</summary>
+          <p>The display warns you when about 10 percent remains and shows the nearest charged bike. Assist switches to a low-power mode so you can still reach a station.</p>
+        </details>
+        <details>
+          <summary>Is there a discount for students?</summary>
+          <p>Yes. Students with a valid university card get 30 percent off the Volta Month plan. Verification is done once in the app.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <a class="brand" href="#top">
+        <svg class="brand-mark" viewBox="0 0 26 26" aria-hidden="true" focusable="false"><circle cx="13" cy="13" r="12" fill="#C5F23A"/><path d="M8 7l5 12 5-12" fill="none" stroke="#0C110D" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/></svg>
+        Volta
+      </a>
+      <p style="margin:12px 0 0;max-width:24em">Electric bikes for Lisbon. Built for the hills, the river and everything in between.</p>
+    </div>
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#stations">Stations</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#faq">Help</a></li>
+      </ul>
+    </nav>
+    <small>© 2026 Volta Mobilidade, Lisboa, Portugal. Ride safely and follow local traffic rules.</small>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spoken Word Tuesdays</title>
+<meta name="description" content="Spoken Word Tuesdays is a weekly poetry open-mic night. Sign up to perform, or come and listen.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Hanken+Grotesk:wght@400;600&display=swap">
+<style>
+*{box-sizing:border-box}
+:root{
+  color-scheme:dark;
+  --bg:#0c0906;--surface:#18130f;--ink:#fbf0e4;--muted:#c5bcb3;--heading:#fbf0e4;
+  --link:#d3b77c;--accent:#d3b77c;--fill:#d3b77c;--fill-hover:#e7ca8f;--on-fill:#161107;
+  --accent2:#cc8b86;--line:#332d26;
+  --font-display:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --font-body:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --w-display:700;
+  --step-n1:1rem;
+  --step-0:clamp(1rem,0.9643rem + 0.1786vw,1.125rem);
+  --step-1:clamp(1.05rem,0.8071rem + 1.2143vw,1.9rem);
+  --step-2:clamp(1.267rem,0.9053rem + 1.8086vw,2.533rem);
+  --step-3:clamp(1.688rem,1.2054rem + 2.4129vw,3.377rem);
+  --step-5:clamp(3rem,2.1429rem + 4.2857vw,6rem);
+  --lh-display:0.95;--track-display:-0.025em;--lh-body:1.5;
+  --s-3:0.75rem;--s-4:1rem;--s-5:1.5rem;--s-6:2rem;--s-7:3rem;
+  --section-pad:clamp(4rem,3rem + 4vw,7rem);
+  --d-fast:180ms;--d-slow:480ms;--e-out:cubic-bezier(.16,1,.3,1);
+}
+@media (prefers-color-scheme:light){
+  :root:not([data-theme="dark"]){
+    /* the page is designed dark; the light scheme keeps the same values so contrast holds */
+  }
+}
+:root[data-theme="dark"]{color-scheme:dark}
+
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:var(--font-body);font-size:var(--step-0);line-height:var(--lh-body);
+  text-wrap:pretty;overflow-x:clip;
+}
+.wrap{
+  padding-inline:max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px));
+  max-width:1200px;margin-inline:auto;
+}
+h1,h2,h3{
+  font-family:var(--font-display);font-weight:var(--w-display);line-height:var(--lh-display);
+  letter-spacing:var(--track-display);color:var(--heading);margin:0 0 var(--s-5);text-wrap:balance;
+}
+h1{font-size:var(--step-5)}
+h2{font-size:var(--step-3)}
+h3{font-size:var(--step-1)}
+p{margin:0 0 var(--s-4);max-width:66ch}
+section{padding-block:var(--section-pad)}
+small,.note{font-size:var(--step-n1);color:var(--muted)}
+a{color:var(--link);text-underline-offset:.2em}
+a:hover{color:var(--ink)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+
+.skip{position:absolute;left:-999px;top:auto;background:var(--fill);color:var(--on-fill);padding:.75rem 1rem;z-index:10;font-weight:600}
+.skip:focus{left:1rem;top:1rem}
+
+/* header */
+.site-header{border-block-end:1px solid var(--line)}
+.site-header .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s-3);padding-block:var(--s-3)}
+.brand{font-family:var(--font-display);font-weight:var(--w-display);font-size:var(--step-1);color:var(--heading);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.site-nav ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-3)}
+.site-nav a{display:inline-flex;align-items:center;min-height:44px;padding-inline:.5rem;color:var(--ink);text-decoration:none}
+.site-nav a:hover{color:var(--link);text-decoration:underline}
+
+/* bento */
+.g{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--s-4)}
+.g>*{min-inline-size:0}
+.tile{background:var(--surface);border:1px solid var(--line);padding:var(--s-6);display:flex;flex-direction:column;justify-content:flex-start}
+.tile-lead{grid-column:span 3;grid-row:span 2;justify-content:center;padding-block:clamp(2rem,5vw,4rem)}
+.tile-art{grid-column:span 3;grid-row:span 2;padding:0;overflow:hidden;min-block-size:min(28rem,60svh)}
+.tile-art svg{inline-size:100%;block-size:100%;min-block-size:min(28rem,60svh)}
+.tile-small{grid-column:span 2}
+.tile-wide{grid-column:span 4}
+
+.hero{padding-block:clamp(2.5rem,5vw,4.5rem)}
+.lead p{font-size:var(--step-0);color:var(--muted)}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-4) var(--s-6);margin-block-start:var(--s-6)}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.75em 1.4em;
+  border:2px solid var(--ink);border-radius:0;background:var(--fill);color:var(--on-fill);
+  font:600 var(--step-0)/1 var(--font-body);text-decoration:none;cursor:pointer;
+  transition:transform var(--d-fast) var(--e-out),background-color var(--d-fast);
+}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn:active{transform:translate3d(0,1px,0)}
+.text-link{min-height:44px;display:inline-flex;align-items:center;font-weight:600}
+
+.tile h3{margin-block-end:var(--s-3)}
+.tile p{color:var(--muted)}
+.rule{border:0;border-block-start:1px solid var(--line);margin:0}
+
+/* sections */
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s-4);margin-block-end:var(--s-7)}
+.sec-head p{color:var(--muted)}
+
+.details dl{margin:0;display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s-5)}
+.details dt{font-family:var(--font-display);font-weight:var(--w-display);font-size:var(--step-2);color:var(--heading);margin:0}
+.details dd{margin:var(--s-3) 0 0;color:var(--muted)}
+.placeholder{color:var(--ink);border-block-end:1px dashed var(--accent2);padding-inline:.1em}
+
+/* form */
+.signup-form{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s-5)}
+.field{display:flex;flex-direction:column;gap:var(--s-2);min-width:0}
+.field label{font-weight:600;color:var(--ink)}
+.field .hint{font-size:var(--step-n1);color:var(--muted)}
+.field input,.field select,.field textarea{
+  font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--muted);border-radius:0;
+  min-height:44px;padding:var(--s-3);inline-size:100%;
+}
+.field textarea{min-height:7rem;resize:vertical}
+.field input:focus-visible,.field select:focus-visible,.field textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.check{display:flex;align-items:flex-start;gap:var(--s-3);min-height:44px}
+.check input{width:24px;height:24px;margin:0;flex:0 0 auto;accent-color:var(--fill)}
+.form-status{min-height:1.5em;color:var(--ink)}
+.form-status a{word-break:break-all}
+
+/* footer */
+.site-footer{border-block-start:1px solid var(--line);padding-block:var(--s-7)}
+.site-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--s-4)}
+.site-footer ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:var(--s-3)}
+.site-footer a{display:inline-flex;align-items:center;min-height:44px}
+
+/* motion: reduced-motion safe */
+@media (prefers-reduced-motion:no-preference){
+  .rv{animation:rise var(--d-slow) var(--e-out) both;animation-delay:calc(var(--i,0)*70ms)}
+  @keyframes rise{from{opacity:0;transform:translate3d(0,1rem,0)}}
+  .unveil{animation:unveil linear forwards}
+  @supports (animation-timeline:view()){
+    .unveil{animation-timeline:view();animation-range:entry 10% cover 35%}
+    @keyframes unveil{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+  }
+}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}}
+@media (prefers-contrast:more){
+  :root{--muted:var(--ink);--line:currentColor}
+}
+@media (forced-colors:active){
+  .btn{border:1px solid}
+  .tile{border:1px solid}
+}
+
+/* wider screens */
+@media (min-width:48rem){
+  .details dl{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .sec-head{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end}
+  .signup-form{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .signup-form .field.full,.signup-form .actions-row{grid-column:1/-1}
+}
+
+/* phones: single column */
+@media (max-width:47.99rem){
+  .g{grid-template-columns:minmax(0,1fr)}
+  .g>*{grid-column:1/-1 !important;grid-row:auto !important}
+  .tile-art{min-block-size:0}
+  .tile-art svg{min-block-size:0;block-size:auto;aspect-ratio:1200/640}
+  .tile{padding:var(--s-5)}
+  .site-nav ul{gap:0}
+}
+body{font-size:clamp(1rem,.95rem + .25vw,1.125rem)}
+:root{--s-1:.25rem;--s-2:.5rem;--s-3:.75rem;--s-4:1rem;--s-5:1.5rem;--s-6:2rem;--s-7:3rem;--s-8:4rem}
+.tile-small h2{font-family:var(--font-display);font-weight:var(--w-display);font-size:var(--step-1);line-height:var(--lh-display);letter-spacing:var(--track-display);color:var(--heading);margin:0 0 var(--s-3)}
+.photo{margin:var(--s-6) 0 0}
+.photo img{display:block;width:100%;max-width:100%;height:auto}
+.photo figcaption{font-size:var(--step-n1);color:var(--muted);margin-block-start:var(--s-3)}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#top">Spoken Word Tuesdays</a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#details">Details</a></li>
+        <li><a href="#signup">Sign up to perform</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <div class="wrap">
+    <div class="g">
+      <div class="tile tile-lead lead rv" style="--i:0">
+        <h1 id="hero-title">Spoken Word Tuesdays</h1>
+        <p>A weekly poetry open mic. The microphone is open to anyone with a poem to read, and the room is built to listen.</p>
+        <div class="actions">
+          <a class="btn" href="#signup">Sign up to perform</a>
+          <a class="text-link" href="#details">See the details</a>
+        </div>
+      </div>
+
+      <div class="tile tile-art rv unveil" style="--i:1">
+        <svg viewBox="0 0 1200 640" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><rect width="1200" height="640" fill="#0c0906"/><g fill="none" stroke="#d3b77c" stroke-width="1.2"><path d="M664 650L286 650" pathLength="1"/><path d="M665 641L131 571" pathLength="1"/><path d="M666 632L301 534" pathLength="1"/><path d="M669 623L172 417" pathLength="1"/><path d="M673 615L346 426" pathLength="1"/><path d="M678 607L252 280" pathLength="1"/><path d="M684 601L417 333" pathLength="1"/><path d="M691 594L364 168" pathLength="1"/><path d="M699 589L510 262" pathLength="1"/><path d="M707 585L501 88" pathLength="1"/><path d="M716 582L618 217" pathLength="1"/><path d="M725 581L655 47" pathLength="1"/><path d="M734 580L734 202" pathLength="1"/><path d="M743 581L813 47" pathLength="1"/><path d="M752 582L850 217" pathLength="1"/><path d="M761 585L967 88" pathLength="1"/><path d="M769 589L958 262" pathLength="1"/><path d="M777 594L1104 168" pathLength="1"/><path d="M783 601L1051 333" pathLength="1"/><path d="M789 607L1216 280" pathLength="1"/><path d="M795 615L1122 426" pathLength="1"/><path d="M799 623L1296 417" pathLength="1"/><path d="M802 632L1167 534" pathLength="1"/><path d="M803 641L1337 571" pathLength="1"/><path d="M804 650L1182 650" pathLength="1"/><path d="M555 650A179 179 0 0 1 913 650" pathLength="1"/><path d="M446 650A288 288 0 0 1 1022 650" pathLength="1"/><path d="M337 650A397 397 0 0 1 1131 650" pathLength="1"/><rect x="22" y="22" width="1156" height="596" pathLength="1"/><rect x="34" y="34" width="1132" height="572" pathLength="1"/></g><polygon points="534,650 534,610 594,610 594,570 664,570 664,530 804,530 804,570 874,570 874,610 934,610 934,650" fill="#18130f" stroke="#d3b77c" stroke-width="1.2"/></svg>
+      </div>
+
+      <div class="tile tile-small rv" style="--i:2">
+        <h2>Sign up ahead or on the night</h2>
+        <p>Send your name and poem title in advance, or put your name on the list when you arrive.</p>
+      </div>
+      <div class="tile tile-small rv" style="--i:3">
+        <h2>Short sets, one after another</h2>
+        <p>Each poet gets a short slot, so the evening moves and every voice in the room gets heard.</p>
+      </div>
+      <div class="tile tile-small rv" style="--i:4">
+        <h2>Listeners are part of it</h2>
+        <p>Come to hear, not to read. Bring a friend, bring a notebook, stay for the whole list.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about" aria-labelledby="about-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="about-title">Every Tuesday, the mic is open.</h2>
+      <p>Spoken Word Tuesdays is a standing open mic for poetry and spoken word. New writers and long-time performers share the same list, the same stage, and the same attention. Nothing is staged, and nothing is rushed.</p>
+    </div>
+    <figure class="photo">
+      <img src="https://cdn.stocksnap.io/img-thumbs/960w/D0X50HUEQF.jpg" width="960" height="657" alt="A microphone set up for a performance" loading="lazy">
+      <figcaption>Photo: <a href="https://stocksnap.io/photo/microphone-performance-D0X50HUEQF" rel="noopener">Oscar Keys</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license noopener">CC0</a>, via Openverse</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="details" class="details" aria-labelledby="details-title">
+  <div class="wrap">
+    <h2 id="details-title">The details</h2>
+    <dl>
+      <div>
+        <dt>When</dt>
+        <dd>Every Tuesday evening. Doors and start time: <span class="placeholder">[add time]</span></dd>
+      </div>
+      <div>
+        <dt>Where</dt>
+        <dd>Venue and address: <span class="placeholder">[add venue and address]</span></dd>
+      </div>
+      <div>
+        <dt>Cost</dt>
+        <dd>Listening is free. Performers and listeners are welcome to buy a drink at the bar.</dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+<section id="signup" aria-labelledby="signup-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="signup-title">Sign up to perform</h2>
+      <p>Tell us your name and the poem you plan to read. We will keep your place on the list. Walk-ins are welcome when there is time left at the end of the night.</p>
+    </div>
+
+    <form class="signup-form" id="signup-form" novalidate>
+      <div class="field">
+        <label for="name">Name</label>
+        <input id="name" name="name" type="text" autocomplete="name" required>
+        <span class="hint">The name you would like to be announced by.</span>
+      </div>
+
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="email" required>
+        <span class="hint">We use this only to confirm your place.</span>
+      </div>
+
+      <div class="field">
+        <label for="poem">Poem title</label>
+        <input id="poem" name="poem" type="text" required>
+      </div>
+
+      <div class="field">
+        <label for="length">Approximate length</label>
+        <select id="length" name="length">
+          <option value="under-2">Under 2 minutes</option>
+          <option value="2-4" selected>2 to 4 minutes</option>
+          <option value="over-4">Over 4 minutes</option>
+        </select>
+      </div>
+
+      <div class="field full">
+        <label for="notes">Anything we should know (optional)</label>
+        <textarea id="notes" name="notes" rows="4"></textarea>
+        <span class="hint">For example, content warnings, accessibility needs, or a sound cue.</span>
+      </div>
+
+      <div class="field full check">
+        <input id="content" name="content" type="checkbox" required>
+        <label for="content">I understand this is an open mic and I will keep my set within the time I choose.</label>
+      </div>
+
+      <div class="actions-row">
+        <button class="btn" type="submit">Request my place</button>
+      </div>
+
+      <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+<section id="close" aria-labelledby="close-title">
+  <div class="wrap">
+    <div class="tile tile-wide">
+      <h2 id="close-title">Bring a poem. We will hold the mic.</h2>
+      <p>Whether this is your first time or your hundredth, the room is ready for you.</p>
+      <div class="actions">
+        <a class="btn" href="#signup">Sign up to perform</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer" id="contact">
+  <div class="wrap">
+    <div>
+      <p class="brand" style="margin:0 0 var(--s-3)">Spoken Word Tuesdays</p>
+      <p class="note">Questions about the night? Write to <a href="mailto:hello@example.com">hello@example.com</a>.</p>
+      <p class="note">&copy; 2026 Spoken Word Tuesdays</p>
+    </div>
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#details">Details</a></li>
+        <li><a href="#signup">Sign up</a></li>
+        <li><a href="#top">Back to top</a></li>
+      </ul>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var SIGNUP_EMAIL = 'hello@example.com';
+  var form = document.getElementById('signup-form');
+  var status = document.getElementById('form-status');
+  if (!form) return;
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var fields = ['name', 'email', 'poem', 'content'];
+    var firstInvalid = null;
+    fields.forEach(function (id) {
+      var el = document.getElementById(id);
+      var bad = !el.checkValidity();
+      el.setAttribute('aria-invalid', bad ? 'true' : 'false');
+      if (bad && !firstInvalid) firstInvalid = el;
+    });
+    if (firstInvalid) {
+      status.textContent = 'Please complete the highlighted fields.';
+      firstInvalid.focus();
+      return;
+    }
+    var v = function (id) { return document.getElementById(id).value.trim(); };
+    var lengthSel = document.getElementById('length');
+    var body = [
+      'Name: ' + v('name'),
+      'Email: ' + v('email'),
+      'Poem title: ' + v('poem'),
+      'Approximate length: ' + lengthSel.options[lengthSel.selectedIndex].text,
+      'Notes: ' + (v('notes') || 'none')
+    ].join('\n');
+    var subject = 'Spoken Word Tuesdays sign-up: ' + v('name');
+    status.textContent = 'Opening your email app with your sign-up. If nothing opens, write to ' + SIGNUP_EMAIL + ' and paste the details.';
+    window.location.href = 'mailto:' + SIGNUP_EMAIL +
+      '?subject=' + encodeURIComponent(subject) +
+      '&body=' + encodeURIComponent(body);
+  });
+
+  ['name', 'email', 'poem', 'content'].forEach(function (id) {
+    document.getElementById(id).addEventListener('input', function (e) {
+      e.target.setAttribute('aria-invalid', 'false');
+    });
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Meeple &amp; Mug: Board-Game Cafe</title>
+<meta name="description" content="Meeple &amp; Mug is a board-game cafe: borrow a game, order a coffee, book a table.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600&amp;family=Karla:wght@400;700&amp;display=swap">
+<style>
+:root{color-scheme:light;--bg:#fafafa;--surface:#eeeeee;--ink:#181611;--muted:#575550;--heading:#076261;--link:#bd3c1c;--accent:#bd3c1c;--fill:#f97354;--fill-hover:#fd9379;--on-fill:#190e0c;--accent2:#24d1cf;--line:#cdc8be;--font-display:"Oswald",sans-serif;--font-body:"Karla",sans-serif;--font-mono:"Space Mono",monospace;--w-display:600;--step-n1:clamp(0.875rem,0.857rem + 0.09vw,0.938rem);--step-0:clamp(1rem,0.9643rem + 0.1786vw,1.125rem);--step-1:clamp(1.447rem,1.0336rem + 2.0671vw,2.894rem);--step-2:clamp(1.736rem,1.24rem + 2.48vw,3.472rem);--step-3:clamp(2.083rem,1.4876rem + 2.9771vw,4.167rem);--step-4:clamp(2.5rem,1.7857rem + 3.5714vw,5rem);--step-5:clamp(3rem,2.1429rem + 4.2857vw,6rem);--lh-display:1.15;--track-display:0em;--lh-body:1.7;--s-2:0.5rem;--s-3:0.75rem;--s-4:1rem;--s-5:1.5rem;--s-6:2rem;--s-7:3rem;--s-8:4rem;--section-pad:clamp(5rem,4rem + 6vw,10rem);--hero-min:88svh;--measure:62ch;--gap:var(--s-7);--r-card:10px;--shadow:inset 0 1px 0 rgb(255 255 255/.08), 0 2px 0 rgb(0 0 0/.35);--d-fast:180ms;--d-base:280ms;--d-slow:500ms;--e-out:cubic-bezier(.22,1,.36,1);--e-inout:cubic-bezier(.65,0,.35,1)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b1916;--surface:#262420;--ink:#f3efe6;--muted:#c9c4b8;--heading:#5fd6d3;--link:#ffb19c;--accent:#ffb19c;--fill:#f97354;--fill-hover:#fd9379;--on-fill:#190e0c;--line:#4a463e;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1b1916;--surface:#262420;--ink:#f3efe6;--muted:#c9c4b8;--heading:#5fd6d3;--link:#ffb19c;--accent:#ffb19c;--fill:#f97354;--fill-hover:#fd9379;--on-fill:#190e0c;--line:#4a463e;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background-color:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:var(--step-0);line-height:var(--lh-body);text-wrap:pretty;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px));overflow-x:clip}
+h1,h2,h3{font-family:var(--font-display);font-weight:var(--w-display);line-height:var(--lh-display);letter-spacing:var(--track-display);color:var(--heading);margin:0 0 var(--s-5);text-wrap:balance}
+h1{font-size:var(--step-5)}h2{font-size:var(--step-3)}h3{font-size:var(--step-1)}
+section{padding-block:var(--section-pad)}
+.hero{min-block-size:var(--hero-min);padding-block:clamp(3rem,6vw,6rem) clamp(4rem,7vw,8rem)}
+p,li{max-width:62ch}
+nav a{display:inline-flex;align-items:center;min-height:44px;padding-inline:.5rem}
+.g>*{min-inline-size:0}
+small,figcaption{font-size:var(--step-n1);color:var(--muted)}
+a{color:var(--link);text-underline-offset:.2em}
+a:hover{color:var(--ink)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.75em 1.4em;border:0;background:var(--fill);color:var(--on-fill);font:600 var(--step-0)/1 var(--font-body);text-decoration:none;cursor:pointer;border-radius:14px;box-shadow:inset 0 1px 0 rgb(255 255 255/.35),0 3px 0 var(--line),0 8px 18px -10px rgb(0 0 0/.4);transition:transform var(--d-fast) var(--e-out),background-color var(--d-fast)}
+.btn:hover{background:var(--fill-hover);color:var(--on-fill)}
+.btn:active{transform:translate3d(0,3px,0);box-shadow:inset 0 1px 0 rgb(255 255 255/.2),0 0 0 var(--line)}
+.skip{position:absolute;left:-999px;top:auto}
+.skip:focus{left:1rem;top:1rem;z-index:5;background:var(--surface);color:var(--ink);padding:.5rem 1rem;border-radius:8px}
+img,svg{display:block;max-inline-size:100%;block-size:auto}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}}
+@media (prefers-contrast:more){:root{--muted:var(--ink);--line:currentColor}}
+@media (forced-colors:active){.btn{border:1px solid}}
+body{font-family:"Karla",sans-serif}h1,h2,h3{font-family:"Oswald",sans-serif}
+li:first-child{grid-column:span 2;font-size:1.5rem}
+li{border-top:1px solid #ddd;padding-block:1rem;border-radius:0;box-shadow:none}
+
+/* header */
+.site-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s-3);padding-block:var(--s-4);border-bottom:2px solid var(--line)}
+.brand{font-family:var(--font-display);font-weight:600;font-size:var(--step-1);color:var(--heading);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.site-head nav{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-3)}
+
+/* grid composition */
+.g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--s-5);row-gap:var(--s-6)}
+.g>:first-child{grid-column:1/span 9}
+.g>:nth-child(2){grid-column:4/-1}
+.g>:nth-child(n+3){grid-column:span 4}
+@media (max-width:48rem){.g{grid-template-columns:minmax(0,1fr)}.g>*{grid-column:1/-1}}
+
+/* hero */
+.hero .lede{font-size:var(--step-1);max-width:40ch;margin-block-end:var(--s-6)}
+.hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-4)}
+.art-wrap{margin:0}
+.hero .art{min-block-size:min(28rem,60svh);inline-size:100%;block-size:100%}
+.deck-controls{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-3);margin-block-start:var(--s-5);padding:var(--s-4);background:var(--surface);border-radius:var(--r-card);box-shadow:var(--shadow)}
+.key{min-width:44px;min-height:44px;padding:.5em 1em;border:0;border-radius:10px;background:var(--bg);color:var(--ink);font:600 var(--step-0)/1 var(--font-body);cursor:pointer;box-shadow:inset 0 1px 0 rgb(255 255 255/.5),0 3px 0 var(--line);transition:transform var(--d-fast) var(--e-out),box-shadow var(--d-fast)}
+.key:active,.key[aria-pressed="true"]{transform:translate3d(0,3px,0);box-shadow:inset 0 1px 0 rgb(255 255 255/.2)}
+.clock{font-family:var(--font-body);font-variant-numeric:tabular-nums;font-size:var(--step-0);color:var(--ink);margin-inline-start:auto}
+.clock-label{display:block;font-size:var(--step-n1);color:var(--muted)}
+
+/* sections */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:var(--s-5);list-style:none;padding:0;margin:0}
+.card{background:var(--surface);border-radius:var(--r-card);padding:var(--s-5);box-shadow:var(--shadow);display:flex;flex-direction:column;gap:var(--s-3);min-width:0}
+.card h3{margin:0}
+.card p{margin:0}
+.card .meta{color:var(--muted);font-size:var(--step-n1)}
+.menu-list{list-style:none;padding:0;margin:0;display:grid;gap:var(--s-4)}
+.menu-list li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--s-2);border-bottom:2px solid var(--line);padding-block:var(--s-3)}
+.menu-list .price{font-family:var(--font-display);font-weight:600;color:var(--heading)}
+.menu-list .desc{flex-basis:100%;color:var(--muted);font-size:var(--step-n1);margin:0}
+figure img{border-radius:var(--r-card);width:100%;height:auto;object-fit:cover}
+table{width:100%;border-collapse:collapse}
+caption{text-align:start;font-family:var(--font-display);font-size:var(--step-2);color:var(--heading);padding-block-end:var(--s-4)}
+th,td{text-align:start;padding:var(--s-3) var(--s-2);border-bottom:2px solid var(--line);vertical-align:top}
+.table-wrap{overflow-x:auto;min-width:0}
+.visit p{margin-block-end:var(--s-4)}
+
+/* form */
+form{display:grid;gap:var(--s-5);max-width:36rem}
+.field{display:grid;gap:var(--s-2)}
+label{font-weight:700}
+input,select{font:inherit;min-height:44px;padding:.5em .75em;border-radius:8px;border:2px solid var(--muted);background:var(--bg);color:var(--ink);inline-size:100%}
+.form-status{min-height:1.7em;font-weight:700;color:var(--heading)}
+
+footer{padding-block:var(--s-7);border-top:2px solid var(--line)}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--s-4);align-items:center}
+.foot nav{display:flex;flex-wrap:wrap;gap:var(--s-3)}
+
+/* motion: reels spin only while playing */
+@media (prefers-reduced-motion:no-preference){
+  .rv{animation:rise var(--d-slow) var(--e-out) both;animation-delay:calc(var(--i,0)*70ms)}
+  @keyframes rise{from{opacity:0;transform:translate3d(0,1rem,0)}}
+  @supports (animation-timeline:view()){main section>*{animation:reveal linear forwards;animation-timeline:view();animation-range:entry 0% entry 40%}@keyframes reveal{from{transform:translate3d(0,1.5rem,0)}}}
+  .deck .reel{transform-box:fill-box;transform-origin:center}
+  .deck.is-playing .reel{animation:spin 1.6s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head" id="top">
+  <a class="brand" href="#top">Meeple &amp; Mug</a>
+  <nav aria-label="Main">
+    <a href="#library">Game library</a>
+    <a href="#menu">Menu</a>
+    <a href="#hours">Opening hours</a>
+    <a href="#visit">Visit</a>
+    <a href="#book">Book a table</a>
+  </nav>
+</header>
+
+<main id="main">
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="g">
+    <div>
+      <h1 class="rv" id="hero-title" style="--i:0">Pour a coffee. Roll the dice. Stay all afternoon.</h1>
+      <p class="lede rv" style="--i:1">Meeple &amp; Mug is a board-game cafe. Borrow from the shelf, order at the counter, and let a host teach you any game in about ten minutes.</p>
+      <div class="hero-actions rv" style="--i:2">
+        <a class="btn" href="#book">Book a table</a>
+        <a href="#library">See the game library</a>
+      </div>
+    </div>
+
+    <figure class="art-wrap rv" style="--i:3">
+      <div class="deck" id="deck">
+        <svg class="art draw" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect width="1200" height="640" fill="#fafafa"/><circle cx="970" cy="210" r="152" fill="#24d1cf" fill-opacity=".85"/><g transform="rotate(-4.6 710 315)"><rect x="450" y="150" width="520" height="330" rx="22" fill="#eeeeee" stroke="#181611" stroke-width="4"/><rect x="480" y="176" width="460" height="196" rx="10" fill="#f97354"/><path d="M500 220H920" stroke="#181611" stroke-opacity=".35" stroke-width="2" pathLength="1" style="--k:0"/><path d="M500 246H920" stroke="#181611" stroke-opacity=".35" stroke-width="2" pathLength="1" style="--k:1"/><rect x="590" y="266" width="240" height="78" rx="39" fill="#fafafa" stroke="#181611" stroke-width="3"/><circle cx="640" cy="305" r="48" fill="#575550" fill-opacity=".55"/><g class="reel"><circle cx="640" cy="305" r="30" fill="#eeeeee" stroke="#181611" stroke-width="3"/><path d="M640 305L666 305M640 305L627 328M640 305L627 283" stroke="#181611" stroke-width="5" stroke-linecap="round"/><circle cx="640" cy="305" r="7" fill="#181611"/></g><circle cx="780" cy="305" r="36" fill="#575550" fill-opacity=".55"/><g class="reel"><circle cx="780" cy="305" r="30" fill="#eeeeee" stroke="#181611" stroke-width="3"/><path d="M780 305L806 305M780 305L767 328M780 305L767 283" stroke="#181611" stroke-width="5" stroke-linecap="round"/><circle cx="780" cy="305" r="7" fill="#181611"/></g><path d="M560 480L590 418H830L860 480" fill="#fafafa" stroke="#181611" stroke-width="3"/><circle cx="640" cy="450" r="9" fill="#eeeeee" stroke="#181611" stroke-width="2"/><circle cx="780" cy="450" r="9" fill="#eeeeee" stroke="#181611" stroke-width="2"/><circle cx="466" cy="166" r="5" fill="#575550"/><circle cx="954" cy="166" r="5" fill="#575550"/><circle cx="466" cy="464" r="5" fill="#575550"/><circle cx="954" cy="464" r="5" fill="#575550"/></g></svg>
+        <div class="deck-controls" role="group" aria-label="Table timer">
+          <button class="key" type="button" id="play" aria-pressed="false">Play</button>
+          <button class="key" type="button" id="pause">Pause</button>
+          <button class="key" type="button" id="stop">Stop</button>
+          <p class="clock" aria-live="off"><span class="clock-label">Table timer</span><span id="clock">00:00</span></p>
+        </div>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<section id="library" aria-labelledby="library-title">
+  <h2 id="library-title">The game library</h2>
+  <p>Every table comes with a host who knows the rules. Ask for a teach-in on any game below, or pick one from the shelf and start.</p>
+  <ul class="cards" style="margin-block-start:var(--s-6)">
+    <li class="card">
+      <h3>Catan</h3>
+      <p class="meta">3 to 4 players · about 60 minutes</p>
+      <p>Trade, build and race for the longest road. A host-led teach-in is included.</p>
+    </li>
+    <li class="card">
+      <h3>Azul</h3>
+      <p class="meta">2 to 4 players · about 30 minutes</p>
+      <p>Draft colourful tiles and decorate a palace wall. Quick to learn, hard to put down.</p>
+    </li>
+    <li class="card">
+      <h3>Ticket to Ride</h3>
+      <p class="meta">2 to 5 players · about 45 minutes</p>
+      <p>Claim railway routes across the map and complete your destination tickets.</p>
+    </li>
+    <li class="card">
+      <h3>Wingspan</h3>
+      <p class="meta">1 to 5 players · about 70 minutes</p>
+      <p>Attract birds to your wildlife preserve in a calm, engine-building game for strategy fans.</p>
+    </li>
+  </ul>
+</section>
+
+<section id="menu" aria-labelledby="menu-title">
+  <div class="g">
+    <div>
+      <h2 id="menu-title">From the mug and the grill</h2>
+      <p>Coffee is roasted in small batches. Food is made to order so it arrives hot, not rushed.</p>
+      <ul class="menu-list" style="margin-block-start:var(--s-5)">
+        <li><span>Flat white</span><span class="price">$4.00</span></li>
+        <li><span>Cold brew</span><span class="price">$4.50</span></li>
+        <li><span>Hot chocolate</span><span class="price">$4.25</span></li>
+        <li><span>Ham and cheddar toastie</span><span class="price">$8.50</span><p class="desc">Sourdough, mustard, pickles.</p></li>
+        <li><span>Veggie wrap</span><span class="price">$9.00</span><p class="desc">Roast peppers, hummus, leaves.</p></li>
+        <li><span>Brownie</span><span class="price">$4.00</span><p class="desc">Warm, with a scoop of vanilla.</p></li>
+      </ul>
+    </div>
+    <figure>
+      <img src="https://cdn.stocksnap.io/img-thumbs/960w/8C35014CE3.jpg" width="960" height="720" alt="A cup of coffee on a cafe table" loading="lazy">
+      <figcaption>Photo: <a href="https://stocksnap.io/photo/coffee-cafe-8C35014CE3" rel="noopener">Jeff Sheldon</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license noopener">CC0</a>, via Openverse</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="hours" aria-labelledby="hours-title">
+  <div class="g">
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Opening hours">
+      <table>
+        <caption id="hours-title">Opening hours</caption>
+        <thead>
+          <tr><th scope="col">Day</th><th scope="col">Open</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Monday to Thursday</th><td>9:00 to 21:00</td></tr>
+          <tr><th scope="row">Friday and Saturday</th><td>9:00 to 23:00</td></tr>
+          <tr><th scope="row">Sunday</th><td>10:00 to 20:00</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <figure>
+      <img src="https://cdn.stocksnap.io/img-thumbs/960w/TUIRU743JZ.jpg" width="960" height="672" alt="A cafe counter with coffee cups" loading="lazy">
+      <figcaption>Photo: <a href="https://stocksnap.io/photo/cafe-coffee-TUIRU743JZ" rel="noopener">Maciej Korsan</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license noopener">CC0</a>, via Openverse</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="visit" class="visit" aria-labelledby="visit-title">
+  <h2 id="visit-title">Visit us</h2>
+  <p>Step in from the street and the shelves are straight ahead. Walk-ins are welcome whenever there is a free table.</p>
+  <p>Groups of six or more should book ahead. Ask the host about table fees for longer sessions.</p>
+</section>
+
+<section id="book" aria-labelledby="book-title">
+  <h2 id="book-title">Book a table</h2>
+  <form id="booking" novalidate>
+    <div class="field">
+      <label for="name">Name</label>
+      <input id="name" name="name" type="text" autocomplete="name" required>
+    </div>
+    <div class="field">
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" autocomplete="email" required>
+    </div>
+    <div class="field">
+      <label for="party">Number of people</label>
+      <select id="party" name="party">
+        <option value="1">1</option>
+        <option value="2" selected>2</option>
+        <option value="3">3</option>
+        <option value="4">4</option>
+        <option value="5">5</option>
+        <option value="6">6 or more</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="date">Date</label>
+      <input id="date" name="date" type="date" required>
+    </div>
+    <div class="field">
+      <label for="time">Time</label>
+      <input id="time" name="time" type="time" required>
+    </div>
+    <div>
+      <button class="btn" type="submit">Request table</button>
+    </div>
+    <p class="form-status" id="form-status" role="status"></p>
+  </form>
+</section>
+
+<section aria-labelledby="close-title">
+  <h2 id="close-title">Bring your friends. We will bring the dice.</h2>
+  <p><a class="btn" href="#book">Book a table</a></p>
+</section>
+
+</main>
+
+<footer>
+  <div class="foot">
+    <p class="brand" style="margin:0">Meeple &amp; Mug</p>
+    <nav aria-label="Footer">
+      <a href="#library">Game library</a>
+      <a href="#menu">Menu</a>
+      <a href="#hours">Opening hours</a>
+      <a href="#visit">Visit</a>
+    </nav>
+  </div>
+  <p><small>© 2026 Meeple &amp; Mug. All rights reserved.</small></p>
+</footer>
+
+<script>
+(function () {
+  var play = document.getElementById('play');
+  var pause = document.getElementById('pause');
+  var stop = document.getElementById('stop');
+  var clock = document.getElementById('clock');
+  var deck = document.getElementById('deck');
+  var seconds = 0, timer = null;
+
+  function render() {
+    var m = String(Math.floor(seconds / 60)).padStart(2, '0');
+    var s = String(seconds % 60).padStart(2, '0');
+    clock.textContent = m + ':' + s;
+  }
+  function start() {
+    if (timer) return;
+    deck.classList.add('is-playing');
+    play.setAttribute('aria-pressed', 'true');
+    timer = setInterval(function () { seconds++; render(); }, 1000);
+  }
+  function halt() {
+    clearInterval(timer);
+    timer = null;
+    deck.classList.remove('is-playing');
+    play.setAttribute('aria-pressed', 'false');
+  }
+  play.addEventListener('click', start);
+  pause.addEventListener('click', halt);
+  stop.addEventListener('click', function () { halt(); seconds = 0; render(); });
+
+  var form = document.getElementById('booking');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var status = document.getElementById('form-status');
+    var name = document.getElementById('name').value.trim();
+    var email = document.getElementById('email').value.trim();
+    var date = document.getElementById('date').value;
+    var time = document.getElementById('time').value;
+    var party = document.getElementById('party').value;
+    if (!name || !email || !date || !time) {
+      status.textContent = 'Please fill in name, email, date and time.';
+      return;
+    }
+    status.textContent = 'Thanks, ' + name + '. Your request for ' + party + ' people on ' + date + ' at ' + time + ' is recorded.';
+  });
+})();
+</script>
+</body>
+</html>

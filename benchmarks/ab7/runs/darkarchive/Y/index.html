@@ -1,0 +1,656 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>The Hollis Archive | Rare Books and Manuscripts</title>
+<meta name="description" content="The Hollis Archive is the rare books and manuscripts library of Hollis University. Explore the collections, current exhibitions, reading room hours and reader access requests.">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --bg:#13100d;
+  --bg-2:#1b1713;
+  --panel:#201b16;
+  --field:#15110e;
+  --ink:#efe6d2;
+  --muted:#b5a88f;
+  --gold:#d2ab62;
+  --gold-hi:#f2d58a;
+  --gold-line:#8f7440;
+  --edge:#9a8660;
+  --burg:#6e1d2a;
+  --err:#f0a08f;
+  --parch:#e8dcc2;
+  --parch-ink:#1f1912;
+  --parch-muted:#4d4234;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --sans:"Gill Sans","Gill Sans MT",Calibri,"Trebuchet MS",Verdana,sans-serif;
+}
+@media (prefers-color-scheme: light){
+  :root:not([data-theme="dark"]){color-scheme:dark}
+}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--bg);
+  background-image:radial-gradient(120% 60% at 50% -10%,#2b2219 0%,rgba(19,16,13,0) 60%);
+  background-repeat:no-repeat;
+  color:var(--ink);
+  font-family:var(--serif);
+  font-size:1.0625rem;
+  line-height:1.7;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  min-height:100vh;
+  overflow-x:hidden;
+}
+img,svg{max-width:100%}
+a{color:var(--gold);text-decoration-thickness:1px;text-underline-offset:0.2em}
+a:hover{color:var(--gold-hi)}
+:focus-visible{outline:3px solid var(--gold-hi);outline-offset:3px;border-radius:2px}
+.parch :focus-visible{outline-color:var(--burg)}
+[hidden]{display:none!important}
+
+.skip-link{
+  position:absolute;left:16px;top:-100px;z-index:100;
+  background:var(--gold);color:var(--bg);padding:10px 16px;font-family:var(--sans);font-weight:600;text-decoration:none;border-radius:2px
+}
+.skip-link:focus{top:12px}
+
+/* Header */
+.site-header{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;
+  max-width:1120px;margin:0 auto;padding-block:22px 18px;border-bottom:1px solid var(--line,#3a3128)
+}
+.brand{display:flex;align-items:center;gap:14px;color:var(--ink);text-decoration:none;min-width:0}
+.brand:hover{color:var(--ink)}
+.brand-mark{
+  display:grid;place-items:center;width:46px;height:46px;flex:none;
+  border:1px solid var(--gold);border-radius:50%;color:var(--gold);
+  font-size:1.35rem;font-style:italic;letter-spacing:.02em
+}
+.brand-text{display:flex;flex-direction:column;min-width:0}
+.brand-name{font-size:1.2rem;letter-spacing:.04em;line-height:1.2}
+.brand-sub{font-family:var(--sans);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.nav-list{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 22px}
+.nav-list a{
+  display:inline-flex;align-items:center;min-height:44px;
+  font-family:var(--sans);font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ink);text-decoration:none;border-bottom:1px solid transparent
+}
+.nav-list a:hover{color:var(--gold-hi);border-bottom-color:var(--gold-line)}
+
+main{max-width:1120px;margin:0 auto}
+
+/* Hero */
+.hero{padding-block:88px 72px;text-align:center}
+.kicker,.eyebrow{
+  font-family:var(--sans);font-size:.78rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin:0 0 18px
+}
+.hero h1{
+  font-weight:400;font-size:clamp(2.6rem,7.5vw,5.4rem);line-height:1.02;letter-spacing:.01em;margin:0 0 24px;
+  text-shadow:0 2px 24px rgba(0,0,0,.45)
+}
+.hero-lead{max-width:40em;margin:0 auto 34px;color:var(--muted);font-size:1.15rem;font-style:italic}
+.rule{
+  display:flex;align-items:center;justify-content:center;gap:14px;margin:0 auto 30px;max-width:320px;color:var(--gold)
+}
+.rule::before,.rule::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold-line))}
+.rule::after{transform:scaleX(-1)}
+.rule span{width:8px;height:8px;transform:rotate(45deg);border:1px solid var(--gold)}
+.hero-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 26px;
+  font-family:var(--sans);font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;
+  text-decoration:none;border-radius:2px;border:1px solid var(--gold);cursor:pointer;
+  transition:background-color .2s ease,color .2s ease,border-color .2s ease
+}
+.btn-gold{background:var(--gold);color:var(--bg)}
+.btn-gold:hover{background:var(--gold-hi);border-color:var(--gold-hi);color:var(--bg)}
+.btn-ghost{background:transparent;color:var(--ink);border-color:var(--edge)}
+.btn-ghost:hover{border-color:var(--gold-hi);color:var(--gold-hi)}
+.hero-meta{margin:34px 0 0;font-family:var(--sans);font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+
+/* Sections */
+.section{padding-block:72px;border-top:1px solid var(--line,#3a3128)}
+.section-head{text-align:center;margin-bottom:44px}
+.section-head h2{font-weight:400;font-size:clamp(1.9rem,4.5vw,2.8rem);margin:0;line-height:1.15}
+.card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:22px}
+.card{
+  position:relative;background:linear-gradient(180deg,var(--panel),var(--bg-2));
+  border:1px solid #3a3128;padding:30px 26px 26px;min-width:0
+}
+.card::before{content:"";position:absolute;inset:8px;border:1px solid rgba(210,171,98,.18);pointer-events:none}
+.card h3{font-weight:400;font-size:1.45rem;margin:0 0 12px;line-height:1.25;color:var(--ink)}
+.card p{margin:0 0 12px;color:var(--muted)}
+.shelf{font-family:var(--sans);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)!important;margin:0}
+
+/* Parchment panel */
+.parch{background:var(--parch);color:var(--parch-ink);padding:56px clamp(20px,5vw,56px);margin-block:8px;position:relative}
+.parch a{color:var(--burg)}
+.parch a:hover{color:#4a1219}
+.parch .eyebrow{color:var(--burg)}
+.parch h2{font-weight:400;font-size:clamp(1.9rem,4.5vw,2.7rem);margin:0 0 18px;line-height:1.15}
+.folio{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:start}
+.folio p{margin:0 0 16px;color:var(--parch-ink)}
+.folio .lede{font-size:1.15rem;font-style:italic}
+.folio dl{margin:0;border-top:1px solid #a58f62}
+.folio dl div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:12px;padding:12px 0;border-bottom:1px solid #a58f62}
+.folio dt{font-family:var(--sans);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--parch-muted);padding-top:3px}
+.folio dd{margin:0;color:var(--parch-ink)}
+
+/* Exhibitions */
+.timeline{list-style:none;margin:0;padding:0;display:grid;gap:0;max-width:820px;margin-inline:auto}
+.timeline li{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:8px 32px;padding:28px 0;border-bottom:1px solid #3a3128}
+.timeline li:first-child{border-top:1px solid #3a3128}
+.timeline time{font-family:var(--sans);font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);padding-top:4px}
+.timeline h3{font-weight:400;font-size:1.4rem;margin:0 0 8px;line-height:1.25}
+.timeline p{margin:0;color:var(--muted)}
+.status{display:inline-block;margin-top:10px;font-family:var(--sans);font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);border:1px solid var(--edge);padding:3px 10px;border-radius:2px}
+
+/* Catalogue */
+.search{
+  display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:22px 26px;align-items:end;
+  background:var(--panel);border:1px solid #3a3128;padding:28px;margin-bottom:20px
+}
+.field{display:flex;flex-direction:column;gap:8px;min-width:0}
+.field-label,.search label,.form label,.form legend{
+  font-family:var(--sans);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);font-weight:600
+}
+.search input,.search select,.form input[type="text"],.form input[type="email"],.form select,.form textarea{
+  width:100%;min-height:48px;padding:10px 14px;background:var(--field);color:var(--ink);
+  border:1px solid var(--edge);border-radius:2px;font:inherit;font-size:1rem
+}
+.form textarea{min-height:130px;resize:vertical}
+.search select option{background:var(--field);color:var(--ink)}
+.hint{margin:0;font-size:.92rem;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{
+  min-height:44px;padding:8px 16px;font-family:var(--sans);font-size:.82rem;letter-spacing:.06em;
+  background:transparent;color:var(--ink);border:1px solid var(--edge);border-radius:2px;cursor:pointer
+}
+.chip:hover{border-color:var(--gold-hi);color:var(--gold-hi)}
+.chip[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:var(--bg);font-weight:600}
+.chip[aria-pressed="true"]::before{content:"\2713\00a0"}
+.result-count{font-family:var(--sans);font-size:.9rem;color:var(--muted);margin:0 0 18px;letter-spacing:.04em}
+.records{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.record{background:var(--bg-2);border:1px solid #3a3128;border-left:3px solid var(--gold-line);padding:22px 24px;min-width:0}
+.record h3{font-weight:400;font-size:1.25rem;margin:0 0 8px;line-height:1.3}
+.record p{margin:0 0 10px;color:var(--muted);font-size:1rem}
+
+/* Visit */
+.visit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}
+.visit h3{font-weight:400;font-size:1.5rem;margin:0 0 14px}
+.visit address{font-style:normal;color:var(--muted);margin-bottom:24px}
+.visit ol,.visit ul{padding-left:1.2em;color:var(--muted);margin:0}
+.visit li{margin-bottom:10px}
+table.hours{width:100%;border-collapse:collapse;margin-bottom:12px}
+.hours caption{text-align:left;font-family:var(--sans);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);padding-bottom:12px}
+.hours th,.hours td{text-align:left;padding:14px 0;border-bottom:1px solid #3a3128;vertical-align:top}
+.hours th{font-weight:400;color:var(--ink);padding-right:16px}
+.hours td{color:var(--muted)}
+.hours thead th{font-family:var(--sans);font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+
+/* Request form */
+.form-wrap{max-width:720px;margin-inline:auto;background:var(--panel);border:1px solid #3a3128;padding:clamp(22px,4vw,40px)}
+.form{display:grid;gap:22px}
+.form .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:22px}
+.form .field{gap:8px}
+.form input[type="text"]:focus,.form input[type="email"]:focus,.form select:focus,.form textarea:focus,.search input:focus,.search select:focus{
+  outline:3px solid var(--gold-hi);outline-offset:1px;border-color:var(--gold-hi)
+}
+.form input[aria-invalid="true"],.form select[aria-invalid="true"],.form textarea[aria-invalid="true"]{border-color:var(--err);border-width:2px}
+.error{margin:0;color:var(--err);font-size:.95rem;font-family:var(--sans)}
+.error::before{content:"Error: ";font-weight:600}
+fieldset{border:1px solid #3a3128;margin:0;padding:18px 20px 16px;min-width:0}
+legend{padding:0 8px}
+.radio{display:flex;align-items:center;gap:12px;min-height:44px;color:var(--ink);cursor:pointer}
+.radio input,.consent input{width:22px;height:22px;accent-color:var(--gold);margin:0;flex:none}
+.consent{display:flex;align-items:flex-start;gap:12px;color:var(--ink);cursor:pointer;min-height:44px}
+.consent span{padding-top:1px}
+.error-summary{border:2px solid var(--err);background:#2a1a17;padding:18px 22px;color:var(--ink)}
+.error-summary h3{font-family:var(--sans);font-size:1rem;letter-spacing:.06em;margin:0 0 8px;color:var(--err)}
+.error-summary ul{margin:0;padding-left:1.2em}
+.error-summary a{color:var(--gold-hi)}
+.form-actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px}
+.form-status{margin:0;color:var(--gold-hi);font-family:var(--sans);font-size:1rem}
+
+/* Footer */
+.site-footer{border-top:1px solid #3a3128;margin-top:24px;padding-block:44px 52px;background:var(--bg-2);margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding-inline:max(16px,env(safe-area-inset-left,0px))}
+.footer-inner{max-width:1120px;margin:0 auto;display:grid;gap:22px}
+.site-footer p{margin:0;color:var(--muted);font-size:.95rem}
+
+@media (max-width:820px){
+  .folio,.visit{grid-template-columns:minmax(0,1fr)}
+  .search{grid-template-columns:minmax(0,1fr)}
+  .hero{padding-block:64px 56px}
+  .site-header{justify-content:center;text-align:center}
+  .brand{flex-direction:column;text-align:center}
+}
+@media (max-width:480px){
+  .folio dl div{grid-template-columns:minmax(0,1fr)}
+  .timeline li{grid-template-columns:minmax(0,1fr)}
+  .nav-list{justify-content:center}
+  body{font-size:1rem}
+}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <a class="brand" href="#top">
+    <span class="brand-mark" aria-hidden="true">H</span>
+    <span class="brand-text">
+      <span class="brand-name">The Hollis Archive</span>
+      <span class="brand-sub">Rare Books and Manuscripts</span>
+    </span>
+  </a>
+  <nav aria-label="Primary">
+    <ul class="nav-list">
+      <li><a href="#collections">Collections</a></li>
+      <li><a href="#folio">Folio of the Month</a></li>
+      <li><a href="#exhibitions">Exhibitions</a></li>
+      <li><a href="#catalogue">Catalogue</a></li>
+      <li><a href="#visit">Visit</a></li>
+      <li><a href="#request">Request access</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <p class="kicker">Hollis University Library &middot; Est. 1794</p>
+    <h1 id="hero-title">The Hollis Archive</h1>
+    <div class="rule" aria-hidden="true"><span></span></div>
+    <p class="hero-lead">A reading room of incunabula, illuminated manuscripts, early maps and private letters, kept in the quiet of Hollis Hall for scholars who still turn the leaf by hand.</p>
+    <div class="hero-actions">
+      <a class="btn btn-gold" href="#request">Request a reader card</a>
+      <a class="btn btn-ghost" href="#catalogue">Search the catalogue</a>
+    </div>
+    <p class="hero-meta">Approximately 61,000 volumes &middot; 1450 to 1900</p>
+  </section>
+
+  <section class="section" id="collections" aria-labelledby="collections-title">
+    <div class="section-head">
+      <p class="eyebrow">Holdings</p>
+      <h2 id="collections-title">The Collections</h2>
+    </div>
+    <div class="card-grid">
+      <article class="card">
+        <h3>Incunabula</h3>
+        <p>Books printed in Europe before 1501, when the press was still learning to imitate the hand. Herbals, law codices and the first printed maps.</p>
+        <p class="shelf">Shelfmarks HA-INC</p>
+      </article>
+      <article class="card">
+        <h3>Illuminated Manuscripts</h3>
+        <p>Books of Hours, liturgical choirbooks and devotional codices painted in Flanders, Bruges and Paris, with gold leaf that still catches a lamp.</p>
+        <p class="shelf">Shelfmarks HA-MAN</p>
+      </article>
+      <article class="card">
+        <h3>Natural Philosophy</h3>
+        <p>Early modern treatises on alchemy, astronomy and mechanics, including annotated copies carrying the marginal arguments of their readers.</p>
+        <p class="shelf">Shelfmarks HA-EM</p>
+      </article>
+      <article class="card">
+        <h3>Maps and Atlases</h3>
+        <p>Hand-coloured copperplate atlases, survey sheets and manuscript charts of coasts that were, for a time, known only to the men who drew them.</p>
+        <p class="shelf">Shelfmarks HA-MAP</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="folio" aria-labelledby="folio-title">
+    <div class="parch">
+      <div class="folio">
+        <div>
+          <p class="eyebrow">Folio of the Month &middot; December</p>
+          <h2 id="folio-title">The Ashdown Hours</h2>
+          <p class="lede">A small Flemish prayerbook, painted for a merchant&rsquo;s household around 1470, its margins crowded with marigolds, snails and a rabbit that appears to be reading.</p>
+          <p>The leaf on display shows the Annunciation framed by a border in which every creature seems to be listening. The gold is burnished; the blue is ground from lapis and has not faded in five centuries of careful handling.</p>
+          <p>Viewing is by appointment and under supervision. Our conservators recommend reading the margins before the miniature.</p>
+        </div>
+        <dl>
+          <div><dt>Date</dt><dd>Flanders, circa 1470</dd></div>
+          <div><dt>Shelfmark</dt><dd>HA-MAN-0007</dd></div>
+          <div><dt>Medium</dt><dd>Vellum, 212 leaves, ink, tempera and gold leaf</dd></div>
+          <div><dt>Illumination</dt><dd>24 historiated initials and a full border on the opening</dd></div>
+          <div><dt>Binding</dt><dd>Blind-tooled calf over oak boards, rebacked in 1902</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="exhibitions" aria-labelledby="exhibitions-title">
+    <div class="section-head">
+      <p class="eyebrow">Galleries and Cases</p>
+      <h2 id="exhibitions-title">Exhibitions</h2>
+    </div>
+    <ol class="timeline">
+      <li>
+        <time datetime="2026-10-03">3 October 2026 to 14 February 2027</time>
+        <div>
+          <h3>Marginalia: Readers Writing in Books</h3>
+          <p>Notes, corrections and rude drawings left by owners across four centuries, shown in the order they were made.</p>
+          <span class="status">Now showing</span>
+        </div>
+      </li>
+      <li>
+        <time datetime="2027-01-22">22 January 2027 to 30 April 2027</time>
+        <div>
+          <h3>A Winter Atlas</h3>
+          <p>Coastlines and sea routes from the Blaeu and Ortelius atlases, with the sea monsters left in because the cartographers insisted.</p>
+          <span class="status">Opens soon</span>
+        </div>
+      </li>
+      <li>
+        <time datetime="2026-04-06">6 April 2026 to 12 July 2026</time>
+        <div>
+          <h3>The Hand of Hollis</h3>
+          <p>Letters, drafts and fair copies of the founding fellows, reunited for the first time since the 1794 bequest.</p>
+          <span class="status">Closed</span>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section class="section" id="catalogue" aria-labelledby="catalogue-title">
+    <div class="section-head">
+      <p class="eyebrow">Online Catalogue</p>
+      <h2 id="catalogue-title">Search the Catalogue</h2>
+    </div>
+
+    <form class="search" role="search" id="catalogue-form">
+      <div class="field">
+        <label for="q">Title, author or shelfmark</label>
+        <input id="q" name="q" type="search" autocomplete="off" aria-describedby="q-hint">
+        <p id="q-hint" class="hint">Try &ldquo;herbal&rdquo;, &ldquo;Dee&rdquo; or HA-MAP.</p>
+      </div>
+      <div class="field">
+        <label for="era">Period</label>
+        <select id="era" name="era">
+          <option value="all">All periods</option>
+          <option value="pre1501">Before 1501</option>
+          <option value="early">1501 to 1700</option>
+          <option value="modern">1701 onward</option>
+        </select>
+      </div>
+      <div class="field" style="grid-column:1 / -1">
+        <span class="field-label" id="format-label">Format</span>
+        <div class="chips" role="group" aria-labelledby="format-label">
+          <button type="button" class="chip" aria-pressed="true" data-format="all">All formats</button>
+          <button type="button" class="chip" aria-pressed="false" data-format="book">Printed book</button>
+          <button type="button" class="chip" aria-pressed="false" data-format="manuscript">Manuscript</button>
+          <button type="button" class="chip" aria-pressed="false" data-format="map">Map or atlas</button>
+        </div>
+      </div>
+    </form>
+
+    <p class="result-count" id="result-count" role="status" aria-live="polite"></p>
+    <ul class="records" id="records"></ul>
+  </section>
+
+  <section class="section" id="visit" aria-labelledby="visit-title">
+    <div class="section-head">
+      <p class="eyebrow">Plan Your Visit</p>
+      <h2 id="visit-title">Visiting the Reading Room</h2>
+    </div>
+    <div class="visit">
+      <div>
+        <h3>Find us</h3>
+        <address>
+          The Hollis Archive<br>
+          Hollis Hall, Room 2.14<br>
+          1 Founders Walk, Hollis University
+        </address>
+        <h3>Before you come</h3>
+        <ol>
+          <li>Request a reader card and wait for approval, usually two working days.</li>
+          <li>Book a seat for the material you want to see at least one day ahead.</li>
+          <li>Bring photo identification. Pencils are provided; pens and bags are not.</li>
+        </ol>
+      </div>
+      <div>
+        <table class="hours">
+          <caption>Reading room hours, term time</caption>
+          <thead>
+            <tr><th scope="col">Day</th><th scope="col">Hours</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Monday to Friday</th><td>9:30 to 17:30</td></tr>
+            <tr><th scope="row">Saturday</th><td>10:00 to 13:00, by appointment only</td></tr>
+            <tr><th scope="row">Sunday and public holidays</th><td>Closed</td></tr>
+          </tbody>
+        </table>
+        <h3>Reading room rules</h3>
+        <ul>
+          <li>Wash hands before handling any leaf.</li>
+          <li>Use the foam cradles and weights provided.</li>
+          <li>Ask a member of staff before photographing a volume.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="request" aria-labelledby="request-title">
+    <div class="section-head">
+      <p class="eyebrow">Reader Registration</p>
+      <h2 id="request-title">Request Access</h2>
+    </div>
+
+    <div class="form-wrap">
+      <form class="form" id="request-form" novalidate>
+        <div class="error-summary" id="error-summary" role="alert" hidden>
+          <h3>Please correct the following</h3>
+          <ul id="error-list"></ul>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="f-name">Full name</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" aria-describedby="e-name" required>
+            <p class="error" id="e-name" hidden></p>
+          </div>
+          <div class="field">
+            <label for="f-email">Institutional email</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" aria-describedby="e-email" required>
+            <p class="error" id="e-email" hidden></p>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="f-affil">Affiliation</label>
+          <select id="f-affil" name="affiliation" aria-describedby="e-affil" required>
+            <option value="">Choose one</option>
+            <option>Hollis University staff</option>
+            <option>Hollis University student</option>
+            <option>External scholar</option>
+            <option>Independent researcher</option>
+          </select>
+          <p class="error" id="e-affil" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="f-purpose">Research purpose</label>
+          <textarea id="f-purpose" name="purpose" aria-describedby="e-purpose f-purpose-hint" required></textarea>
+          <p class="hint" id="f-purpose-hint">Describe what you plan to study, in at least 20 characters.</p>
+          <p class="error" id="e-purpose" hidden></p>
+        </div>
+
+        <fieldset>
+          <legend>Reader card type</legend>
+          <label class="radio"><input type="radio" name="card" value="standard" checked> Standard reader card, valid for one year</label>
+          <label class="radio"><input type="radio" name="card" value="visiting"> Visiting card, valid for one visit</label>
+        </fieldset>
+
+        <div class="field">
+          <label class="consent"><input type="checkbox" id="f-rules" name="rules" aria-describedby="e-rules"> <span>I have read the reading room rules and agree to follow them.</span></label>
+          <p class="error" id="e-rules" hidden></p>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-gold">Submit request</button>
+          <p class="form-status" id="form-status" role="status" hidden></p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <nav aria-label="Footer">
+      <ul class="nav-list">
+        <li><a href="#collections">Collections</a></li>
+        <li><a href="#exhibitions">Exhibitions</a></li>
+        <li><a href="#catalogue">Catalogue</a></li>
+        <li><a href="#visit">Visit</a></li>
+        <li><a href="#request">Request access</a></li>
+      </ul>
+    </nav>
+    <p>The Hollis Archive, Hollis University Library. Hollis Hall, 1 Founders Walk. Enquiries: archive@hollis.example.edu</p>
+    <p>&copy; 2026 Hollis University. Collections are held for research and study.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  var FORMAT_LABEL = { book: 'Printed book', manuscript: 'Manuscript', map: 'Map or atlas' };
+  var ERA_LABEL = { pre1501: 'Before 1501', early: '1501 to 1700', modern: '1701 onward' };
+
+  var RECORDS = [
+    { title: 'Hortus Sanitatis', detail: 'Mainz: Jacob Meydenbach, 1491. Woodcut herbal with its colour-stencilled plates.', format: 'book', era: 'pre1501', ref: 'HA-INC-0142' },
+    { title: 'Book of Hours of Margaret Ashdown', detail: 'Flanders, circa 1470. Vellum, 212 leaves, with 24 historiated initials and gold leaf.', format: 'manuscript', era: 'pre1501', ref: 'HA-MAN-0007' },
+    { title: 'Monas Hieroglyphica', detail: 'John Dee. Antwerp, 1564. First edition on the sign of the monad.', format: 'book', era: 'early', ref: 'HA-EM-0311' },
+    { title: 'Letters of Thomas Wren, 1652 to 1659', detail: 'Autograph letters on laid paper, bound in calf, with seal impressions intact.', format: 'manuscript', era: 'early', ref: 'HA-MAN-0219' },
+    { title: 'Atlas Maior', detail: 'Joan Blaeu. Amsterdam, 1662 to 1665. Hand-coloured copperplate maps of the known world.', format: 'map', era: 'early', ref: 'HA-MAP-0054' },
+    { title: 'Survey Sheet 14, Hand Drawn', detail: 'Field drawing in pen and wash, 1811, with marginal annotations in the surveyor’s hand.', format: 'map', era: 'modern', ref: 'HA-MAP-0098' },
+    { title: 'Lectures on Electricity', detail: 'London, 1788. Working notes and diagrams by a Hollis fellow, with pressed flowers between the pages.', format: 'manuscript', era: 'modern', ref: 'HA-MAN-0340' },
+    { title: 'Encyclopédie, Plates Volume', detail: 'Paris, 1762. Copperplate engravings of trades, instruments and machinery.', format: 'book', era: 'modern', ref: 'HA-MOD-0027' }
+  ];
+
+  var state = { format: 'all', era: 'all', q: '' };
+  var qInput = document.getElementById('q');
+  var eraSelect = document.getElementById('era');
+  var list = document.getElementById('records');
+  var count = document.getElementById('result-count');
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+
+  function render() {
+    var q = state.q.trim().toLowerCase();
+    var matches = RECORDS.filter(function (r) {
+      var fmtOk = state.format === 'all' || r.format === state.format;
+      var eraOk = state.era === 'all' || r.era === state.era;
+      var qOk = !q || (r.title + ' ' + r.detail + ' ' + r.ref).toLowerCase().indexOf(q) !== -1;
+      return fmtOk && eraOk && qOk;
+    });
+
+    list.textContent = '';
+    matches.forEach(function (r) {
+      var li = document.createElement('li');
+      li.className = 'record';
+      var h = document.createElement('h3');
+      h.textContent = r.title;
+      var p = document.createElement('p');
+      p.textContent = r.detail;
+      var meta = document.createElement('p');
+      meta.className = 'shelf';
+      meta.textContent = 'Shelfmark ' + r.ref + ' · ' + FORMAT_LABEL[r.format] + ' · ' + ERA_LABEL[r.era];
+      li.appendChild(h);
+      li.appendChild(p);
+      li.appendChild(meta);
+      list.appendChild(li);
+    });
+
+    count.textContent = matches.length
+      ? 'Showing ' + matches.length + ' of ' + RECORDS.length + ' records.'
+      : 'No records match these filters. Try another term or choose All formats.';
+  }
+
+  qInput.addEventListener('input', function () {
+    state.q = qInput.value;
+    render();
+  });
+  eraSelect.addEventListener('change', function () {
+    state.era = eraSelect.value;
+    render();
+  });
+  chips.forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      state.format = chip.getAttribute('data-format');
+      chips.forEach(function (c) {
+        c.setAttribute('aria-pressed', c === chip ? 'true' : 'false');
+      });
+      render();
+    });
+  });
+  document.getElementById('catalogue-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+  });
+  render();
+
+  // Request form validation
+  var form = document.getElementById('request-form');
+  var summary = document.getElementById('error-summary');
+  var errorList = document.getElementById('error-list');
+  var status = document.getElementById('form-status');
+
+  var checks = [
+    { id: 'f-name', err: 'e-name', msg: 'Enter your full name.',
+      ok: function (el) { return el.value.trim() !== ''; } },
+    { id: 'f-email', err: 'e-email', msg: 'Enter an institutional email address, for example name@hollis.example.edu.',
+      ok: function (el) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim()); } },
+    { id: 'f-affil', err: 'e-affil', msg: 'Choose your affiliation.',
+      ok: function (el) { return el.value !== ''; } },
+    { id: 'f-purpose', err: 'e-purpose', msg: 'Describe your research purpose in at least 20 characters.',
+      ok: function (el) { return el.value.trim().length >= 20; } },
+    { id: 'f-rules', err: 'e-rules', msg: 'Confirm that you have read the reading room rules.',
+      ok: function (el) { return el.checked; } }
+  ];
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var failed = [];
+
+    checks.forEach(function (c) {
+      var el = document.getElementById(c.id);
+      var p = document.getElementById(c.err);
+      var valid = c.ok(el);
+      el.setAttribute('aria-invalid', valid ? 'false' : 'true');
+      p.textContent = valid ? '' : c.msg;
+      p.hidden = valid;
+      if (!valid) failed.push({ el: el, msg: c.msg });
+    });
+
+    errorList.textContent = '';
+    if (failed.length) {
+      failed.forEach(function (f) {
+        var li = document.createElement('li');
+        var a = document.createElement('a');
+        a.href = '#' + f.el.id;
+        a.textContent = f.msg;
+        li.appendChild(a);
+        errorList.appendChild(li);
+      });
+      summary.hidden = false;
+      status.hidden = true;
+      failed[0].el.focus();
+    } else {
+      summary.hidden = true;
+      form.reset();
+      status.textContent = 'Thank you. Your request has been received and will be reviewed within two working days.';
+      status.hidden = false;
+    }
+  });
+})();
+</script>
+</body>
+</html>

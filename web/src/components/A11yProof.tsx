@@ -43,7 +43,12 @@ function readA11y() {
   });
   const top = obj(raw.top_failure_alone);
   const cost = obj(raw.cost_per_page);
+  const h = obj(raw.heldout);
+  const heldout = ["requests", "asked_clean", "axe_loop_clean", "polira_clean", "polira_fixed_clean", "cost_axe_loop", "cost_polira"].every((k) => num(h[k]) !== null)
+    ? { n: num(h.requests)!, asked: num(h.asked_clean)!, loop: num(h.axe_loop_clean)!, polira: num(h.polira_clean)!, fixed: num(h.polira_fixed_clean)!, costLoop: num(h.cost_axe_loop)!, costPolira: num(h.cost_polira)! }
+    : null;
   return {
+    heldout,
     pages,
     arms,
     round: num(raw.round),
@@ -66,7 +71,7 @@ function PageDots({ clean, pages, highlight }: { clean: number; pages: number; h
 }
 
 export default function A11yProof() {
-  const { pages, arms, round, measuredWith, limits, top, cost } = readA11y();
+  const { pages, arms, round, measuredWith, limits, top, cost, heldout } = readA11y();
   if (!pages || arms.length === 0) return null;
   const maxElements = Math.max(...arms.map((a) => a.elements));
   return (
@@ -130,6 +135,11 @@ export default function A11yProof() {
           </p>
         )}
       </div>
+      {heldout && (
+        <p className="mt-8 max-w-[70ch] text-pretty text-[15px] leading-relaxed text-ink-soft">
+          <strong className="font-semibold text-cream">On new requests, a plain checker loop tied us.</strong> We tuned Polira on the {pages} requests above, so we also ran {heldout.n} requests written beforehand. Asked for WCAG AA, Haiku left {heldout.asked} pages clean. With a plain axe-core loop, {heldout.loop}. With Polira, {heldout.polira} ({heldout.fixed} after we fixed a fade our own motion code caused; that run is no longer held-out). The axe-core loop cost ${heldout.costLoop.toFixed(3)} a page against ${heldout.costPolira.toFixed(3)} for Polira, and blind design judging showed no preference. Polira&rsquo;s case is one hosted URL with nothing to install, the screen-reader readout and a design direction, not a higher score. Details: docs/AB-RESULTS.md, round 7.
+        </p>
+      )}
       <p className="mt-6 max-w-[70ch] text-pretty text-[14px] leading-relaxed text-muted">
         <strong className="font-semibold text-cream">Limits.</strong> {limits.includes("not full conformance") ? limits : `${BASE_LIMIT} ${limits}`.trim()} Judged
         on {pages} pages{round ? ` (round ${round})` : ""}. {measuredWith && <>Measured with {measuredWith}.</>} Numbers from web/public/gallery/a11y-stats.json; the script is benchmarks/ab/axe_measure.py.

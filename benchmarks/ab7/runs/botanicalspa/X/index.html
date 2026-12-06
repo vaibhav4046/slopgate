@@ -1,0 +1,974 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Fern Hollow Spa: a quiet day spa of botanical rituals, warm stone, and slow hours.">
+<title>Fern Hollow Spa | Botanical Day Spa</title>
+<style>
+  :root {
+    --moss-900: #14291f;
+    --moss-800: #1e3a2d;
+    --moss-700: #2b4d3c;
+    --moss-600: #3d5f4c;
+    --sage-200: #d6dfd3;
+    --sage-100: #e8eee4;
+    --cream-50: #faf7f0;
+    --cream-100: #f4efe3;
+    --ink: #1c2a22;
+    --ink-soft: #46574d;
+    --brass-700: #6e4f22;
+    --brass-400: #d8bd86;
+    --line: #cdd6c8;
+    --focus: #6e4f22;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+    --sans: "Segoe UI", "Helvetica Neue", Arial, system-ui, sans-serif;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --moss-900: #0c1912;
+      --moss-800: #13261c;
+      --moss-700: #1e3a2d;
+      --moss-600: #2b4d3c;
+      --sage-200: #2e4a3b;
+      --sage-100: #1a3024;
+      --cream-50: #111d17;
+      --cream-100: #17271e;
+      --ink: #eef2e9;
+      --ink-soft: #c3cfc4;
+      --brass-700: #e0c48d;
+      --brass-400: #8a6d3b;
+      --line: #35513f;
+      --focus: #e0c48d;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --moss-900: #0c1912;
+    --moss-800: #13261c;
+    --moss-700: #1e3a2d;
+    --moss-600: #2b4d3c;
+    --sage-200: #2e4a3b;
+    --sage-100: #1a3024;
+    --cream-50: #111d17;
+    --cream-100: #17271e;
+    --ink: #eef2e9;
+    --ink-soft: #c3cfc4;
+    --brass-700: #e0c48d;
+    --brass-400: #8a6d3b;
+    --line: #35513f;
+    --focus: #e0c48d;
+    color-scheme: dark;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--cream-50);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+  img, svg { max-width: 100%; display: block; }
+  a { color: inherit; }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 500; line-height: 1.15; margin: 0; }
+  p { margin: 0 0 1em; }
+
+  .wrap {
+    width: min(1120px, 100%);
+    margin-inline: auto;
+    padding-inline: max(20px, env(safe-area-inset-left, 0px)) max(20px, env(safe-area-inset-right, 0px));
+  }
+  section[id] { scroll-margin-top: 88px; }
+
+  .skip-link {
+    position: absolute;
+    left: 16px;
+    top: -100px;
+    background: var(--moss-800);
+    color: var(--cream-50);
+    padding: 12px 18px;
+    border-radius: 6px;
+    z-index: 100;
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .skip-link:focus { top: 12px; }
+
+  :focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  /* Header */
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: color-mix(in srgb, var(--cream-50) 94%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .site-header .wrap {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 24px;
+    padding-block: 14px;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    font-family: var(--serif);
+    font-size: 1.35rem;
+    letter-spacing: 0.02em;
+    color: var(--moss-800);
+  }
+  [data-theme="dark"] .brand, .brand { color: var(--ink); }
+  .brand svg { width: 28px; height: 28px; color: var(--brass-700); flex: none; }
+  .site-nav ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 22px;
+    margin: 0;
+    padding: 0;
+  }
+  .site-nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    text-decoration: none;
+    font-size: 0.95rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    border-bottom: 1px solid transparent;
+  }
+  .site-nav a:hover, .site-nav a[aria-current="true"] { border-bottom-color: var(--brass-700); }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 12px 26px;
+    border-radius: 999px;
+    border: 1px solid var(--moss-700);
+    background: var(--moss-700);
+    color: #f7f3e8;
+    font: inherit;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color .2s ease, color .2s ease;
+  }
+  .btn:hover { background: var(--moss-900); border-color: var(--moss-900); }
+  .btn--ghost {
+    background: transparent;
+    color: var(--moss-800);
+    border-color: var(--moss-700);
+  }
+  .btn--ghost:hover { background: var(--moss-700); color: #f7f3e8; }
+  [data-theme="dark"] .btn--ghost { color: var(--ink); }
+  .btn--light {
+    background: #faf7f0;
+    color: #14291f;
+    border-color: #faf7f0;
+  }
+  .btn--light:hover { background: #e3cc98; border-color: #e3cc98; color: #14291f; }
+
+  /* Hero */
+  .hero {
+    position: relative;
+    background:
+      radial-gradient(1200px 500px at 85% -10%, color-mix(in srgb, var(--brass-400) 28%, transparent), transparent 60%),
+      linear-gradient(160deg, var(--moss-800) 0%, var(--moss-900) 100%);
+    color: #f3eee2;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: repeating-linear-gradient(90deg, rgba(255,255,255,0.025) 0 1px, transparent 1px 64px);
+    pointer-events: none;
+    z-index: -1;
+  }
+  .hero .wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: 48px;
+    align-items: center;
+    padding-block: clamp(56px, 9vw, 120px);
+  }
+  .eyebrow {
+    display: inline-block;
+    font-size: 0.8rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--brass-400);
+    margin-bottom: 18px;
+  }
+  .hero .eyebrow { color: #e3cc98; }
+  .hero h1 {
+    font-size: clamp(2.5rem, 6vw, 4.6rem);
+    margin-bottom: 22px;
+    color: #f7f3e8;
+  }
+  .hero h1 em { font-style: italic; color: #e3cc98; }
+  .hero p.lead {
+    font-size: 1.12rem;
+    color: #e4ebe2;
+    max-width: 36em;
+    margin-bottom: 32px;
+  }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; }
+  .hero-actions .btn--ghost { color: #f7f3e8; border-color: #e3cc98; }
+  .hero-actions .btn--ghost:hover { background: #e3cc98; color: var(--moss-900); }
+  .hero-art {
+    justify-self: center;
+    width: min(420px, 100%);
+    color: #d8bd86;
+  }
+  .hero-art .frond-a { transform-origin: 50% 100%; animation: sway 9s ease-in-out infinite; }
+  .hero-art .frond-b { transform-origin: 50% 100%; animation: sway 11s ease-in-out infinite reverse; }
+  @keyframes sway {
+    0%, 100% { transform: rotate(-2deg); }
+    50% { transform: rotate(2.5deg); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .hero-art .frond-a, .hero-art .frond-b { animation: none; }
+    *, *::before, *::after { transition-duration: 0.01ms !important; }
+  }
+
+  /* Sections */
+  section.block { padding-block: clamp(64px, 9vw, 112px); }
+  .block--tint { background: var(--sage-100); }
+  .section-head {
+    max-width: 640px;
+    margin-bottom: 48px;
+  }
+  .section-head h2 {
+    font-size: clamp(2rem, 4.2vw, 3rem);
+    color: var(--moss-800);
+    margin-bottom: 14px;
+  }
+  [data-theme="dark"] .section-head h2 { color: var(--ink); }
+  .section-head p { color: var(--ink-soft); font-size: 1.05rem; }
+
+  /* Philosophy */
+  .philosophy {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .philosophy li {
+    border-top: 1px solid var(--brass-700);
+    padding-top: 22px;
+  }
+  .philosophy h3 {
+    font-size: 1.45rem;
+    color: var(--moss-800);
+    margin-bottom: 10px;
+  }
+  [data-theme="dark"] .philosophy h3 { color: var(--ink); }
+  .philosophy p { color: var(--ink-soft); margin: 0; }
+  .philosophy .num {
+    display: block;
+    font-family: var(--serif);
+    font-size: 0.95rem;
+    color: var(--brass-700);
+    letter-spacing: 0.12em;
+    margin-bottom: 8px;
+  }
+
+  /* Rituals (services) */
+  .rituals {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+  .ritual {
+    background: var(--cream-50);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 30px 30px 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .ritual header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .ritual h3 { font-size: 1.6rem; color: var(--moss-800); }
+  [data-theme="dark"] .ritual h3 { color: var(--ink); }
+  .ritual .price {
+    font-family: var(--serif);
+    font-size: 1.2rem;
+    color: var(--brass-700);
+    white-space: nowrap;
+  }
+  .ritual .meta {
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+    letter-spacing: 0.04em;
+  }
+  .ritual p { color: var(--ink-soft); margin: 0; }
+  .ritual ul {
+    margin: 6px 0 0;
+    padding: 0 0 0 1.1em;
+    color: var(--ink);
+  }
+  .ritual li { margin-bottom: 4px; }
+  .ritual--feature { background: var(--moss-800); border-color: var(--moss-800); }
+  .ritual--feature h3, .ritual--feature .price { color: #f3eee2; }
+  .ritual--feature .price { color: #e3cc98; }
+  .ritual--feature p, .ritual--feature .meta, .ritual--feature li { color: #dfe8dc; }
+  .ritual--feature .ribbon {
+    align-self: flex-start;
+    font-size: 0.75rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    background: #e3cc98;
+    color: var(--moss-900);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-weight: 600;
+  }
+  .rituals-note {
+    margin-top: 28px;
+    font-size: 0.95rem;
+    color: var(--ink-soft);
+  }
+
+  /* Sanctuary */
+  .sanctuary {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(32px, 6vw, 80px);
+    align-items: center;
+  }
+  .sanctuary figure {
+    margin: 0;
+    background: var(--moss-800);
+    border-radius: 200px 200px 18px 18px;
+    padding: 48px 32px 32px;
+    color: #d8bd86;
+    display: grid;
+    place-items: center;
+  }
+  .sanctuary figcaption {
+    color: #dfe8dc;
+    font-size: 0.9rem;
+    text-align: center;
+    margin-top: 18px;
+    font-family: var(--serif);
+    font-style: italic;
+  }
+  .sanctuary h2 {
+    font-size: clamp(2rem, 4vw, 2.9rem);
+    color: var(--moss-800);
+    margin-bottom: 18px;
+  }
+  [data-theme="dark"] .sanctuary h2 { color: var(--ink); }
+  .sanctuary p { color: var(--ink-soft); font-size: 1.05rem; }
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 24px;
+    margin: 28px 0 0;
+    padding: 0;
+  }
+  .facts div { border-left: 2px solid var(--brass-700); padding-left: 14px; }
+  .facts dt { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--ink-soft); }
+  .facts dd { margin: 4px 0 0; font-family: var(--serif); font-size: 1.15rem; color: var(--ink); }
+
+  /* Booking */
+  .booking {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: clamp(32px, 5vw, 64px);
+    align-items: start;
+  }
+  .booking h2 { font-size: clamp(2rem, 4vw, 2.9rem); color: var(--moss-800); margin-bottom: 14px; }
+  [data-theme="dark"] .booking h2 { color: var(--ink); }
+  .booking .intro { color: var(--ink-soft); }
+  .hours { margin-top: 26px; font-size: 0.98rem; }
+  .hours caption { text-align: left; font-weight: 600; margin-bottom: 8px; color: var(--ink); }
+  .hours table { border-collapse: collapse; width: 100%; max-width: 360px; }
+  .hours th, .hours td { text-align: left; padding: 6px 0; border-bottom: 1px solid var(--line); font-weight: 400; }
+  .hours td { text-align: right; }
+
+  form.book {
+    background: var(--cream-50);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: clamp(22px, 4vw, 36px);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+  .field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .field.full { grid-column: 1 / -1; }
+  .field label { font-weight: 600; font-size: 0.95rem; color: var(--ink); }
+  .field .hint { font-size: 0.85rem; color: var(--ink-soft); }
+  .field input, .field select, .field textarea {
+    font: inherit;
+    font-size: 1rem;
+    color: var(--ink);
+    background: var(--cream-50);
+    border: 1.5px solid #6b7d72;
+    border-radius: 10px;
+    padding: 12px 14px;
+    min-height: 48px;
+    width: 100%;
+  }
+  .field textarea { min-height: 110px; resize: vertical; }
+  .field input:focus, .field select:focus, .field textarea:focus {
+    outline: 3px solid var(--focus);
+    outline-offset: 1px;
+    border-color: var(--focus);
+  }
+  .field input[aria-invalid="true"], .field select[aria-invalid="true"] {
+    border-color: #9b2c1c;
+    border-width: 2px;
+  }
+  .error {
+    color: #9b2c1c;
+    font-size: 0.9rem;
+    font-weight: 600;
+    min-height: 1.2em;
+  }
+  [data-theme="dark"] .error { color: #ffb4a6; }
+  .form-foot {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .form-foot .btn { min-width: 220px; }
+  #form-status { font-weight: 600; color: var(--moss-800); margin: 0; }
+  [data-theme="dark"] #form-status { color: var(--ink); }
+
+  /* Gallery strip of botanicals */
+  .strip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0;
+    border-block: 1px solid var(--line);
+  }
+  .strip div {
+    display: grid;
+    place-items: center;
+    padding: 36px 16px;
+    color: var(--moss-700);
+    border-inline-start: 1px solid var(--line);
+  }
+  .strip div:first-child { border-inline-start: 0; }
+  .strip span {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 1.05rem;
+    color: var(--ink-soft);
+    margin-top: 10px;
+    text-align: center;
+  }
+  .strip svg { width: 74px; height: 74px; }
+
+  /* CTA */
+  .cta {
+    background: var(--moss-800);
+    color: #f3eee2;
+    text-align: center;
+    padding-block: clamp(64px, 9vw, 104px);
+    position: relative;
+    overflow: hidden;
+  }
+  .cta h2 { font-size: clamp(2rem, 4.5vw, 3.2rem); margin-bottom: 16px; color: #f7f3e8; }
+  .cta p { color: #dfe8dc; max-width: 34em; margin: 0 auto 30px; font-size: 1.08rem; }
+  .cta .deco {
+    position: absolute;
+    color: #e3cc98;
+    opacity: 0.14;
+    width: 260px;
+    pointer-events: none;
+  }
+  .cta .deco--l { left: -60px; bottom: -80px; }
+  .cta .deco--r { right: -50px; top: -60px; transform: rotate(160deg); }
+  .cta .wrap { position: relative; }
+
+  /* Footer */
+  .site-footer {
+    background: var(--moss-900);
+    color: #d3ddd1;
+    padding-block: 48px 36px;
+    font-size: 0.95rem;
+  }
+  .site-footer .wrap {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr;
+    gap: 32px;
+  }
+  .site-footer h2 {
+    font-size: 1.2rem;
+    color: #f7f3e8;
+    margin-bottom: 12px;
+  }
+  .site-footer address { font-style: normal; line-height: 1.8; }
+  .site-footer a { text-decoration: underline; text-underline-offset: 3px; color: #e8d7ae; }
+  .site-footer a:hover { color: #ffffff; }
+  .site-footer ul { list-style: none; padding: 0; margin: 0; }
+  .site-footer li { margin-bottom: 6px; }
+  .legal {
+    grid-column: 1 / -1;
+    border-top: 1px solid #2f4a3c;
+    padding-top: 22px;
+    font-size: 0.85rem;
+    color: #b9c7b9;
+  }
+
+  /* Responsive */
+  @media (max-width: 960px) {
+    .hero .wrap, .sanctuary, .booking { grid-template-columns: 1fr; }
+    .hero-art { order: -1; width: min(300px, 70%); }
+    .philosophy { grid-template-columns: 1fr; }
+    .strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .strip div:nth-child(3) { border-inline-start: 0; }
+    .strip div:nth-child(n+3) { border-top: 1px solid var(--line); }
+    .site-footer .wrap { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 680px) {
+    .rituals { grid-template-columns: 1fr; }
+    form.book { grid-template-columns: 1fr; }
+    .site-footer .wrap { grid-template-columns: 1fr; }
+    .facts { grid-template-columns: 1fr; }
+    .strip { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 420px) {
+    .strip { grid-template-columns: 1fr; }
+    .strip div { border-inline-start: 0; border-top: 1px solid var(--line); }
+    .strip div:first-child { border-top: 0; }
+  }
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Fern Hollow Spa, home">
+      <svg viewBox="0 0 120 240" aria-hidden="true" focusable="false"><use href="#frond"/></svg>
+      Fern Hollow Spa
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <ul>
+        <li><a href="#rituals">Rituals</a></li>
+        <li><a href="#sanctuary">Sanctuary</a></li>
+        <li><a href="#philosophy">Philosophy</a></li>
+        <li><a href="#book">Book a visit</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- Hero -->
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">A botanical day spa</span>
+        <h1 id="hero-title">Rest, <em>rooted</em> in the wild.</h1>
+        <p class="lead">Fern Hollow is a slow place for slow hours. Plant-led treatments, warm stone, and quiet rooms set among the ferns, so you can leave lighter than you arrived.</p>
+        <div class="hero-actions">
+          <a class="btn btn--light" href="#book">Book your day</a>
+          <a class="btn btn--ghost" href="#rituals">Explore rituals</a>
+        </div>
+      </div>
+      <svg class="hero-art" viewBox="0 0 400 420" aria-hidden="true" focusable="false">
+        <g fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.5">
+          <circle cx="200" cy="210" r="180"/>
+          <circle cx="200" cy="210" r="140" stroke-dasharray="2 6"/>
+        </g>
+        <g transform="translate(120 40) scale(1.55)">
+          <g class="frond-a"><use href="#frond" width="120" height="240" fill="currentColor"/></g>
+        </g>
+        <g transform="translate(190 60) scale(-1.25 1.25) translate(-120 0)" opacity="0.7">
+          <g class="frond-b"><use href="#frond" width="120" height="240" fill="currentColor"/></g>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <!-- Trust strip -->
+  <div class="wrap" style="padding-block: 0;">
+    <div class="strip">
+      <div><svg viewBox="0 0 120 240" aria-hidden="true" focusable="false" style="color:var(--moss-700)"><use href="#frond"/></svg><span>Hand-pressed botanical oils</span></div>
+      <div><svg viewBox="0 0 120 120" aria-hidden="true" focusable="false" style="color:var(--brass-700)"><use href="#leaf"/></svg><span>Locally foraged herbs</span></div>
+      <div><svg viewBox="0 0 120 120" aria-hidden="true" focusable="false" style="color:var(--moss-700)"><use href="#bloom"/></svg><span>Seasonal flower baths</span></div>
+      <div><svg viewBox="0 0 120 120" aria-hidden="true" focusable="false" style="color:var(--brass-700)"><use href="#sprig"/></svg><span>Zero-waste linens</span></div>
+    </div>
+  </div>
+
+  <!-- Philosophy -->
+  <section class="block" id="philosophy" aria-labelledby="philosophy-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow" style="color:var(--brass-700)">Our philosophy</span>
+        <h2 id="philosophy-title">Slow care, grown close to home.</h2>
+        <p>We believe rest is a practice, not a reward. Every treatment is designed around the rhythm of the seasons and the plants growing outside our windows.</p>
+      </div>
+      <ol class="philosophy">
+        <li>
+          <span class="num">01</span>
+          <h3>Rooted ingredients</h3>
+          <p>Botanicals are grown on nearby farms or gathered by hand, then cold-pressed or steeped in small batches within days of use.</p>
+        </li>
+        <li>
+          <span class="num">02</span>
+          <h3>Unhurried hours</h3>
+          <p>We book one guest per room at a time, and no treatment is ever rushed. Arrive early, stay late, or simply sit by the water.</p>
+        </li>
+        <li>
+          <span class="num">03</span>
+          <h3>Care for the land</h3>
+          <p>Refillable glass, compostable packaging, and a garden that feeds our kitchen. Little is wasted and nothing is thrown away lightly.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Rituals -->
+  <section class="block block--tint" id="rituals" aria-labelledby="rituals-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow" style="color:var(--brass-700)">Signature rituals</span>
+        <h2 id="rituals-title">Choose a single hour, or a whole afternoon.</h2>
+        <p>Each ritual includes tea in the garden room and time in our quiet lounge before and after your treatment.</p>
+      </div>
+
+      <div class="rituals">
+        <article class="ritual ritual--feature" aria-labelledby="r1">
+          <div class="ribbon">Most loved</div>
+          <header>
+            <h3 id="r1">The Hollow Day</h3>
+            <span class="price">$310</span>
+          </header>
+          <p class="meta">Half day · 4 hours</p>
+          <p>A full sequence to reset body and mind: fern-steam, a deep tissue massage, a botanical facial, and a long, quiet rest.</p>
+          <ul>
+            <li>Fern steam and cold plunge</li>
+            <li>90-minute deep tissue massage</li>
+            <li>60-minute botanical facial</li>
+            <li>Lunch from the garden kitchen</li>
+          </ul>
+        </article>
+
+        <article class="ritual" aria-labelledby="r2">
+          <header>
+            <h3 id="r2">Moss &amp; Mineral Massage</h3>
+            <span class="price">$165</span>
+          </header>
+          <p class="meta">60 minutes</p>
+          <p>Warm basalt stones and a slow, grounding massage with cedar and clary sage oil, blended on the day.</p>
+        </article>
+
+        <article class="ritual" aria-labelledby="r3">
+          <header>
+            <h3 id="r3">Seasonal Flower Bath</h3>
+            <span class="price">$140</span>
+          </header>
+          <p class="meta">45 minutes</p>
+          <p>A private soak in petals and herbs chosen for the season, followed by a scalp massage and a cool cloth for the eyes.</p>
+        </article>
+
+        <article class="ritual" aria-labelledby="r4">
+          <header>
+            <h3 id="r4">Fern Gully Facial</h3>
+            <span class="price">$190</span>
+          </header>
+          <p class="meta">75 minutes</p>
+          <p>A gentle, plant-based facial built on fern extract, honey, and cucumber, with a lymphatic massage for a glow that lasts.</p>
+        </article>
+      </div>
+      <p class="rituals-note">Prices shown are placeholders for this preview. A 20% gratuity is included, and couples' rooms are available on request.</p>
+    </div>
+  </section>
+
+  <!-- Sanctuary -->
+  <section class="block" id="sanctuary" aria-labelledby="sanctuary-title">
+    <div class="wrap sanctuary">
+      <figure>
+        <svg viewBox="0 0 240 300" width="220" aria-hidden="true" focusable="false" style="color:#d8bd86">
+          <path d="M120 290 V60" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <g fill="currentColor" opacity="0.9">
+            <ellipse cx="90" cy="250" rx="46" ry="9" transform="rotate(-28 90 250)"/>
+            <ellipse cx="150" cy="250" rx="46" ry="9" transform="rotate(28 150 250)"/>
+            <ellipse cx="88" cy="210" rx="42" ry="8" transform="rotate(-32 88 210)"/>
+            <ellipse cx="152" cy="210" rx="42" ry="8" transform="rotate(32 152 210)"/>
+            <ellipse cx="90" cy="170" rx="36" ry="7" transform="rotate(-36 90 170)"/>
+            <ellipse cx="150" cy="170" rx="36" ry="7" transform="rotate(36 150 170)"/>
+            <ellipse cx="94" cy="132" rx="28" ry="6" transform="rotate(-40 94 132)"/>
+            <ellipse cx="146" cy="132" rx="28" ry="6" transform="rotate(40 146 132)"/>
+            <ellipse cx="100" cy="98" rx="20" ry="5" transform="rotate(-44 100 98)"/>
+            <ellipse cx="140" cy="98" rx="20" ry="5" transform="rotate(44 140 98)"/>
+          </g>
+        </svg>
+        <figcaption>The garden room, early morning</figcaption>
+      </figure>
+
+      <div>
+        <h2 id="sanctuary-title">A house built into the hollow.</h2>
+        <p>Fern Hollow sits in a shaded ravine with a creek running below the terrace. Our eight treatment rooms are timber and stone, lit by the window instead of the ceiling, and quiet enough to hear the water.</p>
+        <p>Whether you come for a single massage or spend the day, the house is yours. Read by the fire, take a cold plunge, or walk the fern trail before lunch.</p>
+        <dl class="facts">
+          <div><dt>Treatment rooms</dt><dd>Eight, private</dd></div>
+          <div><dt>Open</dt><dd>Wed to Sun</dd></div>
+          <div><dt>Garden</dt><dd>Two acres, on site</dd></div>
+          <div><dt>Quiet hours</dt><dd>Always after 2 pm</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- Booking -->
+  <section class="block block--tint" id="book" aria-labelledby="book-title">
+    <div class="wrap booking">
+      <div>
+        <span class="eyebrow" style="color:var(--brass-700)">Reservations</span>
+        <h2 id="book-title">Request your visit.</h2>
+        <p class="intro">Tell us what you would like and when. We reply within one working day to confirm your time. Fields marked required must be completed.</p>
+
+        <table class="hours">
+          <caption>Opening hours</caption>
+          <tbody>
+            <tr><th scope="row">Wednesday to Friday</th><td>9 am to 7 pm</td></tr>
+            <tr><th scope="row">Saturday and Sunday</th><td>8 am to 6 pm</td></tr>
+            <tr><th scope="row">Monday and Tuesday</th><td>Closed for the garden</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <form class="book" id="booking-form" novalidate>
+        <div class="field">
+          <label for="f-name">Full name <span aria-hidden="true">*</span></label>
+          <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="e-name">
+          <div class="error" id="e-name"></div>
+        </div>
+
+        <div class="field">
+          <label for="f-email">Email address <span aria-hidden="true">*</span></label>
+          <input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="e-email h-email">
+          <span class="hint" id="h-email">We will only use this to confirm your visit.</span>
+          <div class="error" id="e-email"></div>
+        </div>
+
+        <div class="field">
+          <label for="f-service">Ritual <span aria-hidden="true">*</span></label>
+          <select id="f-service" name="service" required aria-describedby="e-service">
+            <option value="">Choose a ritual</option>
+            <option>The Hollow Day</option>
+            <option>Moss &amp; Mineral Massage</option>
+            <option>Seasonal Flower Bath</option>
+            <option>Fern Gully Facial</option>
+            <option>Not sure yet, please advise</option>
+          </select>
+          <div class="error" id="e-service"></div>
+        </div>
+
+        <div class="field">
+          <label for="f-date">Preferred date <span aria-hidden="true">*</span></label>
+          <input id="f-date" name="date" type="date" required aria-describedby="e-date">
+          <div class="error" id="e-date"></div>
+        </div>
+
+        <div class="field full">
+          <label for="f-notes">Notes or preferences <span class="hint">(optional)</span></label>
+          <textarea id="f-notes" name="notes" rows="4" aria-describedby="h-notes"></textarea>
+          <span class="hint" id="h-notes">Allergies, pressure preference, or a companion's name.</span>
+        </div>
+
+        <div class="form-foot">
+          <p id="form-status" role="status" aria-live="polite"></p>
+          <button class="btn" type="submit">Send request</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta" aria-labelledby="cta-title">
+    <svg class="deco deco--l" viewBox="0 0 120 240" aria-hidden="true" focusable="false"><use href="#frond"/></svg>
+    <svg class="deco deco--r" viewBox="0 0 120 240" aria-hidden="true" focusable="false"><use href="#frond"/></svg>
+    <div class="wrap">
+      <h2 id="cta-title">Come, sit in the green.</h2>
+      <p>Gift cards arrive in a hand-tied fern wrap and never expire. Ask us about membership for weekly visits.</p>
+      <a class="btn btn--light" href="#book">Reserve a time</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <h2>Fern Hollow Spa</h2>
+      <address>
+        123 Hollow Lane<br>
+        Riverbend, Oregon 97000<br>
+        <a href="tel:+15550000000">(555) 000-0000</a>
+      </address>
+    </div>
+    <nav aria-label="Footer">
+      <h2>Explore</h2>
+      <ul>
+        <li><a href="#rituals">Rituals</a></li>
+        <li><a href="#sanctuary">The sanctuary</a></li>
+        <li><a href="#philosophy">Philosophy</a></li>
+        <li><a href="#book">Book a visit</a></li>
+      </ul>
+    </nav>
+    <div>
+      <h2>Stay in touch</h2>
+      <ul>
+        <li><a href="#top">Gift cards</a></li>
+        <li><a href="#top">Membership</a></li>
+        <li><a href="#top">Accessibility statement</a></li>
+      </ul>
+    </div>
+    <p class="legal">&copy; 2026 Fern Hollow Spa. Placeholder content for preview purposes.</p>
+  </div>
+</footer>
+
+<!-- Shared botanical symbols -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="frond" viewBox="0 0 120 240">
+      <path d="M60 236 C58 160 66 80 96 8" fill="none" stroke="currentColor" stroke-width="1.6"/>
+      <g fill="currentColor">
+        <ellipse cx="42" cy="214" rx="18" ry="4.6" transform="rotate(-30 42 214)"/>
+        <ellipse cx="78" cy="210" rx="18" ry="4.6" transform="rotate(30 78 210)"/>
+        <ellipse cx="44" cy="186" rx="17" ry="4.4" transform="rotate(-34 44 186)"/>
+        <ellipse cx="76" cy="182" rx="17" ry="4.4" transform="rotate(34 76 182)"/>
+        <ellipse cx="48" cy="158" rx="16" ry="4.2" transform="rotate(-38 48 158)"/>
+        <ellipse cx="78" cy="154" rx="16" ry="4.2" transform="rotate(38 78 154)"/>
+        <ellipse cx="52" cy="130" rx="14" ry="3.8" transform="rotate(-42 52 130)"/>
+        <ellipse cx="80" cy="126" rx="14" ry="3.8" transform="rotate(42 80 126)"/>
+        <ellipse cx="58" cy="102" rx="12" ry="3.4" transform="rotate(-46 58 102)"/>
+        <ellipse cx="84" cy="98" rx="12" ry="3.4" transform="rotate(46 84 98)"/>
+        <ellipse cx="66" cy="74" rx="10" ry="3" transform="rotate(-50 66 74)"/>
+        <ellipse cx="88" cy="70" rx="10" ry="3" transform="rotate(50 88 70)"/>
+        <ellipse cx="76" cy="46" rx="8" ry="2.6" transform="rotate(-54 76 46)"/>
+        <ellipse cx="94" cy="42" rx="8" ry="2.6" transform="rotate(54 94 42)"/>
+      </g>
+    </symbol>
+    <symbol id="leaf" viewBox="0 0 120 120">
+      <path d="M20 100 C20 40 60 16 104 16 C104 62 80 100 20 100 Z" fill="currentColor"/>
+      <path d="M20 100 L78 44" style="stroke:#faf7f0" stroke-width="2" fill="none"/>
+    </symbol>
+    <symbol id="bloom" viewBox="0 0 120 120">
+      <g fill="currentColor">
+        <ellipse cx="60" cy="32" rx="14" ry="26"/>
+        <ellipse cx="60" cy="32" rx="14" ry="26" transform="rotate(72 60 60)"/>
+        <ellipse cx="60" cy="32" rx="14" ry="26" transform="rotate(144 60 60)"/>
+        <ellipse cx="60" cy="32" rx="14" ry="26" transform="rotate(216 60 60)"/>
+        <ellipse cx="60" cy="32" rx="14" ry="26" transform="rotate(288 60 60)"/>
+      </g>
+      <circle cx="60" cy="60" r="8" style="fill:#faf7f0"/>
+    </symbol>
+    <symbol id="sprig" viewBox="0 0 120 120">
+      <path d="M60 110 V18" stroke="currentColor" stroke-width="2" fill="none"/>
+      <g fill="currentColor">
+        <ellipse cx="46" cy="84" rx="14" ry="5" transform="rotate(-30 46 84)"/>
+        <ellipse cx="74" cy="84" rx="14" ry="5" transform="rotate(30 74 84)"/>
+        <ellipse cx="46" cy="56" rx="13" ry="4.5" transform="rotate(-30 46 56)"/>
+        <ellipse cx="74" cy="56" rx="13" ry="4.5" transform="rotate(30 74 56)"/>
+        <ellipse cx="50" cy="32" rx="10" ry="4" transform="rotate(-30 50 32)"/>
+        <ellipse cx="70" cy="32" rx="10" ry="4" transform="rotate(30 70 32)"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<script>
+  (function () {
+    var form = document.getElementById('booking-form');
+    var status = document.getElementById('form-status');
+
+    function fieldsFor(id) { return document.getElementById(id); }
+
+    var rules = [
+      { id: 'f-name', err: 'e-name', msg: 'Please enter your full name.',
+        test: function (v) { return v.trim().length > 1; } },
+      { id: 'f-email', err: 'e-email', msg: 'Please enter an email address like name@example.com.',
+        test: function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()); } },
+      { id: 'f-service', err: 'e-service', msg: 'Please choose a ritual, or select the last option.',
+        test: function (v) { return v !== ''; } },
+      { id: 'f-date', err: 'e-date', msg: 'Please choose a date.',
+        test: function (v) { return v !== ''; } }
+    ];
+
+    function check(rule) {
+      var input = fieldsFor(rule.id);
+      var errEl = fieldsFor(rule.err);
+      var ok = rule.test(input.value);
+      input.setAttribute('aria-invalid', ok ? 'false' : 'true');
+      errEl.textContent = ok ? '' : rule.msg;
+      return ok;
+    }
+
+    rules.forEach(function (rule) {
+      fieldsFor(rule.id).addEventListener('blur', function () {
+        if (this.value !== '' || this.getAttribute('aria-invalid') === 'true') check(rule);
+      });
+    });
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      var firstBad = null;
+      var allOk = true;
+      rules.forEach(function (rule) {
+        if (!check(rule)) {
+          allOk = false;
+          if (!firstBad) firstBad = fieldsFor(rule.id);
+        }
+      });
+
+      if (!allOk) {
+        status.textContent = 'Please correct the highlighted fields.';
+        firstBad.focus();
+        return;
+      }
+
+      status.textContent = 'Thank you. This preview does not send requests, but a real visit would be confirmed by email within one working day.';
+      form.reset();
+      rules.forEach(function (rule) {
+        fieldsFor(rule.id).setAttribute('aria-invalid', 'false');
+      });
+    });
+  })();
+</script>
+
+</body>
+</html>

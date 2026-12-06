@@ -20,7 +20,7 @@ case "$V" in
   Y)
     TEXT="$BASE When index.html is written, check it by running: bash $AB/axe.sh index.html (axe-core in a real browser at desktop and phone width). Fix every violation it lists, then run it again, at most 3 runs."
     MCP="$AB/empty-mcp.json"; TOOLS="Write,Edit,Read,Bash(bash $AB/axe.sh index.html)" ;;
-  P)
+  P|Q)  # Q = the P recipe re-run after the scroll-reveal fix; the 24 requests are no longer held-out for Q
     TEXT="$BASE Use the Polira tools: call design_brief first (product: what the page is for${STYLE:+, style: $STYLE}), call find_images when the subject is something a camera can see, build index.html following the brief, then call check_site with your full HTML and the brief's genome_id and hear_page with your full HTML, apply exactly the fixes they return, and check again, at most 3 passes."
     MCP="$AB/polira-mcp.json"; TOOLS="Write,Edit,Read,mcp__polira__design_brief,mcp__polira__find_images,mcp__polira__check_site,mcp__polira__hear_page" ;;
 esac

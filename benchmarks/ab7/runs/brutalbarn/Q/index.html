@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Barn & Bolt makes solid-wood tables, chairs and shelving by hand, to order.">
+<title>Barn &amp; Bolt | Handmade solid-wood furniture</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Darker+Grotesque:wght@500;800&family=Archivo:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#fbfbfa;--surface:#efefee;--ink:#08152c;--muted:#48566c;--heading:#08152c;--link:#1c66da;--accent:#1c66da;--fill:#337cf3;--fill-hover:#4389fd;--on-fill:#0c121a;--accent2:#ef92dd;--line:#cccabf;--font-display:"Darker Grotesque",sans-serif;--font-body:"Archivo",sans-serif;--w-display:800;--step-n1:0.875rem;--step-0:clamp(1rem,0.9643rem + 0.1786vw,1.125rem);--step-1:clamp(1.05rem,0.8071rem + 1.2143vw,1.9rem);--step-2:clamp(1.267rem,0.9053rem + 1.8086vw,2.533rem);--step-3:clamp(1.688rem,1.2054rem + 2.4129vw,3.377rem);--step-4:clamp(2.251rem,1.6081rem + 3.2143vw,4.501rem);--step-5:clamp(3rem,2.1429rem + 4.2857vw,6rem);--lh-display:1.15;--track-display:0em;--lh-body:1.7;--s-2:0.5rem;--s-3:0.75rem;--s-4:1rem;--s-5:1.5rem;--s-6:2rem;--s-7:3rem;--s-8:4rem;--section-pad:clamp(4rem,3rem + 4vw,7rem);--hero-min:70svh;--measure:66ch;--gap:var(--s-6);--shadow:6px 6px 0 var(--ink);--d-fast:150ms;--d-base:220ms;--d-slow:400ms;--e-out:cubic-bezier(.2,.8,.2,1);--e-inout:cubic-bezier(.4,0,.2,1)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:light}}
+*{box-sizing:border-box}
+body{margin:0;background-color:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:var(--step-0);line-height:var(--lh-body);text-wrap:pretty;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgb(204 202 191/0.55) 1px,transparent 1px),linear-gradient(90deg,rgb(204 202 191/0.55) 1px,transparent 1px);background-size:32px 32px}
+h1,h2,h3{font-family:var(--font-display);font-weight:var(--w-display);line-height:var(--lh-display);letter-spacing:var(--track-display);color:var(--heading);margin:0 0 var(--s-5);text-wrap:balance}
+h1{font-size:var(--step-5)}
+h2{font-size:var(--step-3)}
+h3{font-size:var(--step-1)}
+p,li,dd{max-width:var(--measure)}
+header,main,footer{padding-inline:clamp(1rem,4vw,3rem)}
+header{padding-block:var(--s-4)}
+section{padding-block:var(--section-pad)}
+a{color:var(--link);text-underline-offset:.2em}
+a:hover{color:var(--ink)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:auto;z-index:20;background:var(--ink);color:var(--bg);padding:var(--s-3) var(--s-4);text-decoration:none}
+.skip:focus{left:1rem;top:1rem}
+.site-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s-3) var(--s-5);border-block-end:3px solid var(--ink)}
+.wordmark{font-family:var(--font-display);font-weight:var(--w-display);font-size:var(--step-2);color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.site-head nav{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-3)}
+nav a{position:relative;display:inline-flex;align-items:center;min-height:44px;padding-inline:.5rem;color:var(--link);text-decoration:none;font-weight:700}
+nav a::after{content:"";position:absolute;left:.5rem;right:.5rem;bottom:.35rem;height:4px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform var(--d-fast) var(--e-out)}
+nav a:hover::after,nav a:focus-visible::after{transform:scaleX(1)}
+nav a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.75em 1.4em;border:2px solid var(--ink);border-radius:0;background:var(--fill);color:var(--on-fill);font:700 var(--step-0)/1 var(--font-body);text-decoration:none;cursor:pointer;transition:transform var(--d-fast) var(--e-out),background-color var(--d-fast)}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn:active{transform:translate3d(0,1px,0)}
+.hero{min-block-size:var(--hero-min);padding-block:clamp(3rem,6vw,6rem) clamp(4rem,7vw,8rem);overflow:clip}
+.hero h1{max-inline-size:none;font-size:clamp(4.5rem,1rem + 14vw,16rem);line-height:.82;text-transform:uppercase;letter-spacing:-.04em;margin-inline:-.05em -6vw 0 -.05em;margin-block-end:var(--s-5)}
+.rule{border:0;border-block-start:6px solid var(--ink);margin:0}
+.g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s-5);border-block:3px double var(--ink);padding-block:var(--s-5)}
+.g>*{min-inline-size:0}
+.g>:first-child{grid-column:span 3;column-count:2;column-gap:var(--s-5)}
+.lead .deck{font-family:var(--font-display);font-weight:var(--w-display);font-size:var(--step-2);line-height:1.1;color:var(--heading);margin-block-end:var(--s-5);break-inside:avoid}
+.lead p{break-inside:avoid}
+.briefs{border-inline-start:3px solid var(--ink);padding-inline-start:var(--s-5)}
+.briefs dl{margin:0 0 var(--s-5)}
+.briefs dt{font-weight:700;margin-block-start:var(--s-4)}
+.briefs dd{margin:0}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-5);list-style:none;padding:0;margin:0;max-width:none}
+.tiles li{border:3px solid var(--ink);padding:var(--s-5);background:var(--bg);box-shadow:var(--shadow);max-width:none}
+.tiles li.lead-tile{grid-column:span 2}
+.tiles h3{margin-block-end:var(--s-3)}
+.tiles p{margin-block-end:var(--s-4)}
+.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:var(--s-7);align-items:start}
+.two figure{margin:0;border:3px solid var(--ink);box-shadow:var(--shadow);background:var(--surface)}
+.two figure img{width:100%;height:auto}
+figcaption{font-size:var(--step-n1);color:var(--muted);padding:var(--s-3) var(--s-4)}
+figcaption a{color:var(--link)}
+.steps{list-style:none;padding:0;margin:0;max-width:none;border-block-start:3px solid var(--ink)}
+.steps li{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s-2);padding-block:var(--s-5);border-block-end:2px solid var(--line);max-width:none}
+.steps li h3{margin:0}
+.steps li p{margin:0}
+.specs{border-block:3px solid var(--ink);background:var(--surface);padding:var(--s-5)}
+.specs table{width:100%;border-collapse:collapse;max-width:none}
+.specs th,.specs td{text-align:start;padding:var(--s-4) var(--s-3);border-block-end:2px solid var(--line);vertical-align:top}
+.specs th{font-family:var(--font-display);font-weight:var(--w-display);font-size:var(--step-1);color:var(--heading);width:34%}
+.specs td{max-width:none}
+.table-wrap{overflow-x:auto}
+.close{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s-7);align-items:start}
+.close h2{font-size:var(--step-4);margin-inline-start:clamp(0rem,6vw,6rem)}
+form{display:grid;gap:var(--s-5);max-width:var(--measure);border:3px solid var(--ink);padding:var(--s-6);background:var(--bg);box-shadow:var(--shadow)}
+.field{display:grid;gap:var(--s-2)}
+label{font-weight:700}
+input,select,textarea{font:400 1rem/1.5 var(--font-body);color:var(--ink);background:var(--bg);border:2px solid var(--ink);border-radius:0;min-height:44px;padding:.6em .75em;width:100%}
+textarea{min-height:9rem;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.form-status{font-weight:700;margin:0;min-height:1.5em}
+footer{border-block-start:3px solid var(--ink);padding-block:var(--s-6);display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--s-4);font-size:var(--step-0)}
+footer nav{display:flex;flex-wrap:wrap;gap:var(--s-3)}
+footer small{font-size:var(--step-0);color:var(--muted)}
+.hero-photo{margin:0 0 var(--s-5);border:3px solid var(--ink);box-shadow:var(--shadow);background:var(--surface)}
+.hero-photo img{width:100%;height:clamp(12rem,32svh,22rem);object-fit:cover}
+.rv{animation:none}
+@media (prefers-reduced-motion:no-preference){.rv{animation:wipe var(--d-base) var(--e-inout) both;animation-delay:calc(var(--i,0)*60ms)}@keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(-.5em)}}}
+@media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){main section>*{animation:reveal linear forwards;animation-timeline:view();animation-range:entry 0% entry 40%}@keyframes reveal{from{transform:translate3d(0,1.5rem,0)}}}}
+@media (prefers-reduced-motion:reduce){.btn,nav a::after{transition:none}}
+@media (prefers-contrast:more){:root{--muted:var(--ink);--line:currentColor}}
+@media (forced-colors:active){.btn{border:1px solid}}
+@media (max-width:48rem){
+  .g{grid-template-columns:minmax(0,1fr)}
+  .g>:first-child{grid-column:1/-1;column-count:1}
+  .briefs{border-inline-start:0;padding-inline-start:0;border-block-start:3px solid var(--ink);padding-block-start:var(--s-5)}
+  .tiles{grid-template-columns:minmax(0,1fr)}
+  .tiles li.lead-tile{grid-column:auto}
+  .two,.close{grid-template-columns:minmax(0,1fr)}
+  .close h2{margin-inline-start:0}
+  form{padding:var(--s-5)}
+  .hero h1{margin-inline-end:0}
+}
+p,li{max-width:65ch}
+:root{--s-1:.25rem;--s-2:.5rem;--s-3:.75rem;--s-4:1rem;--s-5:1.5rem;--s-6:2rem;--s-7:3rem;--s-8:4rem;}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <a class="wordmark" href="#top">Barn &amp; Bolt</a>
+  <nav aria-label="Main">
+    <a href="#collection">Collection</a>
+    <a href="#workshop">Workshop</a>
+    <a href="#process">Process</a>
+    <a href="#enquire">Contact</a>
+  </nav>
+</header>
+
+<main id="main">
+
+  <section class="hero" aria-labelledby="hero-title">
+    <h1 id="hero-title" class="rv" style="--i:0">Barn &amp; Bolt</h1>
+    <hr class="rule rv" style="--i:1">
+    <figure class="hero-photo rv" style="--i:2">
+      <img src="https://cdn.stocksnap.io/img-thumbs/960w/D7CB4MUN1O.jpg" width="960" height="640" fetchpriority="high" loading="eager" alt="A wooden table in a bright room">
+      <figcaption>Stand-in photograph by donterase, CC0 public domain, via Openverse.</figcaption>
+    </figure>
+    <div class="g rv" style="--i:3">
+      <div class="lead">
+        <p class="deck">Solid-wood tables, chairs and shelving, made by hand in our workshop to be lived with for decades.</p>
+        <p>Every piece starts with a conversation about how you will use it, which timber suits the room, and what finish you want. We then build it to your measurements and deliver it ready to use.</p>
+        <p>We work for homeowners and for interior designers who need furniture that is made properly, from start to finish, with nothing mass-produced in between.</p>
+      </div>
+      <aside class="briefs" aria-labelledby="briefs-title">
+        <h2 id="briefs-title">In brief</h2>
+        <dl>
+          <dt>Material</dt>
+          <dd>Solid hardwood</dd>
+          <dt>Made</dt>
+          <dd>To order, by hand</dd>
+          <dt>Pricing</dt>
+          <dd>Quoted for each piece after you get in touch</dd>
+        </dl>
+        <a class="btn" href="#enquire">Enquire about a piece</a>
+      </aside>
+    </div>
+  </section>
+
+  <section id="collection" aria-labelledby="collection-title">
+    <h2 id="collection-title">Collection</h2>
+    <ul class="tiles">
+      <li class="lead-tile">
+        <h3>Dining tables</h3>
+        <p>Built from solid timber to seat a family or a long table of guests. Choose the wood, the length and the edge, and we make the table to suit the room.</p>
+        <a href="#enquire">Enquire about a dining table<span class="visually-hidden"> (opens the contact form)</span></a>
+      </li>
+      <li>
+        <h3>Chairs</h3>
+        <p>Made to be sat in for hours. Joined and finished by hand.</p>
+        <a href="#enquire">Enquire about chairs</a>
+      </li>
+      <li>
+        <h3>Shelving</h3>
+        <p>Open shelves and cabinets sized to your wall and your books.</p>
+        <a href="#enquire">Enquire about shelving</a>
+      </li>
+    </ul>
+  </section>
+
+  <section id="workshop" aria-labelledby="workshop-title">
+    <h2 id="workshop-title">Workshop</h2>
+    <p>We cut, join and finish every piece in one workshop, so the person who designs your furniture is the person who builds it.</p>
+  </section>
+
+  <section id="process" aria-labelledby="process-title">
+    <h2 id="process-title">Process</h2>
+    <ol class="steps">
+      <li>
+        <h3>Tell us what you need</h3>
+        <p>Send us the room, the size and how the piece will be used.</p>
+      </li>
+      <li>
+        <h3>Agree the wood and finish</h3>
+        <p>We confirm the timber, dimensions and finish with you before any work starts.</p>
+      </li>
+      <li>
+        <h3>We build it in the workshop</h3>
+        <p>Each piece is cut, joined and finished by hand.</p>
+      </li>
+      <li>
+        <h3>Delivery and a final check</h3>
+        <p>We deliver the piece and check it with you in place.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section id="specifics" aria-labelledby="specs-title">
+    <h2 id="specs-title">Specifics</h2>
+    <div class="specs table-wrap" role="region" aria-labelledby="specs-title" tabindex="0">
+      <table>
+        <caption class="visually-hidden">Key facts about our furniture and ordering</caption>
+        <tbody>
+          <tr><th scope="row">Material</th><td>Solid hardwood, chosen with you</td></tr>
+          <tr><th scope="row">Finish</th><td>Oil or wax, agreed before we start</td></tr>
+          <tr><th scope="row">Pricing</th><td>Quoted for each piece after your enquiry</td></tr>
+          <tr><th scope="row">Lead time</th><td>Confirmed with you when you enquire</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="enquire" class="close" aria-labelledby="enquire-title">
+    <div>
+      <h2 id="enquire-title">Tell us what you need.</h2>
+      <p>Describe the piece, the room and your timing. We will reply to talk through the wood, the size and the finish.</p>
+    </div>
+    <form id="enquiry-form" novalidate>
+      <div class="field">
+        <label for="f-name">Name</label>
+        <input id="f-name" name="name" type="text" autocomplete="name" required>
+      </div>
+      <div class="field">
+        <label for="f-email">Email</label>
+        <input id="f-email" name="email" type="email" autocomplete="email" required>
+      </div>
+      <div class="field">
+        <label for="f-item">What are you interested in?</label>
+        <select id="f-item" name="item">
+          <option value="">Choose one</option>
+          <option>Dining table</option>
+          <option>Chair</option>
+          <option>Shelving</option>
+          <option>Something else</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="f-message">Tell us about the room and timing</label>
+        <textarea id="f-message" name="message" rows="5"></textarea>
+      </div>
+      <button class="btn" type="submit">Send enquiry</button>
+      <p class="form-status" id="form-status" role="status"></p>
+    </form>
+  </section>
+
+</main>
+
+<footer>
+  <nav aria-label="Footer">
+    <a href="#collection">Collection</a>
+    <a href="#workshop">Workshop</a>
+    <a href="#process">Process</a>
+    <a href="#enquire">Contact</a>
+  </nav>
+  <small>&copy; 2026 Barn &amp; Bolt. Handmade solid-wood furniture.</small>
+</footer>
+
+<style>
+.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+</style>
+<script>
+(function () {
+  var form = document.getElementById('enquiry-form');
+  var status = document.getElementById('form-status');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = form.elements.name.value.trim();
+    var email = form.elements.email.value.trim();
+    if (!name || !email) {
+      status.textContent = 'Please enter your name and email.';
+      (name ? form.elements.email : form.elements.name).focus();
+      return;
+    }
+    status.textContent = 'This form is not connected to an inbox yet, so your enquiry was not sent.';
+  });
+})();
+</script>
+</body>
+</html>

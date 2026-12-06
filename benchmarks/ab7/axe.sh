@@ -1,2 +1,3 @@
 #!/usr/bin/env bash
-exec /c/Users/lalwa/AppData/Local/Programs/Python/Python313/python.exe "$(dirname "$0")/axe_cli.py" "$@"
+# AXE_PYTHON: a Python with playwright installed (and its Chromium). Default: python3.
+exec "${AXE_PYTHON:-python3}" "$(dirname "$0")/axe_cli.py" "$@"

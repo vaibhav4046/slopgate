@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pixel Harbor: a cozy fishing game</title>
+<meta name="description" content="Pixel Harbor is a cozy pixel-art fishing game set in a small harbor town. Cast a line, meet the locals, and wishlist it.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=VT323&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0d0d1f;--surface:#18182d;--ink:#f0f0ff;--muted:#bbbccd;--heading:#f0f0ff;--link:#f0f0ff;--accent:#f180da;--fill:#f180da;--fill-hover:#ff99e9;--on-fill:#170e15;--accent2:#18b3be;--line:#323348;--font-display:"VT323",monospace;--font-body:"Atkinson Hyperlegible",sans-serif;--w-display:400;--step-n1:clamp(0.875rem,0.8679rem + 0.0357vw,0.9rem);--step-0:clamp(1rem,0.9643rem + 0.1786vw,1.125rem);--step-1:clamp(1.229rem,0.8779rem + 1.7557vw,2.458rem);--step-2:clamp(1.536rem,1.0971rem + 2.1943vw,3.072rem);--step-3:clamp(1.92rem,1.3714rem + 2.7429vw,3.84rem);--step-4:clamp(2.4rem,1.7143rem + 3.4286vw,4.8rem);--step-5:clamp(3rem,2.1429rem + 4.2857vw,6rem);--lh-display:1.05;--track-display:-0.01em;--lh-body:1.6;--s-2:0.5rem;--s-3:0.75rem;--s-4:1rem;--s-5:1.5rem;--s-6:2rem;--s-7:3rem;--s-8:4rem;--section-pad:clamp(5rem,4rem + 6vw,10rem);--hero-min:88svh;--measure:62ch;--gap:var(--s-7);--r-card:0;--shadow:4px 4px 0 var(--ink);--d-fast:150ms;--d-base:180ms;--d-slow:320ms;--e-out:cubic-bezier(.23,1,.32,1);--e-inout:cubic-bezier(.77,0,.175,1)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){color-scheme:dark}}
+:root[data-theme="dark"]{color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px));background-color:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:var(--step-0);line-height:var(--lh-body);text-wrap:pretty;overflow-x:clip}
+h1,h2,h3{font-family:var(--font-display);font-weight:var(--w-display);line-height:var(--lh-display);letter-spacing:var(--track-display);color:var(--heading);margin:0 0 var(--s-5);text-wrap:balance}
+h1{font-size:var(--step-5)}
+h2{font-size:var(--step-3)}
+h3{font-size:var(--step-1)}
+section{padding-block:var(--section-pad)}
+p,li{max-width:62ch}
+p{margin:0 0 var(--s-4)}
+ul{padding:0;margin:0;list-style:none}
+a{color:var(--link);text-underline-offset:.2em}
+a:hover{color:var(--ink)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:0;z-index:20;background:var(--fill);color:var(--on-fill);padding:.75rem 1rem;min-height:44px;border:3px solid var(--ink)}
+.skip:focus{left:1rem;top:1rem}
+small,figcaption{font-size:var(--step-n1);color:var(--muted)}
+
+/* segmented health bar, scroll-driven */
+.hp{position:fixed;inset:0 0 auto 0;z-index:15;display:grid;grid-template-columns:repeat(12,1fr);gap:var(--s-1);padding:var(--s-1) max(16px,env(safe-area-inset-right,0px)) var(--s-1) max(16px,env(safe-area-inset-left,0px));background:var(--bg);pointer-events:none}
+.hp span{height:8px;background:var(--line)}
+.hp span.on{background:var(--accent)}
+
+/* header */
+header.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s-3);padding-block:var(--s-4);border-bottom:3px solid var(--ink)}
+.brand{font-family:var(--font-display);font-size:var(--step-2);color:var(--heading);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+header nav{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-3)}
+nav a{display:inline-flex;align-items:center;min-height:44px;padding-inline:.5rem}
+
+/* buttons: brutalist border, hard offset shadow, press drops into shadow */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.75em 1.4em;border:3px solid var(--ink);border-radius:0;background:var(--fill);color:var(--on-fill);box-shadow:5px 5px 0 var(--ink);font:700 var(--step-0)/1 var(--font-body);text-decoration:none;cursor:pointer;transition:transform var(--d-fast) var(--e-out),box-shadow var(--d-fast) var(--e-out),background-color var(--d-fast)}
+.btn:hover{background:var(--fill-hover);color:var(--on-fill);transform:translate3d(-2px,-2px,0);box-shadow:7px 7px 0 var(--ink)}
+.btn:active{transform:translate3d(5px,5px,0);box-shadow:0 0 0 var(--ink)}
+.btn.ghost{background:var(--surface);color:var(--ink)}
+.btn.ghost:hover{background:var(--line);color:var(--ink)}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}html{scroll-behavior:auto}}
+
+/* hero: strict 12-column grid, headline cols 1-9, art cols 4 to edge */
+.hero{min-block-size:var(--hero-min);padding-block:clamp(3rem,6vw,6rem) clamp(4rem,7vw,8rem);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--s-5);row-gap:var(--s-6);align-content:center}
+.hero .copy{grid-column:1/span 9;grid-row:1;position:relative;z-index:1}
+.hero .art-wrap{grid-column:4/-1;grid-row:2;min-width:0}
+.hero h1{font-size:clamp(2.5rem,1rem + 5vw,5rem);line-height:1.1;text-shadow:4px 4px 0 var(--accent2);max-width:14ch}
+.hero .lede{font-size:var(--step-1);max-width:34ch;color:var(--ink);margin-block-end:var(--s-6)}
+.hero .art{display:block;width:100%;height:auto;min-block-size:min(18rem,50svh);border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink)}
+.cta-row{display:flex;flex-wrap:wrap;gap:var(--s-4)}
+.hero .art-wrap figcaption{margin-top:var(--s-3)}
+
+/* cards: real content, no empty frames */
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-5)}
+.card{background:var(--surface);border:3px solid var(--ink);box-shadow:var(--shadow);padding:var(--s-5);display:flex;flex-direction:column;gap:var(--s-3);min-width:0}
+.card h3{margin:0}
+.card p{margin:0;color:var(--muted)}
+.card .btn{margin-top:auto;align-self:flex-start}
+.tag{font-family:var(--font-display);font-size:var(--step-0);color:var(--accent2);margin:0}
+
+/* proof / details */
+.split{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--s-5);row-gap:var(--s-6)}
+.split>div:first-child{grid-column:1/span 5}
+.split>div:last-child{grid-column:7/-1;min-width:0}
+.rules li{border-top:3px solid var(--line);padding-block:var(--s-4);display:grid;grid-template-columns:auto 1fr;gap:var(--s-4);align-items:start}
+.rules li:last-child{border-bottom:3px solid var(--line)}
+.rules strong{font-family:var(--font-display);font-weight:400;font-size:var(--step-2);color:var(--heading);line-height:1}
+.rules span{color:var(--muted)}
+
+/* specifics: a scrollable table */
+.tbl-wrap{overflow-x:auto;border:3px solid var(--ink);background:var(--surface);min-width:0}
+table{width:100%;border-collapse:collapse;min-width:30rem}
+th,td{text-align:start;padding:var(--s-4);border-bottom:2px solid var(--line);vertical-align:top}
+th{font-family:var(--font-display);font-weight:400;font-size:var(--step-1);color:var(--heading)}
+td{color:var(--muted)}
+caption{text-align:start;padding:var(--s-4);font-family:var(--font-display);font-size:var(--step-1);color:var(--heading);caption-side:top}
+
+/* close */
+.close{border-top:3px solid var(--ink);text-align:start}
+.close .wrap{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--s-5);row-gap:var(--s-6)}
+.close .wrap>div:first-child{grid-column:1/span 8}
+.close .wrap>div:last-child{grid-column:9/-1;display:flex;flex-direction:column;align-items:flex-start;gap:var(--s-4)}
+
+footer{padding-block:var(--s-6) var(--s-7);border-top:3px solid var(--line);display:flex;flex-wrap:wrap;gap:var(--s-4);justify-content:space-between;align-items:center}
+footer nav{display:flex;flex-wrap:wrap;gap:var(--s-3)}
+
+/* motion: reduced-motion safe */
+@media (prefers-reduced-motion:no-preference){
+  .rv{animation:rise var(--d-slow) var(--e-out) both;animation-delay:calc(var(--i,0)*70ms)}
+  @keyframes rise{from{opacity:0;transform:translate3d(0,1rem,0)}}
+  @supports (animation-timeline: view()){
+    main section>*{animation:reveal linear forwards;animation-timeline:view();animation-range:entry 0% entry 40%}
+  }
+  @keyframes reveal{from{opacity:0;transform:translate3d(0,1.5rem,0)}}
+}
+
+/* responsive */
+@media (max-width:60rem){
+  .cards{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:48rem){
+  .hero .copy,.hero .art-wrap{grid-column:1/-1}
+  .hero .art-wrap{grid-row:2}
+  .split>div:first-child,.split>div:last-child{grid-column:1/-1}
+  .close .wrap>div:first-child,.close .wrap>div:last-child{grid-column:1/-1}
+}
+@media (prefers-contrast:more){:root{--muted:var(--ink);--line:currentColor}}
+@media (forced-colors:active){.btn{border:1px solid}}
+:root{--s-1:.25rem;--s-2:.5rem;--s-3:.75rem;--s-4:1rem;--s-5:1.5rem;--s-6:2rem;--s-7:3rem;--s-8:4rem}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="hp" id="hp" aria-hidden="true">
+  <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+</div>
+
+<header class="top">
+  <a class="brand" href="#top">Pixel Harbor</a>
+  <nav aria-label="Main">
+    <a href="#details">Features</a>
+    <a href="#specifics">Details</a>
+    <a href="#close">Wishlist</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="copy">
+      <h1 id="hero-title" class="rv" style="--i:0">Pixel Harbor</h1>
+      <p class="lede rv" style="--i:1">A cozy fishing game in a small pixel-art harbor town. Cast a line at dusk, meet the dockside regulars, and fill your tackle box at your own pace.</p>
+      <div class="cta-row rv" style="--i:2">
+        <a class="btn" href="#close">Wishlist Pixel Harbor</a>
+        <a class="btn ghost" href="#details">See what is inside</a>
+      </div>
+    </div>
+    <figure class="art-wrap rv" style="--i:3;margin:0">
+      <svg class="art" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><defs><pattern id="d86880" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M0 0h10v10H0zM10 10h10v10h-10z" fill="#323348"/></pattern></defs><rect width="1200" height="640" fill="#0d0d1f"/><rect y="470" width="1200" height="170" fill="url(#d86880)"/><rect y="460" width="1200" height="10" fill="#f0f0ff"/><path d="M110 30h10v10h-10zM100 40h30v10h-30zM110 50h10v10h-10z" fill="#bbbccd"/><path d="M640 110h10v10h-10zM630 120h30v10h-30zM640 130h10v10h-10z" fill="#bbbccd"/><path d="M540 40h10v10h-10zM530 50h30v10h-30zM540 60h10v10h-10z" fill="#bbbccd"/><path d="M240 330h200v20h-200z" fill="#18b3be"/><path d="M720 300h20v20h-20zM780 300h20v20h-20zM800 300h20v20h-20zM860 300h20v20h-20zM760 320h20v20h-20zM780 320h20v20h-20zM800 320h20v20h-20zM820 320h20v20h-20zM740 340h20v20h-20zM840 340h20v20h-20zM760 360h20v20h-20zM780 360h20v20h-20zM800 360h20v20h-20zM820 360h20v20h-20zM740 380h20v20h-20zM840 380h20v20h-20zM720 400h20v20h-20zM760 400h20v20h-20zM780 400h20v20h-20zM800 400h20v20h-20zM820 400h20v20h-20zM860 400h20v20h-20zM720 420h20v20h-20zM740 420h20v20h-20zM760 420h20v20h-20zM780 420h20v20h-20zM800 420h20v20h-20zM820 420h20v20h-20zM840 420h20v20h-20zM860 420h20v20h-20zM720 440h20v20h-20zM760 440h20v20h-20zM780 440h20v20h-20zM800 440h20v20h-20zM820 440h20v20h-20zM860 440h20v20h-20z" fill="#f180da"/><path d="M300 250h10v10h-10zM320 250h10v10h-10zM330 250h10v10h-10zM340 250h10v10h-10zM350 250h10v10h-10zM370 250h10v10h-10zM320 260h10v10h-10zM330 260h10v10h-10zM340 260h10v10h-10zM350 260h10v10h-10zM310 280h10v10h-10zM320 280h10v10h-10zM330 280h10v10h-10zM340 280h10v10h-10zM350 280h10v10h-10zM360 280h10v10h-10zM310 290h10v10h-10zM360 290h10v10h-10zM300 300h10v10h-10zM320 300h10v10h-10zM350 300h10v10h-10zM370 300h10v10h-10zM300 310h10v10h-10zM310 310h10v10h-10zM360 310h10v10h-10zM370 310h10v10h-10zM300 320h10v10h-10zM310 320h10v10h-10zM360 320h10v10h-10zM370 320h10v10h-10z" fill="#f0f0ff"/></svg>
+      <figcaption>Pixel art of the harbor at dusk.</figcaption>
+    </figure>
+  </section>
+
+  <section id="details" aria-labelledby="details-title">
+    <div class="split">
+      <div>
+        <p class="tag">What you do</p>
+        <h2 id="details-title">Slow days, good catches</h2>
+        <p>Pixel Harbor is about patience. Fish the calm water by the piers, learn which bait the regulars like, and keep a log of everything you have landed.</p>
+      </div>
+      <div>
+        <ul class="rules">
+          <li><strong>Cast</strong><span>Pick a spot on the dock and wait for the bobber to dip. There is no timer.</span></li>
+          <li><strong>Collect</strong><span>Each fish goes into your tackle box with its own sprite and a short note from the angler who taught you about it.</span></li>
+          <li><strong>Visit</strong><span>Townsfolk trade gear, swap stories and ask for favours. Their requests change with the tide.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="cards" aria-labelledby="cards-title">
+    <h2 id="cards-title">Pick your way in</h2>
+    <div class="cards">
+      <article class="card">
+        <h3>Dock Walk</h3>
+        <p>Start with the core loop: casting, catching, and meeting the harbor folk at your own pace.</p>
+        <a class="btn" href="#close">Wishlist Dock Walk</a>
+      </article>
+      <article class="card">
+        <h3>Night Lantern</h3>
+        <p>Stay past sunset for rarer catches under the lantern light, and quieter scenes on the water.</p>
+        <a class="btn" href="#close">Wishlist Night Lantern</a>
+      </article>
+      <article class="card">
+        <h3>Tackle Box</h3>
+        <p>Browse your catches, notes and town favours in one place. Everything you have done stays on the page.</p>
+        <a class="btn" href="#close">Wishlist Tackle Box</a>
+      </article>
+    </div>
+  </section>
+
+  <section id="specifics" aria-labelledby="specifics-title">
+    <h2 id="specifics-title">Quick facts</h2>
+    <div class="tbl-wrap" role="region" aria-labelledby="specifics-title" tabindex="0">
+      <table>
+        <caption>Pixel Harbor at a glance</caption>
+        <thead>
+          <tr><th scope="col">Topic</th><th scope="col">Detail</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Genre</th><td>Cozy fishing</td></tr>
+          <tr><th scope="row">Art style</th><td>Pixel art</td></tr>
+          <tr><th scope="row">Setting</th><td>A small harbor town</td></tr>
+          <tr><th scope="row">Pace</th><td>Relaxed, no timers</td></tr>
+          <tr><th scope="row">Status</th><td>Wishlist open</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="close" id="close" aria-labelledby="close-title">
+    <div class="wrap">
+      <div>
+        <h2 id="close-title">Drop a line when it is ready</h2>
+        <p>Add Pixel Harbor to your wishlist and we will let you know when it is out. Come back whenever you like, the tide will still be there.</p>
+      </div>
+      <div>
+        <a class="btn" href="#top">Back to the top</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p><small>&copy; Pixel Harbor. All rights reserved.</small></p>
+  <nav aria-label="Footer">
+    <a href="#top">Top</a>
+    <a href="#details">Features</a>
+    <a href="#specifics">Details</a>
+  </nav>
+</footer>
+
+<script>
+(function () {
+  var segs = document.querySelectorAll('#hp span');
+  var bar = document.getElementById('hp');
+  var ticking = false;
+  function update() {
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    var p = max > 0 ? window.scrollY / max : 0;
+    var on = Math.round(p * segs.length);
+    for (var i = 0; i < segs.length; i++) {
+      segs[i].classList.toggle('on', i < on);
+    }
+    ticking = false;
+  }
+  window.addEventListener('scroll', function () {
+    if (!ticking) { ticking = true; requestAnimationFrame(update); }
+  }, { passive: true });
+  update();
+})();
+</script>
+</body>
+</html>

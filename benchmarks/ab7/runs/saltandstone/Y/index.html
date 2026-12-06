@@ -1,0 +1,831 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Salt &amp; Stone — Coastal Seafood &amp; Open Fire</title>
+<meta name="description" content="Salt & Stone: cold-water seafood cooked over open fire. Browse the menu, plan your visit, and reserve a table.">
+<meta name="theme-color" content="#0D1316">
+<style>
+  /* ---------- Design tokens (dark-only, deliberate look) ---------- */
+  :root {
+    color-scheme: dark;
+    --ink: #0D1316;        /* page ground */
+    --ink-2: #151E22;      /* raised surfaces */
+    --line: #2E3D42;       /* decorative rules only */
+    --field-edge: #7A8B8F; /* input borders (>= 3:1 non-text contrast) */
+    --bone: #EFE8D9;       /* primary text, 17:1 on ink */
+    --muted: #BDB5A3;      /* secondary text, >= 8:1 on ink and ink-2 */
+    --brass: #D2AE72;      /* accent, >= 8:1 on ink */
+    --brass-hi: #E6C58E;
+    --glass: #8DB8AE;      /* sea-glass accent */
+    --error: #F4A38C;      /* error text, >= 8:1 on ink-2 */
+    --focus: #F7D79A;      /* focus ring */
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    --sans: "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+    --gutter: max(16px, env(safe-area-inset-left, 0px));
+    --gutter-r: max(16px, env(safe-area-inset-right, 0px));
+  }
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme="light"]) { color-scheme: dark; }
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 96px; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--ink);
+    color: var(--bone);
+    font: 400 1rem/1.65 var(--sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  img, svg { max-width: 100%; }
+  a { color: var(--brass); text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+  a:hover { color: var(--brass-hi); }
+  h1, h2, h3 { margin: 0; font-weight: 400; line-height: 1.1; }
+  p { margin: 0 0 1em; }
+  ul { margin: 0; padding: 0; list-style: none; }
+  [hidden] { display: none !important; }
+
+  :focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+  }
+
+  .skip-link {
+    position: absolute; top: 8px; left: 8px; z-index: 100;
+    background: var(--brass); color: var(--ink); padding: 12px 18px;
+    font-weight: 600; text-decoration: none; transform: translateY(-160%);
+  }
+  .skip-link:focus { transform: translateY(0); color: var(--ink); }
+
+  .wrap {
+    width: 100%;
+    max-width: 1140px;
+    margin-inline: auto;
+    padding-inline: var(--gutter) var(--gutter-r);
+  }
+
+  .eyebrow {
+    display: inline-block;
+    font: 600 0.78rem/1.4 var(--sans);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--brass);
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(2.1rem, 4.6vw, 3.2rem);
+    letter-spacing: -0.01em;
+    margin-bottom: 1.25rem;
+  }
+  .section-title em { color: var(--brass); font-style: italic; }
+  .lead { font-size: 1.12rem; color: var(--muted); max-width: 60ch; }
+  .section { padding-block: clamp(72px, 11vw, 128px); scroll-margin-top: 96px; }
+  .divider { height: 1px; background: var(--line); border: 0; margin: 0; }
+
+  /* ---------- Buttons & links ---------- */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 48px; padding: 0.75rem 1.5rem;
+    font: 600 0.95rem/1.2 var(--sans); letter-spacing: 0.04em;
+    text-decoration: none; border: 1px solid var(--brass);
+    border-radius: 2px; cursor: pointer; transition: background-color .2s, color .2s, border-color .2s;
+  }
+  .btn-primary { background: var(--brass); color: var(--ink); }
+  .btn-primary:hover { background: var(--brass-hi); border-color: var(--brass-hi); color: var(--ink); }
+  .btn-ghost { background: transparent; color: var(--bone); border-color: rgba(239,232,217,.55); }
+  .btn-ghost:hover { border-color: var(--bone); color: var(--bone); background: rgba(239,232,217,.06); }
+
+  /* ---------- Header ---------- */
+  .site-header {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(13,19,22,.94);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(239,232,217,.1);
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+  .header-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    min-height: 72px; gap: 16px;
+  }
+  .brand {
+    font-family: var(--serif); font-size: 1.45rem; letter-spacing: 0.01em;
+    color: var(--bone); text-decoration: none; white-space: nowrap;
+  }
+  .brand:hover { color: var(--bone); }
+  .brand .amp { color: var(--brass); font-style: italic; }
+
+  .menu-toggle {
+    display: inline-flex; align-items: center; gap: 10px;
+    min-height: 48px; padding: 0 14px;
+    background: transparent; color: var(--bone);
+    border: 1px solid rgba(239,232,217,.35); border-radius: 2px;
+    font: 600 0.9rem var(--sans); letter-spacing: 0.08em; text-transform: uppercase;
+    cursor: pointer;
+  }
+  .menu-toggle svg { width: 18px; height: 18px; }
+
+  .site-nav {
+    position: absolute; left: 0; right: 0; top: 100%;
+    background: var(--ink); border-bottom: 1px solid rgba(239,232,217,.12);
+    padding-block: 8px 20px;
+    padding-inline: var(--gutter) var(--gutter-r);
+  }
+  .site-nav[hidden] { display: none; }
+  .site-nav ul { display: flex; flex-direction: column; }
+  .site-nav a {
+    display: flex; align-items: center; min-height: 48px;
+    color: var(--bone); text-decoration: none; font-size: 1.02rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .site-nav a:hover { color: var(--brass); }
+  .site-nav a.btn-primary {
+    justify-content: center; color: var(--ink); border: 1px solid var(--brass);
+    border-bottom: 1px solid var(--brass); margin-top: 16px;
+  }
+  .site-nav a.btn-primary:hover { color: var(--ink); background: var(--brass-hi); border-color: var(--brass-hi); }
+
+  @media (min-width: 900px) {
+    .menu-toggle { display: none; }
+    .site-nav {
+      position: static; display: block !important; background: none; border: 0; padding: 0;
+    }
+    .site-nav ul { flex-direction: row; gap: 4px; align-items: center; }
+    .site-nav a {
+      border: 0; min-height: 44px; padding: 0 14px;
+      font-size: 0.92rem; letter-spacing: 0.04em; color: var(--muted);
+    }
+    .site-nav a:hover { color: var(--bone); }
+    .site-nav a.btn-primary {
+      min-height: 44px; padding: 0 1.2rem; margin: 0 0 0 12px; font-size: 0.9rem; border: 1px solid var(--brass);
+    }
+    .header-inner { position: relative; }
+  }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    position: relative; overflow: hidden; isolation: isolate;
+    min-height: min(92vh, 900px);
+    display: flex; align-items: center;
+    background:
+      radial-gradient(ellipse 70% 60% at 78% 18%, rgba(141,184,174,.16), transparent 70%),
+      radial-gradient(ellipse 60% 50% at 10% 100%, rgba(210,174,114,.10), transparent 70%),
+      linear-gradient(180deg, #0D1316 0%, #111B1F 100%);
+    padding-block: 96px 88px;
+  }
+  .hero-art {
+    position: absolute; inset: 0; z-index: -1;
+    width: 100%; height: 100%; opacity: .9;
+    pointer-events: none;
+  }
+  .hero h1 {
+    font-family: var(--serif);
+    font-size: clamp(3.4rem, 11vw, 8rem);
+    line-height: .92;
+    letter-spacing: -0.02em;
+    max-width: 11ch;
+  }
+  .hero h1 .amp { color: var(--brass); font-style: italic; }
+  .hero-sub {
+    font-size: clamp(1.05rem, 2vw, 1.25rem);
+    color: var(--muted);
+    max-width: 44ch;
+    margin-top: 1.5rem;
+  }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 2.25rem; }
+  .hero-meta {
+    margin-top: 3.5rem; display: flex; flex-wrap: wrap; gap: 10px 28px;
+    font-size: 0.9rem; color: var(--muted);
+  }
+  .hero-meta span::before {
+    content: ""; display: inline-block; width: 22px; height: 1px;
+    background: var(--brass); vertical-align: middle; margin-right: 10px;
+  }
+
+  /* ---------- Story ---------- */
+  .story-grid {
+    display: grid; gap: 56px;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+    align-items: start;
+  }
+  .story-grid > * { min-width: 0; }
+  .story-copy p { color: var(--muted); font-size: 1.05rem; }
+  .story-copy p:first-of-type { color: var(--bone); font-family: var(--serif); font-size: 1.4rem; line-height: 1.45; }
+  .principles { display: grid; gap: 0; border-top: 1px solid var(--line); }
+  .principles > div { padding-block: 22px; border-bottom: 1px solid var(--line); }
+  .principles dt {
+    font-family: var(--serif); font-size: 1.35rem; color: var(--brass); margin-bottom: 6px;
+  }
+  .principles dd { margin: 0; color: var(--muted); }
+
+  /* ---------- Menu ---------- */
+  .menu-section { background: var(--ink-2); }
+  .menu-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px 40px; margin-bottom: 56px; }
+  .menu-head .lead { margin: 0; }
+  .menu-grid {
+    display: grid; gap: 56px 64px;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  }
+  .menu-grid > * { min-width: 0; }
+  .menu-group h3 {
+    font-family: var(--serif); font-size: 1.7rem; margin-bottom: 8px;
+  }
+  .menu-group .group-note { color: var(--muted); font-size: 0.92rem; margin-bottom: 22px; }
+  .menu-item { padding-block: 16px; border-bottom: 1px solid var(--line); }
+  .menu-item:first-child { padding-top: 0; }
+  .item-row { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+  .item-name { font-family: var(--serif); font-size: 1.14rem; color: var(--bone); }
+  .item-price { font-variant-numeric: lining-nums tabular-nums; color: var(--brass); font-weight: 600; white-space: nowrap; }
+  .item-desc { margin: 4px 0 0; color: var(--muted); font-size: 0.95rem; }
+  .menu-foot { margin-top: 56px; color: var(--muted); font-size: 0.92rem; max-width: 70ch; }
+  .menu-foot strong { color: var(--bone); font-weight: 600; }
+
+  /* ---------- Provenance band ---------- */
+  .band { border-block: 1px solid var(--line); }
+  .band-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+    margin: 0; padding-block: 56px;
+  }
+  .band-grid > div { padding: 12px 24px; border-left: 1px solid var(--line); min-width: 0; }
+  .band-grid > div:first-child { border-left: 0; }
+  .band-grid dt { font-family: var(--serif); font-size: clamp(2.4rem, 5vw, 3.4rem); color: var(--brass); line-height: 1; }
+  .band-grid dd { margin: 10px 0 0; color: var(--muted); font-size: 0.95rem; }
+
+  /* ---------- Reservations ---------- */
+  .reserve-grid {
+    display: grid; gap: 56px;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+    align-items: start;
+  }
+  .reserve-grid > * { min-width: 0; }
+  .reserve-aside ul { margin-top: 28px; display: grid; gap: 14px; color: var(--muted); }
+  .reserve-aside li::before {
+    content: ""; display: inline-block; width: 6px; height: 6px; background: var(--glass);
+    margin-right: 12px; transform: translateY(-2px);
+  }
+
+  .form-card {
+    background: var(--ink-2);
+    border: 1px solid var(--line);
+    padding: clamp(22px, 4vw, 40px);
+  }
+  .form-grid { display: grid; gap: 20px 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); }
+  .form-grid > * { min-width: 0; }
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  .field.full { grid-column: 1 / -1; }
+  .field label, .field legend, .legend {
+    font-size: 0.88rem; font-weight: 600; letter-spacing: 0.04em; color: var(--bone);
+  }
+  .optional { font-weight: 400; color: var(--muted); }
+  .hint { font-size: 0.86rem; color: var(--muted); margin: 0; }
+  .field input, .field select, .field textarea {
+    width: 100%; min-height: 48px; padding: 10px 12px;
+    background: var(--ink); color: var(--bone);
+    border: 1px solid var(--field-edge); border-radius: 2px;
+    font: 400 1rem var(--sans);
+  }
+  .field textarea { min-height: 110px; resize: vertical; }
+  .field select { appearance: auto; }
+  .field input[aria-invalid="true"], .field select[aria-invalid="true"], .field textarea[aria-invalid="true"] {
+    border-color: var(--error); box-shadow: inset 0 0 0 1px var(--error);
+  }
+  .error { color: var(--error); font-size: 0.88rem; margin: 0; }
+  fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+  .radio-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+  .radio-row label {
+    display: inline-flex; align-items: center; gap: 8px; min-height: 44px;
+    padding: 6px 14px; border: 1px solid var(--field-edge); border-radius: 2px;
+    color: var(--bone); font-size: 0.95rem; cursor: pointer;
+  }
+  .radio-row input { width: 18px; height: 18px; margin: 0; accent-color: var(--brass); }
+  .form-actions { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center; }
+  .form-actions .btn { min-width: 200px; }
+  .form-status { font-size: 0.98rem; margin: 0; color: var(--glass); }
+  .form-status:empty { display: none; }
+
+  /* ---------- Visit ---------- */
+  .visit-grid {
+    display: grid; gap: 56px;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  }
+  .visit-grid > * { min-width: 0; }
+  .contact-list { margin-top: 24px; display: grid; gap: 18px; }
+  .contact-list dt { font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--brass); margin-bottom: 4px; }
+  .contact-list dd { margin: 0; font-size: 1.1rem; }
+  .contact-list a { color: var(--bone); }
+  .contact-list a:hover { color: var(--brass); }
+  .hours-table { width: 100%; border-collapse: collapse; font-size: 1rem; }
+  .hours-table caption {
+    text-align: left; font-family: var(--serif); font-size: 1.6rem; margin-bottom: 16px; caption-side: top;
+  }
+  .hours-table th, .hours-table td {
+    text-align: left; padding: 16px 0; border-bottom: 1px solid var(--line); vertical-align: top;
+  }
+  .hours-table th { font-weight: 400; color: var(--bone); padding-right: 16px; }
+  .hours-table td { color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }
+  .hours-table tr.closed td, .hours-table tr.closed th { color: var(--muted); }
+  .table-wrap { overflow-x: auto; }
+
+  /* ---------- Footer ---------- */
+  .site-footer { border-top: 1px solid var(--line); padding-block: 48px 40px; background: #0A1013; }
+  .footer-grid {
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px 40px; align-items: flex-start;
+  }
+  .footer-grid > * { min-width: 0; }
+  .footer-brand .brand { font-size: 1.6rem; }
+  .footer-brand p { color: var(--muted); font-size: 0.92rem; margin: 10px 0 0; max-width: 36ch; }
+  .footer-nav ul { display: flex; flex-wrap: wrap; gap: 4px 22px; }
+  .footer-nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--muted); text-decoration: none; }
+  .footer-nav a:hover { color: var(--bone); text-decoration: underline; }
+  .fine { width: 100%; margin: 24px 0 0; color: var(--muted); font-size: 0.85rem; }
+
+  /* ---------- Responsive & motion ---------- */
+  @media (max-width: 480px) {
+    .hero { padding-block: 72px 64px; min-height: auto; }
+    .hero-meta { margin-top: 2.5rem; }
+    .band-grid > div { border-left: 0; border-top: 1px solid var(--line); padding-inline: 0; }
+    .band-grid > div:first-child { border-top: 0; }
+    .band-grid { padding-block: 24px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top">Salt <span class="amp">&amp;</span> Stone</a>
+
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" id="menu-toggle">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false">
+        <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/>
+      </svg>
+      <span id="menu-toggle-label">Menu</span>
+    </button>
+
+    <nav id="site-nav" class="site-nav" aria-label="Main" hidden>
+      <ul>
+        <li><a href="#story">Our Story</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#visit">Visit</a></li>
+        <li><a href="#reserve" class="header-cta btn btn-primary">Reserve a table</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- Hero -->
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <svg class="hero-art" viewBox="0 0 1200 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+      <g fill="none" stroke="#D2AE72" stroke-opacity=".22" stroke-width="1">
+        <path d="M-40 640 C 180 560, 360 700, 560 620 S 940 540, 1240 640"/>
+        <path d="M-40 680 C 180 600, 360 740, 560 660 S 940 580, 1240 680"/>
+        <path d="M-40 720 C 180 640, 360 780, 560 700 S 940 620, 1240 720"/>
+        <path d="M-40 760 C 180 680, 360 820, 560 740 S 940 660, 1240 760"/>
+        <path d="M-40 800 C 180 720, 360 860, 560 780 S 940 700, 1240 800"/>
+        <path d="M-40 840 C 180 760, 360 900, 560 820 S 940 740, 1240 840"/>
+      </g>
+      <circle cx="930" cy="250" r="190" fill="none" stroke="#8DB8AE" stroke-opacity=".18"/>
+      <circle cx="930" cy="250" r="260" fill="none" stroke="#8DB8AE" stroke-opacity=".10"/>
+      <circle cx="930" cy="250" r="330" fill="none" stroke="#8DB8AE" stroke-opacity=".06"/>
+    </svg>
+
+    <div class="wrap">
+      <span class="eyebrow">Coastal seafood &middot; open fire</span>
+      <h1 id="hero-title">Salt <span class="amp">&amp;</span> Stone</h1>
+      <p class="hero-sub">Cold-water catch, cooked over open flame and served the way the harbor intended. Dinner nightly on the water&rsquo;s edge.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#reserve">Reserve a table</a>
+        <a class="btn btn-ghost" href="#menu">View the menu</a>
+      </div>
+      <p class="hero-meta">
+        <span>Dinner from 5 PM</span>
+        <span>Wood-fired grill</span>
+        <span>Raw bar until close</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- Story -->
+  <section class="section" id="story" aria-labelledby="story-title">
+    <div class="wrap story-grid">
+      <div class="story-copy">
+        <span class="eyebrow">Our story</span>
+        <h2 class="section-title" id="story-title">Born where the <em>tide turns</em></h2>
+        <p>Salt &amp; Stone started with a simple idea: the best seafood needs less than people think, and what it needs most is time, heat and restraint.</p>
+        <p>We cook over live wood and cold stone. Our fishmongers meet the boats before sunrise, and our menu changes with what arrives, not with what we wish had arrived.</p>
+      </div>
+      <dl class="principles">
+        <div>
+          <dt>Cook it with fire</dt>
+          <dd>Our grill runs on hardwood. Nothing is poached, steamed or fried when it can be charred.</dd>
+        </div>
+        <div>
+          <dt>Buy by the boat</dt>
+          <dd>We work with small fleets and named harbors, so every plate can be traced to a day and a dock.</dd>
+        </div>
+        <div>
+          <dt>Season with restraint</dt>
+          <dd>Sea salt, citrus and good oil do most of the work. The fish is asked to speak first.</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- Provenance band -->
+  <section class="band" aria-label="Our sourcing at a glance">
+    <div class="wrap">
+      <dl class="band-grid">
+        <div>
+          <dt>48 hrs</dt>
+          <dd>Longest time between the boat and the plate for any fish we serve</dd>
+        </div>
+        <div>
+          <dt>12</dt>
+          <dd>Independent fishing boats and oyster farms on our buying list</dd>
+        </div>
+        <div>
+          <dt>100%</dt>
+          <dd>Fish cooked on the wood grill or the raw bar, with no deep fryer on site</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- Menu -->
+  <section class="section menu-section" id="menu" aria-labelledby="menu-title">
+    <div class="wrap">
+      <div class="menu-head">
+        <div>
+          <span class="eyebrow">Dinner menu</span>
+          <h2 class="section-title" id="menu-title">Today&rsquo;s <em>catch</em></h2>
+        </div>
+        <p class="lead">Written daily. Plates are built to share, though nothing stops you from keeping the branzino to yourself.</p>
+      </div>
+
+      <div class="menu-grid">
+        <section class="menu-group" aria-labelledby="raw-bar-title">
+          <h3 id="raw-bar-title">Raw bar</h3>
+          <p class="group-note">Served on ice, shucked to order</p>
+          <ul>
+            <li class="menu-item">
+              <div class="item-row"><span class="item-name">Malpeque oysters</span><span class="item-price">$4 ea</span></div>
+              <p class="item-desc">Mignonette, lemon, fresh horseradish</p>
+            </li>
+            <li class="menu-item">
+              <div class="item-row"><span class="item-name">Hokkaido scallop crudo</span><span class="item-price">$22</span></div>
+              <p class="item-desc">Yuzu, sea salt, chili oil, shiso</p>
+            </li>
+            <li class="menu-item">
+              <div class="item-row"><span class="item-name">Chilled prawns</span><span class="item-price">$24</span></div>
+              <p class="item-desc">Smoked tomato cocktail, grated horseradish</p>
+            </li>
+            <li class="menu-item">
+              <div class="item-row"><span class="item-name">Caviar tin</span><span class="item-price">Market</span></div>
+              <p class="item-desc">Blini, crème fraîche, chives, egg</p>
+            </li>
+          </ul>
+        </section>
+
+        <section class="menu-group" aria-labelledby="fire-title">
+          <h3 id="fire-title">From the fire</h3>
+          <p class="group-note">Cooked over hardwood, finished at the table</p>
+          <ul>
+            <li class="menu-item">
+              <div class="item-row"><span class="item-name">Whole branzino</span><span class="item-price">$46</span></div>
+              <p class="item-desc">Fennel, blood orange, salsa verde</p>
+            </li>
+            <li class="menu-item">
+              <div class="item-row"><span class="item-name">Charred octopus</span><span class="item-price">$32</span></div>
+              <p class="item-desc">Romesco, confit potato, smoked paprika</p>
+            </li>
+            <li class="menu-item">
+              <div class="item-row"><span class="item-name">Swordfish collar</span><span class="item-price">$38</span></div>
+              <p class="item-desc">Lemon, capers, herb oil</p>
+            </li>
+            <li class="menu-item">
+              <div class="item-row"><span class="item-name">Clams in cider broth</span><span class="item-price">$28</span></div>
+              <p class="item-desc">Leek, grilled sourdough, cultured butter</p>
+            </li>
+          </ul>
+        </section>
+
+        <section class="menu-group" aria-labelledby="sides-title">
+          <h3 id="sides-title">Sides &amp; shared</h3>
+          <p class="group-note">Made to go alongside everything above</p>
+          <ul>
+            <li class="menu-item">
+              <div class="item-row"><span class="item-name">Corn on the cob</span><span class="item-price">$12</span></div>
+              <p class="item-desc">Brown butter, Espelette, lime</p>
+            </li>
+            <li class="menu-item">
+              <div class="item-row"><span class="item-name">Shoestring fries</span><span class="item-price">$10</span></div>
+              <p class="item-desc">Garlic aioli, sea salt</p>
+            </li>
+            <li class="menu-item">
+              <div class="item-row"><span class="item-name">Charred leeks</span><span class="item-price">$11</span></div>
+              <p class="item-desc">Sea buckthorn vinaigrette, hazelnut</p>
+            </li>
+          </ul>
+        </section>
+      </div>
+
+      <p class="menu-foot">
+        <strong>Allergies and dietary needs:</strong> our kitchen handles shellfish, finfish, egg, dairy and gluten. Please tell your server before ordering. Prices are listed in US dollars and exclude tax and gratuity.
+      </p>
+    </div>
+  </section>
+
+  <!-- Reserve -->
+  <section class="section" id="reserve" aria-labelledby="reserve-title">
+    <div class="wrap reserve-grid">
+      <div class="reserve-aside">
+        <span class="eyebrow">Reservations</span>
+        <h2 class="section-title" id="reserve-title">Save your <em>seat</em> by the water</h2>
+        <p class="lead">Tables for two to eight can be requested online. For larger parties, or to sit at the raw bar without a booking, call us directly.</p>
+        <ul>
+          <li>Seating is held for 15 minutes past your time</li>
+          <li>Parties of nine or more are booked by phone</li>
+          <li>Last seating at 9:00 PM on weeknights</li>
+        </ul>
+      </div>
+
+      <div class="form-card">
+        <form id="reserve-form" novalidate>
+          <div class="form-grid">
+            <div class="field">
+              <label for="r-name">Full name <span class="optional">(required)</span></label>
+              <input id="r-name" name="name" type="text" autocomplete="name" required aria-describedby="r-name-error">
+              <p class="error" id="r-name-error" hidden></p>
+            </div>
+
+            <div class="field">
+              <label for="r-email">Email <span class="optional">(required)</span></label>
+              <input id="r-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="r-email-error">
+              <p class="error" id="r-email-error" hidden></p>
+            </div>
+
+            <div class="field">
+              <label for="r-phone">Phone <span class="optional">(optional)</span></label>
+              <input id="r-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" aria-describedby="r-phone-hint">
+              <p class="hint" id="r-phone-hint">We only call about your booking.</p>
+            </div>
+
+            <div class="field">
+              <label for="r-party">Party size</label>
+              <select id="r-party" name="party" required aria-describedby="r-party-error">
+                <option value="">Choose a party size</option>
+                <option value="1">1 guest</option>
+                <option value="2" selected>2 guests</option>
+                <option value="3">3 guests</option>
+                <option value="4">4 guests</option>
+                <option value="5">5 guests</option>
+                <option value="6">6 guests</option>
+                <option value="7">7 guests</option>
+                <option value="8">8 guests</option>
+              </select>
+              <p class="error" id="r-party-error" hidden></p>
+            </div>
+
+            <div class="field">
+              <label for="r-date">Date</label>
+              <input id="r-date" name="date" type="date" required aria-describedby="r-date-error">
+              <p class="error" id="r-date-error" hidden></p>
+            </div>
+
+            <div class="field">
+              <label for="r-time">Time</label>
+              <select id="r-time" name="time" required aria-describedby="r-time-error">
+                <option value="">Choose a time</option>
+                <option>5:00 PM</option>
+                <option>5:30 PM</option>
+                <option>6:00 PM</option>
+                <option>6:30 PM</option>
+                <option>7:00 PM</option>
+                <option>7:30 PM</option>
+                <option>8:00 PM</option>
+                <option>8:30 PM</option>
+                <option>9:00 PM</option>
+              </select>
+              <p class="error" id="r-time-error" hidden></p>
+            </div>
+
+            <fieldset class="field full">
+              <legend class="legend">Seating preference <span class="optional">(optional)</span></legend>
+              <div class="radio-row">
+                <label><input type="radio" name="seating" value="Dining room" checked> Dining room</label>
+                <label><input type="radio" name="seating" value="Water terrace"> Water terrace</label>
+                <label><input type="radio" name="seating" value="Raw bar"> Raw bar</label>
+              </div>
+            </fieldset>
+
+            <div class="field full">
+              <label for="r-notes">Special requests <span class="optional">(optional)</span></label>
+              <textarea id="r-notes" name="notes" rows="4" aria-describedby="r-notes-hint"></textarea>
+              <p class="hint" id="r-notes-hint">Celebrations, mobility needs, or allergies. Please include any shellfish or fish allergy here.</p>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button class="btn btn-primary" type="submit">Request reservation</button>
+            <p class="form-status" id="form-status" role="status"></p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Visit -->
+  <section class="section" id="visit" aria-labelledby="visit-title" style="padding-top:0">
+    <div class="wrap visit-grid">
+      <div>
+        <span class="eyebrow">Visit</span>
+        <h2 class="section-title" id="visit-title">Find us on the <em>harbor</em></h2>
+        <dl class="contact-list">
+          <div>
+            <dt>Address</dt>
+            <dd>14 Harbor Lane<br>Port Alder, ME 04100</dd>
+          </div>
+          <div>
+            <dt>Telephone</dt>
+            <dd><a href="tel:+12075550142">(207) 555-0142</a></dd>
+          </div>
+          <div>
+            <dt>Email</dt>
+            <dd><a href="mailto:hello@saltandstone.example">hello@saltandstone.example</a></dd>
+          </div>
+          <div>
+            <dt>Parking</dt>
+            <dd>Free lot behind the building. Step-free entrance from the lot.</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="table-wrap">
+        <table class="hours-table">
+          <caption>Hours</caption>
+          <thead class="sr-only">
+            <tr><th scope="col">Day</th><th scope="col">Service</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Monday</th><td>Closed</td></tr>
+            <tr><th scope="row">Tuesday &ndash; Thursday</th><td>5:00 PM &ndash; 10:00 PM</td></tr>
+            <tr><th scope="row">Friday &ndash; Saturday</th><td>5:00 PM &ndash; 11:00 PM</td></tr>
+            <tr><th scope="row">Sunday</th><td>4:00 PM &ndash; 9:00 PM</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="#top">Salt <span class="amp">&amp;</span> Stone</a>
+      <p>Cold-water seafood cooked over open fire, on the harbor in Port Alder.</p>
+    </div>
+    <nav class="footer-nav" aria-label="Footer">
+      <ul>
+        <li><a href="#story">Our story</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#reserve">Reserve</a></li>
+        <li><a href="#visit">Visit</a></li>
+      </ul>
+    </nav>
+    <p class="fine">&copy; 2026 Salt &amp; Stone. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // ---- Mobile navigation ----
+  var toggle = document.getElementById('menu-toggle');
+  var nav = document.getElementById('site-nav');
+  var mq = window.matchMedia('(min-width: 900px)');
+
+  function setOpen(open) {
+    toggle.setAttribute('aria-expanded', String(open));
+    nav.hidden = !open && !mq.matches;
+  }
+
+  toggle.addEventListener('click', function () {
+    setOpen(toggle.getAttribute('aria-expanded') !== 'true');
+  });
+
+  nav.addEventListener('click', function (e) {
+    if (e.target.closest('a') && !mq.matches) setOpen(false);
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true' && !mq.matches) {
+      setOpen(false);
+      toggle.focus();
+    }
+  });
+
+  function syncNav() {
+    if (mq.matches) {
+      nav.hidden = false;
+      toggle.setAttribute('aria-expanded', 'false');
+    } else {
+      nav.hidden = toggle.getAttribute('aria-expanded') !== 'true';
+    }
+  }
+  mq.addEventListener ? mq.addEventListener('change', syncNav) : mq.addListener(syncNav);
+  syncNav();
+
+  // ---- Reservation form ----
+  var form = document.getElementById('reserve-form');
+  var status = document.getElementById('form-status');
+  var dateInput = document.getElementById('r-date');
+
+  // Earliest bookable date is today (local time).
+  var now = new Date();
+  var pad = function (n) { return String(n).padStart(2, '0'); };
+  dateInput.min = now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-' + pad(now.getDate());
+
+  function setError(input, message) {
+    var err = document.getElementById(input.id + '-error');
+    if (message) {
+      err.textContent = message;
+      err.hidden = false;
+      input.setAttribute('aria-invalid', 'true');
+      return false;
+    }
+    err.textContent = '';
+    err.hidden = true;
+    input.removeAttribute('aria-invalid');
+    return true;
+  }
+
+  function validate() {
+    var checks = [
+      [document.getElementById('r-name'), function (v) { return v.trim() ? '' : 'Please enter your name.'; }],
+      [document.getElementById('r-email'), function (v) {
+        if (!v.trim()) return 'Please enter an email address.';
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) ? '' : 'Please enter an email address in the form name@example.com.';
+      }],
+      [document.getElementById('r-party'), function (v) { return v ? '' : 'Please choose a party size.'; }],
+      [dateInput, function (v) {
+        if (!v) return 'Please choose a date.';
+        return v >= dateInput.min ? '' : 'Please choose today or a later date.';
+      }],
+      [document.getElementById('r-time'), function (v) { return v ? '' : 'Please choose a time.'; }]
+    ];
+    var firstBad = null;
+    checks.forEach(function (c) {
+      var ok = setError(c[0], c[1](c[0].value));
+      if (!ok && !firstBad) firstBad = c[0];
+    });
+    return firstBad;
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    status.textContent = '';
+    var firstBad = validate();
+    if (firstBad) {
+      status.textContent = 'Please fix the highlighted fields.';
+      firstBad.focus();
+      return;
+    }
+    // No backend is wired up in this page. Connect the form to your booking
+    // system here before going live.
+    var name = document.getElementById('r-name').value.trim();
+    status.textContent = 'Thank you, ' + name + '. Your request has been noted. We will confirm by email.';
+    form.reset();
+    dateInput.min = now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-' + pad(now.getDate());
+  });
+
+  // Clear an error as soon as the guest fixes the field.
+  form.addEventListener('input', function (e) {
+    var t = e.target;
+    if (t.hasAttribute && t.getAttribute('aria-invalid') === 'true') setError(t, '');
+  });
+  form.addEventListener('change', function (e) {
+    var t = e.target;
+    if (t.tagName === 'SELECT' && t.getAttribute('aria-invalid') === 'true') setError(t, '');
+  });
+})();
+</script>
+</body>
+</html>

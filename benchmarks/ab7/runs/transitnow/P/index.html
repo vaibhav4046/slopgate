@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Platform Live Train Times</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Platform shows live train delays, platform changes and cancellations for commuters' usual departures on one board.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Italiana&family=Albert+Sans:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0a0805;--surface:#15120d;--ink:#f8f1e3;--muted:#c3bdb3;--heading:#f8f1e3;--link:#d0b381;--accent:#d0b381;--fill:#d0b381;--fill-hover:#e4c694;--on-fill:#161107;--accent2:#c79070;--line:#302c24;--font-display:"Italiana",Georgia,serif;--font-body:"Albert Sans",system-ui,sans-serif;--w-display:400;--step-n1:0.875rem;--step-0:clamp(1rem,0.9643rem + 0.1786vw,1.125rem);--step-1:clamp(1.05rem,0.9963rem + 0.2686vw,1.238rem);--step-2:clamp(1.05rem,0.842rem + 1.04vw,1.778rem);--step-3:clamp(1.333rem,0.9519rem + 1.9057vw,2.667rem);--step-4:clamp(2rem,1.4286rem + 2.8571vw,4rem);--step-5:clamp(3rem,2.1429rem + 4.2857vw,6rem);--lh-display:1.05;--track-display:-0.01em;--lh-body:1.6;--s-2:0.5rem;--s-3:0.75rem;--s-4:1rem;--s-5:1.5rem;--s-6:2rem;--s-7:3rem;--s-8:4rem;--section-pad:clamp(4rem,3rem + 5vw,8rem);--hero-min:100svh;--measure:58ch;--gap:var(--s-8);--r-card:0;--shadow:none;--d-fast:200ms;--d-base:300ms;--d-slow:600ms;--e-out:cubic-bezier(.25,1,.5,1);--e-inout:cubic-bezier(.45,0,.55,1)}
+*{box-sizing:border-box}
+body{margin:0;background-color:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:var(--step-0);line-height:var(--lh-body);text-wrap:pretty;overflow-x:clip;padding-inline-start:max(16px,env(safe-area-inset-left,0px));padding-inline-end:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--font-display);font-weight:var(--w-display);line-height:var(--lh-display);letter-spacing:var(--track-display);color:var(--heading);margin:0 0 var(--s-5);text-wrap:balance}
+h1{font-size:var(--step-5)}
+h2{font-size:var(--step-3)}
+h3{font-size:var(--step-1)}
+section{padding-block:var(--section-pad)}
+.hero{min-block-size:var(--hero-min);padding-block:clamp(2rem,4vw,4rem) clamp(3rem,5vw,5rem)}
+.hero h1{font-size:clamp(2rem,1.4rem + 2vw,3rem)}
+p,li{max-width:58ch}
+nav a{display:inline-flex;align-items:center;min-height:44px;padding-inline:.5rem}
+.g>*{min-inline-size:0}
+small,figcaption{font-size:var(--step-n1);color:var(--muted)}
+a{color:var(--link);text-underline-offset:.2em}
+a:hover{color:var(--ink)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:.75em 1.4em;border:2px solid var(--ink);background:var(--fill);color:var(--on-fill);font:600 var(--step-0)/1 var(--font-body);text-decoration:none;cursor:pointer;border-radius:0;transition:transform var(--d-fast) var(--e-out),background-color var(--d-fast)}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn:active{transform:translate3d(0,1px,0)}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;max-inline-size:100%}
+.site{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--s-3);padding-block:var(--s-3)}
+.site nav{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-3)}
+.brand{font-family:var(--font-display);font-size:var(--step-2);color:var(--heading);text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.skip{position:absolute;left:-999px;top:auto}
+.skip:focus{left:1rem;top:1rem;z-index:5;min-height:44px;padding:.75rem 1rem;background:var(--fill);color:var(--on-fill)}
+img,svg{display:block;max-inline-size:100%;block-size:auto}
+/* Bento grid */
+.g{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--s-4)}
+.g>:first-child{grid-column:span 4;grid-row:span 2}
+.g>:nth-child(2){grid-column:span 2}
+.g>:nth-child(3){grid-column:span 2}
+.g>:nth-child(n+4){grid-column:span 3}
+.tile{background:var(--surface);border:1px solid var(--line);padding:var(--s-5);display:flex;flex-direction:column;gap:var(--s-4);min-width:0}
+.tile h2{font-size:var(--step-1);margin:0}
+.tile p{margin:0}
+.lead{justify-content:space-between}
+.lead .art{margin-top:auto;width:100%;height:auto}
+/* Sample board */
+.tablewrap{overflow-x:auto;min-width:0}
+table{width:100%;border-collapse:collapse;font-size:var(--step-n1);font-variant-numeric:tabular-nums}
+caption{text-align:start;color:var(--muted);padding-bottom:var(--s-3)}
+th,td{text-align:start;padding:var(--s-3) var(--s-2);border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--heading);font-weight:600}
+figure{margin:0;min-width:0}
+/* Sections */
+.plain{list-style:none;padding:0;margin:0}
+.plain li{padding-block:var(--s-4);border-top:1px solid var(--line)}
+.steps{display:grid;gap:var(--gap)}
+.steps article{max-width:52ch}
+.steps article:nth-child(2){margin-inline-start:auto}
+.steps article:nth-child(3){margin-inline-start:clamp(0rem,6vw,5rem)}
+.steps h3{margin-bottom:var(--s-3)}
+.station{display:grid;gap:var(--s-3);max-width:32rem}
+.station label{font-weight:600;color:var(--heading)}
+.station input{min-height:44px;padding:.6em .8em;background:var(--bg);color:var(--ink);border:2px solid var(--ink);font:inherit;border-radius:0;width:100%}
+.station .btn{justify-self:start}
+#form-status{color:var(--muted);min-height:1.6em;margin:0}
+footer{border-top:1px solid var(--line);padding-block:var(--s-6)}
+footer p{margin:0}
+@media (max-width:48rem){
+  .g{grid-template-columns:minmax(0,1fr)}
+  .g>*{grid-column:1/-1;grid-row:auto}
+  .steps article:nth-child(n){margin-inline-start:0}
+}
+/* Motion: reduced-motion safe */
+@media (prefers-reduced-motion:no-preference){
+  .rv{animation:fade var(--d-slow) var(--e-out) both;animation-delay:calc(var(--i,0)*90ms)}
+  @keyframes fade{from{opacity:0}}
+  @supports (animation-timeline: view()) {
+    main section>*{animation:reveal linear forwards;animation-timeline:view();animation-range:entry 0% entry 40%}
+    @keyframes reveal{from{opacity:0;transform:translate3d(0,1.5rem,0)}}
+  }
+}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}}
+@media (prefers-contrast:more){:root{--muted:var(--ink);--line:currentColor}}
+@media (forced-colors:active){.btn{border:1px solid}}
+a.btn,nav a{display:inline-flex;align-items:center}a.btn,button,nav a,[class*=btn]{min-height:44px}
+body,p,li{line-height:1.6}h1,h2,h3{line-height:1.05}
+body{font-family:"Albert Sans",sans-serif}h1,h2,h3{font-family:"Italiana",Georgia,serif}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site">
+  <a class="brand" href="#top">Platform</a>
+  <nav aria-label="Primary">
+    <a href="#board">Board</a>
+    <a href="#details">How it works</a>
+    <a href="#specifics">Details</a>
+    <a href="#close">Add a station</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="g">
+      <div class="tile lead rv" style="--i:0">
+        <div>
+          <h1 id="hero-title">Know if your train is late before you leave.</h1>
+          <p>Platform puts live delays, platform changes and cancellations for your usual departures on one calm board.</p>
+        </div>
+        <p><a class="btn" href="#close">Start tracking my trains</a></p>
+        <svg class="art" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect width="1200" height="640" fill="#0a0805"/><g fill="none" stroke="#d0b381" stroke-width="1.2"><path d="M624 650L246 650" pathLength="1" style="--k:0"/><path d="M624 641L91 571" pathLength="1" style="--k:1"/><path d="M626 632L261 534" pathLength="1" style="--k:2"/><path d="M629 623L132 417" pathLength="1" style="--k:3"/><path d="M633 615L306 426" pathLength="1" style="--k:4"/><path d="M638 607L211 280" pathLength="1" style="--k:5"/><path d="M644 601L377 333" pathLength="1" style="--k:6"/><path d="M651 594L324 168" pathLength="1" style="--k:7"/><path d="M659 589L470 262" pathLength="1" style="--k:8"/><path d="M667 585L461 88" pathLength="1" style="--k:9"/><path d="M676 582L578 217" pathLength="1" style="--k:10"/><path d="M684 581L614 47" pathLength="1" style="--k:11"/><path d="M694 580L694 202" pathLength="1" style="--k:12"/><path d="M703 581L773 47" pathLength="1" style="--k:13"/><path d="M712 582L810 217" pathLength="1" style="--k:14"/><path d="M720 585L926 88" pathLength="1" style="--k:15"/><path d="M729 589L918 262" pathLength="1" style="--k:16"/><path d="M736 594L1064 168" pathLength="1" style="--k:17"/><path d="M743 601L1010 333" pathLength="1" style="--k:18"/><path d="M749 607L1176 280" pathLength="1" style="--k:19"/><path d="M754 615L1082 426" pathLength="1" style="--k:20"/><path d="M758 623L1255 417" pathLength="1" style="--k:21"/><path d="M761 632L1126 534" pathLength="1" style="--k:22"/><path d="M763 641L1296 571" pathLength="1" style="--k:23"/><path d="M764 650L1142 650" pathLength="1" style="--k:24"/><path d="M514 650A179 179 0 0 1 873 650" pathLength="1" style="--k:24"/><path d="M406 650A288 288 0 0 1 982 650" pathLength="1" style="--k:25"/><path d="M297 650A397 397 0 0 1 1090 650" pathLength="1" style="--k:26"/><rect x="22" y="22" width="1156" height="596" pathLength="1" style="--k:28"/><rect x="34" y="34" width="1132" height="572" pathLength="1" style="--k:29"/></g><polygon points="494,650 494,610 554,610 554,570 624,570 624,530 764,530 764,570 834,570 834,610 894,610 894,650" fill="#15120d" stroke="#d0b381" stroke-width="1.2"/></svg>
+      </div>
+
+      <div class="tile rv" style="--i:1">
+        <h2 class="tile-title">Platform changes</h2>
+        <p>A new platform appears on the board as soon as it is announced, so you are not left reading the wrong sign.</p>
+      </div>
+
+      <div class="tile rv" style="--i:2">
+        <h2 class="tile-title">Alerts for trains you follow</h2>
+        <p>Only the departures you follow can notify you. Nothing else gets through.</p>
+      </div>
+
+      <div class="tile rv" style="--i:3" id="board">
+        <h2 class="tile-title">Your morning board</h2>
+        <figure>
+          <div class="tablewrap" tabindex="0" role="region" aria-label="Sample departures, scrollable">
+            <table>
+              <caption>Sample departures from one station. Illustrative data, not live.</caption>
+              <thead>
+                <tr><th scope="col">Time</th><th scope="col">Destination</th><th scope="col">Platform</th><th scope="col">Status</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>08:14</td><td>Central</td><td>4</td><td>Late, expected 08:26</td></tr>
+                <tr><td>08:19</td><td>Riverside</td><td>2</td><td>On time</td></tr>
+                <tr><td>08:23</td><td>Harbour Line</td><td>6, changed from 5</td><td>On time</td></tr>
+                <tr><td>08:31</td><td>Airport Express</td><td>1</td><td>Cancelled</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </figure>
+      </div>
+
+      <div class="tile rv" style="--i:4">
+        <h2 class="tile-title">Your stations, in one place</h2>
+        <p>Keep the stations you use every day at the top, and see their delays before you walk out of the door.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="proof" aria-labelledby="proof-title">
+    <h2 id="proof-title">Checked against the live feed, not the timetable.</h2>
+    <p>A timetable says when a train should leave. Platform shows when it is actually expected to leave, using live running data, and tells you when the platform has changed.</p>
+    <ul class="plain">
+      <li>Expected time shown next to the scheduled time.</li>
+      <li>Platform changes shown on the board when they are announced.</li>
+      <li>Cancellations stated in plain words.</li>
+    </ul>
+  </section>
+
+  <section id="details" aria-labelledby="details-title">
+    <h2 id="details-title">How it works</h2>
+    <div class="steps">
+      <article>
+        <h3>Pick your stations</h3>
+        <p>Search by station name and choose the lines you ride.</p>
+      </article>
+      <article>
+        <h3>Watch the board</h3>
+        <p>Each departure shows its expected time, its platform and its status.</p>
+      </article>
+      <article>
+        <h3>Get told when it matters</h3>
+        <p>Alerts arrive only for the trains you follow, and only when the time or the platform changes.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="specifics" aria-labelledby="specifics-title">
+    <h2 id="specifics-title">Details for a busy morning</h2>
+    <ul class="plain">
+      <li>Times shown in your local time zone, in a 12-hour or 24-hour clock.</li>
+      <li>Follows your system text size and reduced-motion settings.</li>
+      <li>Quiet by default: alerts only for trains you follow.</li>
+    </ul>
+  </section>
+
+  <section id="close" aria-labelledby="close-title">
+    <h2 id="close-title">Add your first station</h2>
+    <p>Enter a station to start a board. This preview does not save stations.</p>
+    <form class="station" id="station-form">
+      <label for="station">Your station</label>
+      <input id="station" name="station" type="text" autocomplete="off" aria-describedby="form-status">
+      <button class="btn" type="submit">Add station</button>
+      <p id="form-status" role="status"></p>
+    </form>
+  </section>
+</main>
+
+<footer>
+  <p>Platform: live train times for commuters. The board on this page uses sample data for illustration only. <a href="#top">Back to top</a></p>
+</footer>
+
+<script>
+(function () {
+  var form = document.getElementById('station-form');
+  var input = document.getElementById('station');
+  var status = document.getElementById('form-status');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = input.value.trim();
+    if (!name) {
+      status.textContent = 'Type a station name first.';
+      input.focus();
+      return;
+    }
+    status.textContent = 'Added ' + name + ' for this visit. This preview does not save stations.';
+    input.value = '';
+  });
+})();
+</script>
+</body>
+</html>

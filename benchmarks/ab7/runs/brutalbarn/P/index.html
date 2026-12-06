@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Barn &amp; Bolt makes solid-wood tables, chairs, benches and shelves by hand, made to order for homes and interior designers.">
+<title>Barn &amp; Bolt</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Darker+Grotesque:wght@500;800&amp;family=Archivo:wght@400;700&amp;display=swap">
+<style>
+:root{color-scheme:light;--bg:#fae174;--surface:#f1d558;--ink:#1a1606;--muted:#595546;--heading:#96036e;--link:#a60e87;--accent:#a60e87;--fill:#d346af;--fill-hover:#e153bc;--on-fill:#180e14;--accent2:#fc8cd0;--line:#c8b040;--font-display:"Darker Grotesque",sans-serif;--font-body:"Archivo",sans-serif;--w-display:800;--step-n1:0.875rem;--step-0:clamp(1rem,0.9643rem + 0.1786vw,1.125rem);--step-1:clamp(1.05rem,0.8071rem + 1.2143vw,1.9rem);--step-2:clamp(1.267rem,0.9053rem + 1.8086vw,2.533rem);--step-3:clamp(1.688rem,1.2054rem + 2.4129vw,3.377rem);--step-4:clamp(2.251rem,1.6081rem + 3.2143vw,4.501rem);--step-5:clamp(3rem,2.1429rem + 4.2857vw,6rem);--lh-display:0.95;--track-display:-0.025em;--lh-body:1.5;--s-2:0.5rem;--s-3:0.75rem;--s-4:1rem;--s-5:1.5rem;--s-6:2rem;--s-7:3rem;--s-8:4rem;--section-pad:clamp(3rem,2rem + 3vw,6rem);--shadow:6px 6px 0 var(--ink);--d-fast:150ms;--d-base:200ms;--d-slow:360ms;--e-out:steps(4,end);--e-inout:steps(6,end)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:light}}
+*{box-sizing:border-box}
+body{margin:0;background-color:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:var(--step-0);line-height:var(--lh-body);text-wrap:pretty;overflow-x:clip}
+h1,h2,h3{font-family:var(--font-display);font-weight:var(--w-display);line-height:var(--lh-display);letter-spacing:var(--track-display);color:var(--heading);margin:0 0 var(--s-5);text-wrap:balance}
+h1{font-size:clamp(1.25rem,1rem + .8vw,1.75rem);margin:0}
+h2{font-size:var(--step-3)}
+h3{font-size:var(--step-1);margin:0}
+section{padding-block:var(--section-pad)}
+.wrap{padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
+p,li{max-width:60ch}
+small,figcaption{font-size:var(--step-n1);color:var(--muted)}
+figcaption a{color:var(--link)}
+a{color:var(--link);text-underline-offset:.2em}
+a:hover{color:var(--ink)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:0;background:var(--surface);color:var(--ink);padding:.5rem 1rem;border:3px solid var(--ink);font-weight:700;z-index:5}
+.skip:focus{left:1rem;top:1rem}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+img,svg{display:block;max-inline-size:100%;block-size:auto}
+.g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s-5);border-block:3px double var(--ink);padding-block:var(--s-5)}
+.g>*{min-inline-size:0}
+.g>:first-child{grid-column:span 3;column-count:2;column-gap:var(--s-5)}
+@media (max-width:48rem){.g{grid-template-columns:minmax(0,1fr)}.g>*{grid-column:1/-1}.g>:first-child{column-count:1}}
+
+/* header and nav */
+.site-header{border-block-end:3px solid var(--ink);background:var(--bg)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s-3);padding-block:var(--s-3)}
+header nav ul{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-3);list-style:none;margin:0;padding:0}
+nav a{display:inline-flex;align-items:center;min-height:44px;padding-inline:.5rem;color:var(--ink);font-weight:700;text-decoration:none;background:linear-gradient(currentColor,currentColor) no-repeat 0 100%/0% 4px;transition:background-size var(--d-base) var(--e-out)}
+nav a:hover,nav a:focus-visible{background-size:100% 4px;color:var(--ink)}
+.cart-btn{font-variant-numeric:tabular-nums}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:.75em 1.4em;border:3px solid var(--ink);border-radius:0;background:var(--fill);color:var(--on-fill);box-shadow:5px 5px 0 var(--ink);font:700 var(--step-0)/1 var(--font-body);text-decoration:none;cursor:pointer;transition:transform var(--d-fast) var(--e-out),box-shadow var(--d-fast) var(--e-out),background-color var(--d-fast)}
+.btn:hover{background:var(--fill-hover);color:var(--on-fill);transform:translate3d(-2px,-2px,0);box-shadow:7px 7px 0 var(--ink)}
+.btn:active{transform:translate3d(5px,5px,0);box-shadow:0 0 0 var(--ink)}
+.btn:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+
+/* hero and catalogue */
+.hero{padding-block:var(--s-4) var(--s-7)}
+.hero-lede{font-size:var(--step-1);font-family:var(--font-display);font-weight:500;color:var(--ink);margin:var(--s-4) 0 var(--s-5)}
+.search{display:flex;flex-wrap:wrap;gap:var(--s-3);align-items:flex-end;margin-block-end:var(--s-6)}
+.search label{display:block;font-weight:700;margin-block-end:var(--s-2)}
+.search input{min-height:44px;min-width:0;width:min(100%,24rem);padding:.5em .75em;border:3px solid var(--ink);background:var(--surface);color:var(--ink);font:inherit}
+.search input:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(14rem,1fr));gap:var(--s-5)}
+.card{display:flex;flex-direction:column;min-width:0;background:var(--surface);border:3px solid var(--ink);box-shadow:var(--shadow)}
+.card-img{width:100%;height:12rem;object-fit:cover;border-block-end:3px solid var(--ink)}
+.card-body{display:flex;flex-direction:column;gap:var(--s-3);padding:var(--s-4);flex:1}
+.card-body p{margin:0}
+.price{font-variant-numeric:tabular-nums;font-weight:700;font-size:var(--step-1);font-family:var(--font-display)}
+.card .btn{margin-block-start:auto;align-self:flex-start}
+.card figcaption{font-size:.75rem}
+.status{min-height:1.5em;font-weight:700;margin-block-start:var(--s-5)}
+
+/* feature blocks */
+.plate{margin:0;border:3px solid var(--ink);background:var(--surface);box-shadow:var(--shadow);padding:var(--s-3)}
+.plate img{width:100%;height:auto;border:3px solid var(--ink)}
+.plate figcaption{padding-block-start:var(--s-3)}
+.block p+p{margin-block-start:var(--s-4)}
+.policy{display:grid;gap:var(--s-5);grid-template-columns:repeat(2,minmax(0,1fr));margin:0;padding:0}
+.policy>div{min-width:0;border:3px solid var(--ink);padding:var(--s-5);background:var(--surface)}
+.policy dt{font-family:var(--font-display);font-weight:var(--w-display);font-size:var(--step-2);color:var(--heading);line-height:1;margin-block-end:var(--s-3)}
+.policy dd{margin:0}
+@media (max-width:48rem){.policy{grid-template-columns:minmax(0,1fr)}}
+.table-wrap{overflow-x:auto}
+footer{border-block-start:3px solid var(--ink);padding-block:var(--s-6)}
+footer ul{display:flex;flex-wrap:wrap;gap:var(--s-3);list-style:none;padding:0;margin:var(--s-4) 0 0}
+footer a{display:inline-flex;align-items:center;min-height:44px}
+
+@media (prefers-reduced-motion:no-preference){
+  .rv{animation:pop var(--d-base) steps(3,end) both;animation-delay:calc(var(--i,0)*90ms)}
+  @keyframes pop{from{opacity:0;transform:translate3d(0,8px,0)}}
+  @supports (animation-timeline:view()){
+    main section>*{animation:reveal linear forwards;animation-timeline:view();animation-range:entry 0% entry 40%}
+    @keyframes reveal{from{opacity:0;transform:translate3d(0,1.5rem,0)}}
+  }
+  .btn,nav a{transition:none}
+  .btn:hover,nav a{transition:none}
+}
+@media (prefers-contrast:more){:root{--muted:var(--ink);--line:currentColor}}
+@media (forced-colors:active){.btn{border:1px solid}}
+h1{font-size:clamp(2.75rem,1rem + 6vw,6rem);line-height:1.05;}
+body{font-size:1rem;}
+section{padding-block:clamp(4rem,7vw,8rem)}
+.g>*{gap:1.5rem}
+a.btn,nav a{display:inline-flex;align-items:center}
+a.btn,button,nav a,[class*=btn]{min-height:44px}
+header.site-header{padding-block:clamp(3rem,6vw,6rem) clamp(4rem,7vw,8rem)}
+.skip{min-height:44px;display:inline-flex;align-items:center}
+@media (prefers-reduced-motion:no-preference){.rv{animation:rise 600ms cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--i,0)*70ms)}@keyframes rise{from{opacity:0;transform:translate3d(0,1rem,0)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap bar">
+    <h1 class="rv" style="--i:0">Barn &amp; Bolt</h1>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#collection">Collection</a></li>
+        <li><a href="#makers">Makers</a></li>
+        <li><a href="#commission">Commission</a></li>
+        <li><a href="#policies">Policies</a></li>
+      </ul>
+    </nav>
+    <button class="btn cart-btn" type="button" id="cart-button" aria-live="off">Cart <span id="cart-count">0</span><span class="sr"> items</span></button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="collection" aria-labelledby="collection-title">
+    <div class="wrap">
+      <p class="hero-lede rv" style="--i:1">Solid-wood tables, chairs and shelving, handbuilt in our workshop and made to order.</p>
+      <h2 id="collection-title" class="rv" style="--i:2">Collection</h2>
+      <form class="search rv" style="--i:3" role="search" id="search-form">
+        <div>
+          <label for="search">Search the collection</label>
+          <input id="search" name="search" type="search" autocomplete="off">
+        </div>
+      </form>
+
+      <ul class="cards rv" style="--i:4" aria-label="Products">
+        <li class="card">
+          <img class="card-img" src="https://cdn.stocksnap.io/img-thumbs/960w/NABSTMJFQH.jpg" width="960" height="640" alt="Wooden table photographed in natural light" loading="eager" fetchpriority="high">
+          <div class="card-body">
+            <h3>Oak dining table</h3>
+            <p class="price">$2,400</p>
+            <p>Solid oak, joined with pegs and bolts.</p>
+            <button class="btn add-btn" type="button">Add to cart<span class="sr"> Oak dining table</span></button>
+          </div>
+        </li>
+        <li class="card">
+          <img class="card-img" src="https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9zdGF0aWMvaW1hZ2Uvd2Vic2l0ZS8yMDIyLTA0L2xyL2ZydGFibGVfY2hhaXJzX2NvbG91cl9tb2Rlcm4taW1hZ2Uta3liY2tlZ2wuanBn.jpg" width="640" height="450" alt="Close-up of a wooden chair" loading="lazy">
+          <div class="card-body">
+            <h3>Ash stool</h3>
+            <p class="price">$380</p>
+            <p>Steam-bent ash seat on three legs.</p>
+            <button class="btn add-btn" type="button">Add to cart<span class="sr"> Ash stool</span></button>
+          </div>
+        </li>
+        <li class="card">
+          <img class="card-img" src="https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvYnMxMTQzLWltYWdlLWt3dng1bGlzLmpwZw.jpg" width="640" height="427" alt="Close view of wood grain texture" loading="lazy">
+          <div class="card-body">
+            <h3>Walnut shelf</h3>
+            <p class="price">$560</p>
+            <p>Walnut board on hidden steel brackets.</p>
+            <button class="btn add-btn" type="button">Add to cart<span class="sr"> Walnut shelf</span></button>
+          </div>
+        </li>
+        <li class="card">
+          <img class="card-img" src="https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9zdGF0aWMvaW1hZ2Uvd2Vic2l0ZS8yMDIyLTA0L2xyL3B4MTM3MzU5MS1pbWFnZS1rd3Z2ejlyZy5qcGc.jpg" width="640" height="427" alt="Wooden chairs and table in a room" loading="lazy">
+          <div class="card-body">
+            <h3>Pine bench</h3>
+            <p class="price">$890</p>
+            <p>Pine top, through-tenoned legs, bolted stretchers.</p>
+            <button class="btn add-btn" type="button">Add to cart<span class="sr"> Pine bench</span></button>
+          </div>
+        </li>
+      </ul>
+      <p class="status" id="cart-status" role="status"></p>
+    </div>
+  </section>
+
+  <section id="makers" aria-labelledby="makers-title">
+    <div class="wrap">
+      <div class="g">
+        <div class="block">
+          <h2 id="makers-title">Makers</h2>
+          <p>Barn &amp; Bolt builds furniture by hand from solid timber. Each table, chair, bench and shelf is cut, joined and finished in one workshop, so the maker who starts a piece is the one who finishes it.</p>
+          <p>We use joints that can be taken apart and repaired, not glue alone, so a piece can outlast the house it was bought for.</p>
+        </div>
+        <figure class="plate">
+          <img src="https://cdn.stocksnap.io/img-thumbs/960w/6CA109EECC.jpg" width="960" height="636" alt="Outdoor furniture photographed from the front" loading="lazy">
+          <figcaption>Photo: <a href="https://stocksnap.io/photo/patio-furniture-6CA109EECC" rel="noopener">Jay Mantri</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license noopener">CC0</a>, via Openverse</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="commission" aria-labelledby="commission-title">
+    <div class="wrap">
+      <div class="g">
+        <div class="block">
+          <h2 id="commission-title">Commissioning a piece</h2>
+          <p>Tell us the size, the wood you want and where the piece will live. We reply with a quote and an estimated lead time before any work starts.</p>
+          <p>Ready-made pieces are listed in the collection above. Commissioned pieces follow the same joinery, cut to your dimensions.</p>
+        </div>
+        <figure class="plate">
+          <img src="https://cdn.stocksnap.io/img-thumbs/960w/D7CB4MUN1O.jpg" width="960" height="640" alt="Furniture table photographed from the front" loading="lazy">
+          <figcaption>Photo: <a href="https://stocksnap.io/photo/furniture-table-D7CB4MUN1O" rel="noopener">donterase</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license noopener">CC0</a>, via Openverse</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="policies" aria-labelledby="policies-title">
+    <div class="wrap">
+      <h2 id="policies-title">Policies</h2>
+      <dl class="policy">
+        <div>
+          <dt>Shipping</dt>
+          <dd>Pieces are wrapped and crated before they leave the workshop. We confirm delivery arrangements on your order.</dd>
+        </div>
+        <div>
+          <dt>Returns</dt>
+          <dd>If a piece arrives damaged, tell us in the period stated on your order confirmation. We repair or replace it.</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Barn &amp; Bolt</strong> makes solid-wood furniture by hand.</p>
+    <ul>
+      <li><a href="#collection">Collection</a></li>
+      <li><a href="#makers">Makers</a></li>
+      <li><a href="#commission">Commission</a></li>
+      <li><a href="#policies">Policies</a></li>
+    </ul>
+    <p><small>&copy; Barn &amp; Bolt</small></p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var count = 0;
+  var countEl = document.getElementById('cart-count');
+  var status = document.getElementById('cart-status');
+  document.querySelectorAll('.add-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      count++;
+      countEl.textContent = String(count);
+      var name = btn.querySelector('.sr').textContent.trim();
+      status.textContent = name + ' added. Cart has ' + count + (count === 1 ? ' item.' : ' items.');
+    });
+  });
+  document.getElementById('search-form').addEventListener('submit', function(e){ e.preventDefault(); });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Quiet Circle</title>
+<meta name="description" content="Quiet Circle is a meditation app for short, gentle daily practice, made for people who are new to sitting still.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;600&family=Karla:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#fafafa;--surface:#eeeeee;--ink:#171611;--muted:#575550;--heading:#833e2d;--link:#236f75;--accent:#236f75;--fill:#236f75;--fill-hover:#065e64;--on-fill:#ffffff;--accent2:#e6a595;--line:#ccc9be;--font-display:"Jost",system-ui,sans-serif;--font-body:"Karla",system-ui,sans-serif;--w-display:600;--step-n1:0.875rem;--step-0:clamp(1rem,0.9823rem + 0.0886vw,1.062rem);--step-1:clamp(1.229rem,0.8779rem + 1.7557vw,2.458rem);--step-2:clamp(1.536rem,1.0971rem + 2.1943vw,3.072rem);--step-3:clamp(1.92rem,1.3714rem + 2.7429vw,3.84rem);--step-5:clamp(3rem,2.1429rem + 4.2857vw,6rem);--lh-display:1.15;--lh-body:1.7;--s-2:0.5rem;--s-3:0.75rem;--s-4:1rem;--s-5:1.5rem;--s-6:2rem;--s-7:3rem;--s-8:4rem;--section-pad:clamp(4rem,3rem + 4vw,7rem);--hero-min:70svh;--measure:66ch;--d-fast:200ms;--d-slow:600ms;--e-out:cubic-bezier(.25,1,.5,1)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#fafafa;--surface:#eeeeee;--ink:#171611;--muted:#575550;--heading:#833e2d;--link:#236f75;--accent:#236f75;--fill:#236f75;--fill-hover:#065e64;--on-fill:#ffffff;--accent2:#e6a595;--line:#ccc9be}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#fafafa;--surface:#eeeeee;--ink:#171611;--muted:#575550;--heading:#833e2d;--link:#236f75;--accent:#236f75;--fill:#236f75;--fill-hover:#065e64;--on-fill:#ffffff;--accent2:#e6a595;--line:#ccc9be}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background-color:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:var(--step-0);line-height:var(--lh-body);text-wrap:pretty;overflow-x:clip;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--font-display);font-weight:var(--w-display);line-height:var(--lh-display);color:var(--heading);margin:0 0 var(--s-5);text-wrap:balance}
+h1{font-size:var(--step-5)}
+h2{font-size:var(--step-3)}
+h3{font-size:var(--step-1)}
+p,li,dd{max-width:var(--measure)}
+p{margin:0 0 var(--s-4)}
+section{padding-block:var(--section-pad)}
+a{color:var(--link);text-underline-offset:.2em}
+a:hover{color:var(--ink)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.skip{position:absolute;inset-inline-start:-999px;top:auto;background:var(--bg);color:var(--ink);padding:var(--s-3) var(--s-4);z-index:10}
+.skip:focus{inset-inline-start:1rem;top:1rem}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s-3) var(--s-5);padding-block:var(--s-4);border-block-end:1px solid var(--line)}
+.wordmark{font-family:var(--font-display);font-weight:var(--w-display);font-size:var(--step-1);color:var(--heading);text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.wordmark:hover{color:var(--heading)}
+header nav{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-3)}
+header nav a{display:inline-flex;align-items:center;min-height:44px;padding-inline:.5rem;color:var(--ink);text-decoration:none}
+header nav a:hover{text-decoration:underline}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.75em 1.4em;border:2px solid var(--ink);border-radius:0;background:var(--fill);color:var(--on-fill);font:600 var(--step-0)/1 var(--font-body);text-decoration:none;cursor:pointer;transition:transform var(--d-fast) var(--e-out),background-color var(--d-fast)}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn:active{transform:translate3d(0,1px,0)}
+.btn:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--s-5);row-gap:var(--s-6)}
+.g>*{min-inline-size:0}
+.hero{min-block-size:var(--hero-min);padding-block:clamp(3rem,6vw,6rem) clamp(4rem,7vw,8rem)}
+.hero .g>:first-child{grid-column:1/span 9}
+.hero .g>:nth-child(2){grid-column:4/-1}
+.hero .lead{font-size:var(--step-1);line-height:1.5;color:var(--ink);max-width:40ch}
+.art{margin:0}
+.art svg{display:block;width:100%;height:auto;max-inline-size:100%}
+figcaption,small{font-size:var(--step-n1);color:var(--muted)}
+.cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-4) var(--s-5);margin-block-start:var(--s-6)}
+.cta-row .note{color:var(--muted);margin:0}
+.proof{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--s-5);row-gap:var(--s-6);align-items:start}
+.proof>div:first-child{grid-column:1/span 5}
+.proof>figure{grid-column:7/-1;margin:0}
+.alt{background-color:var(--surface)}
+.rules{list-style:none;padding:0;margin:0;max-width:none}
+.rules li{border-block-start:1px solid var(--line);padding-block:var(--s-5);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--s-5);row-gap:var(--s-3)}
+.rules li:last-child{border-block-end:1px solid var(--line)}
+.rules h3{grid-column:1/span 5;margin:0}
+.rules p{grid-column:6/-1;margin:0}
+.lift:hover,.lift:focus-within{transform:translate3d(0,-4px,0);outline:1px solid var(--line);outline-offset:var(--s-3)}
+dl.facts{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--s-5);row-gap:var(--s-5);margin:0}
+dl.facts>div{grid-column:span 4;border-block-start:2px solid var(--ink);padding-block-start:var(--s-4)}
+dl.facts dt{font-family:var(--font-display);font-weight:var(--w-display);font-size:var(--step-1);color:var(--heading);margin:0 0 var(--s-2)}
+dl.facts dd{margin:0}
+.close{padding-block:var(--section-pad)}
+.close .inner{margin-inline-start:auto;max-width:44rem;padding-inline-start:clamp(0rem,8vw,8rem)}
+.close p{font-size:var(--step-1);line-height:1.4;max-width:none}
+footer{border-block-start:1px solid var(--line);padding-block:var(--s-7);font-size:var(--step-n1);color:var(--muted)}
+footer ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:var(--s-3) var(--s-5)}
+footer a{display:inline-flex;align-items:center;min-height:44px;color:var(--link)}
+footer p{font-size:var(--step-n1);margin:0 0 var(--s-3)}
+@media (max-width:48rem){
+  .hero .g>:first-child,.hero .g>:nth-child(2){grid-column:1/-1}
+  .proof>div:first-child,.proof>figure{grid-column:1/-1}
+  .rules h3,.rules p{grid-column:1/-1}
+  dl.facts>div{grid-column:1/-1}
+  .close .inner{padding-inline-start:0}
+}
+@media (prefers-reduced-motion:no-preference){
+  .rv{animation:fade var(--d-slow) var(--e-out) both;animation-delay:calc(var(--i,0)*90ms)}
+  @keyframes fade{from{opacity:0}}
+  .lift{transition:transform var(--d-fast) var(--e-out),outline-color var(--d-fast)}
+}
+@media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){main section>*{animation:reveal linear forwards;animation-timeline:view();animation-range:entry 0% entry 40%}@keyframes reveal{from{opacity:0;transform:translate3d(0,1.5rem,0)}}}}
+@media (prefers-contrast:more){:root{--muted:var(--ink);--line:currentColor}}
+@media (forced-colors:active){.btn{border:1px solid}}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+
+<header>
+  <a class="wordmark" href="#top">Quiet Circle</a>
+  <nav aria-label="Main">
+    <a href="#practice">The practice</a>
+    <a href="#details">Details</a>
+    <a href="#facts">Specifics</a>
+    <a class="btn" href="#start">Start practising</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="g">
+      <div>
+        <h1 id="hero-title" class="rv" style="--i:0">A quieter day, one circle at a time.</h1>
+        <p class="lead rv" style="--i:1">Quiet Circle is a meditation app for short, gentle daily sessions, made for people who are new to sitting still.</p>
+        <div class="cta-row rv" style="--i:2">
+          <a class="btn" href="#start">Begin your first session</a>
+          <p class="note">Start with a single sitting. There is nothing to master.</p>
+        </div>
+      </div>
+      <figure class="art rv" style="--i:3">
+        <svg viewBox="0 0 600 600" aria-hidden="true" focusable="false">
+          <rect width="600" height="600" fill="#eeeeee"/>
+          <circle cx="300" cy="300" r="250" fill="none" stroke="#ccc9be" stroke-width="1"/>
+          <circle cx="300" cy="300" r="190" fill="none" stroke="#ccc9be" stroke-width="1"/>
+          <circle cx="300" cy="300" r="130" fill="none" stroke="#236f75" stroke-width="2"/>
+          <circle cx="300" cy="300" r="70" fill="#e6a595" opacity=".55"/>
+          <path d="M300 50 A250 250 0 0 1 550 300" fill="none" stroke="#236f75" stroke-width="3" stroke-linecap="butt"/>
+        </svg>
+      </figure>
+    </div>
+  </section>
+
+  <section id="practice" class="alt" aria-labelledby="practice-title">
+    <div class="proof">
+      <div>
+        <h2 id="practice-title">What the practice looks like</h2>
+        <p>Each session is one sitting, with one thing to notice: the breath, a sound, or the feeling of the chair. When your attention wanders, you come back. That return is the practice.</p>
+      </div>
+      <figure>
+        <svg viewBox="0 0 600 360" role="img" aria-label="Sketch of a session screen: a large ring timer in the centre, with a play control below it.">
+          <rect width="600" height="360" fill="#eeeeee"/>
+          <rect x="16" y="16" width="568" height="328" fill="#fafafa" stroke="#ccc9be" stroke-width="1"/>
+          <circle cx="300" cy="170" r="110" fill="none" stroke="#ccc9be" stroke-width="2"/>
+          <path d="M300 60 A110 110 0 0 1 395 115" fill="none" stroke="#236f75" stroke-width="6"/>
+          <circle cx="300" cy="170" r="60" fill="#e6a595" opacity=".5"/>
+          <path d="M292 300 L292 336 L322 318 Z" fill="#236f75"/>
+          <rect x="50" y="52" width="200" height="8" fill="#ccc9be"/>
+          <rect x="50" y="68" width="120" height="8" fill="#ccc9be"/>
+        </svg>
+        <figcaption>Illustrative sketch, not a screenshot: a session screen with one ring for the sitting.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="details" aria-labelledby="details-title">
+    <h2 id="details-title">Built for a first sitting and every one after</h2>
+    <ul class="rules">
+      <li class="lift">
+        <h3>Short sessions to begin</h3>
+        <p>Sessions are kept brief, so starting feels easy on a busy day and a full hour is never required.</p>
+      </li>
+      <li class="lift">
+        <h3>Guided or silent</h3>
+        <p>Follow a spoken guide when you want company, or sit in silence with only a soft chime to mark the start and end.</p>
+      </li>
+      <li class="lift">
+        <h3>Reminders you choose</h3>
+        <p>Set a gentle daily reminder at a time that suits you. The app does not send anything you did not ask for.</p>
+      </li>
+    </ul>
+  </section>
+
+  <section id="facts" class="alt" aria-labelledby="facts-title">
+    <h2 id="facts-title">The essentials</h2>
+    <dl class="facts">
+      <div>
+        <dt>Sessions</dt>
+        <dd>Guided or silent, in lengths you pick.</dd>
+      </div>
+      <div>
+        <dt>Reminders</dt>
+        <dd>Set by you, at the times you choose.</dd>
+      </div>
+      <div>
+        <dt>Pace</dt>
+        <dd>One sitting a day is enough to begin.</dd>
+      </div>
+    </dl>
+  </section>
+
+  <section id="start" class="close" aria-labelledby="close-title">
+    <div class="inner">
+      <h2 id="close-title">Sit with it for one minute today.</h2>
+      <p>Nothing else is needed to begin.</p>
+      <a class="btn" href="#top">Begin your first session</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Quiet Circle</p>
+  <ul>
+    <li><a href="#practice">The practice</a></li>
+    <li><a href="#details">Details</a></li>
+    <li><a href="#facts">Specifics</a></li>
+    <li><a href="#top">Back to top</a></li>
+  </ul>
+</footer>
+</body>
+</html>

@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Handmade stoneware from Kiln Works, fired once in small batches.">
+<title>Kiln Works — Shop</title>
+<style>
+:root{
+  --bg:#F6F1E9; --surface:#FFFDF9; --ink:#1F1A17; --muted:#5E534A; --clay:#7A3F25;
+  --line:#D9CDBD; --field:#8C7F74; --dark:#1E1915; --dark-ink:#F3ECE2; --dark-muted:#B9AC9C;
+  --dark-accent:#E0A07A; --focus:#7A3F25; --soldout-bg:#E6DCCD;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  --sans:"Avenir Next","Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--sans);overflow-x:hidden}
+img,svg{max-width:100%}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.1;margin:0}
+p{margin:0}
+ul,ol{margin:0;padding:0;list-style:none}
+a{color:inherit}
+.wrap{max-width:1200px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.dark :focus-visible{outline-color:var(--dark-accent)}
+
+.skip{position:absolute;left:16px;top:-100px;z-index:100;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;text-decoration:none;font-weight:600}
+.skip:focus{top:12px}
+
+.eyebrow{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--clay);font-weight:700}
+
+/* Header */
+.site{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.site .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding-block:14px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--serif);font-size:1.5rem;letter-spacing:.01em}
+.brand .mark{width:26px;height:26px;color:var(--ink)}
+.primary-nav ul{display:flex;flex-wrap:wrap;gap:4px 22px}
+.primary-nav a{text-decoration:none;font-size:.95rem;padding:8px 0;display:inline-block;min-height:40px;border-bottom:1px solid transparent}
+.primary-nav a:hover{border-bottom-color:var(--ink)}
+.cart-btn{min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--ink);background:transparent;color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
+.cart-btn:hover{background:var(--ink);color:var(--bg)}
+
+/* Buttons */
+.btn{min-height:44px;padding:10px 20px;border-radius:999px;border:1px solid var(--ink);background:transparent;color:var(--ink);font:inherit;font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn.solid{background:var(--ink);color:var(--bg)}
+.btn.solid:hover{background:var(--clay);border-color:var(--clay)}
+.btn.wide{width:100%}
+
+/* Hero */
+.hero{padding-block:clamp(48px,8vw,112px)}
+.hero .wrap{display:grid;gap:40px;align-items:center}
+@media (min-width:880px){.hero .wrap{grid-template-columns:1.1fr .9fr;gap:64px}}
+.hero h1{font-size:clamp(2.6rem,6.4vw,5.2rem);letter-spacing:-.02em;margin-block:18px 22px}
+.hero h1 em{color:var(--clay);font-style:italic}
+.lede{font-size:1.125rem;color:var(--muted);max-width:44ch}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.hero-art{aspect-ratio:5/6;width:100%;border-radius:4px;overflow:hidden;border:1px solid var(--line)}
+.hero-art svg{display:block;width:100%;height:100%}
+
+/* Shop */
+.shop{padding-block:64px;border-top:1px solid var(--line)}
+.shop-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px;margin-bottom:28px}
+.shop-head h2{font-size:clamp(2rem,4vw,3rem);margin-top:10px}
+.toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-bottom:32px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--ink);background:transparent;color:var(--ink);font:inherit;cursor:pointer}
+.chip:hover{background:var(--line)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.sort{display:flex;align-items:center;gap:10px}
+.sort label{font-size:.9rem;color:var(--muted)}
+.select{min-height:44px;padding:8px 12px;border-radius:4px;border:1px solid var(--field);background:var(--surface);color:var(--ink);font:inherit}
+.count{font-size:.9rem;color:var(--muted);margin-bottom:20px}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:4px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.art{position:relative;aspect-ratio:1/0.9;display:flex;align-items:center;justify-content:center;background:linear-gradient(170deg,#F0E8DB,#E3D4BE);max-width:100%}
+.art svg{width:56%;height:auto;max-height:78%}
+.tag{position:absolute;top:12px;left:12px;font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:var(--surface);color:var(--ink)}
+.tag.new{background:var(--clay);color:var(--surface)}
+.body{padding:20px;display:flex;flex-direction:column;gap:8px;flex:1;min-width:0}
+.card h3{font-size:1.5rem;margin-top:4px}
+.blurb{color:var(--muted);font-size:.95rem;flex:1}
+.buy{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;flex-wrap:wrap}
+.price{font-family:var(--serif);font-size:1.4rem}
+.soldout{font-size:.9rem;font-weight:600;color:var(--muted);min-height:44px;display:flex;align-items:center}
+
+/* Process */
+.process{padding-block:72px;border-top:1px solid var(--line);background:var(--surface)}
+.process h2{font-size:clamp(2rem,4vw,3rem);margin:10px 0 36px;max-width:22ch}
+.steps{display:grid;gap:32px;grid-template-columns:1fr}
+@media (min-width:640px){.steps{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:980px){.steps{grid-template-columns:repeat(4,1fr)}}
+.steps li{border-top:1px solid var(--ink);padding-top:18px}
+.steps h3{font-size:1.4rem;margin:8px 0 10px}
+.steps p{color:var(--muted);font-size:.95rem}
+
+/* Footer */
+.dark{background:var(--dark);color:var(--dark-ink)}
+.site-foot{padding-block:64px 32px}
+.foot-grid{display:grid;gap:40px;grid-template-columns:1fr}
+@media (min-width:760px){.foot-grid{grid-template-columns:1.3fr 1fr 1fr 1.2fr}}
+.foot-brand{font-family:var(--serif);font-size:2rem}
+.dark .muted{color:var(--dark-muted)}
+.foot-links{display:grid;gap:10px;margin-top:14px}
+.foot-links a{text-decoration:none;color:var(--dark-ink);display:inline-block;min-height:32px;padding-block:4px;border-bottom:1px solid transparent}
+.foot-links a:hover{border-bottom-color:var(--dark-accent)}
+.news label{display:block;font-weight:600;margin-bottom:10px}
+.field{display:flex;flex-wrap:wrap;gap:8px}
+.field input{flex:1 1 200px;min-height:44px;padding:8px 12px;border-radius:4px;border:1px solid var(--dark-muted);background:var(--dark);color:var(--dark-ink);font:inherit;min-width:0}
+.field input::placeholder{color:var(--dark-muted)}
+.field input[aria-invalid="true"]{border-color:var(--dark-accent);border-width:2px}
+.news .btn{background:var(--dark-ink);color:var(--dark);border-color:var(--dark-ink)}
+.news .btn:hover{background:var(--dark-accent);border-color:var(--dark-accent);color:var(--dark)}
+.hint{font-size:.9rem;color:var(--dark-muted);margin-top:8px}
+.err{font-size:.9rem;color:var(--dark-accent);margin-top:8px;font-weight:600}
+.news-status{font-size:.95rem;margin-top:8px;color:var(--dark-ink)}
+.legal{margin-top:48px;padding-top:20px;border-top:1px solid #3A322C;font-size:.85rem;color:var(--dark-muted);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+
+/* Cart dialog */
+dialog{border:0;padding:0;width:min(460px,calc(100vw - 32px));max-height:calc(100vh - 32px);border-radius:4px;background:var(--surface);color:var(--ink);margin:auto;box-shadow:0 30px 80px rgba(31,26,23,.25)}
+dialog::backdrop{background:rgba(31,26,23,.5)}
+.dlg{padding:24px;display:flex;flex-direction:column;gap:16px;max-height:calc(100vh - 32px);overflow:auto}
+.dlg-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.dlg h2{font-size:1.8rem}
+.dlg h2:focus{outline:none}
+.cart-list{display:grid;gap:0;border-top:1px solid var(--line)}
+.line{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding-block:16px;border-bottom:1px solid var(--line)}
+.line-name{font-family:var(--serif);font-size:1.2rem}
+.muted{color:var(--muted);font-size:.9rem}
+.line-ctrl{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.qty{display:inline-flex;align-items:center;gap:8px}
+.qty button{width:36px;height:36px;border-radius:999px;border:1px solid var(--ink);background:transparent;color:var(--ink);font:inherit;font-size:1.1rem;cursor:pointer;line-height:1}
+.qty button:hover{background:var(--ink);color:var(--bg)}
+.qty span{min-width:24px;text-align:center;font-weight:600}
+.link{background:none;border:0;padding:8px 4px;min-height:36px;font:inherit;color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.subtotal{display:flex;justify-content:space-between;align-items:baseline;font-size:1.05rem}
+.subtotal strong{font-family:var(--serif);font-size:1.4rem;font-weight:400}
+.empty{color:var(--muted)}
+
+/* Toast */
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;max-width:calc(100vw - 32px);z-index:50;font-size:.95rem;box-shadow:0 10px 30px rgba(31,26,23,.25);text-align:center}
+.toast:empty{display:none}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to the shop</a>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Kiln Works, home">
+      <svg class="mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="4" fill="#7A3F25"/></svg>
+      Kiln Works
+    </a>
+    <nav class="primary-nav" aria-label="Primary">
+      <ul>
+        <li><a href="#shop">Shop</a></li>
+        <li><a href="#process">How it's made</a></li>
+        <li><a href="#visit">Visit &amp; contact</a></li>
+      </ul>
+    </nav>
+    <button type="button" class="cart-btn" id="open-cart" aria-haspopup="dialog">Cart (<span id="cart-count">0</span>)</button>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Stoneware, fired once a season</p>
+        <h1 id="hero-title">Fired once. <em>Kept for years.</em></h1>
+        <p class="lede">Every Kiln Works piece is thrown, trimmed and glazed by hand in our studio, then fired in small batches. Slight variations in glaze are the signature of the kiln, not flaws.</p>
+        <div class="hero-cta">
+          <a class="btn solid" href="#shop">Shop the collection</a>
+          <a class="btn" href="#process">See how it's made</a>
+        </div>
+      </div>
+      <div class="hero-art">
+        <svg viewBox="0 0 400 480" aria-hidden="true" focusable="false">
+          <defs>
+            <radialGradient id="hero-bg" cx="50%" cy="40%" r="62%"><stop offset="0" stop-color="#EDE0CB"/><stop offset="1" stop-color="#D3BFA3"/></radialGradient>
+            <linearGradient id="hero-vase" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#B8643F"/><stop offset=".55" stop-color="#7A3F25"/><stop offset="1" stop-color="#3B1A10"/></linearGradient>
+          </defs>
+          <rect width="400" height="480" fill="url(#hero-bg)"/>
+          <ellipse cx="200" cy="418" rx="150" ry="22" fill="#1F1A17" opacity=".14"/>
+          <path d="M160 60h80v40c46 18 72 66 72 118 0 98-42 180-112 180S88 316 88 218c0-52 26-100 72-118z" fill="url(#hero-vase)"/>
+          <path d="M172 124c-14 30-18 80-14 120" stroke="#fff" stroke-opacity=".24" stroke-width="10" fill="none" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="shop" id="shop" aria-labelledby="shop-title">
+    <div class="wrap">
+      <div class="shop-head">
+        <div>
+          <p class="eyebrow">The collection</p>
+          <h2 id="shop-title">Shop the studio</h2>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="chips" role="group" aria-label="Filter by category">
+          <button type="button" class="chip" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="chip" data-filter="vases" aria-pressed="false">Vases</button>
+          <button type="button" class="chip" data-filter="bowls" aria-pressed="false">Bowls</button>
+          <button type="button" class="chip" data-filter="mugs" aria-pressed="false">Mugs</button>
+          <button type="button" class="chip" data-filter="tableware" aria-pressed="false">Tableware</button>
+        </div>
+        <div class="sort">
+          <label for="sort">Sort by</label>
+          <select id="sort" class="select">
+            <option value="featured">Featured</option>
+            <option value="price-asc">Price: low to high</option>
+            <option value="price-desc">Price: high to low</option>
+            <option value="name">Name, A to Z</option>
+          </select>
+        </div>
+      </div>
+
+      <p class="count" id="count" aria-live="polite"></p>
+
+      <ul class="grid" id="grid"></ul>
+    </div>
+  </section>
+
+  <section class="process" id="process" aria-labelledby="process-title">
+    <div class="wrap">
+      <p class="eyebrow">Process</p>
+      <h2 id="process-title">How a piece is made</h2>
+      <ol class="steps">
+        <li>
+          <p class="eyebrow">Step one</p>
+          <h3>Throw</h3>
+          <p>Clay is centered and raised on the wheel by hand. Each form is weighed and measured before it leaves the bench.</p>
+        </li>
+        <li>
+          <p class="eyebrow">Step two</p>
+          <h3>Dry slowly</h3>
+          <p>Pieces rest for two weeks under loose cover so moisture leaves evenly and nothing cracks in the fire.</p>
+        </li>
+        <li>
+          <p class="eyebrow">Step three</p>
+          <h3>Glaze</h3>
+          <p>Glazes are mixed in the studio from local minerals. We dip, pour and brush, and nothing comes out quite the same twice.</p>
+        </li>
+        <li>
+          <p class="eyebrow">Step four</p>
+          <h3>Fire once</h3>
+          <p>Each batch is fired once to cone 10 in a wood-fired kiln over roughly thirty hours, then cooled for three days.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+</main>
+
+<footer class="dark site-foot" id="visit">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <p class="foot-brand">Kiln Works</p>
+        <p class="muted" style="margin-top:12px;max-width:34ch">Handmade stoneware from a small studio. Pieces are made to order when sold out and returned to the shelf after each firing.</p>
+      </div>
+      <nav aria-label="Footer">
+        <p class="eyebrow" style="color:var(--dark-accent)">Shop</p>
+        <ul class="foot-links">
+          <li><a href="#shop">All pieces</a></li>
+          <li><a href="#shop">Vases</a></li>
+          <li><a href="#shop">Bowls and mugs</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Studio">
+        <p class="eyebrow" style="color:var(--dark-accent)">Studio</p>
+        <ul class="foot-links">
+          <li><a href="#process">How it's made</a></li>
+          <li><a href="#top">Back to top</a></li>
+        </ul>
+      </nav>
+      <div class="news">
+        <p class="eyebrow" style="color:var(--dark-accent)">Newsletter</p>
+        <form id="news" novalidate style="margin-top:14px">
+          <label for="email">Email address</label>
+          <div class="field">
+            <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" aria-describedby="email-hint email-err">
+            <button type="submit" class="btn">Subscribe</button>
+          </div>
+          <p class="hint" id="email-hint">New firings, roughly once a month.</p>
+          <p class="err" id="email-err" role="alert" hidden></p>
+          <p class="news-status" id="news-status" role="status"></p>
+        </form>
+      </div>
+    </div>
+    <div class="legal">
+      <p>Visit the studio Tuesday to Saturday, 10 am to 5 pm. 14 Quarry Lane.</p>
+      <p>&copy; 2026 Kiln Works</p>
+    </div>
+  </div>
+</footer>
+
+<dialog id="cart" aria-labelledby="cart-title">
+  <div class="dlg">
+    <div class="dlg-head">
+      <h2 id="cart-title" tabindex="-1">Your cart</h2>
+      <button type="button" class="link" id="close-cart">Close</button>
+    </div>
+    <div id="cart-body"></div>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const CUR = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
+const CATS = { vases: 'Vases', bowls: 'Bowls', mugs: 'Mugs', tableware: 'Tableware' };
+
+const PRODUCTS = [
+  { id: 'ember-bowl', name: 'Ember Bowl', cat: 'bowls', price: 68, glaze: 'Oxblood', shape: 'bowl', c: ['#8A3524', '#3B1410'], stock: true, isNew: true, blurb: 'Wide and low, with an oxblood glaze that pools in the foot and breaks to bronze at the rim.' },
+  { id: 'tidewater-vase', name: 'Tidewater Vase', cat: 'vases', price: 148, glaze: 'Celadon', shape: 'vase', c: ['#B2C9B8', '#5E7E6E'], stock: true, isNew: false, blurb: 'A tall, soft-shouldered vase in a pale celadon that thickens where the glaze runs.' },
+  { id: 'oat-mug', name: 'Oat Mug', cat: 'mugs', price: 32, glaze: 'Oat matte', shape: 'mug', c: ['#EFE4CD', '#BFA983'], stock: true, isNew: false, blurb: 'A sturdy everyday mug with a matte oat glaze and a handle sized for two fingers.' },
+  { id: 'basalt-vase', name: 'Basalt Vase', cat: 'vases', price: 210, glaze: 'Iron black', shape: 'vase', c: ['#56514B', '#1F1D1B'], stock: true, isNew: true, blurb: 'Dense, dark stoneware with a satin iron glaze. Made to hold a single branch.' },
+  { id: 'salt-plate', name: 'Salt Plate', cat: 'tableware', price: 54, glaze: 'Bisque white', shape: 'plate', c: ['#F4EADB', '#CDBB9B'], stock: true, isNew: false, blurb: 'A broad, shallow plate with a raw bisque rim, made for bread, cheese and oil.' },
+  { id: 'ochre-mug', name: 'Ochre Mug', cat: 'mugs', price: 36, glaze: 'Ochre', shape: 'mug', c: ['#D39A4C', '#8A5622'], stock: false, isNew: false, blurb: 'Warm ochre glaze over a tall, straight-sided body. Sold out until the next firing.' },
+  { id: 'lichen-bowl', name: 'Lichen Bowl', cat: 'bowls', price: 82, glaze: 'Lichen green', shape: 'bowl', c: ['#9AAB84', '#55663F'], stock: true, isNew: false, blurb: 'A deep serving bowl in a mottled lichen green, glazed inside and out.' },
+  { id: 'ash-plate', name: 'Ash Dinner Plate', cat: 'tableware', price: 58, glaze: 'Ash grey', shape: 'plate', c: ['#B3ADA4', '#6B6660'], stock: true, isNew: false, blurb: 'A wide dinner plate in a cool ash glaze with a slightly raised well.' },
+  { id: 'rust-vase', name: 'Rust Vase', cat: 'vases', price: 176, glaze: 'Rust red', shape: 'vase', c: ['#B26244', '#5A2A1A'], stock: true, isNew: false, blurb: 'A rounded, wood-fired vase with flashes of rust and ash where the flame touched it.' }
+];
+
+const SHAPES = {
+  vase: f => `<path d="M50 14h20v12c13 5 21 19 21 35 0 27-12 47-31 47S29 88 29 61c0-16 8-30 21-35z" fill="${f}"/><ellipse cx="44" cy="66" rx="4" ry="16" fill="#fff" opacity=".2"/>`,
+  bowl: f => `<path d="M12 46h96c0 28-21 48-48 48S12 74 12 46z" fill="${f}"/><ellipse cx="60" cy="46" rx="48" ry="9" fill="${f}"/><ellipse cx="60" cy="46" rx="40" ry="5" fill="#000" opacity=".12"/>`,
+  mug: f => `<path d="M86 48c18 0 18 26 0 26" fill="none" stroke="${f}" stroke-width="7"/><path d="M28 30h58v62a12 12 0 0 1-12 12H40a12 12 0 0 1-12-12z" fill="${f}"/><ellipse cx="57" cy="30" rx="29" ry="6" fill="#000" opacity=".16"/>`,
+  plate: f => `<ellipse cx="60" cy="68" rx="52" ry="18" fill="${f}"/><ellipse cx="60" cy="64" rx="34" ry="11" fill="#fff" opacity=".14"/>`
+};
+
+function artSVG(p, i) {
+  const gid = `g-${p.id}`;
+  return `<svg viewBox="0 0 120 120" aria-hidden="true" focusable="false"><defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${p.c[0]}"/><stop offset="1" stop-color="${p.c[1]}"/></linearGradient></defs>${SHAPES[p.shape](`url(#${gid})`)}</svg>`;
+}
+
+const state = { filter: 'all', sort: 'featured', cart: {} };
+const byId = id => PRODUCTS.find(p => p.id === id);
+const grid = document.getElementById('grid');
+const countEl = document.getElementById('count');
+const cartCount = document.getElementById('cart-count');
+const toast = document.getElementById('toast');
+const dlg = document.getElementById('cart');
+const cartBody = document.getElementById('cart-body');
+const openBtn = document.getElementById('open-cart');
+
+function visible() {
+  let list = PRODUCTS.filter(p => state.filter === 'all' || p.cat === state.filter);
+  if (state.sort === 'price-asc') list = [...list].sort((a, b) => a.price - b.price);
+  else if (state.sort === 'price-desc') list = [...list].sort((a, b) => b.price - a.price);
+  else if (state.sort === 'name') list = [...list].sort((a, b) => a.name.localeCompare(b.name));
+  return list;
+}
+
+function renderGrid() {
+  const list = visible();
+  grid.innerHTML = list.map(p => {
+    const i = PRODUCTS.indexOf(p);
+    const tags = (p.isNew ? '<span class="tag new">New</span>' : '') + (!p.stock ? '<span class="tag">Sold out</span>' : '');
+    const action = p.stock
+      ? `<button type="button" class="btn solid" data-add="${p.id}">Add to cart<span class="sr-only"> ${p.name}</span></button>`
+      : `<p class="soldout">Sold out<span class="sr-only"> ${p.name}</span></p>`;
+    return `<li class="card">
+      <div class="art">${artSVG(p, i)}${tags}</div>
+      <div class="body">
+        <p class="eyebrow">${CATS[p.cat]} · ${p.glaze}</p>
+        <h3>${p.name}</h3>
+        <p class="blurb">${p.blurb}</p>
+        <div class="buy"><p class="price">${CUR.format(p.price)}</p>${action}</div>
+      </div>
+    </li>`;
+  }).join('');
+  countEl.textContent = `${list.length} ${list.length === 1 ? 'piece' : 'pieces'}`;
+}
+
+function cartCountTotal() {
+  return Object.values(state.cart).reduce((a, b) => a + b, 0);
+}
+
+function updateBadge() {
+  cartCount.textContent = cartCountTotal();
+}
+
+function say(msg) {
+  toast.textContent = '';
+  requestAnimationFrame(() => { toast.textContent = msg; });
+}
+
+function addToCart(id) {
+  const p = byId(id);
+  state.cart[id] = (state.cart[id] || 0) + 1;
+  updateBadge();
+  say(`Added ${p.name} to your cart.`);
+}
+
+function renderCart(focusKey) {
+  const ids = Object.keys(state.cart).filter(id => state.cart[id] > 0);
+  if (!ids.length) {
+    cartBody.innerHTML = '<p class="empty">Your cart is empty. Small batches sell out, so pieces return after each firing.</p>';
+  } else {
+    let total = 0;
+    const lines = ids.map(id => {
+      const p = byId(id), q = state.cart[id];
+      total += p.price * q;
+      return `<li class="line">
+        <div><p class="line-name">${p.name}</p><p class="muted">${p.glaze} · ${CUR.format(p.price)} each</p></div>
+        <div class="line-ctrl">
+          <div class="qty">
+            <button type="button" data-act="dec" data-id="${id}" aria-label="Decrease quantity of ${p.name}">&minus;</button>
+            <span>${q}</span>
+            <button type="button" data-act="inc" data-id="${id}" aria-label="Increase quantity of ${p.name}">+</button>
+          </div>
+          <button type="button" class="link" data-act="rm" data-id="${id}">Remove<span class="sr-only"> ${p.name}</span></button>
+        </div>
+      </li>`;
+    }).join('');
+    cartBody.innerHTML = `<ul class="cart-list">${lines}</ul>
+      <div class="subtotal"><span>Subtotal</span><strong>${CUR.format(total)}</strong></div>
+      <button type="button" class="btn solid wide" id="checkout">Checkout</button>`;
+  }
+  if (focusKey) {
+    const el = cartBody.querySelector(`[data-act="${focusKey.act}"][data-id="${focusKey.id}"]`);
+    (el || document.getElementById('cart-title')).focus();
+  }
+}
+
+document.getElementById('sort').addEventListener('change', e => {
+  state.sort = e.target.value;
+  renderGrid();
+});
+
+document.querySelector('.chips').addEventListener('click', e => {
+  const b = e.target.closest('[data-filter]');
+  if (!b) return;
+  state.filter = b.dataset.filter;
+  document.querySelectorAll('[data-filter]').forEach(c => c.setAttribute('aria-pressed', String(c === b)));
+  renderGrid();
+});
+
+grid.addEventListener('click', e => {
+  const b = e.target.closest('[data-add]');
+  if (b) addToCart(b.dataset.add);
+});
+
+openBtn.addEventListener('click', () => {
+  renderCart();
+  dlg.showModal();
+});
+
+document.getElementById('close-cart').addEventListener('click', () => dlg.close());
+dlg.addEventListener('close', () => openBtn.focus());
+
+cartBody.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]');
+  if (b) {
+    const { act, id } = b.dataset;
+    if (act === 'inc') state.cart[id] += 1;
+    else if (act === 'dec') {
+      state.cart[id] -= 1;
+      if (state.cart[id] <= 0) delete state.cart[id];
+    } else if (act === 'rm') {
+      delete state.cart[id];
+      say(`Removed ${byId(id).name} from your cart.`);
+    }
+    updateBadge();
+    renderCart({ act: act === 'rm' ? 'rm' : act, id });
+    return;
+  }
+  if (e.target.closest('#checkout')) {
+    say('Checkout is not connected in this preview. Nothing was charged.');
+  }
+});
+
+document.getElementById('news').addEventListener('submit', e => {
+  e.preventDefault();
+  const input = document.getElementById('email');
+  const err = document.getElementById('email-err');
+  const status = document.getElementById('news-status');
+  const ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.value.trim());
+  if (!ok) {
+    err.textContent = 'Enter an email address like name@example.com.';
+    err.hidden = false;
+    input.setAttribute('aria-invalid', 'true');
+    status.textContent = '';
+    input.focus();
+    return;
+  }
+  err.hidden = true;
+  input.removeAttribute('aria-invalid');
+  input.value = '';
+  status.textContent = 'Thanks. You are on the list.';
+});
+
+renderGrid();
+updateBadge();
+</script>
+</body>
+</html>

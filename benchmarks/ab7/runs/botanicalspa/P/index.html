@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fern Hollow Spa</title>
+<meta name="description" content="Fern Hollow Spa is a day spa offering slow botanical treatments, rituals and garden rest for guests planning a calm afternoon.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Work+Sans:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light;--bg:#eef3e2;--surface:#e2e8d5;--ink:#141808;--muted:#535849;--heading:#141808;--link:#141808;--accent:#366b33;--fill:#366b33;--fill-hover:#245922;--on-fill:#ffffff;--accent2:#dda3c3;--line:#bdc2b2;--font-display:"Young Serif",Georgia,serif;--font-body:"Work Sans",sans-serif;--font-mono:"Red Hat Mono",monospace;--w-display:400;--step-n1:clamp(0.875rem,0.8679rem + 0.0357vw,0.9rem);--step-0:clamp(1rem,0.9643rem + 0.1786vw,1.125rem);--step-1:clamp(1.229rem,0.8779rem + 1.7557vw,2.458rem);--step-2:clamp(1.536rem,1.0971rem + 2.1943vw,3.072rem);--step-3:clamp(1.92rem,1.3714rem + 2.7429vw,3.84rem);--step-4:clamp(2.4rem,1.7143rem + 3.4286vw,4.8rem);--step-5:clamp(3rem,2.1429rem + 4.2857vw,6rem);--lh-display:1.05;--track-display:-0.01em;--lh-body:1.6;--s-2:0.5rem;--s-3:0.75rem;--s-4:1rem;--s-5:1.5rem;--s-6:2rem;--s-7:3rem;--s-8:4rem;--section-pad:clamp(3rem,2rem + 3vw,6rem);--hero-min:64svh;--measure:60ch;--gap:var(--s-5);--r-card:4px;--shadow:none;--d-fast:180ms;--d-base:280ms;--d-slow:500ms;--e-out:cubic-bezier(.22,1,.36,1);--e-inout:cubic-bezier(.65,0,.35,1)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#141808;--surface:#1f2513;--ink:#eef3e2;--muted:#c4c9b4;--heading:#eef3e2;--link:#eef3e2;--accent:#9fd29a;--fill:#9fd29a;--fill-hover:#b9e2b4;--on-fill:#141808;--line:#4a5040}}
+*{box-sizing:border-box}
+body{margin:0;background-color:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:var(--step-0);line-height:var(--lh-body);text-wrap:pretty;overflow-x:clip}
+h1,h2,h3{font-family:var(--font-display);font-weight:var(--w-display);line-height:var(--lh-display);letter-spacing:var(--track-display);color:var(--heading);margin:0 0 var(--s-5);text-wrap:balance}
+h1{font-size:var(--step-5)}
+h2{font-size:var(--step-3)}
+h3{font-size:var(--step-1)}
+p,li{max-width:60ch}
+section{padding-block:var(--section-pad)}
+.wrap{max-inline-size:72rem;margin-inline:auto;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
+.site-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s-3);padding-block:var(--s-4)}
+.brand{font-family:var(--font-display);font-size:var(--step-1);color:var(--heading);text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-3)}
+nav a{display:inline-flex;align-items:center;min-height:44px;padding-inline:.5rem}
+a{color:var(--link);text-underline-offset:.2em}
+a:hover{color:var(--ink)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:0;background:var(--surface);color:var(--ink);padding:.5rem 1rem;z-index:10}
+.skip:focus{left:1rem;top:1rem}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:.75em 1.4em;border:2px solid var(--ink);border-radius:0;background:var(--fill);color:var(--on-fill);font:600 var(--step-0)/1 var(--font-body);text-decoration:none;cursor:pointer;transition:transform var(--d-fast) var(--e-out),background-color var(--d-fast)}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn:active{transform:translate3d(0,1px,0)}
+.hero{min-block-size:var(--hero-min);padding-block:clamp(3rem,6vw,6rem) clamp(4rem,7vw,8rem)}
+.hero-grid{display:grid;gap:var(--s-6);align-items:center}
+@media (min-width:56rem){.hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.hero .art{min-block-size:min(28rem,60svh);inline-size:100%;block-size:100%}
+.hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-4)}
+.text-link{display:inline-flex;align-items:center;min-height:44px}
+.g{column-width:18rem;column-gap:var(--s-5)}
+.g>*{break-inside:avoid;margin-block-end:var(--s-5);min-inline-size:0}
+.card{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--accent);padding:var(--s-5)}
+.card p+p{margin-block-start:var(--s-3)}
+.split{display:grid;gap:var(--s-6)}
+@media (min-width:48rem){.split{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}}
+figure{margin:0}
+img,svg{display:block;max-inline-size:100%;block-size:auto}
+img{inline-size:100%;height:auto}
+figcaption{font-size:var(--step-n1);color:var(--muted);margin-block-start:var(--s-3)}
+small{font-size:var(--step-n1);color:var(--muted)}
+ul{padding-inline-start:1.25rem;margin:0 0 var(--s-5)}
+li{margin-block-end:var(--s-3)}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--s-3);padding-block:var(--s-6);border-block-start:1px solid var(--line)}
+.foot p{margin:0}
+.rv{animation:none}
+@media (prefers-reduced-motion:no-preference){.rv{animation:rise var(--d-slow) var(--e-out) both;animation-delay:calc(var(--i,0)*70ms)}@keyframes rise{from{opacity:0;transform:translate3d(0,1rem,0)}}}
+@media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){main section>*{animation:reveal linear forwards;animation-timeline:view();animation-range:entry 0% entry 40%}@keyframes reveal{from{opacity:0;transform:translate3d(0,1.5rem,0)}}}}
+@media (prefers-reduced-motion:no-preference){.draw path[fill="none"]{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 600ms var(--e-out) forwards;animation-delay:calc(var(--k,0)*90ms)}@keyframes draw{to{stroke-dashoffset:0}}}
+@media (max-width:48rem){.g{display:grid;grid-template-columns:minmax(0,1fr);column-width:auto}.g>*{grid-column:1/-1}}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}}
+@media (prefers-contrast:more){:root{--muted:var(--ink);--line:currentColor}}
+@media (forced-colors:active){.btn{border:1px solid}}
+a.btn,nav a{display:inline-flex;align-items:center}a.btn,button,nav a,[class*=btn]{min-height:44px}
+.skip,.foot a{display:inline-flex;align-items:center;min-height:44px}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="wrap site-head">
+  <a class="brand" href="#top">Fern Hollow Spa</a>
+  <nav aria-label="Main">
+    <a href="#treatments">Treatments</a>
+    <a href="#about">About</a>
+    <a href="#visit">Visit</a>
+    <a class="btn" href="#book">Book a visit</a>
+  </nav>
+</header>
+
+<main id="main">
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <h1 class="rv" style="--i:0">A quiet hour, rooted in the garden.</h1>
+        <p class="rv" style="--i:1">Fern Hollow is a day spa of slow treatments, botanical rituals and rooms kept still, for guests who want a full afternoon away.</p>
+        <p class="rv hero-actions" style="--i:2"><a class="btn" href="#book">Book a visit</a> <a class="text-link" href="#treatments">See the treatments</a></p>
+      </div>
+      <svg class="art draw rv" style="--i:1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect width="1200" height="640" fill="#eef3e2"/><circle cx="573" cy="98" r="9" fill="#dda3c3"/><circle cx="775" cy="93" r="9" fill="#dda3c3"/><circle cx="983" cy="141" r="9" fill="#dda3c3"/><g fill="#e2e8d5" stroke="#366b33" stroke-width="2" stroke-linejoin="round"><path d="M573 501Q545 439 477 438Q505 500 573 501Z" pathLength="1" style="--k:1"/><path d="M565 425Q627 412 641 351Q579 364 565 425Z" pathLength="1" style="--k:2"/><path d="M558 357Q539 315 493 315Q512 357 558 357Z" pathLength="1" style="--k:3"/><path d="M553 292Q602 284 616 236Q567 244 553 292Z" pathLength="1" style="--k:4"/><path d="M552 228Q540 187 497 181Q510 222 552 228Z" pathLength="1" style="--k:5"/><path d="M557 166Q592 168 608 137Q573 135 557 166Z" pathLength="1" style="--k:6"/><path d="M745 501Q731 440 671 428Q685 488 745 501Z" pathLength="1" style="--k:8"/><path d="M750 425Q811 421 833 365Q772 369 750 425Z" pathLength="1" style="--k:9"/><path d="M752 357Q736 309 686 304Q702 352 752 357Z" pathLength="1" style="--k:10"/><path d="M752 290Q803 286 820 238Q769 243 752 290Z" pathLength="1" style="--k:11"/><path d="M754 226Q742 184 699 177Q711 219 754 226Z" pathLength="1" style="--k:12"/><path d="M760 163Q796 165 813 133Q777 131 760 163Z" pathLength="1" style="--k:13"/><path d="M910 501Q888 447 829 443Q851 498 910 501Z" pathLength="1" style="--k:15"/><path d="M906 428Q969 417 986 354Q922 365 906 428Z" pathLength="1" style="--k:16"/><path d="M902 363Q883 313 830 309Q849 359 902 363Z" pathLength="1" style="--k:17"/><path d="M903 302Q949 301 967 260Q922 260 903 302Z" pathLength="1" style="--k:18"/><path d="M913 245Q911 204 872 188Q874 229 913 245Z" pathLength="1" style="--k:19"/><path d="M935 194Q966 209 994 188Q962 172 935 194Z" pathLength="1" style="--k:20"/></g><g fill="none" stroke="#141808" stroke-width="2.5" stroke-linecap="round"><path d="M581 650C582 448 521 256 573 98" pathLength="1" style="--k:0"/><path d="M712 650C784 448 725 256 775 93" pathLength="1" style="--k:7"/><path d="M904 650C938 448 838 256 983 141" pathLength="1" style="--k:14"/></g></svg>
+    </div>
+  </section>
+
+  <section id="treatments">
+    <div class="wrap">
+      <h2>Treatments</h2>
+      <p>Each treatment starts from one plant or one element, and each one is slow on purpose. Tell the front desk what you have in mind and they will help you choose.</p>
+      <div class="g">
+        <article class="card">
+          <h3>Fern bath ritual</h3>
+          <p>A warm soak scented with fern and mint, followed by a still rest under a linen wrap.</p>
+          <p>A good first visit for anyone who wants to slow down before the rest of the day begins.</p>
+        </article>
+        <article class="card">
+          <h3>Leaf and stone massage</h3>
+          <p>Long strokes with warm stones and a botanical oil chosen at the start of your session.</p>
+        </article>
+        <article class="card">
+          <h3>Herbal steam room</h3>
+          <p>A gentle steam with dried herbs, then cool water and a seat in the garden light.</p>
+        </article>
+        <article class="card">
+          <h3>Botanical facial</h3>
+          <p>A cleanse and mask made with plant extracts, adjusted to your skin on the day of your visit.</p>
+          <p>Let your therapist know about any sensitivities before the treatment begins.</p>
+        </article>
+        <article class="card">
+          <h3>Petal hand ritual</h3>
+          <p>Hand and forearm care with a petal scrub and a warm towel, a short treatment for a long day.</p>
+        </article>
+        <article class="card">
+          <h3>Garden lunch</h3>
+          <p>A light plate of seasonal greens, served in the garden room after your treatment.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap split">
+      <figure>
+        <img src="https://cdn.stocksnap.io/img-thumbs/960w/OSZ8T0GGHL.jpg" width="960" height="600" loading="lazy" alt="Close view of a green fern leaf, its fronds divided into fine, even leaflets">
+        <figcaption>Photo: <a href="https://stocksnap.io/photo/fern-leaf-OSZ8T0GGHL" rel="noopener">Matthew Henry</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license noopener">CC0</a>, via Openverse</figcaption>
+      </figure>
+      <div>
+        <h2>Grown slowly, kept still</h2>
+        <p>The spa takes its name from the hollow behind the garden, where ferns grow in the shade and the light comes in low. The rooms are kept simple so that the plants, the water and the warmth do the work.</p>
+        <p>Every treatment is planned around the guest, not a timetable, so you can stay as long as your afternoon allows.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="visit">
+    <div class="wrap split">
+      <div>
+        <h2>Your visit</h2>
+        <p>A few simple things help a visit go smoothly.</p>
+        <ul>
+          <li>Arrive early enough to settle in before your first treatment.</li>
+          <li>Tell the front desk about any allergies, skin sensitivities or medical needs when you book.</li>
+          <li>Leave time after your treatment to rest before you go back out.</li>
+        </ul>
+        <p><a class="text-link" href="#book">Book a visit</a></p>
+      </div>
+      <figure>
+        <img src="https://cdn.stocksnap.io/img-thumbs/960w/811926DC8B.jpg" width="960" height="640" loading="lazy" alt="A folded white spa towel set beside a calm, plain background">
+        <figcaption>Photo: <a href="https://stocksnap.io/photo/spa-white-811926DC8B" rel="noopener">Leeroy</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license noopener">CC0</a>, via Openverse</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="book">
+    <div class="wrap">
+      <h2>Book your visit</h2>
+      <p>Tell the front desk which treatment you would like and they will confirm a time with you. Choose a treatment first if you are not sure where to start.</p>
+      <p><a class="text-link" href="#treatments">Back to the treatments</a></p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="wrap foot">
+  <p>Fern Hollow Spa</p>
+  <p><a href="#top">Back to top</a></p>
+</footer>
+</body>
+</html>

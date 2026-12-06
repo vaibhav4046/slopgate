@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Opal &amp; Ivory is a vintage jewellery boutique selling curated Art Deco and estate rings, brooches and earrings, for collectors and gift buyers.">
+<title>Opal &amp; Ivory · Vintage Jewellery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Federo&family=Lora:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0e0c0a;--surface:#191714;--ink:#f9f0e7;--muted:#c3bcb6;--heading:#f9f0e7;--link:#d6a95b;--accent:#d6a95b;--fill:#d6a95b;--fill-hover:#eabc6e;--on-fill:#161107;--accent2:#ba9962;--line:#373029;--font-display:"Federo",sans-serif;--font-body:"Lora",Georgia,serif;--w-display:400;--step-0:clamp(1rem,0.9643rem + 0.1786vw,1.125rem);--step-1:clamp(1.447rem,1.0336rem + 2.0671vw,2.894rem);--step-3:clamp(2.083rem,1.4876rem + 2.9771vw,4.167rem);--step-5:clamp(3rem,2.1429rem + 4.2857vw,6rem);--lh-display:1.15;--lh-body:1.7;--s-2:0.5rem;--s-3:0.75rem;--s-4:1rem;--s-5:1.5rem;--s-6:2rem;--section-pad:clamp(3rem,2rem + 3vw,6rem);--measure:60ch;--d-fast:200ms;--d-slow:600ms;--e-out:cubic-bezier(.25,1,.5,1)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark}}
+:root[data-theme="dark"]{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background-color:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:var(--step-0);line-height:var(--lh-body);text-wrap:pretty;padding-inline-start:max(16px,env(safe-area-inset-left,0px));padding-inline-end:max(16px,env(safe-area-inset-right,0px));overflow-x:clip}
+h1,h2,h3{font-family:var(--font-display);font-weight:var(--w-display);line-height:var(--lh-display);color:var(--heading);margin:0 0 var(--s-5);text-wrap:balance}
+h1{font-size:var(--step-5)}
+h2{font-size:var(--step-3)}
+h3{font-size:var(--step-1)}
+section{padding-block:var(--section-pad)}
+p,li{max-width:var(--measure)}
+p{margin:0 0 var(--s-4)}
+a{color:var(--link);text-underline-offset:.2em}
+a:hover{color:var(--ink)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+img,svg{display:block;max-inline-size:100%;block-size:auto}
+figure{margin:0}
+figcaption{font-size:1rem;color:var(--muted);margin-top:var(--s-2)}
+.wrap{max-inline-size:72rem;margin-inline:auto}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip{position:absolute;left:-999px;top:auto}
+.skip:focus{left:1rem;top:1rem;z-index:5;background:var(--fill);color:var(--on-fill);padding:.5rem 1rem}
+.top{border-bottom:1px solid var(--line)}
+.bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--s-3);padding-block:var(--s-3)}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-3)}
+nav a{display:inline-flex;align-items:center;min-height:44px;padding-inline:.5rem;color:var(--ink);text-decoration:none}
+nav a:hover{color:var(--link);text-decoration:underline}
+.hero{min-block-size:0;padding-block:var(--s-4)}
+.lede{font-size:var(--step-0);margin-bottom:var(--s-5)}
+.g{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--s-4)}
+.g>:first-child{grid-column:span 4;grid-row:span 2}
+.g>:nth-child(2){grid-column:span 2}
+.g>:nth-child(3){grid-column:span 2}
+.g>:nth-child(n+4){grid-column:span 3}
+.g>*{min-inline-size:0}
+.card{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--accent2);padding:var(--s-4);display:flex;flex-direction:column;gap:var(--s-3)}
+.card h3{margin:0;font-size:clamp(1.25rem,1rem + 1vw,1.75rem)}
+.card p{margin:0}
+.card img{width:100%;height:10rem;object-fit:cover}
+.card .art{width:100%;height:10rem;object-fit:cover}
+.card .btn{margin-top:auto;align-self:flex-start}
+.price{font-family:var(--font-display);color:var(--accent)}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:.75em 1.4em;border:2px solid var(--ink);background:var(--fill);color:var(--on-fill);font:600 var(--step-0)/1 var(--font-body);text-decoration:none;border-radius:0;cursor:pointer;transition:transform var(--d-fast) var(--e-out),background-color var(--d-fast)}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn:active{transform:translate3d(0,1px,0)}
+.split{display:grid;gap:var(--s-6);grid-template-columns:minmax(0,1fr)}
+.split>*{min-inline-size:0}
+.split img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.frame{border:1px solid var(--line);padding:var(--s-4);background:var(--surface)}
+form{display:grid;gap:var(--s-5);max-inline-size:var(--measure)}
+.field{display:grid;gap:var(--s-2);min-inline-size:0}
+label{font-weight:600}
+input,select,textarea{font:inherit;font-size:1rem;color:var(--ink);background:var(--surface);border:1px solid var(--muted);padding:.7em .8em;min-height:44px;width:100%;border-radius:0}
+textarea{min-height:8rem;resize:vertical}
+.status{min-block-size:1.5em;color:var(--ink)}
+footer{border-top:1px solid var(--line);padding-block:var(--s-6)}
+footer p{margin:0}
+@media (min-width:48rem){.g{gap:var(--s-4)}.split{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}}
+@media (max-width:48rem){.g{grid-template-columns:minmax(0,1fr)}.g>*{grid-column:1/-1;grid-row:auto}.card img,.card .art{height:12rem}}
+@media (prefers-reduced-motion:no-preference){
+  .rv{animation:rise 600ms cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--i,0)*70ms)}
+  @keyframes rise{from{opacity:0;transform:translate3d(0,1rem,0)}to{opacity:1;transform:none}}
+  .draw path,.draw rect{stroke-dasharray:1;animation:draw 600ms var(--e-out) both;animation-delay:calc(var(--k,0)*30ms)}
+  @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+  @supports (animation-timeline:view()){
+    main section>*{animation:reveal linear forwards;animation-timeline:view();animation-range:entry 0% entry 40%}
+    @keyframes reveal{from{opacity:0;transform:translate3d(0,1.5rem,0)}}
+  }
+}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}}
+@media (prefers-contrast:more){:root{--muted:var(--ink);--line:currentColor}}
+@media (forced-colors:active){.btn{border:1px solid}}
+a.btn,nav a{display:inline-flex;align-items:center}a.btn,button,nav a,[class*=btn]{min-height:44px}
+body,p,li{line-height:1.7}h1,h2,h3{line-height:1.15}
+h1{font-size:clamp(2.75rem,1rem + 6vw,6rem);line-height:1.05;} body{font-size:1rem;}
+header.top{padding-block:clamp(3rem,6vw,6rem) clamp(4rem,7vw,8rem)}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap bar">
+    <h1><a href="#top" style="text-decoration:none;color:var(--heading)">Opal &amp; Ivory</a></h1>
+    <nav aria-label="Primary">
+      <a href="#collection">Collection</a>
+      <a href="#story">Story</a>
+      <a href="#enquire">Enquire</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+
+  <section class="hero" id="collection" aria-labelledby="collection-title">
+    <h2 id="collection-title" class="sr-only">Collection</h2>
+    <p class="lede rv" style="--i:0">Curated Art Deco and estate jewellery, each piece chosen for its line, its craft and its condition.</p>
+
+    <div class="g rv" style="--i:1">
+      <article class="card" aria-labelledby="feat-name">
+        <svg class="art draw" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect width="1200" height="640" fill="#0e0c0a"/><g fill="none" stroke="#d6a95b" stroke-width="2"><path d="M445 650L67 650" pathLength="1" style="--k:0"/><path d="M445 641L-88 571" pathLength="1" style="--k:1"/><path d="M447 632L82 534" pathLength="1" style="--k:2"/><path d="M450 623L-47 417" pathLength="1" style="--k:3"/><path d="M454 615L127 426" pathLength="1" style="--k:4"/><path d="M459 607L32 280" pathLength="1" style="--k:5"/><path d="M465 601L198 333" pathLength="1" style="--k:6"/><path d="M472 594L145 168" pathLength="1" style="--k:7"/><path d="M480 589L291 262" pathLength="1" style="--k:8"/><path d="M488 585L282 88" pathLength="1" style="--k:9"/><path d="M497 582L399 217" pathLength="1" style="--k:10"/><path d="M506 581L435 47" pathLength="1" style="--k:11"/><path d="M515 580L515 202" pathLength="1" style="--k:12"/><path d="M524 581L594 47" pathLength="1" style="--k:13"/><path d="M533 582L631 217" pathLength="1" style="--k:14"/><path d="M542 585L747 88" pathLength="1" style="--k:15"/><path d="M550 589L739 262" pathLength="1" style="--k:16"/><path d="M557 594L885 168" pathLength="1" style="--k:17"/><path d="M564 601L832 333" pathLength="1" style="--k:18"/><path d="M570 607L997 280" pathLength="1" style="--k:19"/><path d="M575 615L903 426" pathLength="1" style="--k:20"/><path d="M579 623L1077 417" pathLength="1" style="--k:21"/><path d="M582 632L948 534" pathLength="1" style="--k:22"/><path d="M584 641L1118 571" pathLength="1" style="--k:23"/><path d="M585 650L963 650" pathLength="1" style="--k:24"/><path d="M336 650A179 179 0 0 1 694 650" pathLength="1" style="--k:24"/><path d="M227 650A288 288 0 0 1 803 650" pathLength="1" style="--k:25"/><path d="M118 650A397 397 0 0 1 912 650" pathLength="1" style="--k:26"/><rect x="22" y="22" width="1156" height="596" pathLength="1" style="--k:28"/><rect x="34" y="34" width="1132" height="572" pathLength="1" style="--k:29"/></g><polygon points="315,650 315,610 375,610 375,570 445,570 445,530 585,530 585,570 655,570 655,610 715,610 715,650" fill="#191714" stroke="#d6a95b" stroke-width="2"/></svg>
+        <p>Featured piece</p>
+        <h3 id="feat-name">The Sunburst Brooch</h3>
+        <p class="price">Price on enquiry</p>
+        <p>A sunburst brooch in the Art Deco manner, chosen for its clean geometry.</p>
+        <a class="btn" href="#enquire">Enquire<span class="sr-only"> about The Sunburst Brooch</span></a>
+      </article>
+
+      <article class="card">
+        <figure>
+          <img src="https://cdn.stocksnap.io/img-thumbs/960w/6UB9F6E2HT.jpg" width="960" height="640" alt="Hands wearing rings" loading="lazy">
+          <figcaption>Photo: <a href="https://stocksnap.io/photo/hands-rings-6UB9F6E2HT" rel="noopener">Brooke Cagle</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license noopener">CC0</a>, via Openverse</figcaption>
+        </figure>
+        <h3>Stepped Band Ring</h3>
+        <p class="price">Price on enquiry</p>
+        <a class="btn" href="#enquire">Enquire<span class="sr-only"> about the Stepped Band Ring</span></a>
+      </article>
+
+      <article class="card">
+        <figure>
+          <img src="https://cdn.stocksnap.io/img-thumbs/960w/KH7YRRTVTS.jpg" width="960" height="640" alt="Two rings resting together" loading="lazy">
+          <figcaption>Photo: <a href="https://stocksnap.io/photo/wedding-rings-KH7YRRTVTS" rel="noopener">Rickopan</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license noopener">CC0</a>, via Openverse</figcaption>
+        </figure>
+        <h3>Eternity Band</h3>
+        <p class="price">Price on enquiry</p>
+        <a class="btn" href="#enquire">Enquire<span class="sr-only"> about the Eternity Band</span></a>
+      </article>
+
+      <article class="card">
+        <figure>
+          <img src="https://cdn.stocksnap.io/img-thumbs/960w/V6XSRDWN2G.jpg" width="960" height="640" alt="A diamond ring" loading="lazy">
+          <figcaption>Photo: <a href="https://stocksnap.io/photo/diamond-ring-V6XSRDWN2G" rel="noopener">Anne Edgar</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license noopener">CC0</a>, via Openverse</figcaption>
+        </figure>
+        <h3>Diamond Solitaire Ring</h3>
+        <p class="price">Price on enquiry</p>
+        <a class="btn" href="#enquire">Enquire<span class="sr-only"> about the Diamond Solitaire Ring</span></a>
+      </article>
+
+      <article class="card">
+        <figure>
+          <img src="https://cdn.stocksnap.io/img-thumbs/960w/NLSP8TGHFM.jpg" width="960" height="640" alt="Small jewellery items arranged on a surface" loading="lazy">
+          <figcaption>Photo: <a href="https://stocksnap.io/photo/still-items-NLSP8TGHFM" rel="noopener">Thorn Yang</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license noopener">CC0</a>, via Openverse</figcaption>
+        </figure>
+        <h3>Trinket Assortment</h3>
+        <p class="price">Price on enquiry</p>
+        <a class="btn" href="#enquire">Enquire<span class="sr-only"> about the Trinket Assortment</span></a>
+      </article>
+    </div>
+  </section>
+
+  <section id="story" aria-labelledby="story-title">
+    <div class="split">
+      <div>
+        <h2 id="story-title">The story</h2>
+        <p>Opal &amp; Ivory is a vintage jewellery boutique for Art Deco and estate pieces. Each piece is chosen for its line, its craft and its condition, and described plainly.</p>
+        <p>Ask us about any piece, or about a commission to find something specific.</p>
+      </div>
+      <figure class="frame">
+        <img src="https://cdn.stocksnap.io/img-thumbs/960w/VHIX76K7EH.jpg" width="960" height="640" alt="A hand displaying a piece of jewellery" loading="lazy">
+        <figcaption>Photo: <a href="https://stocksnap.io/photo/hand-jewelry-VHIX76K7EH" rel="noopener">Kristin Hardwick</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license noopener">CC0</a>, via Openverse</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="enquire" aria-labelledby="enquire-title">
+    <h2 id="enquire-title">Enquire</h2>
+    <p>Tell us which piece you are interested in and we will reply by email.</p>
+    <form id="enquiry-form" novalidate>
+      <div class="field">
+        <label for="f-name">Name (required)</label>
+        <input id="f-name" name="name" type="text" autocomplete="name" required>
+      </div>
+      <div class="field">
+        <label for="f-email">Email (required)</label>
+        <input id="f-email" name="email" type="email" autocomplete="email" required>
+      </div>
+      <div class="field">
+        <label for="f-piece">Piece of interest</label>
+        <select id="f-piece" name="piece">
+          <option value="">General enquiry</option>
+          <option>The Sunburst Brooch</option>
+          <option>Stepped Band Ring</option>
+          <option>Eternity Band</option>
+          <option>Diamond Solitaire Ring</option>
+          <option>Trinket Assortment</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="f-msg">Message (required)</label>
+        <textarea id="f-msg" name="message" rows="5" required></textarea>
+      </div>
+      <div>
+        <button class="btn" type="submit">Send enquiry</button>
+      </div>
+      <p class="status" id="status" role="status"></p>
+    </form>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Opal &amp; Ivory · Vintage jewellery</p>
+    <p>© 2026 Opal &amp; Ivory. Photos are CC0, via Openverse.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var form = document.getElementById('enquiry-form');
+  var status = document.getElementById('status');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      status.textContent = 'Please complete the required fields.';
+      return;
+    }
+    status.textContent = 'Thank you. This preview does not send messages yet; connect the form to the boutique inbox before launch.';
+    form.reset();
+  });
+})();
+</script>
+</body>
+</html>

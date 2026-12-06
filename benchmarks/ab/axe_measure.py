@@ -17,7 +17,10 @@ BAD = ("serious", "critical")
 
 def audit(pg, html: Path):
     pg.goto(html.as_uri(), wait_until="load", timeout=30000)
-    pg.wait_for_timeout(600)
+    pg.wait_for_timeout(int(os.environ.get("AXE_WAIT_MS", "600")))  # 600 ms was the round 1-6 default; entrance animations may still be running
+    if os.environ.get("AXE_SCROLL"):  # reveal-on-scroll content: scroll the whole page once so it reaches its final state
+        pg.evaluate("async () => { for (let y = 0; y < document.body.scrollHeight; y += 400) { window.scrollTo(0, y); await new Promise(r => setTimeout(r, 80)); } window.scrollTo(0, 0); }")
+        pg.wait_for_timeout(1500)
     pg.add_script_tag(content=AXE)
     return pg.evaluate("async (tags) => { const r = await axe.run(document, {runOnly: {type: 'tag', values: tags}}); "
                        "return r.violations.map(v => ({id: v.id, impact: v.impact, nodes: v.nodes.length, help: v.help})); }", TAGS)
@@ -40,7 +43,7 @@ def main(sides):
                         res[name] = audit(pg, html)
                     finally:
                         pg.close()
-                (run / side / "axe.json").write_text(json.dumps(res, indent=1))
+                (run / side / f"axe{os.environ.get('AXE_SUFFIX', '')}.json").write_text(json.dumps(res, indent=1))
                 # a rule counts once per page even if it fails at both sizes
                 ids = {v["id"]: v for vs in res.values() for v in vs}
                 bad = [v for v in ids.values() if v["impact"] in BAD]
@@ -52,7 +55,7 @@ def main(sides):
             print(f"{side}: {n} pages | serious/critical rules per page {sum(r['bad'] for r in rows)/n:.2f} | "
                   f"failing elements {sum(r['nodes'] for r in rows)/n:.1f} | pages with zero serious/critical {clean}/{n}")
         b.close()
-    (AB / "axe-summary.json").write_text(json.dumps(out, indent=1))
+    (AB / f"axe-summary{os.environ.get('AXE_SUFFIX', '')}.json").write_text(json.dumps(out, indent=1))
     from collections import Counter
     for side, rows in out.items():
         print(side, Counter(i for r in rows for i in r["ids"]).most_common(8))

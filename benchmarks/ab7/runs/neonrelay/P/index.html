@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neon Relay: Hackathon</title>
+<meta name="description" content="Neon Relay is a hackathon for developers, designers and students. Register your team and build for 48 hours.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tektur:wght@400;700&family=Barlow:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#020510;--surface:#090f1d;--ink:#ebf2ff;--muted:#b6bece;--heading:#ebf2ff;--link:#ebf2ff;--accent:#1acedc;--fill:#1acedc;--fill-hover:#0ce3f4;--on-fill:#061416;--accent2:#cf81b4;--line:#222937;--font-display:"Tektur",sans-serif;--font-body:"Barlow",sans-serif;--font-mono:"Share Tech Mono",monospace;--w-display:700;--step-n1:0.875rem;--step-0:clamp(1rem,0.9643rem + 0.1786vw,1.125rem);--step-1:clamp(1.05rem,0.8071rem + 1.2143vw,1.9rem);--step-2:clamp(1.267rem,0.9053rem + 1.8086vw,2.533rem);--step-3:clamp(1.688rem,1.2054rem + 2.4129vw,3.377rem);--step-4:clamp(2.251rem,1.6081rem + 3.2143vw,4.501rem);--step-5:clamp(3rem,2.1429rem + 4.2857vw,6rem);--lh-display:1.15;--track-display:0em;--lh-body:1.7;--s-2:0.5rem;--s-3:0.75rem;--s-4:1rem;--s-5:1.5rem;--s-6:2rem;--s-7:3rem;--s-8:4rem;--section-pad:clamp(5rem,4rem + 6vw,10rem);--hero-min:88svh;--measure:62ch;--gap:var(--s-7);--r-card:0;--shadow:none;--d-fast:180ms;--d-base:280ms;--d-slow:500ms;--e-out:cubic-bezier(.22,1,.36,1);--e-inout:cubic-bezier(.65,0,.35,1)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background-color:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:var(--step-0);line-height:var(--lh-body);text-wrap:pretty;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px));overflow-x:clip}
+h1,h2,h3{font-family:var(--font-display);font-weight:var(--w-display);line-height:var(--lh-display);letter-spacing:var(--track-display);color:var(--heading);margin:0 0 var(--s-5);text-wrap:balance}
+h1{font-size:var(--step-5)}
+h2{font-size:var(--step-3)}
+h3{font-size:var(--step-1)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgb(34 41 55/0.55) 1px,transparent 1px),linear-gradient(90deg,rgb(34 41 55/0.55) 1px,transparent 1px);background-size:32px 32px}
+section{padding-block:var(--section-pad)}
+p,li{max-width:62ch}
+a{color:var(--link);text-underline-offset:.2em}
+a:hover{color:var(--ink)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:auto;inline-size:auto;block-size:auto;padding:.5rem 1rem;background:var(--fill);color:var(--on-fill);z-index:10}
+.skip:focus{left:1rem;top:1rem}
+header{padding-block:var(--s-5)}
+header nav{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-3) var(--s-5)}
+.brand{font-family:var(--font-display);font-weight:700;color:var(--heading);text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+nav a{display:inline-flex;align-items:center;min-height:44px;padding-inline:.5rem;color:var(--ink)}
+small,figcaption{font-size:var(--step-n1);color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.75em 1.4em;border:2px solid var(--ink);border-radius:0;background:var(--fill);color:var(--on-fill);font:600 var(--step-0)/1 var(--font-body);text-decoration:none;cursor:pointer;transition:transform var(--d-fast) var(--e-out),background-color var(--d-fast)}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn:active{transform:translate3d(0,1px,0)}
+.hero{min-block-size:var(--hero-min);padding-block:clamp(3rem,6vw,6rem) clamp(4rem,7vw,8rem);display:grid;gap:var(--s-7);align-content:center}
+.hero h1{font-size:clamp(3.5rem,1rem + 8vw,8rem);line-height:.95;color:var(--heading);text-shadow:0 0 .04em #fff,0 0 .14em var(--accent),0 0 .4em var(--accent),0 0 .8em var(--accent2);overflow-wrap:anywhere}
+.hero-copy{min-inline-size:0}
+.lede{font-size:var(--step-1);color:var(--ink);margin-block-end:var(--s-6)}
+.meta{display:grid;gap:var(--s-3);margin:var(--s-6) 0 0;padding:0;list-style:none;max-width:none}
+.meta li{max-width:none;display:grid;grid-template-columns:minmax(0,7rem) minmax(0,1fr);gap:var(--s-3)}
+.meta span:first-child{color:var(--muted)}
+.panel{clip-path:polygon(0 0,calc(100% - 1.5rem) 0,100% 1.5rem,100% 100%,1.5rem 100%,0 calc(100% - 1.5rem));border:1px solid var(--accent);background:var(--surface);padding:var(--s-5);min-inline-size:0}
+.panel pre{margin:0;font-family:var(--font-mono);font-size:var(--step-n1);color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere;max-inline-size:100%;line-height:1.8}
+.panel .ok{color:var(--accent)}
+.panel .dim{color:var(--muted)}
+.art{display:block;inline-size:100%;block-size:auto;max-inline-size:100%}
+.hero-art{min-inline-size:0}
+.band{position:relative;background:var(--surface);clip-path:polygon(0 0,100% 4vw,100% 100%,0 calc(100% - 4vw));padding-block:calc(var(--s-8) + 2vw)}
+.band.alt{background:var(--bg)}
+.grid2{display:grid;gap:var(--s-7);grid-template-columns:minmax(0,1fr)}
+.stats{display:grid;gap:var(--s-5);grid-template-columns:minmax(0,1fr);padding:0;list-style:none;max-width:none}
+.stats li{max-width:none;border-top:1px solid var(--line);padding-block-start:var(--s-4)}
+.stats strong{display:block;font-family:var(--font-display);font-size:var(--step-2);color:var(--heading)}
+.tablewrap{overflow-x:auto;max-inline-size:100%;border:1px solid var(--line)}
+table{border-collapse:collapse;inline-size:100%;min-inline-size:34rem}
+caption{text-align:start;padding:var(--s-4);color:var(--muted);font-size:var(--step-n1)}
+th,td{text-align:start;padding:var(--s-4);border-top:1px solid var(--line);vertical-align:top}
+th{font-family:var(--font-display);font-weight:700;color:var(--heading)}
+.rules{padding:0;margin:0;list-style:none;max-width:none;display:grid;gap:var(--s-5)}
+.rules li{max-width:none;border-inline-start:3px solid var(--accent);padding-inline-start:var(--s-4)}
+.rules h3{margin-block-end:var(--s-2)}
+form{display:grid;gap:var(--s-5);max-inline-size:34rem}
+.field{display:grid;gap:var(--s-2)}
+label{font-weight:600;color:var(--heading)}
+input[type=text],input[type=email],select{font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:0;padding:.7em .9em;min-block-size:44px;inline-size:100%;max-inline-size:100%}
+input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-color:var(--accent)}
+.hint{color:var(--muted);font-size:var(--step-n1)}
+.status{min-block-size:1.7em;color:var(--ink)}
+footer{padding-block:var(--s-7) var(--s-6);border-top:1px solid var(--line)}
+footer ul{display:flex;flex-wrap:wrap;gap:var(--s-3) var(--s-5);padding:0;margin:0;list-style:none}
+footer a{display:inline-flex;align-items:center;min-height:44px}
+@media (min-width:48rem){
+  .hero{grid-template-columns:minmax(0,1.1fr) minmax(0,0.9fr);align-items:center}
+  .grid2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (prefers-reduced-motion:no-preference){
+  .rv{animation:rise var(--d-slow) var(--e-out) both;animation-delay:calc(var(--i,0)*70ms)}
+  @keyframes rise{from{opacity:0;transform:translate3d(0,1rem,0)}}
+  .scan{animation:scan 9s var(--e-inout) infinite}
+  @keyframes scan{0%{transform:translateY(-100%)}100%{transform:translateY(600%)}}
+}
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference){
+    main section>*{animation:reveal linear forwards;animation-timeline:view();animation-range:entry 0% entry 40%}
+    @keyframes reveal{from{opacity:0;transform:translate3d(0,1.5rem,0)}}
+  }
+}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}.scan{display:none}}
+@media (prefers-contrast:more){:root{--muted:var(--ink);--line:currentColor}}
+@media (forced-colors:active){.btn{border:1px solid}}
+.hero-art{position:relative}
+.scan-wrap{position:relative;overflow:hidden}
+.scan{position:absolute;inset-inline:0;top:0;block-size:2px;background:var(--accent);opacity:.6;pointer-events:none}
+body{font-size:clamp(1rem,.95rem + .25vw,1.125rem)}
+p,li{max-width:65ch}
+a.btn,nav a{display:inline-flex;align-items:center}
+a.btn,button,nav a,[class*=btn]{min-height:44px}
+body{font-family:"Barlow",sans-serif}
+h1,h2,h3{font-family:"Tektur",sans-serif}
+section{padding-block:clamp(4rem,7vw,8rem)}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header>
+  <nav aria-label="Primary">
+    <a class="brand" href="#top">Neon Relay</a>
+    <a href="#details">Details</a>
+    <a href="#schedule">Schedule</a>
+    <a href="#rules">Rules</a>
+    <a href="#register">Register</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <h1 id="hero-title" class="rv" style="--i:0">Neon Relay</h1>
+      <p class="lede rv" style="--i:1">A 48-hour hackathon for developers, designers and students. Form a team, pick a problem, and ship a working prototype before the relay ends.</p>
+      <a class="btn rv" style="--i:2" href="#register">Register your team</a>
+      <ul class="meta rv" style="--i:3">
+        <li><span>Dates</span><span>To be announced on the registration page</span></li>
+        <li><span>Place</span><span>To be announced on the registration page</span></li>
+        <li><span>Tickets</span><span>Free registration, limited spots</span></li>
+      </ul>
+    </div>
+    <div class="hero-art scan-wrap rv" style="--i:2">
+      <div class="panel" role="img" aria-label="Terminal readout showing the Neon Relay start command, team formation, and a build countdown">
+        <pre aria-hidden="true"><span class="ok">$</span> relay init --event neon-relay
+<span class="dim">&gt; loading teams ........ ok</span>
+<span class="dim">&gt; loading tracks ....... ok</span>
+<span class="ok">&gt; build clock armed</span>
+<span class="dim">&gt; ship it. hand off. repeat.</span></pre>
+      </div>
+      <span class="scan" aria-hidden="true"></span>
+    </div>
+  </section>
+
+  <section class="band" id="details" aria-labelledby="details-title">
+    <div class="grid2">
+      <div>
+        <h2 id="details-title">What the relay is</h2>
+        <p>Neon Relay runs one build window. Teams pass a single product from idea to demo, and every team hands off a clean repository, a README, and a recorded walkthrough to the next round of judges.</p>
+        <p>Solo builders are welcome. We will help match you with a team on day one.</p>
+      </div>
+      <ul class="stats" aria-label="Event at a glance">
+        <li><strong>48 hours</strong>from kickoff to final demo</li>
+        <li><strong>Teams of 1 to 4</strong>with mixed skills welcome</li>
+        <li><strong>Open tracks</strong>one theme, any stack</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="alt" id="schedule" aria-labelledby="schedule-title">
+    <h2 id="schedule-title">Schedule</h2>
+    <p>The timeline below is the planned order of events. Exact times will be posted on the registration page.</p>
+    <div class="tablewrap" tabindex="0" role="region" aria-labelledby="schedule-title">
+      <table>
+        <caption>Neon Relay build schedule, in order</caption>
+        <thead>
+          <tr><th scope="col">Stage</th><th scope="col">What happens</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Kickoff</th><td>Opening talk, team matching, and track briefing.</td></tr>
+          <tr><th scope="row">Build window</th><td>Teams build. Mentors hold open office hours.</td></tr>
+          <tr><th scope="row">Checkpoint</th><td>Short check-in on progress and blockers.</td></tr>
+          <tr><th scope="row">Final demo</th><td>Each team presents a live demo and a recorded walkthrough.</td></tr>
+          <tr><th scope="row">Judging and close</th><td>Judges score the demos, and winners are announced.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="band" id="rules" aria-labelledby="rules-title">
+    <h2 id="rules-title">Rules of the relay</h2>
+    <ul class="rules">
+      <li>
+        <h3>Start from zero</h3>
+        <p>Code must be written during the build window. Libraries and open-source tools are allowed.</p>
+      </li>
+      <li>
+        <h3>Ship a demo</h3>
+        <p>Every team presents a working prototype, even if it is small.</p>
+      </li>
+      <li>
+        <h3>Credit your sources</h3>
+        <p>List every dataset, model, asset and third-party service in your README.</p>
+      </li>
+    </ul>
+  </section>
+
+  <section id="register" aria-labelledby="register-title">
+    <h2 id="register-title">Register for Neon Relay</h2>
+    <p>Tell us who you are and we will send your confirmation and the full schedule.</p>
+    <form id="register-form" novalidate>
+      <div class="field">
+        <label for="name">Full name</label>
+        <input type="text" id="name" name="name" autocomplete="name" required aria-describedby="name-hint">
+        <span id="name-hint" class="hint">Required.</span>
+      </div>
+      <div class="field">
+        <label for="email">Email address</label>
+        <input type="email" id="email" name="email" autocomplete="email" required aria-describedby="email-hint">
+        <span id="email-hint" class="hint">We use this only for event updates.</span>
+      </div>
+      <div class="field">
+        <label for="role">Main role</label>
+        <select id="role" name="role">
+          <option value="developer">Developer</option>
+          <option value="designer">Designer</option>
+          <option value="student">Student</option>
+          <option value="other">Something else</option>
+        </select>
+      </div>
+      <div>
+        <button class="btn" type="submit">Register</button>
+      </div>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+</main>
+
+<footer>
+  <ul>
+    <li><a href="#top">Back to top</a></li>
+    <li><a href="#schedule">Schedule</a></li>
+    <li><a href="#rules">Rules</a></li>
+    <li><a href="#register">Register</a></li>
+  </ul>
+  <p class="hint">Neon Relay. Details may change; the registration page is the source of truth.</p>
+</footer>
+
+<script>
+(function () {
+  var form = document.getElementById('register-form');
+  var status = document.getElementById('status');
+  var name = document.getElementById('name');
+  var email = document.getElementById('email');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var problems = [];
+    if (!name.value.trim()) { problems.push('Enter your full name.'); name.setAttribute('aria-invalid', 'true'); } else { name.removeAttribute('aria-invalid'); }
+    if (!email.value.trim() || !email.checkValidity()) { problems.push('Enter a valid email address.'); email.setAttribute('aria-invalid', 'true'); } else { email.removeAttribute('aria-invalid'); }
+    status.textContent = problems.length ? problems.join(' ') : 'Thanks. Your registration details are ready to send once the form is connected.';
+    if (problems.length) {
+      (name.getAttribute('aria-invalid') ? name : email).focus();
+    }
+  });
+})();
+</script>
+</body>
+</html>

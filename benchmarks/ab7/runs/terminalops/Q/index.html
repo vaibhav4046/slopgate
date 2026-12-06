@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>tailwind-logs</title>
+<meta name="description" content="tailwind-logs is an open-source command-line tool that tails, filters and colors log files in your terminal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#060c06;--surface:#0f180f;--ink:#e7f7e6;--muted:#b5c2b5;--heading:#e7f7e6;--link:#e7f7e6;--accent:#ffb204;--fill:#ffb204;--fill-hover:#ffcd7f;--on-fill:#171007;--accent2:#e47d6c;--line:#2a3229;--font-display:"Space Mono",monospace;--font-body:"Atkinson Hyperlegible",sans-serif;--font-mono:"Space Mono",monospace;--w-display:700;--step-n1:0.875rem;--step-0:1rem;--step-1:1.25rem;--step-2:1.563rem;--step-3:1.953rem;--step-4:2.441rem;--step-5:3.052rem;--lh-display:0.95;--track-display:-0.025em;--lh-body:1.5;--s-2:0.5rem;--s-3:0.75rem;--s-4:1rem;--s-5:1.5rem;--s-6:2rem;--s-7:3rem;--section-pad:clamp(2rem,1.5rem + 2vw,3.5rem);--measure:72ch;--d-fast:150ms;--d-base:220ms;--e-out:cubic-bezier(.2,.8,.2,1);--e-inout:cubic-bezier(.4,0,.2,1)}
+
+*{box-sizing:border-box}
+body{font-family:"Atkinson Hyperlegible",sans-serif;margin:0;background-color:var(--bg);color:var(--ink);font-size:var(--step-0);line-height:var(--lh-body);text-wrap:pretty;overflow-x:clip;padding-inline-start:max(16px,env(safe-area-inset-left,0px));padding-inline-end:max(16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgb(42 50 41/0.55) 1px,transparent 1px),linear-gradient(90deg,rgb(42 50 41/0.55) 1px,transparent 1px);background-size:32px 32px}
+.wrap{max-width:72rem;margin-inline:auto;padding-inline:1.5rem}
+h1,h2,h3{font-family:"Space Mono",monospace;font-weight:var(--w-display);line-height:var(--lh-display);letter-spacing:var(--track-display);color:var(--heading);margin:0 0 var(--s-5);text-wrap:balance}
+h1{font-size:var(--step-4);overflow-wrap:anywhere}
+@media (min-width:48rem){h1{font-size:var(--step-5)}}
+h2{font-size:var(--step-3)}
+h3{font-size:var(--step-1)}
+p,li,dd{max-width:var(--measure)}
+section{padding-block:var(--section-pad);border-top:1px solid var(--line)}
+a{color:var(--link);text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{color:var(--ink);text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:1rem;top:1rem;z-index:5;min-height:44px;padding:.75rem 1rem;background:var(--fill);color:var(--on-fill);font-weight:700;text-decoration:none;transform:translateY(-250%)}
+.skip:focus{transform:none}
+
+/* header */
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s-3);padding-block:var(--s-4);border-bottom:1px solid var(--line)}
+.word{display:inline-flex;align-items:center;min-height:44px;font-family:"Space Mono",monospace;font-weight:700;color:var(--heading);text-decoration:none}
+nav ul{display:flex;flex-wrap:wrap;align-items:center;list-style:none;margin:0;padding:0;gap:0 var(--s-3)}
+nav a{display:inline-flex;align-items:center;min-height:44px;padding-inline:.5rem;text-decoration:none}
+nav a:hover{text-decoration:underline}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s-6);padding-block:clamp(2.5rem,5vw,5rem);border-top:0}
+@media (min-width:60rem){.hero{grid-template-columns:minmax(0,0.9fr) minmax(0,1.1fr);align-items:center}}
+.prompt{font-family:"Space Mono",monospace;color:var(--accent)}
+.cursor{display:inline-block;width:.5em;height:.9em;margin-inline-start:.12em;vertical-align:-.08em;background:var(--accent)}
+.hero .lede{font-size:var(--step-1);margin-block-end:var(--s-5)}
+.actions{display:flex;flex-wrap:wrap;gap:var(--s-3);align-items:center}
+
+/* buttons */
+a.btn{display:inline-flex;align-items:center}
+.btn{justify-content:center;min-height:44px;padding:.75em 1.4em;border:2px solid var(--ink);border-radius:0;background:var(--fill);color:var(--on-fill);font:700 var(--step-0)/1 "Atkinson Hyperlegible",sans-serif;text-decoration:none;cursor:pointer;transition:transform var(--d-fast) var(--e-out),background-color var(--d-fast)}
+.btn:hover{background:var(--ink);color:var(--bg);text-decoration:none}
+.btn:active{transform:translate3d(0,1px,0)}
+a.btn,button,nav a,[class*=btn]{min-height:44px}
+footer a{display:inline-flex;align-items:center;min-height:44px}
+
+/* terminal panels */
+figure{margin:0}
+.term{position:relative;min-width:0;background:var(--surface);border:1px solid var(--line)}
+.term-bar{display:flex;align-items:center;justify-content:space-between;gap:var(--s-3);min-height:44px;padding-inline:var(--s-4);border-bottom:1px solid var(--line);color:var(--muted);font-family:var(--font-mono);font-size:var(--step-n1)}
+.term pre{margin:0;padding:var(--s-4);font-family:var(--font-mono);font-size:1rem;line-height:1.6;color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%}
+.term pre code{white-space:inherit;font:inherit}
+.scan::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(to bottom,rgb(255 255 255/.03) 0 1px,transparent 1px 3px)}
+.lvl-info{color:var(--muted)}
+.lvl-warn{color:var(--accent)}
+.lvl-err{color:var(--accent2)}
+figcaption,small{font-size:var(--step-n1);color:var(--muted)}
+figcaption{padding:var(--s-3) var(--s-4);border-top:1px solid var(--line)}
+
+/* masonry */
+.g{column-width:18rem;column-gap:var(--s-5)}
+.g>*{break-inside:avoid;margin-block-end:var(--s-5);min-inline-size:0;border-top:2px solid var(--line);padding-top:var(--s-4)}
+.g p{margin:0}
+@media (max-width:48rem){.g{display:grid;grid-template-columns:minmax(0,1fr);column-width:auto}.g>*{grid-column:1/-1}}
+
+/* definition list */
+dl.spec{display:grid;grid-template-columns:minmax(0,1fr);margin:0}
+@media (min-width:40rem){dl.spec{grid-template-columns:12rem minmax(0,1fr)}}
+dl.spec dt,dl.spec dd{margin:0;padding-block:var(--s-3);border-bottom:1px solid var(--line)}
+dl.spec dt{font-family:"Space Mono",monospace;font-weight:700;color:var(--heading)}
+
+/* install */
+.cmd{display:flex;flex-wrap:wrap;align-items:stretch;gap:0;border:1px solid var(--line);background:var(--surface);max-width:100%}
+.cmd pre{flex:1 1 16rem;min-width:0;margin:0;padding:var(--s-4);font-family:var(--font-mono);font-size:1rem;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink)}
+.cmd pre code{white-space:inherit;font:inherit}
+.cmd .btn{border-width:0 0 0 2px;border-style:solid;border-color:var(--line);margin:0}
+.cmd .btn:hover{border-color:var(--ink)}
+.status{min-height:1.5em;margin-block-start:var(--s-3);color:var(--muted)}
+
+/* close */
+.close .inner{margin-inline-start:min(30%,20rem);text-align:start}
+.close p{font-family:"Space Mono",monospace;font-size:var(--step-1);color:var(--heading);line-height:1.2}
+
+footer{border-top:1px solid var(--line);padding-block:var(--s-6);font-size:var(--step-0)}
+footer small{font-size:.875rem}
+
+/* hero entrance and motion */
+@media (prefers-reduced-motion:no-preference){
+  .rv{animation:wipe var(--d-base) var(--e-inout) both;animation-delay:calc(var(--i,0)*60ms)}
+  @keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(-.5em)}}
+  .type{display:inline-block;animation:typed 700ms steps(13,end) both}
+  @keyframes typed{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+  .cursor{animation:blink 1.06s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+}
+@media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){main section>*{animation:reveal linear forwards;animation-timeline:view();animation-range:entry 0% entry 40%}@keyframes reveal{from{transform:translate3d(0,1.5rem,0)}}}}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}}
+@media (prefers-contrast:more){:root{--muted:var(--ink);--line:currentColor}}
+@media (forced-colors:active){.btn{border:1px solid}}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+
+<header class="top">
+  <a class="word" href="#top">tailwind-logs</a>
+  <nav aria-label="Main">
+    <ul>
+      <li><a href="#details">Features</a></li>
+      <li><a href="#specs">Specifics</a></li>
+      <li><a href="#install">Install</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main" tabindex="-1">
+
+<section class="hero" aria-labelledby="title">
+  <div>
+    <h1 id="title" class="rv" style="--i:0"><span class="prompt" aria-hidden="true">$ </span><span class="type">tailwind-logs</span><span class="cursor" aria-hidden="true"></span></h1>
+    <p class="lede rv" style="--i:1">An open-source command-line tool that tails, filters and colors log files in your terminal.</p>
+    <p class="actions rv" style="--i:2"><a class="btn" href="#install">Install tailwind-logs</a></p>
+  </div>
+
+  <figure class="term scan">
+    <div class="term-bar"><span>~/services/api</span><span>zsh</span></div>
+    <pre><code><span class="prompt">$</span> tailwind-logs tail api.log --level warn
+09:14:02 <span class="lvl-warn">WARN </span> db    pool at 90% of connections
+09:14:03 <span class="lvl-err">ERROR</span> http  POST /v1/orders returned 500
+09:14:03 <span class="lvl-err">ERROR</span> http  upstream timeout: payments
+09:14:09 <span class="lvl-warn">WARN </span> cache hit rate dropped below target
+<span class="lvl-info">^C</span></code></pre>
+    <figcaption>Sample output for illustration.</figcaption>
+  </figure>
+</section>
+
+<section id="details" aria-labelledby="details-h">
+  <h2 id="details-h">What it does</h2>
+  <div class="g">
+    <article>
+      <h3>Tail any file</h3>
+      <p>Follows a log file as new lines arrive. It reads from a pipe the same way, so it fits into the commands you already run.</p>
+    </article>
+    <article>
+      <h3>Filter by level</h3>
+      <p>Show warnings and errors only, and keep the rest out of sight until you ask for it.</p>
+    </article>
+    <article>
+      <h3>Color that carries meaning</h3>
+      <p>Each level gets one color, and the level name is always printed as text too, so color is never the only signal.</p>
+    </article>
+    <article>
+      <h3>Open source</h3>
+      <p>Read the code, change it, and send a fix back. The tool does one job in the shell you already use.</p>
+    </article>
+  </div>
+</section>
+
+<section id="specs" aria-labelledby="specs-h">
+  <h2 id="specs-h">Specifics</h2>
+  <dl class="spec">
+    <dt>Input</dt>
+    <dd>A file path, or standard input from a pipe.</dd>
+    <dt>Output</dt>
+    <dd>Plain lines in your terminal, with each level colored and labeled.</dd>
+    <dt>Interface</dt>
+    <dd>Command line only.</dd>
+    <dt>License</dt>
+    <dd>Open source. See the repository for the license text.</dd>
+  </dl>
+</section>
+
+<section id="install" aria-labelledby="install-h">
+  <h2 id="install-h">Install</h2>
+  <p>Run this in your shell.</p>
+  <div class="cmd">
+    <pre id="cmd"><code>pip install tailwind-logs</code></pre>
+    <button class="btn" type="button" id="copy" aria-describedby="copy-status">Copy command</button>
+  </div>
+  <p class="status" id="copy-status" role="status"></p>
+  <p>Then point it at a log file:</p>
+  <div class="cmd">
+    <pre><code>tailwind-logs tail api.log --level warn</code></pre>
+  </div>
+</section>
+
+<section class="close" aria-labelledby="close-h">
+  <div class="inner">
+    <h2 id="close-h" class="sr">Get started</h2>
+    <p>Point it at a log and see what it says.</p>
+    <p class="actions"><a class="btn" href="#install">Install tailwind-logs</a></p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p>tailwind-logs is open source. <a href="#top">Back to top</a></p>
+  <small>Sample output on this page is illustrative.</small>
+</footer>
+
+</div>
+
+<script>
+(function () {
+  var btn = document.getElementById('copy');
+  var out = document.getElementById('copy-status');
+  var cmd = document.getElementById('cmd');
+  if (!btn || !out || !cmd) return;
+  btn.addEventListener('click', function () {
+    var text = cmd.textContent.trim();
+    function done(ok) {
+      out.textContent = ok ? 'Copied to clipboard.' : 'Copy failed. Select the command and copy it by hand.';
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); });
+    } else {
+      done(false);
+    }
+  });
+})();
+</script>
+</body>
+</html>

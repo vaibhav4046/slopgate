@@ -1,0 +1,571 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Quiet Circle is a calm meditation practice for busy days: short guided sessions, a breathing space, and programs that fit into real life.">
+<meta name="color-scheme" content="light">
+<title>Quiet Circle — Meditation for a Steadier Day</title>
+<style>
+  :root {
+    --bg: #F6F2EB;
+    --surface: #EFE9DE;
+    --ink: #1E2A27;        /* 14.6:1 on --bg */
+    --muted: #4F5B57;      /* 6.3:1 on --bg, 5.9:1 on --surface */
+    --accent: #2F4F46;     /* button fill, 8.1:1 against --accent-ink */
+    --accent-ink: #F6F2EB;
+    --gold: #7A5C2E;       /* text accent, 5.5:1 on --bg */
+    --line: #D6CCBB;       /* decorative rules only */
+    --focus: #7A5C2E;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --max: 1120px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 400 1.0625rem/1.65 var(--sans);
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  img, svg { max-width: 100%; display: block; }
+  a { color: inherit; text-underline-offset: 0.2em; }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 1.12; margin: 0; letter-spacing: -0.01em; }
+  h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); }
+  h2 { font-size: clamp(2rem, 4vw, 2.9rem); }
+  h3 { font-size: 1.5rem; }
+  p { margin: 0; }
+  .wrap { max-width: var(--max); margin-inline: auto; }
+  .eyebrow {
+    font: 600 0.8125rem/1.4 var(--sans);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+  section { padding-block: clamp(4rem, 9vw, 7.5rem); }
+  .lead { color: var(--muted); font-size: 1.1875rem; max-width: 36rem; }
+
+  /* Focus: visible everywhere, never removed */
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
+
+  .skip {
+    position: absolute; left: 16px; top: -100px; z-index: 100;
+    background: var(--ink); color: var(--bg); padding: 0.75rem 1rem; border-radius: 6px;
+    text-decoration: none; font-weight: 600;
+  }
+  .skip:focus { top: 16px; }
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 48px; padding: 0.75rem 1.5rem; border-radius: 999px;
+    border: 1.5px solid var(--accent); background: var(--accent); color: var(--accent-ink);
+    font: 600 1rem/1 var(--sans); text-decoration: none; cursor: pointer;
+    transition: background-color .25s ease, color .25s ease, transform .25s ease;
+  }
+  .btn:hover { background: #243D36; border-color: #243D36; }
+  .btn:active { transform: translateY(1px); }
+  .btn-ghost { background: transparent; color: var(--ink); border-color: var(--ink); }
+  .btn-ghost:hover { background: var(--ink); color: var(--bg); }
+
+  /* Header */
+  .site-header { border-bottom: 1px solid var(--line); }
+  .bar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 0.75rem 1.5rem; padding-block: 1.1rem;
+  }
+  .brand { display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none; font-family: var(--serif); font-size: 1.35rem; }
+  .brand svg { width: 30px; height: 30px; flex: none; }
+  .nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; }
+  .nav a {
+    text-decoration: none; padding: 0.5rem 0.1rem; min-height: 44px;
+    display: inline-flex; align-items: center; color: var(--muted);
+  }
+  .nav a:hover { color: var(--ink); text-decoration: underline; }
+
+  /* Hero */
+  .hero { padding-block: clamp(3.5rem, 10vw, 8rem) clamp(4rem, 8vw, 6rem); position: relative; overflow: hidden; }
+  .hero-grid { display: grid; gap: 3rem; align-items: center; grid-template-columns: 1.15fr 0.85fr; }
+  .hero h1 em { font-style: italic; color: var(--gold); }
+  .hero .lead { margin-top: 1.5rem; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2.25rem; }
+  .meta-line { margin-top: 1.75rem; color: var(--muted); font-size: 0.9375rem; }
+  .rings { position: relative; width: 100%; aspect-ratio: 1; max-width: 460px; justify-self: center; }
+  .rings span {
+    position: absolute; inset: 0; margin: auto; border-radius: 50%;
+    border: 1px solid var(--line);
+  }
+  .rings span:nth-child(1) { inset: 0; }
+  .rings span:nth-child(2) { inset: 12%; background: radial-gradient(circle at 35% 30%, #F3EEE4, #E4DCCB 70%); border-color: transparent; }
+  .rings span:nth-child(3) { inset: 26%; background: radial-gradient(circle at 40% 35%, #5C7D72, var(--accent) 75%); border-color: transparent; }
+  .rings span:nth-child(4) { inset: 36%; border: 1px dashed var(--gold); animation: spin 60s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* Practice */
+  .practice { background: var(--surface); border-block: 1px solid var(--line); }
+  .practice-grid { display: grid; gap: 3rem; grid-template-columns: 1fr 1fr; align-items: center; }
+  .practice ul { padding: 0; margin: 1.5rem 0 0; list-style: none; display: grid; gap: 0.9rem; }
+  .practice li { padding-left: 2rem; position: relative; color: var(--muted); }
+  .practice li::before {
+    content: ""; position: absolute; left: 0; top: 0.55em; width: 12px; height: 12px;
+    border-radius: 50%; border: 2px solid var(--gold);
+  }
+  .breather {
+    background: var(--bg); border: 1px solid var(--line); border-radius: 28px;
+    padding: clamp(1.5rem, 4vw, 2.5rem); text-align: center;
+    box-shadow: 0 30px 60px -40px rgba(30, 42, 39, .35);
+  }
+  .stage { position: relative; width: min(260px, 70vw); aspect-ratio: 1; margin: 0.5rem auto 1.5rem; }
+  .orb {
+    position: absolute; inset: 0; border-radius: 50%;
+    background: radial-gradient(circle at 38% 32%, #6F8F84, var(--accent) 70%);
+    transform: scale(0.6);
+    transition: transform 4s ease-in-out;
+  }
+  .halo { position: absolute; inset: 0; border-radius: 50%; border: 1px solid var(--gold); opacity: .6; }
+  .phase { font-family: var(--serif); font-size: 1.9rem; min-height: 2.4rem; margin-bottom: 0.25rem; }
+  .phase-sub { color: var(--muted); font-size: 0.95rem; min-height: 1.5em; }
+  .breather .controls { display: flex; justify-content: center; gap: 0.75rem; margin-top: 1.5rem; flex-wrap: wrap; }
+  .progress { margin-top: 1.25rem; color: var(--muted); font-size: 0.9375rem; }
+
+  /* Programs */
+  .programs-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1.5rem; margin-bottom: 3rem; }
+  .cards { display: grid; gap: 1.5rem; grid-template-columns: repeat(3, 1fr); }
+  .card {
+    background: var(--surface); border-radius: 22px; padding: 2rem; display: flex; flex-direction: column; gap: 1rem;
+    border: 1px solid transparent;
+  }
+  .card:hover { border-color: var(--line); }
+  .card .tag { font: 600 0.8125rem/1 var(--sans); color: var(--muted); letter-spacing: 0.04em; }
+  .card p { color: var(--muted); }
+  .card .time { margin-top: auto; font-weight: 600; padding-top: 1rem; border-top: 1px solid var(--line); }
+
+  /* Quote */
+  .quote { text-align: center; }
+  .quote blockquote { margin: 0 auto; max-width: 40rem; font-family: var(--serif); font-size: clamp(1.7rem, 3.6vw, 2.5rem); line-height: 1.3; }
+  .quote cite { display: block; margin-top: 1.5rem; font-style: normal; color: var(--muted); font-size: 0.95rem; }
+
+  /* Pricing */
+  .pricing { background: var(--surface); border-block: 1px solid var(--line); }
+  .plans { display: grid; gap: 1.5rem; grid-template-columns: repeat(2, 1fr); margin-top: 3rem; max-width: 880px; }
+  .plan { background: var(--bg); border: 1px solid var(--line); border-radius: 24px; padding: 2.25rem; display: flex; flex-direction: column; gap: 1rem; }
+  .plan.featured { border: 2px solid var(--accent); }
+  .price { font-family: var(--serif); font-size: 2.75rem; line-height: 1; }
+  .price small { font: 400 1rem var(--sans); color: var(--muted); }
+  .plan ul { padding: 0; margin: 0.5rem 0 1.5rem; list-style: none; display: grid; gap: 0.6rem; color: var(--muted); }
+  .plan li::before { content: "✓"; color: var(--gold); font-weight: 700; margin-right: 0.6rem; }
+  .plan .btn { margin-top: auto; }
+  .plan .badge { align-self: flex-start; font: 600 0.8125rem/1 var(--sans); background: var(--surface); padding: 0.45rem 0.75rem; border-radius: 999px; }
+
+  /* FAQ */
+  .faq-wrap { display: grid; gap: 3rem; grid-template-columns: 0.8fr 1.2fr; }
+  details { border-bottom: 1px solid var(--line); padding-block: 1.25rem; }
+  details:first-of-type { border-top: 1px solid var(--line); }
+  summary {
+    cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 1rem;
+    font-family: var(--serif); font-size: 1.3rem; min-height: 44px; align-items: center;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; font: 400 1.6rem/1 var(--sans); color: var(--gold); transition: transform .25s ease; }
+  details[open] summary::after { content: "–"; }
+  details p { color: var(--muted); padding-top: 0.75rem; max-width: 38rem; }
+
+  /* Signup */
+  .signup { background: var(--ink); color: var(--bg); border-radius: 28px; padding: clamp(2rem, 6vw, 4rem); display: grid; gap: 2rem; grid-template-columns: 1fr 1fr; align-items: center; }
+  .signup .eyebrow { color: #D9B77E; }   /* 8.9:1 on --ink */
+  .signup p { color: #D8D3C8; margin-top: 1rem; }  /* 11.1:1 on --ink */
+  .signup form { display: grid; gap: 0.75rem; }
+  .signup label { font-weight: 600; }
+  .field-row { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .signup input {
+    flex: 1 1 220px; min-height: 48px; padding: 0.75rem 1rem; border-radius: 999px;
+    border: 1.5px solid #8FA79E; background: #1F2D29; color: var(--bg); font: inherit;
+  }
+  .signup input::placeholder { color: #B9C4BE; }   /* 7.5:1 on #1F2D29 */
+  .signup input:focus-visible { outline: 3px solid #D9B77E; outline-offset: 2px; }
+  .signup .btn { background: var(--bg); color: var(--ink); border-color: var(--bg); }
+  .signup .btn:hover { background: #FFFFFF; border-color: #FFFFFF; }
+  .hint { font-size: 0.9rem; color: #D8D3C8; }
+  .form-status { min-height: 1.5em; color: #F1E3C4; font-weight: 600; }
+
+  /* Footer */
+  footer { padding-block: 3rem 3.5rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.95rem; }
+  .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1.5rem; align-items: center; }
+  .foot nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; }
+  .foot a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .hero-grid, .practice-grid, .faq-wrap, .signup { grid-template-columns: 1fr; }
+    .rings { max-width: 340px; order: -1; }
+    .cards { grid-template-columns: 1fr; }
+    .plans { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 480px) {
+    .nav { gap: 0.1rem 0.9rem; font-size: 0.95rem; }
+    .btn { width: 100%; }
+    .cta-row .btn { width: auto; flex: 1 1 100%; }
+  }
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="#top" aria-label="Quiet Circle, home">
+      <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <circle cx="16" cy="16" r="14.5" fill="none" stroke="#2F4F46" stroke-width="1.5"/>
+        <circle cx="16" cy="16" r="7" fill="#2F4F46"/>
+        <circle cx="16" cy="4.5" r="2" fill="#7A5C2E"/>
+      </svg>
+      <span>Quiet Circle</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#practice">Practice</a>
+      <a href="#programs">Programs</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">Questions</a>
+      <a href="#join">Join</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- Hero -->
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Meditation for ordinary days</p>
+        <h1 id="hero-title">Make room for a <em>quieter</em> mind.</h1>
+        <p class="lead">Quiet Circle offers short, guided sessions and a breathing space you can return to between meetings, errands, and everything else. No incense required.</p>
+        <div class="cta-row">
+          <a class="btn" href="#practice">Try a free breathing session</a>
+          <a class="btn btn-ghost" href="#programs">Explore programs</a>
+        </div>
+        <p class="meta-line">Free to start · 3 to 20 minute sessions · Works offline</p>
+      </div>
+      <div class="rings" aria-hidden="true">
+        <span></span><span></span><span></span><span></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Practice -->
+  <section class="practice" id="practice" aria-labelledby="practice-title">
+    <div class="wrap practice-grid">
+      <div>
+        <p class="eyebrow">A two-minute pause</p>
+        <h2 id="practice-title">Breathe with the circle.</h2>
+        <p class="lead" style="margin-top:1.25rem">Follow the slow rhythm for six cycles. Each cycle is about twenty seconds: in for four, hold for four, out for six, rest for two. Nothing to learn, nothing to score.</p>
+        <ul>
+          <li>Sit or lie down, whichever feels easier.</li>
+          <li>Let your exhale be longer than your inhale.</li>
+          <li>If your mind wanders, return to the next breath. That is the practice.</li>
+        </ul>
+      </div>
+
+      <div class="breather" aria-labelledby="breather-title">
+        <h3 id="breather-title" class="sr-only">Guided breathing</h3>
+        <div class="stage" aria-hidden="true">
+          <span class="halo"></span>
+          <span class="orb" id="orb"></span>
+        </div>
+        <p class="phase" id="phase" aria-hidden="true">Ready when you are</p>
+        <p class="phase-sub" id="phase-sub" aria-hidden="true">Six gentle cycles, about two minutes</p>
+        <p class="progress" id="progress">Cycles completed: 0 of 6</p>
+        <div class="controls">
+          <button class="btn" type="button" id="toggle" aria-controls="orb">Start breathing</button>
+          <button class="btn btn-ghost" type="button" id="reset">Reset</button>
+        </div>
+        <p class="sr-only" id="live" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Programs -->
+  <section id="programs" aria-labelledby="programs-title">
+    <div class="wrap">
+      <div class="programs-head">
+        <div>
+          <p class="eyebrow">Programs</p>
+          <h2 id="programs-title">Practices shaped to the hours you have.</h2>
+        </div>
+        <p class="lead" style="max-width:24rem">Each program is a short series of sessions with a clear purpose. Begin with any one of them.</p>
+      </div>
+
+      <div class="cards">
+        <article class="card">
+          <span class="tag">BEGINNINGS · 7 DAYS</span>
+          <h3>Morning Settling</h3>
+          <p>Five minutes before the day starts pulling at you. A simple body scan and one intention for the hours ahead.</p>
+          <p class="time">5 minutes a day</p>
+        </article>
+        <article class="card">
+          <span class="tag">FOCUS · 14 DAYS</span>
+          <h3>Midday Reset</h3>
+          <p>A short break that clears the noise between tasks. Guided attention on sound, breath, and posture, without losing your place.</p>
+          <p class="time">10 minutes a day</p>
+        </article>
+        <article class="card">
+          <span class="tag">RESTORATION · 21 DAYS</span>
+          <h3>Evening Unwinding</h3>
+          <p>Lower the day’s volume. Soft guidance for releasing tension, reviewing without judgment, and easing toward sleep.</p>
+          <p class="time">20 minutes a day</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quote -->
+  <section class="quote" aria-label="A thought on stillness">
+    <div class="wrap">
+      <blockquote>
+        <p>“Stillness is not the absence of motion. It is the place where you can finally hear what you were already saying.”</p>
+        <cite>— From the Quiet Circle guide to stillness</cite>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section class="pricing" id="pricing" aria-labelledby="pricing-title">
+    <div class="wrap">
+      <p class="eyebrow">Pricing</p>
+      <h2 id="pricing-title">Begin free. Stay for the rest.</h2>
+      <p class="lead" style="margin-top:1rem">Every plan includes the full breathing space. Membership unlocks the complete program library.</p>
+
+      <div class="plans">
+        <article class="plan" aria-labelledby="plan-free">
+          <h3 id="plan-free">Free</h3>
+          <p class="price">$0</p>
+          <p style="color:var(--muted)">For trying the practice and building a habit.</p>
+          <ul>
+            <li>Guided breathing space</li>
+            <li>Morning Settling, first week</li>
+            <li>Session timer with gentle chimes</li>
+          </ul>
+          <a class="btn btn-ghost" href="#join">Start free</a>
+        </article>
+
+        <article class="plan featured" aria-labelledby="plan-circle">
+          <span class="badge">Most chosen</span>
+          <h3 id="plan-circle">Circle</h3>
+          <p class="price">$7 <small>per month</small></p>
+          <p style="color:var(--muted)">Or $59 a year, billed once. Cancel any time.</p>
+          <ul>
+            <li>Every program in the library</li>
+            <li>Offline sessions for travel</li>
+            <li>Downloadable audio for each session</li>
+          </ul>
+          <a class="btn" href="#join">Join Circle</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" aria-labelledby="faq-title">
+    <div class="wrap faq-wrap">
+      <div>
+        <p class="eyebrow">Questions</p>
+        <h2 id="faq-title">Good questions, plainly answered.</h2>
+        <p class="lead" style="margin-top:1rem">New to meditation? These answers cover most of what people ask before they begin.</p>
+      </div>
+      <div>
+        <details>
+          <summary>Do I need any experience?</summary>
+          <p>No. Every session explains itself as it goes. The first program is designed for complete beginners.</p>
+        </details>
+        <details>
+          <summary>How long should I practice?</summary>
+          <p>Five minutes a day is enough to notice a difference over a couple of weeks. Longer sessions are available when you want them.</p>
+        </details>
+        <details>
+          <summary>Can I use Quiet Circle without sound?</summary>
+          <p>Yes. Every guided session has a written transcript, and the breathing space works with silent cues on screen.</p>
+        </details>
+        <details>
+          <summary>What if I can’t sit still?</summary>
+          <p>That is common and nothing to fix. Try walking sessions or lying down. The goal is to notice, not to stop moving.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Signup -->
+  <section id="join" aria-labelledby="join-title" style="padding-top:0">
+    <div class="wrap">
+      <div class="signup">
+        <div>
+          <p class="eyebrow">Stay in the circle</p>
+          <h2 id="join-title" style="color:var(--bg)">A short note, now and then.</h2>
+          <p>Occasional letters about new programs and seasonal practices. No more than two a month, and you can leave with one click.</p>
+        </div>
+        <form id="signup-form" novalidate>
+          <div>
+            <label for="email">Email address</label>
+          </div>
+          <div class="field-row">
+            <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" aria-describedby="email-hint email-error" required>
+            <button class="btn" type="submit">Subscribe</button>
+          </div>
+          <p class="hint" id="email-hint">We’ll only use this address for Quiet Circle letters.</p>
+          <p class="hint" id="email-error" role="alert" hidden style="color:#F1E3C4;font-weight:600"></p>
+          <p class="form-status" id="form-status" role="status"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <p>© 2026 Quiet Circle. Made slowly.</p>
+    <nav aria-label="Footer">
+      <a href="#practice">Practice</a>
+      <a href="#programs">Programs</a>
+      <a href="#faq">Questions</a>
+      <a href="mailto:hello@quietcircle.example">Contact</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Breathing guide: 4s in, 4s hold, 6s out, 2s rest; six cycles.
+  var PHASES = [
+    { name: 'Breathe in',  sub: 'Slowly, through the nose', ms: 4000, scale: 1 },
+    { name: 'Hold',        sub: 'Stay soft, don’t strain',  ms: 4000, scale: 1 },
+    { name: 'Breathe out', sub: 'Longer than the inhale',   ms: 6000, scale: 0.6 },
+    { name: 'Rest',        sub: 'Notice the stillness',     ms: 2000, scale: 0.6 }
+  ];
+  var TOTAL_CYCLES = 6;
+
+  var orb = document.getElementById('orb');
+  var phaseEl = document.getElementById('phase');
+  var subEl = document.getElementById('phase-sub');
+  var progressEl = document.getElementById('progress');
+  var toggle = document.getElementById('toggle');
+  var reset = document.getElementById('reset');
+  var live = document.getElementById('live');
+
+  var state = { running: false, index: 0, cycles: 0, timer: null };
+
+  function announce(msg) { live.textContent = ''; live.textContent = msg; }
+
+  function render(p) {
+    phaseEl.textContent = p.name;
+    subEl.textContent = p.sub;
+    orb.style.transitionDuration = (reduceMotion ? 0 : p.ms) + 'ms';
+    orb.style.transform = 'scale(' + p.scale + ')';
+    progressEl.textContent = 'Cycles completed: ' + state.cycles + ' of ' + TOTAL_CYCLES;
+  }
+
+  function tick() {
+    if (!state.running) return;
+    var p = PHASES[state.index];
+    render(p);
+    state.timer = setTimeout(function () {
+      state.index++;
+      if (state.index >= PHASES.length) {
+        state.index = 0;
+        state.cycles++;
+        progressEl.textContent = 'Cycles completed: ' + state.cycles + ' of ' + TOTAL_CYCLES;
+        if (state.cycles >= TOTAL_CYCLES) {
+          finish();
+          return;
+        }
+      }
+      tick();
+    }, p.ms);
+  }
+
+  function start() {
+    if (state.cycles >= TOTAL_CYCLES) { state.cycles = 0; state.index = 0; }
+    state.running = true;
+    toggle.textContent = 'Pause';
+    announce(state.cycles === 0 && state.index === 0 ? 'Breathing session started.' : 'Breathing session resumed.');
+    tick();
+  }
+
+  function pause() {
+    state.running = false;
+    clearTimeout(state.timer);
+    toggle.textContent = 'Resume';
+    announce('Breathing session paused.');
+  }
+
+  function finish() {
+    state.running = false;
+    clearTimeout(state.timer);
+    orb.style.transitionDuration = (reduceMotion ? 0 : 2000) + 'ms';
+    orb.style.transform = 'scale(0.6)';
+    phaseEl.textContent = 'Well done';
+    subEl.textContent = 'You finished six cycles. Notice how you feel.';
+    toggle.textContent = 'Start again';
+    announce('Breathing session complete. Six cycles finished.');
+  }
+
+  toggle.addEventListener('click', function () {
+    if (state.running) pause(); else start();
+  });
+
+  reset.addEventListener('click', function () {
+    state.running = false;
+    clearTimeout(state.timer);
+    state.index = 0;
+    state.cycles = 0;
+    orb.style.transitionDuration = (reduceMotion ? 0 : 1000) + 'ms';
+    orb.style.transform = 'scale(0.6)';
+    phaseEl.textContent = 'Ready when you are';
+    subEl.textContent = 'Six gentle cycles, about two minutes';
+    progressEl.textContent = 'Cycles completed: 0 of ' + TOTAL_CYCLES;
+    toggle.textContent = 'Start breathing';
+    announce('Breathing session reset.');
+  });
+
+  // Signup form: validation with a text message, not color alone.
+  var form = document.getElementById('signup-form');
+  var email = document.getElementById('email');
+  var err = document.getElementById('email-error');
+  var status = document.getElementById('form-status');
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var value = email.value.trim();
+    var valid = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value);
+    if (!valid) {
+      err.hidden = false;
+      err.textContent = 'Please enter an email address in the form name@example.com.';
+      email.setAttribute('aria-invalid', 'true');
+      email.focus();
+      status.textContent = '';
+      return;
+    }
+    err.hidden = true;
+    err.textContent = '';
+    email.removeAttribute('aria-invalid');
+    status.textContent = 'Thank you. We’ll be in touch when new programs are ready.';
+    form.reset();
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tidepool Trust: Protecting the Shore</title>
+<meta name="description" content="Tidepool Trust is a marine conservation charity protecting rocky shores and the shallow waters beside them.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Italiana&family=Albert+Sans:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#07100c;--surface:#111b16;--ink:#e3f8ed;--muted:#b2c2ba;--heading:#e3f8ed;--link:#d6bf83;--accent:#d6bf83;--fill:#d6bf83;--fill-hover:#ead396;--on-fill:#151107;--accent2:#cc8b85;--line:#2c3631;--font-display:"Italiana",Georgia,serif;--font-body:"Albert Sans",system-ui,sans-serif;--w-display:400;--step-n1:0.875rem;--step-0:clamp(1rem,0.9643rem + 0.1786vw,1.125rem);--step-1:clamp(1.05rem,0.9963rem + 0.2686vw,1.238rem);--step-2:clamp(1.05rem,0.842rem + 1.04vw,1.778rem);--step-3:clamp(1.333rem,0.9519rem + 1.9057vw,2.667rem);--step-4:clamp(2rem,1.4286rem + 2.8571vw,4rem);--step-5:clamp(3rem,2.1429rem + 4.2857vw,6rem);--lh-display:1.05;--track-display:-0.01em;--lh-body:1.6;--s-2:0.5rem;--s-3:0.75rem;--s-4:1rem;--s-5:1.5rem;--s-6:2rem;--s-7:3rem;--s-8:4rem;--section-pad:clamp(4rem,3rem + 4vw,7rem);--hero-min:70svh;--measure:66ch;--gap:var(--s-6);--r-card:0;--shadow:none;--d-fast:180ms;--d-base:260ms;--d-slow:480ms;--e-out:cubic-bezier(.16,1,.3,1);--e-inout:cubic-bezier(.65,0,.35,1)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){color-scheme:dark}}
+:root[data-theme="dark"]{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px));background-color:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:var(--step-0);line-height:var(--lh-body);text-wrap:pretty;overflow-x:clip}
+h1,h2,h3{font-family:var(--font-display);font-weight:var(--w-display);line-height:var(--lh-display);letter-spacing:var(--track-display);color:var(--heading);margin:0 0 var(--s-5);text-wrap:balance}
+h1{font-size:var(--step-5)}
+h2{font-size:var(--step-3)}
+h3{font-size:var(--step-1);font-family:var(--font-body);font-weight:600;letter-spacing:0}
+p,li,dd{max-width:66ch}
+section{padding-block:var(--section-pad)}
+.wrap{max-width:82rem;margin-inline:auto}
+.g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--s-5);row-gap:var(--s-6)}
+.g>:first-child{grid-column:1/span 9}
+.g>:nth-child(2){grid-column:4/-1}
+.g>*{min-inline-size:0}
+.hero{min-block-size:var(--hero-min);padding-block:clamp(3rem,6vw,6rem) clamp(4rem,7vw,8rem)}
+.hero .art{min-block-size:min(28rem,60svh);inline-size:100%;block-size:100%}
+.hero .lede{font-size:var(--step-1);color:var(--muted);margin-block:0 var(--s-6)}
+small,figcaption{font-size:var(--step-n1);color:var(--muted)}
+a{color:var(--link);text-underline-offset:.2em}
+a:hover{color:var(--ink)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:auto;z-index:20;padding:.75rem 1rem;background:var(--fill);color:var(--on-fill);font-weight:600;text-decoration:none}
+.skip:focus{left:1rem;top:1rem}
+.site-header{border-bottom:1px solid var(--line);padding-block:var(--s-3)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s-3) var(--s-5)}
+.wordmark{font-family:var(--font-display);font-size:var(--step-2);color:var(--heading);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.wordmark:hover{color:var(--link)}
+nav ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-2) var(--s-4)}
+nav a{display:inline-flex;align-items:center;min-height:44px;padding-inline:.5rem;color:var(--ink);text-decoration:none}
+nav a:hover{color:var(--link);text-decoration:underline}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.75em 1.4em;border:0;border-radius:12px;background:var(--fill);color:var(--on-fill);font:600 var(--step-0)/1 var(--font-body);text-decoration:none;cursor:pointer;transition:transform var(--d-fast) var(--e-out),background-color var(--d-fast)}
+.btn:hover{background:var(--fill-hover);color:var(--on-fill)}
+.btn:active{transform:translate3d(0,1px,0)}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-4) var(--s-5);margin-top:var(--s-6)}
+.intro h1{margin-block-end:var(--s-5)}
+.tiles{display:grid;grid-template-columns:2fr 1fr;gap:var(--s-6);margin-block-start:var(--s-6)}
+.tile{border-top:1px solid var(--line);padding-block-start:var(--s-5)}
+.tile--lead{grid-row:span 2;border-top:0;padding-block-start:0;background:var(--surface);padding:var(--s-7);align-self:stretch}
+.tile--lead h3{font-family:var(--font-display);font-weight:var(--w-display);font-size:var(--step-3);line-height:var(--lh-display);color:var(--heading);margin-block-end:var(--s-4)}
+.tile p{margin:0}
+.ruled{margin:var(--s-6) 0 0;padding:0}
+.ruled>div{display:grid;grid-template-columns:minmax(8rem,1fr) 2fr;gap:var(--s-4) var(--s-6);border-top:1px solid var(--line);padding-block:var(--s-5)}
+.ruled>div:last-child{border-bottom:1px solid var(--line)}
+.ruled dt{font-family:var(--font-display);font-size:var(--step-2);color:var(--heading);line-height:1.2}
+.ruled dd{margin:0}
+.close{border-top:1px solid var(--line)}
+.close .off{margin-inline-start:auto;inline-size:min(100%,40rem)}
+.close p{font-family:var(--font-display);font-size:var(--step-3);line-height:var(--lh-display);color:var(--heading);margin:0}
+.site-footer{border-top:1px solid var(--line);padding-block:var(--s-7);font-size:var(--step-n1)}
+.site-footer .cols{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--s-6)}
+.site-footer p{max-width:44ch;margin:0 0 var(--s-3);color:var(--muted);font-size:var(--step-0)}
+.site-footer nav ul{flex-direction:column;align-items:flex-start;gap:0}
+.site-footer nav a{padding-inline:0}
+.art-wrap{margin:0}
+.proof{margin:var(--s-6) 0 0}
+.proof img{inline-size:100%;block-size:auto;aspect-ratio:3/2;object-fit:cover}
+.proof figcaption{margin-block-start:var(--s-3)}
+.draw path,.draw rect,.draw polygon{vector-effect:non-scaling-stroke}
+@media (max-width:48rem){
+ .g{grid-template-columns:minmax(0,1fr)}
+ .g>*{grid-column:1/-1}
+ .tiles{grid-template-columns:minmax(0,1fr)}
+ .tile--lead{grid-row:auto}
+ .ruled>div{grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:no-preference){
+ .rv{animation:rise var(--d-slow) var(--e-out) both;animation-delay:calc(var(--i,0)*70ms)}
+ @keyframes rise{from{opacity:0;transform:translate3d(0,1rem,0)}}
+ @supports (animation-timeline:view()){
+  .unveil{animation:unveil linear forwards;animation-timeline:view();animation-range:entry 10% cover 35%}
+  @keyframes unveil{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+ }
+ .draw path,.draw rect,.draw polygon{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 650ms var(--e-inout) forwards;animation-delay:calc(var(--k,0)*12ms)}
+ @keyframes draw{to{stroke-dashoffset:0}}
+}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}}
+@media (prefers-contrast:more){:root{--muted:var(--ink);--line:currentColor}}
+@media (forced-colors:active){.btn{border:1px solid}}
+@media (min-width:48rem){.site-footer nav ul{flex-direction:row;gap:var(--s-4)}}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="wordmark" href="#top">Tidepool Trust</a>
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="#work">Our work</a></li>
+        <li><a href="#involved">Get involved</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <a class="btn" href="#donate">Donate</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap g">
+      <div class="intro">
+        <h1 id="hero-title" class="rv" style="--i:0">Protecting the shore where the tide meets the land</h1>
+        <p class="lede rv" style="--i:1">Tidepool Trust works with coastal communities, volunteers and scientists to study, restore and defend the rocky shores and shallow waters that marine life depends on.</p>
+        <p class="rv" style="--i:2"><a class="btn" href="#involved">Get involved</a></p>
+      </div>
+      <div class="art-wrap unveil">
+        <svg class="art draw" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect width="1200" height="640" fill="#07100c"/><g fill="none" stroke="#d6bf83" stroke-width="1.2"><path d="M669 650L291 650" pathLength="1" style="--k:0"/><path d="M670 641L136 571" pathLength="1" style="--k:1"/><path d="M671 632L306 534" pathLength="1" style="--k:2"/><path d="M674 623L177 417" pathLength="1" style="--k:3"/><path d="M678 615L351 426" pathLength="1" style="--k:4"/><path d="M683 607L257 280" pathLength="1" style="--k:5"/><path d="M689 601L422 333" pathLength="1" style="--k:6"/><path d="M696 594L369 168" pathLength="1" style="--k:7"/><path d="M704 589L515 262" pathLength="1" style="--k:8"/><path d="M712 585L506 88" pathLength="1" style="--k:9"/><path d="M721 582L623 217" pathLength="1" style="--k:10"/><path d="M730 581L660 47" pathLength="1" style="--k:11"/><path d="M739 580L739 202" pathLength="1" style="--k:12"/><path d="M748 581L818 47" pathLength="1" style="--k:13"/><path d="M757 582L855 217" pathLength="1" style="--k:14"/><path d="M766 585L972 88" pathLength="1" style="--k:15"/><path d="M774 589L963 262" pathLength="1" style="--k:16"/><path d="M782 594L1109 168" pathLength="1" style="--k:17"/><path d="M788 601L1056 333" pathLength="1" style="--k:18"/><path d="M794 607L1221 280" pathLength="1" style="--k:19"/><path d="M800 615L1127 426" pathLength="1" style="--k:20"/><path d="M804 623L1301 417" pathLength="1" style="--k:21"/><path d="M807 632L1172 534" pathLength="1" style="--k:22"/><path d="M808 641L1342 571" pathLength="1" style="--k:23"/><path d="M809 650L1187 650" pathLength="1" style="--k:24"/><path d="M560 650A179 179 0 0 1 918 650" pathLength="1" style="--k:24"/><path d="M451 650A288 288 0 0 1 1027 650" pathLength="1" style="--k:25"/><path d="M342 650A397 397 0 0 1 1136 650" pathLength="1" style="--k:26"/><rect x="22" y="22" width="1156" height="596" pathLength="1" style="--k:28"/><rect x="34" y="34" width="1132" height="572" pathLength="1" style="--k:29"/></g><polygon points="539,650 539,610 599,610 599,570 669,570 669,530 809,530 809,570 879,570 879,610 939,610 939,650" fill="#111b16" stroke="#d6bf83" stroke-width="1.2"/></svg>
+      </div>
+    </div>
+  </section>
+
+  <section id="work" aria-labelledby="work-title">
+    <div class="wrap">
+      <h2 id="work-title">What we do</h2>
+      <figure class="proof unveil">
+        <img src="https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvaXMxNDE1OC1pbWFnZS1rd3Z5aGk4cy5qcGc.jpg" width="1024" height="683" loading="lazy" alt="Rippled grey ocean water under a misty sky, with the tide moving over the shore.">
+        <figcaption>Photo: <a href="https://www.rawpixel.com/image/5927357/photo-image-wallpaper-public-domain-ocean" rel="noopener">rawpixel</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license noopener">CC0</a>, via Openverse</figcaption>
+      </figure>
+      <div class="tiles">
+        <article class="tile tile--lead">
+          <h3>Shoreline monitoring</h3>
+          <p>Field teams record the animals and seaweeds living in rock pools through the seasons, so changes along the coast are noticed early and can be acted on.</p>
+        </article>
+        <article class="tile">
+          <h3>Habitat restoration</h3>
+          <p>Where seaweed beds and shellfish reefs have declined, we work with landowners and local groups on practical, hands-on restoration.</p>
+        </article>
+        <article class="tile">
+          <h3>Community science</h3>
+          <p>Anyone can join a survey walk, learn to identify the creatures of the shore and log what they find.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="involved" aria-labelledby="involved-title">
+    <div class="wrap">
+      <h2 id="involved-title">Ways to get involved</h2>
+      <dl class="ruled">
+        <div>
+          <dt>Volunteer</dt>
+          <dd>Join a shore survey or clean-up. No prior experience is needed to take part.</dd>
+        </div>
+        <div>
+          <dt>Donate</dt>
+          <dd>Gifts support field surveys, restoration work and the training that keeps volunteers safe on the shore.</dd>
+        </div>
+        <div>
+          <dt>Partner</dt>
+          <dd>Councils, schools and businesses can work with us on coastal projects.</dd>
+        </div>
+        <div>
+          <dt>Learn</dt>
+          <dd>Read about the species we monitor and the places where we work.</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="donate" class="close" aria-labelledby="close-title">
+    <div class="wrap">
+      <div class="off">
+        <h2 id="close-title" class="visually-hidden" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">Support Tidepool Trust</h2>
+        <p>The shore changes quickly. Your support helps us keep watch.</p>
+        <div class="actions">
+          <a class="btn" href="#donate">Donate to Tidepool Trust</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" id="contact">
+  <div class="wrap cols">
+    <div>
+      <p>Tidepool Trust is a marine conservation charity working for healthy rocky shores and clean, living seas.</p>
+      <p>Contact details and charity registration number: to be added before launch.</p>
+    </div>
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="#work">Our work</a></li>
+        <li><a href="#involved">Get involved</a></li>
+        <li><a href="#donate">Donate</a></li>
+        <li><a href="#top">Back to top</a></li>
+      </ul>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
