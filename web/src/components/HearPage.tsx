@@ -140,17 +140,26 @@ function Transcript({ status }: { status: Status }) {
   );
 }
 
-/** Rendered only once a transcript exists (never on the server), keyed by it so a new transcript starts fresh. */
-function ListenButtons({ text, lang }: { text: string; lang: string | null }) {
+/**
+ * Rendered only once a transcript exists (never on the server), keyed by it so a new transcript starts fresh.
+ * Built-in samples carry a pre-recorded natural voice (scripts/gen_sample_voice.py); anything else, or a file
+ * that fails to play, uses the browser's own speech.
+ */
+function ListenButtons({ text, lang, audio }: { text: string; lang: string | null; audio?: string }) {
   const [speaking, setSpeaking] = useState(false);
-  const [supported] = useState(() => typeof window !== "undefined" && "speechSynthesis" in window);
+  const [canSpeak] = useState(() => typeof window !== "undefined" && "speechSynthesis" in window);
+  const player = useRef<HTMLAudioElement | null>(null);
   useEffect(() => {
-    if (!supported) return;
-    window.speechSynthesis.cancel(); // a new transcript stops the old one
-    return () => window.speechSynthesis.cancel();
-  }, [supported]);
-  if (!supported || !text) return null;
-  const listen = () => {
+    const a = player.current;
+    if (canSpeak) window.speechSynthesis.cancel(); // a new transcript stops the old one
+    return () => {
+      a?.pause();
+      if (canSpeak) window.speechSynthesis.cancel();
+    };
+  }, [canSpeak]);
+  if ((!canSpeak && !audio) || !text) return null;
+  const speakWithBrowser = () => {
+    if (!canSpeak) return setSpeaking(false);
     const synth = window.speechSynthesis;
     synth.cancel();
     const u = new SpeechSynthesisUtterance(text);
@@ -160,11 +169,20 @@ function ListenButtons({ text, lang }: { text: string; lang: string | null }) {
     synth.speak(u);
     setSpeaking(true);
   };
+  const listen = () => {
+    const a = player.current;
+    if (!audio || !a) return speakWithBrowser();
+    setSpeaking(true);
+    a.play().catch(speakWithBrowser);
+  };
   const stop = () => {
-    window.speechSynthesis.cancel();
+    player.current?.pause();
+    player.current?.load(); // back to the start for the next Listen
+    if (canSpeak) window.speechSynthesis.cancel();
     setSpeaking(false);
   };
   return (
+    <div className="flex flex-col items-end gap-1">
     <div className="flex items-center gap-2">
       <button type="button" onClick={listen} disabled={speaking} className="btn-press rounded-full bg-gate px-4 py-2 text-[14px] font-bold text-black hover:bg-cream disabled:opacity-60">
         Listen
@@ -172,6 +190,13 @@ function ListenButtons({ text, lang }: { text: string; lang: string | null }) {
       <button type="button" onClick={stop} disabled={!speaking} className="btn-press rounded-full border border-gate/50 px-4 py-2 text-[14px] font-semibold text-gate hover:border-gate disabled:opacity-60">
         Stop
       </button>
+    </div>
+    {audio && (
+      <>
+        <audio ref={player} src={audio} preload="none" onEnded={() => setSpeaking(false)} onError={speakWithBrowser} />
+        <p className="text-[12px] text-muted">Natural voice (ElevenLabs) reads the top of the page.</p>
+      </>
+    )}
     </div>
   );
 }
@@ -314,7 +339,7 @@ export default function HearPage() {
                 </p>
               )}
             </div>
-            {done && <ListenButtons key={done.source} text={done.data.spokenText} lang={done.data.lang} />}
+            {done && <ListenButtons key={done.source} text={done.data.spokenText} lang={done.data.lang} audio={own ? undefined : `/samples/voice/${sample}-${mode}.mp3`} />}
           </div>
           {done?.data.summary && <p className="mt-3 text-pretty text-[14px] leading-relaxed text-ink-soft">{done.data.summary}</p>}
           <div tabIndex={0} role="region" aria-label="Screen reader transcript" className="hear-scroll mt-4 max-h-[420px] min-h-[200px] flex-1 overflow-y-auto pr-1">
