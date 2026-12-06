@@ -12,7 +12,7 @@ Your agent builds the page. Polira makes sure everyone can use it, and lets you 
 
 ## Inspiration
 
-AI coding agents now build a large share of new web pages, and they build them for everyone except the people who rely on assistive technology. We asked Claude Haiku to build landing pages for 24 small businesses and ran axe-core, Deque's open-source WCAG engine, on every one: 20 of 24 had serious or critical accessibility failures. Text too faint to read was the most common (16 pages). Next came buttons whose spoken name differs from their visible text, so a voice-control user who says "click Pricing" gets nothing.
+AI coding agents now build a large share of new web pages, and they build them for everyone except the people who rely on assistive technology. We asked Claude Haiku to build 24 pages from one-line requests (shops, apps, a conference, a CLI tool) and ran axe-core, Deque's open-source WCAG engine, on every one: 20 of 24 had serious or critical accessibility failures. Text too faint to read was the most common (16 pages). Next came buttons whose spoken name differs from their visible text, which voice-control software may not match to what the user says.
 
 That is a real cost for real people: about one in four adults in the US lives with a disability, and in Europe the Accessibility Act has applied to many online services since June 2025. Small businesses are exactly the ones who ship whatever the agent wrote.
 

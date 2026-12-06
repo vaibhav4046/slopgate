@@ -109,7 +109,7 @@ Harness:
 
 | Route | Purpose |
 |---|---|
-| `POST /mcp` | MCP endpoint. Tools: `design_brief`, `find_images`, `check_site`, `rate_design`, plus the older `fix_site`, `fix_writing`, `verify_report`. Batches of up to 20 messages; bodies over 2,500,000 bytes are refused. `GET /mcp` answers 405 with the tool list. |
+| `POST /mcp` | MCP endpoint. Tools: `design_brief`, `find_images`, `check_site`, `hear_page`, `rate_design`, plus the older `fix_site`, `fix_writing`, `verify_report`. Batches of up to 20 messages; bodies over 2,500,000 bytes are refused. `GET /mcp` answers 405 with the tool list. |
 | `POST /api/v1/brief` | Same as `design_brief`. Body: `product` (2-300 chars), optional `style`, `page`, `audience`, `genome_id`. |
 | `GET` / `POST /api/v1/images` | Same as `find_images`. `query` (2-100 chars), `count` 1-8 (default 4). |
 | `POST /api/v1/rate` | Same as `rate_design`. Returns 201. Only for genomes this server issued. |

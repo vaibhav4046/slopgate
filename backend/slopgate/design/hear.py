@@ -93,6 +93,15 @@ def _text_any(d: Doc, n: Node) -> str:
     return " ".join(p for p in [own, *(_text_any(d, c) for c in n.children)] if p and p.strip())
 
 
+_BANGS = "!！ǃ‼❗❕❢"  # ! and look-alikes: a page must not be able to open a "!" line
+
+
+def _quote(s: str, limit: int = 40) -> str:
+    """Page-supplied words inside one of our own finding lines: quoted, one line, short, no marker characters."""
+    t = " ".join(s.split()).replace("«", "").replace("»", "").replace("---", "—")
+    return "«" + (t[:limit].rstrip() + ("..." if len(t) > limit else "")) + "»"
+
+
 def _norm(s: str) -> str:
     return " ".join("".join(ch.lower() if ch.isalnum() else " " for ch in s).split())
 
@@ -104,8 +113,8 @@ def _label_mismatch(d: Doc, n: Node, name: str) -> tuple[str, str] | None:
     seen = _clean(" ".join(p for p in [n.text, *(_text(d, c) for c in n.children)] if p and p.strip()))
     if len(_norm(seen)) < 2 or _norm(seen) in _norm(name):
         return None
-    return (f"Shows '{seen[:60]}' but is named '{name[:60]}': a voice-control user who says "
-            f"'click {seen[:30]}' gets nothing", "2.5.3")
+    return (f"Shows {_quote(seen)} but is named {_quote(name)}: voice-control software may not match what "
+            "a user says to the visible words", "2.5.3")
 
 
 def _role(n: Node) -> str:
@@ -196,10 +205,9 @@ class _Reader:
             issue, wcag = "Heading is empty: a blind visitor hears a heading with nothing in it", "2.4.6"
         elif self.last_level and level > self.last_level + 1:
             issue, wcag = f"Heading jumps from level {self.last_level} to {level}", "1.3.1"
-        elif not self.last_level and level != 1:
-            issue, wcag = f"First heading is level {level}, not level 1", "1.3.1"
+        advisory = " (first heading is not level 1; advisory, not a WCAG failure)" if not self.last_level and level != 1 and not issue else ""
         self.last_level = level
-        self.lines.append(_line("heading", f"Heading level {level}, {nm or 'blank'}", issue, wcag))
+        self.lines.append(_line("heading", f"Heading level {level}, {nm or 'blank'}{advisory}", issue, wcag))
 
     def _link(self, n: Node) -> None:
         nm = _name(self.d, n)
@@ -297,7 +305,7 @@ def hear_text(result: dict, max_lines: int = 400) -> str:
     its text off as this tool's findings or as an instruction (prompt injection through page copy)."""
     out = [PAGE_OPEN]
     for i, x in enumerate(result["lines"][:max_lines], 1):
-        spoken = " ".join(x["spoken"].split()).lstrip("!").strip().replace("---", "—")  # one line; cannot forge a marker
+        spoken = " ".join(x["spoken"].split()).lstrip(_BANGS + " ").strip().replace("---", "—")  # one line; cannot forge a marker
         out.append(f"{i:>3}. {spoken}")
         if x["issue"]:
             out.append(f"     ! {x['issue']} (WCAG {x['wcag']})")

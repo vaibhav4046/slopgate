@@ -75,7 +75,7 @@ export default function A11yProof() {
         Measured, <span className="text-gate">not claimed.</span>
       </h2>
       <p className="mt-4 max-w-[62ch] text-pretty text-[17px] leading-relaxed text-ink-soft">
-        Claude Haiku built {pages} landing pages for {pages} small businesses. We checked every page with axe-core by Deque, a tool we did not write, at desktop
+        Claude Haiku built {pages} pages from {pages} one-line requests (shops, apps, a charity, a conference, a CLI tool). We checked every page with axe-core by Deque, a tool we did not write, at desktop
         and phone sizes. A page counts as clean when axe finds no serious or critical WCAG violation.
       </p>
 
