@@ -54,13 +54,15 @@ Try it: type a product into the **Try a brief** box at https://slopgate-ten.verc
 ## Accomplishments that we're proud of
 
 <!-- RESULTS:START -->
-Round 2, 24 pages, Claude Haiku 5.5:
+Round 5 (the version we ship), 24 pages, Claude Haiku 5.5:
 
-- Blind judging: Polira won 26 of 48 comparisons against Haiku alone and 27 of 48 against Haiku's own second pass. A small edge, not a clear win.
-- Outside detector (Impeccable): 9.04 findings per page with Polira, against 19.92 alone and 22.5 for the second pass.
+- Blind judging: Polira won 29 of 48 comparisons against Haiku alone and 30 of 48 against Haiku's own second pass. A real but modest edge.
+- Outside detector (Impeccable): 8.67 findings per page with Polira, against 19.92 alone and 22.5 for the second pass.
 - Headlines in a default font: 0 with Polira, 7 alone.
-- Different headline fonts across 24 pages: 24 with Polira, 13 alone.
-- Pages with real photos: 10 with Polira, 0 alone.
+- Different headline fonts across 24 pages: 23 with Polira, 13 alone.
+- Pages with real photos: 13 with Polira, 0 alone.
+- Where it still loses: most requests that name a strong retro or neon style (cassette, pixel, neon, cyberpunk, art deco), where Haiku alone already commits hard.
+- Cost: $0.19 a page against $0.012 alone, and about 4 times the time.
 <!-- RESULTS:END -->
 
 - In round 3, on the 4 pages where a real photo was the hero, Polira won all 8 judgements.

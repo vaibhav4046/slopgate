@@ -41,7 +41,8 @@ def record(name: str, ok: bool, detail: str = "") -> None:
 
 
 # 1. tool count ------------------------------------------------------------------------------------
-TOOL_FILES = ["README.md", "docs/ARCHITECTURE.md", "docs/DEVPOST.md", "docs/EVIDENCE.md", "mcp-server/README.md"]
+TOOL_FILES = ["README.md", "docs/ARCHITECTURE.md", "docs/DEVPOST.md", "docs/EVIDENCE.md", "mcp-server/README.md",
+              "docs/mcp-client-setup.md"]
 TOOL_RE = re.compile(r"\b(\d+)\s+(?:MCP\s+)?tools\b")
 
 
@@ -50,8 +51,10 @@ def check_tool_count() -> None:
     for rel in TOOL_FILES:
         found = [int(m) for m in TOOL_RE.findall(read(rel))]
         bad = sorted({f for f in found if f != n})
-        record(f"tool count ({n}) in {rel}", bool(found) and not bad,
-               "no 'N tools' statement found" if not found else (f"says {bad}" if bad else f"{len(found)} mention(s)"))
+        # A doc may skip the count (the headline docs describe the hosted harness), but any count it states
+        # about the local server must match the decorators.
+        record(f"tool count ({n}) in {rel}", not bad,
+               "no 'N tools' statement (allowed)" if not found else (f"says {bad}" if bad else f"{len(found)} mention(s)"))
 
 
 # 2. test totals -----------------------------------------------------------------------------------
@@ -62,14 +65,15 @@ TOTAL_RE = re.compile(r"\b(\d+)\s+passed,\s+(\d+)\s+skipped")
 def check_test_totals() -> None:
     per_file = {rel: set(TOTAL_RE.findall(read(rel))) for rel in TOTAL_FILES}
     all_totals = set().union(*per_file.values())
-    missing = [rel for rel, t in per_file.items() if not t]
-    record("test totals identical across README/DEVPOST/EVIDENCE/ARCHITECTURE", len(all_totals) == 1 and not missing,
-           f"totals seen {sorted(all_totals)}; missing in {missing}" if (len(all_totals) != 1 or missing) else
-           "{} passed, {} skipped".format(*next(iter(all_totals))))
+    # Docs may leave totals out; the ones that state them must agree.
+    record("test totals identical across README/DEVPOST/EVIDENCE/ARCHITECTURE", len(all_totals) <= 1,
+           f"totals seen {sorted(all_totals)}" if len(all_totals) > 1 else
+           ("{} passed, {} skipped".format(*next(iter(all_totals))) if all_totals else "no totals stated"))
 
 
 # 3. rebuild numbers -------------------------------------------------------------------------------
-REBUILD_FILES = ["README.md", "docs/DEVPOST.md", "docs/REBUILD.md"]
+# README and DEVPOST no longer lead with the rebuild numbers (the harness is the headline); REBUILD.md still states them.
+REBUILD_FILES = ["docs/REBUILD.md"]
 
 
 def check_rebuild() -> None:

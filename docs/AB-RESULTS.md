@@ -118,11 +118,75 @@ shop), Polira won all 8 judgements. Judges called the A version "the generic lab
 template. We kept the
 photos and the round 2 canon, and removed art placed behind text.
 
+## Round 4
+
+| Measure | A: Haiku alone | C: second pass | B: with Polira |
+|---|---|---|---|
+| Impeccable findings per page, mean (lower is better) | 19.92 | 22.5 | 8.12 |
+| Different headline fonts across the 24 pages | 13 | 11 | 21 |
+| Pages with real photos | 0 | 0 | 15 |
+| Pages that scroll sideways at 390 px | 0 | 2 | 1 |
+| Blind wins, B vs A (Opus / Sonnet) | 9 / 11 | | 15 / 13 |
+| Blind wins, B vs C (Opus / Sonnet) | | 9 / 11 | 15 / 13 |
+| Cost per run, USD, mean | 0.0123 | 0.0187 | 0.2069 |
+
+**What we changed.**
+- Briefs now include up to two real photo URLs when the subject is photographable.
+- Art sits beside or below the text, never behind it.
+- `check_site` flags empty or placeholder frames.
+- App, dashboard and store pages open on a small brand bar with the working UI.
+
+The same 9 pages lost again and again, mostly requests that name a strong style. The judges gave three
+reasons. Haiku alone committed harder to the style. Panels were left empty. A stray Menu button sat next to
+the full desktop navigation.
+
+We traced the Menu button to Polira itself. Its own tap-target fix added `display:inline-flex` to every
+button, which overrode the page's `display:none` on the menu toggle. We fixed the delta and added a
+`menu-beside-nav` check.
+
+## Round 5 (the version we ship)
+
+| Measure | A: Haiku alone | C: second pass | B: with Polira |
+|---|---|---|---|
+| Impeccable findings per page, mean (lower is better) | 19.92 | 22.5 | 8.67 |
+| Impeccable warnings per page, mean | 17.42 | 19.71 | 7.33 |
+| Headline in a default font | 7 | 2 | 0 |
+| Different headline fonts across the 24 pages | 13 | 11 | 23 |
+| Pages with real photos | 0 | 0 | 13 |
+| Pages with running animations | 8 | 9 | 24 |
+| Pages that scroll sideways at 390 px | 0 | 2 | 0 |
+| Pages with console errors | 0 | 0 | 0 |
+| Blind wins, B vs A (Opus / Sonnet) | 8 / 11 | | 16 / 13 |
+| Blind wins, B vs C (Opus / Sonnet) | | 8 / 10 | 16 / 14 |
+| Cost per run, USD, mean | 0.0123 | 0.0187 | 0.1851 |
+| Seconds per run, mean | 60.5 | 69.8 | 228.1 |
+
+**Overall result.** Polira won 29 of 48 blind comparisons against Haiku alone and 30 of 48 against Haiku's
+own second pass. That is about 6 in 10: a real edge, but a modest one.
+
+**Where Polira won.** Photo-led pages for local businesses (dog walker, bakery, coffee roaster, beekeeper,
+bike shop, ramen bar, yoga studio, wedding photographer), product landing pages and the CLI tool.
+
+**Where it still lost.** On every judge's list or nearly so:
+- cassette player, pixel shop, neon festival, energy dashboard, art deco bar, Swiss conference, cyberpunk
+  app and dark academia bookshop.
+
+Most of these are requests that name a strong retro or neon style. There, Haiku alone already commits
+hard, and the judges preferred its bolder take. The Swiss conference page also stacked its navigation
+links in a column.
+
+We stopped iterating here so we could ship. The numbers above are from the version we ship.
+
+The genome count after these changes is 28,094,155 distinct design genomes. The earlier figure of
+30,228,715 is from after round 1.
+
 ## What these numbers do not show
 
 - **Judges.** The judges are language models, not people. Two of them agreeing is evidence, not proof of what
   people would prefer.
 - **Screenshots.** The judges see only the first screen at desktop size.
 - **Sample size.** 24 requests is small. A swing of 2 or 3 pages moves the result.
-- **Cost.** Polira's version costs more: about 15 times the cost of Haiku alone ($0.18 against $0.012 a page) and 3 to 4 times the time, because the model
-  reads a brief and checks its work.
+- **Cost.** Polira's version costs more: about 15 times the cost of Haiku alone ($0.19 against $0.012 a
+  page) and about 4 times the time, because the model reads a brief and checks its work.
+- **Tuning.** We changed the harness between rounds after reading the judges' reasons, and the same 24
+  requests were used each round. Some of the gain may be fitting to these 24 requests.

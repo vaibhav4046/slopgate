@@ -85,20 +85,21 @@ The same server also has older tools from earlier versions: `fix_site` (rebuild 
 We tested whether Polira helps a small model. Claude Haiku 5.5 built 24 one-page sites three ways: alone (A), alone with a second redesign pass (C), and redesigning with Polira's tools (B). Two judge models compared first-screen screenshots blind. Method: [benchmarks/ab/METHOD.md](benchmarks/ab/METHOD.md). Every round, including the one Polira lost: [docs/AB-RESULTS.md](docs/AB-RESULTS.md).
 
 <!-- RESULTS:START -->
-Round 2:
+Round 5 (the version we ship), 24 pages, Claude Haiku 5.5:
 
 | Measure | A: Haiku alone | C: second pass | B: with Polira |
 |---|---|---|---|
-| Impeccable findings per page, mean (lower is better) | 19.92 | 22.5 | 9.04 |
+| Impeccable findings per page, mean (lower is better) | 19.92 | 22.5 | 8.67 |
 | Headline in a default font | 7 | 2 | 0 |
-| Different headline fonts across the 24 pages | 13 | 11 | 24 |
-| Pages with real photos | 0 | 0 | 10 |
-| Blind wins, B vs A (Opus / Sonnet) | 10 / 12 | | 14 / 12 |
-| Blind wins, B vs C (Opus / Sonnet) | | 8 / 13 | 16 / 11 |
-| Cost per run, USD, mean | 0.0123 | 0.0187 | 0.1796 |
-| Seconds per run, mean | 60.5 | 69.8 | 228.2 |
+| Different headline fonts across the 24 pages | 13 | 11 | 23 |
+| Pages with real photos | 0 | 0 | 13 |
+| Pages that scroll sideways at 390 px | 0 | 2 | 0 |
+| Blind wins, B vs A (Opus / Sonnet) | 8 / 11 | | 16 / 13 |
+| Blind wins, B vs C (Opus / Sonnet) | | 8 / 10 | 16 / 14 |
+| Cost per run, USD, mean | 0.0123 | 0.0187 | 0.1851 |
+| Seconds per run, mean | 60.5 | 69.8 | 228.1 |
 
-Polira won 26 of 48 blind comparisons against Haiku alone and 27 of 48 against the second pass. That is a small edge, not a clear win.
+Polira won 29 of 48 blind comparisons against Haiku alone and 30 of 48 against the second pass: a real but modest edge. It wins most on photo-led pages for local businesses. It still loses most pages whose request names a strong retro or neon style. Every round, including the one Polira lost, is in [docs/AB-RESULTS.md](docs/AB-RESULTS.md).
 <!-- RESULTS:END -->
 
 ## Honest limits
