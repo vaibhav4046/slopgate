@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Petal and Stem, Bristol florist</title>
+<meta name="description" content="Petal and Stem is a small florist in Bristol offering weekly flower subscriptions and wedding flowers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Albert+Sans:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#001a0f;--surface:#002819;--ink:#e0f9ec;--muted:#b0c3ba;--heading:#e0f9ec;--link:#ad8836;--accent:#ad8836;--fill:#805f06;--fill-hover:#6c4f03;--on-fill:#ffffff;--accent2:#849ed2;--line:#214435;--font-display:"Gloock",Georgia,serif;--font-body:"Albert Sans",sans-serif;--w-display:400;--step-n1:0.875rem;--step-0:clamp(1rem,0.9643rem + 0.1786vw,1.125rem);--step-1:clamp(1.05rem,0.9963rem + 0.2686vw,1.238rem);--step-2:clamp(1.05rem,0.842rem + 1.04vw,1.778rem);--step-3:clamp(1.333rem,0.9519rem + 1.9057vw,2.667rem);--step-4:clamp(2rem,1.4286rem + 2.8571vw,4rem);--step-5:clamp(3rem,2.1429rem + 4.2857vw,6rem);--lh-display:0.95;--track-display:-0.025em;--lh-body:1.5;--s-2:0.5rem;--s-3:0.75rem;--s-4:1rem;--s-5:1.5rem;--s-6:2rem;--s-7:3rem;--s-8:4rem;--section-pad:clamp(4rem,3rem + 4vw,7rem);--hero-min:70svh;--measure:66ch;--gap:var(--s-6);--r-card:4px;--d-fast:180ms;--d-base:280ms;--d-slow:500ms;--e-out:cubic-bezier(.22,1,.36,1);--e-inout:cubic-bezier(.65,0,.35,1)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){color-scheme:dark}}
+:root[data-theme="dark"]{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background-color:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:var(--step-0);line-height:var(--lh-body);text-wrap:pretty;overflow-x:clip;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--font-display);font-weight:var(--w-display);line-height:var(--lh-display);letter-spacing:var(--track-display);color:var(--heading);margin:0 0 var(--s-5);text-wrap:balance}
+h1{font-size:var(--step-5)}
+h2{font-size:var(--step-3)}
+h3{font-size:var(--step-1)}
+section{padding-block:var(--section-pad)}
+p,li{max-width:66ch}
+small,figcaption{font-size:var(--step-n1);color:var(--muted)}
+a{color:var(--link);text-underline-offset:.2em}
+a:hover{color:var(--ink)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:0}
+.skip:focus{left:1rem;top:1rem;background:var(--bg);padding:.5rem;z-index:5}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s-3);padding-block:var(--s-5)}
+.wordmark{font-family:var(--font-display);font-size:var(--step-2);color:var(--heading);text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+header nav{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-3)}
+nav a{display:inline-flex;align-items:center;min-height:44px;padding-inline:.5rem;color:var(--ink);text-decoration:none}
+nav a:hover{color:var(--accent)}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:.75em 1.4em;border-radius:4px;border:1px solid currentColor;background:transparent;color:var(--accent);font:600 var(--step-0)/1 var(--font-body);text-decoration:none;cursor:pointer;transition:transform var(--d-fast) var(--e-out),background-color var(--d-fast),color var(--d-fast)}
+.btn:hover{background:var(--fill);color:var(--on-fill)}
+.btn:active{transform:translate3d(0,1px,0)}
+.g{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--s-4);align-items:stretch}
+.g>*{min-inline-size:0}
+.g>:first-child{grid-column:span 4;grid-row:span 2}
+.g>:nth-child(2){grid-column:span 2;grid-row:span 2}
+.g>:nth-child(3){grid-column:span 3}
+.g>:nth-child(4){grid-column:span 3}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);padding:var(--s-5);margin:0;display:flex;flex-direction:column;gap:var(--s-4)}
+.tile img{inline-size:100%;block-size:auto;border-radius:var(--r-card);aspect-ratio:3/2;object-fit:cover}
+.lead{justify-content:center;padding:var(--s-7) var(--s-6)}
+.lead p{font-size:var(--step-1)}
+.hero-photo img{block-size:100%;min-block-size:min(28rem,60svh);object-fit:cover;aspect-ratio:auto}
+.specimen{justify-content:space-between}
+.specimen svg{inline-size:100%;block-size:auto;max-inline-size:14rem;align-self:center;stroke:var(--accent);fill:none;stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round}
+.label{font-size:var(--step-n1);color:var(--muted);font-variant:small-caps;letter-spacing:.04em}
+.lead-actions{display:flex;flex-wrap:wrap;gap:var(--s-4);align-items:center}
+.stack{display:flex;flex-direction:column;gap:var(--s-3)}
+.proof{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:var(--s-6);align-items:center}
+.proof figure{margin:0}
+.proof img{inline-size:100%;height:auto;border-radius:var(--r-card);aspect-ratio:3/2;object-fit:cover}
+.rules{list-style:none;padding:0;margin:0}
+.rules li{border-top:1px solid var(--line);padding-block:var(--s-5)}
+.rules li:last-child{border-bottom:1px solid var(--line)}
+.rules h3{margin-bottom:var(--s-3)}
+.details{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s-6);align-items:start}
+.details figure{margin:0}
+.details img{inline-size:100%;height:auto;border-radius:var(--r-card);aspect-ratio:4/3;object-fit:cover}
+dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:0;margin:0}
+dt,dd{padding-block:var(--s-4);border-top:1px solid var(--line);margin:0}
+dt{font-weight:600;color:var(--heading)}
+dd{color:var(--ink)}
+.close{display:flex;flex-direction:column;align-items:flex-end;text-align:end;gap:var(--s-5)}
+.close p{font-family:var(--font-display);font-size:var(--step-3);line-height:var(--lh-display);color:var(--heading);max-width:22ch;margin:0}
+footer{border-top:1px solid var(--line);padding-block:var(--s-7);font-size:var(--step-n1)}
+footer nav{display:flex;flex-wrap:wrap;gap:var(--s-4)}
+footer nav a{color:var(--ink);min-height:44px;display:inline-flex;align-items:center}
+.footer-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--s-5)}
+a.btn,button,nav a,[class*=btn]{min-height:44px}
+/* motion */
+@media (prefers-reduced-motion:no-preference){
+  .rv{animation:rise var(--d-slow) var(--e-out) both;animation-delay:calc(var(--i,0)*70ms)}
+  @keyframes rise{from{opacity:0;transform:translate3d(0,1rem,0)}}
+}
+@media (prefers-reduced-motion:no-preference){
+  @supports (animation-timeline:view()){
+    main section>*{animation:reveal linear forwards;animation-timeline:view();animation-range:entry 0% entry 40%}
+    @keyframes reveal{from{opacity:0;transform:translate3d(0,1.5rem,0)}}
+  }
+}
+@media (prefers-reduced-motion:no-preference){
+  .drift{animation:drift 24s ease-in-out infinite alternate}
+  @keyframes drift{to{transform:translate3d(1.5%,-2%,0) rotate(2deg)}}
+}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}}
+@media (prefers-contrast:more){:root{--muted:var(--ink);--line:currentColor}}
+@media (forced-colors:active){.btn{border:1px solid}}
+/* small screens */
+@media (max-width:48rem){
+  .g{grid-template-columns:minmax(0,1fr)}
+  .g>*{grid-column:1/-1;grid-row:auto}
+  .hero-photo img{min-block-size:0;aspect-ratio:3/2}
+  .proof,.details{grid-template-columns:minmax(0,1fr)}
+  .close{align-items:flex-start;text-align:start}
+  dl{grid-template-columns:minmax(0,1fr)}
+  dt{border-bottom:0;padding-bottom:0}
+  dd{padding-top:var(--s-2)}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header>
+  <a class="wordmark" href="#top" id="top">Petal and Stem</a>
+  <nav aria-label="Main">
+    <a href="#subscriptions">Subscriptions</a>
+    <a href="#weddings">Weddings</a>
+    <a href="#how">How it works</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="main">
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="g">
+    <div class="tile lead">
+      <h1 id="hero-title" class="rv" style="--i:0">Flowers for every week, and for your wedding day.</h1>
+      <p class="rv" style="--i:1">Petal and Stem is a small florist in Bristol. We arrange weekly flower subscriptions for homes and offices, and flowers for weddings.</p>
+      <div class="lead-actions rv" style="--i:2">
+        <a class="btn" href="#subscriptions">Explore subscriptions</a>
+        <a class="btn" href="#weddings">Wedding flowers</a>
+      </div>
+    </div>
+
+    <figure class="tile hero-photo rv" style="--i:1;margin:0">
+      <img src="https://cdn.stocksnap.io/img-thumbs/960w/I5U0KA81R5.jpg" width="960" height="640" loading="eager" fetchpriority="high" alt="A hand-tied bouquet of mixed flowers against a plain background">
+      <figcaption>Photo: <a href="https://stocksnap.io/photo/bouquet-flowers-I5U0KA81R5" rel="noopener">Paulina Lohunko</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license noopener">CC0</a>, via Openverse</figcaption>
+    </figure>
+
+    <div class="tile specimen">
+      <svg class="drift" viewBox="0 0 200 220" aria-hidden="true" focusable="false">
+        <path d="M100 210 C100 170 98 130 100 40"/>
+        <path d="M100 150 C70 140 50 120 44 92 C70 96 92 116 100 150"/>
+        <path d="M100 118 C128 110 150 92 156 62 C128 66 106 86 100 118"/>
+        <path d="M100 80 C84 72 74 56 74 36 C92 42 102 56 100 80"/>
+        <path d="M60 210 H140"/>
+      </svg>
+      <p class="label">Specimen: bouquet, hand-tied<br>Bristol</p>
+    </div>
+
+    <div class="tile">
+      <h2 style="font-size:var(--step-1)">Weekly</h2>
+      <p>A regular arrangement on a set day, planned around the season, for as long as you want it.</p>
+    </div>
+  </div>
+</section>
+
+<section id="subscriptions" aria-labelledby="sub-title">
+  <div class="proof">
+    <figure style="margin:0">
+      <img src="https://cdn.stocksnap.io/img-thumbs/960w/U5LYW9UWS0.jpg" width="960" height="640" loading="lazy" alt="Pink and white tulips in full bloom">
+      <figcaption>Photo: <a href="https://stocksnap.io/photo/tulips-flowers-U5LYW9UWS0" rel="noopener">Alisa Anton</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license noopener">CC0</a>, via Openverse</figcaption>
+    </figure>
+    <div>
+      <h2 id="sub-title">Weekly flower subscriptions</h2>
+      <p>The same florist, the same day, a fresh arrangement made from what is in season. Good for a kitchen table, a reception desk or a home that always needs a little colour.</p>
+    </div>
+  </div>
+</section>
+
+<section id="weddings" aria-labelledby="wed-title">
+  <div class="details">
+    <div>
+      <h2 id="wed-title">Wedding flowers</h2>
+      <ul class="rules">
+        <li>
+          <h3>Bouquets and buttonholes</h3>
+          <p>Bridal bouquets, bridesmaids' flowers, and buttonholes for the day, planned with you around your colours and season.</p>
+        </li>
+        <li>
+          <h3>Ceremony and tables</h3>
+          <p>Arrangements for the venue, the ceremony space and the tables, arranged to suit the room.</p>
+        </li>
+        <li>
+          <h3>Planned with you</h3>
+          <p>We talk through your date, your venue and what you like, then agree the flowers before the day.</p>
+        </li>
+      </ul>
+    </div>
+    <figure style="margin:0">
+      <img src="https://cdn.stocksnap.io/img-thumbs/960w/GJQGLWOMOY.jpg" width="960" height="641" loading="lazy" alt="A close view of wedding flowers arranged for a bride">
+      <figcaption>Photo: <a href="https://stocksnap.io/photo/wedding-flowers-GJQGLWOMOY" rel="noopener">Beauty and Fashion</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license noopener">CC0</a>, via Openverse</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="how" aria-labelledby="how-title">
+  <h2 id="how-title">How it works</h2>
+  <dl>
+    <dt>Where</dt>
+    <dd>We are based in Bristol.</dd>
+    <dt>Subscriptions</dt>
+    <dd>Choose your start date, then receive a regular arrangement each week.</dd>
+    <dt>Weddings</dt>
+    <dd>Get in touch with your date and venue, and we arrange a planning conversation.</dd>
+    <dt>Pricing</dt>
+    <dd>Details are given when you get in touch.</dd>
+  </dl>
+</section>
+
+<section id="contact" aria-labelledby="close-title">
+  <div class="close">
+    <h2 id="close-title" class="visually-hidden" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Get in touch</h2>
+    <p>Tell us your week, or your wedding date.</p>
+    <a class="btn" href="#how">Get in touch</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="footer-row">
+    <div>
+      <p class="wordmark" style="margin:0;font-size:var(--step-1)">Petal and Stem</p>
+      <small>Bristol florist. Weekly subscriptions and wedding flowers.</small>
+    </div>
+    <nav aria-label="Footer">
+      <a href="#subscriptions">Subscriptions</a>
+      <a href="#weddings">Weddings</a>
+      <a href="#how">How it works</a>
+      <a href="#top">Back to top</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

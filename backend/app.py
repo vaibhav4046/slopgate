@@ -78,6 +78,7 @@ from slopgate.design import delta as design_delta
 from slopgate.design.house import house_tells
 from slopgate.design.frames import frame_failed
 from slopgate.design.learn import STAR_WEIGHT, TasteLedger
+from slopgate.design.learn import seed_path as taste_seed_path
 from slopgate.design.recipes import PAGES as BRIEF_PAGES
 from slopgate.slop import (diagnose_html, load_labeled_corpus,
                             load_patterns, remediate_html)
@@ -182,7 +183,7 @@ _feedback = make_feedback_store()
 # The taste ledger (design_brief genomes): the feedback table when DATABASE_URL is set, a JSON file when
 # SLOPGATE_TASTE_LEDGER_PATH is set, else process memory. Its own store instance, so the rebuild
 # feedback list in memory is never crowded out by ledger rows.
-_ledger = TasteLedger(make_taste_store())
+_ledger = TasteLedger(make_taste_store(), seed=taste_seed_path())  # judge-verdict prior when the ledger is empty
 
 
 class ReportIn(BaseModel):

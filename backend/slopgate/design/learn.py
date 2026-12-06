@@ -22,10 +22,12 @@ so the result is a pure function of (name, weights, variation, rng_seed).
 from __future__ import annotations
 
 import hashlib
+import json
 import random
 from collections import deque
 from fnmatch import fnmatchcase
 from functools import lru_cache
+from pathlib import Path
 
 from . import genome as G
 from .directions import KEYS
@@ -79,6 +81,21 @@ MIN_HAMMING = 3
 CANDIDATES = 8
 N_CAP = 40
 STAR_WEIGHT = 3  # a human rating counts three times a check score
+# Blind LLM-judge verdicts (scripts/seed_ledger_from_judging.py): one verdict is one observation, a third of a
+# human star rating. A win is rating 5, a loss 1, a tie 3 (half a win). They are not human ratings.
+JUDGE_WEIGHT = 1
+JUDGE_SOURCE = "blind-llm-judge"
+SEED_PATH = Path(__file__).resolve().parents[2] / "data" / "taste-seed.json"
+_REWARD_KINDS = ("g", "g2", "gd")
+
+
+def seed_path() -> str | None:
+    """SLOPGATE_TASTE_SEED_PATH, default data/taste-seed.json; "off" disables the seed."""
+    from ..config import env
+    value = env("TASTE_SEED_PATH")
+    if value and value.lower() in ("off", "none", "0"):
+        return None
+    return value or str(SEED_PATH)
 # (axis, value pattern, pseudo-observations at rating 1): the house look's ingredients start demoted
 HARD_NEGATIVE = (("type", "Instrument Serif+*", 3), ("type", "Playfair Display+*", 2), ("type", "Cormorant Garamond+*", 1),
                  ("colour", "light/single-accent/grain", 3), ("colour", "light/*/grain", 1),
@@ -88,6 +105,18 @@ HARD_NEGATIVE = (("type", "Instrument Serif+*", 3), ("type", "Playfair Display+*
 @lru_cache(maxsize=None)
 def _prior(axis: str, value: str) -> int:
     return sum(n for a, pat, n in HARD_NEGATIVE if a == axis and fnmatchcase(value, pat))
+
+
+def _seed_would_lift_house_look(key: str, n: int, total: float) -> bool:
+    """LLM-judge seed rows may not raise a value the anti-slop priors demote (e.g. motif=blobs): a page can win
+    a blind vote for other reasons, and the house look must stay demoted. Losses on those values still load."""
+    kind, _, rest = key.partition(":")
+    if kind == "gd":
+        rest = rest.partition(":")[2]
+    if kind not in ("g", "gd") or "=" not in rest or n <= 0:
+        return False
+    axis, _, value = rest.partition("=")
+    return _prior(axis, value) > 0 and total / n > 3.0
 
 
 def _capped(stat: dict | None) -> dict | None:
@@ -102,7 +131,7 @@ class TasteLedger:
     (FeedbackStore: the feedback table in production, memory or a JSON file locally) every row is also written
     there, and the ledger reloads its aggregates from it at start."""
 
-    def __init__(self, store=None):
+    def __init__(self, store=None, seed=None):
         self.store = store
         self.agg: dict[str, list[float]] = {}
         self.history: deque = deque(maxlen=HISTORY)
@@ -111,12 +140,34 @@ class TasteLedger:
         self.passes: dict[str, list[int]] = {}
         self.rated: dict[str, int] = {}
         self.found: dict[str, int] = {}
+        self.judged: dict[str, int] = {}
+        self.seed: dict | None = None
         if store is not None:
             try:
                 for key, s in store.stats().items():
                     self._load(key, int(s["n"]), float(s["sum"]))
             except Exception:  # noqa: BLE001 - a broken store means "start empty", never a crash
                 pass
+        # The seed is a prior for an empty ledger only: once real rewards exist they alone drive the sampler,
+        # so seed rows are never mixed with, double-counted into, or written to the store.
+        if seed and not any(k.partition(":")[0] in _REWARD_KINDS for k in self.agg):
+            self.seed = self._load_seed(seed)
+
+    def _load_seed(self, path) -> dict | None:
+        """Load a taste-seed.json (scripts/seed_ledger_from_judging.py) into memory. Missing or broken: None."""
+        try:
+            with open(path, encoding="utf-8") as fh:
+                data = json.load(fh)
+            rows = [(k, int(v[0]), float(v[1])) for k, v in data["stats"].items()
+                    if k.partition(":")[0] in (*_REWARD_KINDS, "gjudge")]
+        except (OSError, ValueError, TypeError, KeyError, IndexError, AttributeError):
+            return None
+        for key, n, total in rows:
+            if _seed_would_lift_house_look(key, n, total):
+                continue
+            self._load(key, n, total)
+        return {"source": data.get("source"), "verdicts": data.get("verdicts"),
+                "weight_per_verdict": data.get("weight_per_verdict")}
 
     def _load(self, key: str, n: int, total: float) -> None:
         kind, _, rest = key.partition(":")
@@ -130,6 +181,8 @@ class TasteLedger:
             self.found[rest] = self.found.get(rest, 0) + n
         elif kind == "grate":
             self.rated[rest] = self.rated.get(rest, 0) + n
+        elif kind == "gjudge":
+            self.judged[rest] = self.judged.get(rest, 0) + n
         elif kind == "gpass":
             gid, _, tail = rest.partition(":")
             k, _, f = tail.partition(":")
@@ -167,6 +220,14 @@ class TasteLedger:
         self.reward(gid, genome, stars, STAR_WEIGHT)
         self._write(gid, [(f"grate:{gid}", max(1, min(5, int(stars))))])
 
+    def record_judged(self, genome: dict, domain: str | None, won: bool | None, source: str = JUDGE_SOURCE) -> None:
+        """One blind judge verdict on a page built from `genome`: won True/False, None for a tie. Weighted
+        JUDGE_WEIGHT; its rows carry build id `judge:{source}` and one `gjudge:{source}` row, never `grate`."""
+        rating = 3 if won is None else 5 if won else 1
+        tag = f"judge:{source}"
+        self.reward(tag, genome, rating, JUDGE_WEIGHT, domain)
+        self._write(tag, [(f"gjudge:{source}", rating)])
+
     def log_pass(self, gid: str, findings: int) -> int:
         """Record one check_site pass; returns its number (0 for the first check of this genome)."""
         n = len(self.passes.get(gid, []))
@@ -202,7 +263,8 @@ class TasteLedger:
         pairs = sorted(((k[3:], v[0], v[1] / v[0]) for k, v in self.agg.items() if k.startswith("g2:") and v[0] >= 3),
                        key=lambda x: (-x[2], -x[1], x[0]))[:5]
         return {"space_size": space_size(), "builds": len(self.emitted), "checked": len(self.passes),
-                "rated": len(self.rated), "checks_total": sum(len(p) for p in self.passes.values()),
+                "rated": len(self.rated), "judged": sum(self.judged.values()), "seed": self.seed,
+                "checks_total": sum(len(p) for p in self.passes.values()),
                 "findings_first_pass_mean": round(sum(firsts) / len(firsts), 2) if firsts else None,
                 "findings_last_pass_mean": round(sum(lasts) / len(lasts), 2) if lasts else None,
                 "top_synergies": [{"pair": k, "n": n, "mean_rating": round(m, 2)} for k, n, m in pairs],
