@@ -50,7 +50,7 @@ function readA11y() {
     measuredWith: str(raw.measured_with),
     limits: str(raw.limits),
     top: str(top.label) && num(top.pages) !== null ? { label: str(top.label), pages: num(top.pages)!, contrast: str(top.rule) === "color-contrast" } : null,
-    cost: cost && Number(str(cost.alone)) > 0 && Number(str(cost.polira)) > 0 ? { alone: Number(str(cost.alone)), polira: Number(str(cost.polira)) } : null,
+    cost: (num(cost.alone) ?? 0) > 0 && (num(cost.polira) ?? 0) > 0 ? { alone: num(cost.alone)!, polira: num(cost.polira)! } : null,
   };
 }
 

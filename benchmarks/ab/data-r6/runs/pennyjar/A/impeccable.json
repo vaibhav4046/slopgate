@@ -1,0 +1,244 @@
+[
+  {
+    "antipattern": "gray-on-color",
+    "name": "Gray text on colored background",
+    "description": "Gray text looks washed out on colored backgrounds. Use a darker shade of the background color instead, or white/near-white for contrast.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\697344727174\\scratchpad\\ab\\runs\\pennyjar\\A\\index.html",
+    "line": 387,
+    "snippet": "text #5d6b63 on bg #2f9e6b"
+  },
+  {
+    "antipattern": "low-contrast",
+    "name": "Low contrast text",
+    "description": "Text does not meet WCAG AA contrast requirements (4.5:1 for body, 3:1 for large text). Increase the contrast between text and background.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\697344727174\\scratchpad\\ab\\runs\\pennyjar\\A\\index.html",
+    "line": 387,
+    "snippet": "1.7:1 (need 4.5:1) — text #5d6b63 on #2f9e6b"
+  },
+  {
+    "antipattern": "low-contrast",
+    "name": "Low contrast text",
+    "description": "Text does not meet WCAG AA contrast requirements (4.5:1 for body, 3:1 for large text). Increase the contrast between text and background.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\697344727174\\scratchpad\\ab\\runs\\pennyjar\\A\\index.html",
+    "line": 398,
+    "snippet": "3.2:1 (need 4.5:1) — text #2f9e6b on #fbf7f0 (and 5 more)"
+  },
+  {
+    "antipattern": "low-contrast",
+    "name": "Low contrast text",
+    "description": "Text does not meet WCAG AA contrast requirements (4.5:1 for body, 3:1 for large text). Increase the contrast between text and background.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\697344727174\\scratchpad\\ab\\runs\\pennyjar\\A\\index.html",
+    "line": 402,
+    "snippet": "3.4:1 (need 4.5:1) — text #ffffff on #2f9e6b (and 2 more)"
+  },
+  {
+    "antipattern": "low-contrast",
+    "name": "Low contrast text",
+    "description": "Text does not meet WCAG AA contrast requirements (4.5:1 for body, 3:1 for large text). Increase the contrast between text and background.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\697344727174\\scratchpad\\ab\\runs\\pennyjar\\A\\index.html",
+    "line": 490,
+    "snippet": "2.9:1 (need 4.5:1) — text #2f9e6b on #f4ede1"
+  },
+  {
+    "antipattern": "low-contrast",
+    "name": "Low contrast text",
+    "description": "Text does not meet WCAG AA contrast requirements (4.5:1 for body, 3:1 for large text). Increase the contrast between text and background.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\697344727174\\scratchpad\\ab\\runs\\pennyjar\\A\\index.html",
+    "line": 630,
+    "snippet": "3.0:1 (need 4.5:1) — text #eaf5f0 on #2f9e6b"
+  },
+  {
+    "antipattern": "low-contrast",
+    "name": "Low contrast text",
+    "description": "Text does not meet WCAG AA contrast requirements (4.5:1 for body, 3:1 for large text). Increase the contrast between text and background.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\697344727174\\scratchpad\\ab\\runs\\pennyjar\\A\\index.html",
+    "line": 387,
+    "snippet": ":hover state 3.5:1 (need 4.5:1) — text #1f2a24 on #298b5e"
+  },
+  {
+    "antipattern": "low-contrast",
+    "name": "Low contrast text",
+    "description": "Text does not meet WCAG AA contrast requirements (4.5:1 for body, 3:1 for large text). Increase the contrast between text and background.",
+    "severity": "advisory",
+    "category": "quality",
+    "file": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\697344727174\\scratchpad\\ab\\runs\\pennyjar\\A\\index.html",
+    "line": 402,
+    "snippet": ":hover state 4.2:1 (need 4.5:1) — text #ffffff on #298b5e (and 1 more)",
+    "advisory": true
+  },
+  {
+    "antipattern": "icon-tile-stack",
+    "name": "Icon tile stacked above heading",
+    "description": "A small rounded-square icon container above a heading is the universal AI feature-card template — every generator outputs this exact shape. Try a side-by-side icon and heading, or let the icon sit in flow without its own container.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\697344727174\\scratchpad\\ab\\runs\\pennyjar\\A\\index.html",
+    "line": 470,
+    "snippet": "48x48px icon tile above h3 \"Goal-based jars\""
+  },
+  {
+    "antipattern": "icon-tile-stack",
+    "name": "Icon tile stacked above heading",
+    "description": "A small rounded-square icon container above a heading is the universal AI feature-card template — every generator outputs this exact shape. Try a side-by-side icon and heading, or let the icon sit in flow without its own container.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\697344727174\\scratchpad\\ab\\runs\\pennyjar\\A\\index.html",
+    "line": 475,
+    "snippet": "48x48px icon tile above h3 \"Automatic round-ups\""
+  },
+  {
+    "antipattern": "icon-tile-stack",
+    "name": "Icon tile stacked above heading",
+    "description": "A small rounded-square icon container above a heading is the universal AI feature-card template — every generator outputs this exact shape. Try a side-by-side icon and heading, or let the icon sit in flow without its own container.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\697344727174\\scratchpad\\ab\\runs\\pennyjar\\A\\index.html",
+    "line": 480,
+    "snippet": "48x48px icon tile above h3 \"Clear progress\""
+  },
+  {
+    "antipattern": "hero-eyebrow-chip",
+    "name": "Hero eyebrow / pill chip",
+    "description": "A tiny uppercase letter-spaced label sitting immediately above an oversized hero headline — or the same shape rendered as a pill chip — is now the default AI SaaS hero. Drop the eyebrow, integrate the kicker into the headline, or run it as a navigation breadcrumb instead.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\697344727174\\scratchpad\\ab\\runs\\pennyjar\\A\\index.html",
+    "line": 399,
+    "snippet": "eyebrow chip (tracked-caps) \"Savings made simple\" above h1 \"Every penny counts. Watch yours add up.\""
+  },
+  {
+    "antipattern": "cramped-padding",
+    "name": "Cramped padding",
+    "description": "Text is too close to the edge of its container. Two shapes: (1) an element with its own text where the space between the rendered text and the border box is too small for the font size, and (2) a wrapper whose children's text lands flush against a visible boundary (border, outline, or non-transparent background) with nothing to inset it. Add at least 8px (ideally 12–16px) of space inside bordered, outlined, or colored containers.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\697344727174\\scratchpad\\ab\\runs\\pennyjar\\A\\index.html",
+    "line": 449,
+    "snippet": "<div> \"strip\": children flush against bg on right/left (no inset)"
+  },
+  {
+    "antipattern": "cramped-padding",
+    "name": "Cramped padding",
+    "description": "Text is too close to the edge of its container. Two shapes: (1) an element with its own text where the space between the rendered text and the border box is too small for the font size, and (2) a wrapper whose children's text lands flush against a visible boundary (border, outline, or non-transparent background) with nothing to inset it. Add at least 8px (ideally 12–16px) of space inside bordered, outlined, or colored containers.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\697344727174\\scratchpad\\ab\\runs\\pennyjar\\A\\index.html",
+    "line": 487,
+    "snippet": "<section> \"demo\": children flush against bg on all sides (no inset)"
+  },
+  {
+    "antipattern": "kicker-above-heading",
+    "name": "Kicker / eyebrow label above heading",
+    "description": "A tiny tracked uppercase or small-caps label sitting as its own block directly above a heading is banned outright, repeated or not. Generated kickers never earn their place: the heading carries its own weight. Delete the label and let the heading speak; if the words matter, work them into the heading or the body.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\697344727174\\scratchpad\\ab\\runs\\pennyjar\\A\\index.html",
+    "line": 0,
+    "snippet": "kicker \"Features\" above h2 \"Small habits, big results\""
+  },
+  {
+    "antipattern": "kicker-above-heading",
+    "name": "Kicker / eyebrow label above heading",
+    "description": "A tiny tracked uppercase or small-caps label sitting as its own block directly above a heading is banned outright, repeated or not. Generated kickers never earn their place: the heading carries its own weight. Delete the label and let the heading speak; if the words matter, work them into the heading or the body.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\697344727174\\scratchpad\\ab\\runs\\pennyjar\\A\\index.html",
+    "line": 0,
+    "snippet": "kicker \"Goal planner\" above h2 \"How long until you get there?\""
+  },
+  {
+    "antipattern": "kicker-above-heading",
+    "name": "Kicker / eyebrow label above heading",
+    "description": "A tiny tracked uppercase or small-caps label sitting as its own block directly above a heading is banned outright, repeated or not. Generated kickers never earn their place: the heading carries its own weight. Delete the label and let the heading speak; if the words matter, work them into the heading or the body.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\697344727174\\scratchpad\\ab\\runs\\pennyjar\\A\\index.html",
+    "line": 0,
+    "snippet": "kicker \"How it works\" above h2 \"Three steps to your first jar\""
+  },
+  {
+    "antipattern": "kicker-above-heading",
+    "name": "Kicker / eyebrow label above heading",
+    "description": "A tiny tracked uppercase or small-caps label sitting as its own block directly above a heading is banned outright, repeated or not. Generated kickers never earn their place: the heading carries its own weight. Delete the label and let the heading speak; if the words matter, work them into the heading or the body.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\697344727174\\scratchpad\\ab\\runs\\pennyjar\\A\\index.html",
+    "line": 0,
+    "snippet": "kicker \"Stories\" above h2 \"Saving that feels good\""
+  },
+  {
+    "antipattern": "kicker-above-heading",
+    "name": "Kicker / eyebrow label above heading",
+    "description": "A tiny tracked uppercase or small-caps label sitting as its own block directly above a heading is banned outright, repeated or not. Generated kickers never earn their place: the heading carries its own weight. Delete the label and let the heading speak; if the words matter, work them into the heading or the body.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\697344727174\\scratchpad\\ab\\runs\\pennyjar\\A\\index.html",
+    "line": 0,
+    "snippet": "kicker \"Pricing\" above h2 \"Start free, upgrade when you want more\""
+  },
+  {
+    "antipattern": "kicker-above-heading",
+    "name": "Kicker / eyebrow label above heading",
+    "description": "A tiny tracked uppercase or small-caps label sitting as its own block directly above a heading is banned outright, repeated or not. Generated kickers never earn their place: the heading carries its own weight. Delete the label and let the heading speak; if the words matter, work them into the heading or the body.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\697344727174\\scratchpad\\ab\\runs\\pennyjar\\A\\index.html",
+    "line": 0,
+    "snippet": "kicker \"FAQ\" above h2 \"Questions, answered\""
+  },
+  {
+    "antipattern": "cream-palette",
+    "name": "Cream / beige palette",
+    "description": "A warm cream or beige page background has become the default \"tasteful\" AI surface, reached for by reflex. Choose a background that comes from a deliberate palette, not the safe warm off-white.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\697344727174\\scratchpad\\ab\\runs\\pennyjar\\A\\index.html",
+    "line": 0,
+    "snippet": "cream/beige page background rgb(251, 247, 240)"
+  },
+  {
+    "antipattern": "shape-assembled-illustration",
+    "name": "Shape-assembled illustration",
+    "description": "A large inline SVG that builds a pictorial scene from a pile of primitive shapes reads as placeholder clip art, not illustration. Icons, logos, and data graphics are fine at their scale; a hero-sized visual deserves real artwork, a photograph, or a deliberately drawn graphic.",
+    "severity": "advisory",
+    "category": "slop",
+    "file": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\697344727174\\scratchpad\\ab\\runs\\pennyjar\\A\\index.html",
+    "line": 0,
+    "snippet": "inline <svg> scene: 16 primitive shapes, ~300x360px, 5 fill colors",
+    "advisory": true
+  },
+  {
+    "antipattern": "dark-glow",
+    "name": "Glowing shadow accents",
+    "description": "Colored glow shadows — a zero-offset chromatic halo (box- or text-shadow) on any background, or any colored blurred shadow on a dark background — are the default \"cool\" look of AI-generated UIs. Use neutral elevation shadows and subtle, purposeful lighting instead.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\697344727174\\scratchpad\\ab\\runs\\pennyjar\\A\\index.html",
+    "line": 0,
+    "snippet": "Colored box-shadow glow (#3c2d14) on dark page"
+  },
+  {
+    "antipattern": "radial-halo",
+    "name": "Radial-gradient background halo",
+    "description": "A chromatic radial-gradient wash — saturated at the center, fading to transparent — used as a decorative background glow on a dark page. Same tell as glowing shadows, drawn with a gradient instead of a shadow. Ground the surface with a solid or subtly shifted background instead.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\697344727174\\scratchpad\\ab\\runs\\pennyjar\\A\\index.html",
+    "line": 0,
+    "snippet": "radial-gradient halo (#d9f2e6 → transparent) on dark page"
+  }
+]

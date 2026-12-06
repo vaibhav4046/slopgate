@@ -738,3 +738,18 @@ def test_named_styles_put_the_style_in_the_headline_itself():
     assert "7rem" in CANON["dark-academia"]["hero"][1] and "oxblood" in CANON["dark-academia"]["hero"][0]
     assert "box-shadow:0 6px 0" in CANON["playful-kids"]["hero"][1] and "chunky" in CANON["playful-kids"]["hero"][0]
     assert "pre-wrap" in CANON["cyberpunk"]["hero"][1] and "terminal" in CANON["cyberpunk"]["hero"][0]
+
+
+def test_a_second_server_instance_sees_briefs_and_passes_the_first_one_wrote():
+    """Serverless hosting runs several instances on one database: a brief issued by one must be rateable and
+    countable on another, which re-reads the store instead of trusting what it loaded at start."""
+    from slopgate.store import FeedbackStore
+    shared = FeedbackStore()  # stands in for the shared Postgres table
+    first, second = L.TasteLedger(shared), L.TasteLedger(shared)
+    gid = "gfgpvm37-35j"
+    first.emit(gid, {}, None)
+    first.log_pass(gid, 3)
+    assert gid not in second.emitted and second.passes.get(gid) is None
+    assert second.sync(min_gap=0) is True
+    assert gid in second.emitted and second.passes[gid] == [3]
+    assert second.log_pass(gid, 1) == 1  # the next pass is number 1, not a fresh "pass 0"

@@ -1,6 +1,6 @@
 {
   "name": "slopgate-remote",
-  "description": "Polira design harness over remote MCP: design_brief, find_images, check_site and rate_design give your agent a design direction, CC0 photos, guardrails and a check loop while it builds a page. Nothing to install locally. Polira was formerly SlopGate; ids keep the old name.",
+  "description": "Polira accessibility harness over remote MCP: design_brief, find_images, check_site, hear_page and rate_design give your agent a design direction, CC0 photos, WCAG 2.2 AA checks with exact fixes and a screen-reader-style readout of the page while it builds. Nothing to install locally. Polira was formerly SlopGate; ids keep the old name.",
   "version": "0.4.0",
   "author": {
     "name": "Vaibhav Lalwani",
@@ -9,12 +9,13 @@
   "repository": "https://github.com/vaibhav4046/slopgate",
   "license": "MIT",
   "keywords": [
-    "design",
-    "web-design",
+    "accessibility",
+    "wcag",
+    "a11y",
     "frontend",
     "mcp",
     "remote",
-    "anti-slop"
+    "screen-reader"
   ],
   "mcpServers": {
     "polira": {

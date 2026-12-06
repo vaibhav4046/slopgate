@@ -1,0 +1,188 @@
+[
+  {
+    "antipattern": "hard-offset-shadow",
+    "name": "Hard offset shadow",
+    "description": "A visible, unblurred shadow displaced by at least 4px can belong to an intentional neobrutalist direction. Check whether it fits the intended design; this is a review prompt, not evidence of AI authorship or a request to remove it automatically. Waive intentional uses with data-impeccable-ignore=\"hard-offset-shadow\".",
+    "severity": "advisory",
+    "category": "quality",
+    "file": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\697344727174\\scratchpad\\ab\\runs\\formvoid\\P\\index.html",
+    "line": 675,
+    "snippet": "box-shadow: 4px 4px 0 #171611: hard offset with no blur; check whether this belongs to the intended visual direction",
+    "advisory": true
+  },
+  {
+    "antipattern": "hard-offset-shadow",
+    "name": "Hard offset shadow",
+    "description": "A visible, unblurred shadow displaced by at least 4px can belong to an intentional neobrutalist direction. Check whether it fits the intended design; this is a review prompt, not evidence of AI authorship or a request to remove it automatically. Waive intentional uses with data-impeccable-ignore=\"hard-offset-shadow\".",
+    "severity": "advisory",
+    "category": "quality",
+    "file": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\697344727174\\scratchpad\\ab\\runs\\formvoid\\P\\index.html",
+    "line": 676,
+    "snippet": "box-shadow: 4px 4px 0 #171611: hard offset with no blur; check whether this belongs to the intended visual direction",
+    "advisory": true
+  },
+  {
+    "antipattern": "hard-offset-shadow",
+    "name": "Hard offset shadow",
+    "description": "A visible, unblurred shadow displaced by at least 4px can belong to an intentional neobrutalist direction. Check whether it fits the intended design; this is a review prompt, not evidence of AI authorship or a request to remove it automatically. Waive intentional uses with data-impeccable-ignore=\"hard-offset-shadow\".",
+    "severity": "advisory",
+    "category": "quality",
+    "file": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\697344727174\\scratchpad\\ab\\runs\\formvoid\\P\\index.html",
+    "line": 677,
+    "snippet": "box-shadow: 4px 4px 0 #171611: hard offset with no blur; check whether this belongs to the intended visual direction",
+    "advisory": true
+  },
+  {
+    "antipattern": "hard-offset-shadow",
+    "name": "Hard offset shadow",
+    "description": "A visible, unblurred shadow displaced by at least 4px can belong to an intentional neobrutalist direction. Check whether it fits the intended design; this is a review prompt, not evidence of AI authorship or a request to remove it automatically. Waive intentional uses with data-impeccable-ignore=\"hard-offset-shadow\".",
+    "severity": "advisory",
+    "category": "quality",
+    "file": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\697344727174\\scratchpad\\ab\\runs\\formvoid\\P\\index.html",
+    "line": 678,
+    "snippet": "box-shadow: 4px 4px 0 #171611: hard offset with no blur; check whether this belongs to the intended visual direction",
+    "advisory": true
+  },
+  {
+    "antipattern": "hard-offset-shadow",
+    "name": "Hard offset shadow",
+    "description": "A visible, unblurred shadow displaced by at least 4px can belong to an intentional neobrutalist direction. Check whether it fits the intended design; this is a review prompt, not evidence of AI authorship or a request to remove it automatically. Waive intentional uses with data-impeccable-ignore=\"hard-offset-shadow\".",
+    "severity": "advisory",
+    "category": "quality",
+    "file": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\697344727174\\scratchpad\\ab\\runs\\formvoid\\P\\index.html",
+    "line": 949,
+    "snippet": "box-shadow: 6px 6px 0 #171611: hard offset with no blur; check whether this belongs to the intended visual direction",
+    "advisory": true
+  },
+  {
+    "antipattern": "tight-leading",
+    "name": "Tight line height",
+    "description": "Line height below 1.3x the font size makes multi-line text hard to read. Use 1.5 to 1.7 for body text so lines have room to breathe.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\697344727174\\scratchpad\\ab\\runs\\formvoid\\P\\index.html",
+    "line": 655,
+    "snippet": "line-height 1.02x (need >=1.3)"
+  },
+  {
+    "antipattern": "cramped-padding",
+    "name": "Cramped padding",
+    "description": "Text is too close to the edge of its container. Two shapes: (1) an element with its own text where the space between the rendered text and the border box is too small for the font size, and (2) a wrapper whose children's text lands flush against a visible boundary (border, outline, or non-transparent background) with nothing to inset it. Add at least 8px (ideally 12–16px) of space inside bordered, outlined, or colored containers.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\697344727174\\scratchpad\\ab\\runs\\formvoid\\P\\index.html",
+    "line": 682,
+    "snippet": "<div> \"works-grid\": children flush against border-left on left (no inset)"
+  },
+  {
+    "antipattern": "cramped-padding",
+    "name": "Cramped padding",
+    "description": "Text is too close to the edge of its container. Two shapes: (1) an element with its own text where the space between the rendered text and the border box is too small for the font size, and (2) a wrapper whose children's text lands flush against a visible boundary (border, outline, or non-transparent background) with nothing to inset it. Add at least 8px (ideally 12–16px) of space inside bordered, outlined, or colored containers.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\697344727174\\scratchpad\\ab\\runs\\formvoid\\P\\index.html",
+    "line": 909,
+    "snippet": "<section> \"sec\": children flush against bg on top/bottom (no inset)"
+  },
+  {
+    "antipattern": "kicker-above-heading",
+    "name": "Kicker / eyebrow label above heading",
+    "description": "A tiny tracked uppercase or small-caps label sitting as its own block directly above a heading is banned outright, repeated or not. Generated kickers never earn their place: the heading carries its own weight. Delete the label and let the heading speak; if the words matter, work them into the heading or the body.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\697344727174\\scratchpad\\ab\\runs\\formvoid\\P\\index.html",
+    "line": 0,
+    "snippet": "kicker \"Selected works\" above h2 \"Built, mostly.\""
+  },
+  {
+    "antipattern": "kicker-above-heading",
+    "name": "Kicker / eyebrow label above heading",
+    "description": "A tiny tracked uppercase or small-caps label sitting as its own block directly above a heading is banned outright, repeated or not. Generated kickers never earn their place: the heading carries its own weight. Delete the label and let the heading speak; if the words matter, work them into the heading or the body.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\697344727174\\scratchpad\\ab\\runs\\formvoid\\P\\index.html",
+    "line": 0,
+    "snippet": "kicker \"Services\" above h2 \"What we take on.\""
+  },
+  {
+    "antipattern": "kicker-above-heading",
+    "name": "Kicker / eyebrow label above heading",
+    "description": "A tiny tracked uppercase or small-caps label sitting as its own block directly above a heading is banned outright, repeated or not. Generated kickers never earn their place: the heading carries its own weight. Delete the label and let the heading speak; if the words matter, work them into the heading or the body.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\697344727174\\scratchpad\\ab\\runs\\formvoid\\P\\index.html",
+    "line": 0,
+    "snippet": "kicker \"A — Architecture\" above h3 \"New build\""
+  },
+  {
+    "antipattern": "kicker-above-heading",
+    "name": "Kicker / eyebrow label above heading",
+    "description": "A tiny tracked uppercase or small-caps label sitting as its own block directly above a heading is banned outright, repeated or not. Generated kickers never earn their place: the heading carries its own weight. Delete the label and let the heading speak; if the words matter, work them into the heading or the body.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\697344727174\\scratchpad\\ab\\runs\\formvoid\\P\\index.html",
+    "line": 0,
+    "snippet": "kicker \"B — Adaptation\" above h3 \"Reuse & retrofit\""
+  },
+  {
+    "antipattern": "kicker-above-heading",
+    "name": "Kicker / eyebrow label above heading",
+    "description": "A tiny tracked uppercase or small-caps label sitting as its own block directly above a heading is banned outright, repeated or not. Generated kickers never earn their place: the heading carries its own weight. Delete the label and let the heading speak; if the words matter, work them into the heading or the body.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\697344727174\\scratchpad\\ab\\runs\\formvoid\\P\\index.html",
+    "line": 0,
+    "snippet": "kicker \"C — Interiors\" above h3 \"Rooms & fit-out\""
+  },
+  {
+    "antipattern": "kicker-above-heading",
+    "name": "Kicker / eyebrow label above heading",
+    "description": "A tiny tracked uppercase or small-caps label sitting as its own block directly above a heading is banned outright, repeated or not. Generated kickers never earn their place: the heading carries its own weight. Delete the label and let the heading speak; if the words matter, work them into the heading or the body.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\697344727174\\scratchpad\\ab\\runs\\formvoid\\P\\index.html",
+    "line": 0,
+    "snippet": "kicker \"D — Research\" above h3 \"Studies & advice\""
+  },
+  {
+    "antipattern": "kicker-above-heading",
+    "name": "Kicker / eyebrow label above heading",
+    "description": "A tiny tracked uppercase or small-caps label sitting as its own block directly above a heading is banned outright, repeated or not. Generated kickers never earn their place: the heading carries its own weight. Delete the label and let the heading speak; if the words matter, work them into the heading or the body.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\697344727174\\scratchpad\\ab\\runs\\formvoid\\P\\index.html",
+    "line": 0,
+    "snippet": "kicker \"Process\" above h2 \"Four moves.\""
+  },
+  {
+    "antipattern": "kicker-above-heading",
+    "name": "Kicker / eyebrow label above heading",
+    "description": "A tiny tracked uppercase or small-caps label sitting as its own block directly above a heading is banned outright, repeated or not. Generated kickers never earn their place: the heading carries its own weight. Delete the label and let the heading speak; if the words matter, work them into the heading or the body.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\697344727174\\scratchpad\\ab\\runs\\formvoid\\P\\index.html",
+    "line": 0,
+    "snippet": "kicker \"Studio\" above h2 \"Who draws.\""
+  },
+  {
+    "antipattern": "kicker-above-heading",
+    "name": "Kicker / eyebrow label above heading",
+    "description": "A tiny tracked uppercase or small-caps label sitting as its own block directly above a heading is banned outright, repeated or not. Generated kickers never earn their place: the heading carries its own weight. Delete the label and let the heading speak; if the words matter, work them into the heading or the body.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\697344727174\\scratchpad\\ab\\runs\\formvoid\\P\\index.html",
+    "line": 0,
+    "snippet": "kicker \"Contact\" above h2 \"Start a brief.\""
+  },
+  {
+    "antipattern": "em-dash-overuse",
+    "name": "Em-dash overuse",
+    "description": "Em-dash saturation in body copy is an AI cadence tell. Advisory only: humans use em-dashes legitimately, so this fires only on saturation — at least 8 em-dashes (— or --) at a density near one per 500 characters of body text — never on a long article that uses a few. Prefer commas, colons, periods, or parentheses.",
+    "severity": "advisory",
+    "category": "slop",
+    "file": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\697344727174\\scratchpad\\ab\\runs\\formvoid\\P\\index.html",
+    "line": 0,
+    "snippet": "16 em-dashes in body text",
+    "advisory": true
+  }
+]

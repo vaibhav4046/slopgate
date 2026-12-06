@@ -1,0 +1,569 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Static Bloom Festival</title>
+<meta name="description" content="Static Bloom: a weekend music festival in a glass meadow. Two days, three stages, one very loud bloom.">
+<style>
+  :root {
+    --void: #07000f;
+    --panel: #120624;
+    --pink: #ff2bd6;
+    --cyan: #00f0ff;
+    --lime: #b6ff00;
+    --sun: #ffe600;
+    --chrome: linear-gradient(180deg, #ffffff 0%, #c9d6ff 45%, #6b7bb8 50%, #e8f4ff 55%, #ffffff 100%);
+    --text: #f4eaff;
+    --muted: #b9a6d6;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background: var(--void);
+    color: var(--text);
+    font-family: "Trebuchet MS", "Verdana", system-ui, sans-serif;
+    line-height: 1.5;
+    overflow-x: hidden;
+    padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px));
+  }
+  a { color: var(--cyan); }
+  img, svg { max-width: 100%; }
+
+  /* ---------- background layers ---------- */
+  #stars {
+    position: fixed; inset: 0; width: 100%; height: 100%;
+    z-index: -3; pointer-events: none;
+  }
+  .grid-floor {
+    position: fixed; left: -50%; right: -50%; bottom: -10%; height: 55vh;
+    background-image:
+      linear-gradient(var(--pink) 1px, transparent 1px),
+      linear-gradient(90deg, var(--pink) 1px, transparent 1px);
+    background-size: 56px 56px;
+    transform: perspective(420px) rotateX(62deg);
+    transform-origin: center bottom;
+    opacity: .35;
+    z-index: -2;
+    animation: floor 4s linear infinite;
+    mask-image: linear-gradient(transparent, #000 60%);
+    -webkit-mask-image: linear-gradient(transparent, #000 60%);
+  }
+  @keyframes floor { from { background-position: 0 0, 0 0; } to { background-position: 0 56px, 0 0; } }
+  .scanlines {
+    position: fixed; inset: 0; pointer-events: none; z-index: 50;
+    background: repeating-linear-gradient(to bottom, rgba(0,0,0,0) 0 2px, rgba(0,0,0,.18) 2px 3px);
+    mix-blend-mode: multiply;
+  }
+
+  /* ---------- nav ---------- */
+  header.top {
+    position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    padding-block: 14px;
+    background: rgba(7,0,15,.78);
+    backdrop-filter: blur(6px);
+    border-bottom: 2px solid var(--pink);
+    box-shadow: 0 0 18px rgba(255,43,214,.45);
+    margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
+    padding-inline: max(16px, env(safe-area-inset-left, 0px));
+  }
+  .logo-mini {
+    font: 900 1.3rem "Impact", "Arial Black", sans-serif;
+    letter-spacing: .08em; text-transform: uppercase;
+    background: var(--chrome); -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 0 6px var(--cyan));
+  }
+  nav ul { display: flex; flex-wrap: wrap; gap: 6px 16px; list-style: none; margin: 0; padding: 0; }
+  nav a {
+    color: var(--text); text-decoration: none; text-transform: uppercase;
+    font-size: .8rem; letter-spacing: .14em; padding: 4px 2px;
+    border-bottom: 2px solid transparent;
+  }
+  nav a:hover, nav a:focus-visible { color: var(--lime); border-color: var(--lime); outline: none; text-shadow: 0 0 8px var(--lime); }
+
+  /* ---------- hero ---------- */
+  .hero { text-align: center; padding-block: 56px 40px; position: relative; }
+  .kicker {
+    display: inline-block; font-size: .8rem; letter-spacing: .3em; text-transform: uppercase;
+    color: var(--void); background: var(--cyan); padding: 4px 12px; transform: rotate(-2deg);
+    box-shadow: 4px 4px 0 var(--pink);
+  }
+  h1.glitch {
+    position: relative; margin: 22px 0 8px;
+    font: 900 clamp(3.2rem, 14vw, 9.5rem)/0.9 "Impact", "Arial Black", sans-serif;
+    text-transform: uppercase; letter-spacing: -.01em;
+    background: var(--chrome); -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 0 4px #fff) drop-shadow(0 0 22px var(--pink));
+    animation: flicker 6s infinite;
+  }
+  h1.glitch::before, h1.glitch::after {
+    content: attr(data-text); position: absolute; left: 0; right: 0; top: 0;
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    pointer-events: none;
+  }
+  h1.glitch::before { background: linear-gradient(90deg, var(--cyan), transparent); transform: translate(-3px, 0); opacity: .75; animation: glitchA 3.2s infinite steps(1); }
+  h1.glitch::after  { background: linear-gradient(90deg, transparent, var(--pink)); transform: translate(3px, 0); opacity: .75; animation: glitchB 2.7s infinite steps(1); }
+  @keyframes glitchA { 0%,90%,100% { clip-path: inset(0 0 100% 0); } 92% { clip-path: inset(10% 0 60% 0); } 96% { clip-path: inset(55% 0 20% 0); } }
+  @keyframes glitchB { 0%,85%,100% { clip-path: inset(100% 0 0 0); } 88% { clip-path: inset(30% 0 40% 0); } 94% { clip-path: inset(70% 0 5% 0); } }
+  @keyframes flicker { 0%,96%,100% { opacity: 1; } 97% { opacity: .55; } 98% { opacity: 1; } 99% { opacity: .7; } }
+
+  .tagline {
+    font: 700 clamp(1rem, 2.6vw, 1.35rem) "Trebuchet MS", sans-serif;
+    color: var(--lime); text-shadow: 0 0 10px rgba(182,255,0,.6);
+    margin: 0 0 6px; text-transform: uppercase; letter-spacing: .12em;
+  }
+  .meta { color: var(--muted); margin: 0; }
+
+  .countdown {
+    display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin: 30px auto 0; padding: 0; list-style: none;
+  }
+  .countdown li {
+    min-width: 84px; padding: 10px 8px 8px;
+    background: var(--panel);
+    border: 2px solid var(--cyan);
+    box-shadow: 0 0 14px rgba(0,240,255,.4), inset 0 0 12px rgba(0,240,255,.15);
+  }
+  .countdown b { display: block; font: 900 2.2rem "Impact", sans-serif; color: var(--sun); text-shadow: 0 0 10px var(--sun); font-variant-numeric: tabular-nums; }
+  .countdown span { font-size: .72rem; text-transform: uppercase; letter-spacing: .2em; color: var(--muted); }
+
+  .btn {
+    display: inline-block; margin-top: 30px; padding: 14px 28px;
+    font: 900 1rem "Impact", sans-serif; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--void); background: linear-gradient(90deg, var(--pink), var(--sun));
+    border: 0; text-decoration: none; cursor: pointer;
+    box-shadow: 0 0 0 3px var(--void), 0 0 0 5px var(--pink), 0 0 26px var(--pink);
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .btn:hover, .btn:focus-visible { transform: translateY(-2px) scale(1.03); box-shadow: 0 0 0 3px var(--void), 0 0 0 5px var(--lime), 0 0 34px var(--lime); outline: none; }
+  .btn.ghost { background: none; color: var(--cyan); box-shadow: inset 0 0 0 2px var(--cyan), 0 0 16px rgba(0,240,255,.5); margin-left: 10px; }
+
+  /* ---------- marquee ---------- */
+  .marquee {
+    overflow: hidden; white-space: nowrap; margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
+    background: var(--lime); color: var(--void);
+    border-block: 3px solid var(--void); box-shadow: 0 0 20px var(--lime);
+    transform: rotate(-1.4deg); padding-block: 8px; margin-block: 36px;
+  }
+  .marquee-track { display: inline-block; animation: marquee 22s linear infinite; font: 900 1.25rem "Impact", sans-serif; text-transform: uppercase; letter-spacing: .08em; }
+  .marquee-track span { margin-right: 28px; }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* ---------- sections ---------- */
+  section { padding-block: 40px; }
+  h2 {
+    font: 900 clamp(2rem, 6vw, 3.4rem)/1 "Impact", sans-serif;
+    text-transform: uppercase; margin: 0 0 18px; color: var(--cyan);
+    text-shadow: 3px 3px 0 var(--pink), 0 0 18px rgba(0,240,255,.5);
+  }
+  h2 small { display: block; font: 700 .85rem "Trebuchet MS", sans-serif; letter-spacing: .3em; color: var(--lime); text-shadow: none; margin-bottom: 6px; }
+  .panel {
+    background: linear-gradient(160deg, rgba(255,43,214,.12), rgba(0,240,255,.06)), var(--panel);
+    border: 2px solid var(--pink); box-shadow: 0 0 22px rgba(255,43,214,.3);
+    padding: 22px; border-radius: 4px;
+  }
+  .about p { max-width: 68ch; margin: 0 0 14px; font-size: 1.05rem; }
+  .about .big { font-size: 1.35rem; color: var(--sun); text-shadow: 0 0 8px rgba(255,230,0,.5); }
+
+  /* ---------- lineup ---------- */
+  .lineup {
+    display: grid; gap: 16px;
+    grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));
+    list-style: none; padding: 0; margin: 0;
+  }
+  .act {
+    position: relative; min-width: 0;
+    padding: 18px 16px 16px;
+    background: var(--panel);
+    border: 2px solid var(--cyan);
+    box-shadow: 0 0 16px rgba(0,240,255,.25);
+    transition: transform .2s ease, box-shadow .2s ease, border-color .2s;
+  }
+  .act:hover { transform: translateY(-4px) rotate(-.6deg); border-color: var(--pink); box-shadow: 0 0 26px rgba(255,43,214,.6); }
+  .act .stage-tag {
+    position: absolute; top: -12px; right: 10px; font-size: .68rem; font-weight: 700;
+    letter-spacing: .15em; text-transform: uppercase; padding: 3px 8px;
+    background: var(--void); color: var(--lime); border: 1px solid var(--lime);
+  }
+  .act h3 { margin: 4px 0 4px; font: 900 1.5rem "Impact", sans-serif; text-transform: uppercase; color: var(--text); overflow-wrap: anywhere; }
+  .act .genre { margin: 0 0 8px; color: var(--pink); font-weight: 700; text-transform: uppercase; font-size: .78rem; letter-spacing: .12em; }
+  .act .time { margin: 0; color: var(--muted); font-size: .92rem; font-variant-numeric: tabular-nums; }
+  .act.headliner { border-color: var(--sun); box-shadow: 0 0 22px rgba(255,230,0,.45); }
+  .act.headliner h3 { color: var(--sun); text-shadow: 0 0 10px rgba(255,230,0,.5); }
+
+  /* ---------- schedule ---------- */
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .tab {
+    font: 900 .95rem "Impact", sans-serif; letter-spacing: .1em; text-transform: uppercase;
+    padding: 10px 18px; cursor: pointer; background: var(--void); color: var(--cyan);
+    border: 2px solid var(--cyan); transition: background .15s, color .15s;
+  }
+  .tab[aria-selected="true"] { background: var(--cyan); color: var(--void); box-shadow: 0 0 16px var(--cyan); }
+  .tab:focus-visible { outline: 3px dashed var(--lime); outline-offset: 2px; }
+  .sched-row {
+    display: grid; grid-template-columns: minmax(70px, 110px) 1fr auto; gap: 12px; align-items: baseline;
+    padding: 12px 4px; border-bottom: 1px dashed rgba(255,43,214,.45);
+  }
+  .sched-row:last-child { border-bottom: 0; }
+  .sched-row .t { font: 900 1.05rem "Impact", sans-serif; color: var(--sun); font-variant-numeric: tabular-nums; }
+  .sched-row .n { font-weight: 700; overflow-wrap: anywhere; }
+  .sched-row .s { font-size: .75rem; text-transform: uppercase; letter-spacing: .14em; color: var(--lime); white-space: nowrap; }
+  @media (max-width: 520px) {
+    .sched-row { grid-template-columns: 1fr; gap: 2px; }
+  }
+
+  /* ---------- tickets ---------- */
+  .tickets { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); }
+  .ticket {
+    position: relative; text-align: center; padding: 26px 18px 22px; background: var(--panel);
+    border: 2px dashed var(--lime); box-shadow: 0 0 18px rgba(182,255,0,.25);
+  }
+  .ticket::before, .ticket::after {
+    content: ""; position: absolute; top: 50%; width: 22px; height: 22px; border-radius: 50%;
+    background: var(--void); transform: translateY(-50%); border: 2px solid var(--lime);
+  }
+  .ticket::before { left: -13px; } .ticket::after { right: -13px; }
+  .ticket h3 { margin: 0; font: 900 1.6rem "Impact", sans-serif; text-transform: uppercase; color: var(--pink); }
+  .ticket .price { font: 900 2.8rem "Impact", sans-serif; color: var(--lime); text-shadow: 0 0 12px rgba(182,255,0,.6); margin: 8px 0; }
+  .ticket ul { list-style: none; padding: 0; margin: 0 0 16px; color: var(--muted); font-size: .92rem; }
+  .ticket ul li::before { content: "✦ "; color: var(--cyan); }
+  .ticket.hot { border-color: var(--pink); box-shadow: 0 0 26px rgba(255,43,214,.5); }
+  .ticket.hot .badge {
+    position: absolute; top: -12px; left: 50%; transform: translateX(-50%) rotate(-3deg);
+    background: var(--sun); color: var(--void); font-weight: 900; font-size: .72rem; letter-spacing: .18em; padding: 3px 10px; white-space: nowrap;
+  }
+  .ticket .btn { margin-top: 0; font-size: .9rem; padding: 12px 22px; }
+
+  /* ---------- venue / info ---------- */
+  .info-grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); }
+  .info-grid h3 { font: 900 1.3rem "Impact", sans-serif; color: var(--cyan); text-transform: uppercase; margin: 0 0 8px; }
+  .info-grid p { margin: 0 0 8px; color: var(--muted); }
+  .blink { animation: blink 1.1s steps(2, start) infinite; color: var(--lime); }
+  @keyframes blink { to { visibility: hidden; } }
+
+  /* ---------- newsletter ---------- */
+  form.signup { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+  form.signup input {
+    flex: 1 1 220px; min-width: 0; padding: 12px 14px;
+    background: var(--void); color: var(--text); border: 2px solid var(--cyan); font: 1rem "Trebuchet MS", sans-serif;
+  }
+  form.signup input:focus-visible { outline: none; box-shadow: 0 0 14px var(--cyan); }
+  .status { min-height: 1.4em; color: var(--lime); margin: 8px 0 0; font-weight: 700; }
+
+  footer {
+    margin-top: 40px; padding-block: 28px 40px; text-align: center; color: var(--muted); font-size: .85rem;
+    border-top: 2px solid var(--pink); box-shadow: 0 -10px 20px rgba(255,43,214,.2);
+  }
+  footer .logo-mini { font-size: 1.6rem; display: inline-block; margin-bottom: 8px; }
+
+  /* ---------- motion preferences ---------- */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+  @media (max-width: 600px) {
+    .btn.ghost { margin-left: 0; margin-top: 12px; display: block; }
+    .grid-floor { height: 40vh; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="stars" aria-hidden="true"></canvas>
+<div class="grid-floor" aria-hidden="true"></div>
+<div class="scanlines" aria-hidden="true"></div>
+
+<header class="top">
+  <div class="logo-mini">Static Bloom</div>
+  <nav aria-label="Primary">
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#lineup">Lineup</a></li>
+      <li><a href="#schedule">Schedule</a></li>
+      <li><a href="#tickets">Tickets</a></li>
+      <li><a href="#info">Info</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <div class="hero">
+    <span class="kicker">Two days · Three stages · Zero signal loss</span>
+    <h1 class="glitch" data-text="STATIC BLOOM">STATIC BLOOM</h1>
+    <p class="tagline">A weekend music festival in a glass meadow</p>
+    <p class="meta">Saturday &amp; Sunday · June 12–13, 2027 · Glass Meadow, Fernhollow Valley</p>
+
+    <ul class="countdown" id="countdown" aria-label="Time until gates open">
+      <li><b id="cd-d">00</b><span>Days</span></li>
+      <li><b id="cd-h">00</b><span>Hours</span></li>
+      <li><b id="cd-m">00</b><span>Minutes</span></li>
+      <li><b id="cd-s">00</b><span>Seconds</span></li>
+    </ul>
+
+    <a class="btn" href="#tickets">Get passes</a>
+    <a class="btn ghost" href="#lineup">See lineup</a>
+  </div>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track" id="marquee-track"></div>
+  </div>
+
+  <section id="about" class="about">
+    <h2><small>// transmission 001</small>What is it?</h2>
+    <div class="panel">
+      <p class="big">Static Bloom is what happens when a dial-up modem, a glitter cannon and a field of wildflowers all decide to throw a party.</p>
+      <p>Two days of synth-pop, breakbeat, shoegaze, and whatever the DJs find in the bargain bin at midnight. Three stages sit under a sky of projected static, and the Bloom Tent hosts late-night sets that bend the signal until sunrise.</p>
+      <p>Bring water, a friend, and a sun hat you can wear proudly. Glowsticks are encouraged. Dial-up sounds are not.</p>
+    </div>
+  </section>
+
+  <section id="lineup">
+    <h2><small>// now loading</small>The lineup</h2>
+    <ul class="lineup">
+      <li class="act headliner"><span class="stage-tag">Main Stage</span><p class="genre">Chrome Pop</p><h3>Neon Mirage</h3><p class="time">Sat · 9:30 PM</p></li>
+      <li class="act headliner"><span class="stage-tag">Main Stage</span><p class="genre">Electro Shoegaze</p><h3>Pixel Saints</h3><p class="time">Sun · 9:30 PM</p></li>
+      <li class="act"><span class="stage-tag">Bloom Tent</span><p class="genre">Breakbeat</p><h3>Cassette Ghost</h3><p class="time">Sat · 11:00 PM</p></li>
+      <li class="act"><span class="stage-tag">Glow Dome</span><p class="genre">Synthwave</p><h3>Vector Orchid</h3><p class="time">Sat · 7:00 PM</p></li>
+      <li class="act"><span class="stage-tag">Main Stage</span><p class="genre">Dream Dial-Up</p><h3>Lo-Fi Lilies</h3><p class="time">Sun · 4:15 PM</p></li>
+      <li class="act"><span class="stage-tag">Bloom Tent</span><p class="genre">Acid Jazz</p><h3>The Modem Choir</h3><p class="time">Sun · 1:00 AM</p></li>
+      <li class="act"><span class="stage-tag">Glow Dome</span><p class="genre">Bass Garden</p><h3>Sine Wave Witch</h3><p class="time">Sun · 8:00 PM</p></li>
+      <li class="act"><span class="stage-tag">Bloom Tent</span><p class="genre">Glitch Folk</p><h3>Velvet Buffer</h3><p class="time">Sat · 3:30 PM</p></li>
+    </ul>
+  </section>
+
+  <section id="schedule">
+    <h2><small>// timetable.exe</small>Schedule</h2>
+    <div class="tabs" role="tablist" aria-label="Festival day">
+      <button class="tab" role="tab" aria-selected="true" aria-controls="day-panel" id="tab-sat" data-day="sat">Saturday</button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="day-panel" id="tab-sun" data-day="sun">Sunday</button>
+    </div>
+    <div class="panel" role="tabpanel" id="day-panel" aria-labelledby="tab-sat"></div>
+  </section>
+
+  <section id="tickets">
+    <h2><small>// buy the signal</small>Passes</h2>
+    <div class="tickets">
+      <article class="ticket">
+        <h3>Day Bloom</h3>
+        <div class="price">$89</div>
+        <ul><li>One day, all stages</li><li>Free water refills</li><li>Glow wristband</li></ul>
+        <a class="btn" href="#tickets" data-buy="Day Bloom">Choose</a>
+      </article>
+      <article class="ticket hot">
+        <span class="badge">Most Wanted</span>
+        <h3>Full Static</h3>
+        <div class="price">$165</div>
+        <ul><li>Both days, all stages</li><li>Bloom Tent late access</li><li>Festival tote + sticker sheet</li></ul>
+        <a class="btn" href="#tickets" data-buy="Full Static">Choose</a>
+      </article>
+      <article class="ticket">
+        <h3>Signal Booster</h3>
+        <div class="price">$310</div>
+        <ul><li>Everything in Full Static</li><li>Shaded VIP lounge</li><li>Priority entry and a fan-cooler</li></ul>
+        <a class="btn" href="#tickets" data-buy="Signal Booster">Choose</a>
+      </article>
+    </div>
+    <p class="status" id="buy-status" role="status" aria-live="polite"></p>
+  </section>
+
+  <section id="info">
+    <h2><small>// readme.txt</small>Info</h2>
+    <div class="info-grid">
+      <div class="panel">
+        <h3>Getting there</h3>
+        <p>Glass Meadow sits 25 minutes from Fernhollow Station. Shuttles run every 20 minutes from the station lot.</p>
+        <p>Parking is limited. Carpool and be a hero.</p>
+      </div>
+      <div class="panel">
+        <h3>What to bring</h3>
+        <p>Refillable bottle, sunscreen, earplugs, a poncho, and a phone charger. Clear bags only.</p>
+        <p>Camping passes available from the Bloom Store.</p>
+      </div>
+      <div class="panel">
+        <h3>Accessibility</h3>
+        <p>Step-free routes to all stages, quiet rest zones, and free personal assistance on request. Email <span>hello@staticbloom.example</span>.</p>
+      </div>
+    </div>
+    <div class="panel" style="margin-top:18px">
+      <h3 style="font:900 1.3rem Impact,sans-serif;color:var(--pink);text-transform:uppercase;margin:0 0 6px">Join the mailing list <span class="blink">_</span></h3>
+      <p style="color:var(--muted);margin:0">Lineup drops, early-bird codes, and the occasional 3 a.m. transmission.</p>
+      <form class="signup" id="signup" novalidate>
+        <label for="email" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Email address</label>
+        <input id="email" type="email" placeholder="you@signal.net" autocomplete="email" required>
+        <button class="btn" type="submit">Subscribe</button>
+      </form>
+      <p class="status" id="signup-status" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="logo-mini">Static Bloom</div>
+  <p>© 2027 Static Bloom Festival. All signals reserved. Made with glitter, caffeine, and a 56k-era nostalgia.</p>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  // ---------- starfield ----------
+  var canvas = document.getElementById("stars");
+  var ctx = canvas.getContext("2d");
+  var stars = [];
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var palette = ["#ff2bd6", "#00f0ff", "#b6ff00", "#ffe600", "#ffffff"];
+
+  function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    var count = Math.min(160, Math.floor(window.innerWidth * window.innerHeight / 9000));
+    stars = [];
+    for (var i = 0; i < count; i++) {
+      stars.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 1.8 + 0.4,
+        s: Math.random() * 0.6 + 0.1,
+        c: palette[(Math.random() * palette.length) | 0],
+        t: Math.random() * Math.PI * 2
+      });
+    }
+  }
+
+  function draw(time) {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    for (var i = 0; i < stars.length; i++) {
+      var st = stars[i];
+      if (!reduce) {
+        st.y += st.s;
+        if (st.y > canvas.height) { st.y = -2; st.x = Math.random() * canvas.width; }
+      }
+      var tw = 0.55 + 0.45 * Math.sin(time / 500 + st.t);
+      ctx.globalAlpha = tw;
+      ctx.fillStyle = st.c;
+      ctx.beginPath();
+      ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    if (!reduce) requestAnimationFrame(draw);
+  }
+
+  resize();
+  requestAnimationFrame(draw);
+  window.addEventListener("resize", resize);
+  if (reduce) draw(0);
+
+  // ---------- marquee ----------
+  var words = ["Static Bloom", "Glass Meadow", "June 12–13", "Three Stages", "Bring Glowsticks", "No Dial-Up Allowed", "Sunrise Set"];
+  var track = document.getElementById("marquee-track");
+  var html = "";
+  for (var r = 0; r < 2; r++) {
+    for (var w = 0; w < words.length; w++) {
+      html += "<span>" + words[w] + " ✦</span>";
+    }
+  }
+  track.innerHTML = html;
+
+  // ---------- countdown ----------
+  var target = new Date(2027, 5, 12, 12, 0, 0).getTime(); // June 12, 2027, noon local
+  var els = {
+    d: document.getElementById("cd-d"),
+    h: document.getElementById("cd-h"),
+    m: document.getElementById("cd-m"),
+    s: document.getElementById("cd-s")
+  };
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function tick() {
+    var diff = Math.max(0, target - Date.now());
+    var d = Math.floor(diff / 86400000);
+    var h = Math.floor(diff / 3600000) % 24;
+    var m = Math.floor(diff / 60000) % 60;
+    var s = Math.floor(diff / 1000) % 60;
+    els.d.textContent = pad(d);
+    els.h.textContent = pad(h);
+    els.m.textContent = pad(m);
+    els.s.textContent = pad(s);
+  }
+  tick();
+  setInterval(tick, 1000);
+
+  // ---------- schedule ----------
+  var schedule = {
+    sat: [
+      ["2:00 PM", "Gates + Glow Check-in", "All", "Doors"],
+      ["3:30 PM", "Velvet Buffer", "Bloom Tent", "Glitch Folk"],
+      ["7:00 PM", "Vector Orchid", "Glow Dome", "Synthwave"],
+      ["9:30 PM", "Neon Mirage", "Main Stage", "Headliner"],
+      ["11:00 PM", "Cassette Ghost", "Bloom Tent", "Breakbeat"],
+      ["1:00 AM", "Sunrise Static DJ Set", "Glow Dome", "Late"]
+    ],
+    sun: [
+      ["12:00 PM", "Brunch Bloom + Open Mic", "Bloom Tent", "Free"],
+      ["2:00 PM", "Wildflower Yoga Jam", "Meadow Field", "Calm"],
+      ["4:15 PM", "Lo-Fi Lilies", "Main Stage", "Dream Dial-Up"],
+      ["8:00 PM", "Sine Wave Witch", "Glow Dome", "Bass Garden"],
+      ["9:30 PM", "Pixel Saints", "Main Stage", "Headliner"],
+      ["1:00 AM", "The Modem Choir", "Bloom Tent", "Acid Jazz"]
+    ]
+  };
+  var panel = document.getElementById("day-panel");
+  var tabs = document.querySelectorAll(".tab");
+
+  function renderDay(day) {
+    var rows = schedule[day].map(function (row) {
+      return '<div class="sched-row">' +
+        '<span class="t">' + row[0] + '</span>' +
+        '<span class="n">' + row[1] + '</span>' +
+        '<span class="s">' + row[2] + ' · ' + row[3] + '</span>' +
+        '</div>';
+    }).join("");
+    panel.innerHTML = rows;
+    tabs.forEach(function (t) {
+      var on = t.getAttribute("data-day") === day;
+      t.setAttribute("aria-selected", on ? "true" : "false");
+      t.setAttribute("tabindex", on ? "0" : "-1");
+    });
+    panel.setAttribute("aria-labelledby", "tab-" + day);
+  }
+
+  tabs.forEach(function (t) {
+    t.addEventListener("click", function () { renderDay(t.getAttribute("data-day")); });
+    t.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+        var next = t.nextElementSibling || tabs[0];
+        if (e.key === "ArrowLeft") next = t.previousElementSibling || tabs[tabs.length - 1];
+        next.focus();
+        renderDay(next.getAttribute("data-day"));
+      }
+    });
+  });
+  renderDay("sat");
+
+  // ---------- tickets (demo only, no payment) ----------
+  var buyStatus = document.getElementById("buy-status");
+  document.querySelectorAll("[data-buy]").forEach(function (btn) {
+    btn.addEventListener("click", function (e) {
+      e.preventDefault();
+      buyStatus.textContent = "> " + btn.getAttribute("data-buy") + " pass reserved in your cart. Checkout opens in the next transmission.";
+    });
+  });
+
+  // ---------- newsletter (demo only) ----------
+  var form = document.getElementById("signup");
+  var signupStatus = document.getElementById("signup-status");
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var input = document.getElementById("email");
+    var val = input.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) {
+      signupStatus.textContent = "! Signal lost. Please enter a valid email address.";
+      input.focus();
+      return;
+    }
+    signupStatus.textContent = "> Connected. Watch your inbox for the next lineup drop.";
+    input.value = "";
+  });
+})();
+</script>
+</body>
+</html>

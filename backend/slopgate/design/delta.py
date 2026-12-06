@@ -201,6 +201,7 @@ def check_genome(html: str, genome_id: str, ledger=None, extra: list[dict] | Non
     pass_no = 0
     genome_id = str(genome_id).strip().lower()  # one ledger key per genome, however the caller spells it
     if ledger is not None:
+        ledger.sync()  # another server instance may have issued this brief or logged earlier passes
         previous = [x for x in ledger.passes.get(genome_id, []) if x >= 0]
         pass_no = ledger.log_pass(genome_id, count)
         # Only genomes a brief actually issued earn rewards, and only for the first MAX_PASSES checks: a caller

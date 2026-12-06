@@ -232,7 +232,12 @@ round-5 axe failures on these same 24 requests, so some of the gain may be fitti
 - **Sample size.** 24 requests is small. A swing of 2 or 3 pages moves the result.
 - **Cost.** Polira's version costs more: in round 6 about 7 times the cost of asking Haiku for WCAG AA
   ($0.24 against $0.033 a page) and about 2.3 times the time, because the model reads a brief and checks its work.
+- **Strict flags.** Some label-in-name flags are strict readings: Spoke & Chain's logo shows "&" while its name says "and". axe-core flags it, and we did not test with voice-control software, so we cannot say how often such a flag would stop a real user.
 - **Accessibility.** Automated tools catch only part of WCAG. A clean axe run is not conformance; no disabled
   person tested these pages.
+- **The checker and the outside detector overlap.** Part of Polira's design lint is modelled on Impeccable's rules, so a low Impeccable count is partly agreement. axe-core, which we did not write, is the independent measure, and Polira's checks were tuned against its results on these same 24 requests.
+- **Significance.** Polira won 26 of 48 blind comparisons in round 6 (14 of 24 for Opus, 12 of 24 for Sonnet): about even, not a win. In round 5, 29 of 48 gives a two-sided sign-test p-value of about 0.19.
+- **Baselines not run.** Haiku given the free axe-core MCP server, and a 3-pass self-check loop without Polira's checks. Both would show how much of the gain is Polira's checks rather than a loop.
+- **Reproduce.** Raw runs, axe results, judge verdicts and the unblinding key for round 6 are in `benchmarks/ab/data-r6/`; `python benchmarks/ab/rebuild_r6.py` recomputes the table above from them. Rounds 1 to 5 are summarised here but their raw runs are not in the repo.
 - **Tuning.** We changed the harness between rounds after reading the judges' reasons, and the same 24
   requests were used each round. Some of the gain may be fitting to these 24 requests.

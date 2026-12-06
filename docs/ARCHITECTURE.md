@@ -39,6 +39,42 @@ flowchart LR
 5. **Check.** `check_site` with the `genome_id` runs the design lint, the house-style tells, the empty-frame checks and the content checks, and returns the pass number and a surgical delta in the genome's own tokens. The agent applies it and checks again. It stops when clean or after 3 passes (`MAX_PASSES`).
 6. **Learn.** Each of the first 3 checks of a genome this server issued adds its lint reward to the ledger. `rate_design` adds the user's stars 3 times (`STAR_WEIGHT`). The next brief draws from the updated posteriors.
 
+## One agent session, and what happens when something fails
+
+```mermaid
+sequenceDiagram
+    participant A as Coding agent
+    participant M as MCP /mcp (FastAPI, stateless)
+    participant L as Taste ledger (Postgres)
+    A->>M: design_brief(product)
+    M->>L: issue genome_id (gemit row)
+    M-->>A: brief, at most 12,000 characters
+    loop at most 3 passes
+        A->>M: check_site(html, genome_id)
+        M->>L: re-read store, log pass n
+        M-->>A: findings + exact edits
+        A->>A: apply the edits
+    end
+    A->>M: hear_page(html)
+    M-->>A: spoken lines, "!" = WCAG 2.2 problem
+    A->>M: rate_design(genome_id, stars)
+```
+
+A real recorded session of this loop, with every call timed, is in `benchmarks/live-session-physio/`.
+
+| What goes wrong | What happens | Where |
+|---|---|---|
+| A `url` points at a private, loopback or metadata address, or redirects to one | Refused (400); every redirect is re-checked | `guard.py` |
+| The page cannot be fetched | 502 with a short message; the agent can pass `html` instead | `app.py` `_fetch` |
+| Too many calls from one IP | 429, with separate hourly buckets for cheap and costly routes | `guard.py` `RateLimiter` |
+| Pasted HTML over 300,000 characters | 413 | `app.py` |
+| A tool argument has the wrong type or range | A tool error (`invalid arguments: ...`), not a server error | `mcp_http.py` |
+| The photo search fails | The brief uses its SVG art instead; a brief never fails because of photos | `brief.py` `_found_photos` |
+| The brief would exceed 12,000 characters | Trimmed through fixed levels until it fits; a test covers every style and page type | `brief.py` `TRIM` |
+| The database is slow or down | Writes are logged and kept in memory; reads keep what the instance already knows | `store.py`, `learn.py` `sync` |
+| Another server instance issued a brief or logged a pass | The ledger re-reads the store (at most every 2 s), so ratings and pass numbers agree across instances | `learn.py` `sync` |
+| The page's own text tries to give the agent orders | It is read out between `--- page text ... ---` markers, and no page line can start with `!`, so it cannot pass as a finding | `hear.py` `hear_text` |
+
 ## Module map
 
 Design harness, in `backend/slopgate/design/`:

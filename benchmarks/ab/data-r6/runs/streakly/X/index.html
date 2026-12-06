@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Streakly is a simple habit tracker that turns daily progress into streaks you actually want to keep.">
+<title>Streakly: Build habits that stick</title>
+<style>
+  /* Colour tokens. Every text pairing below meets WCAG 2.2 AA (4.5:1 for text, 3:1 for UI boundaries). */
+  :root {
+    --bg: #faf8f4;
+    --surface: #f3efe8;
+    --fg: #1c1a17;
+    --muted: #625c55;
+    --card: #ffffff;
+    --line: #e6e0d6;
+    --control: #7d766c;
+    --accent: #c2410c;
+    --accent-fg: #ffffff;
+    --accent-soft: #fdeee6;
+    --done: #1f7a52;
+    --done-fg: #ffffff;
+    --shadow: 0 1px 2px rgba(40, 25, 10, .04), 0 18px 40px -18px rgba(40, 25, 10, .18);
+    --glow: rgba(194, 65, 12, .10);
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #12110f;
+      --surface: #181613;
+      --fg: #f5f0e9;
+      --muted: #a8a095;
+      --card: #1e1b18;
+      --line: #2e2a25;
+      --control: #8a8277;
+      --accent: #ff8a5c;
+      --accent-fg: #1a0f08;
+      --accent-soft: #2a1f18;
+      --done: #4cc38f;
+      --done-fg: #0d1f16;
+      --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 18px 40px -18px rgba(0, 0, 0, .6);
+      --glow: rgba(255, 138, 92, .12);
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #12110f;
+    --surface: #181613;
+    --fg: #f5f0e9;
+    --muted: #a8a095;
+    --card: #1e1b18;
+    --line: #2e2a25;
+    --control: #8a8277;
+    --accent: #ff8a5c;
+    --accent-fg: #1a0f08;
+    --accent-soft: #2a1f18;
+    --done: #4cc38f;
+    --done-fg: #0d1f16;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 18px 40px -18px rgba(0, 0, 0, .6);
+    --glow: rgba(255, 138, 92, .12);
+    color-scheme: dark;
+  }
+
+  :root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font: 15px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    overflow-x: hidden;
+  }
+  img { max-width: 100%; }
+  a { color: inherit; }
+  h1, h2, h3 { line-height: 1.12; margin: 0; }
+  h1, h2 {
+    font-family: ui-serif, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+    font-weight: 500; letter-spacing: -0.02em;
+  }
+  h3 { font-weight: 650; letter-spacing: -0.01em; }
+  p { margin: 0; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+  .skip {
+    position: absolute; left: 16px; top: 8px; z-index: 20; padding: 10px 16px;
+    background: var(--fg); color: var(--bg); border-radius: 999px; text-decoration: none;
+    font-weight: 600; transform: translateY(-200%);
+  }
+  .skip:focus { transform: none; }
+
+  .wrap { max-width: 1080px; margin: 0 auto; }
+  section { padding-block: 96px; scroll-margin-top: 72px; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-size: 12px; font-weight: 650; letter-spacing: .12em;
+    text-transform: uppercase; color: var(--accent); margin-bottom: 18px;
+  }
+  .eyebrow::before { content: ""; width: 22px; height: 1px; background: currentColor; }
+  .lead { color: var(--muted); font-size: 18px; max-width: 56ch; margin-top: 18px; }
+  h2 { font-size: clamp(30px, 4.2vw, 44px); max-width: 22ch; }
+
+  /* Header */
+  header.site {
+    position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5;
+    background: color-mix(in srgb, var(--bg) 86%, transparent);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  header.site .wrap {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    padding-block: 14px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 750; font-size: 17px; text-decoration: none; letter-spacing: -0.01em; }
+  .logo {
+    width: 30px; height: 30px; border-radius: 9px;
+    background: linear-gradient(145deg, var(--accent), color-mix(in srgb, var(--accent) 70%, #000));
+    display: grid; place-items: center; color: var(--accent-fg); font-family: ui-serif, Georgia, serif;
+    font-size: 17px; font-weight: 600; box-shadow: inset 0 1px 0 rgba(255,255,255,.25);
+  }
+  nav.links { display: flex; align-items: center; gap: 22px; }
+  nav.links a:not(.btn) { text-decoration: none; color: var(--muted); font-size: 14px; }
+  nav.links a:not(.btn):hover { color: var(--fg); }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 44px; padding: 12px 22px; border-radius: 999px; border: 1px solid transparent;
+    font: inherit; font-size: 15px; font-weight: 600; text-decoration: none; cursor: pointer;
+    background: var(--accent); color: var(--accent-fg);
+    box-shadow: 0 1px 0 rgba(255,255,255,.18) inset, 0 8px 22px -10px var(--accent);
+    transition: transform .15s ease, filter .15s ease;
+  }
+  .btn:hover { filter: brightness(1.06); transform: translateY(-1px); }
+  .btn:active { transform: translateY(0); }
+  .btn.ghost { background: transparent; color: var(--fg); border-color: var(--control); box-shadow: none; }
+  .btn.small { min-height: 38px; padding: 8px 16px; font-size: 14px; box-shadow: none; }
+
+  /* Hero */
+  .hero {
+    padding-top: 80px; padding-bottom: 88px; position: relative; isolation: isolate;
+  }
+  .hero::before {
+    content: ""; position: absolute; inset: -40px 0 auto; height: 620px; z-index: -1; pointer-events: none;
+    background: radial-gradient(60% 70% at 78% 30%, var(--glow), transparent 70%);
+  }
+  .hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 64px; align-items: center; }
+  .hero h1 { font-size: clamp(42px, 6.6vw, 72px); font-weight: 450; line-height: 1.02; letter-spacing: -0.03em; }
+  .hero h1 em { font-style: italic; color: var(--accent); font-weight: 450; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+  .fine { color: var(--muted); font-size: 14px; margin-top: 16px; }
+
+  /* Demo card */
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 22px;
+    box-shadow: var(--shadow); padding: 24px; min-width: 0;
+  }
+  .demo { padding: 26px; }
+  .card-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 16px; }
+  .card-head strong { font-family: ui-serif, Georgia, serif; font-size: 20px; font-weight: 500; }
+  .total { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .habit { padding-block: 16px; }
+  .habit + .habit { border-top: 1px solid var(--line); }
+  .habit-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; }
+  .habit-name { font-weight: 600; min-width: 0; overflow-wrap: anywhere; }
+  .streak {
+    font-size: 13px; color: var(--accent); font-weight: 650; white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .days, .day-labels { display: grid; grid-template-columns: repeat(7, 1fr); gap: 7px; }
+  .day {
+    aspect-ratio: 1; max-width: 100%; width: 100%; min-width: 0; border-radius: 11px; cursor: pointer;
+    border: 1px solid var(--control); background: var(--bg); color: var(--muted);
+    font: inherit; font-size: 13px; font-weight: 650; padding: 0;
+    transition: background .15s ease, border-color .15s ease, transform .1s ease;
+  }
+  .day:hover { border-color: var(--fg); }
+  .day:active { transform: scale(.94); }
+  .day[aria-pressed="true"] { background: var(--done); border-color: var(--done); color: var(--done-fg); }
+  .day-labels { margin-bottom: 4px; font-size: 12px; font-weight: 600; color: var(--muted); text-align: center; }
+  .demo-note { font-size: 13px; color: var(--muted); margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--line); }
+
+  /* Features */
+  .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; margin-top: 48px; }
+  .feature { padding: 28px; }
+  .icon {
+    width: 44px; height: 44px; border-radius: 13px; background: var(--accent-soft);
+    display: grid; place-items: center; font-size: 20px; margin-bottom: 18px;
+  }
+  .feature h3 { font-size: 18px; margin-bottom: 8px; }
+  .feature p { color: var(--muted); }
+
+  /* Steps */
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; margin-top: 48px; counter-reset: step; }
+  .step { padding: 28px; position: relative; }
+  .step::before {
+    counter-increment: step; content: counter(step);
+    display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 50%;
+    background: var(--fg); color: var(--bg); font-family: ui-serif, Georgia, serif;
+    font-size: 19px; margin-bottom: 18px;
+  }
+  .step h3 { font-size: 18px; margin-bottom: 8px; }
+  .step p { color: var(--muted); }
+
+  /* Band + signup */
+  .band { background: var(--surface); border-block: 1px solid var(--line); }
+  .signup {
+    display: grid; grid-template-columns: 1fr auto; gap: 12px; margin-top: 32px; max-width: 540px;
+  }
+  .signup input {
+    font: inherit; font-size: 16px; min-height: 48px; padding: 12px 20px; border-radius: 999px;
+    border: 1px solid var(--control); background: var(--card); color: var(--fg); min-width: 0;
+  }
+  .signup input::placeholder { color: var(--muted); opacity: 1; }
+  .signup input[aria-invalid="true"] { border-color: var(--accent); border-width: 2px; }
+  .signup .btn { min-height: 48px; }
+  .form-msg { min-height: 1.6em; margin-top: 12px; font-size: 14px; color: var(--done); }
+  .form-msg.error { color: var(--accent); }
+
+  .cta-final { text-align: center; padding-block: 112px; }
+  .cta-final h2 { margin-inline: auto; }
+  .cta-final .lead { margin-inline: auto; }
+  .cta-final .signup { margin-inline: auto; }
+  .cta-final .cta-row { justify-content: center; }
+
+  footer.site { padding-block: 36px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); }
+  footer.site .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+  footer.site a { color: var(--muted); text-decoration: none; margin-left: 20px; }
+  footer.site a:hover { color: var(--fg); text-decoration: underline; }
+
+  /* Responsive */
+  @media (max-width: 880px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 48px; }
+    .hero { padding-top: 48px; padding-bottom: 64px; }
+  }
+  @media (max-width: 600px) {
+    nav.links a.hide-sm { display: none; }
+    nav.links { gap: 16px; }
+    section { padding-block: 64px; }
+    .signup { grid-template-columns: 1fr; }
+    .signup .btn { width: 100%; }
+    .cta-final { padding-block: 72px; }
+    .demo { padding: 20px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to main content</a>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Streakly home">
+      <span class="logo" aria-hidden="true">S</span>
+      Streakly
+    </a>
+    <nav class="links" aria-label="Main">
+      <a class="hide-sm" href="#features">Features</a>
+      <a class="hide-sm" href="#how">How it works</a>
+      <a href="#get-started" class="btn small">Get started</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Habit tracking, simplified</span>
+        <h1>Small steps, <em>every day.</em></h1>
+        <p class="lead">Streakly helps you build the habits you care about with one tap a day. See your streaks grow, get gently nudged when you need it, and keep the chain going.</p>
+        <div class="cta-row">
+          <a class="btn" href="#get-started">Start your first streak</a>
+          <a class="btn ghost" href="#how">See how it works</a>
+        </div>
+        <p class="fine">Free to start. No credit card required.</p>
+      </div>
+
+      <div class="card demo" role="group" aria-label="Interactive habit demo">
+        <div class="card-head">
+          <strong>This week</strong>
+          <span class="total" id="total" aria-live="polite">0 of 21 done</span>
+        </div>
+
+        <div class="day-labels" aria-hidden="true">
+          <span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span>
+        </div>
+
+        <div class="habit" data-habit>
+          <div class="habit-top">
+            <span class="habit-name">Morning walk</span>
+            <span class="streak" data-streak>0 day streak</span>
+          </div>
+          <div class="days" role="group" aria-label="Morning walk, this week"></div>
+        </div>
+
+        <div class="habit" data-habit>
+          <div class="habit-top">
+            <span class="habit-name">Read 10 pages</span>
+            <span class="streak" data-streak>0 day streak</span>
+          </div>
+          <div class="days" role="group" aria-label="Read 10 pages, this week"></div>
+        </div>
+
+        <div class="habit" data-habit>
+          <div class="habit-top">
+            <span class="habit-name">Drink water</span>
+            <span class="streak" data-streak>0 day streak</span>
+          </div>
+          <div class="days" role="group" aria-label="Drink water, this week"></div>
+        </div>
+
+        <p class="demo-note">Tap a day to try it. Your streaks update instantly.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="features" class="band">
+    <div class="wrap">
+      <span class="eyebrow">Features</span>
+      <h2>Everything you need, nothing you don't.</h2>
+      <p class="lead">Streakly stays out of your way so you can focus on the habit itself.</p>
+
+      <div class="features">
+        <article class="card feature">
+          <div class="icon" aria-hidden="true">&#128293;</div>
+          <h3>Streaks that make sense</h3>
+          <p>Track consecutive days at a glance, with clear counts that show how far you have come.</p>
+        </article>
+        <article class="card feature">
+          <div class="icon" aria-hidden="true">&#128276;</div>
+          <h3>Gentle reminders</h3>
+          <p>Choose a time for each habit. Get a quiet nudge when it matters, and never a flood of alerts.</p>
+        </article>
+        <article class="card feature">
+          <div class="icon" aria-hidden="true">&#128202;</div>
+          <h3>Simple insights</h3>
+          <p>See which days you succeed most and spot patterns that help you plan ahead.</p>
+        </article>
+        <article class="card feature">
+          <div class="icon" aria-hidden="true">&#128274;</div>
+          <h3>Private by default</h3>
+          <p>Your habits are yours. Keep your progress to yourself, or share it only with people you choose.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <span class="eyebrow">How it works</span>
+      <h2>Three steps to a habit that sticks.</h2>
+
+      <div class="steps">
+        <article class="card step">
+          <h3>Pick a habit</h3>
+          <p>Start with one thing you want to do every day. Keep it small enough that skipping feels silly.</p>
+        </article>
+        <article class="card step">
+          <h3>Check in daily</h3>
+          <p>Tap once when you finish. Streakly tracks the chain so you do not have to remember.</p>
+        </article>
+        <article class="card step">
+          <h3>Protect the streak</h3>
+          <p>Watch your progress build over weeks. Missing a day is fine; getting back on track is the real win.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="get-started" class="band cta-final">
+    <div class="wrap">
+      <h2>Ready to start your streak?</h2>
+      <p class="lead">Join the waitlist and be first to know when Streakly is available on your device.</p>
+
+      <form class="signup" id="signup" novalidate>
+        <label for="email" class="sr-only">Email address</label>
+        <input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required aria-describedby="form-msg">
+        <button class="btn" type="submit">Join the waitlist</button>
+      </form>
+      <div class="form-msg" id="form-msg" role="status" aria-live="polite"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <span>&copy; <span id="year"></span> Streakly. All rights reserved.</span>
+    <span>
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="#get-started">Contact</a>
+    </span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // Habit demo: 3 habits x 7 days, tap to toggle.
+  var DAY_NAMES = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+  var habits = document.querySelectorAll("[data-habit]");
+  var totalEl = document.getElementById("total");
+
+  // Starting state: 0 = not done, 1 = done. Index 6 is "today" (Sunday).
+  var state = [
+    [1, 1, 1, 1, 0, 0, 0],
+    [1, 0, 1, 1, 1, 1, 0],
+    [0, 1, 1, 0, 1, 1, 1]
+  ];
+
+  function streakOf(days) {
+    // Count consecutive completed days ending at the most recent completed day.
+    var n = 0;
+    for (var i = days.length - 1; i >= 0; i--) {
+      if (days[i]) n++;
+      else if (n > 0) break;
+    }
+    return n;
+  }
+
+  function render() {
+    var done = 0;
+    habits.forEach(function (habit, h) {
+      var days = state[h];
+      var streakEl = habit.querySelector("[data-streak]");
+      streakEl.textContent = streakOf(days) + " day streak";
+      done += days.reduce(function (a, b) { return a + b; }, 0);
+      var buttons = habit.querySelectorAll(".day");
+      buttons.forEach(function (btn, d) {
+        // The name stays fixed; aria-pressed carries the state.
+        btn.setAttribute("aria-pressed", days[d] ? "true" : "false");
+      });
+    });
+    totalEl.textContent = done + " of 21 done";
+  }
+
+  habits.forEach(function (habit, h) {
+    var wrap = habit.querySelector(".days");
+    DAY_NAMES.forEach(function (name, d) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "day";
+      btn.textContent = name.charAt(0);
+      btn.setAttribute("aria-label", name);
+      btn.setAttribute("aria-pressed", "false");
+      btn.addEventListener("click", function () {
+        state[h][d] = state[h][d] ? 0 : 1;
+        render();
+      });
+      wrap.appendChild(btn);
+    });
+  });
+  render();
+
+  // Waitlist form. Client-side validation only; wire the submit to your
+  // backend or email provider before launch.
+  var form = document.getElementById("signup");
+  var input = document.getElementById("email");
+  var msg = document.getElementById("form-msg");
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var value = input.value.trim();
+    var ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+    msg.classList.toggle("error", !ok);
+    if (!ok) {
+      msg.textContent = "Please enter a valid email address.";
+      input.setAttribute("aria-invalid", "true");
+      input.focus();
+      return;
+    }
+    input.removeAttribute("aria-invalid");
+    msg.textContent = "Thanks! We'll be in touch soon.";
+    form.reset();
+  });
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>

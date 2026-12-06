@@ -1,0 +1,123 @@
+[
+  {
+    "antipattern": "low-contrast",
+    "name": "Low contrast text",
+    "description": "Text does not meet WCAG AA contrast requirements (4.5:1 for body, 3:1 for large text). Increase the contrast between text and background.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\697344727174\\scratchpad\\ab\\runs\\goldenhive\\A\\index.html",
+    "line": 385,
+    "snippet": "3.4:1 (need 4.5:1) — text #b87a06 on #fff8e7 (and 1 more)"
+  },
+  {
+    "antipattern": "low-contrast",
+    "name": "Low contrast text",
+    "description": "Text does not meet WCAG AA contrast requirements (4.5:1 for body, 3:1 for large text). Increase the contrast between text and background.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\697344727174\\scratchpad\\ab\\runs\\goldenhive\\A\\index.html",
+    "line": 438,
+    "snippet": "3.5:1 (need 4.5:1) — text #b87a06 on #fffdf6 (and 5 more)"
+  },
+  {
+    "antipattern": "hero-eyebrow-chip",
+    "name": "Hero eyebrow / pill chip",
+    "description": "A tiny uppercase letter-spaced label sitting immediately above an oversized hero headline — or the same shape rendered as a pill chip — is now the default AI SaaS hero. Drop the eyebrow, integrate the kicker into the headline, or run it as a navigation breadcrumb instead.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\697344727174\\scratchpad\\ab\\runs\\goldenhive\\A\\index.html",
+    "line": 386,
+    "snippet": "eyebrow chip (tracked-caps) \"Small-batch · Raw · Unfiltered\" above h1 \"Honey, the way the bees intended.\""
+  },
+  {
+    "antipattern": "cramped-padding",
+    "name": "Cramped padding",
+    "description": "Text is too close to the edge of its container. Two shapes: (1) an element with its own text where the space between the rendered text and the border box is too small for the font size, and (2) a wrapper whose children's text lands flush against a visible boundary (border, outline, or non-transparent background) with nothing to inset it. Add at least 8px (ideally 12–16px) of space inside bordered, outlined, or colored containers.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\697344727174\\scratchpad\\ab\\runs\\goldenhive\\A\\index.html",
+    "line": 382,
+    "snippet": "<section> \"hero\": children flush against bg on top/bottom (no inset)"
+  },
+  {
+    "antipattern": "cramped-padding",
+    "name": "Cramped padding",
+    "description": "Text is too close to the edge of its container. Two shapes: (1) an element with its own text where the space between the rendered text and the border box is too small for the font size, and (2) a wrapper whose children's text lands flush against a visible boundary (border, outline, or non-transparent background) with nothing to inset it. Add at least 8px (ideally 12–16px) of space inside bordered, outlined, or colored containers.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\697344727174\\scratchpad\\ab\\runs\\goldenhive\\A\\index.html",
+    "line": 531,
+    "snippet": "<section> \"process\": children flush against bg on top/bottom (no inset)"
+  },
+  {
+    "antipattern": "cramped-padding",
+    "name": "Cramped padding",
+    "description": "Text is too close to the edge of its container. Two shapes: (1) an element with its own text where the space between the rendered text and the border box is too small for the font size, and (2) a wrapper whose children's text lands flush against a visible boundary (border, outline, or non-transparent background) with nothing to inset it. Add at least 8px (ideally 12–16px) of space inside bordered, outlined, or colored containers.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\697344727174\\scratchpad\\ab\\runs\\goldenhive\\A\\index.html",
+    "line": 560,
+    "snippet": "<section> \"quote\": children flush against bg on top/bottom (no inset)"
+  },
+  {
+    "antipattern": "kicker-above-heading",
+    "name": "Kicker / eyebrow label above heading",
+    "description": "A tiny tracked uppercase or small-caps label sitting as its own block directly above a heading is banned outright, repeated or not. Generated kickers never earn their place: the heading carries its own weight. Delete the label and let the heading speak; if the words matter, work them into the heading or the body.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\697344727174\\scratchpad\\ab\\runs\\goldenhive\\A\\index.html",
+    "line": 0,
+    "snippet": "kicker \"Our story\" above h2 \"A few hives, a lot of patience.\""
+  },
+  {
+    "antipattern": "kicker-above-heading",
+    "name": "Kicker / eyebrow label above heading",
+    "description": "A tiny tracked uppercase or small-caps label sitting as its own block directly above a heading is banned outright, repeated or not. Generated kickers never earn their place: the heading carries its own weight. Delete the label and let the heading speak; if the words matter, work them into the heading or the body.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\697344727174\\scratchpad\\ab\\runs\\goldenhive\\A\\index.html",
+    "line": 0,
+    "snippet": "kicker \"The honey\" above h2 \"Pick your jar.\""
+  },
+  {
+    "antipattern": "kicker-above-heading",
+    "name": "Kicker / eyebrow label above heading",
+    "description": "A tiny tracked uppercase or small-caps label sitting as its own block directly above a heading is banned outright, repeated or not. Generated kickers never earn their place: the heading carries its own weight. Delete the label and let the heading speak; if the words matter, work them into the heading or the body.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\697344727174\\scratchpad\\ab\\runs\\goldenhive\\A\\index.html",
+    "line": 0,
+    "snippet": "kicker \"From hive to jar\" above h2 \"How your honey gets made.\""
+  },
+  {
+    "antipattern": "kicker-above-heading",
+    "name": "Kicker / eyebrow label above heading",
+    "description": "A tiny tracked uppercase or small-caps label sitting as its own block directly above a heading is banned outright, repeated or not. Generated kickers never earn their place: the heading carries its own weight. Delete the label and let the heading speak; if the words matter, work them into the heading or the body.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\697344727174\\scratchpad\\ab\\runs\\goldenhive\\A\\index.html",
+    "line": 0,
+    "snippet": "kicker \"Order & visit\" above h2 \"Reserve a jar.\""
+  },
+  {
+    "antipattern": "cream-palette",
+    "name": "Cream / beige palette",
+    "description": "A warm cream or beige page background has become the default \"tasteful\" AI surface, reached for by reflex. Choose a background that comes from a deliberate palette, not the safe warm off-white.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\697344727174\\scratchpad\\ab\\runs\\goldenhive\\A\\index.html",
+    "line": 0,
+    "snippet": "cream/beige page background rgb(255, 253, 246)"
+  },
+  {
+    "antipattern": "shape-assembled-illustration",
+    "name": "Shape-assembled illustration",
+    "description": "A large inline SVG that builds a pictorial scene from a pile of primitive shapes reads as placeholder clip art, not illustration. Icons, logos, and data graphics are fine at their scale; a hero-sized visual deserves real artwork, a photograph, or a deliberately drawn graphic.",
+    "severity": "advisory",
+    "category": "slop",
+    "file": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\697344727174\\scratchpad\\ab\\runs\\goldenhive\\A\\index.html",
+    "line": 0,
+    "snippet": "inline <svg> scene: 11 primitive shapes, ~400x400px, 6 fill colors",
+    "advisory": true
+  }
+]

@@ -118,8 +118,8 @@ export function Footer() {
         <div className="max-w-md">
           <Wordmark />
           <p className="mt-3 text-[14px] leading-relaxed text-cream/70">
-            Built solo for the Zyrelyx Global AI Hackathon, 1 to 7 December 2026. Reused libraries are credited in the repo
-            under docs/CREDITS.md. Logos are trademarks of their owners.
+            Built solo, with AI assistance, for the Zyrelyx Global AI Hackathon, December 2026. Reused libraries are credited in
+            the repo under docs/CREDITS.md. Logos are trademarks of their owners.
           </p>
         </div>
         <ul className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[14px] text-cream/80">

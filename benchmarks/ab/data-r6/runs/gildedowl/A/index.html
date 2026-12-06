@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Gilded Owl | Cocktail Bar</title>
+<meta name="description" content="The Gilded Owl, a speakeasy-style cocktail bar. Classic and original cocktails, late hours, and private reservations.">
+<style>
+  :root {
+    --black: #0b0b0c;
+    --ink: #141416;
+    --panel: #1b1b1e;
+    --gold: #d4af37;
+    --gold-bright: #f1d98a;
+    --gold-deep: #8a6d1c;
+    --cream: #f5ecd7;
+    --muted: #a89f8a;
+    --emerald: #0f4d3f;
+    --line: rgba(212, 175, 55, 0.35);
+    --display: "Didot", "Bodoni MT", "Bodoni 72", "Playfair Display", Georgia, "Times New Roman", serif;
+    --body: "Gill Sans", "Gill Sans MT", Optima, "Trebuchet MS", Helvetica, Arial, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--black);
+    color: var(--cream);
+    font-family: var(--body);
+    font-size: 16px;
+    line-height: 1.6;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    overflow-x: hidden;
+  }
+  img, svg { max-width: 100%; }
+  a { color: var(--gold-bright); text-decoration: none; }
+  a:hover { color: #fff; }
+  h1, h2, h3 {
+    font-family: var(--display);
+    font-weight: 400;
+    margin: 0;
+    line-height: 1.15;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  p { margin: 0 0 1em; }
+
+  /* ---------- Shared deco ornaments ---------- */
+  .eyebrow {
+    font-size: 0.78rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold);
+    display: inline-block;
+  }
+  .deco-rule {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    color: var(--gold);
+    margin: 18px auto 28px;
+  }
+  .deco-rule::before,
+  .deco-rule::after {
+    content: "";
+    height: 1px;
+    width: min(120px, 22vw);
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+  .deco-rule span {
+    width: 10px; height: 10px;
+    background: var(--gold);
+    transform: rotate(45deg);
+    box-shadow: 0 0 0 4px var(--black), 0 0 0 5px var(--gold);
+  }
+  .section {
+    padding-block: 88px;
+    position: relative;
+  }
+  .wrap {
+    max-width: 1080px;
+    margin: 0 auto;
+  }
+  .section-head {
+    text-align: center;
+    margin-bottom: 8px;
+  }
+  .section-head h2 {
+    font-size: clamp(1.8rem, 4.5vw, 2.7rem);
+    margin-top: 10px;
+    color: var(--cream);
+  }
+  .stepped {
+    /* stepped art deco frame */
+    border: 1px solid var(--gold);
+    padding: 6px;
+    position: relative;
+  }
+  .stepped::before {
+    content: "";
+    position: absolute;
+    inset: 6px;
+    border: 1px solid var(--line);
+    pointer-events: none;
+  }
+
+  /* ---------- Header / nav ---------- */
+  .site-header {
+    position: sticky;
+    top: env(safe-area-inset-top, 0px);
+    z-index: 50;
+    background: rgba(11, 11, 12, 0.92);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--line);
+    margin-left: calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
+    margin-right: calc(-1 * max(16px, env(safe-area-inset-right, 0px)));
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  .nav {
+    max-width: 1180px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 68px;
+    gap: 16px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--gold-bright);
+    font-family: var(--display);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-size: 0.95rem;
+    min-width: 0;
+  }
+  .brand:hover { color: #fff; }
+  .brand small { display: block; font-size: 0.6rem; letter-spacing: 0.4em; color: var(--muted); }
+  .nav-links {
+    display: flex;
+    gap: 26px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .nav-links a {
+    color: var(--cream);
+    font-size: 0.8rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+  .nav-links a:hover { color: var(--gold-bright); }
+  .nav-cta {
+    border: 1px solid var(--gold);
+    padding: 9px 16px;
+    color: var(--gold-bright) !important;
+    white-space: nowrap;
+  }
+  .nav-cta:hover { background: var(--gold); color: var(--black) !important; }
+  .menu-toggle {
+    display: none;
+    background: none;
+    border: 1px solid var(--gold);
+    color: var(--gold-bright);
+    font-family: var(--body);
+    letter-spacing: 0.2em;
+    font-size: 0.72rem;
+    padding: 8px 12px;
+    cursor: pointer;
+  }
+
+  @media (max-width: 880px) {
+    .menu-toggle { display: inline-block; }
+    .nav-links {
+      display: none;
+      position: absolute;
+      left: 0; right: 0; top: 100%;
+      flex-direction: column;
+      background: var(--ink);
+      border-bottom: 1px solid var(--line);
+      padding: 18px max(16px, env(safe-area-inset-right, 0px)) 22px max(16px, env(safe-area-inset-left, 0px));
+      gap: 16px;
+      text-align: center;
+    }
+    .nav-links.open { display: flex; }
+    .site-header { position: sticky; }
+    .nav { position: relative; }
+  }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    position: relative;
+    min-height: min(100vh, 880px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse at center 30%, rgba(212,175,55,0.18) 0%, rgba(11,11,12,0) 55%),
+      var(--black);
+    margin-left: calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
+    margin-right: calc(-1 * max(16px, env(safe-area-inset-right, 0px)));
+    padding: 120px 24px 90px;
+  }
+  /* sunburst rays */
+  .hero::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 46%;
+    width: 220vmax;
+    height: 220vmax;
+    transform: translate(-50%, -50%);
+    background: repeating-conic-gradient(
+      from 0deg,
+      rgba(212,175,55,0.16) 0deg 4deg,
+      rgba(212,175,55,0) 4deg 12deg
+    );
+    -webkit-mask: radial-gradient(circle, #000 0%, rgba(0,0,0,0.6) 30%, transparent 60%);
+            mask: radial-gradient(circle, #000 0%, rgba(0,0,0,0.6) 30%, transparent 60%);
+    animation: spin 120s linear infinite;
+    pointer-events: none;
+  }
+  /* stepped arch behind the owl */
+  .hero::after {
+    content: "";
+    position: absolute;
+    bottom: 0; left: 50%;
+    transform: translateX(-50%);
+    width: min(560px, 90vw);
+    height: 60%;
+    border: 1px solid var(--line);
+    border-bottom: none;
+    border-radius: 999px 999px 0 0;
+    box-shadow:
+      0 0 0 14px var(--black),
+      0 0 0 15px var(--line),
+      0 0 0 28px var(--black),
+      0 0 0 29px var(--line);
+    pointer-events: none;
+    opacity: 0.8;
+  }
+  @keyframes spin { to { transform: translate(-50%, -50%) rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .hero::before { animation: none; } }
+
+  .hero-inner { position: relative; z-index: 2; max-width: 760px; }
+  .owl {
+    width: 92px;
+    height: 92px;
+    margin: 0 auto 22px;
+    display: block;
+    filter: drop-shadow(0 0 18px rgba(212,175,55,0.35));
+  }
+  .hero h1 {
+    font-size: clamp(2.6rem, 8vw, 5.4rem);
+    color: var(--gold-bright);
+    text-shadow: 0 2px 0 var(--gold-deep);
+    line-height: 1.02;
+  }
+  .hero h1 .amp {
+    display: block;
+    font-size: 0.34em;
+    letter-spacing: 0.5em;
+    color: var(--gold);
+    margin: 10px 0 6px;
+  }
+  .tagline {
+    font-family: var(--display);
+    font-style: italic;
+    font-size: clamp(1.05rem, 2.4vw, 1.3rem);
+    color: var(--cream);
+    margin: 26px 0 36px;
+    letter-spacing: 0.04em;
+  }
+  .btn-row { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .btn {
+    display: inline-block;
+    font-family: var(--body);
+    font-size: 0.8rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    padding: 15px 28px;
+    border: 1px solid var(--gold);
+    color: var(--black);
+    background: linear-gradient(180deg, var(--gold-bright), var(--gold));
+    cursor: pointer;
+    transition: transform .2s ease, box-shadow .2s ease;
+  }
+  .btn:hover { color: var(--black); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(212,175,55,0.3); }
+  .btn.ghost {
+    background: transparent;
+    color: var(--gold-bright);
+  }
+  .btn.ghost:hover { background: rgba(212,175,55,0.12); color: var(--gold-bright); }
+
+  /* ---------- Chevron divider ---------- */
+  .chevrons {
+    height: 28px;
+    background:
+      linear-gradient(135deg, var(--gold) 25%, transparent 25%) -14px 0/28px 28px,
+      linear-gradient(225deg, var(--gold) 25%, transparent 25%) -14px 0/28px 28px;
+    opacity: 0.55;
+    margin-block: 0;
+  }
+
+  /* ---------- About ---------- */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 56px;
+    align-items: center;
+  }
+  .about-grid h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin: 12px 0 22px; }
+  .about-grid p { color: #d8cfb8; }
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-top: 30px;
+    text-align: center;
+  }
+  .stat {
+    padding: 18px 8px;
+    border: 1px solid var(--line);
+    background: var(--panel);
+  }
+  .stat strong {
+    display: block;
+    font-family: var(--display);
+    font-size: 1.9rem;
+    color: var(--gold-bright);
+    font-weight: 400;
+  }
+  .stat span { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+  .about-art {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    background:
+      linear-gradient(160deg, #1f1d17, #0d0d0e 60%),
+      var(--panel);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .about-art::before {
+    content: "";
+    position: absolute;
+    inset: 12px;
+    border: 1px solid var(--gold);
+  }
+  .about-art::after {
+    content: "";
+    position: absolute;
+    inset: 22px;
+    border: 1px solid var(--line);
+  }
+  .about-art svg { width: 58%; height: auto; filter: drop-shadow(0 0 22px rgba(212,175,55,0.25)); }
+  @media (max-width: 800px) {
+    .about-grid { grid-template-columns: 1fr; gap: 36px; }
+    .about-art { aspect-ratio: 4 / 3; order: -1; }
+  }
+
+  /* ---------- Menu ---------- */
+  .section.menu { background: var(--ink); }
+  .tabs {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 0 0 40px;
+  }
+  .tab {
+    background: transparent;
+    color: var(--muted);
+    border: 1px solid var(--line);
+    padding: 10px 18px;
+    font-family: var(--body);
+    font-size: 0.72rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .tab[aria-selected="true"], .tab:hover {
+    color: var(--black);
+    background: var(--gold);
+    border-color: var(--gold);
+  }
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 22px;
+  }
+  .drink {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    padding: 26px 24px 24px;
+    position: relative;
+    min-width: 0;
+  }
+  .drink::before {
+    content: "";
+    position: absolute;
+    top: 6px; left: 6px; right: 6px; bottom: 6px;
+    border: 1px solid rgba(212,175,55,0.12);
+    pointer-events: none;
+  }
+  .drink[hidden] { display: none; }
+  .drink-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+  }
+  .drink h3 {
+    font-size: 1.1rem;
+    color: var(--gold-bright);
+    letter-spacing: 0.1em;
+  }
+  .price {
+    font-family: var(--display);
+    color: var(--gold);
+    font-size: 1.05rem;
+    white-space: nowrap;
+  }
+  .drink p { color: var(--muted); font-size: 0.95rem; margin: 0; }
+  .drink .tag {
+    display: inline-block;
+    margin-top: 12px;
+    font-size: 0.66rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .menu-note {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin-top: 36px;
+    font-style: italic;
+  }
+
+  /* ---------- Hours / visit ---------- */
+  .visit-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 26px;
+  }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--gold);
+    padding: 36px 32px;
+    position: relative;
+    min-width: 0;
+  }
+  .card::before {
+    content: "";
+    position: absolute;
+    inset: 6px;
+    border: 1px solid var(--line);
+    pointer-events: none;
+  }
+  .card h3 { color: var(--gold-bright); font-size: 1.15rem; margin-bottom: 18px; }
+  .hours { list-style: none; margin: 0; padding: 0; }
+  .hours li {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 9px 0;
+    border-bottom: 1px dotted rgba(212,175,55,0.3);
+  }
+  .hours li:last-child { border-bottom: none; }
+  .hours span:last-child { color: var(--gold-bright); text-align: right; }
+  .address { font-family: var(--display); font-size: 1.2rem; letter-spacing: 0.06em; color: var(--cream); line-height: 1.5; }
+  .contact-list { list-style: none; padding: 0; margin: 18px 0 0; color: #d8cfb8; }
+  .contact-list li { margin-bottom: 8px; }
+  .dress { margin-top: 18px; color: var(--muted); font-size: 0.92rem; font-style: italic; }
+  @media (max-width: 800px) { .visit-grid { grid-template-columns: 1fr; } }
+
+  /* ---------- Reservations ---------- */
+  .section.reserve {
+    background:
+      radial-gradient(ellipse at top, rgba(15,77,63,0.45), transparent 60%),
+      var(--black);
+  }
+  .reserve-box {
+    max-width: 720px;
+    margin: 0 auto;
+    background: var(--ink);
+    border: 1px solid var(--gold);
+    padding: 44px clamp(20px, 5vw, 48px);
+    position: relative;
+  }
+  .reserve-box::before {
+    content: "";
+    position: absolute;
+    inset: 6px;
+    border: 1px solid var(--line);
+    pointer-events: none;
+  }
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px 20px;
+    margin-top: 26px;
+  }
+  .field { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
+  .field.full { grid-column: 1 / -1; }
+  .field label {
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .field input, .field select, .field textarea {
+    background: var(--black);
+    color: var(--cream);
+    border: 1px solid rgba(212,175,55,0.45);
+    padding: 12px 14px;
+    font: inherit;
+    width: 100%;
+    min-width: 0;
+    border-radius: 0;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus {
+    outline: none;
+    border-color: var(--gold-bright);
+    box-shadow: 0 0 0 2px rgba(212,175,55,0.25);
+  }
+  .field textarea { min-height: 90px; resize: vertical; }
+  .field .err { color: #e8907e; font-size: 0.8rem; min-height: 1em; }
+  .form-foot {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 6px;
+  }
+  .form-foot small { color: var(--muted); }
+  .confirm {
+    display: none;
+    text-align: center;
+    padding: 20px 0 6px;
+  }
+  .confirm.show { display: block; }
+  .confirm h3 { color: var(--gold-bright); margin-bottom: 10px; font-size: 1.3rem; }
+  @media (max-width: 600px) {
+    .form-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ---------- Footer ---------- */
+  .site-footer {
+    background: #070707;
+    border-top: 1px solid var(--line);
+    padding-block: 56px 36px;
+    text-align: center;
+    margin-left: calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
+    margin-right: calc(-1 * max(16px, env(safe-area-inset-right, 0px)));
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  .site-footer .owl { width: 54px; height: 54px; margin-bottom: 14px; }
+  .site-footer h3 { color: var(--gold-bright); font-size: 1.2rem; }
+  .socials { display: flex; justify-content: center; gap: 22px; margin: 22px 0; flex-wrap: wrap; }
+  .socials a { font-size: 0.72rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--cream); }
+  .socials a:hover { color: var(--gold-bright); }
+  .fine { color: #6f6755; font-size: 0.78rem; letter-spacing: 0.08em; margin: 0; }
+
+  /* ---------- Reveal animation (only when JS is running) ---------- */
+  .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .8s ease, transform .8s ease; }
+  .js .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .js .reveal { opacity: 1; transform: none; transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="nav" aria-label="Main">
+    <a href="#top" class="brand" id="top">
+      <svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true">
+        <path d="M32 6 L40 14 L50 12 L50 24 L58 32 L50 40 L50 52 L40 50 L32 58 L24 50 L14 52 L14 40 L6 32 L14 24 L14 12 L24 14 Z" fill="none" stroke="#d4af37" stroke-width="2"/>
+        <circle cx="25" cy="30" r="5" fill="#f1d98a"/>
+        <circle cx="39" cy="30" r="5" fill="#f1d98a"/>
+        <circle cx="25" cy="30" r="2" fill="#0b0b0c"/>
+        <circle cx="39" cy="30" r="2" fill="#0b0b0c"/>
+        <path d="M32 36 L29 42 L35 42 Z" fill="#d4af37"/>
+      </svg>
+      <span>The Gilded Owl<small>Cocktail Bar</small></span>
+    </a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="nav-links" id="menuToggle">MENU</button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#about">Story</a></li>
+      <li><a href="#menu">Cocktails</a></li>
+      <li><a href="#visit">Visit</a></li>
+      <li><a href="#reserve" class="nav-cta">Reserve</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero" aria-label="Welcome">
+    <div class="hero-inner">
+      <svg class="owl" viewBox="0 0 64 64" aria-hidden="true">
+        <path d="M32 4 L38 10 L46 8 L46 18 L56 24 L56 40 L46 46 L46 56 L38 54 L32 60 L26 54 L18 56 L18 46 L8 40 L8 24 L18 18 L18 8 L26 10 Z" fill="none" stroke="#d4af37" stroke-width="1.6"/>
+        <path d="M32 14 L36 20 L32 26 L28 20 Z" fill="#d4af37"/>
+        <circle cx="23" cy="30" r="7" fill="#f1d98a"/>
+        <circle cx="41" cy="30" r="7" fill="#f1d98a"/>
+        <circle cx="23" cy="30" r="3" fill="#0b0b0c"/>
+        <circle cx="41" cy="30" r="3" fill="#0b0b0c"/>
+        <path d="M32 36 L28.5 43 L35.5 43 Z" fill="#d4af37"/>
+      </svg>
+      <span class="eyebrow">Est. MMXXVI &middot; Speakeasy Cocktails</span>
+      <h1>The Gilded <span class="amp">&amp;</span> Owl</h1>
+      <p class="tagline">Where the night keeps its best secrets, poured one glass at a time.</p>
+      <div class="btn-row">
+        <a href="#reserve" class="btn">Reserve a Table</a>
+        <a href="#menu" class="btn ghost">View the Menu</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="chevrons" aria-hidden="true"></div>
+
+  <!-- ABOUT -->
+  <section class="section" id="about">
+    <div class="wrap about-grid">
+      <div class="reveal">
+        <span class="eyebrow">Our Story</span>
+        <h2>A Jazz-Age Hideaway for the Modern Night</h2>
+        <p>Behind an unmarked door lies a room of lacquered black, brass rails, and soft amber light. The Gilded Owl pays homage to the speakeasies of the 1920s, pouring classics with exacting care and original creations that look forward.</p>
+        <p>Our bartenders measure everything. Ice is cut by hand, citrus is pressed to order, and every garnish is chosen to earn its place in the glass.</p>
+        <div class="stats">
+          <div class="stat"><strong>60+</strong><span>Cocktails</span></div>
+          <div class="stat"><strong>1920</strong><span>Inspired</span></div>
+          <div class="stat"><strong>till 3</strong><span>Late Nights</span></div>
+        </div>
+      </div>
+      <div class="about-art reveal" role="img" aria-label="Decorative art deco owl emblem">
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M32 2 L40 10 L52 8 L52 22 L62 32 L52 42 L52 56 L40 54 L32 62 L24 54 L12 56 L12 42 L2 32 L12 22 L12 8 L24 10 Z" fill="none" stroke="#d4af37" stroke-width="1.2"/>
+          <path d="M32 2 L32 62 M2 32 L62 32" stroke="#d4af37" stroke-width="0.4" opacity="0.5"/>
+          <path d="M32 12 L37 22 L32 30 L27 22 Z" fill="#d4af37"/>
+          <circle cx="22" cy="34" r="8" fill="#f1d98a"/>
+          <circle cx="42" cy="34" r="8" fill="#f1d98a"/>
+          <circle cx="22" cy="34" r="3.5" fill="#0b0b0c"/>
+          <circle cx="42" cy="34" r="3.5" fill="#0b0b0c"/>
+          <path d="M32 40 L28 48 L36 48 Z" fill="#d4af37"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <div class="chevrons" aria-hidden="true"></div>
+
+  <!-- MENU -->
+  <section class="section menu" id="menu">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">The Libations</span>
+        <h2>Cocktail Menu</h2>
+        <div class="deco-rule" aria-hidden="true"><span></span></div>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Menu categories">
+        <button class="tab" role="tab" aria-selected="true" data-filter="all">All</button>
+        <button class="tab" role="tab" aria-selected="false" data-filter="classic">Classics</button>
+        <button class="tab" role="tab" aria-selected="false" data-filter="original">House Originals</button>
+        <button class="tab" role="tab" aria-selected="false" data-filter="zero">Zero Proof</button>
+      </div>
+
+      <div class="menu-grid" id="menuGrid">
+        <article class="drink reveal" data-cat="classic">
+          <div class="drink-head"><h3>Sidecar</h3><span class="price">$18</span></div>
+          <p>Cognac, Cointreau, fresh lemon, and a sugared rim.</p>
+          <span class="tag">Classic</span>
+        </article>
+        <article class="drink reveal" data-cat="classic">
+          <div class="drink-head"><h3>Old Fashioned</h3><span class="price">$17</span></div>
+          <p>Bourbon, demerara, Angostura, orange oils, one large cube.</p>
+          <span class="tag">Classic</span>
+        </article>
+        <article class="drink reveal" data-cat="classic">
+          <div class="drink-head"><h3>Aviation</h3><span class="price">$16</span></div>
+          <p>Gin, maraschino, crème de violette, lemon, a whisper of mystery.</p>
+          <span class="tag">Classic</span>
+        </article>
+        <article class="drink reveal" data-cat="classic">
+          <div class="drink-head"><h3>Last Word</h3><span class="price">$17</span></div>
+          <p>Gin, green Chartreuse, maraschino, and lime in equal measure.</p>
+          <span class="tag">Classic</span>
+        </article>
+        <article class="drink reveal" data-cat="original">
+          <div class="drink-head"><h3>The Gilded Owl</h3><span class="price">$22</span></div>
+          <p>Aged rye, honey smoked over applewood, bitters, gold leaf.</p>
+          <span class="tag">House Signature</span>
+        </article>
+        <article class="drink reveal" data-cat="original">
+          <div class="drink-head"><h3>Midnight Deco</h3><span class="price">$20</span></div>
+          <p>Mezcal, blackberry, cacao nib, lime, a smoke-cloud finish.</p>
+          <span class="tag">House Original</span>
+        </article>
+        <article class="drink reveal" data-cat="original">
+          <div class="drink-head"><h3>Skyline</h3><span class="price">$19</span></div>
+          <p>Vodka, yuzu, elderflower, champagne float, edible glitter.</p>
+          <span class="tag">House Original</span>
+        </article>
+        <article class="drink reveal" data-cat="original">
+          <div class="drink-head"><h3>Brass Rail</h3><span class="price">$18</span></div>
+          <p>Scotch, dry vermouth, Amaro Nonino, and a twist of grapefruit.</p>
+          <span class="tag">House Original</span>
+        </article>
+        <article class="drink reveal" data-cat="zero">
+          <div class="drink-head"><h3>Golden Hour</h3><span class="price">$11</span></div>
+          <p>Pear, ginger, lemon, and tonic, with a sprig of thyme.</p>
+          <span class="tag">Zero Proof</span>
+        </article>
+        <article class="drink reveal" data-cat="zero">
+          <div class="drink-head"><h3>Owl's Eye</h3><span class="price">$10</span></div>
+          <p>Cold-brew tea, citrus, bitters-free botanical tincture.</p>
+          <span class="tag">Zero Proof</span>
+        </article>
+      </div>
+
+      <p class="menu-note">Prices in USD. Please tell us about any allergies; we will gladly adjust any recipe.</p>
+    </div>
+  </section>
+
+  <div class="chevrons" aria-hidden="true"></div>
+
+  <!-- VISIT -->
+  <section class="section" id="visit">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Find Us</span>
+        <h2>Visit the Owl</h2>
+        <div class="deco-rule" aria-hidden="true"><span></span></div>
+      </div>
+      <div class="visit-grid">
+        <div class="card reveal">
+          <h3>Hours</h3>
+          <ul class="hours">
+            <li><span>Monday &ndash; Thursday</span><span>5:00 PM &ndash; 1:00 AM</span></li>
+            <li><span>Friday &ndash; Saturday</span><span>5:00 PM &ndash; 3:00 AM</span></li>
+            <li><span>Sunday</span><span>4:00 PM &ndash; 12:00 AM</span></li>
+          </ul>
+          <p class="dress">Dress code: smart evening attire. Jackets appreciated.</p>
+        </div>
+        <div class="card reveal">
+          <h3>Location</h3>
+          <p class="address">00 Placeholder Avenue<br>Downtown, City 00000</p>
+          <ul class="contact-list">
+            <li>Telephone: <a href="tel:+10000000000">(000) 000-0000</a></li>
+            <li>Email: <a href="mailto:hello@thegildedowl.example">hello@thegildedowl.example</a></li>
+          </ul>
+          <p class="dress">Look for the brass door beneath the owl. Ring once, and we will let you in.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="chevrons" aria-hidden="true"></div>
+
+  <!-- RESERVE -->
+  <section class="section reserve" id="reserve">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Reservations</span>
+        <h2>Request a Table</h2>
+        <div class="deco-rule" aria-hidden="true"><span></span></div>
+      </div>
+
+      <div class="reserve-box reveal">
+        <form id="reserveForm" novalidate>
+          <div class="form-grid" id="formFields">
+            <div class="field">
+              <label for="name">Full Name</label>
+              <input id="name" name="name" type="text" autocomplete="name" required>
+              <div class="err" data-err-for="name"></div>
+            </div>
+            <div class="field">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" autocomplete="email" required>
+              <div class="err" data-err-for="email"></div>
+            </div>
+            <div class="field">
+              <label for="date">Date</label>
+              <input id="date" name="date" type="date" required>
+              <div class="err" data-err-for="date"></div>
+            </div>
+            <div class="field">
+              <label for="time">Time</label>
+              <select id="time" name="time" required>
+                <option value="">Select a time</option>
+                <option>5:00 PM</option><option>5:30 PM</option><option>6:00 PM</option>
+                <option>6:30 PM</option><option>7:00 PM</option><option>7:30 PM</option>
+                <option>8:00 PM</option><option>8:30 PM</option><option>9:00 PM</option>
+                <option>9:30 PM</option><option>10:00 PM</option><option>10:30 PM</option>
+                <option>11:00 PM</option>
+              </select>
+              <div class="err" data-err-for="time"></div>
+            </div>
+            <div class="field">
+              <label for="guests">Guests</label>
+              <select id="guests" name="guests">
+                <option>1</option><option selected>2</option><option>3</option><option>4</option>
+                <option>5</option><option>6</option><option>7 or more (call us)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="phone">Phone (optional)</label>
+              <input id="phone" name="phone" type="tel" autocomplete="tel">
+            </div>
+            <div class="field full">
+              <label for="notes">Notes or Occasion</label>
+              <textarea id="notes" name="notes" placeholder="Anniversary, allergies, a preferred corner booth..."></textarea>
+            </div>
+            <div class="form-foot">
+              <small>We hold tables for 20 minutes past the booking time.</small>
+              <button type="submit" class="btn">Request Reservation</button>
+            </div>
+          </div>
+        </form>
+
+        <div class="confirm" id="confirm" role="status" aria-live="polite">
+          <h3>Your request is received</h3>
+          <p>Thank you. We will confirm your table by email within the day. Until then, keep the evening free.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <svg class="owl" viewBox="0 0 64 64" aria-hidden="true">
+    <path d="M32 4 L38 10 L46 8 L46 18 L56 24 L56 40 L46 46 L46 56 L38 54 L32 60 L26 54 L18 56 L18 46 L8 40 L8 24 L18 18 L18 8 L26 10 Z" fill="none" stroke="#d4af37" stroke-width="1.6"/>
+    <circle cx="23" cy="30" r="7" fill="#f1d98a"/>
+    <circle cx="41" cy="30" r="7" fill="#f1d98a"/>
+    <circle cx="23" cy="30" r="3" fill="#0b0b0c"/>
+    <circle cx="41" cy="30" r="3" fill="#0b0b0c"/>
+    <path d="M32 36 L28.5 43 L35.5 43 Z" fill="#d4af37"/>
+  </svg>
+  <h3>The Gilded Owl</h3>
+  <div class="socials">
+    <a href="#" aria-label="Instagram">Instagram</a>
+    <a href="#" aria-label="Facebook">Facebook</a>
+    <a href="#menu">Menu</a>
+    <a href="#reserve">Reserve</a>
+  </div>
+  <p class="fine">&copy; <span id="year">2026</span> The Gilded Owl. Please drink responsibly. Guests must be 21 or older.</p>
+</footer>
+
+<script>
+(function () {
+  document.documentElement.classList.add('js');
+
+  // Mobile nav toggle
+  var toggle = document.getElementById('menuToggle');
+  var links = document.getElementById('nav-links');
+  toggle.addEventListener('click', function () {
+    var open = links.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', String(open));
+  });
+  links.addEventListener('click', function (e) {
+    if (e.target.tagName === 'A') {
+      links.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+    }
+  });
+
+  // Menu filter tabs
+  var tabs = document.querySelectorAll('.tab');
+  var drinks = document.querySelectorAll('#menuGrid .drink');
+  tabs.forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      var f = tab.getAttribute('data-filter');
+      tabs.forEach(function (t) { t.setAttribute('aria-selected', String(t === tab)); });
+      drinks.forEach(function (d) {
+        d.hidden = !(f === 'all' || d.getAttribute('data-cat') === f);
+      });
+    });
+  });
+
+  // Reveal on scroll
+  var reveals = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          en.target.classList.add('in');
+          io.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(function (el) { io.observe(el); });
+  } else {
+    reveals.forEach(function (el) { el.classList.add('in'); });
+  }
+
+  // Reservation form validation (no real submission)
+  var form = document.getElementById('reserveForm');
+  var fields = document.getElementById('formFields');
+  var confirmBox = document.getElementById('confirm');
+
+  function setErr(id, msg) {
+    var el = form.querySelector('[data-err-for="' + id + '"]');
+    if (el) el.textContent = msg || '';
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var ok = true;
+    var name = form.name.value.trim();
+    var email = form.email.value.trim();
+    var date = form.date.value;
+    var time = form.time.value;
+
+    setErr('name', name ? '' : 'Please enter your name.');
+    if (!name) ok = false;
+
+    var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    setErr('email', emailOk ? '' : 'Please enter a valid email address.');
+    if (!emailOk) ok = false;
+
+    var dateOk = false;
+    if (date) {
+      var picked = new Date(date + 'T00:00:00');
+      var today = new Date();
+      today.setHours(0, 0, 0, 0);
+      dateOk = picked >= today;
+    }
+    setErr('date', dateOk ? '' : 'Please choose today or a future date.');
+    if (!dateOk) ok = false;
+
+    setErr('time', time ? '' : 'Please select a time.');
+    if (!time) ok = false;
+
+    if (ok) {
+      fields.hidden = true;
+      confirmBox.classList.add('show');
+      confirmBox.focus && confirmBox.setAttribute('tabindex', '-1');
+    }
+  });
+
+  // Footer year
+  document.getElementById('year').textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>

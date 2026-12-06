@@ -1,0 +1,722 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Penny Jar: Save A Little Every Day</title>
+<meta name="description" content="Penny Jar is a simple savings app that helps you set goals, round up spending, and watch your jar fill up one penny at a time.">
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #fbf7f0;
+    --surface: #ffffff;
+    --surface-2: #f4ede1;
+    --fg: #1f2a24;
+    --muted: #5d6b63;
+    --accent: #2f9e6b;
+    --accent-ink: #ffffff;
+    --accent-soft: #d9f2e6;
+    --gold: #f2b734;
+    --gold-deep: #c98f0c;
+    --line: #e6dccb;
+    --shadow: 0 10px 30px rgba(60, 45, 20, .12);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --bg: #131916;
+      --surface: #1c231f;
+      --surface-2: #232c27;
+      --fg: #eef3ec;
+      --muted: #a4b2a8;
+      --accent: #46c48a;
+      --accent-ink: #0d1510;
+      --accent-soft: #1f3b2d;
+      --gold: #f5c451;
+      --gold-deep: #e0a72a;
+      --line: #2f3a33;
+      --shadow: 0 10px 30px rgba(0, 0, 0, .35);
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #131916;
+    --surface: #1c231f;
+    --surface-2: #232c27;
+    --fg: #eef3ec;
+    --muted: #a4b2a8;
+    --accent: #46c48a;
+    --accent-ink: #0d1510;
+    --accent-soft: #1f3b2d;
+    --gold: #f5c451;
+    --gold-deep: #e0a72a;
+    --line: #2f3a33;
+    --shadow: 0 10px 30px rgba(0, 0, 0, .35);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    overflow-x: hidden;
+  }
+  img, svg { max-width: 100%; }
+  a { color: inherit; }
+  .wrap { max-width: 1120px; margin: 0 auto; }
+  section { padding-block: 72px; }
+  h1, h2, h3 { line-height: 1.15; margin: 0 0 .5em; letter-spacing: -.01em; }
+  h1 { font-size: clamp(2.2rem, 5.5vw, 3.6rem); }
+  h2 { font-size: clamp(1.7rem, 3.6vw, 2.4rem); }
+  h3 { font-size: 1.15rem; }
+  p { margin: 0 0 1em; }
+  .eyebrow {
+    display: inline-block;
+    font-size: .8rem;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: .8em;
+  }
+  .lead { font-size: 1.15rem; color: var(--muted); max-width: 56ch; }
+  .center { text-align: center; }
+  .center .lead { margin-inline: auto; }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .5em;
+    min-height: 48px;
+    padding: .7em 1.4em;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    font: inherit;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform .15s ease, background .2s ease, border-color .2s ease;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn:focus-visible, a:focus-visible, input:focus-visible, button:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 3px;
+  }
+  .btn-primary { background: var(--accent); color: var(--accent-ink); }
+  .btn-primary:hover { background: color-mix(in srgb, var(--accent) 88%, #000); }
+  .btn-ghost { border-color: var(--line); background: var(--surface); color: var(--fg); }
+  .btn-ghost:hover { border-color: var(--accent); }
+
+  /* Header */
+  header.site {
+    position: sticky;
+    top: env(safe-area-inset-top, 0px);
+    z-index: 20;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-block: 14px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; text-decoration: none; font-size: 1.1rem; }
+  .brand svg { width: 32px; height: 32px; flex: none; }
+  .nav-links { display: flex; align-items: center; gap: 22px; }
+  .nav-links a { text-decoration: none; color: var(--muted); font-weight: 600; font-size: .95rem; }
+  .nav-links a:hover { color: var(--fg); }
+  .nav-links .btn { min-height: 40px; padding: .5em 1.1em; font-size: .95rem; }
+  .theme-toggle {
+    width: 40px; height: 40px; border-radius: 50%;
+    border: 1px solid var(--line); background: var(--surface); color: var(--fg);
+    cursor: pointer; font-size: 1rem; display: grid; place-items: center; flex: none;
+  }
+  @media (max-width: 720px) {
+    .nav-links a:not(.btn) { display: none; }
+  }
+
+  /* Hero */
+  .hero { padding-block: 64px 80px; }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    gap: 48px;
+    align-items: center;
+  }
+  .hero .lead { margin-bottom: 1.8em; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .fine { font-size: .9rem; color: var(--muted); margin-top: 14px; }
+  .hero-art {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: 360px;
+  }
+  .hero-art::before {
+    content: "";
+    position: absolute;
+    inset: 8% 6%;
+    border-radius: 40% 60% 55% 45% / 50% 40% 60% 50%;
+    background: radial-gradient(circle at 30% 30%, var(--accent-soft), transparent 70%);
+    z-index: 0;
+  }
+  .jar-svg { position: relative; z-index: 1; width: min(320px, 100%); height: auto; }
+  .float-card {
+    position: absolute;
+    z-index: 2;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    padding: 12px 16px;
+    font-size: .9rem;
+  }
+  .float-card strong { display: block; font-size: 1.05rem; }
+  .float-card.a { top: 8%; left: 0; }
+  .float-card.b { bottom: 10%; right: 0; }
+  @media (max-width: 860px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero-art { min-height: 300px; order: -1; }
+  }
+  @media (max-width: 480px) {
+    .float-card { display: none; }
+  }
+
+  /* Trust strip */
+  .strip {
+    border-block: 1px solid var(--line);
+    background: var(--surface);
+  }
+  .strip ul {
+    list-style: none; margin: 0; padding: 18px 0;
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 32px;
+    color: var(--muted); font-weight: 600; font-size: .95rem;
+  }
+  .strip li::before { content: "\2713\00a0"; color: var(--accent); font-weight: 800; }
+
+  /* Features */
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 44px;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 28px;
+    min-width: 0;
+  }
+  .icon {
+    width: 48px; height: 48px; border-radius: 14px;
+    background: var(--accent-soft); color: var(--accent);
+    display: grid; place-items: center; margin-bottom: 16px;
+  }
+  .icon svg { width: 24px; height: 24px; }
+  .card p { color: var(--muted); margin: 0; }
+  @media (max-width: 860px) { .grid-3 { grid-template-columns: 1fr; } }
+
+  /* Goal demo */
+  .demo {
+    background: var(--surface-2);
+    border-block: 1px solid var(--line);
+  }
+  .demo-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: center;
+  }
+  .demo-panel {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    padding: 28px;
+    box-shadow: var(--shadow);
+    min-width: 0;
+  }
+  .goal-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .goal-amount { font-size: 2rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .goal-of { color: var(--muted); font-weight: 600; }
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--accent);
+    margin: 18px 0 8px;
+  }
+  .meter {
+    height: 14px; border-radius: 999px; background: var(--surface-2);
+    overflow: hidden; border: 1px solid var(--line);
+  }
+  .meter span {
+    display: block; height: 100%; width: 0%;
+    background: linear-gradient(90deg, var(--accent), var(--gold));
+    transition: width .35s ease;
+  }
+  .demo-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; }
+  .stat {
+    background: var(--surface-2); border-radius: 14px; padding: 12px 14px;
+  }
+  .stat small { display: block; color: var(--muted); font-weight: 600; }
+  .stat b { font-size: 1.1rem; font-variant-numeric: tabular-nums; }
+  .checklist { list-style: none; padding: 0; margin: 0 0 1.2em; }
+  .checklist li { padding-left: 30px; position: relative; margin-bottom: 14px; }
+  .checklist li::before {
+    content: ""; position: absolute; left: 0; top: 4px;
+    width: 20px; height: 20px; border-radius: 50%;
+    background: var(--accent-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3 3 7-7' fill='none' stroke='%232f9e6b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat;
+  }
+  @media (max-width: 860px) { .demo-grid { grid-template-columns: 1fr; } }
+
+  /* Steps */
+  .steps {
+    list-style: none; padding: 0; margin: 48px 0 0;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px;
+    counter-reset: step;
+  }
+  .steps li { text-align: left; }
+  .step-num {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: var(--gold); color: #2a1d00;
+    display: grid; place-items: center; font-weight: 800; margin-bottom: 14px;
+  }
+  .steps p { color: var(--muted); margin: 0; }
+  @media (max-width: 860px) { .steps { grid-template-columns: 1fr; } }
+
+  /* Testimonials */
+  .quotes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 44px; }
+  .quote { margin: 0; }
+  .quote blockquote { margin: 0 0 16px; font-size: 1.02rem; }
+  .quote figcaption { color: var(--muted); font-size: .92rem; font-weight: 600; }
+  @media (max-width: 860px) { .quotes { grid-template-columns: 1fr; } }
+
+  /* Pricing */
+  .plans { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-top: 44px; max-width: 860px; margin-inline: auto; }
+  .plan { display: flex; flex-direction: column; }
+  .plan .price { font-size: 2.4rem; font-weight: 800; margin: 6px 0 4px; }
+  .plan .price small { font-size: 1rem; color: var(--muted); font-weight: 600; }
+  .plan.featured { border: 2px solid var(--accent); }
+  .badge {
+    align-self: flex-start; font-size: .75rem; font-weight: 800; letter-spacing: .08em;
+    text-transform: uppercase; background: var(--gold); color: #2a1d00;
+    border-radius: 999px; padding: 4px 10px; margin-bottom: 10px;
+  }
+  .plan .checklist { margin-top: 18px; }
+  .plan .btn { margin-top: auto; width: 100%; }
+  @media (max-width: 720px) { .plans { grid-template-columns: 1fr; } }
+
+  /* Signup */
+  .signup {
+    background: var(--accent);
+    color: var(--accent-ink);
+    border-radius: 28px;
+    padding: clamp(28px, 5vw, 56px);
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    gap: 32px;
+    align-items: center;
+  }
+  .signup .lead { color: inherit; opacity: .9; }
+  .signup-form { display: flex; gap: 10px; flex-wrap: wrap; }
+  .signup-form input {
+    flex: 1 1 220px; min-width: 0;
+    min-height: 50px; padding: 0 18px;
+    border-radius: 999px; border: 2px solid transparent;
+    font: inherit; background: #ffffff; color: #1f2a24;
+  }
+  .signup-form .btn { background: #1f2a24; color: #ffffff; }
+  .signup-form .btn:hover { background: #000; }
+  .form-msg { min-height: 1.6em; margin: 10px 4px 0; font-weight: 600; }
+  @media (max-width: 860px) { .signup { grid-template-columns: 1fr; } }
+
+  /* FAQ */
+  details {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 16px; padding: 18px 22px; margin-bottom: 12px;
+  }
+  details summary { cursor: pointer; font-weight: 700; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+  details summary::-webkit-details-marker { display: none; }
+  details summary::after { content: "+"; color: var(--accent); font-size: 1.4rem; line-height: 1; }
+  details[open] summary::after { content: "\2212"; }
+  details p { color: var(--muted); margin: 12px 0 0; }
+  .faq { max-width: 760px; margin: 40px auto 0; }
+
+  footer.site {
+    border-top: 1px solid var(--line);
+    padding-block: 36px 48px;
+    color: var(--muted);
+    font-size: .92rem;
+  }
+  .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; align-items: center; }
+  .foot nav { display: flex; flex-wrap: wrap; gap: 18px; }
+  .foot a { text-decoration: none; }
+  .foot a:hover { color: var(--fg); }
+
+  @media (max-width: 480px) {
+    section { padding-block: 56px; }
+    .signup-form .btn { width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Penny Jar home">
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M9 9h14l2 4v13a3 3 0 0 1-3 3H10a3 3 0 0 1-3-3V13l2-4z" fill="var(--accent)"/>
+        <rect x="8" y="5" width="16" height="4" rx="2" fill="var(--gold-deep)"/>
+        <circle cx="16" cy="21" r="5" fill="var(--gold)"/>
+      </svg>
+      Penny Jar
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <a class="btn btn-primary" href="#signup">Start saving</a>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle light and dark theme" title="Toggle theme">&#9680;</button>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Savings made simple</span>
+        <h1>Every penny counts. Watch yours add up.</h1>
+        <p class="lead">Penny Jar turns spare change and small deposits into real progress. Set a goal, round up your purchases, and see your jar fill up one coin at a time.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#signup">Start my jar</a>
+          <a class="btn btn-ghost" href="#demo">Try the goal planner</a>
+        </div>
+        <p class="fine">Free to start. No credit card needed.</p>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <div class="float-card a">Goal reached<strong>$1,200 saved</strong></div>
+        <svg class="jar-svg" viewBox="0 0 300 360" role="img" aria-label="Illustration of a glass jar filling with gold coins">
+          <defs>
+            <linearGradient id="glass" x1="0" x2="1">
+              <stop offset="0" stop-color="#ffffff" stop-opacity=".55"/>
+              <stop offset=".5" stop-color="#ffffff" stop-opacity=".12"/>
+              <stop offset="1" stop-color="#ffffff" stop-opacity=".45"/>
+            </linearGradient>
+            <clipPath id="jarClip">
+              <path d="M70 90h160c10 0 18 8 18 18v200c0 22-16 34-38 34H90c-22 0-38-12-38-34V108c0-10 8-18 18-18z"/>
+            </clipPath>
+          </defs>
+          <!-- lid -->
+          <rect x="88" y="40" width="124" height="44" rx="10" fill="#c98f0c"/>
+          <rect x="88" y="40" width="124" height="12" rx="6" fill="#f5c451" opacity=".7"/>
+          <!-- neck -->
+          <rect x="72" y="84" width="156" height="14" rx="6" fill="#2f9e6b" opacity=".35"/>
+          <!-- coins inside jar -->
+          <g clip-path="url(#jarClip)">
+            <rect x="50" y="110" width="200" height="240" fill="#2f9e6b" opacity=".12"/>
+            <g fill="#f5c451" stroke="#c98f0c" stroke-width="3">
+              <circle cx="110" cy="290" r="17"/><circle cx="150" cy="292" r="17"/><circle cx="192" cy="290" r="17"/>
+              <circle cx="130" cy="262" r="17"/><circle cx="172" cy="262" r="17"/>
+              <circle cx="110" cy="236" r="17"/><circle cx="150" cy="234" r="17"/><circle cx="192" cy="236" r="17"/>
+              <circle cx="130" cy="206" r="17"/><circle cx="172" cy="206" r="17"/>
+            </g>
+            <rect x="50" y="110" width="200" height="240" fill="#2f9e6b" opacity="0"/>
+          </g>
+          <!-- jar body -->
+          <path d="M70 90h160c10 0 18 8 18 18v200c0 22-16 34-38 34H90c-22 0-38-12-38-34V108c0-10 8-18 18-18z" fill="url(#glass)" stroke="#2f9e6b" stroke-width="4" opacity=".95"/>
+          <path d="M92 130v150" stroke="#ffffff" stroke-width="8" stroke-linecap="round" opacity=".45"/>
+          <!-- coin falling -->
+          <circle cx="150" cy="150" r="14" fill="#f5c451" stroke="#c98f0c" stroke-width="3" opacity=".9"/>
+          <text x="150" y="156" text-anchor="middle" font-size="16" font-weight="800" fill="#7a5600" font-family="system-ui, sans-serif">$</text>
+        </svg>
+        <div class="float-card b">Round-up saved<strong>+ $0.37 today</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="strip">
+    <div class="wrap">
+      <ul>
+        <li>No minimum deposit</li>
+        <li>Bank-level encryption</li>
+        <li>Pause or withdraw anytime</li>
+        <li>Works on any device</li>
+      </ul>
+    </div>
+  </div>
+
+  <section id="features">
+    <div class="wrap">
+      <div class="center">
+        <span class="eyebrow">Features</span>
+        <h2>Small habits, big results</h2>
+        <p class="lead">Penny Jar takes the effort out of saving so you can focus on what you are saving for.</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg></div>
+          <h3>Goal-based jars</h3>
+          <p>Create a jar for a trip, an emergency fund, or a new laptop. Each jar tracks its own progress and deadline.</p>
+        </article>
+        <article class="card">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h12a4 4 0 0 1 0 8H8"/><path d="M8 11l-4 4 4 4"/><path d="M20 17V7"/></svg></div>
+          <h3>Automatic round-ups</h3>
+          <p>Every purchase rounds up to the next dollar and moves the spare change into your jar. You barely notice it leaving.</p>
+        </article>
+        <article class="card">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></div>
+          <h3>Clear progress</h3>
+          <p>See how close you are to every goal, how fast you are moving, and what a steady weekly habit would add up to.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="demo" id="demo">
+    <div class="wrap demo-grid">
+      <div>
+        <span class="eyebrow">Goal planner</span>
+        <h2>How long until you get there?</h2>
+        <p class="lead">Drag the slider to choose how much you want to put aside each week, and see your jar fill toward its goal.</p>
+        <ul class="checklist">
+          <li>Pick any target amount and deadline</li>
+          <li>Adjust weekly deposits at any time</li>
+          <li>Get a gentle nudge when you fall behind</li>
+        </ul>
+      </div>
+
+      <div class="demo-panel">
+        <div class="goal-row">
+          <div>
+            <div class="goal-of">Weekly deposit</div>
+            <div class="goal-amount" id="weeklyOut">$25</div>
+          </div>
+          <div class="goal-of">Goal: <strong id="goalOut">$1,500</strong></div>
+        </div>
+        <input type="range" id="weekly" min="5" max="100" step="5" value="25" aria-label="Weekly deposit amount">
+        <div class="meter" role="progressbar" aria-label="Progress toward first goal" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="meter">
+          <span id="meterFill"></span>
+        </div>
+        <div class="demo-stats">
+          <div class="stat"><small>Weeks to goal</small><b id="weeksOut">60</b></div>
+          <div class="stat"><small>Saved per year</small><b id="yearOut">$1,300</b></div>
+        </div>
+        <p class="fine" style="margin-top:14px">Starting from $0. Estimates only, not financial advice.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap center">
+      <span class="eyebrow">How it works</span>
+      <h2>Three steps to your first jar</h2>
+      <p class="lead">Setup takes about two minutes.</p>
+      <ol class="steps">
+        <li>
+          <div class="step-num">1</div>
+          <h3>Name your goal</h3>
+          <p>Tell Penny Jar what you are saving for and roughly how much it costs.</p>
+        </li>
+        <li>
+          <div class="step-num">2</div>
+          <h3>Connect or add funds</h3>
+          <p>Link your account for round-ups, or add a deposit by hand whenever you like.</p>
+        </li>
+        <li>
+          <div class="step-num">3</div>
+          <h3>Watch it fill</h3>
+          <p>Your jar fills with every deposit. Celebrate small wins on the way to the big one.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap center">
+      <span class="eyebrow">Stories</span>
+      <h2>Saving that feels good</h2>
+      <div class="quotes">
+        <figure class="card quote">
+          <blockquote>"I stopped dreading savings. Seeing the jar fill up is oddly satisfying."</blockquote>
+          <figcaption>Maya, saving for a trip</figcaption>
+        </figure>
+        <figure class="card quote">
+          <blockquote>"The round-ups were the easiest money I have ever saved. I did not feel a thing."</blockquote>
+          <figcaption>Daniel, building an emergency fund</figcaption>
+        </figure>
+        <figure class="card quote">
+          <blockquote>"Simple, calm, and clear. It is the only budgeting app I have stuck with."</blockquote>
+          <figcaption>Priya, saving for a laptop</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing" style="padding-top:0">
+    <div class="wrap center">
+      <span class="eyebrow">Pricing</span>
+      <h2>Start free, upgrade when you want more</h2>
+      <p class="lead">No hidden fees on deposits. Cancel anytime.</p>
+      <div class="plans">
+        <article class="card plan">
+          <h3>Free</h3>
+          <div class="price">$0<small> / forever</small></div>
+          <p class="goal-of">Everything you need to start.</p>
+          <ul class="checklist" style="text-align:left">
+            <li>Up to 3 jars</li>
+            <li>Manual deposits</li>
+            <li>Basic progress tracking</li>
+          </ul>
+          <a class="btn btn-ghost" href="#signup">Get started</a>
+        </article>
+        <article class="card plan featured">
+          <span class="badge">Most popular</span>
+          <h3>Plus</h3>
+          <div class="price">$3<small> / month</small></div>
+          <p class="goal-of">For savers who want automation.</p>
+          <ul class="checklist" style="text-align:left">
+            <li>Unlimited jars</li>
+            <li>Automatic round-ups</li>
+            <li>Goal reminders and weekly summaries</li>
+          </ul>
+          <a class="btn btn-primary" href="#signup">Try Plus free</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" style="padding-top:0">
+    <div class="wrap center">
+      <span class="eyebrow">FAQ</span>
+      <h2>Questions, answered</h2>
+    </div>
+    <div class="wrap faq">
+      <details>
+        <summary>Is my money safe?</summary>
+        <p>Your data is encrypted in transit and at rest. Penny Jar never stores your bank login details on our servers.</p>
+      </details>
+      <details>
+        <summary>Can I withdraw my savings at any time?</summary>
+        <p>Yes. You can withdraw from any jar whenever you need it. There are no lock-up periods.</p>
+      </details>
+      <details>
+        <summary>How do round-ups work?</summary>
+        <p>When you connect a checking account, each purchase is rounded up to the next dollar and the difference moves into your chosen jar.</p>
+      </details>
+      <details>
+        <summary>Do I need a minimum amount to start?</summary>
+        <p>No. Start with whatever you have, even a single penny.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="signup" style="padding-top:0">
+    <div class="wrap">
+      <div class="signup">
+        <div>
+          <h2>Your first penny is waiting</h2>
+          <p class="lead">Join Penny Jar and start filling your first jar today. We will send you one friendly email when your jar is ready.</p>
+        </div>
+        <div>
+          <form class="signup-form" id="signupForm" novalidate>
+            <label for="email" class="sr-only" style="position:absolute;left:-9999px">Email address</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+            <button class="btn" type="submit">Get started</button>
+          </form>
+          <p class="form-msg" id="formMsg" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap foot">
+    <div>&copy; <span id="year">2026</span> Penny Jar. Saving made simple.</div>
+    <nav aria-label="Footer">
+      <a href="#features">Features</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <a href="#signup">Sign up</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // Theme toggle: cycles explicit light/dark, remembered for this browser only.
+  var root = document.documentElement;
+  var toggle = document.getElementById('themeToggle');
+  var saved = null;
+  try { saved = localStorage.getItem('pennyjar-theme'); } catch (e) {}
+  if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+  toggle.addEventListener('click', function () {
+    var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    var current = root.getAttribute('data-theme') || (prefersDark ? 'dark' : 'light');
+    var next = current === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('pennyjar-theme', next); } catch (e) {}
+  });
+
+  // Goal planner demo.
+  var GOAL = 1500;
+  var slider = document.getElementById('weekly');
+  var weeklyOut = document.getElementById('weeklyOut');
+  var goalOut = document.getElementById('goalOut');
+  var weeksOut = document.getElementById('weeksOut');
+  var yearOut = document.getElementById('yearOut');
+  var meter = document.getElementById('meter');
+  var meterFill = document.getElementById('meterFill');
+  var fmt = function (n) { return '$' + n.toLocaleString('en-US'); };
+
+  function update() {
+    var w = Number(slider.value);
+    var weeks = Math.ceil(GOAL / w);
+    weeklyOut.textContent = fmt(w);
+    goalOut.textContent = fmt(GOAL);
+    weeksOut.textContent = weeks + ' weeks';
+    yearOut.textContent = fmt(w * 52);
+    // Show how far one year of deposits gets toward the goal.
+    var pct = Math.min(100, Math.round((w * 52 / GOAL) * 100));
+    meterFill.style.width = pct + '%';
+    meter.setAttribute('aria-valuenow', String(pct));
+  }
+  slider.addEventListener('input', update);
+  update();
+
+  // Signup form: validates and confirms locally. Nothing is sent anywhere.
+  var form = document.getElementById('signupForm');
+  var email = document.getElementById('email');
+  var msg = document.getElementById('formMsg');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var v = email.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) {
+      msg.style.color = '#c0392b';
+      msg.textContent = 'Please enter a valid email address.';
+      email.focus();
+      return;
+    }
+    msg.style.color = 'inherit';
+    msg.textContent = 'Thanks! This landing page does not send email yet. Connect your sign-up backend to finish this step.';
+    form.reset();
+  });
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>

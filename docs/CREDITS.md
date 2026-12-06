@@ -1,9 +1,8 @@
 # Credits
 
 Everything Polira is built from, and everything it learned from.
-All core code and prompts were developed during the Zyrelyx sprint,
-1–7 Dec 2026, by Vaibhav Lalwani with AI assistance (see the README
-disclosure). The items below are the libraries, tools and rulebooks
+Built by Vaibhav Lalwani with AI assistance (Claude Code wrote most of the code under his direction; see
+"How this was built" in the README) for the Zyrelyx Global AI Hackathon, December 2026. The items below are the libraries, tools and rulebooks
 that code stands on or learned from — none of them is Polira, and
 Polira is not a fork of any of them.
 

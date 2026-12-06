@@ -1,0 +1,837 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Pawtrail: reliable, insured dog walking and pet care across Leeds. Solo walks, group walks, drop-ins and home visits.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Pawtrail | Dog Walking in Leeds</title>
+<style>
+  /* ---------- Design tokens ---------- */
+  :root {
+    color-scheme: light;
+    --bg: #f6f2e9;
+    --surface: #fffdf8;
+    --fg: #18251e;
+    --muted: #4d5d54;
+    --brand: #1f5c43;
+    --brand-strong: #163f2e;
+    --btn: #1f5c43;
+    --btn-hover: #163f2e;
+    --btn-fg: #ffffff;
+    --brand-soft: #e5eee6;
+    --accent: #e9a53f;
+    --accent-ink: #2a1a06;
+    --line: #d9d2c2;
+    --field: #6b766e;
+    --err: #b3261e;
+    --focus: #1f5c43;
+    --band: #1f5c43;
+    --band-fg: #ffffff;
+    --band-muted: #dcebe2;
+    --band-eyebrow: #f7d08c;
+    --band-focus: #ffd98a;
+    --shadow: 0 24px 50px -28px rgba(24, 37, 30, .35);
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Times New Roman", serif;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0e1612;
+      --surface: #15211b;
+      --fg: #edf3ee;
+      --muted: #b3c2b8;
+      --brand: #8fdcb5;
+      --brand-strong: #b4ecd2;
+      --btn: #2b7456;
+      --btn-hover: #236247;
+      --btn-fg: #ffffff;
+      --brand-soft: #1c2d24;
+      --accent: #f0b458;
+      --accent-ink: #2a1a06;
+      --line: #2c3d34;
+      --field: #8a9a90;
+      --err: #ffab9f;
+      --focus: #f0b458;
+      --band: #1d4a37;
+      --band-fg: #ffffff;
+      --band-muted: #d5e9dd;
+      --band-eyebrow: #f7d08c;
+      --band-focus: #ffd98a;
+      --shadow: 0 24px 50px -28px rgba(0, 0, 0, .7);
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0e1612;
+    --surface: #15211b;
+    --fg: #edf3ee;
+    --muted: #b3c2b8;
+    --brand: #8fdcb5;
+    --brand-strong: #b4ecd2;
+    --btn: #2b7456;
+    --btn-hover: #236247;
+    --btn-fg: #ffffff;
+    --brand-soft: #1c2d24;
+    --accent: #f0b458;
+    --accent-ink: #2a1a06;
+    --line: #2c3d34;
+    --field: #8a9a90;
+    --err: #ffab9f;
+    --focus: #f0b458;
+    --band: #1d4a37;
+    --band-fg: #ffffff;
+    --band-muted: #d5e9dd;
+    --band-eyebrow: #f7d08c;
+    --band-focus: #ffd98a;
+    --shadow: 0 24px 50px -28px rgba(0, 0, 0, .7);
+    color-scheme: dark;
+  }
+
+  /* ---------- Base ---------- */
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+  body {
+    margin: 0;
+    font: 400 1rem/1.6 var(--sans);
+    background: var(--bg);
+    color: var(--fg);
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  body::before {
+    content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px);
+    z-index: 10; background: var(--bg);
+  }
+  [hidden] { display: none !important; }
+  img, svg { max-width: 100%; }
+  a { color: var(--brand); }
+  h1, h2, h3 { margin: 0 0 .5em; color: var(--fg); }
+  h1, h2 { font-family: var(--serif); font-weight: 500; line-height: 1.08; letter-spacing: -.02em; }
+  h1 { font-size: clamp(2.6rem, 7vw, 4.5rem); }
+  h2 { font-size: clamp(1.9rem, 4.2vw, 2.8rem); }
+  h3 { font-size: 1.15rem; font-weight: 700; line-height: 1.3; }
+  h1 em { font-style: italic; color: var(--brand); }
+  p { margin: 0 0 1em; }
+  .wrap { max-width: 1120px; margin: 0 auto; }
+  section { padding-block: clamp(64px, 10vw, 112px); }
+  .band { background: var(--brand-soft); }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: .6rem;
+    font-size: .78rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--brand); margin-bottom: 1rem;
+  }
+  .eyebrow::before { content: ""; width: 28px; height: 2px; border-radius: 2px; background: var(--accent); }
+  .lead { font-size: 1.125rem; color: var(--muted); max-width: 60ch; }
+  .section-head { max-width: 660px; margin-bottom: 3rem; }
+  .section-head .lead { margin-bottom: 0; }
+
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+
+  /* Icons (SVG sprite) */
+  .ico {
+    width: 24px; height: 24px; flex: none; fill: none; stroke: currentColor;
+    stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+  }
+  .ico-fill { fill: currentColor; stroke: none; }
+  .ico-sm { width: 16px; height: 16px; stroke-width: 2.4; }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+    min-height: 48px; padding: .8rem 1.5rem; border-radius: 999px;
+    border: 2px solid var(--btn); background: var(--btn); color: var(--btn-fg);
+    font: inherit; font-weight: 700; line-height: 1.2; text-decoration: none; cursor: pointer;
+    transition: background-color .2s, border-color .2s, color .2s, transform .2s;
+  }
+  .btn:hover { background: var(--btn-hover); border-color: var(--btn-hover); transform: translateY(-1px); }
+  .btn-ghost { background: transparent; color: var(--brand); border-color: var(--brand); }
+  .btn-ghost:hover { background: var(--brand-soft); border-color: var(--brand); color: var(--brand-strong); }
+  .btn-light { background: var(--surface); color: var(--brand-strong); border-color: var(--surface); }
+  .btn-light:hover { background: #ffffff; border-color: #ffffff; color: var(--brand-strong); }
+  .btn-sm { min-height: 44px; padding: .5rem 1.2rem; }
+
+  /* Skip link */
+  .skip {
+    position: absolute; left: 16px; top: -100px; z-index: 100;
+    background: var(--surface); color: var(--fg); padding: .6rem 1rem; border-radius: 10px;
+    font-weight: 700; text-decoration: none; box-shadow: var(--shadow);
+  }
+  .skip:focus { top: 12px; }
+
+  /* ---------- Header ---------- */
+  header.site {
+    position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20;
+    background: color-mix(in srgb, var(--bg) 92%, transparent);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 14px; }
+  .logo {
+    display: inline-flex; align-items: center; gap: .55rem;
+    font-family: var(--serif); font-weight: 600; font-size: 1.4rem; letter-spacing: -.01em;
+    color: var(--fg); text-decoration: none;
+  }
+  .logo .ico { width: 30px; height: 30px; color: var(--brand); }
+  .nav-links { display: flex; gap: 1.75rem; align-items: center; }
+  a.link {
+    color: var(--fg); text-decoration: none; font-weight: 500; padding-block: .25rem;
+    background: linear-gradient(var(--accent), var(--accent)) no-repeat 0 100% / 0 2px;
+    transition: background-size .25s;
+  }
+  a.link:hover { background-size: 100% 2px; }
+  .menu-toggle {
+    display: none; align-items: center; min-height: 44px; min-width: 44px;
+    background: none; border: 1px solid var(--line); border-radius: 12px;
+    padding: .4rem .9rem; color: var(--fg); font: inherit; font-weight: 600; cursor: pointer;
+  }
+  @media (max-width: 760px) {
+    .menu-toggle { display: inline-flex; }
+    .nav { position: relative; }
+    .nav-links {
+      display: none; position: absolute; left: 0; right: 0; top: 100%;
+      flex-direction: column; align-items: stretch; gap: 0;
+      background: var(--surface); border-bottom: 1px solid var(--line); box-shadow: var(--shadow);
+      padding-block: 8px;
+    }
+    .nav-links.open { display: flex; }
+    .nav-links a.link { padding: 12px 16px; }
+    .nav-links .btn { margin: 8px 16px 10px; }
+  }
+
+  /* ---------- Hero ---------- */
+  .hero { padding-block: clamp(48px, 8vw, 104px); overflow: hidden; }
+  .hero-grid {
+    display: grid; grid-template-columns: 1.1fr .9fr;
+    gap: clamp(36px, 5vw, 72px); align-items: center;
+  }
+  .hero .lead { margin-bottom: 2rem; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: .75rem; }
+  .trust {
+    list-style: none; padding: 0; margin: 2.25rem 0 0;
+    display: flex; flex-wrap: wrap; gap: .6rem;
+  }
+  .trust li {
+    display: inline-flex; align-items: center; gap: .45rem;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 999px;
+    padding: .4rem .9rem; font-size: .92rem; font-weight: 500;
+  }
+  .trust .ico { color: var(--brand); }
+  .hero-visual { position: relative; width: 100%; max-width: 460px; justify-self: end; }
+  .hero-visual::before {
+    content: ""; position: absolute; inset: -20px -20px 24px 24px;
+    border-radius: 40px; background: var(--brand-soft); z-index: 0;
+  }
+  .hero-card {
+    position: relative; z-index: 1;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 28px;
+    box-shadow: var(--shadow); padding: clamp(26px, 4vw, 38px);
+  }
+  .medallion {
+    width: 88px; height: 88px; border-radius: 50%; margin: 0 auto 1rem;
+    background: var(--band); color: var(--band-fg);
+    display: grid; place-items: center;
+  }
+  .medallion .ico { width: 44px; height: 44px; }
+  .hero-card h3 { text-align: center; font-family: var(--serif); font-weight: 500; font-size: 1.6rem; margin-bottom: .5rem; }
+  .badge {
+    position: absolute; top: -14px; right: 22px;
+    background: var(--accent); color: var(--accent-ink);
+    font-weight: 700; font-size: .85rem; padding: .35rem .9rem; border-radius: 999px;
+    box-shadow: 0 6px 16px -6px rgba(0, 0, 0, .35);
+  }
+  .walk-summary { margin: 0; border-top: 1px dashed var(--line); padding-top: .25rem; }
+  .walk-summary div {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
+    padding: .6rem 0; border-bottom: 1px dotted var(--line); font-size: .97rem;
+  }
+  .walk-summary div:last-child { border-bottom: 0; }
+  .walk-summary dt { color: var(--muted); }
+  .walk-summary dd { margin: 0; font-weight: 700; text-align: right; }
+
+  /* ---------- Services ---------- */
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+  .card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 22px;
+    padding: 30px; min-width: 0; display: flex; flex-direction: column;
+  }
+  .icon {
+    width: 52px; height: 52px; border-radius: 16px; flex: none;
+    background: var(--brand-soft); color: var(--brand);
+    display: grid; place-items: center; margin-bottom: 1.25rem;
+  }
+  .card p { color: var(--muted); margin: 0; }
+
+  /* ---------- How it works ---------- */
+  .steps {
+    list-style: none; margin: 0; padding: 0; position: relative;
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px;
+    counter-reset: step;
+  }
+  .steps::before {
+    content: ""; position: absolute; top: 21px; left: 22px; right: 22px; height: 2px;
+    background: repeating-linear-gradient(90deg, var(--brand) 0 6px, transparent 6px 14px);
+    opacity: .45;
+  }
+  .steps li { position: relative; padding-top: 68px; min-width: 0; }
+  .steps li::before {
+    counter-increment: step; content: counter(step);
+    position: absolute; top: 0; left: 0; width: 44px; height: 44px; border-radius: 50%;
+    background: var(--surface); border: 2px solid var(--brand); color: var(--brand);
+    font-family: var(--serif); font-size: 1.25rem; font-weight: 500;
+    display: grid; place-items: center;
+  }
+  .steps p { color: var(--muted); margin: 0; }
+  @media (max-width: 900px) {
+    .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 40px; }
+    .steps::before { display: none; }
+  }
+  @media (max-width: 560px) {
+    .steps { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .steps::before { display: block; top: 22px; bottom: 22px; left: 21px; right: auto; width: 2px; height: auto; background: repeating-linear-gradient(180deg, var(--brand) 0 6px, transparent 6px 14px); }
+    .steps li { padding: 0 0 36px 68px; }
+    .steps li:last-child { padding-bottom: 0; }
+    .steps li::before { top: 0; left: 0; }
+  }
+
+  /* ---------- Pricing ---------- */
+  .pricing { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; align-items: stretch; }
+  .price {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 24px;
+    padding: 32px 28px; display: flex; flex-direction: column; min-width: 0;
+  }
+  .price h3 { font-family: var(--serif); font-weight: 500; font-size: 1.6rem; margin-bottom: .1rem; }
+  .price .unit { color: var(--muted); margin: 0; }
+  .price .amount { font-family: var(--serif); font-size: 3.1rem; font-weight: 500; line-height: 1.1; margin: .6rem 0 .25rem; color: var(--fg); }
+  .price .amount small { font-family: var(--sans); font-size: .95rem; font-weight: 500; color: var(--muted); }
+  .price ul { list-style: none; padding: 0; margin: 1.25rem 0 1.75rem; flex: 1; }
+  .price li { display: flex; gap: .65rem; padding: .4rem 0; color: var(--muted); }
+  .price li .ico { color: var(--brand); width: 20px; height: 20px; margin-top: .15rem; stroke-width: 2.2; }
+  .price.featured { background: var(--band); border-color: var(--band); color: var(--band-fg); box-shadow: var(--shadow); }
+  .price.featured h3,
+  .price.featured .amount { color: var(--band-fg); }
+  .price.featured .unit,
+  .price.featured .amount small,
+  .price.featured li { color: var(--band-muted); }
+  .price.featured li .ico { color: var(--accent); }
+  .pill {
+    align-self: flex-start; font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em;
+    background: var(--accent); color: var(--accent-ink); padding: .3rem .7rem; border-radius: 999px; margin-bottom: .9rem;
+  }
+  .fine { font-size: .92rem; color: var(--muted); margin: 2rem 0 0; max-width: 70ch; }
+
+  /* ---------- Areas ---------- */
+  .areas { display: flex; flex-wrap: wrap; gap: .7rem; list-style: none; padding: 0; margin: 2rem 0 0; }
+  .areas li {
+    display: inline-flex; align-items: center; gap: .55rem;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 999px;
+    padding: .55rem 1.1rem; font-weight: 500;
+  }
+  .areas li::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+
+  /* ---------- About ---------- */
+  .about { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(36px, 5vw, 72px); align-items: center; }
+  .about .lead { margin-bottom: 0; }
+  .quote {
+    font-family: var(--serif); font-style: italic; font-size: 1.35rem; line-height: 1.4;
+    border-left: 4px solid var(--accent); padding: .25rem 0 .25rem 1.25rem; margin: 1.75rem 0 0; color: var(--fg);
+  }
+  .checks { display: grid; gap: 14px; }
+  .check {
+    display: flex; gap: 16px; align-items: flex-start;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 20px;
+    padding: 20px 22px; min-width: 0;
+  }
+  .check .icon { margin: 0; width: 46px; height: 46px; }
+  .check strong { display: block; margin-bottom: .2rem; }
+  .check .desc { color: var(--muted); font-size: .95rem; }
+  @media (max-width: 860px) { .about { grid-template-columns: 1fr; } }
+
+  /* ---------- FAQ ---------- */
+  .faq { max-width: 800px; }
+  details {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+    padding: 0 22px; margin-bottom: 12px; transition: border-color .2s;
+  }
+  details[open] { border-color: var(--brand); }
+  summary {
+    cursor: pointer; font-weight: 700; padding: 18px 0; min-height: 44px; list-style: none;
+    display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after {
+    content: ""; flex: none; width: 10px; height: 10px; margin-right: 4px;
+    border-right: 2px solid var(--brand); border-bottom: 2px solid var(--brand);
+    transform: rotate(45deg); transition: transform .25s;
+  }
+  details[open] summary::after { transform: rotate(-135deg); }
+  details p { color: var(--muted); margin: 0 0 20px; }
+
+  /* ---------- Booking ---------- */
+  .booking {
+    --focus: var(--band-focus);
+    background: var(--band); color: var(--band-fg);
+    border-radius: 32px; padding: clamp(28px, 5vw, 60px);
+    display: grid; grid-template-columns: 1fr 1.1fr;
+    gap: clamp(28px, 4vw, 56px); align-items: start;
+  }
+  .booking h2 { color: #ffffff; }
+  .booking .lead { color: var(--band-muted); margin-bottom: 0; }
+  .booking .eyebrow { color: var(--band-eyebrow); }
+  .booking .eyebrow::before { background: var(--band-eyebrow); }
+  .form {
+    --focus: var(--brand);
+    display: grid; gap: 16px; min-width: 0;
+    background: var(--surface); color: var(--fg);
+    padding: clamp(22px, 3vw, 32px); border-radius: 24px; box-shadow: var(--shadow);
+  }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .field { display: grid; gap: 6px; min-width: 0; }
+  .field label { font-weight: 600; font-size: .92rem; }
+  .form input, .form select, .form textarea {
+    font: inherit; font-size: 1rem; color: var(--fg); background: var(--bg);
+    border: 1px solid var(--field); border-radius: 12px;
+    padding: .7rem .85rem; width: 100%; min-width: 0; min-height: 48px;
+  }
+  .form textarea { min-height: 96px; resize: vertical; }
+  .form ::placeholder { color: var(--muted); opacity: 1; }
+  .form [aria-invalid="true"] { border-color: var(--err); box-shadow: 0 0 0 1px var(--err); }
+  .err-msg { color: var(--err); font-size: .88rem; font-weight: 600; margin: 0; }
+  .form .btn { width: 100%; margin-top: 4px; }
+  .form .hint { font-size: .88rem; color: var(--muted); margin: 0; text-align: center; }
+  .form .status { font-weight: 600; color: var(--brand-strong); margin: 0; min-height: 1.5em; }
+  .form .status.error { color: var(--err); }
+
+  /* ---------- Footer ---------- */
+  .site-foot { padding-block: 44px 60px; border-top: 1px solid var(--line); color: var(--muted); font-size: .95rem; }
+  .foot-grid { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 24px; }
+  .foot-grid .lead-foot { margin: .6rem 0 0; }
+  .foot-grid nav { display: flex; flex-wrap: wrap; gap: 1.25rem; }
+  .foot-grid nav a { color: var(--fg); text-decoration: none; padding-block: .25rem; }
+  .foot-grid nav a:hover { color: var(--brand); text-decoration: underline; text-underline-offset: 3px; }
+  .foot-grid .copy { margin: 0; }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 860px) {
+    .hero-grid, .booking { grid-template-columns: 1fr; }
+    .hero-visual { justify-self: start; max-width: 480px; }
+  }
+  @media (max-width: 560px) {
+    .form-row { grid-template-columns: 1fr; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Shared icon set (decorative) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-paw" viewBox="0 0 64 64"><ellipse cx="14" cy="26" rx="6" ry="8"/><ellipse cx="26" cy="14" rx="6" ry="8"/><ellipse cx="38" cy="14" rx="6" ry="8"/><ellipse cx="50" cy="26" rx="6" ry="8"/><path d="M32 30c-9 0-17 12-17 19 0 5 4 7 8 7 4-2 6-3 9-3s5 1 9 3c4 0 8-2 8-7 0-7-8-19-17-19z"/></symbol>
+    <symbol id="i-group" viewBox="0 0 24 24"><circle cx="8.5" cy="8.5" r="3"/><circle cx="16" cy="9" r="2.5"/><path d="M3 19c0-3 2.4-5 5.5-5S14 16 14 19"/><path d="M14.5 14.3c.6-.1 1.2-.2 1.6-.2 2.6 0 4.9 1.9 4.9 4.9"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="12" r="3.5"/><path d="M11.5 12H21M18 12v3.5M21 12v2.5"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 10.5L12 4l8.5 6.5V19a1 1 0 0 1-1 1h-4v-5.5h-7V20h-4a1 1 0 0 1-1-1z"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7.5 2.8v5.7c0 4.6-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.9-7.5-9.5V5.8z"/><path d="M8.8 12.2l2.2 2.2 4.3-4.4"/></symbol>
+    <symbol id="i-cross" viewBox="0 0 24 24"><path d="M9.5 3.5h5v6h6v5h-6v6h-5v-6h-6v-5h6z"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.3 4.3L19 7"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site" id="top">
+  <div class="wrap nav">
+    <a class="logo" href="#top">
+      <svg class="ico ico-fill" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#i-paw"/></svg>
+      Pawtrail
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav class="nav-links" id="menu" aria-label="Main">
+      <a class="link" href="#services">Services</a>
+      <a class="link" href="#how">How it works</a>
+      <a class="link" href="#pricing">Prices</a>
+      <a class="link" href="#areas">Areas</a>
+      <a class="link" href="#faq">FAQ</a>
+      <a href="#book" class="btn btn-sm">Book a walk</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Dog walking in Leeds</span>
+        <h1 id="hero-title">Happy dogs, <br>trusted <em>walkers.</em></h1>
+        <p class="lead">Pawtrail gives your dog safe, sociable, well-paced walks across Leeds, with a named local walker, live updates after every outing and a home visit that feels like family.</p>
+        <div class="cta-row">
+          <a class="btn" href="#book">Book a free meet &amp; greet</a>
+          <a class="btn btn-ghost" href="#services">See our services</a>
+        </div>
+        <ul class="trust">
+          <li><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Fully insured</li>
+          <li><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>DBS-checked walkers</li>
+          <li><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Pet first-aid trained</li>
+          <li><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Max 4 dogs per walk</li>
+        </ul>
+      </div>
+
+      <div class="hero-visual">
+        <aside class="hero-card" aria-label="Example walk summary">
+          <span class="badge">Live update</span>
+          <div class="medallion" aria-hidden="true">
+            <svg class="ico ico-fill" viewBox="0 0 64 64" focusable="false"><use href="#i-paw"/></svg>
+          </div>
+          <h3>Example walk report</h3>
+          <dl class="walk-summary">
+            <div><dt>Route</dt><dd>Hyde Park loop</dd></div>
+            <div><dt>Duration</dt><dd>45 minutes</dd></div>
+            <div><dt>Distance</dt><dd>3.2 km</dd></div>
+            <div><dt>Walk companions</dt><dd>2 dogs</dd></div>
+            <div><dt>Water &amp; treats</dt><dd>Given</dd></div>
+            <div><dt>Photo sent</dt><dd>Yes</dd></div>
+          </dl>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="services" class="band" aria-labelledby="services-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Services</span>
+        <h2 id="services-title">Care that fits your dog</h2>
+        <p class="lead">From a daily lunchtime stroll to a week of holiday cover, every booking is tailored to your dog's age, energy and temperament.</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <span class="icon" aria-hidden="true"><svg class="ico ico-fill" viewBox="0 0 64 64" focusable="false"><use href="#i-paw"/></svg></span>
+          <h3>Solo walks</h3>
+          <p>One-to-one time with your dog for a full walk at the pace they enjoy, with sniff breaks and a relaxed route.</p>
+        </article>
+        <article class="card">
+          <span class="icon" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" focusable="false"><use href="#i-group"/></svg></span>
+          <h3>Small group walks</h3>
+          <p>Up to four well-matched dogs, grouped by size and play style, so your dog gets social time without the chaos.</p>
+        </article>
+        <article class="card">
+          <span class="icon" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" focusable="false"><use href="#i-key"/></svg></span>
+          <h3>Drop-in visits</h3>
+          <p>Short visits to feed, toilet-break, play and check on your dog while you are at work or out for the day.</p>
+        </article>
+        <article class="card">
+          <span class="icon" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" focusable="false"><use href="#i-home"/></svg></span>
+          <h3>Home boarding &amp; holiday cover</h3>
+          <p>Your dog stays in a calm, supervised home setting with regular walks, updates and plenty of cuddles.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="how" aria-labelledby="how-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">How it works</span>
+        <h2 id="how-title">From first hello to first walk</h2>
+      </div>
+      <ol class="steps">
+        <li>
+          <h3>Meet &amp; greet</h3>
+          <p>We visit you for a free, no-pressure chat about your dog's routine, habits, health and any quirks.</p>
+        </li>
+        <li>
+          <h3>Build a plan</h3>
+          <p>We agree on walk length, frequency, routes and walker, and set up your keys, lead and feeding notes.</p>
+        </li>
+        <li>
+          <h3>Book &amp; relax</h3>
+          <p>Book through this page or by phone. Set repeat bookings or ad-hoc walks around your week.</p>
+        </li>
+        <li>
+          <h3>Track every walk</h3>
+          <p>After each outing you get a short report with the route, toilet breaks, behaviour notes and a photo.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="pricing" class="band" aria-labelledby="pricing-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Prices</span>
+        <h2 id="pricing-title">Simple, transparent pricing</h2>
+        <p class="lead">No hidden fees. Prices shown are examples for Leeds; we will confirm your exact quote at the meet &amp; greet.</p>
+      </div>
+      <div class="pricing">
+        <div class="price">
+          <h3>Drop-in</h3>
+          <div class="amount">&pound;12 <small>/ visit</small></div>
+          <p class="unit">30-minute visit</p>
+          <ul>
+            <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Feeding and fresh water</li>
+            <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Toilet break and play</li>
+            <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Photo update</li>
+          </ul>
+          <a class="btn btn-ghost" href="#book">Choose Drop-in</a>
+        </div>
+        <div class="price featured">
+          <span class="pill">Most popular</span>
+          <h3>Solo walk</h3>
+          <div class="amount">&pound;18 <small>/ 45 min</small></div>
+          <p class="unit">One-to-one walk</p>
+          <ul>
+            <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Dedicated walker, no other dogs</li>
+            <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Route tailored to your dog</li>
+            <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Detailed walk report and photo</li>
+          </ul>
+          <a class="btn btn-light" href="#book">Book a solo walk</a>
+        </div>
+        <div class="price">
+          <h3>Small group</h3>
+          <div class="amount">&pound;11 <small>/ 60 min</small></div>
+          <p class="unit">Up to 4 matched dogs</p>
+          <ul>
+            <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Grouped by size and play style</li>
+            <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Off-lead areas where suitable</li>
+            <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Report and photo after each walk</li>
+          </ul>
+          <a class="btn btn-ghost" href="#book">Book a group walk</a>
+        </div>
+      </div>
+      <p class="fine">Multi-dog households, bank holiday and extended-stay rates available on request. Pawtrail is fully insured with public liability cover.</p>
+    </div>
+  </section>
+
+  <section id="areas" aria-labelledby="areas-title">
+    <div class="wrap">
+      <span class="eyebrow">Areas we cover</span>
+      <h2 id="areas-title">Walking across Leeds</h2>
+      <p class="lead">We currently cover the neighbourhoods below. Not sure if we reach you? Ask at the booking form.</p>
+      <ul class="areas">
+        <li>Headingley</li>
+        <li>Hyde Park</li>
+        <li>Chapel Allerton</li>
+        <li>Roundhay</li>
+        <li>Horsforth</li>
+        <li>Kirkstall</li>
+        <li>Armley</li>
+        <li>Burley</li>
+        <li>Meanwood</li>
+        <li>Leeds city centre</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="about-title">
+    <div class="wrap about">
+      <div>
+        <span class="eyebrow">About Pawtrail</span>
+        <h2 id="about-title">Local walkers who take it personally</h2>
+        <p class="lead">Pawtrail started with one walker and a rescue greyhound who refused to walk past a particular bin. Today our small team of Leeds-based walkers still treats every dog as the only dog they are caring for.</p>
+        <p class="quote">Our promise: the same trusted faces, consistent routines and honest updates, every time.</p>
+      </div>
+      <div class="checks">
+        <div class="check">
+          <span class="icon" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" focusable="false"><use href="#i-shield"/></svg></span>
+          <div><strong>Insured and checked</strong><span class="desc">Public liability cover, enhanced DBS checks and references for every walker.</span></div>
+        </div>
+        <div class="check">
+          <span class="icon" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" focusable="false"><use href="#i-cross"/></svg></span>
+          <div><strong>Trained for emergencies</strong><span class="desc">Pet first-aid certified, with a vet contact and emergency plan on file for your dog.</span></div>
+        </div>
+        <div class="check">
+          <span class="icon" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" focusable="false"><use href="#i-pin"/></svg></span>
+          <div><strong>Safe, tracked routes</strong><span class="desc">Walk routes are logged and shared with you, and we never leave a dog unattended.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <span class="eyebrow">FAQ</span>
+      <h2 id="faq-title">Questions, answered</h2>
+      <div class="faq">
+        <details>
+          <summary>Do you walk dogs that are reactive or nervous?</summary>
+          <p>Yes, with care. We ask about triggers at the meet &amp; greet and match your dog with a suitable walker and route. Dogs with serious aggression may need a specialist, and we will be honest if we are not the right fit.</p>
+        </details>
+        <details>
+          <summary>What happens if my dog is unwell or injured?</summary>
+          <p>We will stop the walk, contact you straight away and follow your emergency plan. If needed, we take your dog to your nominated vet and keep you updated throughout.</p>
+        </details>
+        <details>
+          <summary>How do you get into my home?</summary>
+          <p>We collect keys at the meet &amp; greet, or use a secure key safe. Keys are labelled with a code rather than your address and are stored securely.</p>
+        </details>
+        <details>
+          <summary>Can I cancel or change a booking?</summary>
+          <p>Yes. Changes made at least 24 hours before a walk are free. Shorter-notice cancellations may incur a fee, which we will explain clearly when you book.</p>
+        </details>
+        <details>
+          <summary>Do you cover bank holidays and weekends?</summary>
+          <p>We offer weekend and bank holiday walks, usually at a small surcharge. Availability is limited on peak days, so booking ahead is recommended.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="book" style="padding-top:0;" aria-labelledby="book-title">
+    <div class="wrap booking">
+      <div>
+        <span class="eyebrow">Book now</span>
+        <h2 id="book-title">Book your free meet &amp; greet</h2>
+        <p class="lead">Tell us a little about you and your dog. We will reply within one working day to arrange a visit at a time that suits you.</p>
+      </div>
+      <form class="form" id="booking-form" novalidate>
+        <div class="form-row">
+          <div class="field">
+            <label for="f-name">Your name</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="err-name">
+            <p class="err-msg" id="err-name" hidden></p>
+          </div>
+          <div class="field">
+            <label for="f-email">Email</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="err-email">
+            <p class="err-msg" id="err-email" hidden></p>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="f-phone">Phone</label>
+            <input id="f-phone" name="phone" type="tel" autocomplete="tel" required aria-describedby="err-phone">
+            <p class="err-msg" id="err-phone" hidden></p>
+          </div>
+          <div class="field">
+            <label for="f-postcode">Postcode</label>
+            <input id="f-postcode" name="postcode" type="text" autocomplete="postal-code" placeholder="e.g. LS6 1AB" required aria-describedby="err-postcode">
+            <p class="err-msg" id="err-postcode" hidden></p>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="f-dog">Dog's name</label>
+            <input id="f-dog" name="dog" type="text" required aria-describedby="err-dog">
+            <p class="err-msg" id="err-dog" hidden></p>
+          </div>
+          <div class="field">
+            <label for="f-service">Service</label>
+            <select id="f-service" name="service">
+              <option>Solo walk</option>
+              <option>Small group walk</option>
+              <option>Drop-in visit</option>
+              <option>Home boarding / holiday cover</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="f-notes">Anything we should know?</label>
+          <textarea id="f-notes" name="notes" placeholder="Age, energy level, medical needs, favourite routes, anything else"></textarea>
+        </div>
+        <button class="btn" type="submit">Request my meet &amp; greet</button>
+        <p class="hint">We only use your details to respond to your enquiry.</p>
+        <p class="status" id="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-grid">
+    <div>
+      <a class="logo" href="#top">
+        <svg class="ico ico-fill" viewBox="0 0 64 64" aria-hidden="true" focusable="false" style="width:24px;height:24px"><use href="#i-paw"/></svg>
+        Pawtrail
+      </a>
+      <p class="lead-foot">Dog walking and pet care across Leeds.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="#services">Services</a>
+      <a href="#pricing">Prices</a>
+      <a href="#areas">Areas</a>
+      <a href="#faq">FAQ</a>
+      <a href="#book">Book</a>
+    </nav>
+    <p class="copy">&copy; 2026 Pawtrail. Leeds, UK.</p>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var toggle = document.querySelector('.menu-toggle');
+    var menu = document.getElementById('menu');
+
+    function setMenu(open) {
+      menu.classList.toggle('open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+    }
+    toggle.addEventListener('click', function () {
+      setMenu(!menu.classList.contains('open'));
+    });
+    menu.addEventListener('click', function (e) {
+      if (e.target.closest('a')) setMenu(false);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && menu.classList.contains('open')) {
+        setMenu(false);
+        toggle.focus();
+      }
+    });
+
+    var form = document.getElementById('booking-form');
+    var status = document.getElementById('form-status');
+    var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    var messages = {
+      name: 'Please enter your name.',
+      email: 'Please enter a valid email address.',
+      phone: 'Please enter your phone number.',
+      postcode: 'Please enter your postcode.',
+      dog: "Please enter your dog's name."
+    };
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var first = null;
+      Array.prototype.forEach.call(form.querySelectorAll('[required]'), function (el) {
+        var value = el.value.trim();
+        var bad = !value || (el.type === 'email' && !emailPattern.test(value));
+        var err = document.getElementById('err-' + el.name);
+        if (bad) {
+          el.setAttribute('aria-invalid', 'true');
+          if (!first) first = el;
+        } else {
+          el.removeAttribute('aria-invalid');
+        }
+        if (err) {
+          err.textContent = bad ? messages[el.name] : '';
+          err.hidden = !bad;
+        }
+      });
+
+      if (first) {
+        status.className = 'status error';
+        status.textContent = 'Please check the highlighted field and try again.';
+        first.focus();
+        return;
+      }
+
+      status.className = 'status';
+      status.textContent = 'Thanks! Your enquiry is ready to send. Connect this form to your booking backend to receive it.';
+      form.reset();
+      Array.prototype.forEach.call(form.querySelectorAll('[aria-invalid]'), function (el) {
+        el.removeAttribute('aria-invalid');
+      });
+    });
+  })();
+</script>
+</body>
+</html>

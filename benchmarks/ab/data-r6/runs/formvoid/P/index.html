@@ -1,0 +1,1034 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Form &amp; Void — Architecture</title>
+<meta name="description" content="Form & Void is an architecture practice making hard, honest buildings. Concrete, void, and the discipline of subtraction.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;700&family=Space+Mono:wght@400;700&display=swap">
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #fafafa;
+    --surface: #eeeeee;
+    --ink: #171611;
+    --muted: #575550;
+    --heading: #635500;
+    --link: #b3338d;
+    --accent: #b3338d;
+    --fill: #c14199;
+    --fill-hover: #b3338d;
+    --on-fill: #ffffff;
+    --accent2: #ceb83c;
+    --line: #ccc9be;
+    --font-display: "Bricolage Grotesque", sans-serif;
+    --font-body: "Space Mono", monospace;
+    --step-n1: 0.875rem;
+    --step-0: clamp(1rem, 0.9643rem + 0.1786vw, 1.125rem);
+    --step-1: clamp(1.05rem, 0.9963rem + 0.2686vw, 1.238rem);
+    --step-2: clamp(1.05rem, 0.9454rem + 0.5229vw, 1.416rem);
+    --step-3: clamp(1.146rem, 0.8186rem + 1.6371vw, 2.292rem);
+    --step-4: clamp(1.854rem, 1.3243rem + 2.6486vw, 3.708rem);
+    --step-5: clamp(3rem, 2.1429rem + 4.2857vw, 6rem);
+    --lh-display: 0.95;
+    --track-display: -0.025em;
+    --lh-body: 1.5;
+    --s-1: 0.25rem;
+    --s-2: 0.5rem;
+    --s-3: 0.75rem;
+    --s-4: 1rem;
+    --s-5: 1.5rem;
+    --s-6: 2rem;
+    --s-7: 3rem;
+    --s-8: 4rem;
+    --section-pad: clamp(3rem, 2rem + 3vw, 6rem);
+    --d-fast: 150ms;
+    --d-base: 200ms;
+    --e-out: steps(4, end);
+  }
+  @media (prefers-contrast: more) {
+    :root { --muted: var(--ink); --line: var(--ink); }
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: var(--step-0);
+    line-height: var(--lh-body);
+    text-wrap: pretty;
+    overflow-x: clip;
+  }
+  img, svg { display: block; max-inline-size: 100%; block-size: auto; }
+  p, li, dd { max-inline-size: 60ch; }
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    line-height: var(--lh-display);
+    letter-spacing: var(--track-display);
+    color: var(--heading);
+    margin: 0 0 var(--s-5);
+    text-wrap: balance;
+  }
+  h1 { font-size: var(--step-5); }
+  h2 { font-size: var(--step-3); }
+  h3 { font-size: var(--step-1); }
+  p { margin: 0; }
+  a { color: var(--link); text-underline-offset: .2em; text-decoration-thickness: 2px; }
+  a:hover { color: var(--ink); }
+  ::selection { background: var(--accent2); color: var(--ink); }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .wrap {
+    padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px));
+  }
+  .label {
+    font-size: var(--step-n1);
+    text-transform: uppercase;
+    letter-spacing: .12em;
+    font-weight: 700;
+  }
+  .sec {
+    border-block-start: 3px solid var(--ink);
+    padding-block-end: var(--section-pad);
+  }
+  .sec.surface { background: var(--surface); }
+  .section-head {
+    display: grid;
+    grid-template-columns: minmax(0, 180px) minmax(0, 1fr);
+    align-items: baseline;
+    gap: var(--s-5);
+    padding-block: var(--s-5);
+    border-block-end: 3px solid var(--ink);
+  }
+  .section-head h2 { margin: 0; font-size: var(--step-3); }
+  .rule { border: 0; border-block-start: 6px solid var(--ink); margin: 0; }
+  .g {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--s-5);
+    border-block: 3px solid var(--ink);
+    padding-block: var(--s-5);
+  }
+  .g > :first-child { grid-column: span 3; column-count: 2; column-gap: var(--s-5); }
+  .g > * { min-inline-size: 0; }
+  .fact { break-inside: avoid; margin-block-end: var(--s-5); }
+  .fact p + p { margin-block-start: var(--s-2); }
+
+  /* NAV */
+  .bar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: var(--bg);
+    border-block-end: 3px solid var(--ink);
+    padding-block-start: env(safe-area-inset-top, 0px);
+  }
+  .bar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-4);
+    min-block-size: 56px;
+  }
+  .brand {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--step-1);
+    text-transform: uppercase;
+    color: var(--ink);
+    text-decoration: none;
+    letter-spacing: -.01em;
+  }
+  .bar nav { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-1); }
+  .bar nav a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 44px;
+    padding-inline: var(--s-2);
+    color: var(--ink);
+    text-decoration: none;
+    text-transform: uppercase;
+    font-size: var(--step-n1);
+    font-weight: 700;
+    letter-spacing: .08em;
+    background-image: linear-gradient(currentColor, currentColor);
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 0 4px;
+    transition: background-size var(--d-fast) var(--e-out);
+  }
+  .bar nav a:hover,
+  .bar nav a:focus-visible { background-size: 100% 4px; color: var(--ink); }
+  .menu-toggle {
+    display: none;
+    align-items: center;
+    min-block-size: 44px;
+    min-inline-size: 44px;
+    padding-inline: var(--s-4);
+    background: var(--ink);
+    color: var(--bg);
+    border: 3px solid var(--ink);
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: var(--step-n1);
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    cursor: pointer;
+  }
+
+  /* HERO */
+  .hero { padding-block: var(--s-7) var(--s-8); overflow: clip; }
+  .hero-title {
+    font-size: clamp(4rem, 1rem + 18vw, 17rem);
+    line-height: .82;
+    text-transform: uppercase;
+    letter-spacing: -.04em;
+    margin: var(--s-5) 0 var(--s-5) -.05em;
+  }
+  .hero-title .line { display: block; }
+  .hero-title .amp { color: var(--fill); }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-2) var(--s-6);
+    padding-block: var(--s-4);
+    font-size: var(--step-0);
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    font-weight: 700;
+  }
+  .hero .g { margin-block-start: var(--s-5); }
+
+  /* MANIFESTO */
+  .manifesto {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(1.75rem, 1rem + 3.2vw, 3.75rem);
+    line-height: 1.02;
+    text-transform: uppercase;
+    letter-spacing: -.02em;
+    max-inline-size: 24ch;
+    padding-block: var(--s-7);
+  }
+  .manifesto mark { background: var(--accent2); color: var(--ink); padding: 0 .12em; }
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-block-start: 3px solid var(--ink);
+    margin: 0;
+  }
+  .stats > div { padding: var(--s-4) var(--s-4) var(--s-5) 0; min-inline-size: 0; }
+  .stats > div + div { border-inline-start: 1px solid var(--ink); padding-inline-start: var(--s-4); }
+  .stats dt { margin: 0; }
+  .stats dd {
+    margin: var(--s-1) 0 0;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--step-3);
+    line-height: 1;
+    max-inline-size: none;
+  }
+
+  /* WORKS */
+  .works-filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-2);
+    padding-block: var(--s-5);
+  }
+  .works-filter button {
+    min-block-size: 44px;
+    padding: var(--s-2) var(--s-4);
+    background: var(--bg);
+    color: var(--ink);
+    border: 3px solid var(--ink);
+    box-shadow: 4px 4px 0 var(--ink);
+    font-family: var(--font-body);
+    font-size: var(--step-n1);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    cursor: pointer;
+    transition: transform var(--d-fast) var(--e-out), box-shadow var(--d-fast) var(--e-out);
+  }
+  .works-filter button:hover { background: var(--surface); transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+  .works-filter button:active { transform: translate(4px, 4px); box-shadow: 0 0 0 var(--ink); }
+  .works-filter button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+  .works-grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    border-block-start: 3px solid var(--ink);
+    border-inline-start: 3px solid var(--ink);
+  }
+  .work {
+    grid-column: span 4;
+    display: flex;
+    flex-direction: column;
+    min-inline-size: 0;
+    background: var(--bg);
+    border-inline-end: 3px solid var(--ink);
+    border-block-end: 3px solid var(--ink);
+  }
+  .work.wide { grid-column: span 8; }
+  .work.half { grid-column: span 6; }
+  .work[hidden] { display: none; }
+  .work-art {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: var(--line);
+    border-block-end: 3px solid var(--ink);
+  }
+  .work.wide .work-art, .work.half .work-art { aspect-ratio: 16 / 9; }
+  .work-art svg { inline-size: 100%; block-size: 100%; }
+  .work-num {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    background: var(--ink);
+    color: var(--bg);
+    font-size: var(--step-n1);
+    font-weight: 700;
+    padding: var(--s-1) var(--s-2);
+  }
+  .work-body { padding: var(--s-4); display: flex; flex-direction: column; gap: var(--s-3); flex: 1; }
+  .work-body h3 { font-size: var(--step-2); margin: 0; }
+  .work-body p { font-size: var(--step-0); }
+  .work-meta {
+    margin-block-start: auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--s-2);
+    border-block-start: 1px solid var(--ink);
+    padding-block-start: var(--s-3);
+    font-size: var(--step-n1);
+    text-transform: uppercase;
+    letter-spacing: .06em;
+  }
+
+  /* SERVICES */
+  .services {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border: 3px solid var(--ink);
+  }
+  .service {
+    min-inline-size: 0;
+    padding: var(--s-6) var(--s-5);
+    border-block-end: 3px solid var(--ink);
+  }
+  .service:nth-child(odd) { border-inline-end: 3px solid var(--ink); }
+  .service:nth-last-child(-n+2) { border-block-end: 0; }
+  .service h3 { font-size: var(--step-3); margin: var(--s-2) 0 var(--s-3); }
+  .service ul { margin: var(--s-4) 0 0; padding: 0; list-style: none; }
+  .service li {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--s-1) var(--s-3);
+    border-block-start: 1px solid var(--ink);
+    padding-block: var(--s-2);
+    font-size: var(--step-0);
+  }
+  .service li span:last-child { white-space: nowrap; }
+
+  /* PROCESS */
+  .process {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border: 3px solid var(--ink);
+    border-inline-end: 0;
+  }
+  .step {
+    min-inline-size: 0;
+    padding: var(--s-5) var(--s-4) var(--s-6);
+    background: var(--bg);
+    border-inline-end: 3px solid var(--ink);
+  }
+  .step:nth-child(2) { background: var(--surface); }
+  .step .big {
+    display: block;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(3.5rem, 2.5rem + 4vw, 7rem);
+    line-height: .8;
+    margin-block-end: var(--s-6);
+    color: var(--ink);
+  }
+  .step h3 { font-size: var(--step-2); margin: 0 0 var(--s-2); line-height: 1; }
+  .step p { font-size: var(--step-0); }
+
+  /* STUDIO */
+  .studio {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    border: 3px solid var(--ink);
+    margin-block-start: var(--s-6);
+  }
+  .studio-text {
+    min-inline-size: 0;
+    padding: var(--s-6) var(--s-6) var(--s-6) var(--s-5);
+    border-inline-end: 3px solid var(--ink);
+  }
+  .studio-text p + p { margin-block-start: var(--s-4); }
+  .studio-text p:first-child {
+    font-family: var(--font-display);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: var(--step-2);
+    letter-spacing: -.01em;
+    color: var(--heading);
+    max-inline-size: none;
+  }
+  .people { list-style: none; margin: 0; padding: var(--s-6) var(--s-5); min-inline-size: 0; }
+  .person {
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr);
+    gap: var(--s-4);
+    border-block-start: 1px solid var(--ink);
+    padding-block: var(--s-4);
+  }
+  .person:first-child { border-block-start: 0; padding-block-start: 0; }
+  .avatar {
+    inline-size: 56px;
+    block-size: 56px;
+    background: var(--ink);
+    color: var(--bg);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--step-2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .person strong { display: block; font-size: var(--step-0); text-transform: uppercase; }
+  .person span { font-size: var(--step-0); color: var(--muted); }
+
+  /* CONTACT */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    border: 3px solid var(--ink);
+    background: var(--bg);
+    margin-block-start: var(--s-6);
+  }
+  .contact-info {
+    min-inline-size: 0;
+    padding: var(--s-6) var(--s-6) var(--s-6) var(--s-5);
+    border-inline-end: 3px solid var(--ink);
+  }
+  .mega {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(2rem, 1.2rem + 3vw, 4rem);
+    text-transform: uppercase;
+    line-height: .95;
+    letter-spacing: -.02em;
+    color: var(--heading);
+    margin: 0 0 var(--s-6);
+    overflow-wrap: break-word;
+    max-inline-size: none;
+  }
+  .contact-info dl {
+    margin: 0;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--s-3) var(--s-4);
+    font-size: var(--step-0);
+  }
+  .contact-info dt { text-transform: uppercase; font-size: var(--step-n1); letter-spacing: .1em; font-weight: 700; color: var(--muted); padding-block-start: 2px; }
+  .contact-info dd { margin: 0; overflow-wrap: anywhere; }
+  .contact-info a { text-decoration: underline; }
+
+  form.brief {
+    min-inline-size: 0;
+    padding: var(--s-6) var(--s-5);
+    display: grid;
+    gap: var(--s-5);
+  }
+  .field-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-5); }
+  .field { display: flex; flex-direction: column; gap: var(--s-2); min-inline-size: 0; }
+  .field label { font-size: var(--step-n1); text-transform: uppercase; letter-spacing: .12em; font-weight: 700; }
+  .field input, .field select, .field textarea {
+    font-family: var(--font-body);
+    font-size: var(--step-0);
+    line-height: 1.4;
+    color: var(--ink);
+    background: var(--bg);
+    border: 3px solid var(--ink);
+    border-radius: 0;
+    padding: var(--s-3);
+    min-block-size: 48px;
+    inline-size: 100%;
+    min-inline-size: 0;
+  }
+  .field textarea { resize: vertical; min-block-size: 120px; }
+  .field input:focus, .field select:focus, .field textarea:focus { background: #ffffff; }
+  .field [aria-invalid="true"] { box-shadow: inset 8px 0 0 var(--fill); }
+  .submit {
+    justify-self: start;
+    min-block-size: 52px;
+    padding: var(--s-3) var(--s-5);
+    background: var(--fill);
+    color: var(--on-fill);
+    border: 3px solid var(--ink);
+    box-shadow: 6px 6px 0 var(--ink);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--step-1);
+    text-transform: uppercase;
+    letter-spacing: -.01em;
+    cursor: pointer;
+    transition: transform var(--d-fast) var(--e-out), box-shadow var(--d-fast) var(--e-out), background-color var(--d-fast);
+  }
+  .submit:hover { background: var(--fill-hover); transform: translate(-2px, -2px); box-shadow: 8px 8px 0 var(--ink); }
+  .submit:active { transform: translate(6px, 6px); box-shadow: 0 0 0 var(--ink); }
+  .form-note { font-size: var(--step-n1); font-weight: 700; min-block-size: 24px; margin: 0; color: var(--ink); }
+
+  /* FOOTER */
+  footer {
+    background: var(--ink);
+    color: var(--bg);
+    padding-block: var(--s-6) calc(var(--s-6) + env(safe-area-inset-bottom, 0px));
+  }
+  .foot-big {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(3.5rem, 1rem + 15vw, 14rem);
+    line-height: .82;
+    text-transform: uppercase;
+    letter-spacing: -.04em;
+    margin: 0;
+    color: var(--bg);
+  }
+  .foot-big span { display: block; }
+  .foot-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--s-3);
+    border-block-start: 3px solid var(--bg);
+    margin-block-start: var(--s-6);
+    padding-block: var(--s-4);
+    font-size: var(--step-n1);
+    text-transform: uppercase;
+    letter-spacing: .08em;
+  }
+  .foot-bar a { color: var(--bg); text-decoration: underline; }
+  .foot-bar a:hover { color: var(--accent2); }
+
+  /* MOTION (reduced-motion safe) */
+  @media (prefers-reduced-motion: no-preference) {
+    .rv { animation: pop var(--d-base) steps(3, end) both; animation-delay: calc(var(--i, 0) * 90ms); }
+    @keyframes pop { from { opacity: 0; transform: translate3d(0, 8px, 0); } }
+    @supports (animation-timeline: view()) {
+      main section > * { animation: reveal linear forwards; animation-timeline: view(); animation-range: entry 0% entry 40%; }
+      @keyframes reveal { from { opacity: 0; transform: translate3d(0, 1.5rem, 0); } }
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .bar nav a, .works-filter button, .submit { transition: none; }
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 60rem) {
+    .section-head { grid-template-columns: minmax(0, 1fr); gap: var(--s-2); }
+    .work, .work.wide, .work.half { grid-column: span 6; }
+    .process { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .step { border-block-end: 3px solid var(--ink); }
+    .step:nth-child(2n) { border-inline-end: 0; }
+    .step:nth-child(n+3) { border-block-end: 0; }
+    .studio, .contact-grid { grid-template-columns: minmax(0, 1fr); }
+    .studio-text, .contact-info { border-inline-end: 0; border-block-end: 3px solid var(--ink); padding-inline-end: var(--s-5); }
+    .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .stats > div:nth-child(3) { border-inline-start: 0; padding-inline-start: 0; }
+    .stats > div:nth-child(n+3) { border-block-start: 1px solid var(--ink); }
+    .g { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .g > :first-child { grid-column: 1 / -1; }
+  }
+  @media (max-width: 47.99rem) {
+    .menu-toggle { display: inline-flex; }
+    .bar nav { display: none; }
+    .bar nav.open {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+      position: absolute;
+      inset-block-start: 100%;
+      inset-inline: 0;
+      background: var(--bg);
+      border-block-end: 3px solid var(--ink);
+    }
+    .bar nav.open a { padding-inline: var(--s-4); min-block-size: 48px; border-block-start: 1px solid var(--ink); }
+    .g { grid-template-columns: minmax(0, 1fr); }
+    .g > * { grid-column: 1 / -1; }
+    .g > :first-child { column-count: 1; }
+    .works-grid { grid-template-columns: minmax(0, 1fr); }
+    .work, .work.wide, .work.half { grid-column: span 1; }
+    .services { grid-template-columns: minmax(0, 1fr); }
+    .service:nth-child(odd) { border-inline-end: 0; }
+    .service:nth-last-child(-n+2) { border-block-end: 3px solid var(--ink); }
+    .service:last-child { border-block-end: 0; }
+    .process { grid-template-columns: minmax(0, 1fr); }
+    .step { border-inline-end: 0; border-block-end: 3px solid var(--ink); }
+    .step:nth-child(n+3) { border-block-end: 3px solid var(--ink); }
+    .step:last-child { border-block-end: 0; }
+    .stats > div:nth-child(odd) { border-inline-start: 0; padding-inline-start: 0; }
+    .stats > div:nth-child(even) { border-inline-start: 1px solid var(--ink); padding-inline-start: var(--s-3); }
+    .field-row { grid-template-columns: minmax(0, 1fr); }
+  }
+  /* check_site pass 1 fixes */
+  :root{--step-0:1rem;--step-1:1.25rem;--step-2:1.563rem;--step-3:1.953rem;--step-4:2.441rem;--step-5:3.052rem;}
+  body{font-size:clamp(1rem,.95rem + .25vw,1.125rem)}
+  p,li{max-width:65ch}
+  a.btn,nav a{display:inline-flex;align-items:center}a.btn,button,nav a,[class*=btn]{min-height:44px}
+  body,p,li{line-height:1.5}h1,h2,h3{line-height:0.95}
+  p{text-align:start;text-transform:none;}
+  @media (prefers-contrast:more){body{color:#171611}}@media (forced-colors:active){.btn,button{border:1px solid ButtonText}}
+  /* check_site pass 2 fixes */
+  .brand,.foot-bar a{display:inline-flex;align-items:center;min-block-size:44px}
+  .manifesto,.studio-text p:first-child{text-transform:none}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="bar-inner wrap">
+    <a class="brand" href="#top">Form &amp; Void</a>
+    <nav id="nav" aria-label="Primary">
+      <a href="#works">Works</a>
+      <a href="#services">Services</a>
+      <a href="#process">Process</a>
+      <a href="#studio">Studio</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="menu-toggle" type="button" id="menuBtn" aria-controls="nav" aria-expanded="false">Menu</button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero wrap" aria-label="Introduction">
+    <hr class="rule rv" style="--i:0">
+    <h1 class="hero-title rv" style="--i:1"><span class="line">Form &amp;</span> <span class="line void">Void</span></h1>
+    <hr class="rule rv" style="--i:2">
+    <p class="meta rv" style="--i:3">
+      <span>Architecture Practice — Est. 2011</span>
+      <span>Index / 01 — 24</span>
+      <span>Buildings for weather, time &amp; neighbours</span>
+    </p>
+    <div class="g rv" style="--i:4">
+      <div>
+        <div class="fact">
+          <p class="label">01 — What we do</p>
+          <p>We design houses, civic buildings and quiet interiors. We cut more than we add.</p>
+        </div>
+        <div class="fact">
+          <p class="label">02 — How we work</p>
+          <p>Small team, direct line to the people who draw and the people who build.</p>
+        </div>
+      </div>
+      <div>
+        <div class="fact">
+          <p class="label">03 — Where</p>
+          <p>Working across the city and the countryside, from a single studio on the ground floor.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MANIFESTO -->
+  <section class="sec wrap" aria-label="Manifesto">
+    <p class="label" style="padding-block-start:var(--s-5)">Manifesto</p>
+    <p class="manifesto">
+      Form is what you can touch. Void is what you can <mark>feel</mark>.
+      A good building is mostly the space it refuses to fill.
+    </p>
+    <dl class="stats">
+      <div><dt class="label">Projects built</dt><dd>24</dd></div>
+      <div><dt class="label">Years of practice</dt><dd>15</dd></div>
+      <div><dt class="label">Concrete poured</dt><dd>6.2k m³</dd></div>
+      <div><dt class="label">Walls removed</dt><dd>41</dd></div>
+    </dl>
+  </section>
+
+  <!-- WORKS -->
+  <section class="sec" id="works" aria-labelledby="works-h">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="label">Selected works</p>
+        <h2 id="works-h">Built, mostly.</h2>
+      </div>
+      <div class="works-filter" role="group" aria-label="Filter projects">
+        <button type="button" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" data-filter="housing" aria-pressed="false">Housing</button>
+        <button type="button" data-filter="civic" aria-pressed="false">Civic</button>
+        <button type="button" data-filter="interior" aria-pressed="false">Interior</button>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="works-grid" id="worksGrid">
+
+        <article class="work wide" data-cat="civic">
+          <div class="work-art" aria-hidden="true">
+            <span class="work-num">01</span>
+            <svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice">
+              <rect width="800" height="450" fill="#ccc9be"/>
+              <rect x="120" y="90" width="300" height="360" fill="#171611"/>
+              <rect x="470" y="150" width="210" height="300" fill="#fafafa" stroke="#171611" stroke-width="4"/>
+              <rect x="560" y="230" width="40" height="70" fill="#c14199"/>
+            </svg>
+          </div>
+          <div class="work-body">
+            <h3>Harbour Library</h3>
+            <p>A reading room cut into a single concrete block. The window is the only ornament, and it faces the water.</p>
+            <div class="work-meta"><span>Civic</span><span>2024 — 6,400 m²</span></div>
+          </div>
+        </article>
+
+        <article class="work" data-cat="housing">
+          <div class="work-art" aria-hidden="true">
+            <span class="work-num">02</span>
+            <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+              <rect width="400" height="300" fill="#fafafa"/>
+              <rect x="40" y="60" width="150" height="240" fill="#171611"/>
+              <rect x="190" y="120" width="170" height="180" fill="#ccc9be" stroke="#171611" stroke-width="4"/>
+              <circle cx="275" cy="180" r="30" fill="#171611"/>
+            </svg>
+          </div>
+          <div class="work-body">
+            <h3>Stone House</h3>
+            <p>Two volumes, one courtyard. The void between them does the heating.</p>
+            <div class="work-meta"><span>Housing</span><span>2023 — 240 m²</span></div>
+          </div>
+        </article>
+
+        <article class="work" data-cat="interior">
+          <div class="work-art" aria-hidden="true">
+            <span class="work-num">03</span>
+            <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+              <rect width="400" height="300" fill="#ccc9be"/>
+              <rect x="0" y="200" width="400" height="100" fill="#171611"/>
+              <rect x="60" y="40" width="60" height="160" fill="#fafafa" stroke="#171611" stroke-width="4"/>
+              <rect x="280" y="40" width="60" height="160" fill="#c14199"/>
+            </svg>
+          </div>
+          <div class="work-body">
+            <h3>Grey Room</h3>
+            <p>A gallery office with one material on every surface and no visible fixings.</p>
+            <div class="work-meta"><span>Interior</span><span>2025 — 180 m²</span></div>
+          </div>
+        </article>
+
+        <article class="work half" data-cat="housing">
+          <div class="work-art" aria-hidden="true">
+            <span class="work-num">04</span>
+            <svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice">
+              <rect width="800" height="450" fill="#171611"/>
+              <rect x="80" y="110" width="260" height="340" fill="#ccc9be"/>
+              <rect x="380" y="60" width="340" height="390" fill="#fafafa" stroke="#fafafa" stroke-width="4"/>
+              <rect x="420" y="120" width="260" height="60" fill="#171611"/>
+            </svg>
+          </div>
+          <div class="work-body">
+            <h3>Low Terrace</h3>
+            <p>Six dwellings stepped down a slope. Every roof is someone else's garden.</p>
+            <div class="work-meta"><span>Housing</span><span>2022 — 1,100 m²</span></div>
+          </div>
+        </article>
+
+        <article class="work half" data-cat="civic">
+          <div class="work-art" aria-hidden="true">
+            <span class="work-num">05</span>
+            <svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice">
+              <rect width="800" height="450" fill="#fafafa"/>
+              <rect x="0" y="330" width="800" height="120" fill="#171611"/>
+              <rect x="150" y="40" width="500" height="290" fill="none" stroke="#171611" stroke-width="10"/>
+              <rect x="300" y="160" width="200" height="170" fill="#c14199"/>
+            </svg>
+          </div>
+          <div class="work-body">
+            <h3>Market Hall, Phase II</h3>
+            <p>An open roof, a closed floor. Stalls are the only furniture the building needs.</p>
+            <div class="work-meta"><span>Civic</span><span>2026 — 3,900 m²</span></div>
+          </div>
+        </article>
+
+        <article class="work" data-cat="interior">
+          <div class="work-art" aria-hidden="true">
+            <span class="work-num">06</span>
+            <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+              <rect width="400" height="300" fill="#fafafa"/>
+              <rect x="30" y="30" width="340" height="240" fill="none" stroke="#171611" stroke-width="6"/>
+              <rect x="100" y="100" width="200" height="100" fill="#171611"/>
+            </svg>
+          </div>
+          <div class="work-body">
+            <h3>Plain Chapel</h3>
+            <p>A single room, a single beam of light, and a bench that is also the wall.</p>
+            <div class="work-meta"><span>Interior</span><span>2021 — 90 m²</span></div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="sec" id="services" aria-labelledby="services-h">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="label">Services</p>
+        <h2 id="services-h">What we take on.</h2>
+      </div>
+      <div class="services" style="margin-block-start:var(--s-6)">
+        <div class="service">
+          <p class="label">A — Architecture</p>
+          <h3>New build</h3>
+          <p>From first sketch to handover. We stay on site until the last joint is closed.</p>
+          <ul>
+            <li><span>Feasibility &amp; massing</span><span>Wk 1–4</span></li>
+            <li><span>Design development</span><span>Wk 5–14</span></li>
+            <li><span>Construction documents</span><span>Wk 15–26</span></li>
+            <li><span>Site supervision</span><span>Ongoing</span></li>
+          </ul>
+        </div>
+        <div class="service">
+          <p class="label">B — Adaptation</p>
+          <h3>Reuse &amp; retrofit</h3>
+          <p>We would rather open an existing wall than build a new one. Old structures, honest additions.</p>
+          <ul>
+            <li><span>Condition surveys</span><span>Wk 1–3</span></li>
+            <li><span>Structural strategy</span><span>Wk 4–8</span></li>
+            <li><span>Phased works</span><span>By arrangement</span></li>
+          </ul>
+        </div>
+        <div class="service">
+          <p class="label">C — Interiors</p>
+          <h3>Rooms &amp; fit-out</h3>
+          <p>Joinery, light, and the discipline of having fewer things in the room.</p>
+          <ul>
+            <li><span>Lighting design</span><span>Wk 1–4</span></li>
+            <li><span>Bespoke joinery</span><span>Wk 5–10</span></li>
+            <li><span>Material palette</span><span>Wk 2–3</span></li>
+          </ul>
+        </div>
+        <div class="service">
+          <p class="label">D — Research</p>
+          <h3>Studies &amp; advice</h3>
+          <p>Short, paid engagements for councils, clients and developers who need a clear answer.</p>
+          <ul>
+            <li><span>Options appraisal</span><span>2–6 wks</span></li>
+            <li><span>Planning strategy</span><span>2–4 wks</span></li>
+            <li><span>Design review</span><span>Single day</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="sec" id="process" aria-labelledby="process-h">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="label">Process</p>
+        <h2 id="process-h">Four moves.</h2>
+      </div>
+      <ol class="process" style="margin-block-start:var(--s-6)">
+        <li class="step">
+          <span class="big" aria-hidden="true">01</span>
+          <h3>Look</h3>
+          <p>We walk the site, read the records and count what is already there before we draw anything.</p>
+        </li>
+        <li class="step">
+          <span class="big" aria-hidden="true">02</span>
+          <h3>Cut</h3>
+          <p>We remove everything that does not earn its place. The first model is always too big.</p>
+        </li>
+        <li class="step">
+          <span class="big" aria-hidden="true">03</span>
+          <h3>Make</h3>
+          <p>Full-scale mock-ups of the three materials that matter most. We build them before we commit.</p>
+        </li>
+        <li class="step">
+          <span class="big" aria-hidden="true">04</span>
+          <h3>Leave</h3>
+          <p>We document the building so that someone else can repair it in fifty years.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- STUDIO -->
+  <section class="sec" id="studio" aria-labelledby="studio-h">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="label">Studio</p>
+        <h2 id="studio-h">Who draws.</h2>
+      </div>
+      <div class="studio">
+        <div class="studio-text">
+          <p>Form &amp; Void is a small practice. We keep the team under twelve so that every drawing is seen by the person who will answer for it.</p>
+          <p>We work slowly where it matters and quickly where it does not. We publish our failures alongside our awards, and we visit every building five years after it opens.</p>
+        </div>
+        <ul class="people">
+          <li class="person">
+            <div class="avatar" aria-hidden="true">A</div>
+            <div><strong>Founding Partner</strong><span>Design lead. Structure, sections, and the last word on materials.</span></div>
+          </li>
+          <li class="person">
+            <div class="avatar" aria-hidden="true">B</div>
+            <div><strong>Associate</strong><span>Planning, public consultation and the long conversations with councils.</span></div>
+          </li>
+          <li class="person">
+            <div class="avatar" aria-hidden="true">C</div>
+            <div><strong>Project Architect</strong><span>Site, details and everything that happens between the drawings and the crane.</span></div>
+          </li>
+          <li class="person">
+            <div class="avatar" aria-hidden="true">D</div>
+            <div><strong>Studio Assistant</strong><span>Models, models, models. Also the coffee.</span></div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="sec surface" id="contact" aria-labelledby="contact-h">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="label">Contact</p>
+        <h2 id="contact-h">Start a brief.</h2>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-info">
+          <p class="mega">Tell us what<br>to leave out.</p>
+          <dl>
+            <dt>Email</dt><dd><a href="mailto:studio@formandvoid.example">studio@formandvoid.example</a></dd>
+            <dt>Phone</dt><dd><a href="tel:+440000000000">+44 (0)20 0000 0000</a></dd>
+            <dt>Studio</dt><dd>Ground floor, 14 Unit Lane<br>Open Tue–Sat, 9–6</dd>
+            <dt>Press</dt><dd>press@formandvoid.example</dd>
+          </dl>
+        </div>
+        <form class="brief" id="briefForm" novalidate>
+          <div class="field-row">
+            <div class="field">
+              <label for="name">Name</label>
+              <input id="name" name="name" type="text" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" autocomplete="email" required>
+            </div>
+          </div>
+          <div class="field">
+            <label for="type">Project type</label>
+            <select id="type" name="type">
+              <option>New build</option>
+              <option>Reuse &amp; retrofit</option>
+              <option>Interiors</option>
+              <option>Studies &amp; advice</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="brief">The brief, briefly</label>
+            <textarea id="brief" name="brief" rows="4" required></textarea>
+          </div>
+          <button class="submit" type="submit">Send brief →</button>
+          <p class="form-note" id="formNote" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="foot-big" aria-hidden="true"><span>Form &amp;</span><span>Void</span></p>
+    <div class="foot-bar">
+      <span>© 2026 Form &amp; Void Architecture</span>
+      <a href="#top">Back to top ↑</a>
+      <span>Built of concrete, glass &amp; honesty</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    // Mobile menu
+    var btn = document.getElementById('menuBtn');
+    var nav = document.getElementById('nav');
+    function setOpen(open) {
+      nav.classList.toggle('open', open);
+      btn.setAttribute('aria-expanded', String(open));
+      btn.textContent = open ? 'Close' : 'Menu';
+    }
+    btn.addEventListener('click', function () {
+      setOpen(!nav.classList.contains('open'));
+    });
+    nav.addEventListener('click', function (e) {
+      if (e.target.tagName === 'A') setOpen(false);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && nav.classList.contains('open')) {
+        setOpen(false);
+        btn.focus();
+      }
+    });
+
+    // Project filter
+    var filters = document.querySelectorAll('[data-filter]');
+    var works = document.querySelectorAll('.work[data-cat]');
+    filters.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var f = b.getAttribute('data-filter');
+        filters.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+        works.forEach(function (w) {
+          w.hidden = !(f === 'all' || w.getAttribute('data-cat') === f);
+        });
+      });
+    });
+
+    // Brief form (no backend: validates and confirms locally)
+    var form = document.getElementById('briefForm');
+    var note = document.getElementById('formNote');
+    var fields = [form.name, form.email, form.brief];
+    function markInvalid(field) { field.setAttribute('aria-invalid', 'true'); }
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      fields.forEach(function (f) { f.removeAttribute('aria-invalid'); });
+      var name = form.name.value.trim();
+      var email = form.email.value.trim();
+      var missing = fields.filter(function (f) { return !f.value.trim(); });
+      if (missing.length) {
+        missing.forEach(markInvalid);
+        note.textContent = 'Name, email and a short brief are required.';
+        missing[0].focus();
+        return;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        markInvalid(form.email);
+        note.textContent = 'That email address does not look right.';
+        form.email.focus();
+        return;
+      }
+      note.textContent = 'Thank you, ' + name + '. Your brief is noted; we reply within five working days.';
+      form.reset();
+    });
+  })();
+</script>
+</body>
+</html>

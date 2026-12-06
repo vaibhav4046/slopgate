@@ -1,0 +1,295 @@
+[
+  {
+    "antipattern": "side-tab",
+    "name": "Side-tab accent border",
+    "description": "A bar down one side of a rounded box. Use a full border, a background tint, or a leading icon or label instead.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\697344727174\\scratchpad\\ab\\runs\\noodletheory\\A\\index.html",
+    "line": 405,
+    "snippet": "border-left: 4px"
+  },
+  {
+    "antipattern": "low-contrast",
+    "name": "Low contrast text",
+    "description": "Text does not meet WCAG AA contrast requirements (4.5:1 for body, 3:1 for large text). Increase the contrast between text and background.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\697344727174\\scratchpad\\ab\\runs\\noodletheory\\A\\index.html",
+    "line": 250,
+    "snippet": "3.5:1 (need 4.5:1) — text #b8432f on #e8c9bc (gradient on section.hero)"
+  },
+  {
+    "antipattern": "gray-on-color",
+    "name": "Gray text on colored background",
+    "description": "Gray text looks washed out on colored backgrounds. Use a darker shade of the background color instead, or white/near-white for contrast.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\697344727174\\scratchpad\\ab\\runs\\noodletheory\\A\\index.html",
+    "line": 252,
+    "snippet": "text #6e5a4a on bg gradient(#e6d0a3, #e8c9bc)"
+  },
+  {
+    "antipattern": "low-contrast",
+    "name": "Low contrast text",
+    "description": "Text does not meet WCAG AA contrast requirements (4.5:1 for body, 3:1 for large text). Increase the contrast between text and background.",
+    "severity": "advisory",
+    "category": "quality",
+    "file": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\697344727174\\scratchpad\\ab\\runs\\noodletheory\\A\\index.html",
+    "line": 252,
+    "snippet": "4.2:1 (need 4.5:1) — text #6e5a4a on #e8c9bc (gradient on section.hero)",
+    "advisory": true
+  },
+  {
+    "antipattern": "low-contrast",
+    "name": "Low contrast text",
+    "description": "Text does not meet WCAG AA contrast requirements (4.5:1 for body, 3:1 for large text). Increase the contrast between text and background.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\697344727174\\scratchpad\\ab\\runs\\noodletheory\\A\\index.html",
+    "line": 269,
+    "snippet": "2.3:1 (need 3:1) — text #c9962b on #f6efe4 (and 2 more)"
+  },
+  {
+    "antipattern": "low-contrast",
+    "name": "Low contrast text",
+    "description": "Text does not meet WCAG AA contrast requirements (4.5:1 for body, 3:1 for large text). Increase the contrast between text and background.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\697344727174\\scratchpad\\ab\\runs\\noodletheory\\A\\index.html",
+    "line": 302,
+    "snippet": "2.3:1 (need 4.5:1) — text #c9962b on #f6efe4 (and 1 more)"
+  },
+  {
+    "antipattern": "low-contrast",
+    "name": "Low contrast text",
+    "description": "Text does not meet WCAG AA contrast requirements (4.5:1 for body, 3:1 for large text). Increase the contrast between text and background.",
+    "severity": "advisory",
+    "category": "quality",
+    "file": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\697344727174\\scratchpad\\ab\\runs\\noodletheory\\A\\index.html",
+    "line": 420,
+    "snippet": "4.2:1 (need 4.5:1) — text #b8432f on #f4dfd5",
+    "advisory": true
+  },
+  {
+    "antipattern": "low-contrast",
+    "name": "Low contrast text",
+    "description": "Text does not meet WCAG AA contrast requirements (4.5:1 for body, 3:1 for large text). Increase the contrast between text and background.",
+    "severity": "advisory",
+    "category": "quality",
+    "file": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\697344727174\\scratchpad\\ab\\runs\\noodletheory\\A\\index.html",
+    "line": 447,
+    "snippet": "4.2:1 (need 4.5:1) — text #f4dfd5 on #b8432f",
+    "advisory": true
+  },
+  {
+    "antipattern": "hero-eyebrow-chip",
+    "name": "Hero eyebrow / pill chip",
+    "description": "A tiny uppercase letter-spaced label sitting immediately above an oversized hero headline — or the same shape rendered as a pill chip — is now the default AI SaaS hero. Drop the eyebrow, integrate the kicker into the headline, or run it as a navigation breadcrumb instead.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\697344727174\\scratchpad\\ab\\runs\\noodletheory\\A\\index.html",
+    "line": 251,
+    "snippet": "eyebrow chip (tracked-caps) \"Ramen · Slow broth · Hand-pulled noodles\" above h1 \"Noodle Theory\""
+  },
+  {
+    "antipattern": "cramped-padding",
+    "name": "Cramped padding",
+    "description": "Text is too close to the edge of its container. Two shapes: (1) an element with its own text where the space between the rendered text and the border box is too small for the font size, and (2) a wrapper whose children's text lands flush against a visible boundary (border, outline, or non-transparent background) with nothing to inset it. Add at least 8px (ideally 12–16px) of space inside bordered, outlined, or colored containers.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\697344727174\\scratchpad\\ab\\runs\\noodletheory\\A\\index.html",
+    "line": 262,
+    "snippet": "<section> \"philosophy\": children flush against bg on all sides (no inset)"
+  },
+  {
+    "antipattern": "cramped-padding",
+    "name": "Cramped padding",
+    "description": "Text is too close to the edge of its container. Two shapes: (1) an element with its own text where the space between the rendered text and the border box is too small for the font size, and (2) a wrapper whose children's text lands flush against a visible boundary (border, outline, or non-transparent background) with nothing to inset it. Add at least 8px (ideally 12–16px) of space inside bordered, outlined, or colored containers.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\697344727174\\scratchpad\\ab\\runs\\noodletheory\\A\\index.html",
+    "line": 300,
+    "snippet": "<div> \"dish\": children flush against border-bottom on bottom (no inset)"
+  },
+  {
+    "antipattern": "cramped-padding",
+    "name": "Cramped padding",
+    "description": "Text is too close to the edge of its container. Two shapes: (1) an element with its own text where the space between the rendered text and the border box is too small for the font size, and (2) a wrapper whose children's text lands flush against a visible boundary (border, outline, or non-transparent background) with nothing to inset it. Add at least 8px (ideally 12–16px) of space inside bordered, outlined, or colored containers.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\697344727174\\scratchpad\\ab\\runs\\noodletheory\\A\\index.html",
+    "line": 307,
+    "snippet": "<div> \"dish\": children flush against border-bottom on bottom (no inset)"
+  },
+  {
+    "antipattern": "cramped-padding",
+    "name": "Cramped padding",
+    "description": "Text is too close to the edge of its container. Two shapes: (1) an element with its own text where the space between the rendered text and the border box is too small for the font size, and (2) a wrapper whose children's text lands flush against a visible boundary (border, outline, or non-transparent background) with nothing to inset it. Add at least 8px (ideally 12–16px) of space inside bordered, outlined, or colored containers.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\697344727174\\scratchpad\\ab\\runs\\noodletheory\\A\\index.html",
+    "line": 314,
+    "snippet": "<div> \"dish\": children flush against border-bottom on bottom (no inset)"
+  },
+  {
+    "antipattern": "cramped-padding",
+    "name": "Cramped padding",
+    "description": "Text is too close to the edge of its container. Two shapes: (1) an element with its own text where the space between the rendered text and the border box is too small for the font size, and (2) a wrapper whose children's text lands flush against a visible boundary (border, outline, or non-transparent background) with nothing to inset it. Add at least 8px (ideally 12–16px) of space inside bordered, outlined, or colored containers.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\697344727174\\scratchpad\\ab\\runs\\noodletheory\\A\\index.html",
+    "line": 321,
+    "snippet": "<div> \"dish\": children flush against border-bottom on bottom (no inset)"
+  },
+  {
+    "antipattern": "cramped-padding",
+    "name": "Cramped padding",
+    "description": "Text is too close to the edge of its container. Two shapes: (1) an element with its own text where the space between the rendered text and the border box is too small for the font size, and (2) a wrapper whose children's text lands flush against a visible boundary (border, outline, or non-transparent background) with nothing to inset it. Add at least 8px (ideally 12–16px) of space inside bordered, outlined, or colored containers.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\697344727174\\scratchpad\\ab\\runs\\noodletheory\\A\\index.html",
+    "line": 328,
+    "snippet": "<div> \"dish\": children flush against border-bottom on bottom (no inset)"
+  },
+  {
+    "antipattern": "cramped-padding",
+    "name": "Cramped padding",
+    "description": "Text is too close to the edge of its container. Two shapes: (1) an element with its own text where the space between the rendered text and the border box is too small for the font size, and (2) a wrapper whose children's text lands flush against a visible boundary (border, outline, or non-transparent background) with nothing to inset it. Add at least 8px (ideally 12–16px) of space inside bordered, outlined, or colored containers.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\697344727174\\scratchpad\\ab\\runs\\noodletheory\\A\\index.html",
+    "line": 338,
+    "snippet": "<div> \"dish\": children flush against border-bottom on bottom (no inset)"
+  },
+  {
+    "antipattern": "cramped-padding",
+    "name": "Cramped padding",
+    "description": "Text is too close to the edge of its container. Two shapes: (1) an element with its own text where the space between the rendered text and the border box is too small for the font size, and (2) a wrapper whose children's text lands flush against a visible boundary (border, outline, or non-transparent background) with nothing to inset it. Add at least 8px (ideally 12–16px) of space inside bordered, outlined, or colored containers.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\697344727174\\scratchpad\\ab\\runs\\noodletheory\\A\\index.html",
+    "line": 345,
+    "snippet": "<div> \"dish\": children flush against border-bottom on bottom (no inset)"
+  },
+  {
+    "antipattern": "cramped-padding",
+    "name": "Cramped padding",
+    "description": "Text is too close to the edge of its container. Two shapes: (1) an element with its own text where the space between the rendered text and the border box is too small for the font size, and (2) a wrapper whose children's text lands flush against a visible boundary (border, outline, or non-transparent background) with nothing to inset it. Add at least 8px (ideally 12–16px) of space inside bordered, outlined, or colored containers.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\697344727174\\scratchpad\\ab\\runs\\noodletheory\\A\\index.html",
+    "line": 352,
+    "snippet": "<div> \"dish\": children flush against border-bottom on bottom (no inset)"
+  },
+  {
+    "antipattern": "cramped-padding",
+    "name": "Cramped padding",
+    "description": "Text is too close to the edge of its container. Two shapes: (1) an element with its own text where the space between the rendered text and the border box is too small for the font size, and (2) a wrapper whose children's text lands flush against a visible boundary (border, outline, or non-transparent background) with nothing to inset it. Add at least 8px (ideally 12–16px) of space inside bordered, outlined, or colored containers.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\697344727174\\scratchpad\\ab\\runs\\noodletheory\\A\\index.html",
+    "line": 359,
+    "snippet": "<div> \"dish\": children flush against border-bottom on bottom (no inset)"
+  },
+  {
+    "antipattern": "cramped-padding",
+    "name": "Cramped padding",
+    "description": "Text is too close to the edge of its container. Two shapes: (1) an element with its own text where the space between the rendered text and the border box is too small for the font size, and (2) a wrapper whose children's text lands flush against a visible boundary (border, outline, or non-transparent background) with nothing to inset it. Add at least 8px (ideally 12–16px) of space inside bordered, outlined, or colored containers.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\697344727174\\scratchpad\\ab\\runs\\noodletheory\\A\\index.html",
+    "line": 369,
+    "snippet": "<div> \"dish\": children flush against border-bottom on bottom (no inset)"
+  },
+  {
+    "antipattern": "cramped-padding",
+    "name": "Cramped padding",
+    "description": "Text is too close to the edge of its container. Two shapes: (1) an element with its own text where the space between the rendered text and the border box is too small for the font size, and (2) a wrapper whose children's text lands flush against a visible boundary (border, outline, or non-transparent background) with nothing to inset it. Add at least 8px (ideally 12–16px) of space inside bordered, outlined, or colored containers.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\697344727174\\scratchpad\\ab\\runs\\noodletheory\\A\\index.html",
+    "line": 376,
+    "snippet": "<div> \"dish\": children flush against border-bottom on bottom (no inset)"
+  },
+  {
+    "antipattern": "cramped-padding",
+    "name": "Cramped padding",
+    "description": "Text is too close to the edge of its container. Two shapes: (1) an element with its own text where the space between the rendered text and the border box is too small for the font size, and (2) a wrapper whose children's text lands flush against a visible boundary (border, outline, or non-transparent background) with nothing to inset it. Add at least 8px (ideally 12–16px) of space inside bordered, outlined, or colored containers.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\697344727174\\scratchpad\\ab\\runs\\noodletheory\\A\\index.html",
+    "line": 383,
+    "snippet": "<div> \"dish\": children flush against border-bottom on bottom (no inset)"
+  },
+  {
+    "antipattern": "cramped-padding",
+    "name": "Cramped padding",
+    "description": "Text is too close to the edge of its container. Two shapes: (1) an element with its own text where the space between the rendered text and the border box is too small for the font size, and (2) a wrapper whose children's text lands flush against a visible boundary (border, outline, or non-transparent background) with nothing to inset it. Add at least 8px (ideally 12–16px) of space inside bordered, outlined, or colored containers.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\697344727174\\scratchpad\\ab\\runs\\noodletheory\\A\\index.html",
+    "line": 396,
+    "snippet": "<section> \"story\": children flush against bg on all sides (no inset)"
+  },
+  {
+    "antipattern": "kicker-above-heading",
+    "name": "Kicker / eyebrow label above heading",
+    "description": "A tiny tracked uppercase or small-caps label sitting as its own block directly above a heading is banned outright, repeated or not. Generated kickers never earn their place: the heading carries its own weight. Delete the label and let the heading speak; if the words matter, work them into the heading or the body.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\697344727174\\scratchpad\\ab\\runs\\noodletheory\\A\\index.html",
+    "line": 0,
+    "snippet": "kicker \"Our approach\" above h2 \"Three ideas, one bowl.\""
+  },
+  {
+    "antipattern": "kicker-above-heading",
+    "name": "Kicker / eyebrow label above heading",
+    "description": "A tiny tracked uppercase or small-caps label sitting as its own block directly above a heading is banned outright, repeated or not. Generated kickers never earn their place: the heading carries its own weight. Delete the label and let the heading speak; if the words matter, work them into the heading or the body.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\697344727174\\scratchpad\\ab\\runs\\noodletheory\\A\\index.html",
+    "line": 0,
+    "snippet": "kicker \"The menu\" above h2 \"Today's bowls\""
+  },
+  {
+    "antipattern": "kicker-above-heading",
+    "name": "Kicker / eyebrow label above heading",
+    "description": "A tiny tracked uppercase or small-caps label sitting as its own block directly above a heading is banned outright, repeated or not. Generated kickers never earn their place: the heading carries its own weight. Delete the label and let the heading speak; if the words matter, work them into the heading or the body.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\697344727174\\scratchpad\\ab\\runs\\noodletheory\\A\\index.html",
+    "line": 0,
+    "snippet": "kicker \"Our story\" above h2 \"A counter, a stockpot, and a hypothesis.\""
+  },
+  {
+    "antipattern": "kicker-above-heading",
+    "name": "Kicker / eyebrow label above heading",
+    "description": "A tiny tracked uppercase or small-caps label sitting as its own block directly above a heading is banned outright, repeated or not. Generated kickers never earn their place: the heading carries its own weight. Delete the label and let the heading speak; if the words matter, work them into the heading or the body.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\697344727174\\scratchpad\\ab\\runs\\noodletheory\\A\\index.html",
+    "line": 0,
+    "snippet": "kicker \"Visit us\" above h2 \"Come hungry.\""
+  },
+  {
+    "antipattern": "kicker-above-heading",
+    "name": "Kicker / eyebrow label above heading",
+    "description": "A tiny tracked uppercase or small-caps label sitting as its own block directly above a heading is banned outright, repeated or not. Generated kickers never earn their place: the heading carries its own weight. Delete the label and let the heading speak; if the words matter, work them into the heading or the body.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\697344727174\\scratchpad\\ab\\runs\\noodletheory\\A\\index.html",
+    "line": 0,
+    "snippet": "kicker \"Newsletter\" above h2 \"Get new bowls first.\""
+  },
+  {
+    "antipattern": "cream-palette",
+    "name": "Cream / beige palette",
+    "description": "A warm cream or beige page background has become the default \"tasteful\" AI surface, reached for by reflex. Choose a background that comes from a deliberate palette, not the safe warm off-white.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\697344727174\\scratchpad\\ab\\runs\\noodletheory\\A\\index.html",
+    "line": 0,
+    "snippet": "cream/beige page background rgb(246, 239, 228)"
+  }
+]

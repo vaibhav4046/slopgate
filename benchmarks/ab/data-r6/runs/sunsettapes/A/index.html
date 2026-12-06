@@ -1,0 +1,957 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sunset Tapes — Synthwave Record Label</title>
+<meta name="description" content="Sunset Tapes is a synthwave record label releasing neon-soaked cassettes from the edge of the night.">
+<style>
+  :root {
+    --bg: #0d0221;
+    --bg-2: #1a0533;
+    --panel: rgba(26, 5, 51, 0.72);
+    --fg: #f5e6ff;
+    --muted: #b79bd9;
+    --pink: #ff6ec7;
+    --orange: #ff9a3c;
+    --yellow: #ffe066;
+    --cyan: #5ef2ff;
+    --violet: #7b2ff7;
+    --grid: #ff6ec7;
+    --line: rgba(94, 242, 255, 0.35);
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    overflow-x: hidden;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  img { max-width: 100%; }
+  a { color: var(--cyan); }
+  button, input { font: inherit; }
+  [hidden] { display: none !important; }
+
+  /* ---------- Scanlines overlay ---------- */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background: repeating-linear-gradient(to bottom, rgba(0,0,0,0) 0 2px, rgba(0,0,0,0.18) 3px);
+    z-index: 100;
+    mix-blend-mode: multiply;
+  }
+
+  /* ---------- Nav ---------- */
+  .nav {
+    position: sticky;
+    top: env(safe-area-inset-top, 0px);
+    z-index: 50;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 20px;
+    padding-block: 14px;
+    background: rgba(13, 2, 33, 0.82);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--line);
+  }
+  .logo {
+    font-family: "Courier New", monospace;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    color: var(--yellow);
+    text-decoration: none;
+    text-shadow: 0 0 8px var(--orange), 0 0 2px #fff;
+  }
+  .nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .nav a {
+    color: var(--fg);
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-size: 12px;
+    padding: 4px 2px;
+    border-bottom: 2px solid transparent;
+  }
+  .nav a:hover, .nav a:focus-visible { color: var(--pink); border-bottom-color: var(--pink); outline: none; }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    position: relative;
+    min-height: 88vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+    padding-block: 60px 220px;
+    isolation: isolate;
+  }
+  .sun {
+    position: absolute;
+    left: 50%;
+    top: 12%;
+    width: min(60vw, 420px);
+    aspect-ratio: 1;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    background: linear-gradient(to bottom, var(--yellow) 0%, var(--orange) 35%, var(--pink) 70%, var(--violet) 100%);
+    box-shadow: 0 0 80px rgba(255, 110, 199, 0.55), 0 0 160px rgba(255, 154, 60, 0.35);
+    -webkit-mask-image: repeating-linear-gradient(to bottom, #000 0 62%, transparent 62% 68%, #000 68% 74%, transparent 74% 79%, #000 79% 84%, transparent 84% 88%, #000 88%);
+            mask-image: repeating-linear-gradient(to bottom, #000 0 62%, transparent 62% 68%, #000 68% 74%, transparent 74% 79%, #000 79% 84%, transparent 84% 88%, #000 88%);
+    z-index: -2;
+    animation: sunRise 2.4s ease-out both;
+  }
+  @keyframes sunRise {
+    from { transform: translate(-50%, 40px); opacity: 0; }
+    to   { transform: translate(-50%, 0); opacity: 1; }
+  }
+  .floor {
+    position: absolute;
+    left: -50%;
+    right: -50%;
+    bottom: 0;
+    height: 42%;
+    z-index: -1;
+    transform: perspective(260px) rotateX(62deg);
+    transform-origin: 50% 100%;
+    background-color: var(--bg);
+    background-image:
+      linear-gradient(to right, var(--grid) 2px, transparent 2px),
+      linear-gradient(to bottom, var(--grid) 2px, transparent 2px);
+    background-size: 60px 60px;
+    opacity: 0.55;
+    animation: gridMove 1.6s linear infinite;
+    -webkit-mask-image: linear-gradient(to top, #000 40%, transparent 100%);
+            mask-image: linear-gradient(to top, #000 40%, transparent 100%);
+  }
+  @keyframes gridMove {
+    from { background-position: 0 0, 0 0; }
+    to   { background-position: 0 60px, 0 60px; }
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -3;
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(123, 47, 247, 0.55), transparent 60%),
+      linear-gradient(to bottom, var(--bg) 0%, var(--bg-2) 60%, #2a0845 100%);
+  }
+  .eyebrow {
+    font-family: "Courier New", monospace;
+    color: var(--cyan);
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    font-size: 12px;
+    margin: 0 0 12px;
+  }
+  .title {
+    margin: 0;
+    font-size: clamp(42px, 11vw, 124px);
+    font-weight: 900;
+    letter-spacing: 0.04em;
+    line-height: 0.95;
+    text-transform: uppercase;
+    background: linear-gradient(to bottom, #ffffff 0%, var(--yellow) 35%, var(--pink) 65%, var(--cyan) 100%);
+    -webkit-background-clip: text;
+            background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 18px rgba(255, 110, 199, 0.45));
+  }
+  .tagline {
+    margin: 18px auto 28px;
+    max-width: 520px;
+    color: var(--fg);
+    opacity: 0.9;
+  }
+  .btn {
+    display: inline-block;
+    cursor: pointer;
+    padding: 12px 26px;
+    border: 2px solid var(--pink);
+    background: rgba(13, 2, 33, 0.6);
+    color: var(--fg);
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    font-size: 13px;
+    box-shadow: 0 0 14px rgba(255, 110, 199, 0.5), inset 0 0 12px rgba(255, 110, 199, 0.25);
+    transition: transform 0.15s, background 0.15s;
+  }
+  .btn:hover, .btn:focus-visible { background: var(--pink); color: var(--bg); transform: translateY(-2px); outline: none; }
+  .btn.alt { border-color: var(--cyan); box-shadow: 0 0 14px rgba(94, 242, 255, 0.5), inset 0 0 12px rgba(94, 242, 255, 0.2); }
+  .btn.alt:hover, .btn.alt:focus-visible { background: var(--cyan); }
+
+  /* ---------- Sections ---------- */
+  section { padding-block: 72px; position: relative; }
+  .section-head { text-align: center; margin-bottom: 36px; }
+  .section-head h2 {
+    margin: 0;
+    font-size: clamp(26px, 5vw, 40px);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--yellow);
+    text-shadow: 0 0 12px rgba(255, 154, 60, 0.6);
+  }
+  .section-head p { color: var(--muted); margin: 8px 0 0; }
+  .rule {
+    height: 2px;
+    width: min(240px, 60%);
+    margin: 14px auto 0;
+    background: linear-gradient(to right, transparent, var(--pink), var(--cyan), transparent);
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; }
+
+  /* ---------- Catalog ---------- */
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 32px;
+  }
+  .chip {
+    cursor: pointer;
+    background: transparent;
+    color: var(--muted);
+    border: 1px solid var(--violet);
+    padding: 6px 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-size: 11px;
+  }
+  .chip[aria-pressed="true"] { background: var(--violet); color: #fff; box-shadow: 0 0 10px var(--violet); }
+  .chip:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 26px;
+  }
+  .release {
+    min-width: 0;
+    background: var(--panel);
+    border: 1px solid rgba(255, 110, 199, 0.25);
+    padding: 22px 18px 18px;
+    text-align: center;
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+  }
+  .release:hover { transform: translateY(-4px); border-color: var(--cyan); box-shadow: 0 10px 30px rgba(94, 242, 255, 0.18); }
+
+  .cassette {
+    position: relative;
+    width: 100%;
+    max-width: 220px;
+    aspect-ratio: 1.6;
+    margin: 0 auto 16px;
+    border-radius: 10px;
+    background: linear-gradient(160deg, #2b1148, #120425);
+    border: 2px solid #3d1c64;
+    box-shadow: inset 0 0 0 3px rgba(255,255,255,0.04), 0 8px 18px rgba(0,0,0,0.5);
+    overflow: hidden;
+  }
+  .cassette .label {
+    position: absolute;
+    left: 10%;
+    right: 10%;
+    top: 12%;
+    height: 44%;
+    border-radius: 4px;
+    background: linear-gradient(to bottom, var(--c1, #ff6ec7), var(--c2, #7b2ff7));
+    box-shadow: inset 0 0 0 2px rgba(255,255,255,0.35);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+    font-weight: 900;
+    font-size: clamp(11px, 3vw, 14px);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 4px;
+    text-align: center;
+  }
+  .cassette .label small { font-size: 9px; font-weight: 400; letter-spacing: 0.15em; }
+  .cassette .window {
+    position: absolute;
+    left: 22%;
+    right: 22%;
+    bottom: 12%;
+    height: 26%;
+    border-radius: 4px;
+    background: #05010d;
+    border: 2px solid #4a2480;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 0 12%;
+  }
+  .reel {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 3px solid #8a5bd0;
+    background: radial-gradient(circle, #05010d 30%, #2a0845 31%, #2a0845 45%, #8a5bd0 46%, #8a5bd0 60%, #2a0845 61%);
+    animation: spin 3s linear infinite;
+  }
+  .release:hover .reel { animation-duration: 0.9s; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .cassette .strip {
+    position: absolute;
+    left: 10%;
+    right: 10%;
+    bottom: 3%;
+    height: 6%;
+    background: #1d0a33;
+  }
+
+  .release h3 { margin: 0; font-size: 18px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--fg); }
+  .release .artist { color: var(--cyan); font-size: 13px; margin: 2px 0 10px; }
+  .meta {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-family: "Courier New", monospace;
+    font-size: 11px;
+    color: var(--muted);
+    margin: 0 0 14px;
+  }
+  .meta span { border: 1px solid rgba(183,155,217,0.35); padding: 1px 6px; }
+  .release .btn { font-size: 11px; padding: 8px 14px; }
+
+  /* ---------- Tape deck ---------- */
+  .deck {
+    max-width: 640px;
+    margin: 0 auto;
+    background: linear-gradient(180deg, #2a1046, #14052a);
+    border: 2px solid var(--violet);
+    border-radius: 14px;
+    padding: 24px;
+    box-shadow: 0 0 40px rgba(123, 47, 247, 0.35), inset 0 0 30px rgba(0,0,0,0.5);
+  }
+  .deck-screen {
+    font-family: "Courier New", monospace;
+    background: #05010d;
+    border: 1px solid var(--cyan);
+    border-radius: 6px;
+    padding: 14px 16px;
+    color: var(--cyan);
+    text-shadow: 0 0 6px var(--cyan);
+    min-width: 0;
+  }
+  .deck-screen .now { font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .deck-screen .time { font-size: 12px; color: var(--pink); text-shadow: 0 0 6px var(--pink); margin-top: 4px; }
+  .bar {
+    height: 8px;
+    margin-top: 12px;
+    background: #1d0a33;
+    border: 1px solid #4a2480;
+    cursor: pointer;
+    position: relative;
+  }
+  .bar-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(to right, var(--violet), var(--pink), var(--orange));
+    box-shadow: 0 0 8px var(--pink);
+  }
+  .transport {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin: 18px 0 14px;
+  }
+  .transport button {
+    cursor: pointer;
+    min-width: 58px;
+    padding: 10px 12px;
+    background: linear-gradient(to bottom, #3b1a63, #1a0533);
+    color: var(--fg);
+    border: 1px solid var(--violet);
+    border-radius: 6px;
+    box-shadow: 0 3px 0 #0a0118;
+  }
+  .transport button:active { transform: translateY(2px); box-shadow: 0 1px 0 #0a0118; }
+  .transport button[aria-pressed="true"] { color: var(--pink); border-color: var(--pink); }
+  .transport button:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+  .tracklist { list-style: none; margin: 0; padding: 0; font-size: 14px; }
+  .tracklist li {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 10px;
+    border-bottom: 1px dashed rgba(183,155,217,0.2);
+    cursor: pointer;
+    border-radius: 4px;
+  }
+  .tracklist li:hover { background: rgba(255,110,199,0.08); }
+  .tracklist li[aria-current="true"] { color: var(--pink); }
+  .tracklist li span:last-child { font-family: "Courier New", monospace; color: var(--muted); }
+  .deck-note { text-align: center; color: var(--muted); font-size: 12px; margin-top: 14px; }
+
+  /* ---------- About ---------- */
+  .about {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 36px;
+    align-items: center;
+  }
+  .about p { color: var(--fg); opacity: 0.92; }
+  .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .stat {
+    border: 1px solid var(--line);
+    padding: 18px 12px;
+    text-align: center;
+    background: var(--panel);
+    min-width: 0;
+  }
+  .stat b {
+    display: block;
+    font-size: clamp(26px, 5vw, 36px);
+    color: var(--orange);
+    text-shadow: 0 0 10px rgba(255,154,60,0.6);
+    font-family: "Courier New", monospace;
+  }
+  .stat span { font-size: 12px; text-transform: uppercase; letter-spacing: 0.14em; color: var(--muted); }
+
+  /* ---------- Signup ---------- */
+  .signup {
+    max-width: 560px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .signup form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 22px;
+  }
+  .signup input {
+    flex: 1 1 260px;
+    min-width: 0;
+    padding: 12px 14px;
+    background: #05010d;
+    color: var(--fg);
+    border: 1px solid var(--violet);
+    border-radius: 0;
+  }
+  .signup input:focus-visible { outline: 2px solid var(--cyan); outline-offset: 1px; }
+  .signup .btn { cursor: pointer; }
+  .form-msg { min-height: 1.6em; margin-top: 12px; color: var(--yellow); font-size: 14px; width: 100%; }
+  .form-msg.error { color: var(--pink); }
+
+  /* ---------- Footer ---------- */
+  footer {
+    border-top: 1px solid var(--line);
+    padding-block: 36px 48px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+    background: linear-gradient(to bottom, transparent, rgba(123,47,247,0.18));
+  }
+  footer .logo { font-size: 18px; display: inline-block; margin-bottom: 10px; }
+  footer p { margin: 6px 0; }
+  .socials { display: flex; justify-content: center; gap: 18px; flex-wrap: wrap; margin: 10px 0; }
+  .socials a { color: var(--fg); text-decoration: none; font-family: "Courier New", monospace; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; }
+  .socials a:hover { color: var(--pink); }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 760px) {
+    .about { grid-template-columns: 1fr; }
+    .hero { padding-block: 48px 180px; }
+    .floor { height: 36%; }
+    .nav { justify-content: center; }
+  }
+  @media (max-width: 420px) {
+    .nav ul { gap: 4px 12px; }
+    .nav a { font-size: 11px; }
+    .deck { padding: 16px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <a class="logo" href="#top" id="top">SUNSET TAPES</a>
+  <nav aria-label="Primary">
+    <ul>
+      <li><a href="#catalog">Catalog</a></li>
+      <li><a href="#deck">Tape Deck</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#signup">Signup</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <!-- HERO -->
+  <div class="hero">
+    <div class="sun" aria-hidden="true"></div>
+    <div class="floor" aria-hidden="true"></div>
+    <p class="eyebrow">Est. 1984 &middot; Catalog No. 001 &middot; Neon Edition</p>
+    <h1 class="title">Sunset<br>Tapes</h1>
+    <p class="tagline">Analog warmth for the drive home. Limited-run synthwave cassettes pressed on magnetic tape, dusted with chrome, and sent out after the sun goes down.</p>
+    <a class="btn" href="#catalog">Browse the Catalog</a>
+  </div>
+
+  <!-- CATALOG -->
+  <section id="catalog" aria-labelledby="catalog-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="catalog-title">The Catalog</h2>
+        <div class="rule"></div>
+        <p>Every release, one tape at a time.</p>
+      </div>
+
+      <div class="filters" role="group" aria-label="Filter releases">
+        <button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>
+        <button class="chip" type="button" data-filter="cassette" aria-pressed="false">Cassette</button>
+        <button class="chip" type="button" data-filter="ep" aria-pressed="false">EP</button>
+        <button class="chip" type="button" data-filter="compilation" aria-pressed="false">Compilation</button>
+      </div>
+
+      <div class="grid" id="release-grid">
+        <article class="release" data-type="cassette">
+          <div class="cassette" style="--c1:#ff6ec7;--c2:#7b2ff7">
+            <div class="label">Neon Coastline<small>Side A / Side B</small></div>
+            <div class="window"><div class="reel"></div><div class="reel"></div></div>
+            <div class="strip"></div>
+          </div>
+          <h3>Neon Coastline</h3>
+          <p class="artist">Mira Vantablack</p>
+          <div class="meta"><span>SUN-001</span><span>C-60</span><span>1986</span></div>
+          <a class="btn" href="#deck" data-track="0">Play Preview</a>
+        </article>
+
+        <article class="release" data-type="ep">
+          <div class="cassette" style="--c1:#ffe066;--c2:#ff9a3c">
+            <div class="label">Chrome Highway<small>EP</small></div>
+            <div class="window"><div class="reel"></div><div class="reel"></div></div>
+            <div class="strip"></div>
+          </div>
+          <h3>Chrome Highway</h3>
+          <p class="artist">Dustin Halcyon</p>
+          <div class="meta"><span>SUN-002</span><span>C-30</span><span>1987</span></div>
+          <a class="btn" href="#deck" data-track="1">Play Preview</a>
+        </article>
+
+        <article class="release" data-type="cassette">
+          <div class="cassette" style="--c1:#5ef2ff;--c2:#1b3cff">
+            <div class="label">Midnight Arcade<small>Limited 100</small></div>
+            <div class="window"><div class="reel"></div><div class="reel"></div></div>
+            <div class="strip"></div>
+          </div>
+          <h3>Midnight Arcade</h3>
+          <p class="artist">Neon Orchid</p>
+          <div class="meta"><span>SUN-003</span><span>C-90</span><span>1985</span></div>
+          <a class="btn" href="#deck" data-track="2">Play Preview</a>
+        </article>
+
+        <article class="release" data-type="compilation">
+          <div class="cassette" style="--c1:#ff9a3c;--c2:#ff2e63">
+            <div class="label">Sunset Drive<small>Vol. I Compilation</small></div>
+            <div class="window"><div class="reel"></div><div class="reel"></div></div>
+            <div class="strip"></div>
+          </div>
+          <h3>Sunset Drive Vol. I</h3>
+          <p class="artist">Various Artists</p>
+          <div class="meta"><span>SUN-004</span><span>C-90</span><span>1988</span></div>
+          <a class="btn" href="#deck" data-track="3">Play Preview</a>
+        </article>
+
+        <article class="release" data-type="ep">
+          <div class="cassette" style="--c1:#c77dff;--c2:#240046">
+            <div class="label">Gridlock Dreams<small>EP</small></div>
+            <div class="window"><div class="reel"></div><div class="reel"></div></div>
+            <div class="strip"></div>
+          </div>
+          <h3>Gridlock Dreams</h3>
+          <p class="artist">Velvet Circuit</p>
+          <div class="meta"><span>SUN-005</span><span>C-30</span><span>1989</span></div>
+          <a class="btn" href="#deck" data-track="4">Play Preview</a>
+        </article>
+
+        <article class="release" data-type="cassette">
+          <div class="cassette" style="--c1:#00f5d4;--c2:#3a0ca3">
+            <div class="label">Palm Static<small>Side A / Side B</small></div>
+            <div class="window"><div class="reel"></div><div class="reel"></div></div>
+            <div class="strip"></div>
+          </div>
+          <h3>Palm Static</h3>
+          <p class="artist">Lumen Vice</p>
+          <div class="meta"><span>SUN-006</span><span>C-60</span><span>1990</span></div>
+          <a class="btn" href="#deck" data-track="5">Play Preview</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAPE DECK -->
+  <section id="deck" aria-labelledby="deck-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="deck-title">Tape Deck</h2>
+        <div class="rule"></div>
+        <p>Press play. The deck plays a short synth arpeggio, generated live in your browser.</p>
+      </div>
+
+      <div class="deck">
+        <div class="deck-screen" aria-live="polite">
+          <div class="now" id="now-title">SUNSET TAPES — READY</div>
+          <div class="time" id="now-time">00:00 / 00:00</div>
+          <div class="bar" id="progress" role="progressbar" aria-label="Track progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+            <div class="bar-fill" id="progress-fill"></div>
+          </div>
+        </div>
+
+        <div class="transport">
+          <button type="button" id="btn-prev" aria-label="Previous track">&#9664;&#9664;</button>
+          <button type="button" id="btn-play" aria-label="Play">&#9654; Play</button>
+          <button type="button" id="btn-stop" aria-label="Stop">&#9632; Stop</button>
+          <button type="button" id="btn-next" aria-label="Next track">&#9654;&#9654;</button>
+          <button type="button" id="btn-loop" aria-pressed="false" aria-label="Loop">Loop</button>
+        </div>
+
+        <ol class="tracklist" id="tracklist">
+          <li tabindex="0" data-index="0"><span>01 &middot; Neon Coastline</span><span>03:12</span></li>
+          <li tabindex="0" data-index="1"><span>02 &middot; Chrome Highway</span><span>02:48</span></li>
+          <li tabindex="0" data-index="2"><span>03 &middot; Midnight Arcade</span><span>04:05</span></li>
+          <li tabindex="0" data-index="3"><span>04 &middot; Sunset Drive</span><span>03:30</span></li>
+          <li tabindex="0" data-index="4"><span>05 &middot; Gridlock Dreams</span><span>02:57</span></li>
+          <li tabindex="0" data-index="5"><span>06 &middot; Palm Static</span><span>03:41</span></li>
+        </ol>
+        <p class="deck-note">Preview audio is a synthesized placeholder, not the artists' recordings.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" aria-labelledby="about-title">
+    <div class="wrap about">
+      <div>
+        <div class="section-head" style="text-align:left;margin-bottom:18px">
+          <h2 id="about-title">About the Label</h2>
+          <div class="rule" style="margin-left:0"></div>
+        </div>
+        <p>Sunset Tapes is an independent synthwave label built on a simple idea: the best music sounds like a memory of a city that never existed. We release small runs of cassettes, each one hand-dubbed, hand-labeled, and wrapped in chrome-edged art.</p>
+        <p>From gated reverb and arpeggiated bass to saxophone solos that drift in from the freeway, our roster lives somewhere between the 1980s and a dream about them.</p>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>48</b><span>Releases</span></div>
+        <div class="stat"><b>12</b><span>Artists</span></div>
+        <div class="stat"><b>6k</b><span>Tapes Pressed</span></div>
+        <div class="stat"><b>&infin;</b><span>Miles of Night Drive</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SIGNUP -->
+  <section id="signup" aria-labelledby="signup-title">
+    <div class="wrap">
+      <div class="signup">
+        <div class="section-head">
+          <h2 id="signup-title">Join the Transmission</h2>
+          <div class="rule"></div>
+          <p>New releases, limited pressings, and the occasional mixtape. No spam, no daylight.</p>
+        </div>
+        <form id="signup-form" novalidate>
+          <label for="email" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Email address</label>
+          <input id="email" type="email" placeholder="you@nightdrive.fm" autocomplete="email" required>
+          <button class="btn alt" type="submit">Subscribe</button>
+          <div class="form-msg" id="form-msg" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="#top">SUNSET TAPES</a>
+    <p>Synthwave cassettes from the edge of the night.</p>
+    <div class="socials">
+      <a href="#catalog">Bandcamp</a>
+      <a href="#catalog">Tape Club</a>
+      <a href="#about">Contact</a>
+    </div>
+    <p>&copy; <span id="year">2026</span> Sunset Tapes. All signals reserved.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------- Catalog filter ---------- */
+  var chips = document.querySelectorAll(".chip");
+  var cards = document.querySelectorAll("#release-grid .release");
+  chips.forEach(function (chip) {
+    chip.addEventListener("click", function () {
+      var f = chip.getAttribute("data-filter");
+      chips.forEach(function (c) { c.setAttribute("aria-pressed", c === chip ? "true" : "false"); });
+      cards.forEach(function (card) {
+        card.hidden = !(f === "all" || card.getAttribute("data-type") === f);
+      });
+    });
+  });
+
+  /* ---------- Tape deck ---------- */
+  var tracks = [
+    { title: "01 · Neon Coastline",   seconds: 12, root: 220.00, scale: [0, 4, 7, 11, 12] },
+    { title: "02 · Chrome Highway",   seconds: 12, root: 196.00, scale: [0, 3, 7, 10, 12] },
+    { title: "03 · Midnight Arcade",  seconds: 12, root: 246.94, scale: [0, 2, 4, 7, 9] },
+    { title: "04 · Sunset Drive",     seconds: 12, root: 174.61, scale: [0, 3, 5, 7, 10] },
+    { title: "05 · Gridlock Dreams",  seconds: 12, root: 185.00, scale: [0, 2, 3, 7, 8] },
+    { title: "06 · Palm Static",      seconds: 12, root: 207.65, scale: [0, 4, 7, 9, 12] }
+  ];
+
+  var state = { index: 0, playing: false, elapsed: 0, loop: false, timer: null, ctx: null, nodes: [] };
+
+  var el = {
+    title: document.getElementById("now-title"),
+    time: document.getElementById("now-time"),
+    bar: document.getElementById("progress"),
+    fill: document.getElementById("progress-fill"),
+    play: document.getElementById("btn-play"),
+    stop: document.getElementById("btn-stop"),
+    prev: document.getElementById("btn-prev"),
+    next: document.getElementById("btn-next"),
+    loop: document.getElementById("btn-loop"),
+    list: document.getElementById("tracklist")
+  };
+
+  function fmt(s) {
+    var m = Math.floor(s / 60), r = Math.floor(s % 60);
+    return (m < 10 ? "0" : "") + m + ":" + (r < 10 ? "0" : "") + r;
+  }
+
+  function ensureCtx() {
+    if (state.ctx) return state.ctx;
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      state.ctx = new AC();
+    } catch (e) {
+      state.ctx = null;
+    }
+    return state.ctx;
+  }
+
+  function stopSound() {
+    state.nodes.forEach(function (n) {
+      try { n.stop(); } catch (e) {}
+    });
+    state.nodes = [];
+  }
+
+  // Simple synthesized arpeggio: plays a pad + arpeggio in the track's scale.
+  function startSound() {
+    var ctx = ensureCtx();
+    if (!ctx) return;
+    if (ctx.state === "suspended") { ctx.resume(); }
+    stopSound();
+    var t = tracks[state.index];
+    var now = ctx.currentTime + 0.05;
+    var master = ctx.createGain();
+    master.gain.value = 0.12;
+    master.connect(ctx.destination);
+    var filter = ctx.createBiquadFilter();
+    filter.type = "lowpass";
+    filter.frequency.value = 1800;
+    filter.connect(master);
+
+    // Pad: two detuned sawtooth oscillators on the root
+    [0, 7].forEach(function (semi, i) {
+      var osc = ctx.createOscillator();
+      osc.type = "sawtooth";
+      osc.frequency.value = t.root * Math.pow(2, semi / 12);
+      osc.detune.value = i === 0 ? -6 : 6;
+      var g = ctx.createGain();
+      g.gain.value = 0.15;
+      osc.connect(g).connect(filter);
+      osc.start(now);
+      osc.stop(now + t.seconds);
+      state.nodes.push(osc);
+    });
+
+    // Arpeggio: 16th notes cycling through the scale
+    var step = 0.125;
+    var count = Math.floor(t.seconds / step);
+    for (var i = 0; i < count; i++) {
+      var semis = t.scale[i % t.scale.length] + (Math.floor(i / t.scale.length) % 2) * 12;
+      var freq = t.root * 2 * Math.pow(2, semis / 12);
+      var o = ctx.createOscillator();
+      o.type = "square";
+      o.frequency.value = freq;
+      var env = ctx.createGain();
+      var start = now + i * step;
+      env.gain.setValueAtTime(0.0001, start);
+      env.gain.exponentialRampToValueAtTime(0.4, start + 0.01);
+      env.gain.exponentialRampToValueAtTime(0.0001, start + step * 0.9);
+      o.connect(env).connect(master);
+      o.start(start);
+      o.stop(start + step);
+      state.nodes.push(o);
+    }
+  }
+
+  function render() {
+    var t = tracks[state.index];
+    el.title.textContent = (state.playing ? "NOW PLAYING — " : "SELECTED — ") + t.title.toUpperCase();
+    el.time.textContent = fmt(state.elapsed) + " / " + fmt(t.seconds);
+    var pct = Math.min(100, (state.elapsed / t.seconds) * 100);
+    el.fill.style.width = pct + "%";
+    el.bar.setAttribute("aria-valuenow", String(Math.round(pct)));
+    el.play.innerHTML = state.playing ? "&#10074;&#10074; Pause" : "&#9654; Play";
+    el.play.setAttribute("aria-label", state.playing ? "Pause" : "Play");
+    el.loop.setAttribute("aria-pressed", state.loop ? "true" : "false");
+    el.loop.style.color = state.loop ? "var(--pink)" : "";
+    Array.prototype.forEach.call(el.list.children, function (li, i) {
+      li.setAttribute("aria-current", i === state.index ? "true" : "false");
+    });
+  }
+
+  function tick() {
+    state.elapsed += 0.25;
+    var t = tracks[state.index];
+    if (state.elapsed >= t.seconds) {
+      if (state.loop) {
+        state.elapsed = 0;
+        startSound();
+      } else if (state.index < tracks.length - 1) {
+        state.index++;
+        state.elapsed = 0;
+        startSound();
+      } else {
+        halt();
+        state.elapsed = t.seconds;
+        render();
+        return;
+      }
+    }
+    render();
+  }
+
+  function play() {
+    if (state.playing) return;
+    state.playing = true;
+    startSound();
+    clearInterval(state.timer);
+    state.timer = setInterval(tick, 250);
+    render();
+  }
+
+  function halt() {
+    state.playing = false;
+    clearInterval(state.timer);
+    state.timer = null;
+    stopSound();
+  }
+
+  function pause() {
+    halt();
+    render();
+  }
+
+  function stop() {
+    halt();
+    state.elapsed = 0;
+    render();
+  }
+
+  function select(i, autoplay) {
+    state.index = (i + tracks.length) % tracks.length;
+    state.elapsed = 0;
+    if (autoplay) {
+      state.playing = false;
+      play();
+    } else {
+      render();
+    }
+  }
+
+  el.play.addEventListener("click", function () { state.playing ? pause() : play(); });
+  el.stop.addEventListener("click", stop);
+  el.prev.addEventListener("click", function () { select(state.index - 1, state.playing); });
+  el.next.addEventListener("click", function () { select(state.index + 1, state.playing); });
+  el.loop.addEventListener("click", function () { state.loop = !state.loop; render(); });
+
+  el.list.addEventListener("click", function (e) {
+    var li = e.target.closest("li");
+    if (!li) return;
+    select(parseInt(li.getAttribute("data-index"), 10), true);
+  });
+  el.list.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      var li = e.target.closest("li");
+      if (li) select(parseInt(li.getAttribute("data-index"), 10), true);
+    }
+  });
+
+  el.bar.addEventListener("click", function (e) {
+    var rect = el.bar.getBoundingClientRect();
+    var ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+    state.elapsed = ratio * tracks[state.index].seconds;
+    render();
+  });
+
+  // Release "Play Preview" buttons select their track and jump to the deck
+  document.querySelectorAll("[data-track]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      select(parseInt(btn.getAttribute("data-track"), 10), true);
+    });
+  });
+
+  render();
+
+  /* ---------- Signup form (client-side only) ---------- */
+  var form = document.getElementById("signup-form");
+  var input = document.getElementById("email");
+  var msg = document.getElementById("form-msg");
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var value = input.value.trim();
+    var ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value);
+    msg.classList.toggle("error", !ok);
+    if (!ok) {
+      msg.textContent = "That signal looks weak. Check the address and try again.";
+      input.focus();
+      return;
+    }
+    msg.textContent = "Transmission received. Welcome to the night drive.";
+    input.value = "";
+  });
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>

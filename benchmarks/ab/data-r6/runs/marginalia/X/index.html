@@ -1,0 +1,762 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Marginalia — An Independent Bookshop</title>
+<meta name="description" content="Marginalia is an independent bookshop of rare, used and newly bound books, with a reading room, a candlelit salon and a standing invitation to get lost among the stacks.">
+<style>
+  /* ---------- Tokens (every text pairing clears WCAG 2.2 AA, 4.5:1 for body text) ---------- */
+  :root {
+    --ink: #0c0b09;
+    --ink-2: #15130f;
+    --ink-3: #1e1a14;
+    --parchment: #ebe0c8;     /* ~14:1 on ink */
+    --parchment-dim: #bfae8c; /* ~9:1 on ink */
+    --muted: #9c8f72;         /* ~6:1 on ink: fine print, placeholders */
+    --oxblood: #6e1f24;
+    --oxblood-hi: #9a3238;    /* decorative edges only */
+    --oxblood-text: #c46d75;  /* ~5:1 on ink-2: small accent text */
+    --gold: #c9a45c;          /* ~8:1 on ink */
+    --gold-dim: #a68a52;      /* ~5.6:1 on ink-2: small gold text */
+    --rule: rgba(201, 164, 92, 0.24);
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Times New Roman", serif;
+    --sans: "Gill Sans", "Gill Sans MT", Calibri, "Segoe UI", system-ui, sans-serif;
+    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .8 0 0 0 0 .66 0 0 0 0 .4 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 96px; } /* keeps anchored headings clear of the sticky header (WCAG 2.4.11) */
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+      var(--grain),
+      radial-gradient(ellipse at 12% 0%, rgba(110, 31, 36, 0.3), transparent 55%),
+      radial-gradient(ellipse at 92% 35%, rgba(201, 164, 92, 0.06), transparent 50%),
+      var(--ink);
+    color: var(--parchment);
+    font-family: var(--serif);
+    font-size: 17px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  /* Paints the status-bar safe area above the sticky header */
+  body::before {
+    content: ""; position: fixed; inset: 0 0 auto 0; height: env(safe-area-inset-top, 0px);
+    background: var(--ink); z-index: 60; pointer-events: none;
+  }
+  img { max-width: 100%; }
+  p a, .colophon a, address a {
+    color: var(--gold);
+    text-decoration: underline;
+    text-decoration-color: var(--gold-dim);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.22em;
+    transition: color .2s, text-decoration-color .2s;
+  }
+  p a:hover, .colophon a:hover, address a:hover { color: var(--parchment); text-decoration-color: var(--gold); }
+  :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 1px; }
+  .wrap { max-width: 1080px; margin: 0 auto; }
+  section { padding-block: clamp(60px, 9vw, 116px); position: relative; }
+  .sr-only {
+    position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+
+  /* Skip link (WCAG 2.4.1) */
+  .skip {
+    position: fixed; left: 16px; top: 12px; z-index: 100;
+    transform: translateY(-200%); padding: 12px 18px;
+    background: var(--ink-3); color: var(--gold); border: 1px solid var(--gold);
+    font-family: var(--sans); font-size: 14px; letter-spacing: .08em;
+    transition: transform .2s;
+  }
+  .skip:focus { transform: translateY(0); outline: none; }
+
+  /* ---------- Typography ---------- */
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 14px;
+    font-family: var(--sans); font-size: 12px; letter-spacing: .32em; text-transform: uppercase;
+    color: var(--gold); margin: 0 0 18px;
+  }
+  .eyebrow::before { content: ""; width: 28px; height: 1px; background: var(--gold); flex: none; }
+  h1, h2, h3 { font-weight: 400; line-height: 1.12; margin: 0; color: var(--parchment); text-wrap: balance; }
+  h1 { font-size: clamp(3.1rem, 9vw, 6.8rem); letter-spacing: .015em; }
+  h2 { font-size: clamp(2rem, 4.6vw, 3.3rem); }
+  h3 { font-size: 1.36rem; }
+  h1 em, h2 em { color: var(--gold); font-style: italic; }
+  p { margin: 0 0 1em; }
+  .lead { font-size: clamp(1.1rem, 2vw, 1.36rem); color: var(--parchment-dim); max-width: 36em; }
+  .dropcap::first-letter {
+    float: left; font-size: 4.3em; line-height: .84; padding: 8px 14px 0 0;
+    color: var(--gold); font-style: italic;
+  }
+
+  /* ---------- Header ---------- */
+  header.top {
+    position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50;
+    background: rgba(12, 11, 9, .9);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--rule);
+  }
+  .top-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 16px; padding-block: 14px; min-height: 66px;
+  }
+  .brand {
+    font-size: 1.36rem; color: var(--parchment); border: 0; letter-spacing: .04em;
+    display: inline-flex; align-items: baseline; gap: 10px; text-decoration: none;
+  }
+  .brand:hover { color: var(--gold); }
+  .brand .est { font-family: var(--sans); font-size: 11px; letter-spacing: .26em; color: var(--gold-dim); text-transform: uppercase; }
+  nav ul { list-style: none; display: flex; gap: 28px; margin: 0; padding: 0; }
+  nav a {
+    font-family: var(--sans); font-size: 13px; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--parchment-dim); text-decoration: none; padding-block: 6px;
+    background: linear-gradient(var(--gold), var(--gold)) 0 100% / 0 1px no-repeat;
+    transition: color .2s, background-size .3s;
+  }
+  nav a:hover, nav a[aria-current="true"] { color: var(--gold); background-size: 100% 1px; }
+  .menu-btn {
+    display: none; background: none; border: 1px solid var(--gold-dim); color: var(--parchment);
+    font-family: var(--sans); letter-spacing: .14em; font-size: 12px; text-transform: uppercase;
+    padding: 10px 14px; min-height: 44px; cursor: pointer;
+  }
+  .menu-btn:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* ---------- Hero ---------- */
+  .hero { padding-top: clamp(64px, 12vw, 150px); padding-bottom: clamp(44px, 6vw, 84px); }
+  .hero-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: clamp(36px, 6vw, 88px); align-items: center; }
+  .hero h1 { margin-bottom: 26px; }
+  .hero .lead { margin-bottom: 40px; }
+  .ctas { display: flex; flex-wrap: wrap; gap: 14px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; min-height: 48px;
+    font-family: var(--sans); font-size: 13px; letter-spacing: .16em; text-decoration: none;
+    text-transform: uppercase; padding: 14px 28px; border: 1px solid var(--gold); color: var(--gold);
+    background: transparent; cursor: pointer; transition: background .25s, color .25s, border-color .25s;
+  }
+  .btn:hover { background: var(--gold); color: var(--ink); border-color: var(--gold); }
+  .btn.solid { background: var(--oxblood); border-color: var(--oxblood-hi); color: var(--parchment); }
+  .btn.solid:hover { background: var(--oxblood-hi); color: var(--parchment); border-color: var(--oxblood-hi); }
+
+  /* Candle-lit window illustration (pure CSS) */
+  .plate {
+    position: relative; aspect-ratio: 4 / 5; max-width: 100%;
+    border: 1px solid var(--rule);
+    background:
+      radial-gradient(circle at 50% 38%, rgba(232, 178, 92, .42), transparent 42%),
+      linear-gradient(180deg, #1b1712 0%, #0a0907 100%);
+    overflow: hidden;
+    box-shadow: 0 34px 64px -30px rgba(0,0,0,.85), inset 0 0 90px rgba(0,0,0,.6);
+  }
+  .plate::before {
+    content: ""; position: absolute; inset: 10px; border: 1px solid var(--rule); pointer-events: none;
+  }
+  .plate::after {
+    content: ""; position: absolute; inset: 16px; border: 1px solid rgba(201,164,92,.1); pointer-events: none;
+  }
+  .window {
+    position: absolute; left: 50%; top: 14%; transform: translateX(-50%);
+    width: 44%; height: 52%;
+    background: linear-gradient(180deg, #f0c77a 0%, #b7793a 70%, #5b3a1c 100%);
+    border: 6px solid #120f0b; border-radius: 50% 50% 0 0 / 30% 30% 0 0;
+    box-shadow: 0 0 70px 10px rgba(232, 170, 80, .35);
+  }
+  .window::before, .window::after { content: ""; position: absolute; background: #120f0b; }
+  .window::before { left: 50%; top: 0; bottom: 0; width: 4px; transform: translateX(-50%); }
+  .window::after { top: 45%; left: 0; right: 0; height: 4px; }
+  .shelf-line {
+    position: absolute; left: 8%; right: 8%; height: 6px; background: #120f0b;
+    box-shadow: 0 2px 0 rgba(201,164,92,.15);
+  }
+  .candle {
+    position: absolute; bottom: 14%; width: 16px; height: 46px; background: linear-gradient(#efe2c4, #b8a57c);
+  }
+  .candle::before {
+    content: ""; position: absolute; left: 50%; top: -22px; width: 12px; height: 16px; transform: translateX(-50%);
+    background: radial-gradient(ellipse at 50% 70%, #fff3c4 0%, #f4a53a 45%, transparent 70%);
+    border-radius: 50%; filter: blur(.5px); animation: flicker 3.2s infinite ease-in-out;
+  }
+  .candle.a { left: 22%; } .candle.b { right: 22%; height: 36px; }
+  .plate-cap {
+    position: absolute; left: 0; right: 0; bottom: 26px; text-align: center;
+    font-family: var(--sans); font-size: 12px; letter-spacing: .28em; text-transform: uppercase; color: var(--gold-dim);
+  }
+  @keyframes flicker {
+    0%, 100% { opacity: 1; transform: translateX(-50%) scale(1); }
+    40% { opacity: .82; transform: translateX(-50%) scale(.96); }
+    70% { opacity: .95; transform: translateX(-50%) scale(1.03); }
+  }
+
+  /* ---------- Epigraph ---------- */
+  .epigraph {
+    border-block: 1px solid var(--rule);
+    background: linear-gradient(180deg, var(--ink-2), var(--ink));
+    text-align: center;
+  }
+  .epigraph .band { padding-block: clamp(44px, 6vw, 76px); }
+  .epigraph blockquote { margin: 0 auto; max-width: 800px; }
+  .epigraph p { font-size: clamp(1.28rem, 2.6vw, 1.75rem); font-style: italic; color: var(--parchment); line-height: 1.45; }
+  .epigraph cite {
+    display: block; margin-top: 20px; font-style: normal; font-family: var(--sans);
+    font-size: 12px; letter-spacing: .24em; text-transform: uppercase; color: var(--gold-dim);
+  }
+
+  /* ---------- About ---------- */
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(36px, 6vw, 96px); align-items: start; }
+  .split p { color: var(--parchment-dim); }
+  .split p:first-of-type { color: var(--parchment); }
+  .marks { margin-top: 30px; padding: 0; list-style: none; border-top: 1px solid var(--rule); }
+  .marks li {
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px 20px; padding: 16px 0;
+    border-bottom: 1px solid var(--rule); font-family: var(--sans); font-size: 14px; letter-spacing: .04em;
+  }
+  .marks span:first-child { color: var(--parchment); }
+  .marks span:last-child { color: var(--gold); }
+
+  /* ---------- Section heads ---------- */
+  .section-head { display: flex; flex-direction: column; gap: 14px; margin-bottom: clamp(38px, 5vw, 60px); max-width: 680px; }
+  .section-head p { color: var(--parchment-dim); margin: 0; }
+
+  /* ---------- Rooms ---------- */
+  .rooms {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
+    background: var(--rule); border: 1px solid var(--rule);
+  }
+  .room {
+    background: var(--ink-2); padding: 40px 32px 36px; display: flex; flex-direction: column; min-width: 0;
+    transition: background .3s;
+  }
+  .room:hover { background: var(--ink-3); }
+  .room .num { font-family: var(--sans); font-size: 12px; letter-spacing: .24em; color: var(--oxblood-text); margin-bottom: 20px; }
+  .room h3 { margin-bottom: 12px; }
+  .room p { color: var(--parchment-dim); font-size: 16px; margin-bottom: 22px; }
+  .room ul { margin: auto 0 0; padding: 0; list-style: none; font-style: italic; color: var(--parchment-dim); font-size: 15px; }
+  .room li { padding: 7px 0; border-top: 1px dotted var(--gold-dim); }
+  .room li:first-child { border-top: 0; }
+
+  /* ---------- Shelf / Staff picks ---------- */
+  .shelf { background: var(--ink-2); border-block: 1px solid var(--rule); }
+  .spines {
+    display: flex; align-items: flex-end; gap: 4px; padding: 18px 10px 0;
+    border-bottom: 10px solid #2a1a12; box-shadow: 0 12px 22px -12px rgba(0,0,0,.9);
+    overflow-x: auto; overscroll-behavior-x: contain; margin-bottom: 40px;
+    scrollbar-width: thin; scrollbar-color: var(--gold-dim) transparent;
+  }
+  .spine {
+    flex: 0 0 auto; width: 56px; height: var(--h, 200px); margin: 0; padding: 14px 6px;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--c, #5a1a1f); color: var(--parchment); cursor: pointer;
+    font-family: var(--serif); font-size: 14px; letter-spacing: .06em; line-height: 1.2;
+    writing-mode: vertical-rl; transform: rotate(180deg);
+    border: 0; border-left: 2px solid rgba(0,0,0,.35); border-right: 2px solid rgba(255,255,255,.05);
+    box-shadow: inset 0 0 14px rgba(0,0,0,.45);
+    transition: transform .25s, box-shadow .25s;
+  }
+  .spine:hover, .spine[aria-pressed="true"] {
+    transform: rotate(180deg) translateY(-8px);
+    box-shadow: inset 0 0 14px rgba(0,0,0,.45), 0 -6px 16px rgba(201,164,92,.28);
+  }
+  .spine:focus-visible { outline-offset: 4px; }
+  .spine .t { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-height: 100%; }
+  .spine-detail {
+    display: grid; grid-template-columns: 1fr 1.4fr; gap: clamp(22px, 4vw, 52px); align-items: center;
+    border: 1px solid var(--rule); padding: clamp(24px, 4vw, 44px); background: var(--ink);
+    min-height: 240px;
+  }
+  .spine-detail .meta { font-family: var(--sans); font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--gold-dim); margin-bottom: 12px; }
+  .spine-detail h3 { font-size: clamp(1.7rem, 3.4vw, 2.3rem); margin-bottom: 8px; }
+  .spine-detail .author { font-style: italic; color: var(--parchment-dim); margin-bottom: 20px; }
+  .spine-detail p { color: var(--parchment-dim); margin: 0; }
+  .spine-detail .price { font-family: var(--sans); color: var(--gold); letter-spacing: .08em; margin-top: 20px; }
+
+  /* ---------- Events ---------- */
+  .events { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+  .event {
+    display: grid; grid-template-columns: 110px 1fr auto; gap: 26px; align-items: baseline;
+    padding: 28px 0; border-bottom: 1px solid var(--rule);
+  }
+  .event .date { font-family: var(--sans); text-align: left; }
+  .event .date b { display: block; font-family: var(--serif); font-weight: 400; font-size: 2.3rem; color: var(--gold); line-height: 1; }
+  .event .date span { font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--parchment-dim); }
+  .event h3 { margin-bottom: 6px; }
+  .event p { margin: 0; color: var(--parchment-dim); font-size: 15px; }
+  .event .where { font-family: var(--sans); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--oxblood-text); white-space: nowrap; }
+
+  /* ---------- Letter / Newsletter ---------- */
+  .letter {
+    text-align: center;
+    background: radial-gradient(ellipse at 50% 0%, rgba(110,31,36,.36), transparent 60%), var(--ink-2);
+    border-block: 1px solid var(--rule);
+  }
+  .letter .inner { max-width: 660px; margin: 0 auto; }
+  .letter .eyebrow { justify-content: center; }
+  .letter .eyebrow::after { content: ""; width: 28px; height: 1px; background: var(--gold); flex: none; }
+  .letter .eyebrow::before { display: none; }
+  .letter p { color: var(--parchment-dim); }
+  form.subscribe { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 32px; }
+  form.subscribe input {
+    flex: 1 1 260px; min-width: 0; max-width: 100%; font: inherit; font-size: 16px; min-height: 48px;
+    background: var(--ink); color: var(--parchment); border: 1px solid var(--gold-dim);
+    padding: 14px 16px; border-radius: 0;
+  }
+  form.subscribe input::placeholder { color: var(--muted); font-style: italic; opacity: 1; }
+  form.subscribe input:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+  form.subscribe input[aria-invalid="true"] { border-color: var(--oxblood-text); }
+  form.subscribe .btn { min-height: 48px; }
+  .form-note { min-height: 1.6em; margin-top: 18px; font-style: italic; color: var(--gold); font-size: 15px; }
+  .form-note.error { color: var(--parchment); }
+  .fineprint { font-family: var(--sans); font-size: 13px; letter-spacing: .02em; color: var(--muted); margin-top: 12px; }
+
+  /* ---------- Visit ---------- */
+  .visit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(36px, 6vw, 88px); }
+  .visit-grid > div { min-width: 0; }
+  .hours { width: 100%; border-collapse: collapse; font-size: 16px; }
+  .hours th, .hours td { text-align: left; padding: 13px 0; border-bottom: 1px solid var(--rule); font-weight: 400; }
+  .hours td { text-align: right; font-style: italic; color: var(--parchment-dim); }
+  .hours tr.today th, .hours tr.today td { color: var(--gold); }
+  .hours th { color: var(--parchment); }
+  .hours tr.today th { color: var(--gold); }
+  .today-tag {
+    display: inline-block; margin-left: 12px; padding: 2px 8px; border: 1px solid var(--gold-dim);
+    font-family: var(--sans); font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--gold);
+    vertical-align: middle;
+  }
+  .address { font-style: normal; font-size: 1.2rem; color: var(--parchment); }
+  .address small { display: block; color: var(--parchment-dim); font-size: 15px; margin-top: 8px; }
+  .visit-note { margin-top: 24px; color: var(--parchment-dim); }
+  .visit-small { margin-top: 24px; font-size: 15px; color: var(--parchment-dim); }
+  .map-ph {
+    margin-top: 28px; aspect-ratio: 16 / 9; border: 1px solid var(--rule); position: relative; overflow: hidden;
+    background:
+      repeating-linear-gradient(45deg, rgba(201,164,92,.06) 0 1px, transparent 1px 14px),
+      var(--ink-3);
+    display: flex; align-items: center; justify-content: center; text-align: center;
+    font-family: var(--sans); font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--gold-dim);
+    max-width: 100%;
+  }
+  .map-ph::after {
+    content: "✦"; position: absolute; font-size: 22px; color: var(--oxblood-text); left: 50%; top: 50%;
+    transform: translate(-50%, -150%);
+  }
+
+  /* ---------- Footer ---------- */
+  footer { border-top: 1px solid var(--rule); padding-block: 48px 56px; color: var(--parchment-dim); font-size: 15px; background: var(--ink-2); }
+  .foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 28px; }
+  .foot .brand { font-size: 1.6rem; }
+  .foot p { margin-top: 12px; max-width: 26em; }
+  .foot nav ul { flex-wrap: wrap; gap: 14px 22px; }
+  .colophon { font-family: var(--sans); font-size: 13px; letter-spacing: .04em; color: var(--muted); margin-top: 36px; }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 900px) {
+    .hero-grid, .split, .visit-grid { grid-template-columns: 1fr; }
+    .plate { max-width: 420px; margin: 0 auto; width: 100%; }
+    .rooms { grid-template-columns: 1fr; }
+    .event { grid-template-columns: 84px 1fr; }
+    .event .where { grid-column: 2; white-space: normal; }
+    .spine-detail { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 720px) {
+    body { font-size: 16px; }
+    nav { display: none; }
+    nav.open {
+      display: block; position: absolute; left: 0; right: 0; top: 100%;
+      background: var(--ink); border-bottom: 1px solid var(--rule); padding: 8px 0;
+      box-shadow: 0 18px 30px -18px #000;
+    }
+    nav.open ul { flex-direction: column; gap: 0; }
+    nav.open a {
+      display: flex; align-items: center; min-height: 48px; padding: 12px max(16px, env(safe-area-inset-left, 0px));
+      background: none; font-size: 14px;
+    }
+    .menu-btn { display: inline-block; }
+    .spines { padding-top: 14px; }
+    .spine { width: 48px; height: calc(var(--h, 200px) * .86); }
+  }
+  @media (max-width: 420px) {
+    .event { grid-template-columns: 1fr; gap: 10px; }
+    .event .date { display: flex; align-items: baseline; gap: 10px; }
+    .event .date b { font-size: 1.9rem; }
+    .event .where { grid-column: auto; }
+    .hours td, .hours th { font-size: 15px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .candle::before { animation: none; }
+    *, *::before, *::after { transition-duration: .01ms !important; }
+  }
+</style>
+</head>
+<body>
+
+<a class="skip" href="#top">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="#top" aria-label="Marginalia, home">Marginalia <span class="est">Est. 1987</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" aria-label="Primary">
+      <ul>
+        <li><a href="#rooms">The Rooms</a></li>
+        <li><a href="#shelf">Staff Picks</a></li>
+        <li><a href="#salons">Salons</a></li>
+        <li><a href="#letter">The Letter</a></li>
+        <li><a href="#visit">Visit</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">An independent bookshop &amp; reading room</p>
+        <h1 id="hero-title">Marginalia</h1>
+        <p class="lead">Rare volumes, well-loved used copies and new books chosen with a grudge against the bestseller list. Write in the margins if you like. We have pencils, and we do not mind.</p>
+        <div class="ctas">
+          <a class="btn solid" href="#shelf">Browse the Staff Picks</a>
+          <a class="btn" href="#visit">Plan a Visit</a>
+        </div>
+      </div>
+
+      <div class="plate" role="img" aria-label="An illustration of a candlelit library window above a shelf with two candles">
+        <div class="window"></div>
+        <div class="shelf-line" style="top:70%"></div>
+        <div class="shelf-line" style="top:82%"></div>
+        <div class="candle a"></div>
+        <div class="candle b"></div>
+        <div class="plate-cap">Reading Room · After Dark</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Epigraph -->
+  <div class="epigraph">
+    <div class="wrap band">
+      <blockquote>
+        <p>&ldquo;We read to know we are not alone, and we keep the pencil close so the next reader knows it too.&rdquo;</p>
+        <cite>Inscription, found in a 1911 Montaigne</cite>
+      </blockquote>
+    </div>
+  </div>
+
+  <!-- About -->
+  <section id="about" aria-labelledby="about-title">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">Our Founding Principle</p>
+        <h2 id="about-title">A shop for the <em>unhurried</em> reader</h2>
+      </div>
+      <div>
+        <p class="dropcap">Marginalia opened in a narrow brick building off the old lamplit lane in 1987, with two hundred books, a broken radiator and a sign we painted ourselves. Nearly forty years on, the radiator works and the shelves have doubled.</p>
+        <p>We buy from estates, college libraries that are closing their doors, and readers who have finally decided to let go. Every book is inspected, honestly graded and described in the plain language of someone who has actually held it. If a spine is cracked or a previous owner has annotated the endpapers, we tell you, and we usually tell you what they were thinking.</p>
+        <ul class="marks">
+          <li><span>Rare &amp; antiquarian</span><span>Appraisal on request</span></li>
+          <li><span>Used &amp; out of print</span><span>Graded, never guessed</span></li>
+          <li><span>New, chosen by hand</span><span>Staff-read first</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Rooms -->
+  <section id="rooms" style="padding-top:0" aria-labelledby="rooms-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">The Rooms</p>
+        <h2 id="rooms-title">Three rooms, <em>one</em> long afternoon</h2>
+        <p>The shop is arranged less like a catalogue and more like a conversation that has been going on for a very long time. Wander freely. The staff will find you when you have been standing too long in one place.</p>
+      </div>
+      <div class="rooms">
+        <article class="room" aria-labelledby="room-1">
+          <div class="num">I. THE FRONT ROOM</div>
+          <h3 id="room-1">New &amp; Lately Read</h3>
+          <p>Fresh spines, shelved by the people who read them. Poetry sits near the radiator because it is warmest there.</p>
+          <ul>
+            <li>Translated fiction, unabridged</li>
+            <li>Essays that argue back</li>
+            <li>Poetry in small editions</li>
+          </ul>
+        </article>
+        <article class="room" aria-labelledby="room-2">
+          <div class="num">II. THE LONG ROOM</div>
+          <h3 id="room-2">Used &amp; Out of Print</h3>
+          <p>Eleven thousand used volumes, graded and priced in pencil on the flyleaf. Dust jackets are kept where they belong: on the books.</p>
+          <ul>
+            <li>Penguin paperbacks, 1940&ndash;1975</li>
+            <li>Natural history &amp; field guides</li>
+            <li>Foxed, loved, and thoroughly read</li>
+          </ul>
+        </article>
+        <article class="room" aria-labelledby="room-3">
+          <div class="num">III. THE CLOISTER</div>
+          <h3 id="room-3">Rare &amp; Antiquarian</h3>
+          <p>Glass-fronted cases, a reading table, and a low lamp. Ask to see anything, but please wash your hands first. We will insist.</p>
+          <ul>
+            <li>First editions &amp; signed copies</li>
+            <li>Early printing &amp; bookbinding</li>
+            <li>Maps, broadsides &amp; manuscripts</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Staff picks -->
+  <section id="shelf" class="shelf" aria-labelledby="shelf-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Staff Picks</p>
+        <h2 id="shelf-title">From the <em>third</em> shelf, left to right</h2>
+        <p>Select a spine to take it down. Each one has been read cover to cover by someone who would like to talk to you about it.</p>
+      </div>
+
+      <div class="spines" id="spines" role="group" aria-label="Staff pick spines"></div>
+
+      <div class="spine-detail" id="spine-detail" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- Salons -->
+  <section id="salons" aria-labelledby="salons-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Salons &amp; Evenings</p>
+        <h2 id="salons-title">Readings after <em>dark</em></h2>
+        <p>Our evening programme runs in the Cloister, with the lamps lit and the door pulled to against the cold. Admission is free; seats are first come, first served, and mulled cider is served until it runs out.</p>
+      </div>
+      <ol class="events">
+        <li class="event">
+          <div class="date"><b>14</b><span>Jan &middot; Thu</span></div>
+          <div>
+            <h3>The Marginal Note: a Reading Circle</h3>
+            <p>Bring a book with someone else&rsquo;s handwriting in it, and read the annotations aloud. Nobody is judged for underlining Keats.</p>
+          </div>
+          <div class="where">The Cloister &middot; 7 pm</div>
+        </li>
+        <li class="event">
+          <div class="date"><b>28</b><span>Jan &middot; Thu</span></div>
+          <div>
+            <h3>Gothic Fictions &amp; the Architecture of Dread</h3>
+            <p>A candlelit evening on crumbling abbeys, unreliable narrators and the houses that remember too much. Led by our staff, with a short reading from the Long Room.</p>
+          </div>
+          <div class="where">The Cloister &middot; 7:30 pm</div>
+        </li>
+        <li class="event">
+          <div class="date"><b>11</b><span>Feb &middot; Wed</span></div>
+          <div>
+            <h3>Bookbinding for Beginners</h3>
+            <p>Sew a signature, glue a spine and go home with a notebook you made yourself. Materials supplied. Patience, requested.</p>
+          </div>
+          <div class="where">Back Workshop &middot; 6 pm</div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Letter -->
+  <section id="letter" class="letter" aria-labelledby="letter-title">
+    <div class="wrap inner">
+      <p class="eyebrow">The Letter</p>
+      <h2 id="letter-title" style="margin-bottom:18px">Once a month, <em>by post</em></h2>
+      <p>A single page of new arrivals, rare finds, and a short essay from a member of staff. No discount codes. No countdown timers. Only books, and the occasional sharp opinion about a semicolon.</p>
+      <form class="subscribe" id="subscribe" novalidate>
+        <label for="email" class="sr-only">Email address</label>
+        <input id="email" name="email" type="email" placeholder="your address, written in ink" autocomplete="email" required aria-describedby="form-note">
+        <button class="btn solid" type="submit">Subscribe</button>
+      </form>
+      <p class="form-note" id="form-note" role="status"></p>
+      <p class="fineprint">We send one letter a month and never share the list. Unsubscribe with a single click, which we also hand-write.</p>
+    </div>
+  </section>
+
+  <!-- Visit -->
+  <section id="visit" aria-labelledby="visit-title">
+    <div class="wrap visit-grid">
+      <div>
+        <p class="eyebrow">Visit</p>
+        <h2 id="visit-title" style="margin-bottom:24px">Find us down the <em>lamplit</em> lane</h2>
+        <address class="address">
+          14 Vellum Lane<br>
+          The Old Quarter
+          <small>Ring the bell with the brass plate. If the door sticks, push. It is always like that.</small>
+        </address>
+        <p class="visit-note">Step-free entrance at the rear, through the courtyard. Dogs welcome on the lead. Cats are already in charge.</p>
+        <div class="map-ph" role="img" aria-label="Map of Vellum Lane (placeholder)">Map of Vellum Lane</div>
+      </div>
+      <div>
+        <p class="eyebrow">Opening Hours</p>
+        <table class="hours" id="hours">
+          <caption class="sr-only">Opening hours by day</caption>
+          <tbody>
+            <tr data-day="1"><th scope="row">Monday</th><td>Closed for reading</td></tr>
+            <tr data-day="2"><th scope="row">Tuesday</th><td>11 am &ndash; 7 pm</td></tr>
+            <tr data-day="3"><th scope="row">Wednesday</th><td>11 am &ndash; 7 pm</td></tr>
+            <tr data-day="4"><th scope="row">Thursday</th><td>11 am &ndash; 9 pm</td></tr>
+            <tr data-day="5"><th scope="row">Friday</th><td>11 am &ndash; 9 pm</td></tr>
+            <tr data-day="6"><th scope="row">Saturday</th><td>10 am &ndash; 8 pm</td></tr>
+            <tr data-day="0"><th scope="row">Sunday</th><td>12 noon &ndash; 5 pm</td></tr>
+          </tbody>
+        </table>
+        <p class="visit-small">Appraisals for rare and antiquarian books are by appointment. Write to us, or pop in on a Tuesday when the kettle is always on.</p>
+        <p class="visit-small"><a href="mailto:hello@marginalia.example">hello@marginalia.example</a></p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <a class="brand" href="#top">Marginalia</a>
+      <p>An independent bookshop, reading room and occasional library of lost causes. Closed Mondays, open always in spirit.</p>
+    </div>
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="#rooms">The Rooms</a></li>
+        <li><a href="#shelf">Staff Picks</a></li>
+        <li><a href="#salons">Salons</a></li>
+        <li><a href="#letter">The Letter</a></li>
+        <li><a href="#visit">Visit</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="wrap colophon">&copy; <span id="year"></span> Marginalia. Set in a serif of no particular fashion.</div>
+</footer>
+
+<script>
+(function () {
+  // Footer year
+  var y = document.getElementById('year');
+  if (y) y.textContent = new Date().getFullYear();
+
+  // Mobile menu: toggles, closes on link tap, Escape and outside tap; returns focus to the button
+  var btn = document.querySelector('.menu-btn');
+  var nav = document.getElementById('site-nav');
+  function setMenu(open) {
+    nav.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', String(open));
+  }
+  if (btn && nav) {
+    btn.addEventListener('click', function () {
+      setMenu(!nav.classList.contains('open'));
+    });
+    nav.addEventListener('click', function (e) {
+      if (e.target.closest && e.target.closest('a')) setMenu(false);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && nav.classList.contains('open')) {
+        setMenu(false);
+        btn.focus();
+      }
+    });
+    document.addEventListener('click', function (e) {
+      if (nav.classList.contains('open') && !nav.contains(e.target) && e.target !== btn) setMenu(false);
+    });
+    var wide = window.matchMedia('(min-width: 721px)');
+    var resetMenu = function () { if (wide.matches) setMenu(false); };
+    if (wide.addEventListener) wide.addEventListener('change', resetMenu);
+    else if (wide.addListener) wide.addListener(resetMenu);
+  }
+
+  // Highlight today's opening hours (colour plus a visible "Today" tag, not colour alone)
+  var today = String(new Date().getDay());
+  document.querySelectorAll('#hours tr').forEach(function (tr) {
+    if (tr.getAttribute('data-day') === today) {
+      tr.classList.add('today');
+      var tag = document.createElement('span');
+      tag.className = 'today-tag';
+      tag.textContent = 'Today';
+      tr.querySelector('th').appendChild(tag);
+    }
+  });
+
+  // Staff picks spines
+  var picks = [
+    { t: 'The Secret History', a: 'Donna Tartt', c: '#4a1418', h: 230, meta: 'Staff favourite · First edition, 1992', d: 'Six classics students, one terrible decision, and a campus that never quite lets go. Read it in autumn, preferably with the lamp on.', p: 'Used, very good · £24' },
+    { t: 'Rebecca', a: 'Daphne du Maurier', c: '#1f2a24', h: 214, meta: 'Long Room · Penguin, 1947', d: 'A second wife, a house called Manderley, and a housekeeper who will not let the past rest. The most elegant dread in English fiction.', p: 'Used, good · £14' },
+    { t: 'The Name of the Rose', a: 'Umberto Eco', c: '#2b2519', h: 248, meta: 'Cloister · Hardback, 1983', d: 'A Franciscan friar, a monastery, a run of deaths and a library that is not what it appears. Equal parts semiotics and murder.', p: 'Used, fine · £32' },
+    { t: 'Wuthering Heights', a: 'Emily Brontë', c: '#3a1d24', h: 200, meta: 'Front Room · Annotated edition', d: 'Moors, weather, a love that cannot be contained by any single house. Keep a notebook beside you for the bad-tempered narrators.', p: 'New · £12' },
+    { t: 'The Dark Net of Letters', a: 'Our own Anonymous', c: '#16232c', h: 222, meta: 'Staff-bound · One copy only', d: 'A small, hand-sewn anthology of marginalia collected from our used stock, with the owners’ names removed. Ask for it at the desk.', p: 'Staff-bound · £40' },
+    { t: 'Jane Eyre', a: 'Charlotte Brontë', c: '#2e1a10', h: 236, meta: 'Used · Clothbound, c. 1900', d: 'Reader, we shelved it. A governess, a locked room, and the most honest voice in the Victorian novel. Pencil marks by a previous owner, kept.', p: 'Used, fair · £28' },
+    { t: 'The Going Dark', a: 'M. R. Ashworth', c: '#1b1b22', h: 206, meta: 'Front Room · Signed copy', d: 'A cathedral town, a lost organist and a slow, careful unravelling. Signed by the author at a reading in our Cloister last spring.', p: 'New, signed · £18' }
+  ];
+
+  var spines = document.getElementById('spines');
+  var detail = document.getElementById('spine-detail');
+
+  function show(i) {
+    var b = picks[i];
+    detail.textContent = '';
+    var left = document.createElement('div');
+    var right = document.createElement('div');
+    var meta = document.createElement('div'); meta.className = 'meta'; meta.textContent = b.meta;
+    var h = document.createElement('h3'); h.textContent = b.t;
+    var au = document.createElement('div'); au.className = 'author'; au.textContent = 'by ' + b.a;
+    var p = document.createElement('p'); p.textContent = b.d;
+    var pr = document.createElement('div'); pr.className = 'price'; pr.textContent = b.p;
+    var cover = document.createElement('div');
+    cover.setAttribute('aria-hidden', 'true');
+    cover.style.cssText = 'aspect-ratio:2/3;max-width:200px;width:100%;margin:0 auto;background:' + b.c +
+      ';border:1px solid rgba(201,164,92,.4);box-shadow:inset 0 0 40px rgba(0,0,0,.5),0 20px 30px -18px #000;display:flex;align-items:center;justify-content:center;padding:18px;text-align:center;font-size:20px;line-height:1.2;color:#ebe0c8;';
+    cover.textContent = b.t;
+    left.appendChild(cover);
+    right.appendChild(meta); right.appendChild(h); right.appendChild(au); right.appendChild(p); right.appendChild(pr);
+    detail.appendChild(left); detail.appendChild(right);
+  }
+
+  picks.forEach(function (b, i) {
+    var s = document.createElement('button');
+    s.type = 'button';
+    s.className = 'spine';
+    s.style.setProperty('--c', b.c);
+    s.style.setProperty('--h', b.h + 'px');
+    s.setAttribute('aria-label', b.t + ' by ' + b.a);
+    s.setAttribute('aria-pressed', 'false');
+    var t = document.createElement('span'); t.className = 't'; t.textContent = b.t;
+    s.appendChild(t);
+    s.addEventListener('click', function () {
+      spines.querySelectorAll('.spine').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+      s.setAttribute('aria-pressed', 'true');
+      show(i);
+    });
+    spines.appendChild(s);
+  });
+  show(0);
+  spines.firstChild.setAttribute('aria-pressed', 'true');
+
+  // Newsletter (front-end only: no backend is wired up)
+  var form = document.getElementById('subscribe');
+  var note = document.getElementById('form-note');
+  var input = document.getElementById('email');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var v = (input.value || '').trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) {
+      note.className = 'form-note error';
+      note.textContent = 'That address looks unfinished. Please check it and try again.';
+      input.setAttribute('aria-invalid', 'true');
+      input.focus();
+      return;
+    }
+    input.removeAttribute('aria-invalid');
+    note.className = 'form-note';
+    note.textContent = 'Thank you. Your name has been added to the list, in pencil.';
+    input.value = '';
+  });
+})();
+</script>
+</body>
+</html>

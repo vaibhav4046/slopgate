@@ -1,0 +1,54 @@
+[
+  {
+    "antipattern": "cramped-padding",
+    "name": "Cramped padding",
+    "description": "Text is too close to the edge of its container. Two shapes: (1) an element with its own text where the space between the rendered text and the border box is too small for the font size, and (2) a wrapper whose children's text lands flush against a visible boundary (border, outline, or non-transparent background) with nothing to inset it. Add at least 8px (ideally 12–16px) of space inside bordered, outlined, or colored containers.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\697344727174\\scratchpad\\ab\\runs\\marginalia\\P\\index.html",
+    "line": 486,
+    "snippet": "<section> \"shelf\": children flush against bg on top/bottom (no inset)"
+  },
+  {
+    "antipattern": "cramped-padding",
+    "name": "Cramped padding",
+    "description": "Text is too close to the edge of its container. Two shapes: (1) an element with its own text where the space between the rendered text and the border box is too small for the font size, and (2) a wrapper whose children's text lands flush against a visible boundary (border, outline, or non-transparent background) with nothing to inset it. Add at least 8px (ideally 12–16px) of space inside bordered, outlined, or colored containers.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\697344727174\\scratchpad\\ab\\runs\\marginalia\\P\\index.html",
+    "line": 544,
+    "snippet": "<section> \"letter\": children flush against bg on top/bottom (no inset)"
+  },
+  {
+    "antipattern": "shape-assembled-illustration",
+    "name": "Shape-assembled illustration",
+    "description": "A large inline SVG that builds a pictorial scene from a pile of primitive shapes reads as placeholder clip art, not illustration. Icons, logos, and data graphics are fine at their scale; a hero-sized visual deserves real artwork, a photograph, or a deliberately drawn graphic.",
+    "severity": "advisory",
+    "category": "slop",
+    "file": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\697344727174\\scratchpad\\ab\\runs\\marginalia\\P\\index.html",
+    "line": 0,
+    "snippet": "inline <svg> scene: 12 primitive shapes, ~1200x640px, 7 fill colors",
+    "advisory": true
+  },
+  {
+    "antipattern": "dark-glow",
+    "name": "Glowing shadow accents",
+    "description": "Colored glow shadows — a zero-offset chromatic halo (box- or text-shadow) on any background, or any colored blurred shadow on a dark background — are the default \"cool\" look of AI-generated UIs. Use neutral elevation shadows and subtle, purposeful lighting instead.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\697344727174\\scratchpad\\ab\\runs\\marginalia\\P\\index.html",
+    "line": 0,
+    "snippet": "Colored box-shadow glow (#b89964) on dark page"
+  },
+  {
+    "antipattern": "repeating-stripes-gradient",
+    "name": "Repeating-gradient stripes",
+    "description": "Repeating-gradient stripes used as surface decoration are a recurring generated-UI signature. Reach for a deliberate texture or leave the surface plain.",
+    "severity": "advisory",
+    "category": "slop",
+    "file": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\697344727174\\scratchpad\\ab\\runs\\marginalia\\P\\index.html",
+    "line": 0,
+    "snippet": "repeating-gradient decorative stripes",
+    "advisory": true
+  }
+]

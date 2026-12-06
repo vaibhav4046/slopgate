@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tiny Castle Games Store</title>
+<meta name="description" content="Pixel-art games, soundtracks and merch from Tiny Castle Games.">
+<style>
+  :root {
+    --bg: #14121f;
+    --panel: #1f1b33;
+    --panel-2: #2a2446;
+    --line: #3d3466;
+    --fg: #f2eefc;
+    --muted: #a79fc7;
+    --accent: #ffd166;
+    --accent-fg: #2a1f00;
+    --good: #7bd389;
+    --danger: #ef6f6c;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(#ffffff1a 1px, transparent 1px),
+      radial-gradient(#ffd16614 1px, transparent 1px);
+    background-size: 32px 32px, 96px 96px;
+    background-position: 0 0, 16px 40px;
+    color: var(--fg);
+    font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  .pixel { font-family: "Courier New", Courier, monospace; letter-spacing: .08em; font-weight: 700; text-transform: uppercase; }
+  button { font: inherit; cursor: pointer; }
+  button:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  img, svg { max-width: 100%; }
+
+  /* Header */
+  .top {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding-block: 18px; border-bottom: 3px solid #000; background: #0d0b16cc;
+    position: sticky; top: 0; z-index: 5; backdrop-filter: blur(4px);
+    margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
+    padding-inline: max(16px, env(safe-area-inset-left, 0px));
+  }
+  .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .logo { display: block; width: 44px; height: 44px; flex: none; }
+  .logo svg { width: 100%; height: 100%; display: block; }
+  .brand h1 { margin: 0; font-size: 18px; line-height: 1.1; }
+  .brand small { color: var(--muted); font-size: 11px; letter-spacing: .15em; }
+  .cart-btn {
+    background: var(--accent); color: var(--accent-fg); border: 0; border-radius: 0;
+    padding: 10px 14px; box-shadow: 0 4px 0 #8a6a1a; white-space: nowrap;
+  }
+  .cart-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #8a6a1a; }
+
+  /* Hero */
+  .hero {
+    display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 24px;
+    padding-block: 40px 28px;
+  }
+  .hero h2 { font-size: clamp(24px, 5vw, 40px); line-height: 1.15; margin: 0 0 12px; }
+  .hero p { color: var(--muted); margin: 0 0 20px; max-width: 46ch; }
+  .btn {
+    display: inline-block; background: var(--good); color: #0c2214; text-decoration: none;
+    padding: 12px 18px; box-shadow: 0 4px 0 #3f8f52; font-weight: 700;
+  }
+  .btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #3f8f52; }
+  .hero-art {
+    width: clamp(120px, 26vw, 200px); aspect-ratio: 1; background: var(--panel);
+    border: 4px solid #000; box-shadow: 8px 8px 0 #000; padding: 14px;
+  }
+  .hero-art svg { width: 100%; height: 100%; display: block; }
+
+  /* Tabs */
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 20px; }
+  .tab {
+    background: var(--panel); color: var(--fg); border: 2px solid var(--line);
+    border-radius: 0; padding: 8px 14px; font-size: 13px;
+  }
+  .tab[aria-pressed="true"] { background: var(--panel-2); border-color: var(--accent); color: var(--accent); }
+
+  /* Grid + cards */
+  .grid {
+    display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    padding-bottom: 40px; scroll-margin-top: 90px;
+  }
+  .card {
+    background: var(--panel); border: 3px solid #000; box-shadow: 6px 6px 0 #000;
+    display: flex; flex-direction: column; min-width: 0;
+  }
+  .art { background: var(--panel-2); aspect-ratio: 4 / 3; display: grid; place-items: center; border-bottom: 3px solid #000; }
+  .art svg { width: 50%; height: auto; aspect-ratio: 1; image-rendering: pixelated; }
+  .meta { padding: 14px 14px 0; flex: 1; min-width: 0; }
+  .tag {
+    display: inline-block; font-size: 11px; padding: 2px 6px; background: #000; color: var(--muted);
+    letter-spacing: .08em; text-transform: uppercase;
+  }
+  .card h3 { margin: 8px 0 4px; font-size: 16px; overflow-wrap: anywhere; }
+  .card p { margin: 0 0 12px; color: var(--muted); font-size: 13px; }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 14px 14px; }
+  .price { font-family: "Courier New", Courier, monospace; font-weight: 700; color: var(--accent); font-size: 17px; }
+  .add {
+    background: var(--good); color: #0c2214; border: 0; border-radius: 0; padding: 8px 12px;
+    font-weight: 700; box-shadow: 0 3px 0 #3f8f52;
+  }
+  .add:active { transform: translateY(2px); box-shadow: 0 1px 0 #3f8f52; }
+  .empty { color: var(--muted); padding: 30px 0; grid-column: 1 / -1; text-align: center; }
+
+  /* Drawer */
+  .drawer { position: fixed; inset: 0; z-index: 20; }
+  .drawer[hidden] { display: none; }
+  .backdrop { position: absolute; inset: 0; background: #000b; }
+  .panel {
+    position: absolute; top: 0; right: 0; bottom: 0; width: min(400px, 100%);
+    background: var(--panel); border-left: 4px solid #000; display: flex; flex-direction: column;
+    padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px);
+    padding-right: env(safe-area-inset-right, 0px);
+  }
+  .panel-head { display: flex; justify-content: space-between; align-items: center; padding: 16px; border-bottom: 3px solid #000; }
+  .panel-head h2 { margin: 0; font-size: 16px; }
+  .close {
+    background: transparent; color: var(--fg); border: 2px solid var(--line); border-radius: 0;
+    width: 36px; height: 36px; font-size: 18px; line-height: 1;
+  }
+  .lines { list-style: none; margin: 0; padding: 8px 16px; overflow-y: auto; flex: 1; }
+  .line { display: grid; grid-template-columns: 44px 1fr auto; gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px dashed var(--line); }
+  .line .thumb { width: 44px; height: 44px; background: var(--panel-2); border: 2px solid #000; padding: 4px; }
+  .line .thumb svg { width: 100%; height: 100%; display: block; image-rendering: pixelated; }
+  .line-name { font-weight: 600; font-size: 14px; min-width: 0; overflow-wrap: anywhere; }
+  .line-sub { color: var(--muted); font-size: 12px; }
+  .qty { display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; }
+  .qty button {
+    width: 26px; height: 26px; background: var(--panel-2); color: var(--fg); border: 2px solid var(--line); border-radius: 0; line-height: 1;
+  }
+  .qty span { min-width: 22px; text-align: center; font-family: "Courier New", Courier, monospace; }
+  .line-total { font-family: "Courier New", Courier, monospace; font-weight: 700; }
+  .remove { background: none; border: 0; color: var(--danger); font-size: 12px; padding: 0; margin-top: 6px; text-decoration: underline; }
+  .cart-empty { color: var(--muted); text-align: center; padding: 40px 10px; }
+  .panel-foot { border-top: 3px solid #000; padding: 16px; display: grid; gap: 12px; }
+  .subtotal { display: flex; justify-content: space-between; font-size: 16px; }
+  .subtotal strong { font-family: "Courier New", Courier, monospace; color: var(--accent); }
+  .checkout {
+    background: var(--accent); color: var(--accent-fg); border: 0; border-radius: 0; padding: 14px;
+    font-weight: 700; box-shadow: 0 4px 0 #8a6a1a;
+  }
+  .checkout:disabled { opacity: .45; cursor: not-allowed; box-shadow: none; }
+  .fine { color: var(--muted); font-size: 12px; margin: 0; text-align: center; }
+
+  /* Toast */
+  .toast {
+    position: fixed; left: 50%; bottom: max(20px, env(safe-area-inset-bottom, 0px)); transform: translateX(-50%) translateY(20px);
+    background: #000; color: var(--fg); border: 3px solid var(--accent); padding: 12px 18px; max-width: calc(100% - 32px);
+    opacity: 0; transition: opacity .2s, transform .2s; pointer-events: none; z-index: 30; text-align: center;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  footer {
+    border-top: 3px solid #000; color: var(--muted); font-size: 13px; padding-block: 22px 32px;
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px;
+  }
+
+  @media (max-width: 640px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-art { order: -1; justify-self: start; }
+    .cart-btn { padding: 8px 10px; font-size: 13px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .toast { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">
+    <span class="logo" id="logoArt" aria-hidden="true"></span>
+    <div>
+      <h1 class="pixel">Tiny Castle</h1>
+      <small class="pixel">Games &middot; Store</small>
+    </div>
+  </div>
+  <button class="cart-btn pixel" id="cartBtn" aria-haspopup="dialog">Cart (<span id="cartCount">0</span>)</button>
+</header>
+
+<section class="hero" aria-labelledby="heroTitle">
+  <div>
+    <h2 id="heroTitle" class="pixel">Small worlds.<br>Big adventures.</h2>
+    <p>Hand-pixeled games, soundtracks and merch from a two-person studio that builds one tiny castle at a time.</p>
+    <a class="btn pixel" href="#shop">Browse the shop</a>
+  </div>
+  <div class="hero-art" id="heroArt" aria-hidden="true"></div>
+</section>
+
+<nav class="tabs" aria-label="Filter products" id="tabs">
+  <button class="tab pixel" data-filter="all" aria-pressed="true">All</button>
+  <button class="tab pixel" data-filter="Game" aria-pressed="false">Games</button>
+  <button class="tab pixel" data-filter="DLC" aria-pressed="false">DLC</button>
+  <button class="tab pixel" data-filter="Soundtrack" aria-pressed="false">Music</button>
+  <button class="tab pixel" data-filter="Merch" aria-pressed="false">Merch</button>
+</nav>
+
+<main class="grid" id="shop" aria-live="polite"></main>
+
+<footer>
+  <span class="pixel">&copy; Tiny Castle Games</span>
+  <span>Every game is made by hand. Prices in USD.</span>
+</footer>
+
+<div class="drawer" id="drawer" hidden>
+  <div class="backdrop" data-close></div>
+  <aside class="panel" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+    <div class="panel-head">
+      <h2 class="pixel" id="cartTitle">Your cart</h2>
+      <button class="close" data-close aria-label="Close cart">&times;</button>
+    </div>
+    <ul class="lines" id="lines"></ul>
+    <div class="panel-foot">
+      <div class="subtotal"><span>Subtotal</span><strong id="subtotal">$0.00</strong></div>
+      <button class="checkout pixel" id="checkout" disabled>Checkout</button>
+      <p class="fine">Demo store: no payment is taken.</p>
+    </div>
+  </aside>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------- Pixel palette ---------- */
+  var PAL = {
+    k: "#1d1b2a", // outline
+    S: "#8a93a6", // stone
+    w: "#ffffff", // white
+    G: "#5fcf6a", // slime green
+    W: "#d6f1ff", // gem highlight
+    B: "#4aa3ff", // gem blue
+    b: "#8a5a2b", // cork / wood
+    R: "#e04a5a", // potion red
+    C: "#ffd166", // gold note
+    Y: "#f5c542", // sword hilt
+    P: "#9b6dff", // purple shirt
+    E: "#ff9f43"  // ember / accent
+  };
+
+  /* ---------- 8x8 sprites ---------- */
+  var SPRITES = {
+    castle: [
+      "k.k..k.k",
+      "kkkkkkkk",
+      "kSSSSSSk",
+      "kSSwwSSk",
+      "kSSSSSSk",
+      "kSSwwSSk",
+      "kSkkkkSk",
+      "kkkkkkkk"
+    ],
+    slime: [
+      "........",
+      "..kkkk..",
+      ".kGGGGk.",
+      "kGwkkwGk",
+      "kGGGGGGk",
+      "kGGGGGGk",
+      "kkkkkkkk",
+      "........"
+    ],
+    gem: [
+      "...kk...",
+      "..kBBk..",
+      ".kBWBBk.",
+      "kBWBBBBk",
+      "kBBBBBBk",
+      ".kBBBBk.",
+      "..kBBk..",
+      "...kk..."
+    ],
+    potion: [
+      "..bbbb..",
+      "...kk...",
+      "..kwwk..",
+      ".kwwwwk.",
+      "kRRRRRRk",
+      "kRRwRRRk",
+      "kRRRRRRk",
+      ".kkkkkk."
+    ],
+    sword: [
+      "......kk",
+      ".....kSk",
+      "....kSSk",
+      "...kSSk.",
+      "kkYkSk..",
+      "kYYk....",
+      "bkYk....",
+      "kk......"
+    ],
+    note: [
+      "....kkkk",
+      "....kCCk",
+      "....kCkk",
+      "....kCk.",
+      "....kCk.",
+      "..kkkCk.",
+      ".kCCkk..",
+      ".kkkk..."
+    ],
+    shirt: [
+      "kkk..kkk",
+      "kPPkkPPk",
+      "kkPPPPkk",
+      ".kPPPPk.",
+      ".kPPPPk.",
+      ".kPPPPk.",
+      ".kPPPPk.",
+      ".kkkkkk."
+    ]
+  };
+
+  function spriteSVG(name) {
+    var rows = SPRITES[name] || SPRITES.slime;
+    var out = "";
+    for (var y = 0; y < rows.length; y++) {
+      for (var x = 0; x < rows[y].length; x++) {
+        var c = rows[y].charAt(x);
+        if (c !== ".") {
+          out += '<rect x="' + x + '" y="' + y + '" width="1" height="1" fill="' + PAL[c] + '"/>';
+        }
+      }
+    }
+    return '<svg viewBox="0 0 8 8" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg">' + out + '</svg>';
+  }
+
+  /* ---------- Catalog (prices in cents) ---------- */
+  var PRODUCTS = [
+    { id: "drawbridge",   name: "Drawbridge",            cat: "Game",       price: 999,  art: "castle", blurb: "Raise the bridge, defend the keep. A cozy tower-defense for short sessions." },
+    { id: "slime-siege",  name: "Slime Siege",           cat: "Game",       price: 699,  art: "slime",  blurb: "Bounce, merge and hold the gate against a jiggly, relentless horde." },
+    { id: "crystal-quest",name: "Crystal Quest",         cat: "Game",       price: 1299, art: "gem",    blurb: "A tiny platformer through caves full of glowing crystals and grumpy bats." },
+    { id: "potion-dlc",   name: "Potion Pack DLC",       cat: "DLC",        price: 299,  art: "potion", blurb: "Twelve new potions for Crystal Quest, each with a tiny brewing animation." },
+    { id: "ost",          name: "Pixel Knight OST",      cat: "Soundtrack", price: 700,  art: "note",   blurb: "Twenty chiptune tracks from Drawbridge, plus two unreleased castle themes." },
+    { id: "sword-pin",    name: "Sword & Shield Pin",    cat: "Merch",      price: 450,  art: "sword",  blurb: "Enamel pin, gold-plated hilt, fits on any backpack or tiny castle." },
+    { id: "hoodie",       name: "Castle Crest Hoodie",   cat: "Merch",      price: 3400, art: "shirt",  blurb: "Heavyweight purple hoodie with the Tiny Castle crest on the chest." },
+    { id: "slime-plush",  name: "Slime Siege Plush",     cat: "Merch",      price: 1800, art: "slime",  blurb: "Squishy 6-inch slime plush. Surprisingly good at guarding doors." }
+  ];
+
+  var STORAGE_KEY = "tcg-cart-v1";
+  var cart = loadCart();
+  var filter = "all";
+
+  var $ = function (sel) { return document.querySelector(sel); };
+  var grid = $("#shop"), linesEl = $("#lines"), drawer = $("#drawer"), toastEl = $("#toast");
+
+  function money(cents) { return "$" + (cents / 100).toFixed(2); }
+
+  function findProduct(id) {
+    for (var i = 0; i < PRODUCTS.length; i++) if (PRODUCTS[i].id === id) return PRODUCTS[i];
+    return null;
+  }
+
+  /* ---------- Persistence (per-browser, optional) ---------- */
+  function loadCart() {
+    try {
+      var raw = window.localStorage.getItem(STORAGE_KEY);
+      var parsed = raw ? JSON.parse(raw) : {};
+      var clean = {};
+      Object.keys(parsed).forEach(function (id) {
+        var q = parseInt(parsed[id], 10);
+        if (findProduct(id) && q > 0) clean[id] = Math.min(q, 99);
+      });
+      return clean;
+    } catch (e) { return {}; }
+  }
+  function saveCart() {
+    try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(cart)); } catch (e) { /* ignore */ }
+  }
+
+  /* ---------- Toast ---------- */
+  var toastTimer = null;
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove("show"); }, 2200);
+  }
+
+  /* ---------- Cart ops ---------- */
+  function cartCount() {
+    var n = 0; Object.keys(cart).forEach(function (id) { n += cart[id]; }); return n;
+  }
+  function cartTotal() {
+    var t = 0; Object.keys(cart).forEach(function (id) {
+      var p = findProduct(id); if (p) t += p.price * cart[id];
+    }); return t;
+  }
+  function addToCart(id) {
+    cart[id] = Math.min((cart[id] || 0) + 1, 99);
+    saveCart(); renderCartBadge(); renderCartLines();
+    var p = findProduct(id);
+    toast("Added " + (p ? p.name : "item") + " to cart");
+  }
+  function changeQty(id, delta) {
+    if (!cart[id]) return;
+    cart[id] += delta;
+    if (cart[id] <= 0) delete cart[id];
+    saveCart(); renderCartBadge(); renderCartLines();
+  }
+  function removeItem(id) {
+    delete cart[id]; saveCart(); renderCartBadge(); renderCartLines();
+  }
+
+  /* ---------- Rendering ---------- */
+  function renderGrid() {
+    var items = PRODUCTS.filter(function (p) { return filter === "all" || p.cat === filter; });
+    if (!items.length) { grid.innerHTML = '<p class="empty">Nothing here yet. The castle is still under construction.</p>'; return; }
+    grid.innerHTML = items.map(function (p) {
+      return '<article class="card">' +
+        '<div class="art">' + spriteSVG(p.art) + '</div>' +
+        '<div class="meta">' +
+          '<span class="tag">' + p.cat + '</span>' +
+          '<h3 class="pixel">' + escapeHTML(p.name) + '</h3>' +
+          '<p>' + escapeHTML(p.blurb) + '</p>' +
+        '</div>' +
+        '<div class="row">' +
+          '<span class="price">' + money(p.price) + '</span>' +
+          '<button class="add pixel" data-add="' + p.id + '" aria-label="Add ' + escapeHTML(p.name) + ' to cart">Add</button>' +
+        '</div>' +
+      '</article>';
+    }).join("");
+  }
+
+  function renderCartBadge() {
+    $("#cartCount").textContent = cartCount();
+  }
+
+  function renderCartLines() {
+    var ids = Object.keys(cart);
+    $("#subtotal").textContent = money(cartTotal());
+    $("#checkout").disabled = ids.length === 0;
+    if (!ids.length) {
+      linesEl.innerHTML = '<li class="cart-empty">Your cart is empty.<br>Pick a tiny castle to get started.</li>';
+      return;
+    }
+    linesEl.innerHTML = ids.map(function (id) {
+      var p = findProduct(id), q = cart[id];
+      return '<li class="line">' +
+        '<div class="thumb">' + spriteSVG(p.art) + '</div>' +
+        '<div style="min-width:0">' +
+          '<div class="line-name">' + escapeHTML(p.name) + '</div>' +
+          '<div class="line-sub">' + money(p.price) + ' each</div>' +
+          '<div class="qty">' +
+            '<button data-dec="' + id + '" aria-label="Decrease quantity">&minus;</button>' +
+            '<span>' + q + '</span>' +
+            '<button data-inc="' + id + '" aria-label="Increase quantity">+</button>' +
+          '</div>' +
+          '<button class="remove" data-remove="' + id + '">Remove</button>' +
+        '</div>' +
+        '<div class="line-total">' + money(p.price * q) + '</div>' +
+      '</li>';
+    }).join("");
+  }
+
+  function escapeHTML(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  /* ---------- Drawer ---------- */
+  var lastFocus = null;
+  function openCart() {
+    lastFocus = document.activeElement;
+    renderCartLines();
+    drawer.hidden = false;
+    $(".panel .close").focus();
+  }
+  function closeCart() {
+    drawer.hidden = true;
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+
+  /* ---------- Events ---------- */
+  grid.addEventListener("click", function (e) {
+    var btn = e.target.closest("[data-add]");
+    if (btn) addToCart(btn.getAttribute("data-add"));
+  });
+
+  $("#tabs").addEventListener("click", function (e) {
+    var btn = e.target.closest("[data-filter]");
+    if (!btn) return;
+    filter = btn.getAttribute("data-filter");
+    Array.prototype.forEach.call(document.querySelectorAll(".tab"), function (t) {
+      t.setAttribute("aria-pressed", String(t === btn));
+    });
+    renderGrid();
+  });
+
+  $("#cartBtn").addEventListener("click", openCart);
+
+  drawer.addEventListener("click", function (e) {
+    if (e.target.closest("[data-close]")) { closeCart(); return; }
+    var t = e.target.closest("[data-inc],[data-dec],[data-remove]");
+    if (!t) return;
+    if (t.hasAttribute("data-inc")) changeQty(t.getAttribute("data-inc"), 1);
+    else if (t.hasAttribute("data-dec")) changeQty(t.getAttribute("data-dec"), -1);
+    else removeItem(t.getAttribute("data-remove"));
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && !drawer.hidden) closeCart();
+  });
+
+  $("#checkout").addEventListener("click", function () {
+    var count = cartCount();
+    if (!count) return;
+    cart = {};
+    saveCart(); renderCartBadge(); renderCartLines();
+    closeCart();
+    toast("Thanks! " + count + " item" + (count === 1 ? "" : "s") + " reserved. (Demo: no payment taken.)");
+  });
+
+  /* ---------- Decorative art ---------- */
+  $("#logoArt").innerHTML = spriteSVG("castle");
+  $("#heroArt").innerHTML = spriteSVG("castle");
+
+  /* ---------- Init ---------- */
+  renderGrid();
+  renderCartBadge();
+})();
+</script>
+</body>
+</html>

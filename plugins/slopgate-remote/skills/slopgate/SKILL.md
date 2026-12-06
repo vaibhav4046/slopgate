@@ -1,13 +1,13 @@
 ---
 name: slopgate
-description: Use whenever you are about to build, redesign or restyle a web page, landing page, app screen, dashboard, portfolio, store or docs page, and before you show a page or UI you just wrote. Polira gives a design direction, CC0 photos, guardrails and a check loop. Also covers fixing a site the user links, making text plainer, and checking a pasted bug report.
+description: Use whenever you are about to build, redesign or restyle a web page, landing page, app screen, dashboard, portfolio, store or docs page, and before you show a page or UI you just wrote. Polira gives a design direction, CC0 photos, WCAG 2.2 AA checks with exact fixes and a screen-reader-style readout (hear_page). Also covers fixing a site the user links, making text plainer, and checking a pasted bug report.
 ---
 
 # Polira
 
-Polira is a design harness connected as an MCP server. You build the page; Polira gives you the direction, real photos, guardrails and a check loop. (Polira was formerly SlopGate; the plugin and skill ids keep the old name.)
+Polira is the accessibility harness for AI coding agents, connected as an MCP server. You build the page; Polira gives you the direction, real photos, WCAG 2.2 AA checks with exact fixes, and `hear_page`, which reads the page back the way a screen-reader user would hear it. (Polira was formerly SlopGate; the plugin and skill ids keep the old name.)
 
-Main tools: `design_brief`, `find_images`, `check_site`, `rate_design`. Older tools on the same server: `fix_site`, `fix_writing`, `verify_report`. The user should never have to paste HTML or write a prompt for Polira. Pick the tool from what they said.
+Main tools: `design_brief`, `find_images`, `check_site`, `hear_page`, `rate_design`. After the last `check_site`, call `hear_page` on the finished page and fix every `!` line. Older tools on the same server: `fix_site`, `fix_writing`, `verify_report`. The user should never have to paste HTML or write a prompt for Polira. Pick the tool from what they said.
 
 ## You are about to build or redesign a page
 

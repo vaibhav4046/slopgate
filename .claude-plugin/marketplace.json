@@ -1,12 +1,12 @@
 {
   "name": "slopgate",
   "owner": { "name": "Vaibhav Lalwani", "url": "https://github.com/vaibhav4046" },
-  "metadata": { "description": "Polira: a design harness for AI coding agents, plus the older SlopGate bug-report verifier." },
+  "metadata": { "description": "Polira: the accessibility harness for AI coding agents (WCAG 2.2 AA checks with exact fixes, and a screen-reader-style readout of the page), plus the older SlopGate bug-report verifier." },
   "plugins": [
     { "name": "slopgate", "source": "./", "category": "development",
       "tags": ["verification", "bug-reports", "audit", "mcp"] },
     { "name": "slopgate-remote", "source": "./plugins/slopgate-remote", "category": "development",
-      "description": "Polira design harness over remote MCP (design_brief, find_images, check_site, rate_design). No local install.",
-      "tags": ["design", "frontend", "mcp", "remote"] }
+      "description": "Polira accessibility harness over remote MCP (design_brief, find_images, check_site, hear_page, rate_design). No local install.",
+      "tags": ["accessibility", "wcag", "a11y", "frontend", "mcp", "remote"] }
   ]
 }

@@ -1,0 +1,750 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Crumbly · Small-Batch Sourdough Bakery</title>
+<meta name="description" content="Crumbly is a small-batch sourdough bakery. Slow-fermented loaves, laminated pastries and weekend bakes, made by hand every morning.">
+<style>
+  :root {
+    --flour: #faf6ee;
+    --paper: #f2e8d6;
+    --card: #ffffff;
+    --crust: #9a5a22;
+    --crust-dark: #7d4316;
+    --honey: #e0a466;
+    --ink: #2a1f16;
+    --ink-2: #33281e;
+    --muted: #64523f;
+    --sage: #4f5d42;
+    --line: #e2d3b8;
+    --focus: #7d4316;
+    --focus-dark: #f0bb7e;
+    --radius: 16px;
+    --shadow: 0 24px 60px -20px rgba(74, 40, 10, 0.35);
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Times New Roman", serif;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+    }
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.65;
+    color: var(--ink);
+    background: var(--flour);
+    -webkit-font-smoothing: antialiased;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0 0 auto;
+    height: env(safe-area-inset-top, 0px);
+    background: var(--flour);
+    z-index: 30;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: var(--crust-dark); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  a:hover { text-decoration-thickness: 2px; }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
+
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+  .skip {
+    position: fixed; top: calc(env(safe-area-inset-top, 0px) + 8px); left: 16px; z-index: 40;
+    background: var(--ink); color: var(--flour); padding: 10px 16px; border-radius: 999px;
+    text-decoration: none; font-weight: 600; transform: translateY(-200%);
+  }
+  .skip:focus { transform: none; outline-color: var(--focus-dark); }
+
+  .wrap { max-width: 1120px; margin: 0 auto; min-width: 0; }
+  section { padding-block: 96px; scroll-margin-top: 64px; }
+  h1, h2, h3 {
+    font-family: var(--serif);
+    font-weight: 500;
+    line-height: 1.12;
+    letter-spacing: -0.015em;
+    margin: 0 0 14px;
+    text-wrap: balance;
+  }
+  h2 { font-size: clamp(2rem, 4.2vw, 3rem); }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--crust-dark);
+    margin: 0 0 18px;
+  }
+  .eyebrow::before {
+    content: "";
+    width: 28px;
+    height: 1px;
+    background: currentColor;
+  }
+  .lead { color: var(--muted); font-size: 1.08rem; max-width: 60ch; margin: 0 0 16px; }
+
+  /* Header */
+  header.site {
+    position: sticky;
+    top: env(safe-area-inset-top, 0px);
+    z-index: 20;
+    background: rgba(250, 246, 238, 0.9);
+    -webkit-backdrop-filter: blur(12px) saturate(1.2);
+    backdrop-filter: blur(12px) saturate(1.2);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 72px;
+    position: relative;
+  }
+  .brand {
+    font-family: var(--serif);
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: var(--ink);
+    text-decoration: none;
+    letter-spacing: -0.02em;
+  }
+  .brand span { color: var(--crust); font-style: italic; font-weight: 500; }
+  .nav-links { display: flex; gap: 32px; list-style: none; margin: 0; padding: 0; }
+  .nav-links a {
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    padding-block: 6px;
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+    transition: background-size 0.25s ease;
+  }
+  .nav-links a:hover { background-size: 100% 1px; }
+  .menu-btn {
+    display: none;
+    min-height: 44px;
+    background: transparent;
+    border: 1px solid var(--muted);
+    border-radius: 999px;
+    padding: 6px 18px;
+    font: inherit;
+    font-weight: 500;
+    color: var(--ink);
+    cursor: pointer;
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 12px 26px;
+    border-radius: 999px;
+    background: var(--crust-dark);
+    color: #fff;
+    text-decoration: none;
+    font: inherit;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    border: 1px solid var(--crust-dark);
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  }
+  .btn:hover { background: var(--ink); border-color: var(--ink); color: var(--flour); }
+  .btn.ghost { background: transparent; color: var(--ink); border-color: var(--ink); }
+  .btn.ghost:hover { background: var(--ink); color: var(--flour); }
+
+  /* Hero */
+  .hero {
+    position: relative;
+    background:
+      radial-gradient(circle at 82% 18%, rgba(224, 164, 102, 0.28), transparent 42%),
+      linear-gradient(180deg, var(--flour) 0%, var(--paper) 100%);
+    padding-block: 104px 112px;
+    overflow: hidden;
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 64px;
+    align-items: center;
+  }
+  .hero h1 { font-size: clamp(2.6rem, 6.4vw, 4.6rem); letter-spacing: -0.03em; line-height: 1.02; }
+  .hero h1 em { color: var(--crust); font-style: italic; font-weight: 400; }
+  .hero .lead { font-size: 1.15rem; margin-top: 24px; }
+  .hero .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
+
+  .loaf {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    width: 100%;
+    max-width: 440px;
+    margin-inline: auto;
+    border-radius: 50% 50% 46% 46% / 58% 58% 42% 42%;
+    background:
+      radial-gradient(ellipse at 38% 28%, #f0c48c 0%, #d08c4a 38%, #9a5a22 78%, #6b3a12 100%);
+    box-shadow: var(--shadow), inset -26px -30px 60px rgba(60, 28, 4, 0.4), inset 14px 16px 30px rgba(255, 226, 180, 0.25);
+    overflow: hidden;
+  }
+  .loaf::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 18% 6% at 30% 30%, rgba(255, 238, 205, 0.55), transparent 70%),
+      radial-gradient(ellipse 14% 5% at 62% 50%, rgba(255, 238, 205, 0.42), transparent 70%),
+      radial-gradient(ellipse 10% 4% at 42% 70%, rgba(255, 238, 205, 0.3), transparent 70%);
+  }
+  .loaf::after {
+    content: "";
+    position: absolute;
+    left: 14%;
+    right: 14%;
+    top: 40%;
+    height: 14%;
+    border-radius: 50%;
+    background: linear-gradient(90deg, transparent, rgba(255, 240, 215, 0.5), transparent);
+    transform: rotate(-16deg);
+    filter: blur(1px);
+  }
+
+  /* About */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 72px;
+    align-items: center;
+  }
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    margin: 40px 0 0;
+  }
+  .stat {
+    display: flex;
+    flex-direction: column-reverse;
+    padding: 28px 12px;
+    text-align: center;
+    border-left: 1px solid var(--line);
+  }
+  .stat:first-child { border-left: 0; }
+  .stat dd { margin: 0; }
+  .stat dt { margin-top: 6px; }
+  .stat strong {
+    display: block;
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: clamp(2rem, 4vw, 2.6rem);
+    line-height: 1.1;
+    color: var(--crust-dark);
+    font-variant-numeric: lining-nums;
+  }
+  .stat dt { font-size: 0.85rem; color: var(--muted); }
+
+  /* Menu */
+  .menu { background: var(--paper); }
+  .menu-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    flex-wrap: wrap;
+    gap: 20px 48px;
+    margin-bottom: 48px;
+  }
+  .menu-head .lead { margin: 0; max-width: 42ch; }
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+  }
+  .card {
+    display: flex;
+    flex-direction: column;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 30px 28px 26px;
+    min-width: 0;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .card:hover { transform: translateY(-3px); box-shadow: 0 18px 36px -22px rgba(74, 40, 10, 0.4); }
+  .card .tag {
+    align-self: flex-start;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--sage);
+    background: rgba(79, 93, 66, 0.1);
+    padding: 4px 11px;
+    border-radius: 999px;
+    margin-bottom: 18px;
+  }
+  .card h3 { font-size: 1.4rem; }
+  .card p { color: var(--muted); margin: 0 0 24px; font-size: 0.97rem; flex: 1; }
+  .price {
+    margin-top: auto;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    font-family: var(--serif);
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--ink);
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+  .price small { font-family: var(--sans); font-size: 0.85rem; font-weight: 400; color: var(--muted); }
+
+  /* Process */
+  .steps {
+    counter-reset: step;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 40px 32px;
+    list-style: none;
+    padding: 0;
+    margin: 56px 0 0;
+  }
+  .steps li {
+    counter-increment: step;
+    position: relative;
+    padding-top: 84px;
+    min-width: 0;
+  }
+  .steps li::before {
+    content: counter(step, decimal-leading-zero);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--crust-dark);
+    color: #fff;
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    font-weight: 600;
+    display: grid;
+    place-items: center;
+    box-shadow: 0 0 0 8px var(--flour);
+    z-index: 1;
+  }
+  .steps li::after {
+    content: "";
+    position: absolute;
+    top: 28px;
+    left: 56px;
+    right: -32px;
+    height: 1px;
+    background: var(--line);
+  }
+  .steps li:last-child::after { display: none; }
+  .steps h3 { font-size: 1.3rem; }
+  .steps p { color: var(--muted); margin: 0; font-size: 0.97rem; }
+
+  /* Visit */
+  .visit { background: var(--ink); color: var(--flour); }
+  .visit h2 { color: var(--flour); }
+  .visit .eyebrow { color: var(--honey); }
+  .visit .lead, .visit .info p { color: #dccbb2; }
+  .visit-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 72px;
+    align-items: start;
+  }
+  .visit a { color: var(--honey); }
+  .visit :focus-visible { outline-color: var(--focus-dark); }
+  .hours { width: 100%; border-collapse: collapse; margin: 16px 0 28px; }
+  .hours td { padding: 12px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.14); color: #dccbb2; }
+  .hours td:first-child { color: var(--flour); }
+  .hours td:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+  .info p { margin: 0 0 16px; }
+  .info strong { color: var(--flour); font-weight: 600; }
+  .sold-out-note {
+    margin-top: 8px;
+    padding: 16px 20px;
+    border-left: 3px solid var(--honey);
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 6px;
+    color: #dccbb2;
+    font-size: 0.95rem;
+  }
+  .contact { margin-top: 32px; padding-top: 28px; border-top: 1px solid rgba(255, 255, 255, 0.14); }
+
+  /* Contact form */
+  .form-card {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: var(--radius);
+    padding: 36px 32px;
+  }
+  form.order { display: grid; gap: 18px; }
+  form.order label { font-size: 0.92rem; font-weight: 600; color: var(--flour); display: grid; gap: 8px; }
+  form.order input, form.order select, form.order textarea {
+    font: inherit;
+    font-weight: 400;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid #a8977f;
+    background: rgba(255, 255, 255, 0.07);
+    color: var(--flour);
+    width: 100%;
+    min-width: 0;
+    color-scheme: dark;
+  }
+  form.order input::placeholder, form.order textarea::placeholder { color: #bfae95; opacity: 1; }
+  form.order select option { color: var(--ink); background: #fff; }
+  form.order input[aria-invalid="true"], form.order select[aria-invalid="true"] { border-color: var(--honey); box-shadow: 0 0 0 1px var(--honey); }
+  form.order button { justify-self: start; }
+  .form-status { min-height: 1.5em; font-size: 0.95rem; color: var(--honey); margin: 0; }
+
+  footer.site-foot {
+    padding-block: 36px;
+    font-size: 0.9rem;
+    color: var(--muted);
+    border-top: 1px solid var(--line);
+  }
+  .foot-inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px 24px;
+  }
+  .foot-inner a { color: var(--ink); }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .hero-grid, .about-grid, .visit-grid { grid-template-columns: 1fr; gap: 48px; }
+    .hero { padding-block: 64px 72px; }
+    .loaf { max-width: 320px; }
+    section { padding-block: 72px; }
+    .steps li::after { display: none; }
+  }
+  @media (max-width: 720px) {
+    .menu-btn { display: inline-block; }
+    .nav-links {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      flex-direction: column;
+      gap: 0;
+      background: var(--flour);
+      border-bottom: 1px solid var(--line);
+      box-shadow: 0 18px 30px -20px rgba(74, 40, 10, 0.4);
+      padding-block: 8px;
+      padding-inline: max(16px, env(safe-area-inset-left, 0px));
+    }
+    .nav-links.open { display: flex; }
+    .nav-links li a { display: block; padding: 14px 0; font-size: 1.05rem; background: none; }
+    .nav-links li + li { border-top: 1px solid var(--line); }
+    .form-card { padding: 28px 22px; }
+  }
+  @media (max-width: 480px) {
+    .stat { padding: 20px 6px; }
+    .stat dt { font-size: 0.78rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition: none !important; }
+    .card:hover { transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="#top">Crumb<span>ly</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    <nav aria-label="Main">
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#about">Our story</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#process">How we bake</a></li>
+        <li><a href="#visit">Visit &amp; order</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Small-batch sourdough · Baked every morning</p>
+        <h1>Bread with a <em>slow</em>, honest crust.</h1>
+        <p class="lead">Crumbly is a tiny bakery making naturally leavened loaves, buttery laminated pastries and weekend specials. Three days of fermentation, four ingredients, and no shortcuts.</p>
+        <div class="actions">
+          <a class="btn" href="#visit">Order for pickup</a>
+          <a class="btn ghost" href="#menu">See the menu</a>
+        </div>
+      </div>
+      <div aria-hidden="true">
+        <div class="loaf"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap about-grid">
+      <div>
+        <p class="eyebrow">Our story</p>
+        <h2>Started in a home kitchen, still run by hand.</h2>
+        <p class="lead">Crumbly began with a jar of starter on a windowsill and a stubborn belief that good bread should taste like something. Today we still mix every dough by hand, shape every loaf at the bench, and bake in small batches so nothing sits around.</p>
+        <p class="lead">We buy from local mills, keep our recipes simple, and sell out most days. When it is gone, it is gone.</p>
+      </div>
+      <div>
+        <dl class="stats">
+          <div class="stat"><dt>Average ferment</dt><dd><strong>72 h</strong></dd></div>
+          <div class="stat"><dt>Ingredients in every loaf</dt><dd><strong>4</strong></dd></div>
+          <div class="stat"><dt>Preservatives, ever</dt><dd><strong>0</strong></dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="menu" id="menu">
+    <div class="wrap">
+      <div class="menu-head">
+        <div>
+          <p class="eyebrow">What we bake</p>
+          <h2>Today's menu</h2>
+        </div>
+        <p class="lead">Quantities are limited. Loaves are best the day they are baked, and still good the day after.</p>
+      </div>
+
+      <div class="cards">
+        <article class="card">
+          <span class="tag">Bread</span>
+          <h3>Country Loaf</h3>
+          <p>Our everyday sourdough. Open crumb, deeply caramelised crust, a gentle tang from 72-hour ferment.</p>
+          <div class="price">$9 <small>· 800 g</small></div>
+        </article>
+        <article class="card">
+          <span class="tag">Bread</span>
+          <h3>Seeded Rye</h3>
+          <p>Dark, dense and nutty. Sunflower, pumpkin and flax folded through a blend of rye and whole wheat.</p>
+          <div class="price">$10 <small>· 750 g</small></div>
+        </article>
+        <article class="card">
+          <span class="tag">Pastry</span>
+          <h3>Butter Croissant</h3>
+          <p>Laminated over two days with cultured butter. Shattering layers and a honeycomb interior.</p>
+          <div class="price">$4.50 <small>· each</small></div>
+        </article>
+        <article class="card">
+          <span class="tag">Pastry</span>
+          <h3>Morning Bun</h3>
+          <p>Cinnamon sugar, orange zest and a sticky spiral. Made with our country dough, so it is never cloying.</p>
+          <div class="price">$4 <small>· each</small></div>
+        </article>
+        <article class="card">
+          <span class="tag">Weekend</span>
+          <h3>Olive &amp; Rosemary Focaccia</h3>
+          <p>Dimpled, oily and generous. Baked in the morning, sold by the slab until it runs out.</p>
+          <div class="price">$6 <small>· slice</small></div>
+        </article>
+        <article class="card">
+          <span class="tag">Coffee</span>
+          <h3>Filter &amp; Espresso</h3>
+          <p>Roasted by a neighbour two streets over. Pour-over, flat white, or a cup of coffee to sit with your bread.</p>
+          <div class="price">from $3 <small>· per cup</small></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="process">
+    <div class="wrap">
+      <p class="eyebrow">How we bake</p>
+      <h2>Patience is the ingredient.</h2>
+      <p class="lead">Good sourdough is mostly waiting. Here is what happens between the flour and your bag.</p>
+
+      <ol class="steps">
+        <li>
+          <h3>Feed the starter</h3>
+          <p>Our wild yeast is fed twice daily with local flour and filtered water, kept alive since day one.</p>
+        </li>
+        <li>
+          <h3>Mix and rest</h3>
+          <p>Flour, water, salt and starter are combined by hand, then rested so the gluten can develop on its own.</p>
+        </li>
+        <li>
+          <h3>Ferment slowly</h3>
+          <p>Long, cool fermentation builds flavour. It is the step we refuse to rush, and the reason our bread tastes the way it does.</p>
+        </li>
+        <li>
+          <h3>Shape, proof, bake</h3>
+          <p>Loaves are shaped at dawn, proofed overnight in the fridge, and baked in a very hot Dutch oven until the crust sings.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="visit" id="visit">
+    <div class="wrap visit-grid">
+      <div class="info">
+        <p class="eyebrow">Visit &amp; order</p>
+        <h2>Come by before the shelves are bare.</h2>
+        <p>We are a small shop, so we sell out fast. Pre-order a loaf and we will hold it for you until closing.</p>
+
+        <table class="hours" aria-label="Opening hours">
+          <tbody>
+            <tr><td>Tuesday to Friday</td><td>7:00 am – 2:00 pm</td></tr>
+            <tr><td>Saturday</td><td>7:00 am – 3:00 pm</td></tr>
+            <tr><td>Sunday</td><td>8:00 am – 1:00 pm</td></tr>
+            <tr><td>Monday</td><td>Closed (we are resting)</td></tr>
+          </tbody>
+        </table>
+
+        <div class="sold-out-note">
+          Bread is baked fresh each morning in limited quantities. Pre-orders are collected in store, and a small number of loaves are available without one.
+        </div>
+
+        <div class="contact">
+          <p><strong>Address</strong><br>12 Millbrook Lane, Unit 3<br>Your Town, ST 00000</p>
+          <p><strong>Phone</strong><br><a href="tel:+15550100123">(555) 010-0123</a></p>
+          <p><strong>Email</strong><br><a href="mailto:hello@crumblybakery.example">hello@crumblybakery.example</a></p>
+        </div>
+      </div>
+
+      <div>
+        <div class="form-card">
+          <form class="order" id="order-form" novalidate>
+            <label>
+              Your name
+              <input type="text" name="name" autocomplete="name" required>
+            </label>
+            <label>
+              Email
+              <input type="email" name="email" autocomplete="email" required>
+            </label>
+            <label>
+              What would you like?
+              <select name="item" required>
+                <option value="">Choose an item</option>
+                <option>Country Loaf</option>
+                <option>Seeded Rye</option>
+                <option>Butter Croissants (x4)</option>
+                <option>Morning Buns (x2)</option>
+                <option>Olive &amp; Rosemary Focaccia</option>
+                <option>A mix of things</option>
+              </select>
+            </label>
+            <label>
+              Pickup date
+              <input type="date" name="date" required>
+            </label>
+            <label>
+              Notes (optional)
+              <textarea name="notes" rows="3" placeholder="Sliced, extra crispy, allergies, anything else"></textarea>
+            </label>
+            <button class="btn" type="submit">Request pre-order</button>
+            <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <span>© <span id="year"></span> Crumbly Bakery. Made by hand, one batch at a time.</span>
+    <span><a href="#top">Back to top</a></span>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var btn = document.querySelector('.menu-btn');
+    var links = document.getElementById('nav-links');
+    var mobile = window.matchMedia('(max-width: 720px)');
+
+    function setOpen(open) {
+      links.classList.toggle('open', open);
+      btn.setAttribute('aria-expanded', String(open));
+    }
+
+    btn.addEventListener('click', function () {
+      setOpen(!links.classList.contains('open'));
+    });
+
+    links.addEventListener('click', function (e) {
+      if (e.target.tagName === 'A') setOpen(false);
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && links.classList.contains('open')) {
+        setOpen(false);
+        btn.focus();
+      }
+    });
+
+    mobile.addEventListener('change', function (e) {
+      if (!e.matches) setOpen(false);
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    var form = document.getElementById('order-form');
+    var status = document.getElementById('form-status');
+    var dateInput = form.elements.date;
+    var today = new Date();
+    dateInput.min = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+
+    Array.prototype.forEach.call(form.elements, function (el) {
+      el.addEventListener('input', function () {
+        if (el.getAttribute('aria-invalid') === 'true' && el.checkValidity()) {
+          el.removeAttribute('aria-invalid');
+        }
+      });
+    });
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      status.textContent = '';
+      Array.prototype.forEach.call(form.elements, function (el) { el.removeAttribute('aria-invalid'); });
+      if (!form.checkValidity()) {
+        Array.prototype.forEach.call(form.elements, function (el) {
+          if (el.willValidate && !el.checkValidity()) el.setAttribute('aria-invalid', 'true');
+        });
+        status.textContent = 'Please fill in your name, email, item and pickup date.';
+        form.reportValidity();
+        return;
+      }
+      // No backend is wired up in this static page, so the request is only confirmed on screen.
+      status.textContent = 'Thanks! Your pre-order request is noted. We will confirm by email.';
+      form.reset();
+    });
+  })();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,723 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Byte Size Coding Club</title>
+<style>
+  :root{
+    --paper:#fbf7f0; --card:#ffffff; --lilac:#ece7ff; --mint-soft:#d9f7ef; --coral-soft:#ffe4dd;
+    --ink:#1d1b33; --ink-2:#4a4766; --line:#e4dfd3; --field-line:#6b6889;
+    --violet:#5b3fd9; --violet-deep:#4a2fc0; --magenta:#b8245f;
+    --sun:#ffc93c; --coral:#ff6f59; --mint:#2ad4b4; --sky:#cfeaff;
+    --err:#b42318;
+    --radius:16px; --radius-lg:24px;
+    --shadow:0 1px 2px rgba(29,27,51,.06), 0 14px 34px -18px rgba(29,27,51,.28);
+    --font-display:ui-rounded,"SF Pro Rounded","Arial Rounded MT Bold","Trebuchet MS",system-ui,sans-serif;
+    --font-body:ui-sans-serif,system-ui,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth; scroll-padding-top:96px}
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:var(--font-body); font-size:1.0625rem; line-height:1.6;
+    overflow-x:hidden; -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{font-family:var(--font-display); line-height:1.08; margin:0 0 .4em; letter-spacing:-.02em}
+  h1{font-weight:800; font-size:clamp(2.75rem,7vw,5.25rem); line-height:1.02; letter-spacing:-.035em}
+  h2{font-weight:800; font-size:clamp(2rem,4.2vw,3rem); letter-spacing:-.03em}
+  h3{font-weight:800}
+  p{margin:0 0 1em}
+  .wrap{max-width:1120px; margin:0 auto; padding:0 20px; position:relative; z-index:1}
+  section{padding:clamp(64px,9vw,112px) 0}
+  .lede{color:var(--ink-2); font-size:1.12rem; max-width:44em}
+  [hidden]{display:none!important}
+
+  /* Skip link */
+  .skip{
+    position:absolute; left:12px; top:-120px; z-index:50; background:var(--ink); color:var(--paper);
+    padding:10px 16px; border-radius:12px; font-weight:700; text-decoration:none;
+  }
+  .skip:focus{top:12px}
+
+  /* Focus: dark outline for light surfaces, sun-coloured on the dark join band */
+  :focus-visible{outline:3px solid var(--ink); outline-offset:3px}
+  #join :focus-visible{outline-color:var(--sun)}
+
+  /* Floating background bubbles (decorative) */
+  #bg{position:fixed; inset:0; pointer-events:none; overflow:hidden; z-index:-1}
+  .bubble{position:absolute; bottom:-60px; opacity:.22; animation:rise linear infinite}
+  @keyframes rise{to{transform:translateY(-115vh) rotate(360deg)}}
+
+  /* Buttons & cards */
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    min-height:48px; padding:12px 22px; border:0; border-radius:14px;
+    font:inherit; font-weight:700; font-size:1rem; line-height:1.2; text-decoration:none; cursor:pointer;
+    background:var(--sun); color:var(--ink);
+    box-shadow:0 1px 0 rgba(29,27,51,.1), 0 10px 22px -12px rgba(29,27,51,.6);
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn:hover{transform:translateY(-2px); box-shadow:0 1px 0 rgba(29,27,51,.1), 0 16px 26px -14px rgba(29,27,51,.6)}
+  .btn:active{transform:translateY(0)}
+  .btn.coral{background:var(--coral)}
+  .btn.mint{background:var(--mint)}
+  .btn.violet{background:var(--violet); color:#fff}
+  .btn.violet:hover{background:var(--violet-deep)}
+  .btn.light{background:#fff; box-shadow:inset 0 0 0 2px var(--ink)}
+  .btn.small{min-height:44px; padding:8px 14px; font-size:.95rem; border-radius:12px}
+  .btn.block{width:100%}
+  .card{
+    background:var(--card); border:1px solid var(--line); border-radius:var(--radius-lg);
+    box-shadow:var(--shadow); padding:28px; min-width:0;
+  }
+
+  /* Header */
+  header{
+    position:sticky; top:0; z-index:10;
+    background:rgba(251,247,240,.94); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px 20px; padding:10px 20px; max-width:1120px; margin:0 auto}
+  .logo{font-family:var(--font-display); font-weight:800; font-size:1.4rem; letter-spacing:-.02em; color:var(--ink); text-decoration:none}
+  .logo span{color:var(--violet)}
+  .nav ul{list-style:none; display:flex; flex-wrap:wrap; gap:4px; margin:0; padding:0}
+  .nav a{display:inline-block; padding:6px 10px; border-radius:999px; color:var(--ink); text-decoration:none; font-weight:600; font-size:.95rem}
+  .nav a:hover{background:var(--lilac)}
+
+  /* Hero */
+  .hero{position:relative; overflow:hidden; padding:clamp(48px,8vw,96px) 0 clamp(56px,8vw,96px)}
+  .hero::before{
+    content:""; position:absolute; top:-180px; right:-160px; width:560px; height:560px; border-radius:50%;
+    background:radial-gradient(circle, rgba(91,63,217,.16), transparent 66%); pointer-events:none;
+  }
+  .hero-grid{display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr); gap:48px; align-items:center}
+  .tag{
+    display:inline-block; background:var(--mint); color:var(--ink); font-weight:700; font-size:.92rem;
+    padding:6px 14px; border-radius:999px; margin-bottom:22px;
+  }
+  h1 .super{
+    background:linear-gradient(100deg, var(--violet) 0%, var(--magenta) 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent; -webkit-text-fill-color:transparent;
+  }
+  @supports not ((background-clip:text) or (-webkit-background-clip:text)){ h1 .super{color:var(--violet); -webkit-text-fill-color:var(--violet)} }
+  h1 .wiggle{display:inline-block; animation:wiggle 2.4s ease-in-out infinite; transform-origin:center}
+  @keyframes wiggle{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+  .hero .lead{margin:0 0 32px}
+  .ctas{display:flex; flex-wrap:wrap; gap:12px}
+
+  .hero-art{width:100%; max-width:380px; justify-self:center}
+  .window{
+    background:#fff; border:1px solid var(--line); border-radius:28px; box-shadow:var(--shadow);
+    padding:18px; transform:rotate(2deg);
+  }
+  .window-bar{display:flex; gap:6px; margin-bottom:14px}
+  .window-bar i{width:11px; height:11px; border-radius:50%; background:#d9d3c7}
+  .mini{display:grid; grid-template-columns:repeat(5,1fr); gap:8px}
+  .mini span{
+    aspect-ratio:1; display:grid; place-items:center; border-radius:12px;
+    background:var(--lilac); font-size:clamp(.9rem,3.2vw,1.35rem);
+  }
+  .mini span.w{background:var(--ink)}
+  .mini span.s{background:var(--sun)}
+
+  /* Features */
+  .features{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:20px; margin-top:40px}
+  .feature{transition:transform .2s ease}
+  .feature:hover{transform:translateY(-4px)}
+  .feature .emoji{
+    display:grid; place-items:center; width:56px; height:56px; border-radius:18px;
+    font-size:1.7rem; margin-bottom:18px; background:var(--lilac);
+  }
+  .feature:nth-child(2) .emoji{background:var(--mint-soft)}
+  .feature:nth-child(3) .emoji{background:var(--coral-soft)}
+  .feature h3{font-size:1.35rem}
+
+  /* Programs */
+  .programs{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:20px; margin-top:40px}
+  .program{position:relative; overflow:hidden; padding-top:34px; --accent:var(--mint)}
+  .program::before{content:""; position:absolute; top:0; left:0; right:0; height:6px; background:var(--accent)}
+  .program.sparks{--accent:var(--sun)}
+  .program.rockets{--accent:var(--coral)}
+  .program h3{font-size:1.6rem; margin-top:8px}
+  .age{
+    display:inline-block; font-weight:700; font-size:.85rem; color:var(--ink);
+    border-radius:999px; padding:3px 12px; background:var(--accent);
+  }
+  .program ul{padding-left:1.2em; margin:14px 0 0; color:var(--ink-2)}
+  .program li+li{margin-top:.35em}
+
+  /* Game */
+  #play{background:linear-gradient(180deg, transparent, rgba(91,63,217,.08) 45%, transparent)}
+  .game{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:32px; align-items:start; margin-top:36px}
+  @media (max-width:820px){ .game{grid-template-columns:minmax(0,1fr)} }
+  .maze-wrap{
+    position:relative; width:100%; max-width:400px; aspect-ratio:1; margin:0 auto;
+    border:3px solid var(--ink); border-radius:22px; overflow:hidden; background:var(--sky); box-shadow:var(--shadow);
+  }
+  #maze{display:grid; width:100%; height:100%}
+  .cell{border:1px solid rgba(29,27,51,.12)}
+  .cell.wall{background:var(--ink); border-color:var(--ink)}
+  .cell.goal{background:var(--sun); display:grid; place-items:center}
+  .cell.goal::after{content:"⭐"; font-size:clamp(1.1rem,3.6vw,1.5rem)}
+  .robot{
+    position:absolute; display:grid; place-items:center; font-size:clamp(1.3rem,4.5vw,1.8rem);
+    transition:left .4s ease, top .4s ease, transform .3s ease; pointer-events:none;
+  }
+  .panel{min-height:120px}
+  .controls{display:flex; flex-wrap:wrap; gap:10px; margin-bottom:16px}
+  #program{
+    list-style:none; display:flex; flex-wrap:wrap; align-content:flex-start; gap:8px;
+    min-height:72px; margin:0 0 16px; padding:14px; border:2px dashed var(--field-line);
+    border-radius:var(--radius); background:var(--paper);
+  }
+  #program .hint{color:var(--ink-2); font-style:italic; align-self:center}
+  .chip{
+    display:inline-flex; align-items:center; gap:6px; min-height:44px;
+    background:var(--violet); color:#fff; border:0; border-radius:12px;
+    padding:8px 14px; font:inherit; font-weight:700; cursor:pointer;
+  }
+  .chip:hover{background:var(--violet-deep)}
+  #status{
+    font-weight:700; min-height:3em; margin-top:14px; padding:12px 14px;
+    border-radius:var(--radius); background:var(--lilac); color:var(--ink);
+  }
+
+  /* Byte of the day */
+  .bytes{text-align:center}
+  .bytes .wrap{max-width:760px}
+  .fact-card{padding:44px 32px}
+  #fact{
+    font-family:var(--font-display); font-weight:700; font-size:clamp(1.3rem,2.6vw,1.7rem); line-height:1.4;
+    min-height:4.2em; max-width:28em; margin:22px auto 30px;
+  }
+
+  /* Schedule */
+  .schedule{list-style:none; padding:0; display:grid; gap:14px; margin:36px 0 0}
+  .slot{
+    display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px 16px;
+    padding:20px 24px; border-left:8px solid var(--accent);
+  }
+  .slot.sprouts{--accent:var(--mint)}
+  .slot.sparks{--accent:var(--sun)}
+  .slot.rockets{--accent:var(--coral)}
+  .slot strong{font-family:var(--font-display); font-size:1.2rem}
+  .pill{
+    background:var(--ink); color:var(--paper); border-radius:999px; padding:4px 14px;
+    font-weight:700; font-size:.95rem; font-variant-numeric:tabular-nums;
+  }
+
+  /* Join */
+  #join{background:var(--ink); color:var(--paper)}
+  #join h2{color:var(--paper)}
+  #join .lede{color:#d9d6ea}
+  #join .wrap{text-align:center}
+  .join-card{max-width:560px; margin:36px auto 0; text-align:left; color:var(--ink)}
+  label{display:block; font-weight:700; margin:0 0 6px}
+  input,select{
+    display:block; width:100%; min-height:48px; font:inherit; color:var(--ink); background:#fff;
+    padding:12px 14px; border:2px solid var(--field-line); border-radius:14px; margin:0 0 18px;
+  }
+  input::placeholder{color:#6b6889; opacity:1}
+  input:focus,select:focus{border-color:var(--ink)}
+  input[aria-invalid="true"]{border-color:var(--err)}
+  select{
+    appearance:none; -webkit-appearance:none; padding-right:44px; cursor:pointer;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4' fill='none' stroke='%231d1b33' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat:no-repeat; background-position:right 14px center;
+  }
+  .error{color:var(--err); font-weight:700; min-height:1.5em; margin:-6px 0 12px}
+  .success{text-align:center; padding:8px 0}
+  .success .big{font-size:3.5rem; display:block; margin-bottom:6px}
+  .success h3{font-size:1.8rem}
+
+  /* Footer */
+  footer{text-align:center; padding:40px 0 50px; font-weight:700; color:var(--ink)}
+  footer small{display:block; font-weight:400; color:var(--ink-2); margin-top:6px}
+
+  @media (max-width:820px){
+    .hero-grid{grid-template-columns:minmax(0,1fr)}
+    .hero-art{max-width:300px; margin-top:8px}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto; scroll-padding-top:96px}
+    .bubble,h1 .wiggle{animation:none}
+    .robot,.btn,.feature{transition:none}
+    .btn:hover,.feature:hover{transform:none}
+  }
+</style>
+</head>
+<body>
+
+<div id="bg" aria-hidden="true"></div>
+
+<a class="skip" href="#main">Skip to main content</a>
+
+<header>
+  <nav class="nav" aria-label="Main">
+    <a class="logo" href="#top">Byte<span>Size</span></a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#programs">Programs</a></li>
+      <li><a href="#play">Play</a></li>
+      <li><a href="#byte">Byte of the Day</a></li>
+      <li><a href="#schedule">Schedule</a></li>
+      <li><a href="#join">Join</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+
+  <!-- HERO -->
+  <div class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="tag">Coding for kids, ages 5–14</span>
+        <h1>Code is a <span class="super">super</span> power <span class="wiggle" aria-hidden="true">🚀</span></h1>
+        <p class="lead">Byte Size is a friendly club where kids build games, draw with code, and program robots. Small bites, big fun!</p>
+        <div class="ctas">
+          <a class="btn coral" href="#join">Join the club</a>
+          <a class="btn mint" href="#play">Try a puzzle</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="window">
+          <div class="window-bar"><i></i><i></i><i></i></div>
+          <div class="mini" id="mini"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about" aria-labelledby="about-title">
+    <div class="wrap">
+      <h2 id="about-title">Why Byte Size?</h2>
+      <p class="lede">Coding is just puzzles with superpowers. We learn one tiny bite at a time, with plenty of giggles along the way.</p>
+      <div class="features">
+        <article class="card feature">
+          <span class="emoji" aria-hidden="true">🧩</span>
+          <h3>Learn by making</h3>
+          <p>Every class ends with something you built yourself: a game, a song, or a silly robot dance.</p>
+        </article>
+        <article class="card feature">
+          <span class="emoji" aria-hidden="true">🐣</span>
+          <h3>Tiny steps</h3>
+          <p>No experience needed. We start small and grow bigger, at your own pace.</p>
+        </article>
+        <article class="card feature">
+          <span class="emoji" aria-hidden="true">🎈</span>
+          <h3>Friends &amp; fun</h3>
+          <p>Team up, share ideas, and celebrate every bug you squash along the way.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROGRAMS -->
+  <section id="programs" aria-labelledby="programs-title">
+    <div class="wrap">
+      <h2 id="programs-title">Pick your adventure</h2>
+      <p class="lede">Three levels, one big family. Kids move up when they're ready.</p>
+      <div class="programs">
+        <article class="card program sprouts">
+          <span class="age">Ages 5–7</span>
+          <h3><span aria-hidden="true">🐥</span> Sprouts</h3>
+          <ul>
+            <li>Drag-and-drop block coding</li>
+            <li>Make animals dance</li>
+            <li>Tell stories with code</li>
+          </ul>
+        </article>
+        <article class="card program sparks">
+          <span class="age">Ages 8–10</span>
+          <h3><span aria-hidden="true">⚡</span> Sparks</h3>
+          <ul>
+            <li>Build your own video games</li>
+            <li>Loops, events, and surprises</li>
+            <li>Design a pet that talks back</li>
+          </ul>
+        </article>
+        <article class="card program rockets">
+          <span class="age">Ages 11–14</span>
+          <h3><span aria-hidden="true">🦾</span> Rockets</h3>
+          <ul>
+            <li>Intro to Python</li>
+            <li>Program real robots</li>
+            <li>Launch a mini web page</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLAY -->
+  <section id="play" aria-labelledby="play-title">
+    <div class="wrap">
+      <h2 id="play-title">Robot Maze Challenge</h2>
+      <p class="lede">Help the rocket-bot reach the star ⭐. Add steps with the buttons, then press <strong>Run</strong>. Click a step to remove it.</p>
+      <div class="game">
+        <div>
+          <div class="maze-wrap" role="img" aria-label="Robot maze, a 5 by 5 grid. The rocket-bot starts in the top-left corner and the star is in the bottom-right corner.">
+            <div id="maze"></div>
+            <div class="robot" id="robot" aria-hidden="true">🚀</div>
+          </div>
+        </div>
+        <div class="card panel">
+          <div class="controls" role="group" aria-label="Add a step">
+            <button class="btn small mint" id="add-f" type="button"><span aria-hidden="true">➡️</span> Forward</button>
+            <button class="btn small violet" id="add-r" type="button"><span aria-hidden="true">↪️</span> Turn right</button>
+            <button class="btn small violet" id="add-l" type="button"><span aria-hidden="true">↩️</span> Turn left</button>
+          </div>
+          <ol id="program" aria-label="Your program"></ol>
+          <div class="controls" role="group" aria-label="Run and reset">
+            <button class="btn small coral" id="run" type="button"><span aria-hidden="true">▶</span> Run</button>
+            <button class="btn small light" id="reset" type="button"><span aria-hidden="true">🔄</span> Reset robot</button>
+            <button class="btn small light" id="clear" type="button"><span aria-hidden="true">🗑</span> Clear steps</button>
+          </div>
+          <div id="status" role="status" aria-live="polite">Ready when you are!</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BYTE OF THE DAY -->
+  <section id="byte" class="bytes" aria-labelledby="byte-title">
+    <div class="wrap">
+      <div class="card fact-card">
+        <h2 id="byte-title">Byte of the Day</h2>
+        <p class="lede" style="margin-left:auto; margin-right:auto">Tap the button for a tiny nugget of computer magic.</p>
+        <p id="fact" aria-live="polite">Press the button to learn something cool!</p>
+        <button class="btn violet" id="next-fact" type="button"><span aria-hidden="true">🎲</span> Give me a byte!</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCHEDULE -->
+  <section id="schedule" aria-labelledby="schedule-title">
+    <div class="wrap">
+      <h2 id="schedule-title">Club schedule</h2>
+      <p class="lede">Weekly sessions, in person and online. Every class is 60 minutes.</p>
+      <ul class="schedule">
+        <li class="card slot sprouts">
+          <div><strong>Sprouts</strong> · Saturday mornings</div>
+          <span class="pill">9:00 AM</span>
+        </li>
+        <li class="card slot sparks">
+          <div><strong>Sparks</strong> · Saturday afternoons</div>
+          <span class="pill">1:00 PM</span>
+        </li>
+        <li class="card slot rockets">
+          <div><strong>Rockets</strong> · Wednesday evenings</div>
+          <span class="pill">6:00 PM</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- JOIN -->
+  <section id="join" aria-labelledby="join-title">
+    <div class="wrap">
+      <h2 id="join-title">Ready to byte in?</h2>
+      <p class="lede" style="margin-left:auto; margin-right:auto">Sign up in under a minute. Grown-ups, we'll email you the next steps.</p>
+
+      <div class="card join-card" id="join-card">
+        <form id="signup" novalidate>
+          <label for="kid">Your name</label>
+          <input id="kid" name="name" type="text" placeholder="e.g. Maya" maxlength="30" autocomplete="off" aria-describedby="error">
+
+          <label for="group">Your level</label>
+          <select id="group" name="level">
+            <option value="Sprouts">Sprouts (ages 5–7)</option>
+            <option value="Sparks" selected>Sparks (ages 8–10)</option>
+            <option value="Rockets">Rockets (ages 11–14)</option>
+          </select>
+
+          <label for="parent">Grown-up's email</label>
+          <input id="parent" name="email" type="email" placeholder="grownup@example.com" autocomplete="email" aria-describedby="error">
+
+          <p class="error" id="error" role="alert"></p>
+          <button class="btn mint block" type="submit"><span aria-hidden="true">🎉</span> Sign me up!</button>
+        </form>
+
+        <div class="success" id="thanks" hidden>
+          <span class="big" aria-hidden="true">🥳</span>
+          <h3 id="thanks-name" tabindex="-1">Welcome!</h3>
+          <p>Yay! Your spot is saved. We'll see you at the next class.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    Byte Size Coding Club 💜
+    <small>Made with curiosity, glitter, and a few bugs we fixed on the way.</small>
+  </div>
+</footer>
+
+<script>
+  /* ---------- Floating bubbles background (decorative) ---------- */
+  (function () {
+    const layer = document.getElementById('bg');
+    const emojis = ['🫧', '⭐', '💡', '🧩', '🤖', '🎈', '🚀', '🌈'];
+    for (let i = 0; i < 14; i++) {
+      const b = document.createElement('span');
+      b.className = 'bubble';
+      b.setAttribute('aria-hidden', 'true');
+      b.textContent = emojis[i % emojis.length];
+      b.style.left = Math.random() * 100 + '%';
+      b.style.animationDuration = 14 + Math.random() * 16 + 's';
+      b.style.animationDelay = -Math.random() * 20 + 's';
+      b.style.fontSize = 1.2 + Math.random() * 1.6 + 'rem';
+      layer.appendChild(b);
+    }
+  })();
+
+  /* ---------- Robot maze ---------- */
+  // '#' = wall, '.' = open, '*' = star (goal)
+  const MAZE = [
+    '..#..',
+    '#.#.#',
+    '.....',
+    '.###.',
+    '....*'
+  ];
+  const ROWS = MAZE.length;
+  const COLS = MAZE[0].length;
+  const START = { r: 0, c: 0, d: 0 };          // d: 0=east, 1=south, 2=west, 3=north
+  const DIRS = [[0, 1], [1, 0], [0, -1], [-1, 0]];
+  const ANGLES = [90, 180, 270, 0];            // rocket emoji points north by default
+  const MAX_STEPS = 20;
+
+  const mazeEl = document.getElementById('maze');
+  const robotEl = document.getElementById('robot');
+  const programEl = document.getElementById('program');
+  const statusEl = document.getElementById('status');
+
+  let robot = { ...START };
+  let program = [];
+  let running = false;
+
+  // Visible text is kept as before; icons are hidden from assistive tech.
+  const LABELS = {
+    F: { icon: '➡️', text: 'Forward' },
+    R: { icon: '↪️', text: 'Right' },
+    L: { icon: '↩️', text: 'Left' }
+  };
+
+  function isWall(r, c) { return MAZE[r][c] === '#'; }
+  function sleep(ms) { return new Promise(res => setTimeout(res, ms)); }
+
+  function buildMaze() {
+    mazeEl.style.gridTemplateColumns = `repeat(${COLS}, 1fr)`;
+    mazeEl.style.gridTemplateRows = `repeat(${ROWS}, 1fr)`;
+    for (let r = 0; r < ROWS; r++) {
+      for (let c = 0; c < COLS; c++) {
+        const cell = document.createElement('div');
+        cell.className = 'cell';
+        if (isWall(r, c)) cell.classList.add('wall');
+        if (MAZE[r][c] === '*') cell.classList.add('goal');
+        mazeEl.appendChild(cell);
+      }
+    }
+  }
+
+  function drawRobot() {
+    const cw = 100 / COLS, ch = 100 / ROWS;
+    robotEl.style.width = cw + '%';
+    robotEl.style.height = ch + '%';
+    robotEl.style.left = robot.c * cw + '%';
+    robotEl.style.top = robot.r * ch + '%';
+    robotEl.style.transform = `rotate(${ANGLES[robot.d]}deg)`;
+  }
+
+  function setStatus(msg) { statusEl.textContent = msg; }
+
+  // focusIndex: after a removal, keep keyboard focus on a nearby step instead of losing it.
+  function renderProgram(focusIndex = null) {
+    programEl.innerHTML = '';
+    if (program.length === 0) {
+      const li = document.createElement('li');
+      li.className = 'hint';
+      li.textContent = 'No steps yet. Add some!';
+      programEl.appendChild(li);
+    } else {
+      program.forEach((cmd, i) => {
+        const li = document.createElement('li');
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = 'chip';
+        chip.title = 'Click to remove';
+        chip.setAttribute('aria-label', `Remove step ${i + 1}: ${LABELS[cmd].text}`);
+        const icon = document.createElement('span');
+        icon.setAttribute('aria-hidden', 'true');
+        icon.textContent = LABELS[cmd].icon;
+        const text = document.createElement('span');
+        text.textContent = LABELS[cmd].text;
+        chip.append(icon, text);
+        chip.addEventListener('click', () => removeStep(i));
+        li.appendChild(chip);
+        programEl.appendChild(li);
+      });
+    }
+    if (focusIndex !== null) {
+      const chips = programEl.querySelectorAll('.chip');
+      if (chips.length) chips[Math.min(focusIndex, chips.length - 1)].focus();
+      else document.getElementById('add-f').focus();
+    }
+  }
+
+  function removeStep(i) {
+    if (running) return;
+    program.splice(i, 1);
+    renderProgram(i);
+  }
+
+  function addStep(cmd) {
+    if (running) return;
+    if (program.length >= MAX_STEPS) { setStatus(`That's ${MAX_STEPS} steps, the most we can fit!`); return; }
+    program.push(cmd);
+    renderProgram();
+    setStatus('Nice! Keep going or press Run.');
+  }
+
+  function resetRobot() {
+    if (running) return;
+    robot = { ...START };
+    drawRobot();
+    setStatus('Robot is back at the start.');
+  }
+
+  async function runProgram() {
+    if (running) return;
+    if (program.length === 0) { setStatus('Add some steps first!'); return; }
+    running = true;
+    robot = { ...START };
+    drawRobot();
+    setStatus('Running… 🤖');
+
+    for (const cmd of program) {
+      await sleep(450);
+      if (cmd === 'L') {
+        robot.d = (robot.d + 3) % 4;
+      } else if (cmd === 'R') {
+        robot.d = (robot.d + 1) % 4;
+      } else {
+        const [dr, dc] = DIRS[robot.d];
+        const nr = robot.r + dr, nc = robot.c + dc;
+        if (nr < 0 || nc < 0 || nr >= ROWS || nc >= COLS || isWall(nr, nc)) {
+          drawRobot();
+          setStatus('💥 Bonk! There\'s a wall ahead. Change your steps and try again.');
+          running = false;
+          return;
+        }
+        robot.r = nr;
+        robot.c = nc;
+      }
+      drawRobot();
+      if (MAZE[robot.r][robot.c] === '*') {
+        setStatus('🎉 You reached the star! You just wrote a real program!');
+        running = false;
+        return;
+      }
+    }
+
+    await sleep(300);
+    setStatus('Almost! Your robot stopped, but not on the star. Add more steps.');
+    running = false;
+  }
+
+  document.getElementById('add-f').addEventListener('click', () => addStep('F'));
+  document.getElementById('add-r').addEventListener('click', () => addStep('R'));
+  document.getElementById('add-l').addEventListener('click', () => addStep('L'));
+  document.getElementById('run').addEventListener('click', runProgram);
+  document.getElementById('reset').addEventListener('click', resetRobot);
+  document.getElementById('clear').addEventListener('click', () => {
+    if (running) return;
+    program = [];
+    renderProgram();
+    resetRobot();
+    setStatus('Steps cleared. Start fresh!');
+  });
+
+  buildMaze();
+  drawRobot();
+  renderProgram();
+
+  /* ---------- Hero decoration: a mini version of the maze (decorative) ---------- */
+  (function () {
+    const mini = document.getElementById('mini');
+    MAZE.forEach((row, r) => {
+      for (let c = 0; c < row.length; c++) {
+        const s = document.createElement('span');
+        if (row[c] === '#') s.className = 'w';
+        if (row[c] === '*') { s.className = 's'; s.textContent = '⭐'; }
+        if (r === 0 && c === 0) s.textContent = '🚀';
+        mini.appendChild(s);
+      }
+    });
+  })();
+
+  /* ---------- Byte of the day ---------- */
+  const FACTS = [
+    'The first computer "bug" was a real moth found stuck in a computer in 1947!',
+    'Your phone has more computing power than the computers that sent people to the Moon.',
+    'The word "robot" comes from a Czech word meaning "forced labor" in a 1920 play.',
+    'Emoji are tiny pictures made with code, and there are over 3,000 of them.',
+    'Computers only understand 0s and 1s. Every picture, song, and game is built from them!',
+    'The very first website is still online. It explains what the web is.',
+    'Programmers use "comments" to leave notes in code that the computer ignores.',
+    'A group of crabs is sometimes called a "cast." Programmers also love crab-themed code names!'
+  ];
+  const fact = document.getElementById('fact');
+  let lastFact = -1;
+  document.getElementById('next-fact').addEventListener('click', () => {
+    let i;
+    do { i = Math.floor(Math.random() * FACTS.length); } while (i === lastFact && FACTS.length > 1);
+    lastFact = i;
+    fact.textContent = FACTS[i];
+  });
+
+  /* ---------- Sign-up form (demo: nothing is sent anywhere) ---------- */
+  const form = document.getElementById('signup');
+  const kidInput = document.getElementById('kid');
+  const parentInput = document.getElementById('parent');
+  const errorEl = document.getElementById('error');
+  const thanksName = document.getElementById('thanks-name');
+
+  function complain(msg, field) {
+    errorEl.textContent = msg;
+    field.setAttribute('aria-invalid', 'true');
+    field.focus();
+  }
+
+  [kidInput, parentInput].forEach(field => {
+    field.addEventListener('input', () => field.removeAttribute('aria-invalid'));
+  });
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = kidInput.value.trim();
+    const email = parentInput.value.trim();
+    if (!name) { complain('Oops! Please tell us your name.', kidInput); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      complain("Hmm, that grown-up's email doesn't look quite right.", parentInput);
+      return;
+    }
+    errorEl.textContent = '';
+    kidInput.removeAttribute('aria-invalid');
+    parentInput.removeAttribute('aria-invalid');
+    form.hidden = true;
+    thanksName.textContent = `Welcome, ${name}!`;
+    document.getElementById('thanks').hidden = false;
+    thanksName.focus();
+  });
+</script>
+</body>
+</html>

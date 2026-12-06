@@ -1,0 +1,718 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fern &amp; Fig — Botanical Plant Shop</title>
+<meta name="description" content="Fern & Fig is a botanical plant shop offering rare ferns, fiddle-leaf figs, succulents and hand-thrown planters.">
+<style>
+  /* ---------- Tokens ---------- */
+  :root {
+    --bg: #f3eee3;
+    --surface: #faf7f0;
+    --fg: #1c2e23;
+    --muted: #4c5a4f;
+    --accent: #2c5a41;
+    --accent-fg: #f7f3ea;
+    --fig: #6b3f55;
+    --clay: #9a4f30;
+    --line: #d5ccb8;
+    --control: #6e7c70;
+    --focus: #9a4f30;
+    --tile-1: #d6e0c8;
+    --tile-2: #e4d4da;
+    --tile-3: #eed8c8;
+    --paper: #e6ecdc;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #111d17;
+      --surface: #172821;
+      --fg: #ebe6d8;
+      --muted: #adb9ac;
+      --accent: #9cc9a8;
+      --accent-fg: #111d17;
+      --fig: #d3a3bb;
+      --clay: #e8a585;
+      --line: #2d4337;
+      --control: #7f8f82;
+      --focus: #e8a585;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #111d17;
+    --surface: #172821;
+    --fg: #ebe6d8;
+    --muted: #adb9ac;
+    --accent: #9cc9a8;
+    --accent-fg: #111d17;
+    --fig: #d3a3bb;
+    --clay: #e8a585;
+    --line: #2d4337;
+    --control: #7f8f82;
+    --focus: #e8a585;
+    color-scheme: dark;
+  }
+
+  /* ---------- Base ---------- */
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font: 17px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  /* Faint paper grain for a printed-botanical feel (decorative) */
+  body::after {
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: .045;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  img, svg { max-width: 100%; display: block; }
+  a { color: inherit; }
+  p { margin: 0 0 1em; }
+  .wrap { max-width: 1160px; margin: 0 auto; position: relative; z-index: 1; }
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+  .skip {
+    position: absolute; left: 16px; top: -100px; z-index: 100;
+    background: var(--accent); color: var(--accent-fg); padding: 10px 16px; border-radius: 8px;
+    font-weight: 600; text-decoration: none;
+  }
+  .skip:focus { top: 12px; }
+
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 12px;
+    font: 600 12px/1 system-ui, -apple-system, "Segoe UI", sans-serif;
+    letter-spacing: .2em; text-transform: uppercase;
+    color: var(--accent); margin: 0 0 18px;
+  }
+  .eyebrow::before { content: ""; width: 28px; height: 1px; background: currentColor; }
+
+  h1, h2, h3 {
+    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    font-weight: 400; line-height: 1.08; margin: 0; letter-spacing: -.01em;
+  }
+  h1 { font-size: clamp(2.8rem, 6.4vw, 5.2rem); }
+  h2 { font-size: clamp(2rem, 4.2vw, 3rem); }
+  h3 { font-size: 1.4rem; line-height: 1.2; }
+  em { font-style: italic; color: var(--fig); }
+
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
+
+  /* ---------- Buttons ---------- */
+  .btn {
+    display: inline-flex; align-items: center; min-height: 48px;
+    padding: 14px 28px; border-radius: 999px;
+    text-decoration: none; font: 600 15px/1 system-ui, -apple-system, "Segoe UI", sans-serif;
+    border: 1.5px solid var(--accent); color: var(--accent); background: transparent;
+    transition: background .25s, color .25s;
+  }
+  .btn.solid { background: var(--accent); color: var(--accent-fg); }
+  .btn:hover { background: var(--accent); color: var(--accent-fg); }
+  .btn.solid:hover { background: transparent; color: var(--accent); }
+
+  /* ---------- Header ---------- */
+  header.site {
+    position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20;
+    background: color-mix(in srgb, var(--bg) 90%, transparent);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  header.site .wrap {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-block: 16px; gap: 16px;
+  }
+  .brand {
+    display: flex; align-items: center; gap: 10px; text-decoration: none;
+    font: 400 1.45rem/1 "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    letter-spacing: .01em;
+  }
+  .brand svg { width: 30px; height: 30px; color: var(--accent); }
+  .site-nav ul { list-style: none; display: flex; gap: 30px; margin: 0; padding: 0; font-size: 15px; }
+  .site-nav a {
+    text-decoration: none; color: var(--muted); padding-block: 6px;
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+    transition: background-size .3s, color .2s;
+  }
+  .site-nav a:hover, .site-nav a:focus-visible { color: var(--fg); background-size: 100% 1px; }
+  .menu-toggle {
+    display: none; background: transparent; border: 1px solid var(--control); color: var(--fg);
+    border-radius: 999px; min-height: 44px; padding: 8px 18px;
+    font: 600 14px system-ui, sans-serif; cursor: pointer;
+  }
+  @media (max-width: 760px) {
+    .menu-toggle { display: inline-flex; align-items: center; }
+    .site-nav { display: none; width: 100%; }
+    .site-nav.open { display: block; }
+    .site-nav ul { flex-direction: column; gap: 0; }
+    .site-nav li a {
+      display: block; padding: 14px 0; border-top: 1px solid var(--line);
+      font-size: 16px; background: none;
+    }
+    header.site .wrap { flex-wrap: wrap; }
+  }
+
+  /* ---------- Hero ---------- */
+  .hero { padding-block: clamp(56px, 9vw, 120px) clamp(48px, 7vw, 88px); }
+  .hero .wrap {
+    display: grid; grid-template-columns: 1.1fr .9fr;
+    gap: clamp(32px, 5vw, 72px); align-items: center;
+  }
+  .hero .wrap > * { min-width: 0; }
+  .hero p.lead { font-size: 1.2rem; color: var(--muted); max-width: 32em; margin: 26px 0 36px; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 14px; }
+  .hero-art {
+    position: relative; isolation: isolate;
+    background: var(--paper); border-radius: 220px 220px 28px 28px;
+    aspect-ratio: 4 / 5; padding: 28px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .hero-art::before {
+    content: ""; position: absolute; inset: 14px -14px -14px 14px; z-index: -1;
+    border: 1px solid var(--clay); opacity: .55;
+    border-radius: 220px 220px 28px 28px;
+  }
+  .hero-art svg { width: 100%; height: 100%; }
+  @media (max-width: 860px) {
+    .hero .wrap { grid-template-columns: 1fr; }
+    .hero-art { order: -1; aspect-ratio: 5 / 4; max-height: 440px; width: 100%; }
+    .hero-art::before { inset: 10px -10px -10px 10px; }
+  }
+
+  /* ---------- Sections ---------- */
+  section { padding-block: clamp(64px, 10vw, 120px); scroll-margin-top: 80px; }
+  .section-head {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end;
+    gap: 20px 40px; margin-bottom: 52px;
+  }
+  .section-head p { color: var(--muted); max-width: 30em; margin: 0; }
+  .alt { background: var(--surface); border-block: 1px solid var(--line); }
+
+  /* ---------- Categories ---------- */
+  .cats {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid var(--line); border-left: 1px solid var(--line);
+  }
+  .cat {
+    display: block; padding: 36px 28px 40px; text-decoration: none;
+    border-right: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    transition: background .25s;
+  }
+  .cat:hover { background: var(--surface); }
+  .cat svg { width: 56px; height: 56px; margin-bottom: 24px; }
+  .cat h3 { margin-bottom: 10px; transition: color .2s; }
+  .cat:hover h3 { color: var(--accent); }
+  .cat p { color: var(--muted); font-size: 15px; margin: 0; }
+  @media (max-width: 900px) { .cats { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 480px) { .cats { grid-template-columns: 1fr; } }
+
+  /* ---------- Products ---------- */
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .card {
+    background: var(--bg); border: 1px solid var(--line); border-radius: 22px;
+    overflow: hidden; display: flex; flex-direction: column; min-width: 0;
+  }
+  .card .art { aspect-ratio: 5 / 4; padding: 22px; }
+  .card .art svg { width: 100%; height: 100%; }
+  .t1 { background: var(--tile-1); }
+  .t2 { background: var(--tile-2); }
+  .t3 { background: var(--tile-3); }
+  .card .body { padding: 26px 26px 28px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+  .card .meta {
+    font: 600 12px/1.4 system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--muted); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  }
+  .card .price { color: var(--accent); font: 600 17px system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+  .card p { color: var(--muted); font-size: 15px; margin: 2px 0 16px; }
+  .add {
+    margin-top: auto; align-self: flex-start;
+    display: inline-flex; align-items: center; gap: 8px; min-height: 44px;
+    font: 600 14px system-ui, sans-serif;
+    background: transparent; border: 1.5px solid var(--accent); color: var(--accent);
+    border-radius: 999px; padding: 10px 20px; cursor: pointer;
+    transition: background .2s, color .2s;
+  }
+  .add:hover { background: var(--accent); color: var(--accent-fg); }
+  .add[aria-pressed="true"] { background: var(--accent); color: var(--accent-fg); }
+  .add svg { width: 14px; height: 14px; display: none; }
+  .add[aria-pressed="true"] svg { display: block; }
+  .cart-note { margin-top: 32px; font: 15px system-ui, sans-serif; color: var(--muted); min-height: 1.5em; }
+  @media (max-width: 900px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 580px) { .grid { grid-template-columns: 1fr; } }
+
+  /* ---------- Story ---------- */
+  .story {
+    display: grid; grid-template-columns: 1.05fr .95fr;
+    gap: clamp(36px, 6vw, 88px); align-items: center;
+  }
+  .story > * { min-width: 0; }
+  .story p { color: var(--muted); font-size: 1.05rem; }
+  .stats {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+    margin-top: 36px; padding: 0; list-style: none;
+  }
+  .stat { border-top: 1px solid var(--clay); padding-top: 16px; }
+  .stat strong {
+    display: block; font: 400 2.4rem/1 "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    color: var(--fig); margin-bottom: 8px;
+  }
+  .stat span { font: 13px/1.4 system-ui, sans-serif; color: var(--muted); }
+  .story-art {
+    aspect-ratio: 1; border-radius: 50%; background: var(--paper);
+    padding: 40px; position: relative;
+  }
+  .story-art::after {
+    content: ""; position: absolute; inset: 0; border-radius: 50%;
+    border: 1px solid var(--clay); opacity: .35; transform: scale(1.06); pointer-events: none;
+  }
+  .story-art svg { width: 100%; height: 100%; }
+  @media (max-width: 860px) {
+    .story { grid-template-columns: 1fr; }
+    .story-art { max-width: 340px; width: 100%; margin: 0 auto; }
+  }
+
+  /* ---------- Care ---------- */
+  .steps {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 0;
+    list-style: none; counter-reset: step; padding: 0; margin: 0;
+    border-top: 1px solid var(--line);
+  }
+  .steps li {
+    padding: 36px 32px 8px 0; min-width: 0; position: relative;
+  }
+  .steps li + li { padding-left: 32px; border-left: 1px solid var(--line); }
+  .steps li::before {
+    counter-increment: step; content: counter(step, decimal-leading-zero);
+    display: block; font: 400 3rem/1 "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    color: var(--clay); margin-bottom: 18px;
+  }
+  .steps h3 { margin-bottom: 12px; }
+  .steps p { color: var(--muted); font-size: 15px; margin: 0; }
+  @media (max-width: 860px) {
+    .steps { grid-template-columns: 1fr; }
+    .steps li, .steps li + li { padding: 28px 0; border-left: 0; }
+    .steps li + li { border-top: 1px solid var(--line); }
+  }
+
+  /* ---------- Newsletter ---------- */
+  .news {
+    background: var(--accent); color: var(--accent-fg); border-radius: 32px;
+    padding: clamp(36px, 6vw, 72px); display: grid;
+    grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center;
+    position: relative; overflow: hidden;
+  }
+  .news > * { min-width: 0; position: relative; }
+  .news p { color: var(--accent-fg); opacity: 1; }
+  .news h2 { color: var(--accent-fg); }
+  .news .eyebrow { color: var(--accent-fg); }
+  .news :focus-visible { outline-color: var(--accent-fg); }
+  form.signup { display: flex; flex-wrap: wrap; gap: 12px; }
+  form.signup input {
+    flex: 1 1 220px; min-width: 0; min-height: 52px; padding: 14px 20px; border-radius: 999px;
+    border: 1.5px solid #a9c2ad;
+    background: #22463a; color: #f7f3ea;
+    font: 16px system-ui, sans-serif;
+  }
+  form.signup input::placeholder { color: #c9d8c9; opacity: 1; }
+  form.signup input[aria-invalid="true"] { border-color: #f2c4ad; }
+  form.signup button {
+    min-height: 52px; padding: 14px 28px; border-radius: 999px; border: none; cursor: pointer;
+    background: var(--accent-fg); color: var(--accent); font: 600 15px system-ui, sans-serif;
+    transition: background .2s;
+  }
+  form.signup button:hover { background: #ffffff; }
+  .form-msg { font: 15px/1.5 system-ui, sans-serif; margin-top: 14px; min-height: 1.5em; }
+  @media (max-width: 760px) { .news { grid-template-columns: 1fr; } }
+
+  /* ---------- Visit ---------- */
+  .visit { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; }
+  .visit > div { border-top: 2px solid var(--clay); padding-top: 22px; min-width: 0; }
+  .visit h3 { margin-bottom: 12px; }
+  .visit p { color: var(--muted); font-size: 15px; margin: 0; }
+  @media (max-width: 760px) { .visit { grid-template-columns: 1fr; gap: 28px; } }
+
+  /* ---------- Footer ---------- */
+  footer.site {
+    border-top: 1px solid var(--line); padding-block: 44px 60px;
+    color: var(--muted); font: 14px system-ui, sans-serif;
+  }
+  footer.site .wrap {
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; align-items: center;
+  }
+  footer.site ul { list-style: none; display: flex; gap: 22px; margin: 0; padding: 0; }
+  footer.site a { color: var(--muted); text-underline-offset: 3px; }
+  footer.site a:hover { color: var(--fg); }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+        <path d="M16 30V6"/>
+        <path d="M16 10c-4-3-7-1-8 1 3 0 5 0 8-1z" fill="currentColor" opacity=".7"/>
+        <path d="M16 15c4-3 7-1 8 1-3 0-5 0-8-1z" fill="currentColor" opacity=".7"/>
+        <path d="M16 20c-4-3-7-1-8 1 3 0 5 0 8-1z" fill="currentColor" opacity=".7"/>
+        <path d="M16 25c4-3 7-1 8 1-3 0-5 0-8-1z" fill="currentColor" opacity=".7"/>
+      </svg>
+      <span>Fern &amp; Fig</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Primary">
+      <ul>
+        <li><a href="#shop">Shop</a></li>
+        <li><a href="#featured">Featured</a></li>
+        <li><a href="#story">Our Story</a></li>
+        <li><a href="#care">Plant Care</a></li>
+        <li><a href="#visit">Visit</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- Hero -->
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Botanical goods &middot; Est. 2014</p>
+        <h1 id="hero-title">Living things, <em>gently</em> grown.</h1>
+        <p class="lead">Rare ferns, sculptural fiddle-leaf figs and resilient succulents, each raised in our greenhouse and sent home with a care card written by the people who grew it.</p>
+        <div class="cta-row">
+          <a class="btn solid" href="#shop">Shop the collection</a>
+          <a class="btn" href="#visit">Book a greenhouse tour</a>
+        </div>
+      </div>
+      <div class="hero-art" role="img" aria-label="Illustration of a fern frond beside a fig branch">
+        <svg viewBox="0 0 400 500" aria-hidden="true">
+          <!-- Fern frond -->
+          <g fill="none" stroke="#2c5a41" stroke-width="3" stroke-linecap="round">
+            <path d="M150 470 C 170 320, 190 200, 240 60"/>
+          </g>
+          <g fill="#2c5a41" opacity=".92">
+            <path d="M158 420 q-40 -10 -60 -34 q34 4 60 14z"/>
+            <path d="M156 420 q40 -10 60 -34 q-34 4 -60 14z"/>
+            <path d="M163 360 q-44 -8 -66 -32 q36 2 66 12z"/>
+            <path d="M163 360 q44 -8 66 -32 q-36 2 -66 12z"/>
+            <path d="M172 300 q-42 -6 -62 -30 q34 0 62 10z"/>
+            <path d="M172 300 q42 -6 62 -30 q-34 0 -62 10z"/>
+            <path d="M184 240 q-36 -6 -52 -28 q30 0 52 8z"/>
+            <path d="M184 240 q36 -6 52 -28 q-30 0 -52 8z"/>
+            <path d="M198 180 q-30 -6 -40 -26 q26 0 40 8z"/>
+            <path d="M198 180 q30 -6 40 -26 q-26 0 -40 8z"/>
+            <path d="M212 124 q-22 -6 -28 -22 q20 2 28 8z"/>
+            <path d="M212 124 q22 -6 28 -22 q-20 2 -28 8z"/>
+          </g>
+          <!-- Fig branch -->
+          <g fill="none" stroke="#6b3f55" stroke-width="3" stroke-linecap="round">
+            <path d="M300 480 C 290 400, 310 330, 280 250"/>
+            <path d="M292 380 C 320 360, 340 330, 352 300"/>
+          </g>
+          <g fill="#4f7a57">
+            <path d="M282 260 C 250 230, 252 180, 282 170 C 312 180, 316 230, 282 260z"/>
+            <path d="M360 320 C 330 300, 326 250, 352 232 C 380 250, 384 300, 360 320z"/>
+            <path d="M312 352 C 292 330, 300 290, 322 282 C 340 300, 336 336, 312 352z" opacity=".85"/>
+          </g>
+          <g fill="#6b3f55">
+            <ellipse cx="288" cy="212" rx="10" ry="13"/>
+            <ellipse cx="354" cy="276" rx="9" ry="12"/>
+          </g>
+          <!-- Ground -->
+          <path d="M40 478 Q200 462 360 478" fill="none" stroke="#9a4f30" stroke-width="2" opacity=".7"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- Categories -->
+  <section id="shop" aria-labelledby="shop-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">The collection</p>
+          <h2 id="shop-title">Shop by family</h2>
+        </div>
+        <p>Every plant is propagated in-house, acclimatised for six weeks and inspected before it ships.</p>
+      </div>
+      <div class="cats">
+        <a class="cat" href="#featured">
+          <svg viewBox="0 0 52 52" aria-hidden="true" fill="#2c5a41"><path d="M26 50 V8" stroke="#2c5a41" stroke-width="1.6" fill="none"/><path d="M26 14 q-12 -6 -16 4 q10 0 16 -4z"/><path d="M26 22 q12 -6 16 4 q-10 0 -16 -4z"/><path d="M26 30 q-12 -6 -16 4 q10 0 16 -4z"/><path d="M26 38 q12 -6 16 4 q-10 0 -16 -4z"/></svg>
+          <h3>Ferns</h3>
+          <p>Maidenhair, staghorn and bird's nest, for humid corners and bright bathrooms.</p>
+        </a>
+        <a class="cat" href="#featured">
+          <svg viewBox="0 0 52 52" aria-hidden="true"><path d="M26 6 C 14 10, 10 28, 26 46 C 42 28, 38 10, 26 6z" fill="#6b3f55"/><path d="M26 14 V42" stroke="#faf7f0" stroke-width="1.4" fill="none" opacity=".6"/></svg>
+          <h3>Figs</h3>
+          <p>Fiddle-leaf, rubber and banyan figs, trained into lasting architectural form.</p>
+        </a>
+        <a class="cat" href="#featured">
+          <svg viewBox="0 0 52 52" aria-hidden="true" fill="#9a4f30"><path d="M26 46 C 12 46, 8 30, 16 22 C 20 18, 24 22, 26 26 C 28 22, 32 18, 36 22 C 44 30, 40 46, 26 46z" opacity=".85"/><path d="M26 26 C 26 20, 24 14, 20 10" stroke="#9a4f30" stroke-width="1.6" fill="none"/></svg>
+          <h3>Succulents</h3>
+          <p>Echeveria, haworthia and string-of-pearls, nearly indestructible and gorgeous.</p>
+        </a>
+        <a class="cat" href="#featured">
+          <svg viewBox="0 0 52 52" aria-hidden="true" fill="#2c5a41"><ellipse cx="26" cy="26" rx="8" ry="18" transform="rotate(-30 26 26)" opacity=".7"/><ellipse cx="26" cy="26" rx="8" ry="18" transform="rotate(30 26 26)" opacity=".5"/><ellipse cx="26" cy="26" rx="8" ry="18" transform="rotate(90 26 26)" opacity=".85"/></svg>
+          <h3>Foliage</h3>
+          <p>Calatheas, pothos and philodendrons with leaves that do the talking.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured -->
+  <section id="featured" class="alt" aria-labelledby="featured-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">This season</p>
+          <h2 id="featured-title">Featured plants</h2>
+        </div>
+        <p>Small batches, grown slowly. Add a plant to your bag to see it reserved for you.</p>
+      </div>
+
+      <div class="grid">
+        <article class="card">
+          <div class="art t1">
+            <svg viewBox="0 0 200 160" aria-hidden="true"><path d="M100 150 V30" stroke="#2c5a41" stroke-width="2" fill="none"/><g fill="#2c5a41"><path d="M100 60 q-42 -6 -58 -40 q40 4 58 20z"/><path d="M100 60 q42 -6 58 -40 q-40 4 -58 20z"/><path d="M100 92 q-46 -4 -62 -36 q42 2 62 14z"/><path d="M100 92 q46 -4 62 -36 q-42 2 -62 14z"/><path d="M100 124 q-38 -4 -50 -26 q34 0 50 10z"/><path d="M100 124 q38 -4 50 -26 q-34 0 -50 10z"/></g></svg>
+          </div>
+          <div class="body">
+            <div class="meta"><span>Fern</span><span>Light: indirect</span></div>
+            <h3>Silver Maidenhair</h3>
+            <p>Delicate black stems and fan-shaped fronds. Loves steam and a little neglect in the right spot.</p>
+            <span class="price">$38</span>
+            <button class="add" type="button" aria-pressed="false" data-name="Silver Maidenhair">Add to bag<span class="sr-only"> Silver Maidenhair</span></button>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="art t2">
+            <svg viewBox="0 0 200 160" aria-hidden="true"><path d="M100 150 C 96 110, 104 80, 100 30" stroke="#6b3f55" stroke-width="2.5" fill="none"/><g fill="#4f7a57"><ellipse cx="100" cy="60" rx="34" ry="40" transform="rotate(-8 100 60)"/><ellipse cx="78" cy="110" rx="26" ry="22" transform="rotate(-30 78 110)" opacity=".85"/><ellipse cx="124" cy="104" rx="26" ry="22" transform="rotate(30 124 104)" opacity=".85"/></g></svg>
+          </div>
+          <div class="body">
+            <div class="meta"><span>Fig</span><span>Light: bright</span></div>
+            <h3>Fiddle-Leaf Fig, 60&nbsp;cm</h3>
+            <p>A sculptural statement tree in a hand-glazed planter. Pruned to a single, strong stem.</p>
+            <span class="price">$126</span>
+            <button class="add" type="button" aria-pressed="false" data-name="Fiddle-Leaf Fig">Add to bag<span class="sr-only"> Fiddle-Leaf Fig, 60 cm</span></button>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="art t3">
+            <svg viewBox="0 0 200 160" aria-hidden="true"><g fill="#9a4f30" opacity=".85"><path d="M100 118 C 70 118, 62 92, 80 80 C 88 74, 96 80, 100 88 C 104 80, 112 74, 120 80 C 138 92, 130 118, 100 118z"/></g><g fill="#2c5a41" opacity=".8"><circle cx="54" cy="60" r="10"/><circle cx="72" cy="46" r="8"/><circle cx="130" cy="44" r="9"/><circle cx="148" cy="62" r="7"/></g><path d="M100 88 C 100 70, 96 56, 102 40" stroke="#9a4f30" stroke-width="1.6" fill="none"/></svg>
+          </div>
+          <div class="body">
+            <div class="meta"><span>Succulent</span><span>Light: full sun</span></div>
+            <h3>Echeveria Trio</h3>
+            <p>Three rosettes in a shallow terracotta pot, blushing pink at the edges in cool weather.</p>
+            <span class="price">$34</span>
+            <button class="add" type="button" aria-pressed="false" data-name="Echeveria Trio">Add to bag<span class="sr-only"> Echeveria Trio</span></button>
+          </div>
+        </article>
+      </div>
+      <p class="cart-note" id="cart-note" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <!-- Story -->
+  <section id="story" aria-labelledby="story-title">
+    <div class="wrap story">
+      <div>
+        <p class="eyebrow">Our story</p>
+        <h2 id="story-title">Begun on a fire escape, <em>grown</em> with patience.</h2>
+        <p>Fern &amp; Fig started in 2014 with forty pots of maidenhair on a shared balcony. Our founders wanted plants that felt like they belonged to the room, not like something bought in a hurry.</p>
+        <p>Today we run a small greenhouse, propagate everything ourselves, and keep our catalogue short enough that every plant gets looked at by a person.</p>
+        <ul class="stats">
+          <li class="stat"><strong>12</strong><span>years growing</span></li>
+          <li class="stat"><strong>6 wks</strong><span>acclimatised</span></li>
+          <li class="stat"><strong>1:1</strong><span>care card per plant</span></li>
+        </ul>
+      </div>
+      <div class="story-art" role="img" aria-label="Illustration of a leafy botanical wreath">
+        <svg viewBox="0 0 300 300" aria-hidden="true">
+          <circle cx="150" cy="150" r="110" fill="none" stroke="#2c5a41" stroke-width="1.5" stroke-dasharray="2 6" opacity=".5"/>
+          <g fill="#2c5a41">
+            <path d="M150 40 q-22 -8 -30 -28 q24 4 30 28z"/><path d="M150 40 q22 -8 30 -28 q-24 4 -30 28z"/>
+            <path d="M260 150 q8 -22 28 -30 q-4 24 -28 30z"/><path d="M260 150 q8 22 28 30 q-4 -24 -28 -30z" opacity=".8"/>
+            <path d="M40 150 q-8 -22 -28 -30 q4 24 28 30z"/><path d="M40 150 q-8 22 -28 30 q4 -24 28 -30z" opacity=".8"/>
+            <path d="M150 260 q-22 8 -30 28 q24 -4 30 -28z"/><path d="M150 260 q22 8 30 28 q-24 -4 -30 -28z"/>
+          </g>
+          <g fill="#6b3f55">
+            <circle cx="198" cy="72" r="7"/><circle cx="92" cy="72" r="6"/><circle cx="92" cy="228" r="7"/><circle cx="208" cy="226" r="5"/>
+          </g>
+          <g fill="#9a4f30"><circle cx="150" cy="150" r="14"/></g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- Care -->
+  <section id="care" class="alt" aria-labelledby="care-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Plant care</p>
+          <h2 id="care-title">Three habits that keep plants happy</h2>
+        </div>
+        <p>Our rule of thumb: water when the top few centimetres feel dry, and give light before you give food.</p>
+      </div>
+      <ol class="steps">
+        <li>
+          <h3>Read the light</h3>
+          <p>Face leaves toward the brightest window you have. Rotate pots a quarter turn each week so growth stays even.</p>
+        </li>
+        <li>
+          <h3>Water with intention</h3>
+          <p>Soak thoroughly, then let the pot drain fully. Ferns prefer consistently damp soil; succulents prefer to dry out between drinks.</p>
+        </li>
+        <li>
+          <h3>Repot in spring</h3>
+          <p>When roots circle the base, move up one pot size in fresh, well-draining mix. Our care card lists the exact mix for each plant.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section aria-labelledby="news-title">
+    <div class="wrap">
+      <div class="news">
+        <div>
+          <p class="eyebrow">The Fernletter</p>
+          <h2 id="news-title">New arrivals, once a month.</h2>
+          <p>Seasonal drops, propagation notes and first access to our limited fig trees. No noise, unsubscribe any time.</p>
+        </div>
+        <div>
+          <form class="signup" id="signup" novalidate>
+            <label for="email" class="sr-only">Email address</label>
+            <input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required aria-describedby="form-msg">
+            <button type="submit">Subscribe</button>
+          </form>
+          <p class="form-msg" id="form-msg" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Visit -->
+  <section id="visit" class="alt" aria-labelledby="visit-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Find us</p>
+          <h2 id="visit-title">Come see the greenhouse</h2>
+        </div>
+      </div>
+      <div class="visit">
+        <div>
+          <h3>The Shop</h3>
+          <p>118 Juniper Lane<br>Open Tuesday to Sunday<br>10:00 &ndash; 18:00</p>
+        </div>
+        <div>
+          <h3>Greenhouse tours</h3>
+          <p>Saturday mornings, 45 minutes, free with any purchase. Book a slot at the front desk.</p>
+        </div>
+        <div>
+          <h3>Plant clinic</h3>
+          <p>Bring a struggling plant on Thursday afternoons. We will diagnose it and send you home with a plan.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <span>&copy; 2026 Fern &amp; Fig. Grown with care.</span>
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="#shop">Shop</a></li>
+        <li><a href="#care">Care</a></li>
+        <li><a href="#visit">Visit</a></li>
+      </ul>
+    </nav>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    // Mobile menu
+    var toggle = document.querySelector('.menu-toggle');
+    var nav = document.getElementById('site-nav');
+    function setOpen(open) {
+      nav.classList.toggle('open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+    }
+    toggle.addEventListener('click', function () {
+      setOpen(!nav.classList.contains('open'));
+    });
+    nav.addEventListener('click', function (e) {
+      if (e.target.closest('a')) setOpen(false);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && nav.classList.contains('open')) {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+    window.matchMedia('(min-width: 761px)').addEventListener('change', function (e) {
+      if (e.matches) setOpen(false);
+    });
+
+    // Reserve buttons (local only; nothing is sent anywhere).
+    // The label stays "Add to bag" so the accessible name is stable; state is carried by aria-pressed.
+    var note = document.getElementById('cart-note');
+    var reserved = [];
+    document.querySelectorAll('.add').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var name = btn.getAttribute('data-name');
+        var on = btn.getAttribute('aria-pressed') !== 'true';
+        btn.setAttribute('aria-pressed', String(on));
+        reserved = reserved.filter(function (n) { return n !== name; });
+        if (on) reserved.push(name);
+        note.textContent = reserved.length
+          ? 'In your bag: ' + reserved.join(', ') + '.'
+          : '';
+      });
+    });
+
+    // Newsletter (demo: validates only, does not transmit)
+    var form = document.getElementById('signup');
+    var msg = document.getElementById('form-msg');
+    var input = document.getElementById('email');
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var v = input.value.trim();
+      if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) {
+        input.setAttribute('aria-invalid', 'false');
+        msg.textContent = 'Thank you. Your first Fernletter is on its way.';
+        form.reset();
+      } else {
+        input.setAttribute('aria-invalid', 'true');
+        msg.textContent = 'Please enter a valid email address.';
+        input.focus();
+      }
+    });
+  })();
+</script>
+</body>
+</html>

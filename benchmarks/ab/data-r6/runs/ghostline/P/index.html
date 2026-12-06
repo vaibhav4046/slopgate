@@ -1,0 +1,728 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ghostline — Vanish Into the Noise</title>
+<meta name="description" content="Ghostline is a privacy app that encrypts your messages, scrubs your metadata and leaves no trace behind.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oxanium:wght@400;700&family=Titillium+Web:wght@400;600&display=swap">
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #060c1c;
+    --surface: #0e172a;
+    --ink: #ecf2ff;
+    --muted: #b6bece;
+    --heading: #ecf2ff;
+    --link: #ecf2ff;
+    --accent: #0ad9dd;
+    --fill: #0ad9dd;
+    --fill-hover: #1aeef3;
+    --on-fill: #061415;
+    --accent2: #d37eb2;
+    --line: #293245;
+    --font-display: "Oxanium", sans-serif;
+    --font-body: "Titillium Web", sans-serif;
+    --font-mono: ui-monospace, Consolas, monospace;
+    --w-display: 700;
+    --step-0: 1rem;
+    --step-1: 1.25rem;
+    --step-2: 1.563rem;
+    --step-3: 1.953rem;
+    --step-4: 2.441rem;
+    --step-5: 3.052rem;
+    --lh-display: 0.95;
+    --track-display: -0.025em;
+    --lh-body: 1.5;
+    --s-1: 0.25rem;
+    --s-2: 0.5rem;
+    --s-3: 0.75rem;
+    --s-4: 1rem;
+    --s-5: 1.5rem;
+    --s-6: 2rem;
+    --s-7: 3rem;
+    --s-8: 4rem;
+    --section-pad: clamp(4rem, 3rem + 4vw, 7rem);
+    --measure: 66ch;
+    --d-fast: 160ms;
+    --d-base: 240ms;
+    --e-out: cubic-bezier(.22, 1, .36, 1);
+    --e-inout: cubic-bezier(.65, 0, .35, 1);
+  }
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme="dark"]) { color-scheme: dark; }
+  }
+  @media (prefers-contrast: more) {
+    :root { --muted: var(--ink); --line: currentColor; }
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: var(--step-0);
+    line-height: var(--lh-body);
+    text-wrap: pretty;
+    overflow-x: clip;
+    min-height: 100vh;
+  }
+  /* fine grid behind the page */
+  body::before {
+    content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background-image:
+      linear-gradient(rgb(41 50 69 / .55) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(41 50 69 / .55) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    font-weight: var(--w-display);
+    line-height: var(--lh-display);
+    letter-spacing: var(--track-display);
+    color: var(--heading);
+    margin: 0 0 var(--s-5);
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+  h1 { font-size: var(--step-5); }
+  h2 { font-size: var(--step-3); }
+  h3 { font-size: var(--step-1); }
+  p, li { max-width: var(--measure); }
+  small, figcaption { font-size: var(--step-0); color: var(--muted); }
+
+  a { color: var(--link); text-underline-offset: .2em; }
+  a:hover { color: var(--ink); }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+  .skip {
+    position: absolute; left: -999px; top: 0; z-index: 100;
+    display: inline-flex; align-items: center; min-height: 44px;
+    background: var(--fill); color: var(--on-fill); padding: .6em 1em; font-weight: 600;
+  }
+  .skip:focus { left: max(16px, env(safe-area-inset-left, 0px)); top: 12px; }
+
+  .wrap {
+    width: 100%;
+    max-width: 72rem;
+    margin: 0 auto;
+    padding-inline-start: max(16px, env(safe-area-inset-left, 0px));
+    padding-inline-end: max(16px, env(safe-area-inset-right, 0px));
+  }
+  section { padding-block: var(--section-pad); position: relative; }
+
+  /* Diagonal bands: each section is cut on an angle so it leans into the next */
+  main > section {
+    clip-path: polygon(0 0, 100% 4vw, 100% 100%, 0 calc(100% - 4vw));
+    padding-block: calc(var(--s-8) + 3vw);
+  }
+  main > section.band { background: var(--surface); }
+  main > section.hero { padding-block: clamp(3rem, 6vw, 6rem) clamp(4rem, 7vw, 8rem); clip-path: none; min-block-size: 70svh; }
+  main > section.hero + section { margin-top: -4vw; }
+
+  /* ---------- Header / nav ---------- */
+  header.nav {
+    position: sticky; top: env(safe-area-inset-top, 0px); z-index: 40;
+    background: rgb(6 12 28 / .9);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: var(--s-3) var(--s-4); padding-block: var(--s-2); flex-wrap: wrap;
+  }
+  .logo {
+    font-family: var(--font-display); font-weight: 700; letter-spacing: .14em;
+    color: var(--accent); font-size: var(--step-1); text-transform: uppercase;
+    display: inline-flex; align-items: center; gap: var(--s-3); min-height: 44px; text-decoration: none;
+  }
+  .logo i {
+    display: inline-block; width: 10px; height: 10px; background: var(--accent2);
+    transform: rotate(45deg);
+  }
+  .nav-links {
+    display: none; gap: var(--s-1) var(--s-5); flex-wrap: wrap; align-items: center;
+    font-family: var(--font-body); font-size: var(--step-0); font-weight: 600;
+  }
+  .nav-links.open { display: flex; flex-direction: column; align-items: stretch; width: 100%; padding-block: var(--s-2) var(--s-3); }
+  .nav-links a {
+    display: inline-flex; align-items: center; min-height: 44px; padding-inline: var(--s-2);
+    color: var(--muted); text-decoration: none;
+  }
+  .nav-links a:hover { color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: .35em; }
+  .menu-btn {
+    display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--s-4);
+    background: transparent; border: 1px solid var(--accent); color: var(--accent);
+    font-family: var(--font-display); font-weight: 700; letter-spacing: .08em; cursor: pointer; font-size: var(--step-0);
+  }
+  @media (min-width: 48rem) {
+    .nav-links { display: flex; }
+    .menu-btn { display: none; }
+  }
+
+  /* ---------- Buttons: one solid primary; the rest are underlined actions ---------- */
+  a.btn, button, nav a, [class*=btn] { min-height: 44px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: var(--s-2);
+    min-height: 44px; padding: .75em 1.4em;
+    font-family: var(--font-body); font-weight: 600; font-size: var(--step-0); line-height: 1;
+    text-decoration: none; cursor: pointer; color: var(--accent);
+    background: transparent; border: 0; border-radius: 0;
+    transition: transform var(--d-fast) var(--e-out), background-color var(--d-fast);
+  }
+  .btn.action {
+    padding-inline: 0;
+    background-image: linear-gradient(currentColor, currentColor);
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 100% 3px;
+    transition: background-size var(--d-base) var(--e-out), color var(--d-fast);
+  }
+  .btn.action:hover { color: var(--ink); background-size: 100% 100%; background-image: linear-gradient(rgb(10 217 221 / .18), rgb(10 217 221 / .18)); }
+  .btn.solid { background: var(--fill); color: var(--on-fill); }
+  .btn.solid:hover { background: var(--fill-hover); color: var(--on-fill); }
+  .btn:active { transform: translate3d(0, 1px, 0); }
+  .btn.small { min-height: 44px; font-size: var(--step-0); }
+  .plan-btn { margin-top: var(--s-3); }
+
+  /* ---------- Hero ---------- */
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: var(--s-7); align-items: center; }
+  .signal {
+    font-family: var(--font-mono); font-size: var(--step-0); color: var(--accent2);
+    margin: 0;
+  }
+  .hero h1 {
+    line-height: .95; margin: var(--s-5) 0 var(--s-4);
+    color: var(--heading);
+    text-shadow: 0 0 .04em #fff, 0 0 .14em var(--accent), 0 0 .4em var(--accent), 0 0 .8em var(--accent2);
+    text-transform: uppercase;
+  }
+  .hero h1 .line { display: block; }
+  .hero h1 .hot { color: var(--accent2); }
+  .lede { font-size: var(--step-1); color: var(--muted); max-width: 58ch; margin: 0 0 var(--s-6); }
+  .cta-row { display: flex; gap: var(--s-4) var(--s-6); flex-wrap: wrap; align-items: center; }
+  .fine { font-family: var(--font-mono); font-size: var(--step-0); color: var(--muted); margin-top: var(--s-4); }
+
+  .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-4); margin: var(--s-7) 0 0; }
+  .stat { border-top: 2px solid var(--accent); padding: var(--s-3) 0 0; min-width: 0; margin: 0; }
+  .stat dd { margin: 0; }
+  .stat dt { font-size: var(--step-0); color: var(--muted); }
+  .stat b { display: block; font-family: var(--font-display); font-size: var(--step-3); color: var(--accent); font-weight: 700; }
+
+  /* Terminal panel: chamfered HUD frame */
+  .panel {
+    clip-path: polygon(0 0, calc(100% - 1.5rem) 0, 100% 1.5rem, 100% 100%, 1.5rem 100%, 0 calc(100% - 1.5rem));
+    border: 1px solid var(--accent); background: var(--surface); padding: 0; min-width: 0;
+  }
+  .terminal { font-family: var(--font-mono); font-size: var(--step-0); min-width: 0; }
+  .term-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: var(--s-2);
+    padding: var(--s-3) var(--s-4); border-bottom: 1px solid var(--line);
+    color: var(--accent); font-size: var(--step-0);
+  }
+  .term-bar .pips { display: flex; gap: var(--s-2); }
+  .term-bar .pips i { width: 8px; height: 8px; border: 1px solid var(--accent); display: block; }
+  .term-body { padding: var(--s-4); min-height: 260px; color: var(--ink); white-space: pre-wrap; overflow-wrap: anywhere; }
+  .term-body .ok { color: var(--accent); }
+  .term-body .warn { color: var(--accent2); }
+  .term-body .dim { color: var(--muted); }
+  .caret { display: inline-block; width: 9px; height: 1em; background: var(--accent); vertical-align: -2px; }
+
+  /* Signature: hovering the headline fires a short stepped signal jitter, then it holds still */
+  @media (prefers-reduced-motion: no-preference) {
+    .hero h1:hover { animation: jitter 300ms steps(3, end); }
+    @keyframes jitter {
+      0%   { transform: translate(0, 0); }
+      25%  { transform: translate(-3px, 1px); }
+      50%  { transform: translate(3px, -1px); }
+      75%  { transform: translate(-1px, 0); }
+      100% { transform: translate(0, 0); }
+    }
+    .logo i { animation: drift 30s ease-in-out infinite alternate; }
+    @keyframes drift { to { transform: translate3d(1%, -1%, 0) rotate(45deg); } }
+    .rv { animation: wipe var(--d-base) var(--e-inout) both; animation-delay: calc(var(--i, 0) * 60ms); }
+    @keyframes wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(-.5em); } }
+    @supports (animation-timeline: view()) {
+      .unveil { animation: unveil linear both; animation-timeline: view(); animation-range: entry 10% cover 35%; }
+      @keyframes unveil { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+    }
+  }
+
+  /* ---------- Section headings ---------- */
+  .kicker { font-family: var(--font-mono); font-size: var(--step-0); color: var(--accent2); }
+  h2.title { margin: var(--s-3) 0 var(--s-4); }
+  .sub { color: var(--muted); max-width: 64ch; margin: 0 0 var(--s-7); }
+
+  /* ---------- Features ---------- */
+  .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: var(--s-5); }
+  .card {
+    position: relative; background: var(--bg); border: 1px solid var(--line);
+    padding: var(--s-5); min-width: 0;
+    clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+    transition: border-color var(--d-base) ease;
+  }
+  .card:hover { border-color: var(--accent); }
+  .card .tag { display: block; font-family: var(--font-mono); font-size: var(--step-0); color: var(--accent2); margin-bottom: var(--s-3); }
+  .card .ico { width: 36px; height: 36px; margin-bottom: var(--s-4); color: var(--accent); }
+  .card .ico svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: square; }
+  .card h3 { font-size: var(--step-1); margin-bottom: var(--s-2); }
+  .card p { margin: 0; color: var(--muted); font-size: var(--step-0); }
+
+  /* ---------- Manifesto ---------- */
+  .manifesto { border-block: 1px solid var(--line); }
+  .manifesto blockquote {
+    margin: 0 auto; font-family: var(--font-display); font-weight: 700;
+    font-size: var(--step-3); line-height: 1.35; text-align: center; color: var(--heading);
+  }
+  .manifesto cite { display: block; margin-top: var(--s-5); font-family: var(--font-mono); font-size: var(--step-0); color: var(--accent2); font-style: normal; }
+  .manifesto mark { background: none; color: var(--accent); text-shadow: 0 0 .3em var(--accent); }
+
+  /* ---------- How it works ---------- */
+  .how-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s-7); align-items: center; }
+  .steps { display: grid; gap: 0; border-inline-start: 1px dashed var(--accent); margin-inline-start: var(--s-2); list-style: none; padding: 0; }
+  .step { position: relative; padding: 0 0 var(--s-6) var(--s-6); min-width: 0; }
+  .step::before {
+    content: ""; position: absolute; left: -7px; top: 6px; width: 12px; height: 12px;
+    background: var(--accent); transform: rotate(45deg);
+  }
+  .step h3 { font-size: var(--step-1); margin-bottom: var(--s-2); }
+  .step p { margin: 0; color: var(--muted); }
+  .how-art { min-width: 0; }
+  .how-art svg { width: 100%; height: auto; }
+
+  /* ---------- Pricing ---------- */
+  .plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: var(--s-5); align-items: stretch; }
+  .plan {
+    background: var(--bg); border: 1px solid var(--line); padding: var(--s-6) var(--s-5);
+    display: flex; flex-direction: column; gap: var(--s-4); min-width: 0; position: relative;
+  }
+  .plan.featured { border-color: var(--accent2); }
+  .badge {
+    position: absolute; top: -14px; left: var(--s-5);
+    background: var(--accent2); color: var(--on-fill); font-family: var(--font-display); font-weight: 700;
+    font-size: var(--step-0); text-transform: uppercase; letter-spacing: .08em; padding: var(--s-1) var(--s-3);
+  }
+  .plan h3 { margin: 0; text-transform: uppercase; }
+  .price { font-family: var(--font-display); font-size: var(--step-4); font-weight: 700; color: var(--heading); margin: 0; }
+  .price small { font-size: var(--step-0); color: var(--muted); font-weight: 400; }
+  .plan ul { list-style: none; padding: 0; margin: 0 0 auto; color: var(--muted); font-size: var(--step-0); }
+  .plan li { padding: var(--s-2) 0; border-bottom: 1px solid var(--line); }
+  .plan li.off { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--accent2); }
+  .plan .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* ---------- FAQ ---------- */
+  .faq { max-width: 52rem; display: grid; gap: var(--s-3); }
+  .faq details { border: 1px solid var(--line); background: var(--bg); }
+  .faq summary {
+    cursor: pointer; list-style: none; min-height: 44px; padding: var(--s-4) var(--s-5);
+    font-family: var(--font-display); font-weight: 700; font-size: var(--step-0);
+    display: flex; justify-content: space-between; gap: var(--s-4); align-items: center;
+  }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; color: var(--accent); font-size: var(--step-2); line-height: 1; font-family: var(--font-mono); }
+  .faq details[open] summary::after { content: "−"; color: var(--accent2); }
+  .faq details[open] summary { color: var(--accent); }
+  .faq details p { margin: 0; padding: 0 var(--s-5) var(--s-5); color: var(--muted); }
+
+  /* ---------- Final CTA ---------- */
+  .final {
+    text-align: center; border: 1px solid var(--accent2); background: var(--surface);
+    padding: clamp(32px, 6vw, 60px) var(--s-5); position: relative; overflow: hidden;
+    clip-path: polygon(0 0, calc(100% - 1.5rem) 0, 100% 1.5rem, 100% 100%, 1.5rem 100%, 0 calc(100% - 1.5rem));
+  }
+  .final h2 { margin-bottom: var(--s-3); }
+  .final p { color: var(--muted); margin: 0 auto var(--s-6); max-width: 52ch; }
+  .final .cta-row { justify-content: center; }
+
+  /* ---------- Footer ---------- */
+  footer { border-top: 1px solid var(--line); padding-block: var(--s-6) var(--s-7); font-family: var(--font-mono); font-size: var(--step-0); color: var(--muted); }
+  .foot-inner { display: flex; justify-content: space-between; gap: var(--s-4); flex-wrap: wrap; align-items: center; }
+  .foot-links { display: flex; gap: var(--s-3) var(--s-5); flex-wrap: wrap; }
+  .foot-links a { color: var(--muted); display: inline-flex; align-items: center; min-height: 44px; }
+  .foot-links a:hover { color: var(--ink); }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 860px) {
+    .hero-grid, .how-grid { grid-template-columns: minmax(0, 1fr); }
+    .stats { grid-template-columns: minmax(0, 1fr); }
+    main > section { padding-block: calc(var(--s-7) + 2vw); }
+    main > section.hero { padding-block: var(--s-7) var(--s-8); }
+  }
+  @media (max-width: 48rem) {
+    main > section { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+  @media (forced-colors: active) {
+    .btn.solid, .menu-btn { border: 1px solid ButtonText; }
+    .panel, .card, .final { border: 1px solid CanvasText; }
+  }
+</style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="logo" href="#top" aria-label="Ghostline home"><i aria-hidden="true"></i>Ghostline</a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="navLinks">Menu</button>
+      <nav class="nav-links" id="navLinks" aria-label="Primary">
+        <a href="#features">Features</a>
+        <a href="#how">How it works</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+        <a href="#download">Download</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div>
+          <h1 id="hero-title" class="rv" style="--i:0">
+            <span class="line">Vanish into</span>
+            <span class="line"><span class="hot">the noise.</span></span>
+          </h1>
+          <p class="signal rv" style="--i:1">Signal lock: encrypted</p>
+          <p class="lede rv" style="--i:2">
+            Ghostline encrypts every message, strips the metadata that gives you away, and
+            leaves nothing behind. No logs. No trackers. No one watching the wire but you.
+          </p>
+          <div class="cta-row rv" style="--i:3">
+            <a class="btn solid" href="#download">Jack in &gt;</a>
+            <a class="btn action" href="#how">How it works</a>
+          </div>
+          <p class="fine rv" style="--i:4">// end-to-end by default · open protocol · zero data retained</p>
+
+          <dl class="stats rv" style="--i:5">
+            <div class="stat"><dt>Key length</dt><dd><b>256-bit</b></dd></div>
+            <div class="stat"><dt>Logs kept</dt><dd><b>0</b></dd></div>
+            <div class="stat"><dt>Burn time</dt><dd><b>1.2s</b></dd></div>
+          </dl>
+        </div>
+
+        <div class="panel terminal rv" style="--i:2" role="img" aria-label="Animated terminal showing Ghostline establishing an encrypted session">
+          <div class="term-bar" aria-hidden="true">
+            <span>ghostline://session</span>
+            <span class="pips"><i></i><i></i><i></i></span>
+          </div>
+          <div class="term-body" id="termBody" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section id="features" class="band" aria-labelledby="features-title">
+      <div class="wrap">
+        <div>
+          <div class="kicker">// capabilities</div>
+          <h2 class="title" id="features-title">Built to disappear</h2>
+          <p class="sub">Every layer of Ghostline is designed to forget you the moment you log off.</p>
+        </div>
+        <div class="features">
+          <article class="card">
+            <span class="tag">[E2E]</span>
+            <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+            <h3>Quantum-hard encryption</h3>
+            <p>Hybrid post-quantum key exchange wraps each message in its own key. Compromise one, lose nothing else.</p>
+          </article>
+          <article class="card">
+            <span class="tag">[META]</span>
+            <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M3 3l18 18"/><path d="M10.6 6.1A9.5 9.5 0 0 1 12 6c6 0 9 6 9 6a15 15 0 0 1-2.4 3.2M6.6 6.6A15 15 0 0 0 3 12s3 6 9 6a9 9 0 0 0 4-.9"/></svg></div>
+            <h3>Metadata scrubbing</h3>
+            <p>Timestamps, device fingerprints and contact graphs are blurred or never stored in the first place.</p>
+          </article>
+          <article class="card">
+            <span class="tag">[BURN]</span>
+            <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg></div>
+            <h3>Self-destructing chats</h3>
+            <p>Set a timer and messages evaporate from every device, including the copies in your notification shade.</p>
+          </article>
+          <article class="card">
+            <span class="tag">[ZERO]</span>
+            <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="19" cy="18" r="2"/><path d="M7 11l10-4M7 13l10 4"/></svg></div>
+            <h3>Zero-knowledge servers</h3>
+            <p>Our relays route ciphertext they cannot read, from peers they cannot name. Nothing to subpoena.</p>
+          </article>
+          <article class="card">
+            <span class="tag">[OPEN]</span>
+            <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 6l-5 6 5 6M16 6l5 6-5 6M14 4l-4 16"/></svg></div>
+            <h3>Auditable source</h3>
+            <p>Client, protocol and relay code are public, reproducibly built and independently reviewed.</p>
+          </article>
+          <article class="card">
+            <span class="tag">[DECOY]</span>
+            <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 21V11a7 7 0 0 1 14 0v10l-2.3-2-2.3 2-2.4-2-2.4 2-2.3-2z"/><circle cx="9.5" cy="11" r="1"/><circle cx="14.5" cy="11" r="1"/></svg></div>
+            <h3>Ghost mode</h3>
+            <p>A panic PIN opens a harmless decoy vault and wipes the real one in a single tap.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- MANIFESTO -->
+    <section class="manifesto" aria-label="Manifesto">
+      <div class="wrap">
+        <blockquote>
+          “Privacy isn’t a setting. It’s the <mark>default state</mark> of a human being
+          talking to another human being.”
+          <cite>— The Ghostline Manifesto, v1.0</cite>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section id="how" class="band" aria-labelledby="how-title">
+      <div class="wrap how-grid">
+        <div>
+          <div>
+            <div class="kicker">// protocol</div>
+            <h2 class="title" id="how-title">How it works</h2>
+            <p class="sub">Four steps between you and total silence.</p>
+          </div>
+          <ol class="steps">
+            <li class="step">
+              <h3>Generate your ghost</h3>
+              <p>Your identity lives on your device as a keypair. No phone number, no email, no account to breach.</p>
+            </li>
+            <li class="step">
+              <h3>Pair in person or by code</h3>
+              <p>Scan a one-time QR or enter a short phrase. Keys are verified out-of-band, so nobody sits in the middle.</p>
+            </li>
+            <li class="step">
+              <h3>Send through the void</h3>
+              <p>Messages are sealed on your device, bounced through onion-routed relays and opened only by the recipient.</p>
+            </li>
+            <li class="step">
+              <h3>Leave no trace</h3>
+              <p>Burn a conversation and the keys are destroyed. What was said cannot be recovered by anyone, including us.</p>
+            </li>
+          </ol>
+        </div>
+        <figure class="how-art unveil" style="margin:0">
+          <svg viewBox="0 0 1200 640" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Diagram of a sealed message passing through relays">
+            <rect width="1200" height="640" fill="#060c1c"/>
+            <path d="M80 192h262l18 18v152h-262l-18 -18Z" fill="#0e172a" fill-opacity=".7" stroke="#293245" stroke-width="2"/>
+            <rect x="104" y="226" width="130" height="10" fill="#b6bece" fill-opacity=".6"/>
+            <rect x="104" y="256" width="120" height="10" fill="#b6bece" fill-opacity=".6"/>
+            <rect x="104" y="286" width="170" height="10" fill="#b6bece" fill-opacity=".6"/>
+            <rect x="104" y="316" width="130" height="10" fill="#b6bece" fill-opacity=".6"/>
+            <g fill="none" stroke="#0ad9dd" stroke-width="2">
+              <circle cx="635" cy="320" r="120"/>
+              <circle cx="635" cy="320" r="64" stroke="#293245"/>
+              <path d="M535 320h70M665 320h70M635 220v70M635 350v70"/>
+              <path d="M445 170V130H485M445 470V510H485M825 170V130H785M825 470V510H785" stroke-width="4"/>
+            </g>
+            <rect x="870" y="550" width="18" height="26" fill="#0ad9dd" stroke="#0ad9dd" stroke-width="2"/>
+            <rect x="896" y="550" width="18" height="26" fill="#0ad9dd" stroke="#0ad9dd" stroke-width="2"/>
+            <rect x="922" y="550" width="18" height="26" fill="#0ad9dd" stroke="#0ad9dd" stroke-width="2"/>
+            <rect x="948" y="550" width="18" height="26" fill="#0ad9dd" stroke="#0ad9dd" stroke-width="2"/>
+            <rect x="974" y="550" width="18" height="26" fill="#0ad9dd" stroke="#0ad9dd" stroke-width="2"/>
+            <rect x="1000" y="550" width="18" height="26" fill="none" stroke="#0ad9dd" stroke-width="2"/>
+            <rect x="1026" y="550" width="18" height="26" fill="none" stroke="#0ad9dd" stroke-width="2"/>
+            <rect x="1052" y="550" width="18" height="26" fill="none" stroke="#0ad9dd" stroke-width="2"/>
+            <rect x="1078" y="550" width="18" height="26" fill="none" stroke="#0ad9dd" stroke-width="2"/>
+            <rect x="1104" y="550" width="18" height="26" fill="none" stroke="#0ad9dd" stroke-width="2"/>
+            <circle cx="635" cy="320" r="6" fill="#d37eb2"/>
+          </svg>
+          <figcaption>Sealed on your device, opened only by the recipient.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section id="pricing" aria-labelledby="pricing-title">
+      <div class="wrap">
+        <div>
+          <div class="kicker">// access tiers</div>
+          <h2 class="title" id="pricing-title">Pick your cover</h2>
+          <p class="sub">Free forever for individuals. Pay only if you want more ghosts in the machine.</p>
+        </div>
+        <div class="plans">
+          <div class="plan">
+            <h3>Drifter</h3>
+            <p class="price">$0 <small>/ forever</small></p>
+            <ul>
+              <li>End-to-end encrypted chats</li>
+              <li>Self-destructing messages</li>
+              <li>Up to 10 contacts</li>
+              <li class="off"><span class="vh">Not included: </span>Ghost mode decoy vault</li>
+              <li class="off"><span class="vh">Not included: </span>Priority relay routing</li>
+            </ul>
+            <a class="btn action small plan-btn" href="#download">Start free</a>
+          </div>
+          <div class="plan featured">
+            <span class="badge">Most wanted</span>
+            <h3>Phantom</h3>
+            <p class="price">$6 <small>/ month</small></p>
+            <ul>
+              <li>Everything in Drifter</li>
+              <li>Unlimited contacts</li>
+              <li>Ghost mode decoy vault</li>
+              <li>Encrypted voice calls</li>
+              <li>Priority relay routing</li>
+            </ul>
+            <a class="btn solid small plan-btn" href="#download">Go Phantom</a>
+          </div>
+          <div class="plan">
+            <h3>Syndicate</h3>
+            <p class="price">Custom <small>/ team</small></p>
+            <ul>
+              <li>Everything in Phantom</li>
+              <li>Private relay deployment</li>
+              <li>Admin burn controls</li>
+              <li>SSO &amp; audit exports</li>
+              <li>Dedicated security liaison</li>
+            </ul>
+            <a class="btn action small plan-btn" href="#download">Talk to us</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="band" aria-labelledby="faq-title">
+      <div class="wrap">
+        <div>
+          <div class="kicker">// queries</div>
+          <h2 class="title" id="faq-title">Frequently intercepted</h2>
+          <p class="sub">Answers to the questions everyone else is afraid to ask out loud.</p>
+        </div>
+        <div class="faq">
+          <details open>
+            <summary>Can Ghostline read my messages?</summary>
+            <p>No. Messages are encrypted on your device with keys only you and your recipient hold. Our relays only ever see ciphertext.</p>
+          </details>
+          <details>
+            <summary>Do you collect my phone number or email?</summary>
+            <p>Neither is required. Your identity is a local keypair. You can optionally add a display name that only your contacts see.</p>
+          </details>
+          <details>
+            <summary>What happens if my phone is seized?</summary>
+            <p>Enter your panic PIN and Ghostline opens a decoy vault while wiping the real one. Without the PIN, the data is unreadable.</p>
+          </details>
+          <details>
+            <summary>Is the code really auditable?</summary>
+            <p>Yes. Every client and relay build is open source, reproducible and published with signed hashes so you can verify what you run.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section id="download" aria-labelledby="download-title">
+      <div class="wrap">
+        <div class="final">
+          <h2 id="download-title">Go dark. Stay bright.</h2>
+          <p>Install Ghostline, generate your ghost and talk without leaving footprints. Takes about forty seconds.</p>
+          <div class="cta-row">
+            <a class="btn solid" href="#top">Download for iOS</a>
+            <a class="btn action" href="#top">Download for Android</a>
+            <a class="btn action" href="#top">Desktop build</a>
+          </div>
+          <p class="fine">Download links are placeholders in this build.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot-inner">
+      <span>© 2026 Ghostline Labs · no data kept, no questions asked</span>
+      <nav class="foot-links" aria-label="Footer">
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+        <a href="#top">Privacy</a>
+        <a href="#top">Security</a>
+        <a href="#top">Source</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    (function () {
+      var btn = document.getElementById('menuBtn');
+      var nav = document.getElementById('navLinks');
+      if (!btn || !nav) return;
+      btn.addEventListener('click', function () {
+        var open = nav.classList.toggle('open');
+        btn.setAttribute('aria-expanded', String(open));
+      });
+      nav.addEventListener('click', function (e) {
+        if (e.target.tagName === 'A') {
+          nav.classList.remove('open');
+          btn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    })();
+
+    // Terminal typewriter
+    (function () {
+      var body = document.getElementById('termBody');
+      if (!body) return;
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var lines = [
+        { t: '> init ghostline --mode=stealth', c: '' },
+        { t: '[ok] entropy pool seeded', c: 'ok' },
+        { t: '[ok] local keypair generated', c: 'ok' },
+        { t: '[..] negotiating hybrid key exchange', c: 'dim' },
+        { t: '[ok] session sealed: AES-256-GCM', c: 'ok' },
+        { t: '[warn] metadata scrubber: ENGAGED', c: 'warn' },
+        { t: '[ok] relay hop 1/3 .......... masked', c: 'ok' },
+        { t: '[ok] relay hop 2/3 .......... masked', c: 'ok' },
+        { t: '[ok] relay hop 3/3 .......... masked', c: 'ok' },
+        { t: '> message out: ██████████ sealed', c: '' },
+        { t: '> burn timer set: 00:00:10', c: 'warn' },
+        { t: '[ok] 0 bytes retained. you are a ghost.', c: 'ok' }
+      ];
+
+      function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+
+      function render(upto, partial) {
+        var html = '';
+        for (var i = 0; i < upto; i++) {
+          var l = lines[i];
+          html += (l.c ? '<span class="' + l.c + '">' : '<span>') + esc(l.t) + '</span>\n';
+        }
+        if (partial !== undefined) {
+          var cur = lines[upto];
+          html += (cur.c ? '<span class="' + cur.c + '">' : '<span>') + esc(partial) + '</span><span class="caret"></span>';
+        } else {
+          html += '<span class="caret"></span>';
+        }
+        body.innerHTML = html;
+      }
+
+      if (reduce) { render(lines.length); return; }
+
+      var li = 0, ci = 0;
+      function tick() {
+        if (li >= lines.length) {
+          setTimeout(function () { li = 0; ci = 0; tick(); }, 3500);
+          return;
+        }
+        var text = lines[li].t;
+        if (ci <= text.length) {
+          render(li, text.slice(0, ci));
+          ci++;
+          setTimeout(tick, 14 + Math.random() * 22);
+        } else {
+          li++; ci = 0;
+          setTimeout(tick, 260);
+        }
+      }
+      tick();
+    })();
+  </script>
+</body>
+</html>

@@ -41,6 +41,8 @@ Try it: https://slopgate-ten.vercel.app, or connect `https://slopgate-api.vercel
 
 **Utility (25%).** One URL, no sign-in, any MCP client. The people who benefit are the visitors who use screen readers, voice control, keyboard only or who see colour differently, and the small businesses who would otherwise ship pages those visitors cannot use.
 
+Who would pay, and what for: a small agency or freelancer who has an AI agent build client sites and has to hand over pages that pass an accessibility check, in Europe under the Accessibility Act. What it costs, from our own data: Polira's run is $0.2415 a page against $0.0326 for simply asking Haiku for WCAG AA, so the 24 pages cost about $5.01 more and gave 7 more clean pages (23 against 16), about $0.72 for each extra clean page. If asking is enough for you, ask; Polira is for when the page has to be checked.
+
 **Demo (15%).** The video shows the problem, a real recorded agent session with the check loop, a page heard before and after, and the measured results. The recorded accessibility session, with every tool call timed, is in `benchmarks/live-session-physio/`. The repo has the full benchmark: method, 24 prompts, run and measurement scripts and the blind judge brief (`benchmarks/ab/`).
 
 ## Challenges we ran into
@@ -48,6 +50,7 @@ Try it: https://slopgate-ten.vercel.app, or connect `https://slopgate-api.vercel
 - **Round 1: Polira lost.** Both blind judges preferred the pages Haiku built alone (Opus 16 to 8, Sonnet 19 to 5). The variety engine overrode the requested style. We added style canons and removed fragile layouts.
 - **Round 4: our own fix caused a bug.** A tap-target fix set `display:inline-flex` on every button, un-hiding the mobile menu toggle on desktop. We fixed the delta and added a check for it.
 - **Asking is most of the answer, and we say so.** Our fairest control tells Haiku alone to meet WCAG 2.2 AA. That alone takes it from 4 to 16 clean pages of 24. Polira's checks close most of the rest (23 of 24).
+- **Our checker is partly the thing we measure it against.** Polira's rules were tuned against axe-core's results on these same 24 requests, and part of its design lint is modelled on Impeccable's rules, so a low Impeccable count is partly agreement, not independent proof. The 26 of 48 blind judgements is not a significant win (about even). We have not yet tested on requests we never tuned on, or against Haiku given the free axe MCP server.
 - **Accessibility we were wrong about.** Our own contrast check judged text by its fade-in start state and ignored backgrounds under gradients. We compared our findings against axe on 48 pages until they agreed.
 
 ## Accomplishments that we're proud of
@@ -85,6 +88,7 @@ Python, FastAPI, MCP (Streamable HTTP), Next.js, TypeScript, Vercel, Postgres, O
 ## Links
 
 - Repo: https://github.com/vaibhav4046/slopgate
+- Raw round-6 data and one-command rebuild of the table: `benchmarks/ab/data-r6/`, `benchmarks/ab/rebuild_r6.py`
 - Website: https://slopgate-ten.vercel.app
 - MCP endpoint: https://slopgate-api.vercel.app/mcp
 - Results: `docs/AB-RESULTS.md`; method: `benchmarks/ab/METHOD.md`

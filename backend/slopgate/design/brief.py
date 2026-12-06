@@ -17,7 +17,7 @@ import random
 import re
 import secrets
 
-from ..gate.checks import OVERUSED_FONTS
+from ..gate.checks import OVERUSED_FONTS, _dials
 from . import genome as G
 from .canon import CANON, DEFAULT_HERO, canon, glow_ok, hero, is_muddy
 from . import photos
@@ -29,6 +29,7 @@ from .styles import CATEGORIES, FONTS, STYLES
 
 MAX_CHARS = 12_000
 MAX_PASSES = 3
+_dials()  # merge the rule modules' overused fonts first, so this list is the same however the app was imported
 BANNED_DISPLAY = {"inter", "roboto", "arial", "helvetica", "open sans", "system-ui"} | set(OVERUSED_FONTS)
 CREAM_ASK = re.compile(r"\b(cream|paper|parchment|ivory|beige|off-?white|vintage paper)\b", re.I)
 THING = {"music": "track", "games": "game", "events": "act", "food": "dish", "finance": "account", "health": "appointment",
@@ -53,7 +54,8 @@ BANNED_PATTERNS = (
     "a primary + ghost pill button pair",
     "a rounded illustration card floating right of the hero",
     "placeholder images: grey boxes, picsum, broken src, empty alt",
-    "fonts: " + ", ".join(sorted(f.title().replace("Dm ", "DM ") for f in OVERUSED_FONTS)) + ", Arial, Helvetica, system-ui",
+    "fonts: " + ", ".join(sorted(f if f == "system-ui" else f.title().replace("Dm ", "DM ")
+                                 for f in OVERUSED_FONTS | {"arial", "helvetica", "system-ui"})),
     "three identical feature cards; 01/02/03 labels; invented numbers, logos or quotes")
 # Motion judgement in our own words, after Emil Kowalski's animation skills (MIT, github.com/emilkowalski/skills).
 MOTION_RULES = (
@@ -614,7 +616,8 @@ def brief_text(b: dict, product: str, page: str, level=TRIM[0]) -> str:
         *(_recipe_block(m) for m in b["motion"][:n_motion]),
         *(["## Art (inline SVG, the style's own art; place it as the Hero says)", f"```html\n{b['svg']}\n```"]
           if b["svg"] and not (lean and ((found and photo_hero) or b["hero"][1] in (APP_CSS, APP_LANDING[1]))) else []),
-        "## Photos", *([f"Art direction: {ph['note']}."] if show_contrast else []), queries,
+        *([] if lean and not found and not ph["queries"] else
+          ["## Photos", *([f"Art direction: {ph['note']}."] if show_contrast else []), queries]),
         "## Banned patterns (check_site flags these)",
         *(["; ".join(b["banned"]) + "."] if lean else [f"- {x}" for x in b["banned"]]),
         "## Guardrails", *(f"- Trap: {x}" for x in b["traps"][:n_traps]), *(f"- {x}" for x in rules),

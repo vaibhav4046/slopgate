@@ -1,0 +1,842 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grid 26 — Design Conference</title>
+<meta name="description" content="Grid 26: a design conference on structure, type and systems. 14–15 October 2026.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&family=IBM+Plex+Sans:wght@400;600&display=swap">
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #fafafa;
+    --surface: #efefee;
+    --ink: #171611;
+    --muted: #565550;
+    --heading: #171611;
+    --link: #ce230a;
+    --accent: #ce230a;
+    --fill: #ea3c25;
+    --fill-hover: #fe563e;
+    --on-fill: #1a0e0c;
+    --accent2: #fd9789;
+    --line: #ccc9bf;
+    --foot-mute: #b8b5ab;
+    --font-display: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+    --font-body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+    --w-display: 600;
+    --step-n1: 0.875rem;
+    --step-0: 1rem;
+    --step-1: 1.25rem;
+    --step-2: 1.5rem;
+    --step-3: 2.25rem;
+    --step-4: 3rem;
+    --step-5: clamp(4.5rem, 2rem + 12vw, 14rem);
+    --lh-display: 0.95;
+    --track-display: -0.025em;
+    --lh-body: 1.5;
+    --s-2: 0.5rem;
+    --s-3: 0.75rem;
+    --s-4: 1rem;
+    --s-5: 1.5rem;
+    --s-6: 2rem;
+    --s-7: 3rem;
+    --s-8: 4rem;
+    --section-pad: clamp(3rem, 2rem + 3vw, 6rem);
+    --gap: var(--s-5);
+    --d-fast: 150ms;
+    --d-base: 200ms;
+    --e-out: steps(4, end);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+    }
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: var(--step-0);
+    line-height: var(--lh-body);
+    text-wrap: pretty;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    font-weight: var(--w-display);
+    line-height: var(--lh-display);
+    letter-spacing: var(--track-display);
+    color: var(--heading);
+    margin: 0 0 var(--s-5);
+    text-wrap: balance;
+  }
+  h1 { font-size: var(--step-5); }
+  h2 { font-size: var(--step-4); }
+  h3 { font-size: var(--step-2); }
+  p, li { max-width: 60ch; }
+  img, svg { display: block; max-width: 100%; height: auto; }
+  small, figcaption { font-size: var(--step-n1); color: var(--muted); }
+  a { color: var(--link); text-underline-offset: 0.2em; }
+  a:hover { color: var(--ink); }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+  .skip {
+    position: absolute;
+    left: -999px;
+    top: 0;
+    background: var(--ink);
+    color: var(--bg);
+    padding: 0.75em 1em;
+    z-index: 100;
+  }
+  .skip:focus { left: max(16px, env(safe-area-inset-left, 0px)); top: 12px; }
+
+  /* 12-column grid shared by all sections */
+  .wrap {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding-inline-start: max(16px, env(safe-area-inset-left, 0px));
+    padding-inline-end: max(16px, env(safe-area-inset-right, 0px));
+  }
+  .g {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--s-5);
+    row-gap: var(--s-6);
+  }
+  .g > * { min-width: 0; }
+
+  /* Top bar */
+  .topbar {
+    position: sticky;
+    top: env(safe-area-inset-top, 0px);
+    z-index: 10;
+    background: var(--bg);
+    border-bottom: 2px solid var(--ink);
+  }
+  .topbar .g { align-items: center; padding-block: var(--s-3); row-gap: var(--s-2); }
+  .brand {
+    grid-column: span 4;
+    font-family: var(--font-display);
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--ink);
+    font-size: var(--step-1);
+    letter-spacing: -0.01em;
+  }
+  .brand span { color: var(--link); }
+  .nav-wrap { grid-column: span 8; }
+  .nav {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 0 var(--s-4);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-size: var(--step-n1);
+  }
+  .nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: 0.5rem;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .nav a:hover { color: var(--link); text-decoration: underline; }
+
+  /* Hero: poster */
+  .hero {
+    position: relative;
+    padding-block: clamp(2.5rem, 5vw, 5rem) clamp(3rem, 6vw, 5rem);
+    min-block-size: 64svh;
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+      linear-gradient(rgb(204 201 191 / 0.55) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(204 201 191 / 0.55) 1px, transparent 1px);
+    background-size: calc(100% / 12) 100%, 100% 64px;
+    background-position: 0 0;
+  }
+  .hero h1 {
+    grid-column: 1 / -1;
+    max-width: none;
+    font-size: var(--step-5);
+    line-height: 0.85;
+    letter-spacing: -0.045em;
+    text-transform: uppercase;
+    margin: 0;
+  }
+  .hero h1 .num { display: block; color: var(--link); }
+  .hero-sub {
+    grid-column: 1 / span 6;
+    margin: var(--s-7) 0 0;
+    font-size: var(--step-3);
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    max-width: none;
+  }
+  .hero-art {
+    grid-column: 8 / -1;
+    margin-top: var(--s-7);
+    border: 2px solid var(--ink);
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+  }
+  .hero-art svg { width: 100%; height: 100%; }
+  .hero-meta {
+    grid-column: 1 / -1;
+    margin: var(--s-7) 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0 var(--s-5);
+  }
+  .hero-meta > div {
+    border-top: 2px solid var(--ink);
+    padding-top: var(--s-3);
+  }
+  .label {
+    display: block;
+    font-size: var(--step-n1);
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: var(--s-2);
+  }
+  .value { display: block; font-size: var(--step-1); font-weight: 600; }
+
+  /* Section scaffolding */
+  section { padding-block: var(--section-pad); }
+  .sec-head { margin-bottom: var(--s-7); align-items: start; }
+  .sec-num {
+    grid-column: span 2;
+    font-size: var(--step-n1);
+    font-weight: 600;
+    color: var(--link);
+    padding-top: var(--s-2);
+  }
+  .sec-title {
+    grid-column: span 10;
+    margin: 0;
+    font-size: var(--step-4);
+    font-weight: 700;
+    letter-spacing: -0.035em;
+  }
+
+  /* About */
+  .about-lead {
+    grid-column: 3 / span 8;
+    font-size: var(--step-3);
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+    margin: 0;
+    max-width: none;
+  }
+  .about-body {
+    grid-column: 3 / span 4;
+    margin-top: var(--s-6);
+    color: var(--muted);
+  }
+  .about-body p { margin: 0 0 1em; }
+  .about-stats {
+    grid-column: 8 / span 5;
+    margin-top: var(--s-6);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 var(--s-5);
+  }
+  .stat { border-top: 2px solid var(--ink); padding-top: var(--s-3); margin-bottom: var(--s-6); }
+  .stat b {
+    display: block;
+    font-family: var(--font-display);
+    font-size: var(--step-4);
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .stat span { font-size: var(--step-n1); color: var(--muted); }
+
+  /* Tracks */
+  .tracks { border-top: 2px solid var(--ink); }
+  .track {
+    grid-column: span 4;
+    border-bottom: 2px solid var(--ink);
+    padding: var(--s-5) 0 var(--s-6);
+  }
+  .track .idx { font-size: var(--step-n1); font-weight: 600; color: var(--link); font-variant-numeric: tabular-nums; }
+  .track h3 { margin: var(--s-2) 0 var(--s-3); }
+  .track p { margin: 0; color: var(--muted); }
+  .pill {
+    display: inline-block;
+    margin-top: var(--s-4);
+    font-size: var(--step-n1);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    border: 2px solid var(--ink);
+    padding: var(--s-2) var(--s-3);
+  }
+
+  /* Speakers */
+  .speakers { row-gap: var(--s-7); }
+  .speaker { grid-column: span 4; }
+  .portrait {
+    aspect-ratio: 4 / 5;
+    max-width: 100%;
+    display: flex;
+    align-items: flex-end;
+    padding: var(--s-4);
+    background: var(--ink);
+    color: var(--bg);
+    font-family: var(--font-display);
+    font-size: var(--step-4);
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+  .speaker:nth-child(6n+2) .portrait,
+  .speaker:nth-child(6n+5) .portrait { background: var(--fill); color: var(--on-fill); }
+  .speaker:nth-child(6n+3) .portrait,
+  .speaker:nth-child(6n+6) .portrait { background: var(--surface); color: var(--ink); }
+  .speaker:nth-child(6n+4) .portrait { background: #2B2B2B; color: var(--bg); }
+  .speaker h3 { margin: var(--s-4) 0 var(--s-2); font-size: var(--step-1); letter-spacing: -0.015em; }
+  .speaker .role { font-size: var(--step-n1); color: var(--muted); margin: 0 0 var(--s-2); }
+  .speaker .talk { margin: 0; }
+
+  /* Schedule */
+  .sched-wrap {
+    grid-column: 1 / -1;
+    overflow-x: auto;
+    min-width: 0;
+  }
+  .schedule { width: 100%; border-collapse: collapse; font-size: var(--step-0); min-width: 0; max-width: 60rem; }
+  .schedule caption { text-align: start; padding-bottom: var(--s-3); }
+  .schedule th {
+    text-align: start;
+    font-size: var(--step-n1);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    padding: 0 var(--s-3) var(--s-3) 0;
+    border-bottom: 2px solid var(--ink);
+    font-weight: 600;
+  }
+  .schedule td {
+    padding: var(--s-4) var(--s-3) var(--s-4) 0;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+  .schedule td.time { font-weight: 600; width: 110px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .schedule td.title { font-size: var(--step-1); font-weight: 600; letter-spacing: -0.01em; }
+  .schedule td.title small { display: block; font-size: var(--step-n1); font-weight: 400; color: var(--muted); margin-top: var(--s-2); }
+  .schedule tr.break td { color: var(--muted); }
+  .schedule tr.break td.title { font-size: var(--step-0); font-weight: 500; }
+  .schedule .tag { color: var(--link); font-weight: 600; }
+  .sched-note { grid-column: 1 / -1; margin: var(--s-4) 0 0; font-size: var(--step-n1); color: var(--muted); }
+
+  /* Tickets */
+  .tickets { border-top: 2px solid var(--ink); }
+  .ticket {
+    grid-column: span 4;
+    border-bottom: 2px solid var(--ink);
+    padding: var(--s-6) 0 var(--s-7);
+    display: flex;
+    flex-direction: column;
+  }
+  .ticket.featured {
+    background: var(--ink);
+    color: var(--bg);
+    padding-inline: var(--s-5);
+    border-bottom-color: var(--ink);
+  }
+  .ticket .tier { font-size: var(--step-n1); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; }
+  .ticket.featured .tier { color: var(--bg); }
+  .ticket .price {
+    font-family: var(--font-display);
+    font-size: var(--step-4);
+    font-weight: 600;
+    letter-spacing: -0.05em;
+    line-height: 1;
+    margin: var(--s-5) 0 var(--s-4);
+    font-variant-numeric: tabular-nums;
+  }
+  .ticket ul { margin: 0 0 var(--s-6); padding: 0; list-style: none; flex: 1; }
+  .ticket li { padding: var(--s-2) 0; border-top: 1px solid currentColor; font-size: var(--step-0); }
+  .ticket li:first-child { border-top: 0; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0.75em 1em;
+    border: 2px solid var(--fill);
+    border-radius: 6px;
+    background: var(--fill);
+    color: var(--on-fill);
+    font: 600 var(--step-0)/1.2 var(--font-body);
+    text-align: center;
+    text-decoration: none;
+    font-variant-numeric: tabular-nums;
+    box-shadow: 0 1px 0 var(--line);
+    transition: transform var(--d-fast) var(--e-out), background-color var(--d-fast);
+  }
+  .btn:hover { background: var(--fill-hover); border-color: var(--fill-hover); color: var(--on-fill); }
+  .btn:active { transform: translate3d(0, 1px, 0); }
+  .btn.light { background: transparent; color: var(--ink); border-color: var(--ink); box-shadow: none; }
+  .btn.light:hover { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+  .ticket.featured .btn { background: var(--fill); border-color: var(--fill); color: var(--on-fill); }
+  .ticket.featured .btn:hover { background: var(--bg); border-color: var(--bg); color: var(--ink); }
+  .ticket.featured :focus-visible { outline-color: var(--accent2); }
+
+  /* Venue */
+  .venue-map {
+    grid-column: 1 / span 7;
+    aspect-ratio: 16 / 10;
+    max-width: 100%;
+    background:
+      linear-gradient(var(--line) 2px, transparent 2px) 0 0 / 100% 12.5%,
+      linear-gradient(90deg, var(--line) 2px, transparent 2px) 0 0 / 8.333% 100%,
+      var(--surface);
+    border: 2px solid var(--ink);
+    position: relative;
+    min-width: 0;
+  }
+  .venue-map .block {
+    position: absolute;
+    background: var(--fill);
+    color: var(--on-fill);
+    font-weight: 600;
+    font-size: var(--step-n1);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: var(--s-2) var(--s-3);
+    line-height: 1.2;
+  }
+  .venue-map .block.dark { background: var(--ink); color: var(--bg); }
+  .venue-map .block.light { background: var(--bg); color: var(--ink); }
+  .venue-info { grid-column: 9 / span 4; min-width: 0; }
+  .venue-info h3 { font-size: var(--step-3); margin: 0 0 var(--s-3); line-height: 1; }
+  .venue-info p { margin: 0 0 var(--s-5); color: var(--muted); }
+  .venue-info dl { margin: 0; display: grid; gap: var(--s-4); }
+  .venue-info dt { font-size: var(--step-n1); font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+  .venue-info dd { margin: var(--s-2) 0 0; font-weight: 600; }
+
+  /* Footer */
+  footer {
+    background: var(--ink);
+    color: var(--bg);
+    padding-block: var(--s-8) var(--s-6);
+    margin-top: var(--s-7);
+  }
+  footer a { color: var(--bg); }
+  footer a:hover { color: var(--accent2); }
+  footer :focus-visible { outline-color: var(--accent2); }
+  .foot-big {
+    grid-column: 1 / -1;
+    font-family: var(--font-display);
+    font-size: var(--step-5);
+    font-weight: 600;
+    letter-spacing: -0.06em;
+    line-height: 0.85;
+    margin: 0 0 var(--s-7);
+    text-transform: uppercase;
+  }
+  .foot-big span { color: var(--accent2); }
+  .foot-col { grid-column: span 3; font-size: var(--step-n1); min-width: 0; }
+  .foot-col b {
+    display: block;
+    font-size: var(--step-n1);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--foot-mute);
+    margin-bottom: var(--s-2);
+  }
+  .foot-col a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    text-decoration: none;
+  }
+  .foot-col a:hover { text-decoration: underline; }
+  .foot-legal {
+    grid-column: 1 / -1;
+    margin-top: var(--s-7);
+    padding-top: var(--s-4);
+    border-top: 1px solid var(--foot-mute);
+    font-size: var(--step-n1);
+    color: var(--foot-mute);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--s-2) var(--s-5);
+  }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .brand, .nav-wrap { grid-column: 1 / -1; }
+    .nav { justify-content: flex-start; }
+    .hero-sub { grid-column: 1 / -1; }
+    .hero-art { grid-column: 1 / -1; }
+    .hero-meta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .sec-num, .sec-title { grid-column: 1 / -1; }
+    .sec-num { padding-top: 0; margin-bottom: var(--s-3); }
+    .about-lead, .about-body, .about-stats { grid-column: 1 / -1; }
+    .track, .ticket { grid-column: 1 / -1; }
+    .speaker { grid-column: span 6; }
+    .venue-map, .venue-info { grid-column: 1 / -1; }
+    .venue-info { margin-top: var(--s-6); }
+    .foot-col { grid-column: span 6; margin-top: var(--s-5); }
+    .ticket.featured { padding-inline: var(--s-5); }
+  }
+  @media (max-width: 560px) {
+    section { padding-block: var(--s-8); }
+    .speaker { grid-column: 1 / -1; }
+    .portrait { font-size: var(--step-3); }
+    .hero-meta { grid-template-columns: 1fr; }
+    .about-stats { grid-template-columns: 1fr 1fr; }
+    .foot-col { grid-column: 1 / -1; }
+    .venue-map .block { font-size: 12px; }
+  }
+
+  /* Motion: stepped, reduced-motion safe */
+  @media (prefers-reduced-motion: no-preference) {
+    .rv { animation: pop var(--d-base) steps(3, end) both; animation-delay: calc(var(--i, 0) * 90ms); }
+    @keyframes pop { from { opacity: 0; transform: translate3d(0, 8px, 0); } }
+    @supports (animation-timeline: view()) {
+      main section > * { animation: reveal linear forwards; animation-timeline: view(); animation-range: entry 0% entry 40%; }
+      @keyframes reveal { from { opacity: 0; transform: translate3d(0, 1.5rem, 0); } }
+    }
+    .btn { transition: none; }
+  }
+  @media (prefers-contrast: more) {
+    :root { --muted: var(--ink); --line: currentColor; }
+  }
+  @media (forced-colors: active) {
+    .btn { border: 1px solid; }
+  }
+
+  /* Surgical delta from check_site, pass 1 */
+  body{font-size:clamp(1rem,.95rem + .25vw,1.125rem)}
+  a.btn,nav a{display:inline-flex;align-items:center}
+  a.btn,button,nav a,[class*=btn]{min-height:44px}
+  h1{font-size:clamp(2.75rem,1rem + 6vw,6rem);line-height:1.05}
+  .g{gap:1.5rem}
+  section{padding-block:clamp(4rem,7vw,8rem)}
+  main#main{padding-block:clamp(3rem,6vw,6rem) clamp(4rem,7vw,8rem)}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap g">
+    <a class="brand" href="#top">GRID<span>/</span>26</a>
+    <div class="nav-wrap">
+      <nav aria-label="Primary">
+        <ul class="nav">
+          <li><a href="#about">About</a></li>
+          <li><a href="#tracks">Tracks</a></li>
+          <li><a href="#speakers">Speakers</a></li>
+          <li><a href="#schedule">Schedule</a></li>
+          <li><a href="#tickets">Tickets</a></li>
+          <li><a href="#venue">Venue</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- HERO -->
+  <div class="hero" id="top">
+    <div class="wrap g">
+      <h1 class="rv" style="--i:0">Grid<span class="num">26</span></h1>
+
+      <p class="hero-sub rv" style="--i:1">A two-day conference on structure, typography and the systems that hold design together.</p>
+
+      <div class="hero-art rv" style="--i:2">
+        <svg viewBox="0 0 1200 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect width="1200" height="640" fill="#fafafa"/><path d="M100 0V640M200 0V640M300 0V640M400 0V640M500 0V640M600 0V640M700 0V640M800 0V640M900 0V640M1000 0V640M1100 0V640M0 107H1200M0 213H1200M0 320H1200M0 427H1200M0 533H1200" stroke="#ccc9bf" stroke-width="1"/><circle cx="1000" cy="213" r="215" fill="#ea3c25"/><rect x="0" y="203" width="500" height="20" fill="#171611"/><rect x="390" y="0" width="20" height="427" fill="#171611"/><rect x="900" y="427" width="100" height="100" fill="#fd9789"/><circle cx="1000" cy="213" r="6" fill="#171611"/></svg>
+      </div>
+
+      <div class="hero-meta rv" style="--i:3">
+        <div>
+          <span class="label">Dates</span>
+          <span class="value">14–15 Oct 2026</span>
+        </div>
+        <div>
+          <span class="label">Location</span>
+          <span class="value">Lisbon, Portugal</span>
+        </div>
+        <div>
+          <span class="label">Format</span>
+          <span class="value">3 stages, 1 workshop floor</span>
+        </div>
+        <div>
+          <span class="label">Attendees</span>
+          <span class="value">900 designers &amp; engineers</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="wrap">
+      <div class="g sec-head">
+        <span class="sec-num">01 — About</span>
+        <h2 class="sec-title">Order is<br>a decision.</h2>
+      </div>
+      <div class="g">
+        <p class="about-lead">Grid 26 brings together designers, typographers and engineers to examine how rules, constraints and modular systems shape everything we make.</p>
+        <div class="about-body">
+          <p>Two days of talks, hands-on workshops and long lunches on the terrace. No keynote theatre, no sponsor stages. Just work, shown honestly, and the people who made it.</p>
+          <p>Every session is recorded and published under a Creative Commons licence within two weeks.</p>
+        </div>
+        <div class="about-stats">
+          <div class="stat"><b>42</b><span>Speakers</span></div>
+          <div class="stat"><b>18</b><span>Sessions</span></div>
+          <div class="stat"><b>12</b><span>Workshops</span></div>
+          <div class="stat"><b>9</b><span>Countries</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRACKS -->
+  <section id="tracks" style="padding-top:0">
+    <div class="wrap">
+      <div class="g sec-head">
+        <span class="sec-num">02 — Tracks</span>
+        <h2 class="sec-title">Three<br>disciplines.</h2>
+      </div>
+      <div class="g tracks">
+        <article class="track">
+          <div class="idx">A / 01</div>
+          <h3>Structure</h3>
+          <p>Grids, tokens, layout logic and the mathematics beneath good composition.</p>
+          <span class="pill">Stage North</span>
+        </article>
+        <article class="track">
+          <div class="idx">B / 02</div>
+          <h3>Type</h3>
+          <p>Letterforms, variable fonts, setting text for screens that never stop changing.</p>
+          <span class="pill">Stage East</span>
+        </article>
+        <article class="track">
+          <div class="idx">C / 03</div>
+          <h3>Systems</h3>
+          <p>Design systems at scale: governance, component APIs and the teams that maintain them.</p>
+          <span class="pill">Stage South</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPEAKERS -->
+  <section id="speakers" style="padding-top:0">
+    <div class="wrap">
+      <div class="g sec-head">
+        <span class="sec-num">03 — Speakers</span>
+        <h2 class="sec-title">Selected<br>this year.</h2>
+      </div>
+      <div class="g speakers">
+        <article class="speaker">
+          <div class="portrait" aria-hidden="true">AM</div>
+          <h3>Ana Moreira</h3>
+          <p class="role">Principal Designer, Atelier Norte</p>
+          <p class="talk">Designing to a baseline: how a 6-pt grid held a 40-brand portfolio together.</p>
+        </article>
+        <article class="speaker">
+          <div class="portrait" aria-hidden="true">KO</div>
+          <h3>Kenji Ota</h3>
+          <p class="role">Type Designer, Ota Foundry</p>
+          <p class="talk">Variable axes as a design brief: drawing for the in-between weights.</p>
+        </article>
+        <article class="speaker">
+          <div class="portrait" aria-hidden="true">LD</div>
+          <h3>Lucía Dávila</h3>
+          <p class="role">Head of Design Systems, Vento</p>
+          <p class="talk">Governance without gatekeeping: running a component library across 14 teams.</p>
+        </article>
+        <article class="speaker">
+          <div class="portrait" aria-hidden="true">SR</div>
+          <h3>Samuel Reyes</h3>
+          <p class="role">Engineer, Layout Working Group</p>
+          <p class="talk">CSS grid in production: what the spec gets right and what we still work around.</p>
+        </article>
+        <article class="speaker">
+          <div class="portrait" aria-hidden="true">HN</div>
+          <h3>Hana Nakamura</h3>
+          <p class="role">Art Director, Studio Ichi</p>
+          <p class="talk">Restraint as a method: editorial layouts built from one column and one colour.</p>
+        </article>
+        <article class="speaker">
+          <div class="portrait" aria-hidden="true">TB</div>
+          <h3>Tomas Brandt</h3>
+          <p class="role">Information Designer, Institut Nord</p>
+          <p class="talk">Charts that argue: making data graphics honest, legible and a little bit beautiful.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCHEDULE -->
+  <section id="schedule" style="padding-top:0">
+    <div class="wrap">
+      <div class="g sec-head">
+        <span class="sec-num">04 — Schedule</span>
+        <h2 class="sec-title">Two days,<br>three stages.</h2>
+      </div>
+      <div class="g">
+        <div class="sched-wrap" role="region" aria-labelledby="sched-caption" tabindex="0">
+          <table class="schedule">
+            <caption id="sched-caption">Day one programme</caption>
+            <thead>
+              <tr><th scope="col">Time</th><th scope="col">Session</th><th scope="col">Track</th><th scope="col">Stage</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="time">09:00</td><td class="title">Doors open &amp; coffee<small>Registration on the ground floor</small></td><td>—</td><td>Foyer</td></tr>
+              <tr><td class="time">10:00</td><td class="title">Opening: The Grid as Argument<small>Ana Moreira</small></td><td class="tag">Structure</td><td>North</td></tr>
+              <tr><td class="time">11:00</td><td class="title">Variable Weights, Honest Curves<small>Kenji Ota</small></td><td class="tag">Type</td><td>East</td></tr>
+              <tr><td class="time">11:45</td><td class="title">Governance Without Gatekeepers<small>Lucía Dávila</small></td><td class="tag">Systems</td><td>South</td></tr>
+              <tr class="break"><td class="time">13:00</td><td class="title">Lunch on the terrace</td><td>—</td><td>Terrace</td></tr>
+              <tr><td class="time">14:30</td><td class="title">CSS Grid in Production<small>Samuel Reyes</small></td><td class="tag">Structure</td><td>North</td></tr>
+              <tr><td class="time">15:15</td><td class="title">Restraint as Method<small>Hana Nakamura</small></td><td class="tag">Type</td><td>East</td></tr>
+              <tr><td class="time">16:00</td><td class="title">Workshop: Build a Token Set<small>Hands-on, limited to 40 places</small></td><td class="tag">Systems</td><td>Workshop floor</td></tr>
+              <tr class="break"><td class="time">18:30</td><td class="title">Evening reception</td><td>—</td><td>Hall Nord</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="sched-note">Day two runs 09:30–17:30 on the same stages. Full programme with all 18 sessions is published on the 1 September.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TICKETS -->
+  <section id="tickets" style="padding-top:0">
+    <div class="wrap">
+      <div class="g sec-head">
+        <span class="sec-num">05 — Tickets</span>
+        <h2 class="sec-title">Choose<br>your access.</h2>
+      </div>
+      <div class="g tickets">
+        <div class="ticket">
+          <h3 class="tier">Student</h3>
+          <div class="price">€120</div>
+          <ul>
+            <li>Two-day pass</li>
+            <li>All talks &amp; the reception</li>
+            <li>Valid student ID at check-in</li>
+          </ul>
+          <a class="btn light" href="#tickets">Get a student pass</a>
+        </div>
+        <div class="ticket featured">
+          <h3 class="tier">Standard</h3>
+          <div class="price">€320</div>
+          <ul>
+            <li>Two-day pass</li>
+            <li>All talks &amp; workshops</li>
+            <li>Recorded sessions for 12 months</li>
+            <li>Evening reception</li>
+          </ul>
+          <a class="btn" href="#tickets">Get a standard pass</a>
+        </div>
+        <div class="ticket">
+          <h3 class="tier">Studio</h3>
+          <div class="price">€890</div>
+          <ul>
+            <li>Five passes for one team</li>
+            <li>Priority workshop seating</li>
+            <li>Invoice and team seat transfer</li>
+          </ul>
+          <a class="btn light" href="#tickets">Book for your team</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VENUE -->
+  <section id="venue" style="padding-top:0">
+    <div class="wrap">
+      <div class="g sec-head">
+        <span class="sec-num">06 — Venue</span>
+        <h2 class="sec-title">Hall Nord,<br>Lisbon.</h2>
+      </div>
+      <div class="g">
+        <div class="venue-map" role="img" aria-label="Schematic floor plan of the venue showing three stages and the terrace">
+          <div class="block" style="left:6%; top:10%; width:36%; height:34%;">Stage North</div>
+          <div class="block" style="left:48%; top:10%; width:20%; height:34%; background: var(--ink); color: var(--bg);">Stage East</div>
+          <div class="block" style="left:72%; top:10%; width:22%; height:34%; background:#2B2B2B; color: var(--bg);">Stage South</div>
+          <div class="block light" style="left:6%; top:52%; width:28%; height:36%;">Foyer</div>
+          <div class="block light" style="left:38%; top:52%; width:26%; height:36%; background:var(--surface);">Terrace</div>
+          <div class="block" style="left:68%; top:52%; width:26%; height:36%;">Workshop floor</div>
+        </div>
+        <div class="venue-info">
+          <h3>Hall Nord</h3>
+          <p>A converted tram depot on the river, twelve minutes on foot from the Cais do Sodré station.</p>
+          <dl>
+            <div><dt>Address</dt><dd>Avenida Ribeira Norte 14, Lisbon</dd></div>
+            <div><dt>Transit</dt><dd>Metro Blue Line to Cais do Sodré, then 10 min walk</dd></div>
+            <div><dt>Access</dt><dd>Step-free throughout. Quiet room on the mezzanine.</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap g">
+    <p class="foot-big">Grid<span>/</span>26</p>
+
+    <div class="foot-col">
+      <b>Conference</b>
+      <a href="#about">About</a>
+      <a href="#schedule">Schedule</a>
+      <a href="#speakers">Speakers</a>
+    </div>
+    <div class="foot-col">
+      <b>Attend</b>
+      <a href="#tickets">Tickets</a>
+      <a href="#venue">Venue</a>
+      <a href="#venue">Accessibility</a>
+    </div>
+    <div class="foot-col">
+      <b>Contact</b>
+      <a href="mailto:hello@grid26.example">hello@grid26.example</a>
+      <a href="#about">Press kit</a>
+      <a href="#about">Partnerships</a>
+    </div>
+    <div class="foot-col">
+      <b>Follow</b>
+      <a href="#about">Newsletter</a>
+      <a href="#about">Mastodon</a>
+      <a href="#about">Archive</a>
+    </div>
+
+    <div class="foot-legal">
+      <span>© 2026 Grid 26. All rights reserved.</span>
+      <span>Set in Instrument Sans and IBM Plex Sans. Built on a 12-column grid.</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

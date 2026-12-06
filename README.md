@@ -104,12 +104,16 @@ Round 6 (the version we ship), 24 requests, Claude Haiku 5.5. Accessibility meas
 Asking Haiku for accessibility fixes most of it; Polira's checks close the rest (mostly colour contrast, and buttons whose spoken name does not match their visible text, which breaks voice control), and blind judges rate the pages about the same or slightly better. It costs about 7 times as much as asking. A clean axe run is not full WCAG conformance. Every round, including the one Polira lost: [docs/AB-RESULTS.md](docs/AB-RESULTS.md).
 <!-- RESULTS:END -->
 
+## How this was built
+
+Solo, with AI assistance: Claude Code wrote most of the code under the author's direction, and the benchmark pages are written by Claude Haiku 5.5. The git history in this repository starts on 3 Dec 2026, when it was squashed to one starting commit, so it does not show earlier work. Libraries, rulebooks and the colour and font data Polira stands on are listed in [docs/CREDITS.md](docs/CREDITS.md).
+
 ## Honest limits
 
 - **The judges are language models** (Claude Opus and Claude Sonnet), not people.
 - **24 pages** is a small sample. A swing of 2 or 3 pages moves the result.
 - **First screen only.** The judges saw the first screen at desktop size.
-- **Cost and time.** A Polira run costs about 15 times as much as Haiku alone ($0.18 against $0.012 a page) and takes 3 to 4 times as long, because the model reads a brief and checks its work.
+- **Cost and time.** In round 6 a Polira run costs about 7 times as much as asking Haiku for WCAG AA ($0.24 against $0.033 a page) and takes about 2.3 times as long, because the model reads a brief and checks its work. Against Haiku with no accessibility ask it is about 20 times ($0.012 a page).
 - **The check is static.** `check_site` reads HTML and CSS; it is not a browser. A clean result means the rules pass, not that the design is good. The stars are the only taste signal.
 - **The canon is hand-written,** our reading of each style, not learned.
 - **Shared, in-memory state.** The recent-genome history and rate limits live in process memory and reset on restart. Ratings are not authenticated; a per-IP rate limit is the only guard.

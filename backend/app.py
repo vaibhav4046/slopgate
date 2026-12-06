@@ -43,6 +43,7 @@ import html as htmlmod
 import json
 import logging
 import hashlib
+from dataclasses import replace
 import inspect
 import os
 import time
@@ -787,6 +788,8 @@ def _run_rate(body: RateIn, request: Request) -> dict:
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc))
     if gid not in _ledger.emitted:
+        _ledger.sync()  # the brief may have been issued by another server instance
+    if gid not in _ledger.emitted:
         raise HTTPException(status_code=400, detail="genome_id: this server never issued that brief; rate a page built from a design_brief it returned")
     _bucket_limit(request, _rating_limiter, "ratings")
     _ledger.rate(gid, genome, body.stars)
@@ -900,6 +903,10 @@ def _design_before(html: str, source_url: str | None) -> dict:
     return lint_html(html)
 
 
+_MCP_MAIN = ("design_brief", "find_images", "check_site", "hear_page", "rate_design")
+_MCP_ORDER = (*_MCP_MAIN, "fix_site", "fix_writing", "verify_report")
+
+
 def _mcp_tools(request: Request) -> dict[str, Tool]:
     def guarded(call):
         def run(args: dict):
@@ -1010,7 +1017,10 @@ def _mcp_tools(request: Request) -> dict[str, Tool]:
                  commit=a.get("commit") or None), request)),
              read_only=False),
     ]
-    return {t.name: t for t in tools}
+    # The accessibility harness first; the earlier SlopGate tools stay available, labelled as such.
+    tools.sort(key=lambda t: _MCP_ORDER.index(t.name))
+    return {t.name: (t if t.name in _MCP_MAIN else replace(
+        t, description="Earlier SlopGate tool, not part of the accessibility harness. " + t.description)) for t in tools}
 
 
 @app.get("/mcp")
@@ -1018,7 +1028,7 @@ def mcp_get():
     # Stateless server: no event stream to open. Spec-compliant answer for GET.
     return JSONResponse(status_code=405, headers={"Allow": "POST"}, content={
         "detail": "Polira MCP endpoint: POST JSON-RPC 2.0 here (MCP Streamable HTTP, stateless).",
-        "tools": ["fix_site", "check_site", "hear_page", "fix_writing", "design_brief", "find_images", "rate_design", "verify_report"]})
+        "tools": list(_MCP_ORDER)})
 
 
 @app.post("/mcp")

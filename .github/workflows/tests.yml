@@ -1,0 +1,33 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - name: Backend tests (design, hear, MCP, guards)
+        working-directory: backend
+        run: >
+          uv run --python 3.13 --no-project --with-requirements requirements.txt --with pytest
+          python -m pytest -q tests/test_brief.py tests/test_hear.py tests/test_mcp_http.py
+          tests/test_a11y_rules.py tests/test_public_guards.py tests/test_api.py
+      - name: Round-6 table rebuilds from the committed raw data
+        run: uv run --python 3.13 --no-project python benchmarks/ab/rebuild_r6.py
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - working-directory: web
+        run: |
+          npm ci
+          npx tsc --noEmit
+          npx eslint src

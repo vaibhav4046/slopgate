@@ -1,0 +1,745 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Still Point Yoga</title>
+<meta name="description" content="Still Point is a calm, minimal yoga studio. Gentle flow, restorative practice and meditation.">
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #eef5f6;
+    --surface: #e1e9eb;
+    --ink: #0c181b;
+    --muted: #4c585a;
+    --heading: #843d32;
+    --link: #865247;
+    --accent: #865247;
+    --fill: #865247;
+    --fill-hover: #744137;
+    --on-fill: #ffffff;
+    --accent2: #e6a599;
+    --line: #b8c5c8;
+    --font-display: "Instrument Sans", "Gill Sans", "Gill Sans MT", Calibri, sans-serif;
+    --font-body: "Work Sans", Calibri, "Helvetica Neue", sans-serif;
+    --w-display: 600;
+    --lh-display: 1.1;
+    --lh-body: 1.6;
+    --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px;
+    --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 96px; --s-10: 128px;
+    --section-pad: clamp(64px, 48px + 4vw, 112px);
+    --d-fast: 200ms;
+    --d-slow: 600ms;
+    --e-out: cubic-bezier(.25, 1, .5, 1);
+    --step-0: 1rem;
+    --step-1: 1.25rem;
+    --step-2: 1.563rem;
+    --step-3: 1.953rem;
+    --step-4: 2.441rem;
+    --step-5: 3.052rem;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --bg: #0f1a1c;
+      --surface: #172427;
+      --ink: #e6eff1;
+      --muted: #aab7b9;
+      --heading: #eab5a9;
+      --link: #e6a599;
+      --accent: #e6a599;
+      --fill: #e6a599;
+      --fill-hover: #f0bcb1;
+      --on-fill: #0c181b;
+      --line: #33474b;
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #0f1a1c;
+    --surface: #172427;
+    --ink: #e6eff1;
+    --muted: #aab7b9;
+    --heading: #eab5a9;
+    --link: #e6a599;
+    --accent: #e6a599;
+    --fill: #e6a599;
+    --fill-hover: #f0bcb1;
+    --on-fill: #0c181b;
+    --line: #33474b;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: clamp(1rem, .95rem + .25vw, 1.125rem);
+    line-height: var(--lh-body);
+    text-wrap: pretty;
+    -webkit-font-smoothing: antialiased;
+    padding-inline: max(var(--s-4), env(safe-area-inset-left, 0px)) max(var(--s-4), env(safe-area-inset-right, 0px));
+    overflow-x: clip;
+  }
+  img, svg { display: block; max-inline-size: 100%; block-size: auto; }
+  [hidden] { display: none !important; }
+
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    font-weight: var(--w-display);
+    line-height: var(--lh-display);
+    letter-spacing: -0.01em;
+    color: var(--heading);
+    margin: 0 0 var(--s-5);
+    text-wrap: balance;
+  }
+  h1 { font-size: clamp(2.5rem, 1.4rem + 5vw, 5rem); }
+  h2 { font-size: clamp(1.75rem, 1.2rem + 2.4vw, 2.75rem); }
+  h3 { font-size: 1.25rem; margin-bottom: var(--s-2); }
+  p { margin: 0 0 var(--s-4); color: var(--muted); max-inline-size: 66ch; }
+  .lead { font-size: clamp(1.0625rem, 1rem + 0.4vw, 1.25rem); color: var(--ink); }
+  small { font-size: var(--step-0); color: var(--muted); }
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+
+  a { color: var(--link); text-underline-offset: 0.2em; }
+  a:hover { color: var(--ink); }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+  .skip {
+    position: absolute;
+    inset-inline-start: var(--s-4);
+    top: -100px;
+    background: var(--fill);
+    color: var(--on-fill);
+    padding: var(--s-3) var(--s-4);
+    z-index: 10;
+  }
+  .skip:focus { top: var(--s-4); }
+
+  .wrap { max-inline-size: 1040px; margin-inline: auto; }
+  section { padding-block: clamp(4rem, 7vw, 8rem); }
+
+  /* Header */
+  header {
+    position: sticky;
+    top: env(safe-area-inset-top, 0px);
+    z-index: 5;
+    background: var(--bg);
+    background: color-mix(in srgb, var(--bg) 92%, transparent);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-block-end: 1px solid transparent;
+  }
+  header.scrolled { border-block-end-color: var(--line); }
+  .nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-4);
+    min-block-size: 64px;
+    position: relative;
+  }
+  .brand-wrap { display: flex; flex-direction: column; justify-content: center; min-block-size: 44px; line-height: 1.2; text-decoration: none; }
+  .brand {
+    font-family: var(--font-display);
+    font-weight: var(--w-display);
+    font-size: 1.25rem;
+    color: var(--ink);
+    text-decoration: none;
+    letter-spacing: 0;
+  }
+  .brand-sub { font-size: var(--step-0); color: var(--muted); }
+  .nav-links { display: flex; gap: var(--s-6); list-style: none; margin: 0; padding: 0; }
+  .nav-links a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 44px;
+    padding-inline: var(--s-2);
+    text-decoration: none;
+    font-size: var(--step-0);
+    color: var(--muted);
+    transition: color var(--d-fast);
+  }
+  .nav-links a:hover { color: var(--ink); }
+  .menu-btn {
+    display: none;
+    min-block-size: 44px;
+    background: none;
+    border: 2px solid var(--ink);
+    color: var(--ink);
+    padding-inline: var(--s-4);
+    font: inherit;
+    font-size: var(--step-0);
+    cursor: pointer;
+  }
+  @media (max-width: 48rem) {
+    .menu-btn { display: inline-flex; align-items: center; }
+    .nav-links {
+      position: absolute;
+      inset-inline: 0;
+      top: 100%;
+      flex-direction: column;
+      gap: 0;
+      background: var(--bg);
+      border-block-end: 1px solid var(--line);
+      display: none;
+    }
+    .nav-links.open { display: flex; }
+    .nav-links li a {
+      display: flex;
+      min-block-size: 48px;
+      padding: var(--s-3) var(--s-4);
+      font-size: 1rem;
+    }
+    .nav-links li + li { border-block-start: 1px solid var(--line); }
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-block-size: 44px;
+    padding: var(--s-3) var(--s-6);
+    border: 2px solid var(--ink);
+    border-radius: 0;
+    background: var(--fill);
+    color: var(--on-fill);
+    font: 600 1rem/1.2 var(--font-body);
+    letter-spacing: 0.01em;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color var(--d-fast) var(--e-out), color var(--d-fast) var(--e-out), transform var(--d-fast) var(--e-out);
+  }
+  .btn:hover { background: var(--ink); color: var(--bg); }
+  .btn:active { transform: translate3d(0, 1px, 0); }
+  .btn-ghost { background: transparent; color: var(--ink); }
+  .btn-ghost:hover { background: var(--ink); color: var(--bg); }
+
+  /* Hero */
+  .hero { padding-block: clamp(48px, 6vw, 96px) clamp(64px, 7vw, 128px); min-block-size: 70svh; }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--s-7);
+    align-items: start;
+  }
+  .hero h1 { margin-block-end: var(--s-7); }
+  .hero h1 .stack-line { display: block; }
+  .hero-text { min-inline-size: 0; }
+  .hero-text .lead { margin-block-end: var(--s-7); }
+  .hero-actions { display: flex; gap: var(--s-3); flex-wrap: wrap; }
+  .hero-art { margin: 0; min-inline-size: 0; }
+  .hero-art svg { inline-size: 100%; block-size: auto; aspect-ratio: 4 / 3; }
+  .hero-art figcaption { margin-block-start: var(--s-3); }
+  @media (min-width: 48rem) {
+    .hero h1 .stack-line { white-space: nowrap; }
+    .hero h1 { margin-inline-end: -4vw; }
+  }
+  @media (max-width: 48rem) {
+    .hero-grid { grid-template-columns: minmax(0, 1fr); }
+  }
+
+  /* Divider */
+  .rule { border: 0; border-block-start: 1px solid var(--line); margin: 0; }
+
+  /* Two column */
+  .split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    gap: clamp(32px, 6vw, 96px);
+    align-items: start;
+  }
+  @media (max-width: 48rem) { .split { grid-template-columns: minmax(0, 1fr); } }
+
+  /* Classes: ruled list */
+  .classes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 0 var(--s-5);
+    margin-block-start: var(--s-7);
+    list-style: none;
+    padding: 0;
+  }
+  .class-card {
+    padding-block: var(--s-6);
+    border-block-start: 1px solid var(--ink);
+    min-inline-size: 0;
+  }
+  .class-card .tag {
+    display: block;
+    font-size: var(--step-0);
+    color: var(--link);
+    margin-block-end: var(--s-3);
+  }
+  .class-card p { font-size: 1rem; margin-block-end: 0; }
+
+  /* Schedule */
+  .filters { display: flex; gap: var(--s-2); flex-wrap: wrap; margin-block-start: var(--s-5); }
+  .filters button {
+    min-block-size: 44px;
+    background: none;
+    border: 2px solid var(--line);
+    color: var(--ink);
+    padding-inline: var(--s-4);
+    font: inherit;
+    font-size: var(--step-0);
+    cursor: pointer;
+    transition: border-color var(--d-fast), background-color var(--d-fast);
+  }
+  .filters button:hover { border-color: var(--ink); }
+  .filters button[aria-pressed="true"] {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: var(--bg);
+  }
+  .table-wrap {
+    overflow-x: auto;
+    min-inline-size: 0;
+    margin-block-start: var(--s-6);
+  }
+  .schedule { inline-size: 100%; border-collapse: collapse; font-size: 1rem; min-inline-size: 560px; }
+  .schedule th, .schedule td {
+    text-align: start;
+    padding: var(--s-4) var(--s-3);
+    border-block-end: 1px solid var(--line);
+    vertical-align: top;
+  }
+  .schedule th {
+    font-weight: 600;
+    font-size: var(--step-0);
+    color: var(--muted);
+  }
+  .schedule td.time { color: var(--muted); white-space: nowrap; }
+  .schedule td.name { font-family: var(--font-display); font-weight: var(--w-display); font-size: 1.125rem; color: var(--ink); }
+  .schedule td.level { color: var(--muted); }
+
+  /* Quote band */
+  .quote { background: var(--surface); }
+  .quote blockquote { margin: 0 auto; max-inline-size: 30em; text-align: center; }
+  .quote blockquote p {
+    font-family: var(--font-display);
+    font-weight: var(--w-display);
+    font-size: clamp(1.375rem, 1.1rem + 1.4vw, 1.875rem);
+    line-height: 1.4;
+    color: var(--ink);
+    margin: 0 auto;
+    max-inline-size: none;
+  }
+  .quote cite {
+    display: block;
+    margin-block-start: var(--s-5);
+    font-style: normal;
+    font-size: var(--step-0);
+    color: var(--muted);
+  }
+
+  /* Pricing */
+  .prices {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: var(--s-5);
+    margin-block-start: var(--s-7);
+  }
+  .price {
+    border: 1px solid var(--line);
+    padding: var(--s-6) var(--s-5);
+    min-inline-size: 0;
+  }
+  .price .amount {
+    font-family: var(--font-display);
+    font-weight: var(--w-display);
+    font-size: 2.5rem;
+    line-height: 1.1;
+    color: var(--ink);
+    margin-block: var(--s-3) var(--s-2);
+  }
+  .price .amount small { font-size: var(--step-0); color: var(--muted); font-family: var(--font-body); font-weight: 400; }
+  .price ul { list-style: none; padding: 0; margin: var(--s-5) 0 0; font-size: 1rem; color: var(--muted); }
+  .price li { padding-block: var(--s-2); border-block-start: 1px solid var(--line); }
+  .price li:first-child { border-block-start: 0; }
+
+  /* Visit */
+  .visit-list { margin: 0; padding: 0; }
+  .visit-list > div { padding-block: var(--s-4); border-block-start: 1px solid var(--line); }
+  .visit-list > div:last-child { border-block-end: 1px solid var(--line); }
+  .visit-list dt {
+    font-size: var(--step-0);
+    color: var(--muted);
+    margin-block-end: var(--s-1);
+  }
+  .visit-list dd { margin: 0; color: var(--ink); }
+  .visit-list a { color: var(--link); }
+
+  form.signup { display: grid; gap: var(--s-4); margin-block-start: var(--s-2); }
+  form.signup label { display: grid; gap: var(--s-2); font-size: var(--step-0); color: var(--ink); }
+  form.signup input, form.signup select {
+    font: inherit;
+    font-size: 1rem;
+    min-block-size: 44px;
+    padding: var(--s-3) var(--s-4);
+    border: 2px solid var(--ink);
+    background: var(--bg);
+    color: var(--ink);
+    border-radius: 0;
+    inline-size: 100%;
+  }
+  form.signup input[aria-invalid="true"] { border-color: var(--link); }
+  form.signup .hint { font-size: var(--step-0); color: var(--muted); margin: 0; }
+  form.signup .btn { justify-self: start; }
+  form.signup .msg { font-size: 1rem; color: var(--ink); min-block-size: 1.5em; margin: 0; }
+
+  footer {
+    border-block-start: 1px solid var(--line);
+    padding-block: var(--s-7) var(--s-8);
+    font-size: var(--step-0);
+    color: var(--muted);
+  }
+  .foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: var(--s-4); align-items: center; }
+  .foot p { margin: 0; font-size: var(--step-0); }
+  .theme-btn {
+    min-block-size: 44px;
+    background: none;
+    border: 2px solid var(--line);
+    color: var(--ink);
+    padding-inline: var(--s-4);
+    font: inherit;
+    font-size: var(--step-0);
+    cursor: pointer;
+  }
+
+  /* Motion: opacity-only, reduced-motion safe */
+  @media (prefers-reduced-motion: no-preference) {
+    .rv { animation: fade var(--d-slow) var(--e-out) both; animation-delay: calc(var(--i, 0) * 90ms); }
+    @keyframes fade { from { opacity: 0; } }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .btn { transition: none; }
+  }
+  @media (forced-colors: active) {
+    .btn, .filters button, .menu-btn, .theme-btn { border: 2px solid ButtonText; }
+  }
+
+  /* Polira check fixes: tap targets, high contrast, scroll reveal */
+  a.btn, nav a, button, [class*=btn] { min-height: 44px; }
+  a.btn, nav a { display: inline-flex; align-items: center; }
+  @media (prefers-contrast: more) { body { color: #0c181b; } }
+  @media (forced-colors: active) { .btn, button { border: 1px solid ButtonText; } }
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      main section > * { animation: reveal linear forwards; animation-timeline: view(); animation-range: entry 0% entry 40%; }
+      @keyframes reveal { from { opacity: 0; transform: translate3d(0, 1.5rem, 0); } }
+    }
+  }
+</style>
+</head>
+<body>
+
+<a href="#main" class="skip">Skip to content</a>
+
+<header id="top">
+  <nav class="wrap nav" aria-label="Main">
+    <a href="#top" class="brand-wrap">
+      <span class="brand">Still Point</span>
+      <span class="brand-sub">Yoga &amp; Meditation Studio</span>
+    </a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="links">Menu</button>
+    <ul class="nav-links" id="links">
+      <li><a href="#practice">Practice</a></li>
+      <li><a href="#classes">Classes</a></li>
+      <li><a href="#schedule">Schedule</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#visit">Visit</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-text rv" style="--i:0">
+        <h1>
+          <span class="stack-line">Slow down.</span>
+          <span class="stack-line">Breathe.</span>
+          <span class="stack-line">Return to yourself.</span>
+        </h1>
+        <p class="lead">Still Point is a quiet room for unhurried movement, deliberate breath and rest. Come as you are.</p>
+        <div class="hero-actions">
+          <a href="#schedule" class="btn">View schedule</a>
+          <a href="#visit" class="btn btn-ghost">Visit the studio</a>
+        </div>
+      </div>
+      <figure class="hero-art rv" style="--i:1">
+        <svg viewBox="0 0 560 420" role="img" aria-label="A rolled yoga mat resting on a pale floor beneath soft arcs of light" xmlns="http://www.w3.org/2000/svg">
+          <rect width="560" height="420" style="fill:var(--surface)"/>
+          <path d="M60 300 A220 220 0 0 1 500 300" fill="none" style="stroke:var(--line)" stroke-width="2"/>
+          <path d="M110 300 A170 170 0 0 1 450 300" fill="none" style="stroke:var(--line)" stroke-width="2"/>
+          <path d="M160 300 A120 120 0 0 1 400 300" fill="none" style="stroke:var(--accent2)" stroke-width="2"/>
+          <rect x="0" y="300" width="560" height="120" style="fill:var(--bg)"/>
+          <rect x="150" y="282" width="280" height="56" style="fill:var(--accent)"/>
+          <rect x="138" y="282" width="24" height="56" style="fill:var(--ink)"/>
+          <rect x="150" y="296" width="280" height="2" style="fill:var(--bg)" opacity="0.5"/>
+        </svg>
+        <figcaption>A quiet corner of the studio, drawn for this page.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <hr class="rule">
+
+  <section id="practice">
+    <div class="wrap split">
+      <div class="reveal">
+        <h2>Less noise. More room.</h2>
+      </div>
+      <div class="reveal">
+        <p class="lead">We believe a good practice does not need to be hard to be meaningful. Our classes are small, unhurried and designed to meet your body where it is today.</p>
+        <p>Every session begins and ends in stillness. Between, you will move with attention, rest when you need to and leave with a clearer mind. Beginners are always welcome, and no prior experience is needed.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="classes">
+    <div class="wrap">
+      <div class="reveal">
+        <h2>Find your pace</h2>
+      </div>
+      <ul class="classes reveal">
+        <li class="class-card">
+          <span class="tag">Gentle</span>
+          <h3>Morning Flow</h3>
+          <p>A soft, breath-led sequence to begin the day. Suitable for all levels.</p>
+        </li>
+        <li class="class-card">
+          <span class="tag">Restorative</span>
+          <h3>Evening Rest</h3>
+          <p>Long holds, supported poses and quiet. Designed to help the body let go.</p>
+        </li>
+        <li class="class-card">
+          <span class="tag">Stillness</span>
+          <h3>Breath &amp; Meditation</h3>
+          <p>Guided breathwork followed by seated meditation. No movement required.</p>
+        </li>
+        <li class="class-card">
+          <span class="tag">Strength</span>
+          <h3>Mindful Strength</h3>
+          <p>Steady, controlled work for core and balance, with time to notice each change.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="quote">
+    <div class="wrap reveal">
+      <blockquote>
+        <p>&ldquo;Almost everything will work again if you unplug it for a few minutes, including you.&rdquo;</p>
+        <cite>Anne Lamott</cite>
+      </blockquote>
+    </div>
+  </section>
+
+  <section id="schedule">
+    <div class="wrap">
+      <div class="reveal">
+        <p class="eyebrow">Weekly schedule</p>
+        <h2>When to come in</h2>
+        <div class="filters" role="group" aria-label="Filter by class type">
+          <button type="button" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" data-filter="Gentle" aria-pressed="false">Gentle</button>
+          <button type="button" data-filter="Restorative" aria-pressed="false">Restorative</button>
+          <button type="button" data-filter="Stillness" aria-pressed="false">Stillness</button>
+          <button type="button" data-filter="Strength" aria-pressed="false">Strength</button>
+        </div>
+      </div>
+      <div class="table-wrap reveal" tabindex="0" role="region" aria-label="Weekly class schedule, scrollable">
+        <table class="schedule">
+          <caption class="sr-only">Weekly class schedule</caption>
+          <thead>
+            <tr><th scope="col">Day</th><th scope="col">Time</th><th scope="col">Class</th><th scope="col">Level</th><th scope="col">Teacher</th></tr>
+          </thead>
+          <tbody id="scheduleBody">
+            <tr data-type="Gentle"><td>Monday</td><td class="time">7:00 am</td><td class="name">Morning Flow</td><td class="level">All levels</td><td>Maya</td></tr>
+            <tr data-type="Stillness"><td>Monday</td><td class="time">6:30 pm</td><td class="name">Breath &amp; Meditation</td><td class="level">All levels</td><td>Daniel</td></tr>
+            <tr data-type="Strength"><td>Tuesday</td><td class="time">12:15 pm</td><td class="name">Mindful Strength</td><td class="level">Intermediate</td><td>Priya</td></tr>
+            <tr data-type="Restorative"><td>Wednesday</td><td class="time">7:00 pm</td><td class="name">Evening Rest</td><td class="level">All levels</td><td>Maya</td></tr>
+            <tr data-type="Gentle"><td>Thursday</td><td class="time">7:00 am</td><td class="name">Morning Flow</td><td class="level">All levels</td><td>Priya</td></tr>
+            <tr data-type="Strength"><td>Friday</td><td class="time">5:30 pm</td><td class="name">Mindful Strength</td><td class="level">Intermediate</td><td>Daniel</td></tr>
+            <tr data-type="Restorative"><td>Saturday</td><td class="time">9:00 am</td><td class="name">Evening Rest</td><td class="level">All levels</td><td>Maya</td></tr>
+            <tr data-type="Stillness"><td>Sunday</td><td class="time">8:30 am</td><td class="name">Breath &amp; Meditation</td><td class="level">All levels</td><td>Daniel</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="wrap">
+      <div class="reveal">
+        <p class="eyebrow">Membership</p>
+        <h2>Simple, flexible plans</h2>
+        <p class="lead">Try a first class on us. Then choose what suits your rhythm.</p>
+      </div>
+      <div class="prices reveal">
+        <div class="price">
+          <h3>Drop-in</h3>
+          <div class="amount">$22 <small>/ class</small></div>
+          <ul>
+            <li>Any class, any level</li>
+            <li>Valid for 60 days</li>
+          </ul>
+        </div>
+        <div class="price">
+          <h3>Monthly</h3>
+          <div class="amount">$145 <small>/ month</small></div>
+          <ul>
+            <li>Unlimited classes</li>
+            <li>Pause or cancel anytime</li>
+          </ul>
+        </div>
+        <div class="price">
+          <h3>Ten Class Pass</h3>
+          <div class="amount">$190 <small>/ pass</small></div>
+          <ul>
+            <li>Ten classes, six months</li>
+            <li>Shareable with a friend</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="visit">
+    <div class="wrap split">
+      <div class="reveal">
+        <h2>Come sit with us</h2>
+        <dl class="visit-list">
+          <div><dt>Address</dt><dd>214 Juniper Lane, Second Floor</dd></div>
+          <div><dt>Hours</dt><dd>Mon&ndash;Fri 6:30 am &ndash; 8:30 pm<br>Sat &amp; Sun 8:00 am &ndash; 12:00 pm</dd></div>
+          <div><dt>Phone</dt><dd><a href="tel:+15550142290">(555) 014-2290</a></dd></div>
+          <div><dt>Email</dt><dd><a href="mailto:hello@stillpoint.example">hello@stillpoint.example</a></dd></div>
+        </dl>
+      </div>
+      <div class="reveal">
+        <h3>Begin with a free class</h3>
+        <p>Leave your name and email and we will hold a place for you in your first session.</p>
+        <form class="signup" id="signup" novalidate>
+          <label for="f-name">Name</label>
+          <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="msg">
+          <label for="f-email">Email</label>
+          <input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="msg">
+          <label for="f-class">Preferred class</label>
+          <select id="f-class" name="class">
+            <option>Morning Flow</option>
+            <option>Evening Rest</option>
+            <option>Breath &amp; Meditation</option>
+            <option>Mindful Strength</option>
+          </select>
+          <button class="btn" type="submit">Reserve my place</button>
+          <p class="msg" id="msg" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <p>&copy; <span id="year"></span> Still Point Yoga. All rights reserved.</p>
+    <button class="theme-btn" id="themeBtn" type="button" aria-pressed="false">Dark mode</button>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    document.documentElement.classList.add('js');
+
+    var header = document.querySelector('header');
+    var menuBtn = document.getElementById('menuBtn');
+    var links = document.getElementById('links');
+
+    window.addEventListener('scroll', function () {
+      header.classList.toggle('scrolled', window.scrollY > 8);
+    }, { passive: true });
+
+    menuBtn.addEventListener('click', function () {
+      var open = links.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(open));
+    });
+    links.addEventListener('click', function (e) {
+      if (e.target.tagName === 'A') {
+        links.classList.remove('open');
+        menuBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    // Schedule filter
+    var filterButtons = document.querySelectorAll('.filters button');
+    var rows = document.querySelectorAll('#scheduleBody tr');
+    filterButtons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var f = btn.getAttribute('data-filter');
+        filterButtons.forEach(function (b) { b.setAttribute('aria-pressed', String(b === btn)); });
+        rows.forEach(function (r) {
+          r.hidden = !(f === 'all' || r.getAttribute('data-type') === f);
+        });
+      });
+    });
+
+    // Signup form (front-end only)
+    var form = document.getElementById('signup');
+    var msg = document.getElementById('msg');
+    var emailInput = document.getElementById('f-email');
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var name = form.name.value.trim();
+      var email = form.email.value.trim();
+      var ok = !!name && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      emailInput.setAttribute('aria-invalid', String(!ok));
+      if (!ok) {
+        msg.textContent = 'Please enter your name and a valid email.';
+        return;
+      }
+      msg.textContent = 'Thank you, ' + name + '. We will be in touch to confirm your place.';
+      form.reset();
+      emailInput.removeAttribute('aria-invalid');
+    });
+
+    // Gentle reveal on scroll
+    var reveals = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+        });
+      }, { threshold: 0.12 });
+      reveals.forEach(function (el) { io.observe(el); });
+    } else {
+      reveals.forEach(function (el) { el.classList.add('in'); });
+    }
+
+    // Theme toggle
+    var root = document.documentElement;
+    var themeBtn = document.getElementById('themeBtn');
+    function isDark() {
+      var explicit = root.getAttribute('data-theme');
+      if (explicit) return explicit === 'dark';
+      return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    }
+    function syncLabel() { themeBtn.setAttribute('aria-pressed', String(isDark())); }
+    themeBtn.addEventListener('click', function () {
+      root.setAttribute('data-theme', isDark() ? 'light' : 'dark');
+      syncLabel();
+    });
+    syncLabel();
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  })();
+</script>
+</body>
+</html>

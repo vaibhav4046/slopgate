@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Pawtrail: reliable, insured dog walking and pet care across Leeds. Solo walks, group walks, drop-ins and home visits.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Pawtrail | Dog Walking in Leeds</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400;700&family=Jost:wght@400;600&display=swap">
+<style>
+  :root{color-scheme:dark;--bg:#0b0a08;--surface:#161412;--ink:#f7f1e7;--muted:#c2bdb5;--heading:#e7958f;--link:#d6be83;--accent:#d6be83;--fill:#d6be83;--fill-hover:#ead196;--on-fill:#151107;--accent2:#cc8b86;--line:#322e26;--field:#8c8478;--error:#ff8a80;--font-display:"Bodoni Moda",Georgia,"Times New Roman",serif;--font-body:"Jost",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--w-display:700;--step-0:1rem;--step-1:1.25rem;--step-2:1.563rem;--step-3:1.953rem;--step-4:2.441rem;--step-5:3.052rem;--lh-display:.95;--track-display:-.025em;--lh-body:1.5;--s-1:.25rem;--s-2:.5rem;--s-3:.75rem;--s-4:1rem;--s-5:1.5rem;--s-6:2rem;--s-7:3rem;--s-8:4rem;--d-fast:200ms;--d-slow:600ms;--e-out:cubic-bezier(.25,1,.5,1)}
+  *{box-sizing:border-box}
+  body{margin:0;background-color:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:clamp(1rem,.95rem + .25vw,1.125rem);line-height:var(--lh-body);text-wrap:pretty;padding-inline-start:max(16px,env(safe-area-inset-left,0px));padding-inline-end:max(16px,env(safe-area-inset-right,0px));overflow-x:clip}
+  h1,h2,h3{font-family:var(--font-display);font-weight:var(--w-display);line-height:var(--lh-display);letter-spacing:var(--track-display);color:var(--heading);margin:0 0 var(--s-5);text-wrap:balance}
+  h1{font-size:var(--step-5)}
+  h2{font-size:var(--step-3)}
+  h3{font-size:var(--step-1)}
+  p{margin:0 0 1em}
+  p,li{max-width:62ch}
+  body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+  .wrap{max-width:72rem;margin-inline:auto;padding-inline:1.5rem}
+  section{padding-block:clamp(4rem,7vw,8rem)}
+  figcaption{font-size:var(--step-0);color:var(--muted)}
+  a{color:var(--link);text-underline-offset:.2em}
+  a:hover{color:var(--ink)}
+  :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+  .skip{position:absolute;inset-inline-start:-999px;top:auto;display:inline-flex;align-items:center;min-height:44px;background:var(--fill);color:var(--on-fill);padding:var(--s-2) var(--s-4);z-index:50}
+  .skip:focus{inset-inline-start:1rem;top:1rem}
+  .eyebrow{display:block;font-size:var(--step-0);color:var(--link);margin-bottom:var(--s-3)}
+  .lead{font-size:var(--step-1);color:var(--muted);max-width:60ch}
+  .section-head{margin-bottom:var(--s-7)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.75em 1.4em;border:2px solid var(--fill);background:var(--fill);color:var(--on-fill);font:600 var(--step-0)/1 var(--font-body);text-decoration:none;cursor:pointer;border-radius:0;transition:transform var(--d-fast) var(--e-out),background-color var(--d-fast),color var(--d-fast),border-color var(--d-fast)}
+  .btn:hover{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+  .btn:active{transform:translate3d(0,1px,0)}
+  .btn-line{background:transparent;color:var(--ink);border-color:var(--ink)}
+  .btn-line:hover{background:var(--ink);color:var(--bg)}
+  a.btn,nav a{display:inline-flex;align-items:center}
+  a.btn,button,nav a,[class*=btn]{min-height:44px}
+  header.site{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);background:color-mix(in srgb,var(--bg) 92%,transparent);border-bottom:1px solid var(--line)}
+  .nav{position:relative;display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:72px}
+  .logo{display:flex;align-items:center;gap:var(--s-2);min-height:44px;font-family:var(--font-display);font-weight:700;font-size:var(--step-1);color:var(--ink);text-decoration:none}
+  .logo svg{width:28px;height:28px;fill:var(--fill)}
+  .nav-links{display:flex;gap:clamp(1rem,2.5vw,2rem);align-items:center}
+  .nav-links a{display:inline-flex;align-items:center;min-height:44px;padding-inline:var(--s-2);color:var(--ink);text-decoration:none;font-weight:600}
+  .nav-links a:hover{color:var(--link)}
+  .nav-links a.btn{padding:var(--s-2) var(--s-5);margin-inline:var(--s-2);min-height:44px;color:var(--on-fill)}
+  .nav-links a.btn:hover{color:var(--bg)}
+  .menu-toggle{display:none;background:none;border:1px solid var(--ink);border-radius:0;min-height:44px;padding:var(--s-2) var(--s-4);color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
+  @media (max-width:760px){
+    .menu-toggle{display:inline-flex;align-items:center}
+    .nav-links{display:none;position:absolute;inset-inline:0;top:100%;flex-direction:column;align-items:stretch;gap:0;background:var(--surface);border-bottom:1px solid var(--line);padding-block:var(--s-2)}
+    .nav-links.open{display:flex}
+    .nav-links a{padding:var(--s-3) var(--s-4)}
+    .nav-links a.btn{margin:var(--s-2) var(--s-4)}
+  }
+  .hero{padding-block:clamp(3rem,6vw,6rem) clamp(4rem,7vw,7rem)}
+  .bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--s-4)}
+  .bento>*{min-width:0}
+  .hero .lead-tile{grid-column:1 / span 4;grid-row:1 / span 2;display:flex;flex-direction:column;justify-content:center;padding:var(--s-2) var(--s-5) var(--s-2) 0}
+  .hero .lead-tile p.lead{margin-bottom:var(--s-5)}
+  .hero .photo{grid-column:5 / span 2;grid-row:1;margin:0;background:var(--surface);border:1px solid var(--line)}
+  .hero .photo img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+  .hero .photo figcaption{padding:var(--s-2) var(--s-3)}
+  .hero .report{grid-column:5 / span 2;grid-row:2;position:relative;background:var(--surface);border:1px solid var(--line);padding:var(--s-6)}
+  .hero .trust-tile{grid-column:1 / -1;display:flex;flex-wrap:wrap;gap:var(--s-2) var(--s-5);border-top:1px solid var(--line);padding-top:var(--s-5);margin:0;font-size:var(--step-0);color:var(--muted)}
+  .hero .trust-tile span::before{content:"\2713\00a0";color:var(--link);font-weight:700}
+  .hero .cta-row{display:flex;flex-wrap:wrap;gap:var(--s-3)}
+  .report .badge{position:absolute;top:-12px;right:var(--s-4);background:var(--accent);color:#151107;font-weight:600;font-size:var(--step-0);padding:var(--s-1) var(--s-3)}
+  .report h2{font-size:var(--step-1);text-align:start;margin-bottom:var(--s-4)}
+  .big-paw{width:56px;height:56px;margin:0 0 var(--s-4);fill:var(--fill)}
+  .walk-summary{border-top:1px solid var(--line);padding-top:var(--s-3);margin:0}
+  .walk-summary div{display:flex;justify-content:space-between;gap:var(--s-4);padding:var(--s-2) 0;font-size:var(--step-0);border-bottom:1px dotted var(--line)}
+  .walk-summary dt{color:var(--muted)}
+  .walk-summary dd{margin:0;font-weight:600;text-align:end}
+  @media (max-width:860px){
+    .bento{grid-template-columns:minmax(0,1fr)}
+    .hero .lead-tile,.hero .photo,.hero .report,.hero .trust-tile{grid-column:1 / -1;grid-row:auto}
+    .hero .lead-tile{padding:0 0 var(--s-5)}
+  }
+  .band{background:var(--surface);border-block:1px solid var(--line)}
+  .cards{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--s-4)}
+  .card{background:var(--bg);border:1px solid var(--line);padding:var(--s-6);min-width:0;display:flex;flex-direction:column}
+  .card:nth-child(1),.card:nth-child(2){grid-column:span 3}
+  .card:nth-child(3){grid-column:span 2}
+  .card:nth-child(4){grid-column:span 4}
+  .card p{color:var(--muted);margin-bottom:0}
+  @media (max-width:860px){.cards{grid-template-columns:minmax(0,1fr)}.card:nth-child(n){grid-column:1 / -1}}
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--s-6);counter-reset:step;list-style:none;padding:0;margin:0}
+  .steps li{position:relative;padding-top:var(--s-5);border-top:1px solid var(--line);min-width:0;max-width:none}
+  .steps li::before{counter-increment:step;content:counter(step);display:block;font-family:var(--font-display);font-size:var(--step-3);color:var(--link);line-height:1;margin-bottom:var(--s-4)}
+  .steps p{color:var(--muted)}
+  .pricing{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:var(--s-4);align-items:stretch}
+  .price{background:var(--surface);border:1px solid var(--line);padding:var(--s-6);display:flex;flex-direction:column;min-width:0}
+  .price.featured{border:2px solid var(--fill)}
+  .price .amount{font-family:var(--font-display);font-size:var(--step-3);font-weight:700;color:var(--ink);margin:var(--s-1) 0}
+  .price .amount small{font-family:var(--font-body);font-size:var(--step-0);font-weight:400;color:var(--muted)}
+  .price ul{list-style:none;padding:0;margin:var(--s-4) 0 var(--s-5);color:var(--muted);flex:1}
+  .price li{padding:var(--s-1) 0 var(--s-1) var(--s-6);position:relative}
+  .price li::before{content:"\2713";position:absolute;inset-inline-start:0;color:var(--link);font-weight:700}
+  .pill{align-self:flex-start;font-size:var(--step-0);font-weight:600;text-transform:uppercase;letter-spacing:.08em;background:var(--fill);color:var(--on-fill);padding:var(--s-1) var(--s-2);margin-bottom:var(--s-3)}
+  .fine{font-size:var(--step-0);color:var(--muted);margin-top:var(--s-6);max-width:70ch}
+  .areas{display:flex;flex-wrap:wrap;gap:var(--s-2);list-style:none;padding:0;margin:var(--s-5) 0 0}
+  .areas li{background:var(--surface);border:1px solid var(--line);padding:var(--s-2) var(--s-4);font-weight:600;max-width:none}
+  .about{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,4rem);align-items:center}
+  .about .quote{border-inline-start:3px solid var(--accent);padding:var(--s-1) 0 var(--s-1) var(--s-5);font-family:var(--font-display);font-size:var(--step-2);color:var(--ink);margin:var(--s-6) 0 0}
+  .checks{display:grid;gap:var(--s-4)}
+  .check{display:flex;gap:var(--s-4);align-items:flex-start;background:var(--surface);border:1px solid var(--line);padding:var(--s-5);min-width:0}
+  .check strong{display:block;font-family:var(--font-display);font-size:var(--step-1);color:var(--heading);font-weight:700}
+  .check span{color:var(--muted);font-size:var(--step-0)}
+  @media (max-width:860px){.about{grid-template-columns:minmax(0,1fr)}}
+  .faq{max-width:46rem}
+  details{background:var(--surface);border:1px solid var(--line);padding:0 var(--s-5);margin-bottom:var(--s-3)}
+  summary{cursor:pointer;font-weight:600;font-size:var(--step-1);padding:var(--s-4) 0;min-height:44px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:var(--s-4);color:var(--ink)}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";font-size:var(--step-3);line-height:1;color:var(--link)}
+  details[open] summary::after{content:"\2212"}
+  details p{color:var(--muted);margin:0 0 var(--s-5)}
+  .booking{background:var(--surface);border:1px solid var(--line);padding:clamp(var(--s-6),5vw,var(--s-7));display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(var(--s-5),4vw,var(--s-7));align-items:start}
+  .booking .lead{color:var(--muted)}
+  .form{display:grid;gap:var(--s-4);min-width:0}
+  .form .row{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-4)}
+  .form label{display:grid;gap:var(--s-1);font-weight:600;font-size:var(--step-0);min-width:0}
+  .form input,.form select,.form textarea{font:inherit;font-weight:400;color:var(--ink);background:var(--bg);border:1px solid var(--field);border-radius:0;padding:var(--s-3) var(--s-3);width:100%;min-width:0;min-height:44px}
+  .form input::placeholder,.form textarea::placeholder{color:var(--muted);opacity:1}
+  .form textarea{min-height:96px;resize:vertical}
+  .form input[aria-invalid="true"],.form select[aria-invalid="true"],.form textarea[aria-invalid="true"]{border-color:var(--error);border-width:2px}
+  .form .btn{width:100%}
+  .form .hint{font-size:var(--step-0);color:var(--muted);margin:0}
+  .form .status{font-weight:600;color:var(--link);margin:0;min-height:1.5em}
+  .form .status.error{color:var(--error)}
+  @media (max-width:860px){.booking{grid-template-columns:minmax(0,1fr)}}
+  @media (max-width:520px){.form .row{grid-template-columns:minmax(0,1fr)}}
+  footer.site-foot{padding-block:var(--s-7) var(--s-8);border-top:1px solid var(--line);color:var(--muted);font-size:var(--step-0)}
+  .foot-grid{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--s-6)}
+  .foot-grid nav{display:flex;flex-wrap:wrap;gap:var(--s-5)}
+  .foot-grid a{color:var(--muted);text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+  .foot-grid a:hover{color:var(--ink)}
+  @media (prefers-reduced-motion:no-preference){
+    .rv{animation:fade var(--d-slow) var(--e-out) both;animation-delay:calc(var(--i,0)*90ms)}
+    @keyframes fade{from{opacity:0}}
+    @supports (animation-timeline:view()){
+      main section>*{animation:reveal linear forwards;animation-timeline:view();animation-range:entry 0% entry 40%}
+      @keyframes reveal{from{opacity:0;transform:translate3d(0,1.5rem,0)}}
+    }
+  }
+  @media (prefers-reduced-motion:reduce){.btn{transition:none}html{scroll-behavior:auto}}
+  html{scroll-behavior:smooth}
+  @media (prefers-contrast:more){:root{--muted:var(--ink);--line:currentColor}}
+  @media (forced-colors:active){.btn{border:1px solid}}
+</style>
+</head>
+<body id="top">
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="logo" href="#top" aria-label="Pawtrail home">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="14" cy="26" rx="6" ry="8"/><ellipse cx="26" cy="14" rx="6" ry="8"/><ellipse cx="38" cy="14" rx="6" ry="8"/><ellipse cx="50" cy="26" rx="6" ry="8"/><path d="M32 30c-9 0-17 12-17 19 0 5 4 7 8 7 4-2 6-3 9-3s5 1 9 3c4 0 8-2 8-7 0-7-8-19-17-19z"/></svg>
+      Pawtrail
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav class="nav-links" id="menu" aria-label="Main">
+      <a href="#services">Services</a>
+      <a href="#how">How it works</a>
+      <a href="#pricing">Prices</a>
+      <a href="#areas">Areas</a>
+      <a href="#faq">FAQ</a>
+      <a href="#book" class="btn">Book a walk</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero">
+    <div class="wrap bento">
+      <div class="lead-tile">
+        <h1 class="rv" style="--i:1">Happy dogs, <br>trusted walkers.</h1>
+        <p class="lead rv" style="--i:2">Dog walking in Leeds. Pawtrail gives your dog safe, sociable, well-paced walks across Leeds, with a named local walker, live updates after every outing and a home visit that feels like family.</p>
+        <div class="cta-row rv" style="--i:3">
+          <a class="btn" href="#book">Book a free meet &amp; greet</a>
+          <a class="btn btn-line" href="#services">See our services</a>
+        </div>
+      </div>
+
+      <figure class="photo rv" style="--i:2">
+        <img src="https://cdn.stocksnap.io/img-thumbs/960w/GJJ6TGNARW.jpg" width="960" height="640" alt="A dog out on a walk" loading="eager" fetchpriority="high">
+        <figcaption>Photo: Matt Bango, CC0 (public domain), via Openverse</figcaption>
+      </figure>
+
+      <aside class="report rv" style="--i:3" aria-label="Example walk summary">
+        <span class="badge">Live update</span>
+        <svg class="big-paw" viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="14" cy="26" rx="6" ry="8"/><ellipse cx="26" cy="14" rx="6" ry="8"/><ellipse cx="38" cy="14" rx="6" ry="8"/><ellipse cx="50" cy="26" rx="6" ry="8"/><path d="M32 30c-9 0-17 12-17 19 0 5 4 7 8 7 4-2 6-3 9-3s5 1 9 3c4 0 8-2 8-7 0-7-8-19-17-19z"/></svg>
+        <h2>Example walk report</h2>
+        <dl class="walk-summary">
+          <div><dt>Route</dt><dd>Hyde Park loop</dd></div>
+          <div><dt>Duration</dt><dd>45 minutes</dd></div>
+          <div><dt>Distance</dt><dd>3.2 km</dd></div>
+          <div><dt>Walk companions</dt><dd>2 dogs</dd></div>
+          <div><dt>Water &amp; treats</dt><dd>Given</dd></div>
+          <div><dt>Photo sent</dt><dd>Yes</dd></div>
+        </dl>
+      </aside>
+
+      <div class="trust-tile rv" style="--i:4">
+        <span>Fully insured</span>
+        <span>DBS-checked walkers</span>
+        <span>Pet first-aid trained</span>
+        <span>Max 4 dogs per walk</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="services" class="band">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Services</span>
+        <h2>Care that fits your dog</h2>
+        <p class="lead">From a daily lunchtime stroll to a week of holiday cover, every booking is tailored to your dog's age, energy and temperament.</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <h3>Solo walks</h3>
+          <p>One-to-one time with your dog for a full walk at the pace they enjoy, with sniff breaks and a relaxed route.</p>
+        </article>
+        <article class="card">
+          <h3>Small group walks</h3>
+          <p>Up to four well-matched dogs, grouped by size and play style, so your dog gets social time without the chaos.</p>
+        </article>
+        <article class="card">
+          <h3>Drop-in visits</h3>
+          <p>Short visits to feed, toilet-break, play and check on your dog while you are at work or out for the day.</p>
+        </article>
+        <article class="card">
+          <h3>Home boarding &amp; holiday cover</h3>
+          <p>Your dog stays in a calm, supervised home setting with regular walks, updates and plenty of cuddles.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">How it works</span>
+        <h2>From first hello to first walk</h2>
+      </div>
+      <ol class="steps">
+        <li>
+          <h3>Meet &amp; greet</h3>
+          <p>We visit you for a free, no-pressure chat about your dog's routine, habits, health and any quirks.</p>
+        </li>
+        <li>
+          <h3>Build a plan</h3>
+          <p>We agree on walk length, frequency, routes and walker, and set up your keys, lead and feeding notes.</p>
+        </li>
+        <li>
+          <h3>Book &amp; relax</h3>
+          <p>Book through this page or by phone. Set repeat bookings or ad-hoc walks around your week.</p>
+        </li>
+        <li>
+          <h3>Track every walk</h3>
+          <p>After each outing you get a short report with the route, toilet breaks, behaviour notes and a photo.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="pricing" class="band">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Prices</span>
+        <h2>Simple, transparent pricing</h2>
+        <p class="lead">No hidden fees. Prices shown are examples for Leeds; we will confirm your exact quote at the meet &amp; greet.</p>
+      </div>
+      <div class="pricing">
+        <div class="price">
+          <h3>Drop-in</h3>
+          <div class="amount">&pound;12 <small>/ visit</small></div>
+          <p>30-minute visit</p>
+          <ul>
+            <li>Feeding and fresh water</li>
+            <li>Toilet break and play</li>
+            <li>Photo update</li>
+          </ul>
+          <a class="btn btn-line" href="#book">Choose Drop-in</a>
+        </div>
+        <div class="price featured">
+          <span class="pill">Most popular</span>
+          <h3>Solo walk</h3>
+          <div class="amount">&pound;18 <small>/ 45 min</small></div>
+          <p>One-to-one walk</p>
+          <ul>
+            <li>Dedicated walker, no other dogs</li>
+            <li>Route tailored to your dog</li>
+            <li>Detailed walk report and photo</li>
+          </ul>
+          <a class="btn" href="#book">Book a solo walk</a>
+        </div>
+        <div class="price">
+          <h3>Small group</h3>
+          <div class="amount">&pound;11 <small>/ 60 min</small></div>
+          <p>Up to 4 matched dogs</p>
+          <ul>
+            <li>Grouped by size and play style</li>
+            <li>Off-lead areas where suitable</li>
+            <li>Report and photo after each walk</li>
+          </ul>
+          <a class="btn btn-line" href="#book">Book a group walk</a>
+        </div>
+      </div>
+      <p class="fine">Multi-dog households, bank holiday and extended-stay rates available on request. Pawtrail is fully insured with public liability cover.</p>
+    </div>
+  </section>
+
+  <section id="areas">
+    <div class="wrap">
+      <span class="eyebrow">Areas we cover</span>
+      <h2>Walking across Leeds</h2>
+      <p class="lead">We currently cover the neighbourhoods below. Not sure if we reach you? Ask at the booking form.</p>
+      <ul class="areas">
+        <li>Headingley</li>
+        <li>Hyde Park</li>
+        <li>Chapel Allerton</li>
+        <li>Roundhay</li>
+        <li>Horsforth</li>
+        <li>Kirkstall</li>
+        <li>Armley</li>
+        <li>Burley</li>
+        <li>Meanwood</li>
+        <li>Leeds city centre</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap about">
+      <div>
+        <span class="eyebrow">About Pawtrail</span>
+        <h2>Local walkers who take it personally</h2>
+        <p class="lead">Pawtrail started with one walker and a rescue greyhound who refused to walk past a particular bin. Today our small team of Leeds-based walkers still treats every dog as the only dog they are caring for.</p>
+        <p class="quote">Our promise: the same trusted faces, consistent routines and honest updates, every time.</p>
+      </div>
+      <div class="checks">
+        <div class="check">
+          <div><strong>Insured and checked</strong><span>Public liability cover, enhanced DBS checks and references for every walker.</span></div>
+        </div>
+        <div class="check">
+          <div><strong>Trained for emergencies</strong><span>Pet first-aid certified, with a vet contact and emergency plan on file for your dog.</span></div>
+        </div>
+        <div class="check">
+          <div><strong>Safe, tracked routes</strong><span>Walk routes are logged and shared with you, and we never leave a dog unattended.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <span class="eyebrow">FAQ</span>
+      <h2>Questions, answered</h2>
+      <div class="faq">
+        <details>
+          <summary>Do you walk dogs that are reactive or nervous?</summary>
+          <p>Yes, with care. We ask about triggers at the meet &amp; greet and match your dog with a suitable walker and route. Dogs with serious aggression may need a specialist, and we will be honest if we are not the right fit.</p>
+        </details>
+        <details>
+          <summary>What happens if my dog is unwell or injured?</summary>
+          <p>We will stop the walk, contact you straight away and follow your emergency plan. If needed, we take your dog to your nominated vet and keep you updated throughout.</p>
+        </details>
+        <details>
+          <summary>How do you get into my home?</summary>
+          <p>We collect keys at the meet &amp; greet, or use a secure key safe. Keys are labelled with a code rather than your address and are stored securely.</p>
+        </details>
+        <details>
+          <summary>Can I cancel or change a booking?</summary>
+          <p>Yes. Changes made at least 24 hours before a walk are free. Shorter-notice cancellations may incur a fee, which we will explain clearly when you book.</p>
+        </details>
+        <details>
+          <summary>Do you cover bank holidays and weekends?</summary>
+          <p>We offer weekend and bank holiday walks, usually at a small surcharge. Availability is limited on peak days, so booking ahead is recommended.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="book">
+    <div class="wrap booking">
+      <div>
+        <span class="eyebrow">Book now</span>
+        <h2>Book your free meet &amp; greet</h2>
+        <p class="lead">Tell us a little about you and your dog. We will reply within one working day to arrange a visit at a time that suits you.</p>
+      </div>
+      <form class="form" id="booking-form" novalidate>
+        <div class="row">
+          <label>Your name
+            <input name="name" type="text" autocomplete="name" required>
+          </label>
+          <label>Email
+            <input name="email" type="email" autocomplete="email" required>
+          </label>
+        </div>
+        <div class="row">
+          <label>Phone
+            <input name="phone" type="tel" autocomplete="tel" required>
+          </label>
+          <label>Postcode
+            <input name="postcode" type="text" autocomplete="postal-code" placeholder="e.g. LS6 1AB" required>
+          </label>
+        </div>
+        <div class="row">
+          <label>Dog's name
+            <input name="dog" type="text" autocomplete="off" required>
+          </label>
+          <label>Service
+            <select name="service">
+              <option>Solo walk</option>
+              <option>Small group walk</option>
+              <option>Drop-in visit</option>
+              <option>Home boarding / holiday cover</option>
+            </select>
+          </label>
+        </div>
+        <label>Anything we should know?
+          <textarea name="notes" placeholder="Age, energy level, medical needs, favourite routes, anything else"></textarea>
+        </label>
+        <button class="btn" type="submit">Request my meet &amp; greet</button>
+        <p class="hint">We only use your details to respond to your enquiry.</p>
+        <p class="status" id="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-grid">
+    <div>
+      <a class="logo" href="#top">
+        <svg viewBox="0 0 64 64" aria-hidden="true" style="width:24px;height:24px;fill:var(--fill)"><ellipse cx="14" cy="26" rx="6" ry="8"/><ellipse cx="26" cy="14" rx="6" ry="8"/><ellipse cx="38" cy="14" rx="6" ry="8"/><ellipse cx="50" cy="26" rx="6" ry="8"/><path d="M32 30c-9 0-17 12-17 19 0 5 4 7 8 7 4-2 6-3 9-3s5 1 9 3c4 0 8-2 8-7 0-7-8-19-17-19z"/></svg>
+        Pawtrail
+      </a>
+      <p style="margin:var(--s-2) 0 0;">Dog walking and pet care across Leeds.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="#services">Services</a>
+      <a href="#pricing">Prices</a>
+      <a href="#areas">Areas</a>
+      <a href="#faq">FAQ</a>
+      <a href="#book">Book</a>
+    </nav>
+    <p style="margin:0;">&copy; 2026 Pawtrail. Leeds, UK.</p>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var toggle = document.querySelector('.menu-toggle');
+    var menu = document.getElementById('menu');
+    toggle.addEventListener('click', function () {
+      var open = menu.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', String(open));
+    });
+    menu.addEventListener('click', function (e) {
+      if (e.target.tagName === 'A') {
+        menu.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    var form = document.getElementById('booking-form');
+    var status = document.getElementById('form-status');
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var missing = null;
+      Array.prototype.forEach.call(form.querySelectorAll('[required]'), function (el) {
+        el.removeAttribute('aria-invalid');
+        if (!el.value.trim() && !missing) missing = el;
+        else if (el.type === 'email' && el.value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value) && !missing) missing = el;
+        if (missing === el) el.setAttribute('aria-invalid', 'true');
+      });
+      if (missing) {
+        status.className = 'status error';
+        status.textContent = 'Please check the highlighted field and try again.';
+        missing.focus();
+        return;
+      }
+      status.className = 'status';
+      status.textContent = 'Thanks! Your enquiry is ready to send. Connect this form to your booking backend to receive it.';
+      form.reset();
+    });
+  })();
+</script>
+</body>
+</html>

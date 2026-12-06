@@ -1,0 +1,882 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Golden Hive — Small-Batch Raw Honey</title>
+<meta name="description" content="Golden Hive is a small family beekeeping operation producing raw, unfiltered honey in small batches.">
+<style>
+  /* Tokens. Every text/background pair below is at least WCAG 2.2 AA (4.5:1 body, 3:1 large and UI). */
+  :root {
+    --ink: #2a1d0e;          /* primary text, 15.1:1 on cream */
+    --ink-soft: #5c4a2e;     /* secondary text, 7.7:1 on cream */
+    --honey: #e8a317;        /* fills only, always paired with ink text (7.4:1) */
+    --honey-hi: #f6c85f;     /* highlights on dark, 10:1 on ink */
+    --honey-ink: #8a5a00;    /* honey as text or outline on light, 5.4:1 on cream */
+    --cream: #fbf5e6;
+    --paper: #fffdf7;
+    --line: #e7d6ab;         /* decorative dividers only */
+    --field: #8c7650;        /* form control borders, 4.3:1 on white */
+    --err: #a4330b;          /* 6.3:1 on paper */
+    --shadow: 0 18px 40px -18px rgba(42, 29, 14, .28);
+    --radius: 20px;
+    --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, "Times New Roman", serif;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+  body {
+    margin: 0;
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--ink);
+    background: var(--paper);
+    -webkit-font-smoothing: antialiased;
+  }
+  img, svg { max-width: 100%; display: block; }
+  a { color: inherit; text-underline-offset: .2em; }
+  :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 6px; }
+  h1, h2, h3 { line-height: 1.12; margin: 0 0 .5em; font-family: var(--serif); font-weight: 600; letter-spacing: -.01em; }
+  h1 { font-size: clamp(2.5rem, 6.2vw, 4.6rem); }
+  h2 { font-size: clamp(1.9rem, 4.2vw, 2.9rem); }
+  h3 { font-size: 1.3rem; }
+  p { margin: 0 0 1em; }
+  em.accent { font-style: italic; color: var(--honey-ink); }
+
+  .sr-only {
+    position: absolute !important;
+    width: 1px; height: 1px;
+    padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0);
+    white-space: nowrap; border: 0;
+  }
+  .skip {
+    position: absolute;
+    left: max(16px, env(safe-area-inset-left, 0px));
+    top: -120px;
+    z-index: 100;
+    padding: .7rem 1rem;
+    background: var(--ink);
+    color: var(--cream);
+    font-weight: 700;
+    border-radius: 999px;
+    text-decoration: none;
+  }
+  .skip:focus { top: calc(env(safe-area-inset-top, 0px) + 12px); }
+
+  .wrap {
+    width: 100%;
+    max-width: 1160px;
+    margin: 0 auto;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  section { padding-block: clamp(64px, 10vw, 120px); position: relative; }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-size: .78rem;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--honey-ink);
+    font-weight: 700;
+    margin-bottom: 1rem;
+  }
+  .eyebrow::before {
+    content: "";
+    width: 28px; height: 1px;
+    background: currentColor;
+    opacity: .7;
+  }
+  .lead { font-size: 1.14rem; color: var(--ink-soft); max-width: 60ch; }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: .8rem 1.6rem;
+    border-radius: 999px;
+    font: inherit;
+    font-weight: 700;
+    text-decoration: none;
+    border: 2px solid var(--ink);
+    background: var(--ink);
+    color: var(--cream);
+    cursor: pointer;
+    transition: transform .2s ease, background-color .2s ease, color .2s ease, box-shadow .2s ease;
+  }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 20px -10px rgba(42, 29, 14, .5); }
+  .btn:disabled { opacity: .6; cursor: default; transform: none; box-shadow: none; }
+  .btn.honey { background: var(--honey); border-color: var(--honey); color: var(--ink); }
+  .btn.honey:hover { background: var(--honey-hi); border-color: var(--honey-hi); }
+  .btn.ghost { background: transparent; color: var(--ink); }
+  .btn.ghost:hover { background: var(--ink); color: var(--cream); }
+
+  /* Header */
+  header.site {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(255, 253, 247, .94);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+  .nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-block: 14px;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: 1.3rem;
+    letter-spacing: .01em;
+  }
+  .brand svg { width: 34px; height: 34px; flex: none; }
+  .nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 6px; flex-wrap: wrap; }
+  .nav ul a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 12px;
+    border-radius: 999px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: .95rem;
+    color: var(--ink-soft);
+  }
+  .nav ul a:hover { color: var(--ink); background: rgba(232, 163, 23, .14); }
+  @media (max-width: 720px) {
+    .nav { flex-direction: column; align-items: flex-start; }
+    .nav ul { gap: 0; margin-inline: -12px; }
+  }
+
+  /* Hero */
+  .hero {
+    background:
+      radial-gradient(circle at 88% 18%, rgba(246, 200, 95, .5), transparent 46%),
+      radial-gradient(circle at 8% 92%, rgba(232, 163, 23, .22), transparent 42%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='98' viewBox='0 0 56 98'%3E%3Cpath d='M28 66L0 50V16L28 0l28 16v34L28 66zM28 98L0 82V66M28 98l28-16V66' fill='none' stroke='%23b87a06' stroke-opacity='.10'/%3E%3C/svg%3E"),
+      var(--cream);
+    overflow: hidden;
+  }
+  .hero .wrap {
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    gap: 56px;
+    align-items: center;
+  }
+  .hero p.lead { margin-bottom: 2rem; font-size: 1.2rem; }
+  .cta-row { display: flex; gap: 12px; flex-wrap: wrap; }
+  .hero-art {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    width: 100%;
+    max-width: 440px;
+    justify-self: center;
+    filter: drop-shadow(0 30px 40px rgba(59, 42, 20, .18));
+  }
+  .hero-art svg { width: 100%; height: 100%; }
+  .badge-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 2.2rem; list-style: none; padding: 0; }
+  .badge {
+    font-size: .88rem;
+    font-weight: 600;
+    padding: .45rem .95rem;
+    border-radius: 999px;
+    background: rgba(255, 253, 247, .85);
+    border: 1px solid var(--line);
+    color: var(--ink-soft);
+  }
+  @media (max-width: 860px) {
+    .hero .wrap { grid-template-columns: 1fr; gap: 36px; }
+    .hero-art { order: -1; max-width: 300px; }
+  }
+
+  /* Story */
+  .story .wrap {
+    display: grid;
+    grid-template-columns: .9fr 1.1fr;
+    gap: 64px;
+    align-items: start;
+  }
+  .story-points { display: grid; gap: 16px; margin-top: 1.5rem; }
+  .point {
+    display: flex;
+    gap: 16px;
+    padding: 22px 24px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: 0 1px 0 rgba(255, 255, 255, .8) inset;
+  }
+  .point .num {
+    flex: none;
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: var(--honey-hi);
+    display: grid; place-items: center;
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: 1.05rem;
+  }
+  .point h3 { margin-bottom: .25em; font-size: 1.1rem; font-family: var(--sans); font-weight: 700; }
+  .point p { margin: 0; color: var(--ink-soft); font-size: .98rem; }
+  @media (max-width: 860px) {
+    .story .wrap { grid-template-columns: 1fr; gap: 32px; }
+  }
+
+  /* Products */
+  .products { background: var(--paper); }
+  .section-head { text-align: center; margin-inline: auto; max-width: 660px; margin-bottom: 52px; }
+  .section-head .eyebrow { justify-content: center; }
+  .section-head .eyebrow::after {
+    content: "";
+    width: 28px; height: 1px;
+    background: currentColor;
+    opacity: .7;
+  }
+  .section-head .lead { margin-inline: auto; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+    gap: 26px;
+  }
+  .card {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 34px 26px 26px;
+    box-shadow: var(--shadow);
+    min-width: 0;
+    transition: transform .25s ease;
+  }
+  .card:hover { transform: translateY(-4px); }
+  .jar {
+    width: 92px; height: 104px;
+    margin: 0 auto 20px;
+  }
+  .card h3 { text-align: center; margin-bottom: .25em; font-size: 1.45rem; }
+  .card .size {
+    text-align: center;
+    color: var(--ink-soft);
+    font-size: .9rem;
+    margin-bottom: 16px;
+    letter-spacing: .02em;
+  }
+  .card p.desc { color: var(--ink-soft); font-size: .97rem; flex: 1; text-align: center; }
+  .card .foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 20px;
+    padding-top: 18px;
+    border-top: 1px dashed var(--line);
+  }
+  .price { font-family: var(--serif); font-size: 1.6rem; font-weight: 700; }
+  .add {
+    font: inherit;
+    font-weight: 700;
+    font-size: .92rem;
+    min-height: 44px;
+    padding: .55rem 1.1rem;
+    border-radius: 999px;
+    border: 2px solid var(--honey-ink);
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+    transition: background-color .2s ease, border-color .2s ease;
+  }
+  .add:hover { background: var(--honey); border-color: var(--honey); }
+  .add.done { background: var(--honey); border-color: var(--honey); color: var(--ink); }
+
+  .card.featured { border-color: var(--honey); box-shadow: 0 24px 50px -22px rgba(138, 90, 0, .45); }
+  .ribbon {
+    position: absolute;
+    top: -13px; right: 20px;
+    background: var(--ink);
+    color: var(--honey-hi);
+    font-size: .74rem;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    padding: .34rem .75rem;
+    border-radius: 999px;
+  }
+
+  /* Process */
+  .process {
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='98' viewBox='0 0 56 98'%3E%3Cpath d='M28 66L0 50V16L28 0l28 16v34L28 66zM28 98L0 82V66M28 98l28-16V66' fill='none' stroke='%23b87a06' stroke-opacity='.10'/%3E%3C/svg%3E"),
+      var(--cream);
+  }
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .steps li {
+    background: var(--paper);
+    border-radius: var(--radius);
+    padding: 28px 24px;
+    border: 1px solid var(--line);
+    min-width: 0;
+    box-shadow: var(--shadow);
+  }
+  .step-num {
+    display: block;
+    font-family: var(--serif);
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--honey-ink);
+    margin-bottom: 8px;
+    line-height: 1;
+  }
+  .steps h3 { font-size: 1.12rem; font-family: var(--sans); font-weight: 700; }
+  .steps p { margin: 0; color: var(--ink-soft); font-size: .96rem; }
+  @media (max-width: 960px) { .steps { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .steps { grid-template-columns: 1fr; } }
+
+  /* Quote */
+  .quote {
+    background:
+      radial-gradient(circle at 50% 0%, rgba(246, 200, 95, .16), transparent 60%),
+      var(--ink);
+    color: var(--cream);
+    text-align: center;
+  }
+  .quote blockquote {
+    margin: 0 auto;
+    max-width: 780px;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: clamp(1.5rem, 3.6vw, 2.2rem);
+    line-height: 1.4;
+  }
+  .quote cite {
+    display: block;
+    margin-top: 1.4rem;
+    font-family: var(--sans);
+    font-style: normal;
+    font-size: .95rem;
+    letter-spacing: .04em;
+    color: var(--honey-hi);
+  }
+
+  /* Order / contact */
+  .order .wrap {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 56px;
+    align-items: start;
+  }
+  .visit dl { margin: 1.75rem 0 0; display: grid; gap: 0; }
+  .visit dl > div {
+    padding: 16px 0;
+    border-top: 1px solid var(--line);
+  }
+  .visit dl > div:last-child { border-bottom: 1px solid var(--line); }
+  .visit dt { font-weight: 700; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--honey-ink); }
+  .visit dd { margin: 4px 0 0; color: var(--ink-soft); }
+  form.order-form {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 32px;
+    box-shadow: var(--shadow);
+    display: grid;
+    gap: 18px;
+  }
+  .field { display: grid; gap: 6px; min-width: 0; }
+  .field label { font-weight: 600; font-size: .94rem; }
+  .field input, .field select, .field textarea {
+    font: inherit;
+    width: 100%;
+    min-height: 48px;
+    padding: .7rem .9rem;
+    border-radius: 12px;
+    border: 1.5px solid var(--field);
+    background: #fff;
+    color: var(--ink);
+  }
+  .field textarea { min-height: 96px; resize: vertical; }
+  .field input::placeholder, .field textarea::placeholder { color: #6e5d41; opacity: 1; }
+  .field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 2px;
+    border-color: var(--ink);
+  }
+  .field .err { color: var(--err); font-size: .88rem; font-weight: 600; }
+  .field .err[hidden] { display: none; }
+  .field.invalid input { border-color: var(--err); border-width: 2px; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-note { font-size: .9rem; color: var(--ink-soft); margin: 0; }
+  #orderSummary {
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--cream);
+    border: 1px solid var(--line);
+    color: var(--ink);
+  }
+  .status-wrap { min-height: 0; }
+  .thanks { text-align: center; padding: 12px 0 0; }
+  .thanks[hidden] { display: none; }
+  .thanks h3 { color: var(--ink); }
+  .thanks h3:focus { outline: none; }
+  @media (max-width: 860px) {
+    .order .wrap { grid-template-columns: 1fr; gap: 36px; }
+  }
+  @media (max-width: 480px) {
+    .row2 { grid-template-columns: 1fr; }
+    form.order-form { padding: 22px; }
+  }
+
+  /* Footer */
+  footer {
+    background: var(--cream);
+    border-top: 1px solid var(--line);
+    padding-block: 40px;
+    font-size: .92rem;
+    color: var(--ink-soft);
+  }
+  footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+  footer .brand { font-size: 1.1rem; color: var(--ink); }
+  footer .brand svg { width: 26px; height: 26px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .card, .btn { transition: none; }
+    .card:hover, .btn:hover { transform: none; }
+  }
+</style>
+</head>
+<body id="top">
+
+<a class="skip" href="#main">Skip to main content</a>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Golden Hive home">
+      <svg viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+        <polygon points="20,2 36,11 36,29 20,38 4,29 4,11" fill="#e8a317"/>
+        <polygon points="20,9 30,15 30,25 20,31 10,25 10,15" fill="#fff8e7"/>
+        <circle cx="20" cy="20" r="4" fill="#2a1d0e"/>
+      </svg>
+      Golden Hive
+    </a>
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="#story">Our Story</a></li>
+        <li><a href="#products">Honey</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#order">Order</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">Small-batch · Raw · Unfiltered</span>
+        <h1 id="hero-title">Honey, the way <em class="accent">the bees intended.</em></h1>
+        <p class="lead">Golden Hive is a small beekeeping operation run by hand. We tend a few dozen hives, harvest only when the colonies have enough to spare, and bottle what we take without heating, blending or filtering out the good stuff.</p>
+        <div class="cta-row">
+          <a class="btn honey" href="#products">Shop the Honey</a>
+          <a class="btn ghost" href="#story">Meet the Bees</a>
+        </div>
+        <ul class="badge-row">
+          <li class="badge">Never heated</li>
+          <li class="badge">Single apiary</li>
+          <li class="badge">Hand-bottled</li>
+          <li class="badge">Pollen &amp; propolis intact</li>
+        </ul>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 400 400" focusable="false">
+          <defs>
+            <radialGradient id="glow" cx="50%" cy="45%" r="55%">
+              <stop offset="0%" stop-color="#ffe49a"/>
+              <stop offset="100%" stop-color="#e8a317"/>
+            </radialGradient>
+          </defs>
+          <circle cx="200" cy="200" r="190" fill="#fff8e7"/>
+          <g fill="none" stroke="#e7d6ab" stroke-width="2">
+            <polygon points="200,40 340,120 340,280 200,360 60,280 60,120"/>
+            <polygon points="200,80 304,140 304,260 200,320 96,260 96,140"/>
+          </g>
+          <!-- jar -->
+          <rect x="130" y="150" width="140" height="170" rx="26" fill="url(#glow)" stroke="#b87a06" stroke-width="3"/>
+          <rect x="140" y="120" width="120" height="36" rx="8" fill="#2a1d0e"/>
+          <rect x="150" y="186" width="100" height="58" rx="8" fill="#fff8e7" opacity=".9"/>
+          <text x="200" y="212" text-anchor="middle" font-family="Georgia, serif" font-size="15" font-weight="700" fill="#2a1d0e">GOLDEN</text>
+          <text x="200" y="232" text-anchor="middle" font-family="Georgia, serif" font-size="15" font-weight="700" fill="#2a1d0e">HIVE</text>
+          <!-- honey drip -->
+          <path d="M270 210 q10 0 10 14 q0 10 -10 10 q-10 0 -10 -10 q0 -14 10 -14z" fill="#e8a317"/>
+          <!-- bee -->
+          <g transform="translate(78 92) rotate(-14)">
+            <ellipse cx="0" cy="0" rx="22" ry="15" fill="#f6c85f" stroke="#2a1d0e" stroke-width="3"/>
+            <rect x="-8" y="-15" width="6" height="30" fill="#2a1d0e"/>
+            <rect x="2" y="-15" width="6" height="30" fill="#2a1d0e"/>
+            <ellipse cx="-2" cy="-22" rx="10" ry="8" fill="#ffffff" opacity=".8" stroke="#b87a06"/>
+            <ellipse cx="14" cy="-22" rx="10" ry="8" fill="#ffffff" opacity=".8" stroke="#b87a06"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- Story -->
+  <section class="story" id="story" aria-labelledby="story-title">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">Our story</span>
+        <h2 id="story-title">A few hives, a lot of patience.</h2>
+        <p class="lead">Golden Hive started with one hive in a backyard and a borrowed veil. Today it is still small on purpose. We know most of our colonies by name, and we would rather sell out early than stretch the harvest.</p>
+        <p>Every jar comes from a single apiary, so you can taste the season it was made in. Flowers change through the year, and so does the honey: spring can be light and floral, late summer deep and malty.</p>
+      </div>
+      <div>
+        <div class="story-points">
+          <div class="point">
+            <div class="num" aria-hidden="true">1</div>
+            <div>
+              <h3>Bees come first</h3>
+              <p>We leave enough honey in every hive for the colony to get through winter. We never take more than we can spare.</p>
+            </div>
+          </div>
+          <div class="point">
+            <div class="num" aria-hidden="true">2</div>
+            <div>
+              <h3>Nothing added, nothing removed</h3>
+              <p>No sugar syrup, no blending, no ultra-filtering. Pollen, wax particles and natural crystallization stay in.</p>
+            </div>
+          </div>
+          <div class="point">
+            <div class="num" aria-hidden="true">3</div>
+            <div>
+              <h3>Small batches, honest labels</h3>
+              <p>Each jar is labeled with its harvest date and the season it came from, so you always know what you are buying.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Products -->
+  <section class="products" id="products" aria-labelledby="products-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">The honey</span>
+        <h2 id="products-title">Pick your jar.</h2>
+        <p class="lead">Three honeys from the same hives, across the year. Quantities are limited to what each harvest allows.</p>
+      </div>
+
+      <div class="grid">
+        <article class="card" aria-labelledby="p1-name">
+          <svg class="jar" viewBox="0 0 84 96" aria-hidden="true" focusable="false">
+            <rect x="14" y="14" width="56" height="10" rx="3" fill="#2a1d0e"/>
+            <rect x="10" y="24" width="64" height="66" rx="16" fill="#f6c85f" stroke="#b87a06" stroke-width="2"/>
+            <rect x="22" y="48" width="40" height="28" rx="4" fill="#fff8e7"/>
+          </svg>
+          <h3 id="p1-name">Wildflower</h3>
+          <div class="size">12 oz · Spring &amp; summer harvest</div>
+          <p class="desc">Bright and floral with a clean finish. Our everyday honey, great in tea, on toast, or straight off the spoon.</p>
+          <div class="foot">
+            <span class="price">$14</span>
+            <button class="add" type="button" data-name="Wildflower" data-price="14"><span class="add-label">Add to order</span><span class="sr-only"> Wildflower</span></button>
+          </div>
+        </article>
+
+        <article class="card featured" aria-labelledby="p2-name">
+          <span class="ribbon">Best seller</span>
+          <svg class="jar" viewBox="0 0 84 96" aria-hidden="true" focusable="false">
+            <rect x="14" y="14" width="56" height="10" rx="3" fill="#2a1d0e"/>
+            <rect x="10" y="24" width="64" height="66" rx="16" fill="#e8a317" stroke="#b87a06" stroke-width="2"/>
+            <rect x="22" y="48" width="40" height="28" rx="4" fill="#fff8e7"/>
+          </svg>
+          <h3 id="p2-name">Late Summer Amber</h3>
+          <div class="size">12 oz · Late summer harvest</div>
+          <p class="desc">Deeper, richer and slightly malty. Made from the last big flow of the year, it pairs beautifully with yogurt and aged cheese.</p>
+          <div class="foot">
+            <span class="price">$16</span>
+            <button class="add" type="button" data-name="Late Summer Amber" data-price="16"><span class="add-label">Add to order</span><span class="sr-only"> Late Summer Amber</span></button>
+          </div>
+        </article>
+
+        <article class="card" aria-labelledby="p3-name">
+          <svg class="jar" viewBox="0 0 84 96" aria-hidden="true" focusable="false">
+            <rect x="14" y="14" width="56" height="10" rx="3" fill="#2a1d0e"/>
+            <rect x="10" y="24" width="64" height="66" rx="16" fill="#fff0c2" stroke="#b87a06" stroke-width="2"/>
+            <rect x="22" y="48" width="40" height="28" rx="4" fill="#fff8e7"/>
+          </svg>
+          <h3 id="p3-name">Comb Honey</h3>
+          <div class="size">8 oz · Limited, seasonal</div>
+          <p class="desc">Whole frames cut straight from the hive, with the wax left on. Chew it, spread it, or serve it as a centrepiece.</p>
+          <div class="foot">
+            <span class="price">$22</span>
+            <button class="add" type="button" data-name="Comb Honey" data-price="22"><span class="add-label">Add to order</span><span class="sr-only"> Comb Honey</span></button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section class="process" id="process" aria-labelledby="process-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">From hive to jar</span>
+        <h2 id="process-title">How your honey gets made.</h2>
+        <p class="lead">A slow process, done by hand, with no shortcuts.</p>
+      </div>
+      <ol class="steps" role="list">
+        <li>
+          <span class="step-num" aria-hidden="true">01</span>
+          <h3>Check the colonies</h3>
+          <p>Every few weeks we inspect each hive to make sure the queen is healthy and there is room to grow.</p>
+        </li>
+        <li>
+          <span class="step-num" aria-hidden="true">02</span>
+          <h3>Wait for the flow</h3>
+          <p>We only harvest when frames are capped and ready. Unripe honey is left for the bees.</p>
+        </li>
+        <li>
+          <span class="step-num" aria-hidden="true">03</span>
+          <h3>Extract gently</h3>
+          <p>Frames are uncapped and spun in a manual extractor at room temperature, never heated.</p>
+        </li>
+        <li>
+          <span class="step-num" aria-hidden="true">04</span>
+          <h3>Settle and jar</h3>
+          <p>Honey rests for a few days so air and wax rise out, then it is hand-poured and labeled by hand.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Quote -->
+  <section class="quote" aria-label="Customer testimonial">
+    <div class="wrap">
+      <blockquote>
+        “It tastes like the hedgerow behind our house. I haven't bought supermarket honey since.”
+        <cite>— A happy customer, Tuesday market regular</cite>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- Order -->
+  <section class="order" id="order" aria-labelledby="order-title">
+    <div class="wrap">
+      <div class="visit">
+        <span class="eyebrow">Order &amp; visit</span>
+        <h2 id="order-title">Reserve a jar.</h2>
+        <p class="lead">Send us your order and we will confirm pickup or delivery within two working days. We sell at the Saturday farmers' market while stock lasts.</p>
+        <dl>
+          <div>
+            <dt>Pickup</dt>
+            <dd>Saturday farmers' market, 8am to 1pm, or by arrangement at the apiary gate.</dd>
+          </div>
+          <div>
+            <dt>Delivery</dt>
+            <dd>Local delivery within 15 miles on orders over $30.</dd>
+          </div>
+          <div>
+            <dt>Questions</dt>
+            <dd><a href="mailto:hello@goldenhive.example">hello@goldenhive.example</a></dd>
+          </div>
+        </dl>
+      </div>
+
+      <div>
+        <form class="order-form" id="orderForm" novalidate>
+          <div id="orderSummary" class="form-note" aria-live="polite">Your order: nothing selected yet. Add a jar above or choose one below.</div>
+
+          <div class="field">
+            <label for="product">Product</label>
+            <select id="product" name="product">
+              <option value="Wildflower">Wildflower — $14</option>
+              <option value="Late Summer Amber" selected>Late Summer Amber — $16</option>
+              <option value="Comb Honey">Comb Honey — $22</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="qty">Quantity</label>
+            <select id="qty" name="qty">
+              <option value="1" selected>1 jar</option>
+              <option value="2">2 jars</option>
+              <option value="3">3 jars</option>
+              <option value="6">6 jars (case discount)</option>
+            </select>
+          </div>
+
+          <div class="row2">
+            <div class="field" id="fName">
+              <label for="name">Name</label>
+              <input id="name" name="name" type="text" autocomplete="name" required>
+              <span class="err" id="nameErr" hidden>Please enter your name.</span>
+            </div>
+            <div class="field" id="fEmail">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" autocomplete="email" required>
+              <span class="err" id="emailErr" hidden>Please enter a valid email address.</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="fulfil">Fulfilment</label>
+            <select id="fulfil" name="fulfil">
+              <option>Pickup at market</option>
+              <option>Pickup at the apiary</option>
+              <option>Local delivery</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="notes">Notes (optional)</label>
+            <textarea id="notes" name="notes" rows="3" placeholder="Gift wrapping, allergies, anything we should know"></textarea>
+          </div>
+
+          <button class="btn honey" type="submit">Request my honey</button>
+          <p class="form-note">We will not charge you until we confirm your order. Your details are used only to reply to this request.</p>
+
+          <div class="status-wrap" role="status" aria-live="polite">
+            <div class="thanks" id="thanks" hidden>
+              <h3 id="thanksTitle" tabindex="-1">Thank you!</h3>
+              <p>Your request is in. We will be in touch within two working days.</p>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <svg viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+        <polygon points="20,2 36,11 36,29 20,38 4,29 4,11" fill="#e8a317"/>
+        <polygon points="20,9 30,15 30,25 20,31 10,25 10,15" fill="#fff8e7"/>
+        <circle cx="20" cy="20" r="4" fill="#2a1d0e"/>
+      </svg>
+      Golden Hive
+    </a>
+    <span>© 2026 Golden Hive. Raw honey from a small family apiary.</span>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var form = document.getElementById('orderForm');
+    var summary = document.getElementById('orderSummary');
+    var product = document.getElementById('product');
+    var qty = document.getElementById('qty');
+    var thanks = document.getElementById('thanks');
+    var thanksTitle = document.getElementById('thanksTitle');
+    var submitBtn = form.querySelector('button[type="submit"]');
+    var prices = { 'Wildflower': 14, 'Late Summer Amber': 16, 'Comb Honey': 22 };
+
+    function updateSummary() {
+      var n = parseInt(qty.value, 10) || 1;
+      var p = prices[product.value] || 0;
+      var total = n * p;
+      if (n === 6) total = Math.round(total * 0.9 * 100) / 100;
+      summary.textContent = 'Your order: ' + n + ' × ' + product.value + ' — $' + total.toFixed(2) +
+        (n === 6 ? ' (10% case discount applied)' : '');
+    }
+
+    // "Add to order" buttons on the product cards pre-fill the form.
+    document.querySelectorAll('.add').forEach(function (btn) {
+      var label = btn.querySelector('.add-label');
+      var idle = label.textContent;
+      btn.addEventListener('click', function () {
+        product.value = btn.getAttribute('data-name');
+        qty.value = '1';
+        updateSummary();
+        btn.classList.add('done');
+        label.textContent = 'Added';
+        setTimeout(function () {
+          btn.classList.remove('done');
+          label.textContent = idle;
+        }, 1400);
+        document.getElementById('order').scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+
+    product.addEventListener('change', updateSummary);
+    qty.addEventListener('change', updateSummary);
+    updateSummary();
+
+    // Shows or hides one field's error and wires it to the input for screen readers.
+    function setInvalid(fieldId, bad) {
+      var field = document.getElementById(fieldId);
+      var input = field.querySelector('input');
+      var err = field.querySelector('.err');
+      field.classList.toggle('invalid', bad);
+      err.hidden = !bad;
+      if (bad) {
+        input.setAttribute('aria-invalid', 'true');
+        input.setAttribute('aria-describedby', err.id);
+      } else {
+        input.removeAttribute('aria-invalid');
+        input.removeAttribute('aria-describedby');
+      }
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var name = document.getElementById('name').value.trim();
+      var email = document.getElementById('email').value.trim();
+      var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+      setInvalid('fName', !name);
+      setInvalid('fEmail', !emailOk);
+
+      if (!name || !emailOk) {
+        var firstBad = form.querySelector('.field.invalid input');
+        if (firstBad) firstBad.focus();
+        return;
+      }
+
+      thanks.hidden = false;
+      submitBtn.disabled = true;
+      thanksTitle.focus();
+      thanks.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+
+    ['name', 'email'].forEach(function (id) {
+      document.getElementById(id).addEventListener('input', function () {
+        setInvalid(id === 'name' ? 'fName' : 'fEmail', false);
+      });
+    });
+  })();
+</script>
+
+</body>
+</html>

@@ -13,13 +13,15 @@ from __future__ import annotations
 import json
 from dataclasses import dataclass, field
 from typing import Any, Callable
+from pydantic import ValidationError
 
 LATEST_PROTOCOL = "2025-06-18"
 SUPPORTED_PROTOCOLS = ("2025-06-18", "2025-03-26", "2024-11-05")
 SERVER_INFO = {"name": "polira", "title": "Polira", "version": "0.1.0"}
 INSTRUCTIONS = (
-    "Polira is a design harness: it gives you art direction, real photos and a check loop so the "
-    "pages you build look made for their product, not like a template, and its checks target WCAG 2.2 AA. "
+    "Polira is the accessibility harness for AI coding agents: it gives you art direction, real photos and a check "
+    "loop so the pages you build look made for their product and pass WCAG 2.2 AA, then reads the page back as a "
+    "screen-reader user would hear it (hear_page, an approximation, not a real screen reader). "
     "Before building or redesigning a page, call design_brief: it returns one art direction with a genome_id. "
     "Build from it, use find_images for its photo queries, then call check_site with the html and the "
     "genome_id; apply exactly the surgical delta it returns and check again, stopping when clean or "
@@ -107,4 +109,8 @@ def handle_message(message: Any, tools: dict[str, Tool]) -> dict | None:
             return _ok(msg_id, _text_result(tool.run(arguments)))
         except ToolFailure as exc:
             return _ok(msg_id, _text_result(str(exc), is_error=True))
+        except ValidationError as exc:  # a wrong-typed or out-of-range argument is the caller's error, not ours
+            first = exc.errors()[0]
+            where = ".".join(str(x) for x in first["loc"]) or "arguments"
+            return _ok(msg_id, _text_result(f"invalid arguments: {where}: {first['msg']}", is_error=True))
     return _error(msg_id, METHOD_NOT_FOUND, f"method not found: {method}")

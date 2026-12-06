@@ -24,8 +24,7 @@ Run:
     .venv/bin/python server.py --transport sse --port 8001   # HTTP/SSE
     .venv/bin/python server.py --core-status   # print core availability, exit
 
-All Polira code was written fresh during the 1-7 Dec 2026 Zyrelyx sprint.
-No Yuzu/Koda code was copied.
+Built for the Zyrelyx Global AI Hackathon, December 2026. Libraries and rulebooks are credited in docs/CREDITS.md.
 """
 
 from __future__ import annotations

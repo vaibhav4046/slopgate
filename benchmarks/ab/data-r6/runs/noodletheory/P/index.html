@@ -1,0 +1,605 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Noodle Theory — Ramen</title>
+<meta name="description" content="Noodle Theory is a ramen shop built on slow broths, hand-pulled noodles, and a menu that changes with the seasons.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Hanken+Grotesk:wght@400;600&display=swap">
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #07110c;
+    --surface: #111c16;
+    --ink: #e2f8eb;
+    --muted: #b2c2b9;
+    --heading: #e2f8eb;
+    --link: #cfb87e;
+    --accent: #cfb87e;
+    --fill: #cfb87e;
+    --fill-hover: #e2cb90;
+    --on-fill: #151107;
+    --accent2: #c6916e;
+    --line: #2c3731;
+    --edge: #6f7d75;
+    --font-display: "Cormorant Garamond", Georgia, serif;
+    --font-body: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --w-display: 700;
+    --step-0: 1rem;
+    --step-1: 1.25rem;
+    --step-2: 1.563rem;
+    --step-3: 1.953rem;
+    --step-4: 2.441rem;
+    --step-5: 3.052rem;
+    --s-1: .25rem;
+    --s-2: .5rem;
+    --s-3: .75rem;
+    --s-4: 1rem;
+    --s-5: 1.5rem;
+    --s-6: 2rem;
+    --s-7: 3rem;
+    --s-8: 4rem;
+    --lh-display: 1.05;
+    --track-display: -0.01em;
+    --lh-body: 1.6;
+    --section-pad: clamp(3rem, 2rem + 3vw, 6rem);
+    --measure: 60ch;
+    --d-fast: 180ms;
+    --d-slow: 500ms;
+    --e-out: cubic-bezier(.22, 1, .36, 1);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: var(--step-0);
+    line-height: var(--lh-body);
+    text-wrap: pretty;
+    padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px));
+    overflow-x: clip;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    font-weight: var(--w-display);
+    line-height: var(--lh-display);
+    letter-spacing: var(--track-display);
+    color: var(--heading);
+    margin: 0 0 var(--s-5);
+    text-wrap: balance;
+  }
+  h1 { font-size: var(--step-5); }
+  h2 { font-size: var(--step-3); }
+  h3 { font-size: var(--step-1); }
+  p, li { max-width: var(--measure); }
+  p { margin: 0 0 1em; }
+  img { display: block; max-inline-size: 100%; block-size: auto; }
+  section { padding-block: var(--section-pad); }
+  .wrap { max-width: 1080px; margin: 0 auto; }
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+  .label { color: var(--muted); font-size: var(--step-0); margin: 0 0 var(--s-3); }
+  small, figcaption { font-size: var(--step-0); color: var(--muted); }
+
+  a { color: var(--link); text-underline-offset: .2em; }
+  a:hover { color: var(--ink); }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .skip { position: absolute; left: -999px; top: 0; }
+  .skip:focus { left: var(--s-4); top: var(--s-4); z-index: 50; background: var(--fill); color: var(--on-fill); padding: var(--s-2) var(--s-4); border-radius: 12px; }
+
+  .btn {
+    display: inline-flex; align-items: center; min-height: 44px;
+    padding: var(--s-3) var(--s-5); border: 0; border-radius: 12px;
+    background: var(--fill); color: var(--on-fill);
+    font: 600 var(--step-0)/1 var(--font-body);
+    text-decoration: none; cursor: pointer;
+    transition: transform var(--d-fast) var(--e-out), background-color var(--d-fast);
+  }
+  .btn:hover { background: var(--fill-hover); color: var(--on-fill); }
+  .btn:active { transform: translate3d(0, 1px, 0); }
+  .btn--ghost { background: var(--surface); color: var(--ink); }
+  .btn--ghost:hover { background: var(--line); color: var(--ink); }
+
+  /* Header */
+  header.site {
+    position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20;
+    background: #07110c;
+    background: color-mix(in oklch, var(--accent) 12%, var(--bg));
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav { display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); padding-block: var(--s-3); flex-wrap: wrap; }
+  .logo {
+    font-family: var(--font-display); font-weight: 700; font-size: var(--step-1); color: var(--heading);
+    text-decoration: none; display: inline-flex; align-items: center; gap: var(--s-3); min-height: 44px;
+  }
+  .logo:hover { color: var(--ink); }
+  .logo-mark {
+    width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--accent);
+    color: var(--accent); display: grid; place-items: center; font-size: var(--step-0); flex: none;
+  }
+  .nav-right { display: flex; align-items: center; gap: var(--s-3); }
+  nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: var(--s-3); margin: 0; padding: 0; }
+  nav a {
+    display: inline-flex; align-items: center; min-height: 44px; padding-inline: var(--s-2);
+    font-size: var(--step-0); color: var(--muted); text-decoration: none;
+  }
+  nav a:hover { color: var(--ink); }
+  .menu-toggle {
+    display: none; min-height: 44px; background: none; border: 1px solid var(--edge); color: var(--ink);
+    border-radius: 12px; padding: var(--s-2) var(--s-4); font: inherit; cursor: pointer;
+  }
+  @media (max-width: 760px) {
+    .menu-toggle { display: inline-flex; align-items: center; }
+    nav { display: none; width: 100%; }
+    nav.open { display: block; }
+    nav ul { flex-direction: column; gap: 0; }
+    nav li a { display: flex; width: 100%; padding: var(--s-3) var(--s-2); border-top: 1px solid var(--line); }
+    .nav { flex-wrap: wrap; }
+  }
+
+  /* Hero */
+  .hero { position: relative; overflow: hidden; min-block-size: 64svh; padding-block: clamp(3rem, 6vw, 6rem) clamp(4rem, 7vw, 8rem); }
+  .hero-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: var(--s-8); align-items: center; }
+  .hero-grid > * { min-width: 0; }
+  .hero .lead { font-size: var(--step-1); color: var(--muted); }
+  .hero-meta { color: var(--muted); font-size: var(--step-0); margin: var(--s-5) 0 0; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: var(--s-3); margin-top: var(--s-6); }
+  .hero figure { margin: 0; }
+  .hero-photo {
+    width: 100%; aspect-ratio: 3 / 2; height: auto; object-fit: cover; border-radius: 12px;
+    background: var(--surface);
+  }
+  .hero figcaption { margin-top: var(--s-3); font-size: var(--step-0); color: var(--muted); }
+  @media (max-width: 860px) {
+    .hero-grid { grid-template-columns: 1fr; gap: var(--s-7); }
+    .hero figure { order: -1; }
+  }
+
+  /* Philosophy */
+  .philosophy { background: var(--surface); border-block: 1px solid var(--line); }
+  .g { column-width: 18rem; column-gap: var(--s-5); margin-top: var(--s-6); }
+  .g > * { break-inside: avoid; margin-block-end: var(--s-5); }
+  .card { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: var(--s-6); }
+  .card h3 { font-size: var(--step-1); }
+  .card p { color: var(--muted); margin: 0; }
+  @media (max-width: 760px) {
+    .g { column-width: auto; column-count: 1; }
+  }
+
+  /* Menu */
+  .tabs { display: flex; flex-wrap: wrap; gap: var(--s-2); margin: var(--s-6) 0 var(--s-6); }
+  .tab {
+    font: inherit; min-height: 44px; padding: var(--s-2) var(--s-4); border-radius: 12px; cursor: pointer;
+    background: transparent; color: var(--ink); border: 1px solid var(--edge);
+  }
+  .tab[aria-selected="true"] { background: var(--fill); color: var(--on-fill); border-color: var(--fill); }
+  .menu-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: var(--s-4) var(--s-7); }
+  .menu-list[hidden] { display: none; }
+  .dish {
+    display: flex; justify-content: space-between; gap: var(--s-4);
+    padding-block: var(--s-5); border-bottom: 1px dashed var(--line);
+  }
+  .dish > div { min-width: 0; }
+  .dish h3 { margin: 0 0 var(--s-1); font-size: var(--step-1); }
+  .dish p { margin: 0; color: var(--muted); font-size: var(--step-0); }
+  .dish .price { font-family: var(--font-display); font-weight: 700; font-size: var(--step-1); color: var(--accent); white-space: nowrap; }
+  .dish .tag {
+    display: inline-block; font-size: .75rem; letter-spacing: .06em; text-transform: uppercase;
+    color: var(--accent); border: 1px solid var(--accent); border-radius: 999px; padding: 0 var(--s-2); margin-inline-start: var(--s-2); vertical-align: middle;
+  }
+  .menu-note { color: var(--muted); font-size: var(--step-0); margin-top: var(--s-6); }
+
+  /* Story */
+  .story-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-8); align-items: center; }
+  .story-grid > * { min-width: 0; }
+  .story blockquote {
+    margin: 0; padding: var(--s-6); border-inline-start: 3px solid var(--accent);
+    background: var(--surface); border-radius: 0 12px 12px 0;
+    font-family: var(--font-display); font-size: var(--step-1);
+  }
+  .story cite { display: block; margin-top: var(--s-3); font-style: normal; font-size: var(--step-0); color: var(--muted); font-family: var(--font-body); }
+  @media (max-width: 760px) { .story-grid { grid-template-columns: 1fr; gap: var(--s-6); } }
+
+  /* Visit */
+  .visit-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: var(--s-5); margin-top: var(--s-6); }
+  .info { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: var(--s-6); }
+  .info h3 { font-size: var(--step-1); }
+  .info p, .info li { color: var(--muted); }
+  .info ul { list-style: none; padding: 0; margin: 0; }
+  .info li { display: flex; justify-content: space-between; gap: var(--s-3); padding: var(--s-2) 0; border-bottom: 1px dashed var(--line); }
+  .info li:last-child { border-bottom: 0; }
+  .info li span:last-child { color: var(--ink); font-weight: 600; text-align: right; }
+  .open-badge {
+    display: inline-block; font-size: var(--step-0); font-weight: 600; padding: var(--s-1) var(--s-3); border-radius: 999px;
+    border: 1px solid var(--accent); color: var(--accent); margin-bottom: var(--s-3);
+  }
+
+  /* Newsletter */
+  .signup {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: var(--s-7);
+    display: grid; grid-template-columns: 1.2fr 1fr; gap: var(--s-6); align-items: center;
+  }
+  .signup > * { min-width: 0; }
+  .signup h2 { margin: 0; }
+  .signup p { margin: 0; color: var(--muted); }
+  .signup form { display: flex; gap: var(--s-2); flex-wrap: wrap; }
+  .signup input {
+    flex: 1 1 200px; min-width: 0; min-height: 44px; padding: var(--s-3) var(--s-4); border-radius: 12px;
+    border: 1px solid var(--edge); font: inherit; background: var(--bg); color: var(--ink);
+  }
+  .signup input::placeholder { color: var(--muted); opacity: 1; }
+  .signup button {
+    min-height: 44px; padding: var(--s-3) var(--s-5); border-radius: 12px; border: 0; font: inherit; font-weight: 600; cursor: pointer;
+    background: var(--fill); color: var(--on-fill);
+  }
+  .signup button:hover { background: var(--fill-hover); }
+  .signup .thanks { font-weight: 600; color: var(--ink); }
+  @media (max-width: 760px) { .signup { grid-template-columns: 1fr; } }
+
+  footer.site { padding-block: var(--s-8); border-top: 1px solid var(--line); color: var(--muted); font-size: var(--step-0); }
+  .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-4); align-items: center; }
+  .foot nav ul { gap: var(--s-4); }
+  .foot .credit { margin: 0; width: 100%; font-size: var(--step-0); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .rv { animation: rise var(--d-slow) var(--e-out) both; animation-delay: calc(var(--i, 0) * 70ms); }
+    @keyframes rise { from { opacity: 0; transform: translate3d(0, 1rem, 0); } }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      main section > * { animation: reveal linear forwards; animation-timeline: view(); animation-range: entry 0% entry 40%; }
+      @keyframes reveal { from { opacity: 0; transform: translate3d(0, 1.5rem, 0); } }
+    }
+  }
+  @media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
+  @media (prefers-contrast: more) { :root { --muted: var(--ink); --line: currentColor; --edge: currentColor; } }
+  @media (forced-colors: active) { .btn, .tab, .signup button { border: 1px solid; } }
+
+  /* Surgical delta from check_site, pass 1 */
+  body{font-size:clamp(1rem,.95rem + .25vw,1.125rem)}
+  header.site{background:#07110c;background:color-mix(in oklch, var(--accent) 12%, var(--bg))}
+  .btn:hover,button:hover{background-color:#e2cb90}
+  .btn:active,button:active{transform:translate3d(0,1px,0)}
+  body,p,li{line-height:1.6}
+  h1,h2,h3{line-height:1.05}
+  .card{border:0;border-top:1px solid var(--line);border-radius:0;box-shadow:none;padding-block:var(--s-5);background:transparent}
+  .card:first-child h3{font-size:var(--step-2)}
+  /* Keep text contrast when the shared hover fill reaches non-primary controls */
+  .menu-toggle:hover,.tab:hover,.btn--ghost:hover{color:var(--ink)}
+  .tab:hover{background-color:var(--line)}
+  .tab[aria-selected="true"]:hover{background-color:var(--fill-hover);color:var(--on-fill)}
+  .menu-toggle:hover{background-color:var(--line)}
+  /* Surgical delta from check_site, pass 2 */
+  a.btn,nav a{display:inline-flex;align-items:center}a.btn,button,nav a,[class*=btn]{min-height:44px}
+  .foot .credit a{display:inline-flex;align-items:center;min-height:44px}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="logo" href="#top"><span class="logo-mark" aria-hidden="true">麺</span> Noodle Theory</a>
+    <div class="nav-right">
+      <nav id="site-nav" aria-label="Primary">
+        <ul>
+          <li><a href="#philosophy">Philosophy</a></li>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#story">Story</a></li>
+          <li><a href="#visit">Visit</a></li>
+          <li><a href="#newsletter">Newsletter</a></li>
+        </ul>
+      </nav>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false">Menu</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <h1 class="rv" style="--i:0">Noodle Theory</h1>
+        <p class="lead rv" style="--i:1">We believe a great bowl of ramen is a hypothesis you can taste. Twelve hours of simmered bones, noodles pulled fresh each morning, and a menu that changes with the seasons. Come test it with us.</p>
+        <p class="hero-meta rv" style="--i:2">Ramen · Slow broth · Hand-pulled noodles</p>
+        <div class="hero-actions rv" style="--i:3">
+          <a class="btn btn--primary" href="#visit">Find a table</a>
+          <a class="btn btn--ghost" href="#menu">See the menu</a>
+        </div>
+      </div>
+      <figure class="rv" style="--i:4">
+        <img class="hero-photo" src="https://cdn.stocksnap.io/img-thumbs/960w/KKMQPWQK6H.jpg" width="960" height="640" loading="eager" fetchpriority="high" alt="Ramen noodles in a bowl of soup">
+        <figcaption>Photo: Foodie Girl, CC0, via Openverse</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="philosophy" id="philosophy">
+    <div class="wrap">
+      <p class="label">Our approach</p>
+      <h2>Three ideas, one bowl.</h2>
+      <p>We started as a small counter with a simple question: what happens if you treat ramen like a science experiment and a love letter at the same time? The answer is on every plate.</p>
+      <div class="g">
+        <article class="card">
+          <h3>Broth, patiently</h3>
+          <p>Pork bones, chicken feet, and kombu simmer for twelve hours. We skim by hand and never rush the emulsion.</p>
+        </article>
+        <article class="card">
+          <h3>Noodles, fresh</h3>
+          <p>Flour, water, and alkaline salt, mixed and rested overnight. Every batch is pulled to order for the right chew.</p>
+        </article>
+        <article class="card">
+          <h3>Seasons, honest</h3>
+          <p>Toppings follow what local farms bring us. When the ingredient changes, so does the bowl.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="menu">
+    <div class="wrap">
+      <p class="label">The menu</p>
+      <h2>Today's bowls</h2>
+      <p>Choose a category, then a bowl. Every bowl comes with a soft-boiled egg for an extra charge.</p>
+
+      <div class="tabs" role="tablist" aria-label="Menu categories">
+        <button class="tab" role="tab" aria-selected="true" aria-controls="panel-ramen" id="tab-ramen" data-tab="ramen" tabindex="0">Ramen</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="panel-sides" id="tab-sides" data-tab="sides" tabindex="-1">Sides</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="panel-drinks" id="tab-drinks" data-tab="drinks" tabindex="-1">Drinks</button>
+      </div>
+
+      <div class="menu-list" id="panel-ramen" role="tabpanel" aria-labelledby="tab-ramen" tabindex="0">
+        <div class="dish">
+          <div>
+            <h3>Tonkotsu Classic <span class="tag">Signature</span></h3>
+            <p>Creamy pork broth, chashu, scallion, nori, marinated egg.</p>
+          </div>
+          <div class="price">$16</div>
+        </div>
+        <div class="dish">
+          <div>
+            <h3>Shoyu Hypothesis</h3>
+            <p>Clear soy-based chicken broth, roasted chicken, bamboo shoots, yuzu zest.</p>
+          </div>
+          <div class="price">$15</div>
+        </div>
+        <div class="dish">
+          <div>
+            <h3>Miso Control <span class="tag">Vegetarian</span></h3>
+            <p>White miso and kombu dashi, roasted mushrooms, corn, tofu, chili oil.</p>
+          </div>
+          <div class="price">$15</div>
+        </div>
+        <div class="dish">
+          <div>
+            <h3>Spicy Variable</h3>
+            <p>Tonkotsu base, chili paste, ground pork, sesame, garlic chips. Turn it up at your own risk.</p>
+          </div>
+          <div class="price">$17</div>
+        </div>
+        <div class="dish">
+          <div>
+            <h3>Seasonal Experiment</h3>
+            <p>Ask your server. The bowl changes with the market, and so does the broth.</p>
+          </div>
+          <div class="price">$18</div>
+        </div>
+      </div>
+
+      <div class="menu-list" id="panel-sides" role="tabpanel" aria-labelledby="tab-sides" tabindex="0" hidden>
+        <div class="dish">
+          <div>
+            <h3>Gyoza <span class="tag">6 pc</span></h3>
+            <p>Pan-seared pork and cabbage dumplings with black vinegar dip.</p>
+          </div>
+          <div class="price">$8</div>
+        </div>
+        <div class="dish">
+          <div>
+            <h3>Crispy Chicken Karaage</h3>
+            <p>Ginger soy marinade, potato starch crust, lemon aioli.</p>
+          </div>
+          <div class="price">$9</div>
+        </div>
+        <div class="dish">
+          <div>
+            <h3>Cucumber Smash</h3>
+            <p>Sesame, chili crisp, rice vinegar. Cold, crunchy, quick.</p>
+          </div>
+          <div class="price">$6</div>
+        </div>
+        <div class="dish">
+          <div>
+            <h3>Soft-Boiled Egg</h3>
+            <p>Marinated overnight in soy, mirin, and kombu.</p>
+          </div>
+          <div class="price">$2</div>
+        </div>
+      </div>
+
+      <div class="menu-list" id="panel-drinks" role="tabpanel" aria-labelledby="tab-drinks" tabindex="0" hidden>
+        <div class="dish">
+          <div>
+            <h3>Barley Tea</h3>
+            <p>Roasted and served hot or iced. Free refills.</p>
+          </div>
+          <div class="price">$3</div>
+        </div>
+        <div class="dish">
+          <div>
+            <h3>Yuzu Soda</h3>
+            <p>House-made citrus syrup, sparkling water, a lot of ice.</p>
+          </div>
+          <div class="price">$5</div>
+        </div>
+        <div class="dish">
+          <div>
+            <h3>Japanese Lager</h3>
+            <p>Crisp, cold, and a natural partner for rich broth.</p>
+          </div>
+          <div class="price">$7</div>
+        </div>
+      </div>
+
+      <p class="menu-note">Please tell us about allergies before ordering. Prices in USD. Consuming raw or undercooked food may increase your risk of foodborne illness.</p>
+    </div>
+  </section>
+
+  <section class="story" id="story" style="background: var(--surface); border-block: 1px solid var(--line);">
+    <div class="wrap story-grid">
+      <div>
+        <p class="label">Our story</p>
+        <h2>A counter, a stockpot, and a hypothesis.</h2>
+        <p>Noodle Theory started in a nine-seat room with one stockpot and a stubborn belief: ramen should taste like it was made by someone who cares about the next person to eat it. We're still testing that idea, one bowl at a time.</p>
+        <p>Our kitchen is small on purpose. Every cook knows the broth, and every guest is seated within sight of the noodle station.</p>
+      </div>
+      <figure class="story">
+        <blockquote>
+          “The best bowl is the one you finish in silence, then immediately want to order again.”
+          <cite>The Noodle Theory kitchen</cite>
+        </blockquote>
+      </figure>
+    </div>
+  </section>
+
+  <section id="visit">
+    <div class="wrap">
+      <p class="label">Visit us</p>
+      <h2>Come hungry.</h2>
+      <p>Walk-ins are welcome. Groups of six or more, please reserve ahead.</p>
+      <div class="visit-grid">
+        <article class="info">
+          <span class="open-badge" id="open-badge" role="status">Checking hours…</span>
+          <h3>Hours</h3>
+          <ul>
+            <li><span>Mon – Thu</span><span>5:00 pm – 10:00 pm</span></li>
+            <li><span>Fri – Sat</span><span>12:00 pm – 11:00 pm</span></li>
+            <li><span>Sunday</span><span>12:00 pm – 9:30 pm</span></li>
+          </ul>
+        </article>
+        <article class="info">
+          <h3>Find us</h3>
+          <p>123 Example Street<br>Your City, ST 00000</p>
+          <p><a href="https://maps.google.com/?q=123+Example+Street" target="_blank" rel="noopener">Open in maps (opens in a new tab) →</a></p>
+        </article>
+        <article class="info">
+          <h3>Get in touch</h3>
+          <p>Reservations and questions:</p>
+          <p><strong>(555) 010-0199</strong><br>hello@noodletheory.example</p>
+          <p>Takeout orders are placed by phone or at the counter.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="newsletter" style="padding-top: 0;">
+    <div class="wrap">
+      <div class="signup">
+        <div>
+          <p class="label">Newsletter</p>
+          <h2>Get new bowls first.</h2>
+          <p>A short note when the seasonal menu changes, with first access to limited broths.</p>
+        </div>
+        <div>
+          <form id="signup-form">
+            <label for="email" class="sr-only">Email address</label>
+            <input id="email" type="email" placeholder="you@example.com" required autocomplete="email">
+            <button type="submit">Subscribe</button>
+          </form>
+          <p id="signup-msg" class="thanks" role="status" aria-live="polite" style="margin-top: var(--s-3); min-height: 1.5em;"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap foot">
+    <div>© <span id="year"></span> Noodle Theory. Made with broth and patience.</div>
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#visit">Visit</a></li>
+        <li><a href="#newsletter">Newsletter</a></li>
+        <li><a href="#top">Back to top</a></li>
+      </ul>
+    </nav>
+    <p class="credit">Hero photo: <a href="https://stocksnap.io/photo/ramen-noodles-KKMQPWQK6H" rel="noopener">Foodie Girl</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license noopener">CC0</a>, via Openverse</p>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    // Mobile nav toggle
+    var toggle = document.getElementById('menu-toggle');
+    var nav = document.getElementById('site-nav');
+    toggle.addEventListener('click', function () {
+      var open = nav.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', String(open));
+    });
+    nav.addEventListener('click', function (e) {
+      if (e.target.tagName === 'A') {
+        nav.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    // Menu tabs: roving tabindex with arrow, Home and End keys
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+    function showTab(tab) {
+      tabs.forEach(function (t) {
+        var selected = t === tab;
+        t.setAttribute('aria-selected', String(selected));
+        t.setAttribute('tabindex', selected ? '0' : '-1');
+        document.getElementById('panel-' + t.dataset.tab).hidden = !selected;
+      });
+    }
+    tabs.forEach(function (tab, i) {
+      tab.addEventListener('click', function () { showTab(tab); });
+      tab.addEventListener('keydown', function (e) {
+        var next = null;
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = tabs[(i + 1) % tabs.length];
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = tabs[(i - 1 + tabs.length) % tabs.length];
+        if (e.key === 'Home') next = tabs[0];
+        if (e.key === 'End') next = tabs[tabs.length - 1];
+        if (next) {
+          e.preventDefault();
+          showTab(next);
+          next.focus();
+        }
+      });
+    });
+
+    // Open / closed badge based on local time (Mon–Thu 5–10pm, Fri–Sat 12–11pm, Sun 12–9:30pm)
+    var badge = document.getElementById('open-badge');
+    var now = new Date();
+    var day = now.getDay(); // 0 = Sun
+    var mins = now.getHours() * 60 + now.getMinutes();
+    var open = false;
+    if (day >= 1 && day <= 4) open = mins >= 17 * 60 && mins < 22 * 60;
+    if (day === 5 || day === 6) open = mins >= 12 * 60 && mins < 23 * 60;
+    if (day === 0) open = mins >= 12 * 60 && mins < 21 * 60 + 30;
+    badge.textContent = open ? 'Open now' : 'Closed right now';
+
+    // Newsletter (front-end only; no backend is connected)
+    document.getElementById('signup-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      document.getElementById('signup-msg').textContent = 'Thanks! You are on the list.';
+      this.reset();
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  })();
+</script>
+
+</body>
+</html>

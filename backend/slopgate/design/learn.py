@@ -24,6 +24,7 @@ from __future__ import annotations
 import hashlib
 import json
 import random
+import time
 from collections import deque
 from fnmatch import fnmatchcase
 from functools import lru_cache
@@ -142,6 +143,8 @@ class TasteLedger:
         self.found: dict[str, int] = {}
         self.judged: dict[str, int] = {}
         self.seed: dict | None = None
+        self._seed_path = seed
+        self._synced = time.monotonic()
         if store is not None:
             try:
                 for key, s in store.stats().items():
@@ -153,6 +156,25 @@ class TasteLedger:
         # accumulating on top of it (a verdict weighs a third of a star rating).
         if seed:
             self.seed = self._load_seed(seed)
+
+    def sync(self, min_gap: float = 2.0) -> bool:
+        """Re-read the store: on serverless hosting another instance may have issued a brief, rated it or logged a
+        check pass since this one started. Throttled to one read per min_gap seconds; a store that fails keeps
+        what this instance already knows. True when it re-read."""
+        if self.store is None or time.monotonic() - self._synced < min_gap:
+            return False
+        self._synced = time.monotonic()
+        try:
+            rows = list(self.store.stats().items())
+        except Exception:  # noqa: BLE001 - keep what we have
+            return False
+        self.agg, self.emitted, self.passes = {}, set(), {}
+        self.rated, self.found, self.judged = {}, {}, {}
+        for key, st in rows:
+            self._load(key, int(st["n"]), float(st["sum"]))
+        if self._seed_path:
+            self.seed = self._load_seed(self._seed_path)
+        return True
 
     def _load_seed(self, path) -> dict | None:
         """Load a taste-seed.json (scripts/seed_ledger_from_judging.py) into memory. Missing or broken: None."""

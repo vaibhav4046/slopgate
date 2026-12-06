@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TallyUp: Split Rent and Bills with Housemates</title>
+<meta name="description" content="TallyUp keeps rent, utilities and shared bills fair between housemates. Log what you paid, see who owes whom, and settle up in a tap.">
+<style>
+  :root {
+    --bg: #f7f5f0;
+    --surface: #ffffff;
+    --surface-2: #efece4;
+    --fg: #1d1b16;
+    --muted: #5f5a4e;
+    --line: #dcd7ca;
+    --accent: #0f7a6a;
+    --accent-fg: #ffffff;
+    --accent-soft: #d4ede7;
+    --warn: #b5472b;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #13151a;
+      --surface: #1c1f26;
+      --surface-2: #232730;
+      --fg: #f1efe9;
+      --muted: #a7a396;
+      --line: #2e333d;
+      --accent: #39c2a8;
+      --accent-fg: #0b1412;
+      --accent-soft: #1d3a36;
+      --warn: #f08a6c;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #13151a;
+    --surface: #1c1f26;
+    --surface-2: #232730;
+    --fg: #f1efe9;
+    --muted: #a7a396;
+    --line: #2e333d;
+    --accent: #39c2a8;
+    --accent-fg: #0b1412;
+    --accent-soft: #1d3a36;
+    --warn: #f08a6c;
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    overflow-x: hidden;
+  }
+  img, svg { max-width: 100%; }
+  a { color: inherit; }
+  .wrap { max-width: 1080px; margin: 0 auto; }
+  section { padding-block: 72px; }
+  h1, h2, h3 { line-height: 1.15; margin: 0 0 12px; letter-spacing: -0.02em; }
+  h1 { font-size: clamp(2.2rem, 6vw, 3.8rem); }
+  h2 { font-size: clamp(1.7rem, 4vw, 2.4rem); }
+  h3 { font-size: 1.15rem; letter-spacing: -0.01em; }
+  p { margin: 0 0 12px; }
+  .lede { font-size: clamp(1.05rem, 2.2vw, 1.25rem); color: var(--muted); max-width: 40em; }
+  .eyebrow {
+    display: inline-block; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--accent); margin-bottom: 14px;
+  }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 13px 22px; border-radius: 999px; font-weight: 600; text-decoration: none;
+    border: 1px solid transparent; cursor: pointer; font-size: 1rem; min-height: 44px;
+  }
+  .btn-primary { background: var(--accent); color: var(--accent-fg); }
+  .btn-primary:hover { filter: brightness(1.08); }
+  .btn-ghost { border-color: var(--line); color: var(--fg); background: var(--surface); }
+  .btn-ghost:hover { border-color: var(--accent); }
+  .btn:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+  /* Nav */
+  header.site {
+    position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 14px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.1rem; text-decoration: none; }
+  .brand-mark {
+    width: 30px; height: 30px; border-radius: 9px; background: var(--accent);
+    display: grid; place-items: center; color: var(--accent-fg); font-weight: 800; font-size: 0.95rem;
+  }
+  .nav-links { display: flex; align-items: center; gap: 22px; }
+  .nav-links a { text-decoration: none; color: var(--muted); font-size: 0.95rem; }
+  .nav-links a:hover { color: var(--fg); }
+  .nav-links .btn { padding: 9px 16px; min-height: 0; font-size: 0.92rem; }
+  @media (max-width: 640px) {
+    .nav-links a:not(.btn) { display: none; }
+  }
+
+  /* Hero */
+  .hero { padding-block: 64px 48px; }
+  .hero-grid { display: grid; gap: 40px; grid-template-columns: 1.1fr 0.9fr; align-items: center; }
+  .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+  .hero-note { font-size: 0.9rem; color: var(--muted); margin-top: 14px; }
+  @media (max-width: 860px) { .hero-grid { grid-template-columns: 1fr; } }
+
+  /* Phone-style card mock */
+  .mock {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 22px;
+    padding: 20px; box-shadow: 0 20px 50px -28px rgba(0,0,0,0.35); min-width: 0;
+  }
+  .mock-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px; gap: 8px; }
+  .mock-head strong { font-size: 1rem; }
+  .mock-head span { font-size: 0.8rem; color: var(--muted); }
+  .bill {
+    display: flex; justify-content: space-between; gap: 12px; align-items: center;
+    padding: 12px 14px; background: var(--surface-2); border-radius: 14px; margin-bottom: 10px;
+  }
+  .bill .who { font-weight: 600; font-size: 0.95rem; }
+  .bill .what { font-size: 0.82rem; color: var(--muted); }
+  .bill .amt { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .owes {
+    margin-top: 14px; padding: 14px; border-radius: 14px; background: var(--accent-soft);
+    display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 0.95rem;
+  }
+  .owes b { font-variant-numeric: tabular-nums; }
+  .owes-tag { font-size: 0.78rem; font-weight: 700; color: var(--accent); }
+
+  /* Sections */
+  .alt { background: var(--surface); border-block: 1px solid var(--line); }
+  .grid-3 { display: grid; gap: 18px; grid-template-columns: repeat(3, 1fr); margin-top: 36px; }
+  .grid-2 { display: grid; gap: 18px; grid-template-columns: repeat(2, 1fr); margin-top: 36px; }
+  @media (max-width: 860px) { .grid-3, .grid-2 { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 24px; min-width: 0;
+  }
+  .alt .card { background: var(--bg); }
+  .step-num {
+    width: 36px; height: 36px; border-radius: 50%; background: var(--accent-soft); color: var(--accent);
+    display: grid; place-items: center; font-weight: 700; margin-bottom: 14px;
+  }
+  .card p { color: var(--muted); margin: 0; font-size: 0.96rem; }
+  .icon {
+    width: 40px; height: 40px; border-radius: 12px; background: var(--accent-soft); color: var(--accent);
+    display: grid; place-items: center; margin-bottom: 14px;
+  }
+  .icon svg { width: 20px; height: 20px; }
+
+  /* Split example */
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+  @media (max-width: 860px) { .split { grid-template-columns: 1fr; gap: 28px; } }
+  .split-list { list-style: none; padding: 0; margin: 22px 0 0; display: grid; gap: 14px; }
+  .split-list li { display: flex; gap: 12px; color: var(--muted); }
+  .split-list li::before {
+    content: ""; flex: 0 0 auto; width: 9px; height: 9px; border-radius: 50%;
+    background: var(--accent); margin-top: 9px;
+  }
+  .split-list strong { color: var(--fg); }
+  .table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+  .table th, .table td { text-align: left; padding: 10px 6px; border-bottom: 1px solid var(--line); }
+  .table th { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; }
+  .table td.num, .table th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .table tfoot td { font-weight: 700; border-bottom: 0; }
+  .table-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 18px; }
+
+  /* FAQ */
+  details { border-bottom: 1px solid var(--line); padding-block: 18px; }
+  details summary { cursor: pointer; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+  details summary::-webkit-details-marker { display: none; }
+  details summary::after { content: "+"; font-size: 1.3rem; line-height: 1; color: var(--muted); }
+  details[open] summary::after { content: "–"; }
+  details p { color: var(--muted); margin: 12px 0 0; max-width: 46em; }
+  .faq { margin-top: 28px; border-top: 1px solid var(--line); }
+
+  /* CTA */
+  .cta {
+    background: var(--accent); color: var(--accent-fg); border-radius: 24px; padding: 48px 28px; text-align: center;
+  }
+  .cta h2 { margin-bottom: 10px; }
+  .cta p { opacity: 0.9; max-width: 36em; margin-inline: auto; }
+  .cta .btn-primary { background: var(--accent-fg); color: var(--accent); margin-top: 18px; }
+  .cta .btn-primary:hover { filter: none; opacity: 0.92; }
+
+  footer.site { padding-block: 36px 48px; color: var(--muted); font-size: 0.9rem; }
+  .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; align-items: center; }
+  .foot nav { display: flex; gap: 18px; flex-wrap: wrap; }
+  .foot a { text-decoration: none; }
+  .foot a:hover { color: var(--fg); }
+
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="TallyUp home">
+      <span class="brand-mark" aria-hidden="true">T</span>
+      TallyUp
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#how">How it works</a>
+      <a href="#features">Features</a>
+      <a href="#example">Example</a>
+      <a href="#faq">FAQ</a>
+      <a class="btn btn-primary" href="#get-started">Get started</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Shared living, sorted</span>
+        <h1>Split rent and bills without the awkward texts.</h1>
+        <p class="lede">TallyUp tracks who paid what for rent, utilities, groceries and everything else you share with housemates. It works out who owes whom, so nobody has to keep score in their head.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#get-started">Start your house tally</a>
+          <a class="btn btn-ghost" href="#how">See how it works</a>
+        </div>
+        <p class="hero-note">Built for flats, shared houses and anyone splitting costs with friends.</p>
+      </div>
+
+      <div class="mock" role="img" aria-label="Example TallyUp summary showing shared bills and balances between housemates">
+        <div class="mock-head">
+          <strong>October house bills</strong>
+          <span>4 housemates</span>
+        </div>
+        <div class="bill">
+          <div><div class="who">Rent</div><div class="what">Paid by Maya</div></div>
+          <div class="amt">£1,200.00</div>
+        </div>
+        <div class="bill">
+          <div><div class="who">Electricity</div><div class="what">Paid by Sam</div></div>
+          <div class="amt">£96.40</div>
+        </div>
+        <div class="bill">
+          <div><div class="who">Internet</div><div class="what">Paid by Jo</div></div>
+          <div class="amt">£42.00</div>
+        </div>
+        <div class="owes">
+          <div>
+            <div class="owes-tag">SETTLE UP</div>
+            <div>Lee owes Maya <b>£334.60</b></div>
+          </div>
+          <span aria-hidden="true">→</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how" class="alt">
+    <div class="wrap">
+      <span class="eyebrow">How it works</span>
+      <h2>Three steps. Then it's done.</h2>
+      <p class="lede">Log a cost when someone pays for it. TallyUp takes care of the rest.</p>
+      <div class="grid-3">
+        <div class="card">
+          <div class="step-num">1</div>
+          <h3>Add your housemates</h3>
+          <p>Create your house once and invite the people you live with. Set up rent and the regular bills so they're ready to go.</p>
+        </div>
+        <div class="card">
+          <div class="step-num">2</div>
+          <h3>Log what you paid</h3>
+          <p>Enter an amount, pick who paid and choose who it's shared between. Equal splits are the default, with custom splits when you need them.</p>
+        </div>
+        <div class="card">
+          <div class="step-num">3</div>
+          <h3>Settle with the fewest payments</h3>
+          <p>TallyUp reduces everyone's balances to the smallest set of transfers, so you make one payment instead of five.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="wrap">
+      <span class="eyebrow">Features</span>
+      <h2>Everything a shared house needs, nothing it doesn't.</h2>
+      <p class="lede">Keep the paperwork out of the kitchen and the rent conversation on track.</p>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          </div>
+          <h3>Recurring rent and bills</h3>
+          <p>Set monthly rent, utilities and subscriptions once. TallyUp adds them to the right month, every month.</p>
+        </div>
+        <div class="card">
+          <div class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <h3>Flexible splits</h3>
+          <p>Split evenly, by percentage, or by exact amounts. Leave someone out of a bill they don't use, like the second bathroom's plumbing.</p>
+        </div>
+        <div class="card">
+          <div class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          </div>
+          <h3>Simple settle-up</h3>
+          <p>See exactly who owes whom and by how much. Mark a payment as sent or received and the balances update straight away.</p>
+        </div>
+        <div class="card">
+          <div class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          <h3>Notes and receipts</h3>
+          <p>Add a note to each expense and attach a photo of the receipt so the details are there when someone asks.</p>
+        </div>
+        <div class="card">
+          <div class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>
+          </div>
+          <h3>Monthly overview</h3>
+          <p>A clear picture of what the house spends each month, by category and by person, for the times you want to plan ahead.</p>
+        </div>
+        <div class="card">
+          <div class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>
+          </div>
+          <h3>Works on any phone</h3>
+          <p>Log an expense from the kitchen, the bus or the bedroom. TallyUp runs in your mobile browser, with nothing to install.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="example" class="alt">
+    <div class="wrap split">
+      <div>
+        <span class="eyebrow">A quick example</span>
+        <h2>Four housemates, one month, one payment.</h2>
+        <p class="lede">Maya paid the rent, Sam paid the electricity and Jo paid the internet. Lee hasn't paid anything yet this month. Here's how TallyUp settles it.</p>
+        <ul class="split-list">
+          <li><span><strong>Rent £1,200</strong> split four ways: £300 each.</span></li>
+          <li><span><strong>Electricity £96.40</strong> and <strong>internet £42</strong> split four ways: £24.10 and £10.50 each.</span></li>
+          <li><span><strong>Everyone's share</strong> comes to £334.60, and each balance is what they paid minus that share.</span></li>
+          <li><span><strong>One transfer</strong> from Lee to Maya for £334.60 clears Lee's balance, and Sam and Jo settle their own shares the same way.</span></li>
+        </ul>
+      </div>
+
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr><th>Housemate</th><th class="num">Paid</th><th class="num">Share</th><th class="num">Balance</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Maya</td><td class="num">£1,200.00</td><td class="num">£334.60</td><td class="num">+£865.40</td></tr>
+            <tr><td>Sam</td><td class="num">£96.40</td><td class="num">£334.60</td><td class="num">−£238.20</td></tr>
+            <tr><td>Jo</td><td class="num">£42.00</td><td class="num">£334.60</td><td class="num">−£292.60</td></tr>
+            <tr><td>Lee</td><td class="num">£0.00</td><td class="num">£334.60</td><td class="num">−£334.60</td></tr>
+          </tbody>
+          <tfoot>
+            <tr><td>Total</td><td class="num">£1,338.40</td><td class="num">£1,338.40</td><td class="num">£0.00</td></tr>
+          </tfoot>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <span class="eyebrow">FAQ</span>
+      <h2>Good questions, straight answers.</h2>
+      <div class="faq">
+        <details>
+          <summary>Do my housemates need to install anything?</summary>
+          <p>No. TallyUp runs in the browser on any phone or computer. Anyone you invite can open the link and start logging expenses.</p>
+        </details>
+        <details>
+          <summary>Can we split rent unevenly, like a bigger room?</summary>
+          <p>Yes. You can split any expense by exact amount or percentage, so a larger room can carry a larger share of the rent.</p>
+        </details>
+        <details>
+          <summary>What if someone moves out mid-month?</summary>
+          <p>You can end a housemate's stay on a set date. TallyUp only splits costs across the days they lived there, so the balances stay fair.</p>
+        </details>
+        <details>
+          <summary>Does TallyUp move the money for us?</summary>
+          <p>No. TallyUp tracks who owes whom and suggests the fewest transfers. You settle up through your own bank or payment app, then mark it done in TallyUp.</p>
+        </details>
+        <details>
+          <summary>Is our house data private?</summary>
+          <p>Only people you invite to your house can see its expenses and balances. You can remove a housemate or delete the house at any time.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="get-started" style="padding-top:0">
+    <div class="wrap">
+      <div class="cta">
+        <h2>Stop doing the maths. Start living.</h2>
+        <p>Set up your house in a couple of minutes, add your housemates and log the first bill. The rest sorts itself out.</p>
+        <a class="btn btn-primary" href="#top">Create your house</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap foot">
+    <div>© TallyUp. Split fairly, live easily.</div>
+    <nav aria-label="Footer">
+      <a href="#how">How it works</a>
+      <a href="#features">Features</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </div>
+</footer>
+
+</body>
+</html>

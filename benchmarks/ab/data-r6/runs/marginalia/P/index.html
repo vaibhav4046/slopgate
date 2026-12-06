@@ -1,0 +1,730 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marginalia — An Independent Bookshop</title>
+<meta name="description" content="Marginalia is an independent bookshop of rare, used and newly bound books, with a reading room, a candlelit salon and a standing invitation to get lost among the stacks.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English&family=Crimson+Pro:wght@400;600&display=swap">
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #1c140f;
+    --surface: #291f19;
+    --ink: #ffeee4;
+    --muted: #cabab1;
+    --heading: #ffeee4;
+    --link: #c77575;
+    --accent: #c77575;
+    --fill: #8f4345;
+    --fill-hover: #7c3235;
+    --on-fill: #ffffff;
+    --accent2: #b89964;
+    --line: #443a35;
+    --font-display: "IM Fell English", Georgia, "Times New Roman", serif;
+    --font-body: "Crimson Pro", Georgia, "Times New Roman", serif;
+    --w-display: 400;
+    --lh-display: 1.05;
+    --track-display: -0.01em;
+    --lh-body: 1.6;
+    --d-fast: 200ms;
+    --d-slow: 600ms;
+    --e-out: cubic-bezier(.25, 1, .5, 1);
+  }
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme="dark"]) { color-scheme: dark; }
+  }
+  :root[data-theme="light"] { color-scheme: light; }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    line-height: var(--lh-body);
+    text-wrap: pretty;
+    overflow-x: clip;
+    padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px));
+    -webkit-font-smoothing: antialiased;
+  }
+  img, svg { display: block; max-inline-size: 100%; block-size: auto; }
+  img { height: auto; }
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    font-weight: var(--w-display);
+    line-height: var(--lh-display);
+    letter-spacing: var(--track-display);
+    color: var(--heading);
+    margin: 0 0 var(--s-5);
+    text-wrap: balance;
+  }
+  h1 { font-size: var(--step-5); }
+  h2 { font-size: var(--step-3); }
+  h3 { font-size: var(--step-1); }
+  p { margin: 0 0 1em; }
+  .wrap { max-width: 72rem; margin-inline: auto; padding-inline: 1.5rem; }
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+  .skip {
+    position: absolute; inset-block-start: var(--s-4); inset-inline-start: var(--s-4); z-index: 100;
+    background: var(--bg); color: var(--ink); padding: var(--s-3) var(--s-4);
+    transform: translateY(-250%); transition: transform var(--d-fast) var(--e-out);
+  }
+  .skip:focus { transform: none; }
+  small, figcaption { font-size: var(--step-0); color: var(--muted); }
+  a { color: var(--link); text-underline-offset: .2em; text-decoration-thickness: 1px; }
+  a:hover { color: var(--ink); }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+  /* Actions: underlined words; one solid button per page */
+  .btn {
+    display: inline-flex; align-items: center; min-height: 44px;
+    padding: .75em 1.4em; border: 0; border-radius: 0;
+    background: transparent; color: var(--accent);
+    font: 600 var(--step-0)/1 var(--font-body);
+    text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .3em;
+    cursor: pointer; padding-inline: 0;
+    transition: transform var(--d-fast) var(--e-out), color var(--d-fast);
+  }
+  .btn:hover { color: var(--ink); }
+  .btn:active { transform: translate3d(0, 1px, 0); }
+  .btn.solid {
+    background: var(--fill); color: var(--on-fill); text-decoration: none;
+    padding-inline: 1.4em; min-height: 48px;
+  }
+  .btn.solid:hover { background: var(--fill-hover); color: var(--on-fill); }
+
+  /* Header */
+  header.top {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(28, 20, 15, .94);
+    -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+  .top-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: var(--s-4); min-height: 64px; padding-block: var(--s-3);
+  }
+  .brand {
+    font-family: var(--font-display); font-size: var(--step-1); color: var(--heading);
+    display: inline-flex; align-items: baseline; gap: var(--s-2);
+    text-decoration: none; min-height: 44px;
+  }
+  .brand:hover { color: var(--accent2); }
+  .brand .est { font-family: var(--font-body); font-size: var(--step-0); color: var(--muted); letter-spacing: .04em; }
+  header nav ul { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3); margin: 0; padding: 0; }
+  header nav a {
+    display: inline-flex; align-items: center; min-height: 44px; padding-inline: .5rem;
+    font-family: var(--font-body); font-size: var(--step-0); font-weight: 600;
+    letter-spacing: .08em; text-transform: uppercase; color: var(--muted); text-decoration: none;
+  }
+  header nav a:hover { color: var(--ink); }
+  .menu-btn {
+    display: none; min-height: 44px; min-width: 44px;
+    background: transparent; color: var(--ink); border: 1px solid var(--muted);
+    font: 600 var(--step-0)/1 var(--font-body); letter-spacing: .08em; text-transform: uppercase;
+    padding: var(--s-3) var(--s-4); cursor: pointer;
+  }
+
+  /* Hero: a front page, four columns */
+  .hero { min-block-size: 64svh; padding-block: clamp(3rem, 6vw, 6rem) clamp(4rem, 7vw, 8rem); }
+  .hero-g {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--s-7) var(--s-6); align-items: center;
+  }
+  .hero-text { grid-column: span 3; min-width: 0; border-block: 3px double var(--ink); padding-block: var(--s-6); }
+  .hero h1 { font-size: var(--step-5); font-weight: 600; margin-bottom: var(--s-5); }
+  .dek { font-family: var(--font-display); font-size: var(--step-1); color: var(--accent2); margin-bottom: var(--s-5); max-width: 40ch; }
+  .lead { font-size: var(--step-1); color: var(--muted); margin-bottom: var(--s-7); }
+  .ctas { display: flex; flex-wrap: wrap; gap: var(--s-5) var(--s-6); align-items: center; }
+  .hero .plate { grid-column: span 1; min-width: 0; }
+  .plate { position: relative; inline-size: 100%; }
+  .plate .art { min-block-size: min(28rem, 60svh); inline-size: 100%; block-size: 100%; }
+
+  /* Epigraph */
+  .epigraph { border-block: 1px solid var(--line); background: var(--surface); padding-block: clamp(4rem, 7vw, 8rem); }
+  .epigraph blockquote { margin: 0 auto; text-align: center; }
+  .epigraph p { font-size: var(--step-2); font-style: italic; color: var(--ink); margin: 0; }
+  .epigraph cite {
+    display: block; margin-top: var(--s-5); font-style: normal;
+    font-family: var(--font-body); font-size: var(--step-0); font-weight: 600;
+    letter-spacing: .12em; text-transform: uppercase; color: var(--muted);
+  }
+
+  /* Laurel signature: section openers */
+  .laurel { width: 96px; height: 32px; margin-bottom: var(--s-4); color: var(--accent2); overflow: visible; }
+  .laurel path { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
+
+  /* About */
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 88px); align-items: start; }
+  .split > div { min-width: 0; }
+  .split p { color: var(--muted); }
+  .split p:first-of-type { color: var(--ink); }
+  .dropcap::first-letter {
+    float: left; font-size: 4.2em; line-height: .85; padding: var(--s-2) var(--s-3) 0 0;
+    color: var(--accent2); font-family: var(--font-display);
+  }
+  .marks { margin: var(--s-6) 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); max-width: none; }
+  .marks li {
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: var(--s-2) var(--s-5);
+    padding: var(--s-4) 0; border-bottom: 1px solid var(--line); max-width: none;
+    font-family: var(--font-body); font-size: var(--step-0);
+  }
+  .marks span:last-child { color: var(--accent2); }
+  .photo { margin: 0; }
+  .photo img { inline-size: 100%; height: auto; border: 1px solid var(--line); }
+  .photo figcaption { margin-top: var(--s-3); }
+  .photo figcaption a { color: var(--muted); }
+
+  /* Section heads */
+  .section-head { display: flex; flex-direction: column; gap: var(--s-3); margin-bottom: clamp(36px, 5vw, 56px); }
+  .section-head p { color: var(--muted); margin: 0; }
+  .eyebrow {
+    font-family: var(--font-body); font-size: var(--step-0); font-weight: 600;
+    letter-spacing: .12em; text-transform: uppercase; color: var(--accent2); margin: 0 0 var(--s-3);
+  }
+
+  /* Rooms */
+  .rooms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
+  .room { background: var(--surface); border: 1px solid var(--line); padding: var(--s-6); display: flex; flex-direction: column; min-width: 0; }
+  .room .num { font-family: var(--font-body); font-size: var(--step-0); font-weight: 600; letter-spacing: .14em; color: var(--accent2); margin-bottom: var(--s-4); }
+  .room h3 { margin-bottom: var(--s-3); }
+  .room p { color: var(--muted); font-size: var(--step-0); margin-bottom: var(--s-5); }
+  .room ul { margin: auto 0 0; padding: 0; list-style: none; font-style: italic; color: var(--muted); }
+  .room li { padding: var(--s-2) 0; border-top: 1px dotted var(--accent2); max-width: none; }
+  .room li:first-child { border-top: 0; }
+
+  /* Staff picks */
+  .shelf { background: var(--surface); border-block: 1px solid var(--line); }
+  .spines {
+    display: flex; align-items: flex-end; gap: var(--s-1); height: 240px; padding: 0 var(--s-2);
+    border-bottom: 10px solid #2a1a12; box-shadow: 0 10px 20px -12px rgba(0, 0, 0, .9);
+    overflow-x: auto; overscroll-behavior-x: contain; margin-bottom: var(--s-7);
+    scrollbar-width: thin; scrollbar-color: var(--accent2) transparent;
+  }
+  .spine {
+    flex: 0 0 auto; width: 56px; height: var(--h, 200px); border: 0; padding: var(--s-4) var(--s-2);
+    display: flex; align-items: center; justify-content: center;
+    background: var(--c, #5a1a1f); color: #ffeee4; cursor: pointer;
+    font-family: var(--font-display); font-size: var(--step-0); letter-spacing: .04em;
+    writing-mode: vertical-rl; transform: rotate(180deg);
+    border-inline-start: 2px solid rgba(0, 0, 0, .35); border-inline-end: 2px solid rgba(255, 255, 255, .04);
+    box-shadow: inset 0 0 14px rgba(0, 0, 0, .45);
+    transition: transform .25s, box-shadow .25s;
+  }
+  .spine:hover, .spine[aria-pressed="true"] { transform: rotate(180deg) translateY(-8px); box-shadow: inset 0 0 14px rgba(0, 0, 0, .45), 0 -6px 14px rgba(184, 153, 100, .25); }
+  .spine .t { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-height: 100%; }
+  .spine-detail {
+    display: grid; grid-template-columns: 1fr 1.4fr; gap: clamp(20px, 4vw, 48px); align-items: center;
+    border: 1px solid var(--line); padding: clamp(22px, 4vw, 40px); background: var(--bg);
+    min-height: 240px;
+  }
+  .spine-detail > div { min-width: 0; }
+  .spine-detail .meta { font-family: var(--font-body); font-size: var(--step-0); font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--accent2); margin-bottom: var(--s-3); }
+  .spine-detail h3 { font-size: var(--step-3); margin-bottom: var(--s-2); }
+  .spine-detail .author { font-style: italic; color: var(--muted); margin-bottom: var(--s-4); }
+  .spine-detail p { color: var(--muted); margin: 0; }
+  .spine-detail .price { font-family: var(--font-body); font-weight: 600; color: var(--accent2); margin-top: var(--s-4); }
+  .cover {
+    aspect-ratio: 2 / 3; max-width: 200px; width: 100%; margin: 0 auto;
+    border: 1px solid rgba(184, 153, 100, .35);
+    box-shadow: inset 0 0 40px rgba(0, 0, 0, .5), 0 20px 30px -18px #000;
+    display: flex; align-items: center; justify-content: center; padding: var(--s-4); text-align: center;
+    font-family: var(--font-display); font-size: var(--step-1); line-height: 1.2; color: #ffeee4;
+  }
+
+  /* Events */
+  .events { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .event {
+    display: grid; grid-template-columns: 110px minmax(0, 1fr) auto; gap: var(--s-6); align-items: baseline;
+    padding: var(--s-5) 0; border-bottom: 1px solid var(--line);
+  }
+  .event .date { font-family: var(--font-body); }
+  .event .date b { display: block; font-family: var(--font-display); font-weight: 400; font-size: var(--step-3); color: var(--accent2); line-height: 1; }
+  .event .date span { font-size: var(--step-0); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .event h3 { margin-bottom: var(--s-2); }
+  .event p { margin: 0; color: var(--muted); font-size: var(--step-0); }
+  .event .where { font-family: var(--font-body); font-size: var(--step-0); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+
+  /* Letter */
+  .letter { text-align: center; background: var(--surface); border-block: 1px solid var(--line); }
+  .letter .inner { margin-inline: auto; }
+  .letter p { color: var(--muted); margin-inline: auto; }
+  form.subscribe { display: flex; flex-wrap: wrap; gap: var(--s-3); justify-content: center; margin-top: var(--s-6); }
+  form.subscribe label { flex: 1 1 100%; text-align: start; font-weight: 600; color: var(--ink); }
+  form.subscribe input {
+    flex: 1 1 260px; min-width: 0; max-width: 100%; min-height: 48px;
+    font: inherit; font-size: var(--step-0);
+    background: var(--bg); color: var(--ink); border: 1px solid var(--muted);
+    padding: var(--s-3) var(--s-4); border-radius: 0;
+  }
+  form.subscribe input::placeholder { color: var(--muted); font-style: italic; opacity: 1; }
+  form.subscribe input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  form.subscribe input[aria-invalid="true"] { border-color: var(--accent); }
+  form.subscribe .btn.solid { min-height: 48px; }
+  .form-note { min-height: 1.6em; margin-top: var(--s-4); font-style: italic; color: var(--accent2); font-size: var(--step-0); }
+  .fineprint { font-size: var(--step-0); color: var(--muted); margin-top: var(--s-3); }
+
+  /* Visit */
+  .visit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 80px); }
+  .visit-grid > div { min-width: 0; }
+  .hours { width: 100%; border-collapse: collapse; font-size: var(--step-0); }
+  .hours th, .hours td { text-align: start; padding: var(--s-3) 0; border-bottom: 1px solid var(--line); font-weight: 400; }
+  .hours td { text-align: end; font-style: italic; color: var(--muted); }
+  .hours tr.today th, .hours tr.today td { color: var(--accent2); font-weight: 600; font-style: normal; }
+  .address { font-style: normal; font-size: var(--step-1); line-height: 1.3; color: var(--ink); }
+  .address small { display: block; color: var(--muted); font-size: var(--step-0); margin-top: var(--s-2); }
+  .map-ph {
+    margin-top: var(--s-5); aspect-ratio: 16 / 9; border: 1px solid var(--line); position: relative; overflow: hidden;
+    background: repeating-linear-gradient(45deg, rgba(184, 153, 100, .06) 0 1px, transparent 1px 14px), var(--surface);
+    display: flex; align-items: center; justify-content: center; text-align: center;
+    font-family: var(--font-body); font-size: var(--step-0); font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted);
+    max-width: 100%;
+  }
+
+  /* Footer */
+  footer { border-top: 1px solid var(--line); padding-block: var(--s-8) var(--s-8); color: var(--muted); font-size: var(--step-0); }
+  .foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: var(--s-6); }
+  .foot .brand { font-size: var(--step-2); }
+  .foot nav ul { display: flex; flex-wrap: wrap; list-style: none; margin: 0; padding: 0; gap: var(--s-3) var(--s-5); }
+  .foot nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--muted); }
+  .foot nav a:hover { color: var(--ink); }
+  .colophon { font-size: var(--step-0); color: var(--muted); margin-top: var(--s-6); }
+
+  /* Motion: calm fade, scroll reveal, the laurel draws in. All reduced-motion safe. */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      main section > * { animation: reveal linear forwards; animation-timeline: view(); animation-range: entry 0% entry 40%; }
+      @keyframes reveal { from { opacity: 0; transform: translate3d(0, 1.5rem, 0); } }
+      .laurel path { stroke-dashoffset: 1; animation: draw linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+      .laurel path:nth-child(2) { animation-range: entry 10% entry 70%; }
+      @keyframes draw { to { stroke-dashoffset: 0; } }
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .btn, .spine { transition: none; }
+  }
+  @media (prefers-contrast: more) {
+    :root { --muted: var(--ink); --line: currentColor; }
+  }
+  @media (forced-colors: active) {
+    .btn { border: 1px solid; }
+  }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .split, .visit-grid { grid-template-columns: 1fr; }
+    .rooms { grid-template-columns: 1fr; }
+    .event { grid-template-columns: 84px minmax(0, 1fr); }
+    .event .where { grid-column: 2; white-space: normal; }
+    .spine-detail { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 48rem) {
+    .hero-g { grid-template-columns: minmax(0, 1fr); }
+    .hero-text { grid-column: 1 / -1; }
+    .hero .plate { grid-column: 1 / -1; max-width: 420px; margin-inline: auto; width: 100%; }
+    .menu-btn { display: inline-flex; align-items: center; }
+    header nav { display: none; }
+    header nav.open {
+      display: block; position: absolute; inset-inline: 0; top: 100%;
+      background: var(--bg); border-bottom: 1px solid var(--line); padding-block: var(--s-2);
+    }
+    header nav.open ul { flex-direction: column; gap: 0; align-items: stretch; }
+    header nav.open a { display: flex; padding: var(--s-4); }
+    .spines { height: 200px; }
+    .spine { width: 46px; }
+  }
+  @media (max-width: 420px) {
+    .event { grid-template-columns: 1fr; gap: var(--s-2); }
+    .event .date { display: flex; align-items: baseline; gap: var(--s-2); }
+    .event .date b { font-size: var(--step-3); }
+    .event .where { grid-column: auto; }
+    .hours td, .hours th { font-size: var(--step-0); }
+  }
+
+  /* ---- Surgical delta (polira check pass 1) ---- */
+  :root{--step-0:1rem;--step-1:1.25rem;--step-2:1.563rem;--step-3:1.953rem;--step-4:2.441rem;--step-5:3.052rem;}
+  :root{--s-1:.25rem;--s-2:.5rem;--s-3:.75rem;--s-4:1rem;--s-5:1.5rem;--s-6:2rem;--s-7:3rem;--s-8:4rem;}
+  body{font-size:clamp(1rem,.95rem + .25vw,1.125rem)}
+  p,li{max-width:65ch}
+  section{padding-block:clamp(4rem,7vw,8rem)}
+  .wrap{max-width:72rem;margin-inline:auto;padding-inline:1.5rem}
+  .rooms{gap:1.5rem}
+  body,p,li{line-height:1.6}h1,h2,h3{line-height:1.05}
+  @media (prefers-reduced-motion:no-preference){.rv{animation:rise 600ms cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--i,0)*70ms)}@keyframes rise{from{opacity:0;transform:translate3d(0,1rem,0)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="#top">Marginalia <span class="est">Est. 1987</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" aria-label="Primary">
+      <ul>
+        <li><a href="#rooms">The Rooms</a></li>
+        <li><a href="#shelf">Staff Picks</a></li>
+        <li><a href="#salons">Salons</a></li>
+        <li><a href="#letter">The Letter</a></li>
+        <li><a href="#visit">Visit</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- Hero -->
+  <section class="hero" id="top">
+    <div class="wrap hero-g">
+      <div class="hero-text">
+        <h1 class="rv" style="--i:0">Marginalia</h1>
+        <p class="dek rv" style="--i:1">An independent bookshop &amp; reading room</p>
+        <p class="lead rv" style="--i:2">Rare volumes, well-loved used copies and new books chosen with a grudge against the bestseller list. Write in the margins if you like. We have pencils, and we do not mind.</p>
+        <div class="ctas rv" style="--i:3">
+          <a class="btn" href="#shelf">Browse the Staff Picks</a>
+          <a class="btn" href="#visit">Plan a Visit</a>
+        </div>
+      </div>
+
+      <div class="plate rv" style="--i:4">
+        <div role="img" aria-label="An illustration of a candlelit library window above a shelf with two candles">
+          <svg class="art" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><defs><radialGradient id="w96758" cx=".5" cy=".75" r=".8"><stop offset="0" stop-color="#b89964"/><stop offset="1" stop-color="#b89964" stop-opacity=".25"/></radialGradient><radialGradient id="h96758"><stop offset="0" stop-color="#b89964" stop-opacity=".45"/><stop offset="1" stop-color="#b89964" stop-opacity="0"/></radialGradient></defs><rect width="1200" height="640" fill="#1c140f"/><circle cx="542" cy="330" r="276" fill="url(#h96758)"/><path d="M417 490V186A126 126 0 0 1 668 186V490Z" fill="url(#w96758)" stroke="#8f4345" stroke-width="6"/><path d="M542 68V490M417 216H668M417 324H668M417 424H668" stroke="#1c140f" stroke-width="9" pathLength="1" style="--k:0"/><rect x="297" y="490" width="491" height="16" fill="#291f19" stroke="#ffeee4" stroke-width="2"/><path d="M0 506H1200" stroke="#443a35" stroke-width="2" pathLength="1" style="--k:1"/><circle cx="357" cy="396" r="70" fill="url(#h96758)"/><rect x="347" y="414" width="20" height="76" fill="#291f19" stroke="#ffeee4" stroke-width="2"/><ellipse cx="357" cy="398" rx="7" ry="15" fill="#b89964"/><circle cx="728" cy="381" r="70" fill="url(#h96758)"/><rect x="718" y="399" width="20" height="91" fill="#291f19" stroke="#ffeee4" stroke-width="2"/><ellipse cx="728" cy="383" rx="7" ry="15" fill="#b89964"/><rect x="778" y="394" width="22" height="96" fill="#8f4345" stroke="#ffeee4" stroke-width="2"/><rect x="804" y="370" width="22" height="120" fill="#291f19" stroke="#ffeee4" stroke-width="2"/><rect x="830" y="406" width="22" height="84" fill="#cabab1" stroke="#ffeee4" stroke-width="2"/></svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Epigraph -->
+  <aside class="epigraph" aria-label="Epigraph">
+    <div class="wrap">
+      <blockquote>
+        <p>&ldquo;We read to know we are not alone, and we keep the pencil close so the next reader knows it too.&rdquo;</p>
+        <cite>Inscription, found in a 1911 Montaigne</cite>
+      </blockquote>
+    </div>
+  </aside>
+
+  <!-- About -->
+  <section id="about">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">Our Founding Principle</p>
+        <h2>A shop for the unhurried reader</h2>
+        <figure class="photo" style="margin-top:var(--s-6)">
+          <img src="https://cdn.stocksnap.io/img-thumbs/960w/ANC5ACJ7V0.jpg" width="960" height="640" loading="lazy" alt="Floor-to-ceiling wooden bookshelves filled with books">
+          <figcaption>Photo: <a href="https://stocksnap.io/photo/books-wall-ANC5ACJ7V0" rel="noopener">Patrick Tomasso</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license noopener">CC0</a>, via Openverse</figcaption>
+        </figure>
+      </div>
+      <div>
+        <p class="dropcap">Marginalia opened in a narrow brick building off the old lamplit lane in 1987, with two hundred books, a broken radiator and a sign we painted ourselves. Nearly forty years on, the radiator works and the shelves have doubled.</p>
+        <p>We buy from estates, college libraries that are closing their doors, and readers who have finally decided to let go. Every book is inspected, honestly graded and described in the plain language of someone who has actually held it. If a spine is cracked or a previous owner has annotated the endpapers, we tell you, and we usually tell you what they were thinking.</p>
+        <ul class="marks">
+          <li><span>Rare &amp; antiquarian</span><span>Appraisal on request</span></li>
+          <li><span>Used &amp; out of print</span><span>Graded, never guessed</span></li>
+          <li><span>New, chosen by hand</span><span>Staff-read first</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Rooms -->
+  <section id="rooms">
+    <div class="wrap">
+      <div class="section-head">
+        <svg class="laurel" viewBox="0 0 96 32" aria-hidden="true" focusable="false"><path pathLength="1" d="M8 30 C 6 16 22 4 48 4 C 74 4 90 16 88 30"/><path pathLength="1" d="M20 22 q-6 -4 -4 -12 q6 4 4 12 M30 14 q-7 -2 -9 -9 q7 2 9 9 M44 9 q-3 -7 -1 -11 q4 6 1 11 M52 9 q3 -7 1 -11 q-4 6 -1 11 M66 14 q7 -2 9 -9 q-7 2 -9 9 M76 22 q6 -4 4 -12 q-6 4 -4 12"/></svg>
+        <p class="eyebrow">The Rooms</p>
+        <h2>Three rooms, one long afternoon</h2>
+        <p>The shop is arranged less like a catalogue and more like a conversation that has been going on for a very long time. Wander freely. The staff will find you when you have been standing too long in one place.</p>
+      </div>
+      <div class="rooms">
+        <article class="room">
+          <div class="num">I. THE FRONT ROOM</div>
+          <h3>New &amp; Lately Read</h3>
+          <p>Fresh spines, shelved by the people who read them. Poetry sits near the radiator because it is warmest there.</p>
+          <ul>
+            <li>Translated fiction, unabridged</li>
+            <li>Essays that argue back</li>
+            <li>Poetry in small editions</li>
+          </ul>
+        </article>
+        <article class="room">
+          <div class="num">II. THE LONG ROOM</div>
+          <h3>Used &amp; Out of Print</h3>
+          <p>Eleven thousand used volumes, graded and priced in pencil on the flyleaf. Dust jackets are kept where they belong: on the books.</p>
+          <ul>
+            <li>Penguin paperbacks, 1940&ndash;1975</li>
+            <li>Natural history &amp; field guides</li>
+            <li>Foxed, loved, and thoroughly read</li>
+          </ul>
+        </article>
+        <article class="room">
+          <div class="num">III. THE CLOISTER</div>
+          <h3>Rare &amp; Antiquarian</h3>
+          <p>Glass-fronted cases, a reading table, and a low lamp. Ask to see anything, but please wash your hands first. We will insist.</p>
+          <ul>
+            <li>First editions &amp; signed copies</li>
+            <li>Early printing &amp; bookbinding</li>
+            <li>Maps, broadsides &amp; manuscripts</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Staff picks -->
+  <section id="shelf" class="shelf">
+    <div class="wrap">
+      <div class="section-head">
+        <svg class="laurel" viewBox="0 0 96 32" aria-hidden="true" focusable="false"><path pathLength="1" d="M8 30 C 6 16 22 4 48 4 C 74 4 90 16 88 30"/><path pathLength="1" d="M20 22 q-6 -4 -4 -12 q6 4 4 12 M30 14 q-7 -2 -9 -9 q7 2 9 9 M44 9 q-3 -7 -1 -11 q4 6 1 11 M52 9 q3 -7 1 -11 q-4 6 -1 11 M66 14 q7 -2 9 -9 q-7 2 -9 9 M76 22 q6 -4 4 -12 q-6 4 -4 12"/></svg>
+        <p class="eyebrow">Staff Picks</p>
+        <h2>From the third shelf, left to right</h2>
+        <p>Select a spine to take it down. Each one has been read cover to cover by someone who would like to talk to you about it.</p>
+      </div>
+
+      <div class="spines" id="spines" role="group" aria-label="Staff pick spines" tabindex="0"></div>
+
+      <div class="spine-detail" id="spine-detail" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- Salons -->
+  <section id="salons">
+    <div class="wrap">
+      <div class="section-head">
+        <svg class="laurel" viewBox="0 0 96 32" aria-hidden="true" focusable="false"><path pathLength="1" d="M8 30 C 6 16 22 4 48 4 C 74 4 90 16 88 30"/><path pathLength="1" d="M20 22 q-6 -4 -4 -12 q6 4 4 12 M30 14 q-7 -2 -9 -9 q7 2 9 9 M44 9 q-3 -7 -1 -11 q4 6 1 11 M52 9 q3 -7 1 -11 q-4 6 -1 11 M66 14 q7 -2 9 -9 q-7 2 -9 9 M76 22 q6 -4 4 -12 q-6 4 -4 12"/></svg>
+        <p class="eyebrow">Salons &amp; Evenings</p>
+        <h2>Readings after dark</h2>
+        <p>Our evening programme runs in the Cloister, with the lamps lit and the door pulled to against the cold. Admission is free; seats are first come, first served, and mulled cider is served until it runs out.</p>
+      </div>
+      <figure class="photo" style="margin:0 0 var(--s-7)">
+        <img src="https://cdn.stocksnap.io/img-thumbs/960w/S059QDGBOG.jpg" width="960" height="643" loading="lazy" alt="A stack of well-worn books on a table">
+        <figcaption>Photo: <a href="https://stocksnap.io/photo/school-books-S059QDGBOG" rel="noopener">Krzysztof Puszczyński</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license noopener">CC0</a>, via Openverse</figcaption>
+      </figure>
+      <ol class="events">
+        <li class="event">
+          <div class="date"><b>14</b><span>Jan &middot; Thu</span></div>
+          <div>
+            <h3>The Marginal Note: a Reading Circle</h3>
+            <p>Bring a book with someone else&rsquo;s handwriting in it, and read the annotations aloud. Nobody is judged for underlining Keats.</p>
+          </div>
+          <div class="where">The Cloister &middot; 7 pm</div>
+        </li>
+        <li class="event">
+          <div class="date"><b>28</b><span>Jan &middot; Thu</span></div>
+          <div>
+            <h3>Gothic Fictions &amp; the Architecture of Dread</h3>
+            <p>A candlelit evening on crumbling abbeys, unreliable narrators and the houses that remember too much. Led by our staff, with a short reading from the Long Room.</p>
+          </div>
+          <div class="where">The Cloister &middot; 7:30 pm</div>
+        </li>
+        <li class="event">
+          <div class="date"><b>11</b><span>Feb &middot; Wed</span></div>
+          <div>
+            <h3>Bookbinding for Beginners</h3>
+            <p>Sew a signature, glue a spine and go home with a notebook you made yourself. Materials supplied. Patience, requested.</p>
+          </div>
+          <div class="where">Back Workshop &middot; 6 pm</div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Letter -->
+  <section id="letter" class="letter">
+    <div class="wrap inner">
+      <p class="eyebrow">The Letter</p>
+      <h2 style="margin-bottom:var(--s-4)">Once a month, by post</h2>
+      <p>A single page of new arrivals, rare finds, and a short essay from a member of staff. No discount codes. No countdown timers. Only books, and the occasional sharp opinion about a semicolon.</p>
+      <form class="subscribe" id="subscribe" novalidate>
+        <label for="email">Email address</label>
+        <input id="email" name="email" type="email" placeholder="your address, written in ink" autocomplete="email" required aria-describedby="form-note">
+        <button class="btn solid" type="submit">Subscribe</button>
+      </form>
+      <p class="form-note" id="form-note" role="status"></p>
+      <p class="fineprint">We send one letter a month and never share the list. Unsubscribe with a single click, which we also hand-write.</p>
+    </div>
+  </section>
+
+  <!-- Visit -->
+  <section id="visit">
+    <div class="wrap visit-grid">
+      <div>
+        <p class="eyebrow">Visit</p>
+        <h2 style="margin-bottom:var(--s-6)">Find us down the lamplit lane</h2>
+        <address class="address">
+          14 Vellum Lane<br>
+          The Old Quarter
+          <small>Ring the bell with the brass plate. If the door sticks, push. It is always like that.</small>
+        </address>
+        <p style="margin-top:var(--s-5);color:var(--muted)">Step-free entrance at the rear, through the courtyard. Dogs welcome on the lead. Cats are already in charge.</p>
+        <div class="map-ph" role="img" aria-label="Map of Vellum Lane (placeholder)">Map of Vellum Lane</div>
+      </div>
+      <div>
+        <p class="eyebrow">Opening Hours</p>
+        <table class="hours" id="hours">
+          <caption class="sr-only">Opening hours by day of the week</caption>
+          <tbody>
+            <tr data-day="1"><th scope="row">Monday</th><td>Closed for reading</td></tr>
+            <tr data-day="2"><th scope="row">Tuesday</th><td>11 am &ndash; 7 pm</td></tr>
+            <tr data-day="3"><th scope="row">Wednesday</th><td>11 am &ndash; 7 pm</td></tr>
+            <tr data-day="4"><th scope="row">Thursday</th><td>11 am &ndash; 9 pm</td></tr>
+            <tr data-day="5"><th scope="row">Friday</th><td>11 am &ndash; 9 pm</td></tr>
+            <tr data-day="6"><th scope="row">Saturday</th><td>10 am &ndash; 8 pm</td></tr>
+            <tr data-day="0"><th scope="row">Sunday</th><td>12 noon &ndash; 5 pm</td></tr>
+          </tbody>
+        </table>
+        <p style="margin-top:var(--s-6);font-size:var(--step-0);color:var(--muted)">Appraisals for rare and antiquarian books are by appointment. Write to us, or pop in on a Tuesday when the kettle is always on.</p>
+        <p><a href="mailto:hello@marginalia.example">hello@marginalia.example</a></p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <a class="brand" href="#top">Marginalia</a>
+      <p style="margin-top:var(--s-3);max-width:26em">An independent bookshop, reading room and occasional library of lost causes. Closed Mondays, open always in spirit.</p>
+    </div>
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="#rooms">The Rooms</a></li>
+        <li><a href="#shelf">Staff Picks</a></li>
+        <li><a href="#salons">Salons</a></li>
+        <li><a href="#letter">The Letter</a></li>
+        <li><a href="#visit">Visit</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="wrap colophon">&copy; <span id="year"></span> Marginalia. Set in a serif of no particular fashion.</div>
+</footer>
+
+<script>
+(function () {
+  // Footer year
+  var y = document.getElementById('year');
+  if (y) y.textContent = new Date().getFullYear();
+
+  // Mobile menu
+  var btn = document.querySelector('.menu-btn');
+  var nav = document.getElementById('site-nav');
+  if (btn && nav) {
+    btn.addEventListener('click', function () {
+      var open = nav.classList.toggle('open');
+      btn.setAttribute('aria-expanded', String(open));
+    });
+    nav.addEventListener('click', function (e) {
+      if (e.target.tagName === 'A') {
+        nav.classList.remove('open');
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && nav.classList.contains('open')) {
+        nav.classList.remove('open');
+        btn.setAttribute('aria-expanded', 'false');
+        btn.focus();
+      }
+    });
+  }
+
+  // Highlight today's opening hours (colour plus a text marker for screen readers)
+  var today = String(new Date().getDay());
+  document.querySelectorAll('#hours tr').forEach(function (tr) {
+    if (tr.getAttribute('data-day') === today) {
+      tr.classList.add('today');
+      var mark = document.createElement('span');
+      mark.className = 'sr-only';
+      mark.textContent = ' (today)';
+      tr.querySelector('th').appendChild(mark);
+    }
+  });
+
+  // Staff picks spines
+  var picks = [
+    { t: 'The Secret History', a: 'Donna Tartt', c: '#4a1418', h: 230, meta: 'Staff favourite · First edition, 1992', d: 'Six classics students, one terrible decision, and a campus that never quite lets go. Read it in autumn, preferably with the lamp on.', p: 'Used, very good · £24' },
+    { t: 'Rebecca', a: 'Daphne du Maurier', c: '#1f2a24', h: 214, meta: 'Long Room · Penguin, 1947', d: 'A second wife, a house called Manderley, and a housekeeper who will not let the past rest. The most elegant dread in English fiction.', p: 'Used, good · £14' },
+    { t: 'The Name of the Rose', a: 'Umberto Eco', c: '#2b2519', h: 248, meta: 'Cloister · Hardback, 1983', d: 'A Franciscan friar, a monastery, a run of deaths and a library that is not what it appears. Equal parts semiotics and murder.', p: 'Used, fine · £32' },
+    { t: 'Wuthering Heights', a: 'Emily Brontë', c: '#3a1d24', h: 200, meta: 'Front Room · Annotated edition', d: 'Moors, weather, a love that cannot be contained by any single house. Keep a notebook beside you for the bad-tempered narrators.', p: 'New · £12' },
+    { t: 'The Dark Net of Letters', a: 'Our own Anonymous', c: '#16232c', h: 222, meta: 'Staff-bound · One copy only', d: 'A small, hand-sewn anthology of marginalia collected from our used stock, with the owners&rsquo; names removed. Ask for it at the desk.', p: 'Staff-bound · £40' },
+    { t: 'Jane Eyre', a: 'Charlotte Brontë', c: '#2e1a10', h: 236, meta: 'Used · Clothbound, c. 1900', d: 'Reader, we shelved it. A governess, a locked room, and the most honest voice in the Victorian novel. Pencil marks by a previous owner, kept.', p: 'Used, fair · £28' },
+    { t: 'The Going Dark', a: 'M. R. Ashworth', c: '#1b1b22', h: 206, meta: 'Front Room · Signed copy', d: 'A cathedral town, a lost organist and a slow, careful unravelling. Signed by the author at a reading in our Cloister last spring.', p: 'New, signed · £18' }
+  ];
+
+  var spines = document.getElementById('spines');
+  var detail = document.getElementById('spine-detail');
+
+  function show(i) {
+    var b = picks[i];
+    detail.innerHTML = '';
+    var left = document.createElement('div');
+    var right = document.createElement('div');
+    var meta = document.createElement('div'); meta.className = 'meta'; meta.textContent = b.meta;
+    var h = document.createElement('h3'); h.textContent = b.t;
+    var au = document.createElement('div'); au.className = 'author'; au.textContent = 'by ' + b.a;
+    var p = document.createElement('p'); p.innerHTML = b.d;
+    var pr = document.createElement('div'); pr.className = 'price'; pr.textContent = b.p;
+    var cover = document.createElement('div');
+    cover.className = 'cover';
+    cover.setAttribute('aria-hidden', 'true');
+    cover.style.background = b.c;
+    cover.textContent = b.t;
+    left.appendChild(cover);
+    right.appendChild(meta); right.appendChild(h); right.appendChild(au); right.appendChild(p); right.appendChild(pr);
+    detail.appendChild(left); detail.appendChild(right);
+  }
+
+  picks.forEach(function (b, i) {
+    var s = document.createElement('button');
+    s.type = 'button';
+    s.className = 'spine';
+    s.style.setProperty('--c', b.c);
+    s.style.setProperty('--h', b.h + 'px');
+    s.setAttribute('aria-label', b.t + ' by ' + b.a);
+    s.setAttribute('aria-pressed', 'false');
+    s.setAttribute('aria-controls', 'spine-detail');
+    var t = document.createElement('span'); t.className = 't'; t.setAttribute('aria-hidden', 'true'); t.textContent = b.t;
+    s.appendChild(t);
+    s.addEventListener('click', function () {
+      spines.querySelectorAll('.spine').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+      s.setAttribute('aria-pressed', 'true');
+      show(i);
+    });
+    spines.appendChild(s);
+  });
+  show(0);
+  spines.firstChild.setAttribute('aria-pressed', 'true');
+
+  // Newsletter (front-end only: no backend is wired up)
+  var form = document.getElementById('subscribe');
+  var note = document.getElementById('form-note');
+  var input = document.getElementById('email');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var v = (input.value || '').trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) {
+      note.textContent = 'That address looks unfinished. Please check it and try again.';
+      input.setAttribute('aria-invalid', 'true');
+      input.focus();
+      return;
+    }
+    input.removeAttribute('aria-invalid');
+    note.textContent = 'Thank you. Your name has been added to the list, in pencil.';
+    input.value = '';
+  });
+})();
+</script>
+</body>
+</html>

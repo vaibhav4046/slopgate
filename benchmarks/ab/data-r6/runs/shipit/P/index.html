@@ -1,0 +1,707 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>shipit: ship from your terminal</title>
+<meta name="description" content="shipit is a developer CLI that takes your branch from commit to production in one command.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap">
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #0c140f;
+    --surface: #161f19;
+    --ink: #e5f7eb;
+    --muted: #b4c2b8;
+    --heading: #e5f7eb;
+    --link: #1de9e3;
+    --accent: #1de9e3;
+    --fill: #1de9e3;
+    --fill-hover: #27fff8;
+    --on-fill: #071414;
+    --accent2: #dc7e8c;
+    --line: #313b35;
+    --font: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    --s-2: 0.5rem;
+    --s-3: 0.75rem;
+    --s-4: 1rem;
+    --s-5: 1.5rem;
+    --s-6: 2rem;
+    --s-7: 3rem;
+    --step-0: 1rem;
+    --step-1: 1.25rem;
+    --step-2: 1.563rem;
+    --step-3: 1.953rem;
+    --step-4: 2.441rem;
+    --step-5: 3.052rem;
+    --body: var(--step-0);
+    --small: var(--step-0);
+    --h2: var(--step-3);
+    --h3: var(--step-1);
+    --h1: var(--step-5);
+    --lh-body: 1.6;
+    --lh-display: 1.1;
+    --d-fast: 150ms;
+    --e-out: cubic-bezier(.23, 1, .32, 1);
+  }
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme="dark"]) { color-scheme: dark; }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: var(--font);
+    font-size: var(--body);
+    line-height: var(--lh-body);
+    padding-inline-start: max(16px, env(safe-area-inset-left, 0px));
+    padding-inline-end: max(16px, env(safe-area-inset-right, 0px));
+    overflow-x: clip;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+      linear-gradient(rgb(49 59 53 / 0.55) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(49 59 53 / 0.55) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+  p, li { max-width: 72ch; margin: 0; }
+  a { color: var(--link); text-underline-offset: 0.2em; }
+  a:hover { color: var(--ink); }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .skip {
+    position: absolute;
+    left: -999px;
+    top: var(--s-3);
+    background: var(--fill);
+    color: var(--on-fill);
+    padding: var(--s-2) var(--s-4);
+    font-weight: 700;
+    z-index: 5;
+  }
+  .skip:focus { left: var(--s-4); }
+  .wrap { max-width: 980px; margin: 0 auto; }
+  .dim { color: var(--muted); }
+  .green { color: #3fe07a; }
+  .yellow { color: #f2c14e; }
+  .blue { color: var(--link); }
+  .pink { color: var(--accent2); }
+
+  /* top bar */
+  header.top { border-bottom: 1px solid var(--line); }
+  header.top .wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-3);
+    flex-wrap: wrap;
+    padding-block: var(--s-3);
+  }
+  .brand { font-weight: 700; font-size: var(--step-1); color: var(--heading); }
+  .brand .it { color: var(--fill); }
+  .brand .ver { color: var(--muted); font-weight: 400; font-size: var(--small); }
+  nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-3); }
+  nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: var(--s-2);
+    color: var(--muted);
+    text-decoration: none;
+  }
+  nav a:hover { color: var(--ink); text-decoration: underline; }
+
+  /* bento composition */
+  .g {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: var(--s-4);
+  }
+  .g > * { min-width: 0; }
+
+  /* hero */
+  .hero { padding-block: clamp(2.5rem, 5vw, 4.5rem); }
+  .lead-tile {
+    grid-column: span 3;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: var(--s-4);
+  }
+  .prompt-line { color: var(--muted); margin: 0; }
+  h1, h2, h3 {
+    font-family: var(--font);
+    font-weight: 700;
+    line-height: var(--lh-display);
+    letter-spacing: -0.01em;
+    color: var(--heading);
+    margin: 0 0 var(--s-4);
+    text-wrap: balance;
+  }
+  h1 { font-size: var(--h1); line-height: 1.1; margin: 0; }
+  h1 .cursor {
+    display: inline-block;
+    width: 0.55em;
+    height: 0.95em;
+    background: var(--fill);
+    vertical-align: -0.1em;
+    margin-inline-start: 0.08em;
+    animation: blink 1.1s steps(1) infinite;
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+  .lede { color: var(--muted); font-size: var(--body); margin: 0; }
+
+  /* install box */
+  .install {
+    display: flex;
+    align-items: center;
+    gap: var(--s-3);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: var(--s-3) var(--s-4);
+    max-width: 100%;
+  }
+  .install code {
+    flex: 1;
+    min-width: 0;
+    color: var(--ink);
+    font-family: var(--font);
+    font-size: var(--body);
+    overflow-wrap: anywhere;
+  }
+  .install .sigil { color: var(--fill); user-select: none; }
+  button.copy {
+    flex: none;
+    min-height: 44px;
+    min-width: 44px;
+    background: var(--fill);
+    color: var(--on-fill);
+    border: 3px solid var(--ink);
+    border-radius: 0;
+    box-shadow: 4px 4px 0 var(--ink);
+    padding: 0.5em 1em;
+    font: 700 var(--body) / 1 var(--font);
+    cursor: pointer;
+    transition: transform var(--d-fast) var(--e-out), background-color var(--d-fast);
+  }
+  button.copy:hover { background: var(--fill-hover); }
+  button.copy:active { transform: translate(4px, 4px); box-shadow: 0 0 0 var(--ink); }
+  button.copy:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .hint { color: var(--muted); font-size: var(--small); margin: 0; }
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  /* terminal window */
+  .term {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    overflow: hidden;
+    min-width: 0;
+    position: relative;
+  }
+  .term::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: repeating-linear-gradient(to bottom, rgb(229 247 235 / 0.035) 0 1px, transparent 1px 3px);
+  }
+  .term-bar {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: var(--s-3) var(--s-4);
+    border-bottom: 1px solid var(--line);
+    background: #1a241d;
+  }
+  .dot { width: 11px; height: 11px; border-radius: 50%; background: #4b5a50; }
+  .dot.r { background: #ff5f56; }
+  .dot.y { background: #ffbd2e; }
+  .dot.g { background: #27c93f; }
+  .term-title { margin-inline-start: var(--s-2); color: var(--muted); font-size: var(--small); }
+  .term-body {
+    margin: 0;
+    padding: var(--s-4) var(--s-5);
+    min-height: 260px;
+    font-family: var(--font);
+    font-size: var(--small);
+    line-height: 1.7;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    max-width: 100%;
+  }
+  .term-body .out { color: var(--muted); }
+
+  /* sections */
+  section {
+    padding-block: clamp(2.5rem, 4vw, 4rem);
+    border-top: 1px solid var(--line);
+  }
+  h2 { font-size: var(--h2); margin: 0 0 var(--s-2); }
+  h2::before { content: "## "; color: var(--fill); }
+  .section-lede { color: var(--muted); margin: 0 0 var(--s-6); max-width: 64ch; }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: var(--s-5);
+    min-width: 0;
+  }
+  .card h3 { font-size: var(--h3); margin: 0 0 var(--s-2); }
+  .card h3::before { content: "> "; color: var(--fill); }
+  .card p { color: var(--muted); }
+  .card .green { color: #3fe07a; }
+  .f1 { grid-column: span 4; grid-row: span 2; }
+  .f2, .f3 { grid-column: span 2; }
+  .f4, .f5 { grid-column: span 3; }
+  .f6 { grid-column: span 6; }
+  .f1 h3 { font-size: var(--step-2); }
+
+  /* commands table */
+  .table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+  }
+  table { width: 100%; border-collapse: collapse; min-width: 480px; }
+  th, td {
+    text-align: start;
+    padding: var(--s-3) var(--s-4);
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+  th { color: var(--muted); font-weight: 700; background: var(--surface); font-size: var(--small); text-transform: uppercase; letter-spacing: 0.06em; }
+  tr:last-child td { border-bottom: none; }
+  td:first-child { white-space: nowrap; color: #3fe07a; }
+  td.desc { color: var(--muted); }
+
+  /* tabs */
+  .tabs { display: flex; gap: var(--s-2); margin-bottom: var(--s-4); flex-wrap: wrap; }
+  .tab {
+    min-height: 44px;
+    background: transparent;
+    color: var(--muted);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: var(--s-2) var(--s-4);
+    font: inherit;
+    cursor: pointer;
+  }
+  .tab:hover { color: var(--ink); border-color: var(--muted); }
+  .tab[aria-selected="true"] {
+    color: var(--on-fill);
+    background: var(--fill);
+    border-color: var(--fill);
+    font-weight: 700;
+  }
+  .panel-code {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: var(--s-4) var(--s-5);
+    overflow-x: auto;
+    white-space: pre;
+    margin: 0;
+    font-family: var(--font);
+    font-size: var(--small);
+    line-height: 1.7;
+    color: var(--ink);
+    max-width: 100%;
+  }
+
+  /* steps */
+  ol.steps { list-style: none; padding: 0; margin: var(--s-6) 0 0; counter-reset: s; }
+  ol.steps li {
+    counter-increment: s;
+    padding: var(--s-4) 0 var(--s-4) var(--s-7);
+    position: relative;
+    border-bottom: 1px dashed var(--line);
+  }
+  ol.steps li:last-child { border-bottom: none; }
+  ol.steps li::before {
+    content: "[" counter(s) "]";
+    position: absolute;
+    left: 0;
+    top: var(--s-4);
+    color: var(--fill);
+    font-weight: 700;
+  }
+  ol.steps strong { color: var(--heading); }
+  ol.steps span { color: var(--muted); }
+
+  /* close */
+  .close {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-4);
+    padding-block: var(--s-6);
+    border-top: 1px solid var(--line);
+  }
+  .close p { color: var(--ink); }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0.75em 1.4em;
+    border: 3px solid var(--ink);
+    border-radius: 0;
+    background: var(--fill);
+    color: var(--on-fill);
+    box-shadow: 4px 4px 0 var(--ink);
+    font: 700 var(--body) / 1 var(--font);
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform var(--d-fast) var(--e-out), background-color var(--d-fast);
+  }
+  .btn:hover { background: var(--fill-hover); color: var(--on-fill); text-decoration: none; }
+  .btn:active { transform: translate(4px, 4px); box-shadow: 0 0 0 var(--ink); }
+
+  /* footer */
+  footer {
+    border-top: 1px solid var(--line);
+    padding-block: var(--s-6) var(--s-7);
+    color: var(--muted);
+    font-size: var(--small);
+  }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: var(--s-3); }
+  footer a { color: var(--link); }
+
+  @media (max-width: 47.99rem) {
+    .g { grid-template-columns: minmax(0, 1fr); }
+    .g > * { grid-column: 1 / -1 !important; grid-row: auto !important; }
+    .lead-tile { grid-column: 1 / -1; }
+    .install { flex-wrap: wrap; }
+    .install code { flex-basis: 100%; }
+    button.copy { width: 100%; }
+    nav ul { gap: var(--s-2); }
+    nav a { padding-inline: var(--s-2); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    h1 .cursor { animation: none; }
+    .term-body .cursor-blink { animation: none; }
+    button.copy, .btn, .tab { transition: none; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .rv { animation: rise 320ms var(--e-out) both; animation-delay: calc(var(--i, 0) * 70ms); }
+    @keyframes rise { from { opacity: 0; transform: translate3d(0, 1rem, 0); } }
+  }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      main section > * { animation: reveal linear both; animation-timeline: view(); animation-range: entry 0% entry 40%; }
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes reveal { from { opacity: 0; transform: translate3d(0, 1.5rem, 0); } }
+  }
+  @media (prefers-contrast: more) {
+    :root { --muted: var(--ink); --line: currentColor; }
+  }
+  @media (forced-colors: active) {
+    .btn, button.copy { border: 1px solid; }
+  }
+  body{font-size:clamp(1rem,.95rem + .25vw,1.125rem)}
+  a.btn,nav a{display:inline-flex;align-items:center}a.btn,button,nav a,[class*=btn]{min-height:44px}
+  .skip{min-height:44px;display:inline-flex;align-items:center}
+  main#main{padding-block:clamp(3rem,6vw,6rem) clamp(4rem,7vw,8rem)}
+  p,li{text-wrap:pretty}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand">ship<span class="it">it</span> <span class="ver">@1.8.0</span></div>
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="#features">features</a></li>
+        <li><a href="#commands">commands</a></li>
+        <li><a href="#quickstart">quickstart</a></li>
+        <li><a href="https://github.com/" rel="noopener">github</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+
+    <div class="hero g">
+      <div class="lead-tile">
+        <p class="prompt-line rv" style="--i:0"><span class="green">~/my-app</span> <span class="dim">on</span> <span class="pink">main</span></p>
+        <h1 class="rv" style="--i:1">Ship from your terminal.<span class="cursor" aria-hidden="true"></span></h1>
+        <p class="lede rv" style="--i:2">shipit takes your branch from local commit to production in one command. It runs your checks, builds, tags the release, deploys, and tells you if anything broke.</p>
+
+        <div class="install rv" style="--i:3" role="group" aria-label="Install command">
+          <span class="sigil" aria-hidden="true">$</span>
+          <code id="install-cmd">curl -fsSL https://shipit.dev/install.sh | sh</code>
+          <button class="copy" id="copy-btn" type="button">copy</button>
+        </div>
+        <p class="hint rv" id="copy-hint" style="--i:4">Works on macOS, Linux, and Windows (WSL). Single static binary, no runtime needed.</p>
+        <p class="sr-only" id="copy-status" role="status" aria-live="polite"></p>
+      </div>
+
+      <div class="term rv" style="--i:2">
+        <div class="term-bar">
+          <span class="dot r" aria-hidden="true"></span><span class="dot y" aria-hidden="true"></span><span class="dot g" aria-hidden="true"></span>
+          <span class="term-title">zsh — my-app</span>
+        </div>
+        <pre class="term-body" id="demo" tabindex="0" role="region" aria-label="Example shipit session"><span class="green">~/my-app</span> <span class="pink">(main)</span> $ <span id="typed"></span><span class="cursor-blink" id="caret" aria-hidden="true">▋</span></pre>
+      </div>
+    </div>
+
+    <section id="features">
+      <h2>features</h2>
+      <p class="section-lede">Everything between <span class="green">git commit</span> and a live URL, handled by one tool with sane defaults and a config you can read in ten seconds.</p>
+      <div class="g">
+        <div class="card f1">
+          <h3>one command deploys</h3>
+          <p>Run <span class="green">shipit</span> and it detects your stack, runs the build, and promotes the result. No YAML required to get started.</p>
+        </div>
+        <div class="card f2">
+          <h3>checks before ship</h3>
+          <p>Lint, test, and typecheck run in parallel. A failing check stops the release before anything reaches production.</p>
+        </div>
+        <div class="card f3">
+          <h3>automatic rollback</h3>
+          <p>Health checks run after each deploy. If error rates spike, shipit reverts to the last good release and says why.</p>
+        </div>
+        <div class="card f4">
+          <h3>semver, handled</h3>
+          <p>Reads your conventional commits, bumps the version, writes the changelog, and creates a signed git tag.</p>
+        </div>
+        <div class="card f5">
+          <h3>any target</h3>
+          <p>Ships to containers, serverless platforms, static hosts, or your own servers over SSH. Targets are plain adapters.</p>
+        </div>
+        <div class="card f6">
+          <h3>dry runs everywhere</h3>
+          <p>Add <span class="green">--dry-run</span> to see every command that would run, in order, before any of them run.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="commands">
+      <h2>commands</h2>
+      <p class="section-lede">A small surface area. Most of the time you only need the first line.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-labelledby="commands-caption">
+        <table>
+          <caption class="sr-only" id="commands-caption">shipit commands and what each one does</caption>
+          <thead>
+            <tr><th scope="col">command</th><th scope="col">description</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>shipit</td><td class="desc">Check, build, tag, and deploy the current branch.</td></tr>
+            <tr><td>shipit init</td><td class="desc">Detect your stack and write a shipit.toml with sensible defaults.</td></tr>
+            <tr><td>shipit check</td><td class="desc">Run lint, tests, and typecheck without deploying.</td></tr>
+            <tr><td>shipit status</td><td class="desc">Show the live release, its health, and the last five deploys.</td></tr>
+            <tr><td>shipit rollback</td><td class="desc">Revert to the previous release. Pass a tag to pick a specific one.</td></tr>
+            <tr><td>shipit logs</td><td class="desc">Stream logs from the running release. Supports --follow and --since.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="quickstart">
+      <h2>quickstart</h2>
+      <p class="section-lede">Three steps from an empty repo to a deployed release.</p>
+
+      <div class="tabs" role="tablist" aria-label="Example configs">
+        <button class="tab" role="tab" aria-selected="true" aria-controls="cfg-panel" data-tab="toml" id="tab-toml" tabindex="0">shipit.toml</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="cfg-panel" data-tab="ci" id="tab-ci" tabindex="-1">ci.yml</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="cfg-panel" data-tab="shell" id="tab-shell" tabindex="-1">shell</button>
+      </div>
+      <pre class="panel-code" id="cfg-panel" role="tabpanel" aria-labelledby="tab-toml" tabindex="0"></pre>
+
+      <ol class="steps">
+        <li><strong>Install.</strong> <span>Run the install script above, then confirm with <span class="green">shipit --version</span>.</span></li>
+        <li><strong>Initialize.</strong> <span>Run <span class="green">shipit init</span> inside your project. It writes shipit.toml; review it and commit.</span></li>
+        <li><strong>Ship.</strong> <span>Run <span class="green">shipit</span>. Watch the checks pass, the deploy land, and the health check go green.</span></li>
+      </ol>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>shipit is open source under the MIT license.</span>
+    <span>made for people who live in the terminal.</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // Copy install command
+  var btn = document.getElementById('copy-btn');
+  var cmd = document.getElementById('install-cmd');
+  var status = document.getElementById('copy-status');
+  btn.addEventListener('click', function () {
+    var text = cmd.textContent;
+    function done(ok) {
+      btn.textContent = ok ? 'copied' : 'select & copy';
+      status.textContent = ok ? 'Install command copied.' : 'Copy failed. The install command is selected; press Ctrl+C or Cmd+C.';
+      setTimeout(function () { btn.textContent = 'copy'; status.textContent = ''; }, 1600);
+    }
+    function fallback() {
+      try {
+        var r = document.createRange();
+        r.selectNodeContents(cmd);
+        var s = window.getSelection();
+        s.removeAllRanges();
+        s.addRange(r);
+        done(false);
+      } catch (e) { done(false); }
+    }
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { done(true); }, fallback);
+      } else {
+        fallback();
+      }
+    } catch (e) { fallback(); }
+  });
+
+  // Typing demo in the terminal window
+  var script = [
+    { cmd: 'shipit check', out: [
+      '<span class="green">✓</span> lint        passed  <span class="dim">(1.2s)</span>',
+      '<span class="green">✓</span> typecheck   passed  <span class="dim">(2.8s)</span>',
+      '<span class="green">✓</span> test        148 passed <span class="dim">(6.4s)</span>'
+    ]},
+    { cmd: 'shipit', out: [
+      '<span class="blue">→</span> version  <span class="yellow">v1.4.0</span> <span class="dim">(from feat: add invite flow)</span>',
+      '<span class="blue">→</span> build    <span class="dim">image sha-7f3a9c2</span>  <span class="green">done</span>',
+      '<span class="blue">→</span> deploy   <span class="dim">production</span>  <span class="green">live</span>',
+      '<span class="blue">→</span> health   <span class="green">200 OK</span> <span class="dim">· p95 84ms · 0 errors</span>',
+      '',
+      '<span class="green">shipped v1.4.0</span> <span class="dim">in 41s</span>  <span class="blue">https://my-app.example.com</span>'
+    ]}
+  ];
+
+  var demo = document.getElementById('demo');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var prompt = '<span class="green">~/my-app</span> <span class="pink">(main)</span> $ ';
+
+  function render(steps) {
+    var html = '';
+    steps.forEach(function (s) {
+      html += prompt + s.cmd + '\n';
+      s.out.forEach(function (line) { html += line + '\n'; });
+      html += '\n';
+    });
+    return html;
+  }
+  function escapeHtml(s) {
+    return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  if (reduce) {
+    demo.innerHTML = render(script) + prompt + '<span aria-hidden="true">▋</span>';
+  } else {
+    var step = 0, pos = 0, finished = [];
+    var caretHtml = '<span class="cursor-blink" aria-hidden="true">▋</span>';
+    function tick() {
+      var cur = script[step];
+      if (!cur) {
+        demo.innerHTML = render(finished) + prompt + caretHtml;
+        return;
+      }
+      if (pos <= cur.cmd.length) {
+        demo.innerHTML = render(finished) + prompt + escapeHtml(cur.cmd.slice(0, pos)) + caretHtml;
+        pos++;
+        setTimeout(tick, 60 + Math.random() * 50);
+      } else {
+        finished.push(cur);
+        step++; pos = 0;
+        setTimeout(tick, 380);
+      }
+    }
+    setTimeout(tick, 600);
+  }
+
+  // Config tabs
+  var configs = {
+    toml:
+'<span class="dim"># shipit.toml</span>\n' +
+'<span class="blue">[project]</span>\n' +
+'name    = <span class="yellow">"my-app"</span>\n' +
+'branch  = <span class="yellow">"main"</span>\n\n' +
+'<span class="blue">[checks]</span>\n' +
+'run     = [<span class="yellow">"lint"</span>, <span class="yellow">"typecheck"</span>, <span class="yellow">"test"</span>]\n\n' +
+'<span class="blue">[deploy]</span>\n' +
+'target  = <span class="yellow">"container"</span>\n' +
+'region  = <span class="yellow">"us-east-1"</span>\n\n' +
+'<span class="blue">[rollback]</span>\n' +
+'on_error_rate = <span class="yellow">0.02</span>   <span class="dim"># revert above 2%</span>',
+    ci:
+'<span class="dim"># .github/workflows/ship.yml</span>\n' +
+'<span class="blue">on</span>:\n' +
+'  push:\n' +
+'    branches: [<span class="yellow">main</span>]\n\n' +
+'<span class="blue">jobs</span>:\n' +
+'  ship:\n' +
+'    runs-on: ubuntu-latest\n' +
+'    steps:\n' +
+'      - uses: actions/checkout@v4\n' +
+'      - run: curl -fsSL https://shipit.dev/install.sh | sh\n' +
+'      - run: shipit --ci',
+    shell:
+'<span class="dim"># one-off, from any shell</span>\n' +
+'<span class="green">$</span> shipit --dry-run\n' +
+'<span class="green">$</span> shipit --target staging\n' +
+'<span class="green">$</span> shipit rollback v1.3.2\n' +
+'<span class="green">$</span> shipit logs --follow --since 10m'
+  };
+
+  var panel = document.getElementById('cfg-panel');
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  function selectTab(name, focus) {
+    tabs.forEach(function (t) {
+      var on = t.getAttribute('data-tab') === name;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      if (on) {
+        panel.setAttribute('aria-labelledby', t.id);
+        if (focus) t.focus();
+      }
+    });
+    panel.innerHTML = configs[name];
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { selectTab(t.getAttribute('data-tab'), false); });
+    t.addEventListener('keydown', function (e) {
+      var next = null;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = (i + 1) % tabs.length;
+      else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = (i - 1 + tabs.length) % tabs.length;
+      else if (e.key === 'Home') next = 0;
+      else if (e.key === 'End') next = tabs.length - 1;
+      if (next !== null) {
+        e.preventDefault();
+        selectTab(tabs[next].getAttribute('data-tab'), true);
+      }
+    });
+  });
+  selectTab('toml', false);
+})();
+</script>
+
+</body>
+</html>

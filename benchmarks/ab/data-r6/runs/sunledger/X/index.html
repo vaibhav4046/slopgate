@@ -1,0 +1,768 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>SunLedger Solar Dashboard</title>
+<style>
+*{box-sizing:border-box}
+:root{
+  --bg:#f7f4ec;--surface:#ffffff;--fg:#1b1a17;--muted:#5b574d;--line:#e3ded1;--field:#7d776a;
+  --accent:#b45309;--accent-fg:#92400e;--accent-soft:rgba(180,83,9,.12);--on-accent:#ffffff;
+  --bar:#1f6b4d;--ok:#1f6b4d;--warn:#9a3412;--info:#1e40af;--clear:#6b6557;--focus:#b45309;
+  --chart:#b45309;--glow:rgba(251,191,36,.30);
+  --hero-a:#fffaf0;--hero-b:#fde9b8;
+  --shadow:0 1px 2px rgba(60,40,10,.06),0 10px 28px -14px rgba(60,40,10,.22);
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0c1111;--surface:#141c19;--fg:#ecf3ee;--muted:#a6b3a9;--line:#2a3730;--field:#7b8a80;
+    --accent:#fbbf24;--accent-fg:#fcd34d;--accent-soft:rgba(251,191,36,.14);--on-accent:#1b1a17;
+    --bar:#34d399;--ok:#34d399;--warn:#fb923c;--info:#93c5fd;--clear:#8d9a91;--focus:#fbbf24;
+    --chart:#fbbf24;--glow:rgba(251,191,36,.12);
+    --hero-a:#18221d;--hero-b:#2a2a1b;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 14px 34px -16px rgba(0,0,0,.7);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0c1111;--surface:#141c19;--fg:#ecf3ee;--muted:#a6b3a9;--line:#2a3730;--field:#7b8a80;
+  --accent:#fbbf24;--accent-fg:#fcd34d;--accent-soft:rgba(251,191,36,.14);--on-accent:#1b1a17;
+  --bar:#34d399;--ok:#34d399;--warn:#fb923c;--info:#93c5fd;--clear:#8d9a91;--focus:#fbbf24;
+  --chart:#fbbf24;--glow:rgba(251,191,36,.12);
+  --hero-a:#18221d;--hero-b:#2a2a1b;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 14px 34px -16px rgba(0,0,0,.7);
+  color-scheme:dark;
+}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;min-height:100vh;
+  background:radial-gradient(900px 420px at 92% -8%,var(--glow),transparent 70%),var(--bg);
+  color:var(--fg);
+  font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  padding-block:16px 32px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+}
+.wrap{max-width:1200px;margin:0 auto;min-width:0}
+.muted{color:var(--muted)}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip{position:absolute;left:16px;top:-64px;z-index:5;background:var(--surface);color:var(--fg);padding:8px 14px;border-radius:10px;border:2px solid var(--focus);text-decoration:none;font-weight:600}
+.skip:focus{top:12px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+main:focus{outline:none}
+
+.top{
+  display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;
+  margin-bottom:16px;padding:16px 18px;border:1px solid var(--line);border-radius:22px;
+  background:linear-gradient(135deg,var(--hero-a),var(--hero-b));box-shadow:var(--shadow);
+}
+.brand{display:flex;gap:14px;align-items:center;min-width:0}
+.logo{
+  width:46px;height:46px;border-radius:15px;display:grid;place-items:center;font-size:23px;flex:none;
+  background:linear-gradient(145deg,var(--accent),#c2410c);color:var(--on-accent);
+  box-shadow:0 8px 18px -8px var(--accent);
+}
+h1{
+  font-family:ui-serif,"Iowan Old Style","Palatino Linotype",Georgia,serif;
+  font-size:26px;font-weight:600;margin:0;letter-spacing:.2px;line-height:1.1;
+}
+.sub{margin:3px 0 0;color:var(--muted);font-size:13px}
+.top-right{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.pill{
+  display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border-radius:999px;
+  border:1px solid var(--line);background:var(--surface);font-size:12px;font-weight:600;white-space:nowrap;
+}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--ok);display:inline-block;box-shadow:0 0 0 3px color-mix(in srgb,var(--ok) 22%,transparent)}
+.pill.idle i{background:var(--muted);box-shadow:none}
+.btn{
+  font:inherit;font-weight:500;color:var(--fg);background:var(--surface);
+  border:1px solid var(--field);border-radius:999px;padding:6px 16px;min-height:36px;cursor:pointer;
+}
+.btn:hover{border-color:var(--accent);color:var(--accent-fg)}
+.seg{display:inline-flex;border:1px solid var(--field);border-radius:999px;padding:2px;background:var(--bg)}
+.seg button{
+  font:inherit;color:var(--muted);background:transparent;border:0;border-radius:999px;
+  padding:4px 12px;min-height:28px;cursor:pointer;
+}
+.seg button:hover{color:var(--fg)}
+.seg button[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent-fg);font-weight:600}
+
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px;margin-bottom:16px}
+.kpi{
+  position:relative;overflow:hidden;background:var(--surface);border:1px solid var(--line);
+  border-radius:18px;padding:16px 16px 14px;min-width:0;box-shadow:var(--shadow);
+}
+.kpi::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--accent),transparent)}
+.kpi .label{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.08em;font-weight:600}
+.kpi .value{
+  font-family:ui-serif,"Iowan Old Style",Georgia,serif;font-size:30px;line-height:1.15;font-weight:600;
+  margin-top:6px;font-variant-numeric:lining-nums tabular-nums;overflow-wrap:anywhere;
+}
+.kpi .unit{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:14px;font-weight:500;color:var(--muted)}
+.kpi .foot{color:var(--muted);font-size:12px;margin-top:4px}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:16px}
+.span2{grid-column:1/-1}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;min-width:0;box-shadow:var(--shadow)}
+.card-h{display:flex;flex-wrap:wrap;gap:8px 12px;justify-content:space-between;align-items:center;margin-bottom:12px}
+h2{font-size:16px;margin:0;font-weight:650;letter-spacing:.1px}
+
+.chart{position:relative;width:100%;border-radius:12px}
+.chart[tabindex]:focus-visible{outline-offset:4px}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart text{font-size:12px;fill:var(--muted)}
+.grid-line{stroke:var(--line);stroke-width:1}
+.clear{fill:none;stroke:var(--clear);stroke-width:1.6;stroke-dasharray:5 4}
+.line{fill:none;stroke:var(--chart);stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
+.now{stroke:var(--muted);stroke-dasharray:2 3}
+.bar{fill:var(--bar);opacity:.9;transition:opacity .15s}
+.bar:hover{opacity:1}
+.bar:focus{outline:none}
+.bar:focus-visible{opacity:1;stroke:var(--focus);stroke-width:2.5}
+.tip{
+  position:absolute;top:0;pointer-events:none;background:var(--fg);color:var(--bg);
+  border-radius:8px;padding:6px 10px;font-size:12px;font-weight:600;white-space:nowrap;
+  transform:translate(-50%,calc(-100% - 10px));z-index:2;box-shadow:var(--shadow);
+}
+
+.map{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
+.map .row-label{grid-column:1/-1;font-size:12px;color:var(--muted);margin-top:6px;font-weight:600}
+.map .row-label:first-child{margin-top:0}
+.tile{
+  position:relative;min-height:60px;min-width:0;padding:4px;border-radius:10px;border:1px solid var(--line);
+  display:flex;flex-direction:column;justify-content:center;align-items:center;font-size:12px;color:var(--fg);
+}
+.tile b{font-size:14px;font-variant-numeric:tabular-nums;line-height:1.2}
+.tile .u{font-size:11px}
+.tile.flag{box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--warn)}
+.flag-mark{
+  position:absolute;top:-6px;right:-6px;width:18px;height:18px;border-radius:50%;
+  background:var(--warn);color:var(--surface);font-size:12px;font-weight:800;
+  display:grid;place-items:center;line-height:1;
+}
+.legend{margin-top:12px;font-size:12px;color:var(--muted);display:flex;gap:6px 14px;flex-wrap:wrap;align-items:center}
+.swatch{display:inline-block;width:14px;height:10px;border-radius:3px;border:1px solid var(--field);vertical-align:middle;margin-right:4px}
+
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+tbody tr:last-child td{border-bottom:0}
+th{color:var(--muted);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.06em;background:color-mix(in srgb,var(--bg) 45%,var(--surface))}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.badge{
+  display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;
+  border:1px solid currentColor;background:color-mix(in srgb,currentColor 10%,transparent);
+}
+.badge.ok{color:var(--ok)}.badge.warn{color:var(--warn)}.badge.idle{color:var(--muted)}
+
+.alerts{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.alerts li{border:1px solid var(--line);border-left:4px solid var(--info);border-radius:12px;padding:12px 14px;min-width:0;background:var(--bg)}
+.alerts li.warn{border-left-color:var(--warn)}
+.alerts li.ok{border-left-color:var(--ok)}
+.alerts strong{display:block;font-size:14px;font-weight:600}
+.alerts li > span{color:var(--muted);font-size:13px}
+
+.field{display:grid;gap:14px}
+.field label{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;font-weight:500}
+input[type=number]{
+  font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--field);
+  border-radius:10px;padding:8px 12px;width:128px;min-height:40px;
+}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin:0}
+.stats > div{border:1px solid var(--line);border-radius:14px;padding:12px;min-width:0;background:var(--bg)}
+.stats dt{color:var(--muted);font-size:12px}
+.stats dd{margin:2px 0 0;font-family:ui-serif,"Iowan Old Style",Georgia,serif;font-size:21px;font-weight:600;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+
+footer{margin-top:20px;padding-inline:4px;font-size:12px;color:var(--muted)}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">☀</div>
+      <div>
+        <h1>SunLedger</h1>
+        <p class="sub" id="site"></p>
+      </div>
+    </div>
+    <div class="top-right">
+      <span class="pill" id="status"><i aria-hidden="true"></i><span>Live</span></span>
+      <span class="muted" id="updated"></span>
+      <button class="btn" id="theme" type="button">Toggle theme</button>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="kpis" id="kpis" aria-label="Key metrics"></section>
+
+    <div class="grid">
+      <section class="card span2" aria-labelledby="h-power">
+        <div class="card-h">
+          <h2 id="h-power">Power output today</h2>
+          <span class="muted" id="powerMeta"></span>
+        </div>
+        <div class="chart" id="powerChart" data-restore="power" role="slider" tabindex="0"
+             aria-label="Time of day" aria-orientation="horizontal" aria-describedby="powerMeta"
+             aria-valuemin="0" aria-valuemax="287" aria-valuenow="0" aria-valuetext=""></div>
+      </section>
+
+      <section class="card" aria-labelledby="h-daily">
+        <div class="card-h">
+          <h2 id="h-daily">Daily production</h2>
+          <div class="seg" role="group" aria-label="Date range">
+            <button type="button" data-range="7" aria-pressed="false">7D</button>
+            <button type="button" data-range="30" aria-pressed="true">30D</button>
+          </div>
+        </div>
+        <div class="chart" id="dailyChart"></div>
+        <p class="sr" id="dailyAvg"></p>
+      </section>
+
+      <section class="card" aria-labelledby="h-map">
+        <div class="card-h">
+          <h2 id="h-map">Panel map</h2>
+          <span class="muted">Output now, per panel</span>
+        </div>
+        <div class="map" id="panelMap"></div>
+        <div class="legend">
+          <span><span class="swatch" style="background:var(--bar)" aria-hidden="true"></span>Producing</span>
+          <span><span class="swatch" style="background:var(--line)" aria-hidden="true"></span>Low</span>
+          <span><span class="swatch" style="background:var(--surface);box-shadow:0 0 0 2px var(--surface),0 0 0 3.5px var(--warn)" aria-hidden="true"></span>Needs attention</span>
+        </div>
+      </section>
+
+      <section class="card span2" aria-labelledby="h-strings">
+        <div class="card-h">
+          <h2 id="h-strings">Strings</h2>
+          <span class="muted">Inverter SL-8K · 3 MPPT strings</span>
+        </div>
+        <div class="table-wrap">
+          <table aria-labelledby="h-strings">
+            <thead>
+              <tr>
+                <th scope="col">String</th><th scope="col" class="num">Panels</th><th scope="col" class="num">Output now</th>
+                <th scope="col" class="num">Expected</th><th scope="col" class="num">Voltage</th><th scope="col">Status</th>
+              </tr>
+            </thead>
+            <tbody id="strings"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="h-alerts">
+        <div class="card-h"><h2 id="h-alerts">Alerts</h2></div>
+        <ul class="alerts" id="alerts"></ul>
+      </section>
+
+      <section class="card" aria-labelledby="h-settings">
+        <div class="card-h"><h2 id="h-settings">Savings &amp; impact</h2></div>
+        <div class="field">
+          <label>
+            <span>Electricity tariff ($/kWh)</span>
+            <input type="number" id="tariff" min="0" step="0.01" value="0.28" inputmode="decimal">
+          </label>
+          <dl class="stats" id="impact"></dl>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    Demo data is generated in your browser for this preview. Connect the SunLedger API to replace it with live readings.
+  </footer>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var SITE = {
+    name: 'Maple Ridge Residence',
+    system: '9.6 kW DC · 8 kW AC · 24 panels',
+    peakW: 7600,
+    sunrise: 7.2,
+    sunset: 16.8,
+    co2PerKwh: 0.4,
+    lifetimeBaseKwh: 18240,
+    strings: 3,
+    perString: 8
+  };
+  var HEALTHY = 0.985;
+  var NS = 'http://www.w3.org/2000/svg';
+  var $ = function (s) { return document.querySelector(s); };
+
+  function fmt(n, d) {
+    if (d === undefined) d = 1;
+    return Number(n).toLocaleString(undefined, { minimumFractionDigits: d, maximumFractionDigits: d });
+  }
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function clamp(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
+  function rng(seed) {
+    var s = (seed >>> 0) || 2463534242;
+    return function () {
+      s ^= s << 13; s >>>= 0;
+      s ^= s >>> 17;
+      s ^= s << 5; s >>>= 0;
+      return s / 4294967296;
+    };
+  }
+  function dateSeed(d) { return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); }
+  function hhmm(h) {
+    var m = Math.floor(h * 60);
+    return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
+  }
+  function clearSky(h) {
+    if (h <= SITE.sunrise || h >= SITE.sunset) return 0;
+    var x = (h - SITE.sunrise) / (SITE.sunset - SITE.sunrise);
+    return SITE.peakW * Math.pow(Math.sin(Math.PI * x), 1.15);
+  }
+
+  // Per-panel performance factors (panel 13 is shaded/underperforming)
+  var PANELS = SITE.strings * SITE.perString;
+  var PF = (function () {
+    var r = rng(20261206), a = [];
+    for (var i = 0; i < PANELS; i++) a.push(0.97 + 0.03 * r());
+    a[12] = 0.71;
+    return a;
+  })();
+
+  // 5-minute samples for the given day, with a cloud-cover random walk
+  function buildToday(now) {
+    var r = rng(dateSeed(now) * 31 + 7), slots = [], cloud = 0.92;
+    for (var i = 0; i < 288; i++) {
+      var h = i * 5 / 60;
+      cloud = Math.min(1, Math.max(0.42, cloud + (r() - 0.5) * 0.16));
+      var w = clearSky(h) * cloud * (0.97 + 0.03 * r());
+      slots.push({ h: h, w: Math.round(w) });
+    }
+    return slots;
+  }
+
+  // Daily totals for the previous n days (stable per date)
+  function buildHistory(now, n) {
+    var out = [];
+    for (var k = n; k >= 1; k--) {
+      var d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - k);
+      var r = rng(dateSeed(d) * 17 + 3);
+      var doy = Math.floor((d - new Date(d.getFullYear(), 0, 0)) / 86400000);
+      var season = 0.7 + 0.25 * Math.sin(2 * Math.PI * (doy - 80) / 365);
+      out.push({ date: d, kwh: Math.round(46 * season * (0.6 + 0.55 * r()) * 10) / 10 });
+    }
+    return out;
+  }
+
+  var state = {
+    tariff: 0.28, range: 30, slots: [], observed: [], hist: [], now: new Date(), D: {},
+    cursor: 0, userCursor: false, dIdx: 0
+  };
+
+  function compute() {
+    var now = new Date();
+    var nowH = now.getHours() + now.getMinutes() / 60;
+    var slots = buildToday(now);
+    var observed = slots.slice(0, Math.min(288, Math.floor(nowH * 12) + 1));
+    var hist = buildHistory(now, 60);
+
+    var currentW = observed[observed.length - 1].w;
+    var peak = observed.reduce(function (a, s) { return s.w > a.w ? s : a; }, { w: 0, h: 0 });
+    var todayKwh = observed.reduce(function (a, s) { return a + s.w; }, 0) * 5 / 60 / 1000;
+    var monthKwh = todayKwh + hist
+      .filter(function (d) { return d.date.getMonth() === now.getMonth() && d.date.getFullYear() === now.getFullYear(); })
+      .reduce(function (a, d) { return a + d.kwh; }, 0);
+    var histSum = hist.reduce(function (a, d) { return a + d.kwh; }, 0);
+
+    // Per-panel output: distribute current output by performance factor
+    var pfSum = PF.reduce(function (a, b) { return a + b; }, 0);
+    var base = currentW / pfSum;
+    var panelW = PF.map(function (p) { return base * p; });
+
+    state.now = now;
+    state.slots = slots;
+    state.observed = observed;
+    state.hist = hist;
+    state.D = {
+      currentW: currentW,
+      peak: peak,
+      todayKwh: todayKwh,
+      monthKwh: monthKwh,
+      lifetimeMWh: (SITE.lifetimeBaseKwh + histSum + todayKwh) / 1000,
+      panelW: panelW,
+      daysThisMonth: now.getDate()
+    };
+  }
+
+  function renderHeader() {
+    var D = state.D;
+    $('#site').textContent = SITE.name + ' · ' + SITE.system;
+    var producing = D.currentW > 0;
+    var pill = $('#status');
+    pill.className = 'pill' + (producing ? '' : ' idle');
+    pill.querySelector('span:not(.sr)').textContent = producing ? 'Producing' : 'Standby';
+    $('#updated').textContent = 'Updated ' + state.now.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' });
+  }
+
+  function renderKPIs() {
+    var D = state.D, t = state.tariff;
+    var items = [
+      { label: 'Output now', value: fmt(D.currentW / 1000, 2), unit: 'kW', foot: 'of ' + fmt(SITE.peakW / 1000, 1) + ' kW peak' },
+      { label: 'Today', value: fmt(D.todayKwh, 1), unit: 'kWh', foot: D.peak.w > 0 ? 'Peak ' + fmt(D.peak.w / 1000, 2) + ' kW at ' + hhmm(D.peak.h) : 'No output yet' },
+      { label: 'Month to date', value: fmt(D.monthKwh, 0), unit: 'kWh', foot: D.daysThisMonth + ' days' },
+      { label: 'Lifetime', value: fmt(D.lifetimeMWh, 2), unit: 'MWh', foot: 'since commissioning' },
+      { label: 'Savings (month)', value: '$' + fmt(D.monthKwh * t, 0), unit: '', foot: 'at $' + fmt(t, 2) + '/kWh' },
+      { label: 'CO₂ avoided (month)', value: fmt(D.monthKwh * SITE.co2PerKwh, 0), unit: 'kg', foot: 'vs. grid average' }
+    ];
+    $('#kpis').innerHTML = items.map(function (k) {
+      return '<div class="kpi"><div class="label">' + esc(k.label) + '</div>' +
+        '<div class="value">' + esc(k.value) + (k.unit ? '<span class="unit"> ' + esc(k.unit) + '</span>' : '') + '</div>' +
+        '<div class="foot">' + esc(k.foot) + '</div></div>';
+    }).join('');
+  }
+
+  function svgEl(tag, attrs, text) {
+    var el = document.createElementNS(NS, tag);
+    Object.keys(attrs || {}).forEach(function (k) { el.setAttribute(k, attrs[k]); });
+    if (text !== undefined) el.textContent = text;
+    return el;
+  }
+
+  // Power chart
+  var PW = { W: 800, H: 280, m: { l: 52, r: 12, t: 14, b: 30 } };
+  PW.iw = PW.W - PW.m.l - PW.m.r;
+  PW.ih = PW.H - PW.m.t - PW.m.b;
+  PW.maxKw = 8;
+  PW.x = function (h) { return PW.m.l + h / 24 * PW.iw; };
+  PW.y = function (kw) { return PW.m.t + PW.ih - kw / PW.maxKw * PW.ih; };
+
+  function renderPower() {
+    var wrap = $('#powerChart');
+    var svg = svgEl('svg', { viewBox: '0 0 ' + PW.W + ' ' + PW.H, role: 'img', 'aria-label': 'Power output today, kilowatts by hour', focusable: 'false' });
+
+    var defs = svgEl('defs', {});
+    var grad = svgEl('linearGradient', { id: 'pw-area', x1: '0', y1: '0', x2: '0', y2: '1' });
+    grad.appendChild(svgEl('stop', { offset: '0', style: 'stop-color:var(--chart);stop-opacity:.34' }));
+    grad.appendChild(svgEl('stop', { offset: '1', style: 'stop-color:var(--chart);stop-opacity:0' }));
+    defs.appendChild(grad);
+    svg.appendChild(defs);
+
+    var k, h;
+    for (k = 0; k <= PW.maxKw; k += 2) {
+      svg.appendChild(svgEl('line', { class: 'grid-line', x1: PW.m.l, x2: PW.W - PW.m.r, y1: PW.y(k), y2: PW.y(k) }));
+      svg.appendChild(svgEl('text', { x: PW.m.l - 8, y: PW.y(k) + 4, 'text-anchor': 'end' }, k + ' kW'));
+    }
+    for (h = 0; h <= 24; h += 3) {
+      svg.appendChild(svgEl('text', { x: PW.x(h), y: PW.H - 8, 'text-anchor': 'middle' }, String(h).padStart(2, '0') + ':00'));
+    }
+
+    var cs = '';
+    for (var i = 0; i <= 96; i++) {
+      var hh = i / 4;
+      cs += (i ? 'L' : 'M') + PW.x(hh).toFixed(1) + ' ' + PW.y(clearSky(hh) / 1000).toFixed(1);
+    }
+    svg.appendChild(svgEl('path', { class: 'clear', d: cs }));
+
+    var obs = state.observed;
+    if (obs.length > 1) {
+      var pts = obs.map(function (s) { return [PW.x(s.h), PW.y(s.w / 1000)]; });
+      var line = pts.map(function (p, j) { return (j ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join('');
+      var last = pts[pts.length - 1], first = pts[0];
+      var area = line + 'L' + last[0].toFixed(1) + ' ' + PW.y(0) + 'L' + first[0].toFixed(1) + ' ' + PW.y(0) + 'Z';
+      svg.appendChild(svgEl('path', { class: 'area', fill: 'url(#pw-area)', d: area }));
+      svg.appendChild(svgEl('path', { class: 'line', d: line }));
+    }
+
+    var nowH = state.now.getHours() + state.now.getMinutes() / 60;
+    svg.appendChild(svgEl('line', { class: 'now', x1: PW.x(nowH), x2: PW.x(nowH), y1: PW.m.t, y2: PW.m.t + PW.ih }));
+
+    wrap.innerHTML = '';
+    wrap.appendChild(svg);
+    var tip = document.createElement('div');
+    tip.className = 'tip';
+    tip.hidden = true;
+    wrap.appendChild(tip);
+
+    // Follow "now" until the viewer moves the cursor themselves
+    if (!state.userCursor) state.cursor = state.observed.length - 1;
+    $('#powerMeta').textContent = 'Dashed line: clear-sky expectation · Now ' + hhmm(nowH);
+    powerTip(document.activeElement === wrap);
+  }
+
+  // Shows the tooltip for state.cursor and updates the slider's accessible value
+  function powerTip(show) {
+    var wrap = $('#powerChart'), svg = wrap.querySelector('svg'), tip = wrap.querySelector('.tip');
+    if (!svg || !tip) return;
+    var idx = clamp(state.cursor, 0, state.slots.length - 1);
+    state.cursor = idx;
+    var slot = state.slots[idx];
+    var seen = idx < state.observed.length;
+    var text = hhmm(slot.h) + ' · ' + (seen ? fmt(slot.w / 1000, 2) + ' kW' : 'not yet');
+    wrap.setAttribute('aria-valuenow', String(idx));
+    wrap.setAttribute('aria-valuetext', text);
+    tip.textContent = text;
+    var rect = svg.getBoundingClientRect();
+    var px = PW.x(slot.h) / PW.W * rect.width;
+    var py = PW.y(seen ? slot.w / 1000 : 0) / PW.H * rect.height;
+    tip.style.left = clamp(px, 60, rect.width - 60) + 'px';
+    tip.style.top = py + 'px';
+    tip.hidden = !show;
+  }
+
+  function onPowerMove(ev) {
+    var svg = $('#powerChart').querySelector('svg');
+    if (!svg) return;
+    var rect = svg.getBoundingClientRect();
+    var vx = (ev.clientX - rect.left) / rect.width * PW.W;
+    var hx = (vx - PW.m.l) / PW.iw * 24;
+    if (hx < 0 || hx > 24) { powerTip(false); return; }
+    state.cursor = clamp(Math.round(hx * 12), 0, state.slots.length - 1);
+    state.userCursor = true;
+    powerTip(true);
+  }
+
+  function onPowerKey(ev) {
+    var n = state.slots.length, c = state.cursor;
+    switch (ev.key) {
+      case 'ArrowRight': c += 1; break;
+      case 'ArrowLeft': c -= 1; break;
+      case 'PageUp': c += 12; break;
+      case 'PageDown': c -= 12; break;
+      case 'Home': c = 0; break;
+      case 'End': c = Math.max(0, state.observed.length - 1); break;
+      case 'Escape': powerTip(false); ev.preventDefault(); return;
+      default: return;
+    }
+    ev.preventDefault();
+    state.cursor = clamp(c, 0, n - 1);
+    state.userCursor = true;
+    powerTip(true);
+  }
+
+  // Daily bar chart
+  function niceMax(v) {
+    if (v <= 0) return 1;
+    var p = Math.pow(10, Math.floor(Math.log10(v)));
+    return Math.ceil(v / p * 2) / 2 * p;
+  }
+
+  function renderDaily() {
+    var W = 800, H = 280, m = { l: 44, r: 8, t: 14, b: 30 };
+    var iw = W - m.l - m.r, ih = H - m.t - m.b;
+    var data = state.hist.slice(-state.range);
+    state.dIdx = clamp(state.dIdx, 0, data.length - 1);
+    var max = niceMax(Math.max.apply(null, data.map(function (d) { return d.kwh; })));
+    var svg = svgEl('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'group', 'aria-label': 'Daily production in kWh', focusable: 'false' });
+    var q;
+    for (q = 0; q <= 4; q++) {
+      var yv = max * q / 4;
+      var yy = m.t + ih - (yv / max) * ih;
+      svg.appendChild(svgEl('line', { class: 'grid-line', x1: m.l, x2: W - m.r, y1: yy, y2: yy }));
+      svg.appendChild(svgEl('text', { x: m.l - 8, y: yy + 4, 'text-anchor': 'end' }, fmt(yv, 0)));
+    }
+    var bw = iw / data.length;
+    var every = Math.ceil(data.length / 7);
+    data.forEach(function (d, i) {
+      var bh = d.kwh / max * ih;
+      var x = m.l + i * bw + bw * 0.15;
+      var label = d.date.toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' }) + ': ' + fmt(d.kwh, 1) + ' kWh';
+      svg.appendChild(svgEl('rect', {
+        class: 'bar', role: 'img', 'aria-label': label,
+        'data-i': String(i), 'data-restore': 'bar-' + i,
+        tabindex: i === state.dIdx ? '0' : '-1',
+        x: x.toFixed(1), y: (m.t + ih - bh).toFixed(1), width: (bw * 0.7).toFixed(1), height: bh.toFixed(1), rx: 2
+      }));
+      if (i % every === 0 || i === data.length - 1) {
+        svg.appendChild(svgEl('text', { x: (x + bw * 0.35).toFixed(1), y: H - 8, 'text-anchor': 'middle' },
+          d.date.toLocaleDateString(undefined, { day: 'numeric', month: 'short' })));
+      }
+    });
+    var wrap = $('#dailyChart');
+    wrap.innerHTML = '';
+    wrap.appendChild(svg);
+    var avg = data.reduce(function (a, d) { return a + d.kwh; }, 0) / data.length;
+    $('#dailyAvg').textContent = 'Average ' + fmt(avg, 1) + ' kWh/day';
+  }
+
+  // Arrow keys move between daily bars (roving tabindex)
+  function onDailyKey(ev) {
+    var wrap = $('#dailyChart');
+    var n = state.hist.slice(-state.range).length;
+    var i = state.dIdx;
+    switch (ev.key) {
+      case 'ArrowLeft': i -= 1; break;
+      case 'ArrowRight': i += 1; break;
+      case 'Home': i = 0; break;
+      case 'End': i = n - 1; break;
+      default: return;
+    }
+    ev.preventDefault();
+    state.dIdx = clamp(i, 0, n - 1);
+    wrap.querySelectorAll('rect.bar').forEach(function (r) {
+      r.setAttribute('tabindex', Number(r.getAttribute('data-i')) === state.dIdx ? '0' : '-1');
+    });
+    var el = wrap.querySelector('rect[data-i="' + state.dIdx + '"]');
+    if (el) el.focus({ preventScroll: true });
+  }
+
+  // Panel map and strings
+  function renderPanels() {
+    var D = state.D, map = $('#panelMap'), rows = '', peakPerPanel = SITE.peakW / PANELS;
+    var s, p, i;
+    for (s = 0; s < SITE.strings; s++) {
+      var sName = 'ABC'[s];
+      rows += '<div class="row-label">String ' + sName + '</div>';
+      for (p = 0; p < SITE.perString; p++) {
+        i = s * SITE.perString + p;
+        var w = D.panelW[i];
+        var flag = PF[i] / HEALTHY < 0.85;
+        // Tint capped at 50% so the numbers stay readable in both themes
+        var mix = D.currentW > 0 ? Math.max(6, Math.min(50, w / peakPerPanel * 50)) : 6;
+        rows += '<div class="tile' + (flag ? ' flag' : '') + '" style="background:color-mix(in srgb,var(--bar) ' + mix.toFixed(0) +
+          '%,var(--surface))">' +
+          (flag ? '<span class="flag-mark" aria-hidden="true">!</span>' : '') +
+          '<span class="sr">String ' + sName + ' panel ' + (p + 1) + ', </span>' +
+          '<b>' + Math.round(w) + '</b><span class="u">W</span>' +
+          (flag ? '<span class="sr">, needs attention</span>' : '') + '</div>';
+      }
+    }
+    map.innerHTML = rows;
+
+    var sRows = '';
+    for (s = 0; s < SITE.strings; s++) {
+      var sum = 0, worst = 1;
+      for (p = 0; p < SITE.perString; p++) {
+        i = s * SITE.perString + p;
+        sum += D.panelW[i];
+        worst = Math.min(worst, PF[i] / HEALTHY);
+      }
+      var expected = D.currentW / PANELS * SITE.perString;
+      var r = rng(20261206 + s * 101 + Math.floor(state.now.getHours()));
+      var volts = D.currentW > 0 ? 318 + Math.round(r() * 8) : 0;
+      var status, cls;
+      if (D.currentW <= 0) { status = 'Idle'; cls = 'idle'; }
+      else if (worst < 0.85) { status = 'Check panel'; cls = 'warn'; }
+      else { status = 'Normal'; cls = 'ok'; }
+      sRows += '<tr><th scope="row">String ' + 'ABC'[s] + '</th><td class="num">' + SITE.perString + '</td>' +
+        '<td class="num">' + fmt(sum / 1000, 2) + ' kW</td>' +
+        '<td class="num">' + fmt(expected / 1000, 2) + ' kW</td>' +
+        '<td class="num">' + (volts ? volts + ' V' : '—') + '</td>' +
+        '<td><span class="badge ' + cls + '">' + status + '</span></td></tr>';
+    }
+    $('#strings').innerHTML = sRows;
+  }
+
+  function renderAlerts() {
+    var D = state.D, list = [];
+    PF.forEach(function (pf, i) {
+      var ratio = pf / HEALTHY;
+      if (ratio < 0.85) {
+        list.push({ lvl: 'warn', t: 'String ' + 'ABC'[Math.floor(i / SITE.perString)] + ', panel ' + ((i % SITE.perString) + 1) + ' at ' + Math.round(ratio * 100) + '% of expected',
+          d: 'Check for shading, soiling or a failed bypass diode. This panel limits its string.' });
+      }
+    });
+    var last7 = state.hist.slice(-7), last30 = state.hist.slice(-30);
+    var avg7 = last7.reduce(function (a, d) { return a + d.kwh; }, 0) / last7.length;
+    var avg30 = last30.reduce(function (a, d) { return a + d.kwh; }, 0) / last30.length;
+    var delta = (avg7 / avg30 - 1) * 100;
+    list.push({ lvl: delta < -5 ? 'warn' : 'ok', t: 'Last 7 days ' + (delta >= 0 ? '+' : '') + fmt(delta, 0) + '% vs. 30-day average',
+      d: 'Weather and day length drive this. Seasonal dips are normal in winter.' });
+    list.push({ lvl: 'info', t: 'Inverter firmware 2.4.1 available', d: 'Install during off-peak hours. Takes about 3 minutes.' });
+    list.push({ lvl: 'ok', t: 'Meter data received', d: 'Last reading ' + state.now.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' }) + ' · ' + fmt(D.todayKwh, 1) + ' kWh today' });
+
+    var prefix = { warn: 'Needs attention: ', info: 'Information: ', ok: 'OK: ' };
+    $('#alerts').innerHTML = list.map(function (a) {
+      return '<li class="' + a.lvl + '"><strong><span class="sr">' + prefix[a.lvl] + '</span>' + esc(a.t) + '</strong><span>' + esc(a.d) + '</span></li>';
+    }).join('');
+  }
+
+  function renderImpact() {
+    var D = state.D, t = state.tariff;
+    var items = [
+      { k: 'Savings (month)', v: '$' + fmt(D.monthKwh * t, 2) },
+      { k: 'Savings (lifetime)', v: '$' + fmt(D.lifetimeMWh * 1000 * t, 0) },
+      { k: 'CO₂ avoided (month)', v: fmt(D.monthKwh * SITE.co2PerKwh, 0) + ' kg' },
+      { k: 'CO₂ avoided (lifetime)', v: fmt(D.lifetimeMWh * 1000 * SITE.co2PerKwh / 1000, 1) + ' t' }
+    ];
+    $('#impact').innerHTML = items.map(function (x) {
+      return '<div><dt>' + esc(x.k) + '</dt><dd>' + esc(x.v) + '</dd></div>';
+    }).join('');
+  }
+
+  function renderAll() {
+    // Re-rendering replaces focused elements, so remember and restore focus
+    var act = document.activeElement;
+    var restore = act && act.getAttribute ? act.getAttribute('data-restore') : null;
+
+    compute();
+    renderHeader();
+    renderKPIs();
+    renderPower();
+    renderDaily();
+    renderPanels();
+    renderAlerts();
+    renderImpact();
+
+    if (restore) {
+      var el = document.querySelector('[data-restore="' + restore + '"]');
+      if (el && el.focus) el.focus({ preventScroll: true });
+    }
+  }
+
+  function init() {
+    renderAll();
+
+    $('#tariff').addEventListener('input', function (e) {
+      var v = parseFloat(e.target.value);
+      if (!isFinite(v) || v < 0) return;
+      state.tariff = v;
+      renderKPIs();
+      renderImpact();
+    });
+
+    document.querySelectorAll('[data-range]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        state.range = parseInt(b.getAttribute('data-range'), 10);
+        state.dIdx = state.range - 1;
+        document.querySelectorAll('[data-range]').forEach(function (x) {
+          x.setAttribute('aria-pressed', x === b ? 'true' : 'false');
+        });
+        renderDaily();
+      });
+    });
+
+    $('#theme').addEventListener('click', function () {
+      var root = document.documentElement;
+      var cur = root.getAttribute('data-theme') ||
+        (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      root.setAttribute('data-theme', cur === 'dark' ? 'light' : 'dark');
+    });
+
+    var chart = $('#powerChart');
+    chart.addEventListener('pointermove', onPowerMove);
+    chart.addEventListener('pointerdown', onPowerMove);
+    chart.addEventListener('pointerleave', function () {
+      if (document.activeElement !== chart) powerTip(false);
+    });
+    chart.addEventListener('focus', function () { powerTip(true); });
+    chart.addEventListener('blur', function () { powerTip(false); });
+    chart.addEventListener('keydown', onPowerKey);
+
+    $('#dailyChart').addEventListener('keydown', onDailyKey);
+
+    setInterval(renderAll, 60000);
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>

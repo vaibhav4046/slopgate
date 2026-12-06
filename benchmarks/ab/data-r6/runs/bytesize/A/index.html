@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Byte Size Coding Club</title>
+<style>
+  :root{
+    --bg:#fff7e8; --ink:#2b2d42; --card:#ffffff;
+    --pink:#ff5d8f; --yellow:#ffd23f; --teal:#2ec4b6; --purple:#7b61ff; --orange:#ff9f1c;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif; line-height:1.55;
+    overflow-x:hidden;
+  }
+  h1,h2,h3{font-family:"Arial Rounded MT Bold","Trebuchet MS",sans-serif; line-height:1.1; margin:0 0 .4em}
+  h1{font-size:clamp(2.6rem,8vw,5rem)}
+  h2{font-size:clamp(1.8rem,4vw,2.6rem)}
+  p{margin:0 0 1em}
+  .wrap{max-width:1000px; margin:0 auto; padding:0 20px; position:relative; z-index:1}
+  section{padding:70px 0}
+  [hidden]{display:none!important}
+
+  /* Floating background bubbles */
+  #bg{position:fixed; inset:0; pointer-events:none; overflow:hidden; z-index:0}
+  .bubble{position:absolute; bottom:-60px; font-size:2rem; opacity:.35; animation:rise linear infinite}
+  @keyframes rise{to{transform:translateY(-115vh) rotate(360deg)}}
+
+  /* Buttons & cards */
+  .btn{
+    display:inline-block; padding:14px 26px; border-radius:999px;
+    border:3px solid var(--ink); background:var(--yellow); color:var(--ink);
+    font-family:inherit; font-size:1.05rem; font-weight:700; text-decoration:none; cursor:pointer;
+    box-shadow:4px 4px 0 var(--ink); transition:transform .1s, box-shadow .1s;
+  }
+  .btn:hover{transform:translate(-2px,-2px); box-shadow:6px 6px 0 var(--ink)}
+  .btn:active{transform:translate(3px,3px); box-shadow:1px 1px 0 var(--ink)}
+  .btn.pink{background:var(--pink); color:#fff}
+  .btn.teal{background:var(--teal)}
+  .btn.purple{background:var(--purple); color:#fff}
+  .btn.small{padding:8px 16px; font-size:.95rem; box-shadow:3px 3px 0 var(--ink)}
+  .card{
+    background:var(--card); border:3px solid var(--ink); border-radius:24px;
+    box-shadow:6px 6px 0 var(--ink); padding:24px; min-width:0;
+  }
+
+  /* Nav */
+  header{
+    position:sticky; top:0; z-index:5; background:var(--bg);
+    border-bottom:3px solid var(--ink);
+  }
+  .nav{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; padding:12px 20px; max-width:1000px; margin:0 auto}
+  .logo{font-family:"Arial Rounded MT Bold",sans-serif; font-size:1.5rem; color:var(--ink); text-decoration:none}
+  .logo span{color:var(--pink)}
+  .nav ul{list-style:none; display:flex; flex-wrap:wrap; gap:6px 16px; margin:0; padding:0}
+  .nav a{color:var(--ink); text-decoration:none; font-weight:700}
+  .nav a:hover{color:var(--pink)}
+
+  /* Hero */
+  .hero{text-align:center; padding:80px 0 60px}
+  .hero .tag{
+    display:inline-block; background:var(--teal); color:#fff; font-weight:700;
+    padding:6px 16px; border-radius:999px; border:3px solid var(--ink); margin-bottom:18px;
+    transform:rotate(-2deg);
+  }
+  .hero h1 span{display:inline-block; color:var(--pink); text-shadow:4px 4px 0 var(--ink)}
+  .hero h1 .wiggle{display:inline-block; animation:wiggle 2.4s ease-in-out infinite; transform-origin:center}
+  @keyframes wiggle{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+  .hero .lead{font-size:1.25rem; max-width:620px; margin:0 auto 28px}
+  .hero .ctas{display:flex; flex-wrap:wrap; justify-content:center; gap:16px}
+
+  /* Features */
+  .features{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:24px; margin-top:30px}
+  .feature .emoji{font-size:2.6rem; display:block; margin-bottom:8px}
+
+  /* Programs */
+  .programs{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:24px; margin-top:30px}
+  .program h3{font-size:1.5rem}
+  .age{display:inline-block; font-weight:700; font-size:.85rem; border-radius:999px; padding:2px 12px; border:2px solid var(--ink); margin-bottom:10px}
+  .program ul{padding-left:20px; margin:0}
+
+  /* Game */
+  #play{background:linear-gradient(180deg,transparent,rgba(123,97,255,.12))}
+  .game{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:28px; align-items:start; margin-top:30px}
+  @media (max-width:760px){ .game{grid-template-columns:1fr} }
+  .maze-wrap{position:relative; width:100%; aspect-ratio:1; max-width:380px; margin:0 auto}
+  #maze{
+    display:grid; width:100%; height:100%; border:3px solid var(--ink); border-radius:16px;
+    overflow:hidden; background:#e8f7ff;
+  }
+  .cell{border:1px solid rgba(43,45,66,.15)}
+  .cell.wall{background:var(--ink)}
+  .cell.goal{background:var(--yellow); display:flex; align-items:center; justify-content:center}
+  .cell.goal::after{content:"⭐"; font-size:1.6rem}
+  .robot{
+    position:absolute; display:flex; align-items:center; justify-content:center;
+    font-size:1.8rem; transition:left .4s ease, top .4s ease, transform .3s ease; pointer-events:none;
+  }
+  .prog-box{min-height:120px}
+  .controls{display:flex; flex-wrap:wrap; gap:10px; margin-bottom:14px}
+  #program{display:flex; flex-wrap:wrap; gap:8px; min-height:60px; padding:12px; border:3px dashed var(--ink); border-radius:16px; background:#faf9ff; margin-bottom:12px; align-content:flex-start}
+  #program .hint{color:#777; font-style:italic}
+  .chip{
+    background:var(--purple); color:#fff; border:2px solid var(--ink); border-radius:12px;
+    padding:4px 10px; font:inherit; font-weight:700; cursor:pointer;
+  }
+  .chip:hover{background:var(--pink)}
+  #status{font-weight:700; min-height:3em; margin-top:10px; font-size:1.05rem}
+
+  /* Bytes */
+  .bytes{text-align:center}
+  #fact{font-size:1.25rem; min-height:4em; max-width:640px; margin:20px auto 24px}
+
+  /* Schedule */
+  .schedule{display:grid; gap:14px; margin-top:24px}
+  .slot{display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; align-items:center; padding:16px 22px}
+  .slot strong{font-size:1.1rem}
+  .pill{background:var(--orange); border:2px solid var(--ink); border-radius:999px; padding:2px 12px; font-weight:700; font-size:.9rem}
+
+  /* Join */
+  #join{background:var(--pink); border-top:3px solid var(--ink); border-bottom:3px solid var(--ink)}
+  #join h2{color:#fff; text-shadow:3px 3px 0 var(--ink)}
+  #join p{color:#fff; font-weight:700}
+  .join-card{max-width:520px; margin:30px auto 0}
+  label{display:block; font-weight:700; margin-bottom:6px}
+  input,select{
+    width:100%; font:inherit; padding:12px 14px; border:3px solid var(--ink); border-radius:14px;
+    margin-bottom:16px; background:#fff; color:var(--ink);
+  }
+  .error{color:#c1121f; font-weight:700; min-height:1.4em; margin:-6px 0 10px}
+  .success{text-align:center; font-size:1.1rem}
+  .success .big{font-size:3.5rem; display:block}
+
+  footer{text-align:center; padding:40px 0 50px; font-weight:700}
+  footer small{display:block; font-weight:400; margin-top:6px; opacity:.75}
+
+  @media (prefers-reduced-motion:reduce){
+    .bubble,.hero h1 .wiggle{animation:none}
+    html{scroll-behavior:auto}
+    .robot{transition:none}
+  }
+</style>
+</head>
+<body>
+
+<div id="bg" aria-hidden="true"></div>
+
+<header>
+  <nav class="nav">
+    <a class="logo" href="#top">Byte<span>Size</span></a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#programs">Programs</a></li>
+      <li><a href="#play">Play</a></li>
+      <li><a href="#byte">Byte of the Day</a></li>
+      <li><a href="#schedule">Schedule</a></li>
+      <li><a href="#join">Join</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <div class="hero wrap">
+    <span class="tag">Coding for kids, ages 5–14</span>
+    <h1>Code is a <span>super</span> power <span class="wiggle">🚀</span></h1>
+    <p class="lead">Byte Size is a friendly club where kids build games, draw with code, and program robots. Small bites, big fun!</p>
+    <div class="ctas">
+      <a class="btn pink" href="#join">Join the club</a>
+      <a class="btn teal" href="#play">Try a puzzle</a>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="wrap">
+      <h2>Why Byte Size?</h2>
+      <p>Coding is just puzzles with superpowers. We learn one tiny bite at a time, with plenty of giggles along the way.</p>
+      <div class="features">
+        <div class="card feature">
+          <span class="emoji">🧩</span>
+          <h3>Learn by making</h3>
+          <p>Every class ends with something you built yourself: a game, a song, or a silly robot dance.</p>
+        </div>
+        <div class="card feature">
+          <span class="emoji">🐣</span>
+          <h3>Tiny steps</h3>
+          <p>No experience needed. We start small and grow bigger, at your own pace.</p>
+        </div>
+        <div class="card feature">
+          <span class="emoji">🎈</span>
+          <h3>Friends & fun</h3>
+          <p>Team up, share ideas, and celebrate every bug you squash along the way.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROGRAMS -->
+  <section id="programs">
+    <div class="wrap">
+      <h2>Pick your adventure</h2>
+      <p>Three levels, one big family. Kids move up when they're ready.</p>
+      <div class="programs">
+        <div class="card program">
+          <span class="age" style="background:var(--teal)">Ages 5–7</span>
+          <h3>🐥 Sprouts</h3>
+          <ul>
+            <li>Drag-and-drop block coding</li>
+            <li>Make animals dance</li>
+            <li>Tell stories with code</li>
+          </ul>
+        </div>
+        <div class="card program">
+          <span class="age" style="background:var(--yellow)">Ages 8–10</span>
+          <h3>⚡ Sparks</h3>
+          <ul>
+            <li>Build your own video games</li>
+            <li>Loops, events, and surprises</li>
+            <li>Design a pet that talks back</li>
+          </ul>
+        </div>
+        <div class="card program">
+          <span class="age" style="background:var(--pink); color:#fff">Ages 11–14</span>
+          <h3>🦾 Rockets</h3>
+          <ul>
+            <li>Intro to Python</li>
+            <li>Program real robots</li>
+            <li>Launch a mini web page</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLAY -->
+  <section id="play">
+    <div class="wrap">
+      <h2>Robot Maze Challenge</h2>
+      <p>Help the rocket-bot reach the star ⭐. Add steps with the buttons, then press <strong>Run</strong>. Click a step to remove it.</p>
+      <div class="game">
+        <div>
+          <div class="maze-wrap">
+            <div id="maze"></div>
+            <div class="robot" id="robot">🚀</div>
+          </div>
+        </div>
+        <div class="prog-box">
+          <div class="controls">
+            <button class="btn small teal" id="add-f">➡️ Forward</button>
+            <button class="btn small purple" id="add-r">↪️ Turn right</button>
+            <button class="btn small purple" id="add-l">↩️ Turn left</button>
+          </div>
+          <div id="program" aria-label="Your program"></div>
+          <div class="controls">
+            <button class="btn small pink" id="run">▶ Run</button>
+            <button class="btn small" id="reset">🔄 Reset robot</button>
+            <button class="btn small" id="clear">🗑 Clear steps</button>
+          </div>
+          <div id="status" role="status" aria-live="polite">Ready when you are!</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BYTE OF THE DAY -->
+  <section id="byte" class="bytes">
+    <div class="wrap">
+      <h2>Byte of the Day</h2>
+      <p>Tap the button for a tiny nugget of computer magic.</p>
+      <p id="fact">Press the button to learn something cool!</p>
+      <button class="btn purple" id="next-fact">🎲 Give me a byte!</button>
+    </div>
+  </section>
+
+  <!-- SCHEDULE -->
+  <section id="schedule">
+    <div class="wrap">
+      <h2>Club schedule</h2>
+      <p>Weekly sessions, in person and online. Every class is 60 minutes.</p>
+      <div class="schedule">
+        <div class="card slot">
+          <div><strong>Sprouts</strong> · Saturday mornings</div>
+          <span class="pill">9:00 AM</span>
+        </div>
+        <div class="card slot">
+          <div><strong>Sparks</strong> · Saturday afternoons</div>
+          <span class="pill">1:00 PM</span>
+        </div>
+        <div class="card slot">
+          <div><strong>Rockets</strong> · Wednesday evenings</div>
+          <span class="pill">6:00 PM</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- JOIN -->
+  <section id="join">
+    <div class="wrap">
+      <h2>Ready to byte in?</h2>
+      <p>Sign up in under a minute. Grown-ups, we'll email you the next steps.</p>
+
+      <div class="card join-card" id="join-card">
+        <form id="signup" novalidate>
+          <label for="kid">Your name</label>
+          <input id="kid" type="text" placeholder="e.g. Maya" maxlength="30" autocomplete="off">
+
+          <label for="group">Your level</label>
+          <select id="group">
+            <option value="Sprouts">Sprouts (ages 5–7)</option>
+            <option value="Sparks" selected>Sparks (ages 8–10)</option>
+            <option value="Rockets">Rockets (ages 11–14)</option>
+          </select>
+
+          <label for="parent">Grown-up's email</label>
+          <input id="parent" type="email" placeholder="grownup@example.com" autocomplete="off">
+
+          <p class="error" id="error" role="alert"></p>
+          <button class="btn teal" type="submit" style="width:100%">🎉 Sign me up!</button>
+        </form>
+
+        <div class="success" id="thanks" hidden>
+          <span class="big">🥳</span>
+          <h3 id="thanks-name">Welcome!</h3>
+          <p>Yay! Your spot is saved. We'll see you at the next class.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    Byte Size Coding Club 💜
+    <small>Made with curiosity, glitter, and a few bugs we fixed on the way.</small>
+  </div>
+</footer>
+
+<script>
+  /* ---------- Floating bubbles background ---------- */
+  (function () {
+    const layer = document.getElementById('bg');
+    const emojis = ['🫧', '⭐', '💡', '🧩', '🤖', '🎈', '🚀', '🌈'];
+    for (let i = 0; i < 14; i++) {
+      const b = document.createElement('span');
+      b.className = 'bubble';
+      b.textContent = emojis[i % emojis.length];
+      b.style.left = Math.random() * 100 + '%';
+      b.style.animationDuration = 14 + Math.random() * 16 + 's';
+      b.style.animationDelay = -Math.random() * 20 + 's';
+      b.style.fontSize = 1.2 + Math.random() * 1.6 + 'rem';
+      layer.appendChild(b);
+    }
+  })();
+
+  /* ---------- Robot maze ---------- */
+  // '#' = wall, '.' = open, '*' = star (goal)
+  const MAZE = [
+    '..#..',
+    '#.#.#',
+    '.....',
+    '.###.',
+    '....*'
+  ];
+  const ROWS = MAZE.length;
+  const COLS = MAZE[0].length;
+  const START = { r: 0, c: 0, d: 0 };          // d: 0=east, 1=south, 2=west, 3=north
+  const DIRS = [[0, 1], [1, 0], [0, -1], [-1, 0]];
+  const ANGLES = [90, 180, 270, 0];            // rocket emoji points north by default
+  const MAX_STEPS = 20;
+
+  const mazeEl = document.getElementById('maze');
+  const robotEl = document.getElementById('robot');
+  const programEl = document.getElementById('program');
+  const statusEl = document.getElementById('status');
+
+  let robot = { ...START };
+  let program = [];
+  let running = false;
+
+  const LABELS = { F: '➡️ Forward', R: '↪️ Right', L: '↩️ Left' };
+
+  function isWall(r, c) { return MAZE[r][c] === '#'; }
+  function sleep(ms) { return new Promise(res => setTimeout(res, ms)); }
+
+  function buildMaze() {
+    mazeEl.style.gridTemplateColumns = `repeat(${COLS}, 1fr)`;
+    mazeEl.style.gridTemplateRows = `repeat(${ROWS}, 1fr)`;
+    for (let r = 0; r < ROWS; r++) {
+      for (let c = 0; c < COLS; c++) {
+        const cell = document.createElement('div');
+        cell.className = 'cell';
+        if (isWall(r, c)) cell.classList.add('wall');
+        if (MAZE[r][c] === '*') cell.classList.add('goal');
+        mazeEl.appendChild(cell);
+      }
+    }
+  }
+
+  function drawRobot() {
+    const cw = 100 / COLS, ch = 100 / ROWS;
+    robotEl.style.width = cw + '%';
+    robotEl.style.height = ch + '%';
+    robotEl.style.left = robot.c * cw + '%';
+    robotEl.style.top = robot.r * ch + '%';
+    robotEl.style.transform = `rotate(${ANGLES[robot.d]}deg)`;
+  }
+
+  function setStatus(msg) { statusEl.textContent = msg; }
+
+  function renderProgram() {
+    programEl.innerHTML = '';
+    if (program.length === 0) {
+      const hint = document.createElement('span');
+      hint.className = 'hint';
+      hint.textContent = 'No steps yet. Add some!';
+      programEl.appendChild(hint);
+      return;
+    }
+    program.forEach((cmd, i) => {
+      const chip = document.createElement('button');
+      chip.className = 'chip';
+      chip.textContent = LABELS[cmd];
+      chip.title = 'Click to remove';
+      chip.addEventListener('click', () => {
+        if (running) return;
+        program.splice(i, 1);
+        renderProgram();
+      });
+      programEl.appendChild(chip);
+    });
+  }
+
+  function addStep(cmd) {
+    if (running) return;
+    if (program.length >= MAX_STEPS) { setStatus(`That's ${MAX_STEPS} steps, the most we can fit!`); return; }
+    program.push(cmd);
+    renderProgram();
+    setStatus('Nice! Keep going or press Run.');
+  }
+
+  function resetRobot() {
+    if (running) return;
+    robot = { ...START };
+    drawRobot();
+    setStatus('Robot is back at the start.');
+  }
+
+  async function runProgram() {
+    if (running) return;
+    if (program.length === 0) { setStatus('Add some steps first!'); return; }
+    running = true;
+    robot = { ...START };
+    drawRobot();
+    setStatus('Running… 🤖');
+
+    for (const cmd of program) {
+      await sleep(450);
+      if (cmd === 'L') {
+        robot.d = (robot.d + 3) % 4;
+      } else if (cmd === 'R') {
+        robot.d = (robot.d + 1) % 4;
+      } else {
+        const [dr, dc] = DIRS[robot.d];
+        const nr = robot.r + dr, nc = robot.c + dc;
+        if (nr < 0 || nc < 0 || nr >= ROWS || nc >= COLS || isWall(nr, nc)) {
+          drawRobot();
+          setStatus('💥 Bonk! There\'s a wall ahead. Change your steps and try again.');
+          running = false;
+          return;
+        }
+        robot.r = nr;
+        robot.c = nc;
+      }
+      drawRobot();
+      if (MAZE[robot.r][robot.c] === '*') {
+        setStatus('🎉 You reached the star! You just wrote a real program!');
+        running = false;
+        return;
+      }
+    }
+
+    await sleep(300);
+    setStatus('Almost! Your robot stopped, but not on the star. Add more steps.');
+    running = false;
+  }
+
+  document.getElementById('add-f').addEventListener('click', () => addStep('F'));
+  document.getElementById('add-r').addEventListener('click', () => addStep('R'));
+  document.getElementById('add-l').addEventListener('click', () => addStep('L'));
+  document.getElementById('run').addEventListener('click', runProgram);
+  document.getElementById('reset').addEventListener('click', resetRobot);
+  document.getElementById('clear').addEventListener('click', () => {
+    if (running) return;
+    program = [];
+    renderProgram();
+    resetRobot();
+    setStatus('Steps cleared. Start fresh!');
+  });
+
+  buildMaze();
+  drawRobot();
+  renderProgram();
+
+  /* ---------- Byte of the day ---------- */
+  const FACTS = [
+    'The first computer "bug" was a real moth found stuck in a computer in 1947!',
+    'Your phone has more computing power than the computers that sent people to the Moon.',
+    'The word "robot" comes from a Czech word meaning "forced labor" in a 1920 play.',
+    'Emoji are tiny pictures made with code, and there are over 3,000 of them.',
+    'Computers only understand 0s and 1s. Every picture, song, and game is built from them!',
+    'The very first website is still online. It explains what the web is.',
+    'Programmers use "comments" to leave notes in code that the computer ignores.',
+    'A group of crabs is sometimes called a "cast." Programmers also love crab-themed code names!'
+  ];
+  const fact = document.getElementById('fact');
+  let lastFact = -1;
+  document.getElementById('next-fact').addEventListener('click', () => {
+    let i;
+    do { i = Math.floor(Math.random() * FACTS.length); } while (i === lastFact && FACTS.length > 1);
+    lastFact = i;
+    fact.textContent = FACTS[i];
+  });
+
+  /* ---------- Sign-up form (demo: nothing is sent anywhere) ---------- */
+  const form = document.getElementById('signup');
+  const errorEl = document.getElementById('error');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = document.getElementById('kid').value.trim();
+    const email = document.getElementById('parent').value.trim();
+    if (!name) { errorEl.textContent = 'Oops! Please tell us your name.'; return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      errorEl.textContent = "Hmm, that grown-up's email doesn't look quite right.";
+      return;
+    }
+    errorEl.textContent = '';
+    form.hidden = true;
+    document.getElementById('thanks-name').textContent = `Welcome, ${name}!`;
+    document.getElementById('thanks').hidden = false;
+  });
+</script>
+</body>
+</html>

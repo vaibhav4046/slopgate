@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Noodle Theory — Ramen</title>
+<meta name="description" content="Noodle Theory is a ramen shop built on slow broths, hand-pulled noodles, and a menu that changes with the seasons.">
+<style>
+  :root {
+    --bg: #f6efe4;
+    --surface: #fffaf2;
+    --fg: #2a1d14;
+    --muted: #6e5a4a;
+    --accent: #b8432f;
+    --accent-ink: #fffaf2;
+    --gold: #c9962b;
+    --line: #e2d4c0;
+    --shadow: 0 10px 30px rgba(42, 29, 20, .12);
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #17110c;
+      --surface: #211913;
+      --fg: #f3e8d8;
+      --muted: #b3a08c;
+      --accent: #e0654c;
+      --accent-ink: #17110c;
+      --gold: #e3b553;
+      --line: #3a2e24;
+      --shadow: 0 10px 30px rgba(0, 0, 0, .4);
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #17110c;
+    --surface: #211913;
+    --fg: #f3e8d8;
+    --muted: #b3a08c;
+    --accent: #e0654c;
+    --accent-ink: #17110c;
+    --gold: #e3b553;
+    --line: #3a2e24;
+    --shadow: 0 10px 30px rgba(0, 0, 0, .4);
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; }
+  h1, h2, h3 { line-height: 1.15; margin: 0 0 .5em; font-family: Georgia, "Times New Roman", serif; font-weight: 700; }
+  h1 { font-size: clamp(2.6rem, 7vw, 5rem); letter-spacing: -.01em; }
+  h2 { font-size: clamp(1.9rem, 4vw, 2.6rem); }
+  h3 { font-size: 1.25rem; }
+  p { margin: 0 0 1em; }
+  .wrap { max-width: 1080px; margin: 0 auto; }
+  .eyebrow {
+    text-transform: uppercase; letter-spacing: .18em; font-size: .75rem;
+    color: var(--accent); font-weight: 700; margin: 0 0 .75rem;
+  }
+  section { padding-block: 72px; }
+  .btn {
+    display: inline-block; padding: 14px 26px; border-radius: 999px;
+    text-decoration: none; font-weight: 600; border: 2px solid var(--accent);
+    transition: transform .15s ease, background .15s ease;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-primary { background: var(--accent); color: var(--accent-ink); }
+  .btn-ghost { color: var(--fg); border-color: var(--line); }
+
+  /* Header */
+  header.site {
+    position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 14px; }
+  .logo { font-family: Georgia, serif; font-weight: 700; font-size: 1.3rem; text-decoration: none; display: flex; align-items: center; gap: 10px; }
+  .logo-mark {
+    width: 34px; height: 34px; border-radius: 50%; background: var(--accent); color: var(--accent-ink);
+    display: grid; place-items: center; font-size: 1rem;
+  }
+  nav ul { list-style: none; display: flex; gap: 22px; margin: 0; padding: 0; }
+  nav a { text-decoration: none; font-size: .95rem; color: var(--muted); }
+  nav a:hover { color: var(--fg); }
+  .menu-toggle {
+    display: none; background: none; border: 1px solid var(--line); color: var(--fg);
+    border-radius: 8px; padding: 6px 12px; font: inherit; cursor: pointer;
+  }
+  .theme-toggle {
+    background: none; border: 1px solid var(--line); color: var(--fg); border-radius: 999px;
+    width: 38px; height: 38px; cursor: pointer; font-size: 1rem; flex: none;
+  }
+  .nav-right { display: flex; align-items: center; gap: 12px; }
+  @media (max-width: 760px) {
+    .menu-toggle { display: inline-block; }
+    nav { display: none; width: 100%; }
+    nav.open { display: block; }
+    nav ul { flex-direction: column; gap: 0; }
+    nav li a { display: block; padding: 12px 0; border-top: 1px solid var(--line); }
+    .nav { flex-wrap: wrap; }
+  }
+
+  /* Hero */
+  .hero {
+    position: relative; overflow: hidden;
+    padding-block: clamp(64px, 12vw, 130px);
+    background:
+      radial-gradient(circle at 85% 20%, color-mix(in srgb, var(--gold) 35%, transparent), transparent 40%),
+      radial-gradient(circle at 10% 90%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 45%);
+  }
+  .hero-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 48px; align-items: center; }
+  .hero .lead { font-size: clamp(1.05rem, 2vw, 1.25rem); color: var(--muted); max-width: 34em; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+  .bowl {
+    aspect-ratio: 1; width: min(100%, 420px); margin-inline: auto; border-radius: 50%;
+    background:
+      radial-gradient(circle at 50% 50%, var(--bg) 0 30%, transparent 31%),
+      conic-gradient(from 200deg, var(--gold), var(--accent), var(--gold), var(--accent), var(--gold));
+    box-shadow: var(--shadow);
+    position: relative;
+    animation: spin 40s linear infinite;
+  }
+  .bowl::after {
+    content: "麺"; position: absolute; inset: 0; display: grid; place-items: center;
+    font-family: Georgia, serif; font-size: clamp(4rem, 12vw, 7rem); color: var(--fg);
+    animation: spin-reverse 40s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes spin-reverse { to { transform: rotate(-360deg); } }
+  @media (prefers-reduced-motion: reduce) { .bowl, .bowl::after { animation: none; } }
+  @media (max-width: 860px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .bowl { width: min(70%, 320px); order: -1; }
+  }
+
+  /* Philosophy */
+  .philosophy { background: var(--surface); border-block: 1px solid var(--line); }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; margin-top: 36px; }
+  .card { background: var(--bg); border: 1px solid var(--line); border-radius: 18px; padding: 28px; }
+  .card .num { font-family: Georgia, serif; color: var(--gold); font-size: 1.8rem; font-weight: 700; }
+  .card p { color: var(--muted); margin: 0; }
+
+  /* Menu */
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 28px 0 32px; }
+  .tab {
+    font: inherit; padding: 9px 18px; border-radius: 999px; cursor: pointer;
+    background: transparent; color: var(--fg); border: 1px solid var(--line);
+  }
+  .tab[aria-selected="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+  .menu-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px 40px; }
+  .menu-list[hidden] { display: none; }
+  .dish {
+    display: flex; justify-content: space-between; gap: 16px;
+    padding-block: 18px; border-bottom: 1px dashed var(--line);
+  }
+  .dish h3 { margin: 0 0 4px; font-size: 1.1rem; }
+  .dish p { margin: 0; color: var(--muted); font-size: .95rem; }
+  .dish .price { font-family: Georgia, serif; font-weight: 700; color: var(--accent); white-space: nowrap; }
+  .dish .tag {
+    display: inline-block; font-size: .7rem; text-transform: uppercase; letter-spacing: .08em;
+    color: var(--gold); border: 1px solid var(--gold); border-radius: 999px; padding: 1px 8px; margin-left: 6px; vertical-align: middle;
+  }
+  .menu-note { color: var(--muted); font-size: .9rem; margin-top: 24px; }
+
+  /* Story */
+  .story-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+  .story blockquote {
+    margin: 0; padding: 28px 30px; border-left: 4px solid var(--accent);
+    background: var(--surface); border-radius: 0 16px 16px 0; font-family: Georgia, serif; font-size: 1.2rem; font-style: italic;
+  }
+  .story cite { display: block; margin-top: 12px; font-style: normal; font-size: .9rem; color: var(--muted); font-family: system-ui, sans-serif; }
+  @media (max-width: 760px) { .story-grid { grid-template-columns: 1fr; gap: 32px; } }
+
+  /* Visit */
+  .visit-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+  .info { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 28px; }
+  .info h3 { font-size: 1.1rem; }
+  .info p, .info li { color: var(--muted); }
+  .info ul { list-style: none; padding: 0; margin: 0; }
+  .info li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px dashed var(--line); }
+  .info li:last-child { border-bottom: 0; }
+  .info li span:last-child { color: var(--fg); font-weight: 600; text-align: right; }
+  .open-badge {
+    display: inline-block; font-size: .8rem; font-weight: 700; padding: 4px 12px; border-radius: 999px;
+    background: color-mix(in srgb, var(--accent) 15%, transparent); color: var(--accent); margin-bottom: 12px;
+  }
+
+  /* Newsletter */
+  .signup {
+    background: var(--accent); color: var(--accent-ink); border-radius: 24px; padding: clamp(32px, 6vw, 56px);
+    display: grid; grid-template-columns: 1.2fr 1fr; gap: 32px; align-items: center;
+  }
+  .signup h2 { margin: 0; }
+  .signup p { margin: 0; opacity: .9; }
+  .signup form { display: flex; gap: 10px; flex-wrap: wrap; }
+  .signup input {
+    flex: 1 1 200px; min-width: 0; padding: 14px 18px; border-radius: 999px; border: 0; font: inherit;
+    background: var(--surface); color: var(--fg);
+  }
+  .signup button {
+    padding: 14px 24px; border-radius: 999px; border: 0; font: inherit; font-weight: 700; cursor: pointer;
+    background: var(--fg); color: var(--bg);
+  }
+  .signup .thanks { font-weight: 600; }
+  @media (max-width: 760px) { .signup { grid-template-columns: 1fr; } }
+
+  footer.site { padding-block: 40px 56px; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
+  .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; align-items: center; }
+  .foot nav ul { gap: 18px; }
+  @media (max-width: 760px) { .foot nav { display: block; width: auto; } .foot nav ul { flex-direction: row; } .foot nav li a { border: 0; padding: 0; } }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="logo" href="#top"><span class="logo-mark">麺</span> Noodle Theory</a>
+    <div class="nav-right">
+      <nav id="site-nav" aria-label="Primary">
+        <ul>
+          <li><a href="#philosophy">Philosophy</a></li>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#story">Story</a></li>
+          <li><a href="#visit">Visit</a></li>
+          <li><a href="#newsletter">Newsletter</a></li>
+        </ul>
+      </nav>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle light and dark theme">◐</button>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false">Menu</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Ramen · Slow broth · Hand-pulled noodles</p>
+        <h1>Noodle Theory</h1>
+        <p class="lead">We believe a great bowl of ramen is a hypothesis you can taste. Twelve hours of simmered bones, noodles pulled fresh each morning, and a menu that changes with the seasons. Come test it with us.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#visit">Find a table</a>
+          <a class="btn btn-ghost" href="#menu">See the menu</a>
+        </div>
+      </div>
+      <div class="bowl" role="img" aria-label="Decorative bowl of ramen"></div>
+    </div>
+  </section>
+
+  <section class="philosophy" id="philosophy">
+    <div class="wrap">
+      <p class="eyebrow">Our approach</p>
+      <h2>Three ideas, one bowl.</h2>
+      <p>We started as a small counter with a simple question: what happens if you treat ramen like a science experiment and a love letter at the same time? The answer is on every plate.</p>
+      <div class="cards">
+        <article class="card">
+          <div class="num">01</div>
+          <h3>Broth, patiently</h3>
+          <p>Pork bones, chicken feet, and kombu simmer for twelve hours. We skim by hand and never rush the emulsion.</p>
+        </article>
+        <article class="card">
+          <div class="num">02</div>
+          <h3>Noodles, fresh</h3>
+          <p>Flour, water, and alkaline salt, mixed and rested overnight. Every batch is pulled to order for the right chew.</p>
+        </article>
+        <article class="card">
+          <div class="num">03</div>
+          <h3>Seasons, honest</h3>
+          <p>Toppings follow what local farms bring us. When the ingredient changes, so does the bowl.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="menu">
+    <div class="wrap">
+      <p class="eyebrow">The menu</p>
+      <h2>Today's bowls</h2>
+      <p>Choose a category, then a bowl. Every bowl comes with a soft-boiled egg for an extra charge.</p>
+
+      <div class="tabs" role="tablist" aria-label="Menu categories">
+        <button class="tab" role="tab" aria-selected="true" aria-controls="panel-ramen" id="tab-ramen" data-tab="ramen">Ramen</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="panel-sides" id="tab-sides" data-tab="sides">Sides</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="panel-drinks" id="tab-drinks" data-tab="drinks">Drinks</button>
+      </div>
+
+      <div class="menu-list" id="panel-ramen" role="tabpanel" aria-labelledby="tab-ramen">
+        <div class="dish">
+          <div>
+            <h3>Tonkotsu Classic <span class="tag">Signature</span></h3>
+            <p>Creamy pork broth, chashu, scallion, nori, marinated egg.</p>
+          </div>
+          <div class="price">$16</div>
+        </div>
+        <div class="dish">
+          <div>
+            <h3>Shoyu Hypothesis</h3>
+            <p>Clear soy-based chicken broth, roasted chicken, bamboo shoots, yuzu zest.</p>
+          </div>
+          <div class="price">$15</div>
+        </div>
+        <div class="dish">
+          <div>
+            <h3>Miso Control <span class="tag">Vegetarian</span></h3>
+            <p>White miso and kombu dashi, roasted mushrooms, corn, tofu, chili oil.</p>
+          </div>
+          <div class="price">$15</div>
+        </div>
+        <div class="dish">
+          <div>
+            <h3>Spicy Variable</h3>
+            <p>Tonkotsu base, chili paste, ground pork, sesame, garlic chips. Turn it up at your own risk.</p>
+          </div>
+          <div class="price">$17</div>
+        </div>
+        <div class="dish">
+          <div>
+            <h3>Seasonal Experiment</h3>
+            <p>Ask your server. The bowl changes with the market, and so does the broth.</p>
+          </div>
+          <div class="price">$18</div>
+        </div>
+      </div>
+
+      <div class="menu-list" id="panel-sides" role="tabpanel" aria-labelledby="tab-sides" hidden>
+        <div class="dish">
+          <div>
+            <h3>Gyoza <span class="tag">6 pc</span></h3>
+            <p>Pan-seared pork and cabbage dumplings with black vinegar dip.</p>
+          </div>
+          <div class="price">$8</div>
+        </div>
+        <div class="dish">
+          <div>
+            <h3>Crispy Chicken Karaage</h3>
+            <p>Ginger soy marinade, potato starch crust, lemon aioli.</p>
+          </div>
+          <div class="price">$9</div>
+        </div>
+        <div class="dish">
+          <div>
+            <h3>Cucumber Smash</h3>
+            <p>Sesame, chili crisp, rice vinegar. Cold, crunchy, quick.</p>
+          </div>
+          <div class="price">$6</div>
+        </div>
+        <div class="dish">
+          <div>
+            <h3>Soft-Boiled Egg</h3>
+            <p>Marinated overnight in soy, mirin, and kombu.</p>
+          </div>
+          <div class="price">$2</div>
+        </div>
+      </div>
+
+      <div class="menu-list" id="panel-drinks" role="tabpanel" aria-labelledby="tab-drinks" hidden>
+        <div class="dish">
+          <div>
+            <h3>Barley Tea</h3>
+            <p>Roasted and served hot or iced. Free refills.</p>
+          </div>
+          <div class="price">$3</div>
+        </div>
+        <div class="dish">
+          <div>
+            <h3>Yuzu Soda</h3>
+            <p>House-made citrus syrup, sparkling water, a lot of ice.</p>
+          </div>
+          <div class="price">$5</div>
+        </div>
+        <div class="dish">
+          <div>
+            <h3>Japanese Lager</h3>
+            <p>Crisp, cold, and a natural partner for rich broth.</p>
+          </div>
+          <div class="price">$7</div>
+        </div>
+      </div>
+
+      <p class="menu-note">Please tell us about allergies before ordering. Prices in USD. Consuming raw or undercooked food may increase your risk of foodborne illness.</p>
+    </div>
+  </section>
+
+  <section class="story" id="story" style="background: var(--surface); border-block: 1px solid var(--line);">
+    <div class="wrap story-grid">
+      <div>
+        <p class="eyebrow">Our story</p>
+        <h2>A counter, a stockpot, and a hypothesis.</h2>
+        <p>Noodle Theory started in a nine-seat room with one stockpot and a stubborn belief: ramen should taste like it was made by someone who cares about the next person to eat it. We're still testing that idea, one bowl at a time.</p>
+        <p>Our kitchen is small on purpose. Every cook knows the broth, and every guest is seated within sight of the noodle station.</p>
+      </div>
+      <div class="story">
+        <blockquote>
+          “The best bowl is the one you finish in silence, then immediately want to order again.”
+          <cite>The Noodle Theory kitchen</cite>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section id="visit">
+    <div class="wrap">
+      <p class="eyebrow">Visit us</p>
+      <h2>Come hungry.</h2>
+      <p>Walk-ins are welcome. Groups of six or more, please reserve ahead.</p>
+      <div class="visit-grid">
+        <article class="info">
+          <span class="open-badge" id="open-badge">Checking hours…</span>
+          <h3>Hours</h3>
+          <ul>
+            <li><span>Mon – Thu</span><span>5:00 pm – 10:00 pm</span></li>
+            <li><span>Fri – Sat</span><span>12:00 pm – 11:00 pm</span></li>
+            <li><span>Sunday</span><span>12:00 pm – 9:30 pm</span></li>
+          </ul>
+        </article>
+        <article class="info">
+          <h3>Find us</h3>
+          <p>123 Example Street<br>Your City, ST 00000</p>
+          <p><a href="https://maps.google.com/?q=123+Example+Street" target="_blank" rel="noopener">Open in maps →</a></p>
+        </article>
+        <article class="info">
+          <h3>Get in touch</h3>
+          <p>Reservations and questions:</p>
+          <p><strong>(555) 010-0199</strong><br>hello@noodletheory.example</p>
+          <p>Takeout orders are placed by phone or at the counter.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="newsletter" style="padding-top: 0;">
+    <div class="wrap">
+      <div class="signup">
+        <div>
+          <p class="eyebrow" style="color: inherit; opacity: .85;">Newsletter</p>
+          <h2>Get new bowls first.</h2>
+          <p>A short note when the seasonal menu changes, with first access to limited broths.</p>
+        </div>
+        <div>
+          <form id="signup-form">
+            <label for="email" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);">Email address</label>
+            <input id="email" type="email" placeholder="you@example.com" required autocomplete="email">
+            <button type="submit">Subscribe</button>
+          </form>
+          <p id="signup-msg" class="thanks" role="status" aria-live="polite" style="margin-top: 12px; min-height: 1.5em;"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap foot">
+    <div>© <span id="year"></span> Noodle Theory. Made with broth and patience.</div>
+    <nav aria-label="Footer">
+      <ul style="display:flex; flex-wrap:wrap; list-style:none; margin:0; padding:0;">
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#visit">Visit</a></li>
+        <li><a href="#newsletter">Newsletter</a></li>
+        <li><a href="#top">Back to top</a></li>
+      </ul>
+    </nav>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    // Mobile nav toggle
+    var toggle = document.getElementById('menu-toggle');
+    var nav = document.getElementById('site-nav');
+    toggle.addEventListener('click', function () {
+      var open = nav.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', String(open));
+    });
+    nav.addEventListener('click', function (e) {
+      if (e.target.tagName === 'A') {
+        nav.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    // Theme toggle (overrides system preference for this page view)
+    var root = document.documentElement;
+    document.getElementById('theme-toggle').addEventListener('click', function () {
+      var current = root.getAttribute('data-theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var isDark = current ? current === 'dark' : systemDark;
+      root.setAttribute('data-theme', isDark ? 'light' : 'dark');
+    });
+
+    // Menu tabs
+    var tabs = document.querySelectorAll('.tab');
+    tabs.forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        tabs.forEach(function (t) { t.setAttribute('aria-selected', 'false'); });
+        tab.setAttribute('aria-selected', 'true');
+        ['ramen', 'sides', 'drinks'].forEach(function (name) {
+          document.getElementById('panel-' + name).hidden = (name !== tab.dataset.tab);
+        });
+      });
+    });
+
+    // Open / closed badge based on local time (Mon–Thu 5–10pm, Fri–Sat 12–11pm, Sun 12–9:30pm)
+    var badge = document.getElementById('open-badge');
+    var now = new Date();
+    var day = now.getDay(); // 0 = Sun
+    var mins = now.getHours() * 60 + now.getMinutes();
+    var open = false;
+    if (day >= 1 && day <= 4) open = mins >= 17 * 60 && mins < 22 * 60;
+    if (day === 5 || day === 6) open = mins >= 12 * 60 && mins < 23 * 60;
+    if (day === 0) open = mins >= 12 * 60 && mins < 21 * 60 + 30;
+    badge.textContent = open ? 'Open now' : 'Closed right now';
+
+    // Newsletter (front-end only; no backend is connected)
+    document.getElementById('signup-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      document.getElementById('signup-msg').textContent = 'Thanks! You are on the list.';
+      this.reset();
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  })();
+</script>
+
+</body>
+</html>
