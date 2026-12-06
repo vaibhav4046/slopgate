@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harbour Lane Physio, Cardiff</title>
+<meta name="description" content="Physiotherapy in Cardiff with online booking: back and neck pain, sports injuries and post-surgery rehabilitation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;600&family=Figtree:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light;--bg:#f1f8f8;--surface:#e5ecec;--ink:#021c0a;--muted:#455c4a;--heading:#021c0a;--link:#3e724c;--accent:#3e724c;--fill:#41754f;--fill-hover:#30643f;--on-fill:#ffffff;--accent2:#76c8c8;--line:#bbc8c9;--font-display:"Source Serif 4",Georgia,serif;--font-body:"Figtree",system-ui,sans-serif;--step-0:1.125rem;--step-1:1.25rem;--step-2:1.563rem;--step-3:1.953rem;--step-4:2.441rem;--step-5:3.052rem;--s-3:.75rem;--s-5:1.5rem;--s-7:3rem;--r-card:16px;--section-pad:clamp(3.5rem,3rem + 4vw,7rem);--e-out:cubic-bezier(.25,1,.5,1)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:var(--step-0);line-height:1.7;overflow-x:clip}
+h1,h2,h3{font-family:var(--font-display);font-weight:600;line-height:1.15;color:var(--heading);margin:0 0 var(--s-5);text-wrap:balance}
+h1{font-size:var(--step-5)}
+h2{font-size:var(--step-4)}
+h3{font-size:var(--step-2)}
+p,li{max-width:65ch;text-wrap:pretty}
+p{margin:0 0 var(--s-5)}
+a{color:var(--link);text-underline-offset:.2em}
+a:hover{color:var(--ink)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.skip{position:absolute;inset-inline-start:-999px;inset-block-start:auto}
+.skip:focus{inset-inline-start:1rem;inset-block-start:1rem;z-index:10;background:var(--surface);color:var(--ink);padding:.5rem 1rem;border-radius:6px}
+.wrap{max-inline-size:72rem;margin-inline:auto;padding-inline-start:max(16px,env(safe-area-inset-left,0px));padding-inline-end:max(16px,env(safe-area-inset-right,0px))}
+section{padding-block:var(--section-pad)}
+.band{background:var(--surface)}
+.btn{display:inline-flex;align-items:center;min-block-size:44px;padding:.75em 1.4em;border-radius:6px;border:0;background:var(--fill);color:var(--on-fill);font-weight:600;text-decoration:none;box-shadow:0 1px 0 var(--line);transition:background-color 200ms var(--e-out),transform 200ms var(--e-out)}
+.btn:hover{background:var(--fill-hover);color:var(--on-fill)}
+.btn:active{transform:translate3d(0,1px,0)}
+a.btn,nav a{display:inline-flex;align-items:center}
+a.btn,button,nav a,[class*=btn]{min-height:44px}
+.site-header{padding-block:var(--s-3);border-block-end:1px solid var(--line)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s-3) var(--s-5)}
+.wordmark{display:inline-flex;align-items:center;min-height:44px;font-family:var(--font-display);font-weight:600;font-size:var(--step-1);color:var(--heading);text-decoration:none}
+.bar nav{display:flex;flex-wrap:wrap;align-items:center}
+.bar nav a{min-block-size:44px;padding-inline:.5rem;color:var(--ink)}
+.hero{padding-block:clamp(3rem,6vw,6rem)}
+.hero-grid{display:grid;gap:var(--s-7);align-items:center}
+@media (min-width:56rem){.hero-grid{grid-template-columns:1.1fr .9fr}}
+.lede{font-size:var(--step-1)}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-3) var(--s-5)}
+.hours{color:var(--muted)}
+figure{margin:0}
+img{display:block;max-inline-size:100%;block-size:auto;border-radius:var(--r-card)}
+figcaption{font-size:var(--step-0);color:var(--muted);margin-block-start:var(--s-3);max-inline-size:62ch}
+.g{column-width:18rem;column-gap:var(--s-5);list-style:none;margin:0;padding:0}
+.g>li{break-inside:avoid;margin-block-end:var(--s-5);border-block-start:1px solid var(--line);padding-block:var(--s-5)}
+.g>li:first-child{column-span:all;font-size:var(--step-1);background:var(--bg);border-block-start:0;border-radius:var(--r-card);padding:var(--s-7)}
+.g>li:first-child h3{font-size:var(--step-3)}
+.g>li p:last-child{margin-block-end:0}
+.split{display:grid;gap:var(--s-7)}
+@media (min-width:56rem){.split{grid-template-columns:1fr 1.2fr}}
+.timeline{list-style:none;margin:0;padding:0;padding-inline-start:var(--s-5);border-inline-start:2px solid var(--accent2)}
+.timeline li{position:relative;padding-block-end:var(--s-7)}
+.timeline li:last-child{padding-block-end:0}
+.timeline li::before{content:"";position:absolute;inset-inline-start:calc(-1 * (var(--s-5) + 9px));inset-block-start:.45rem;inline-size:14px;block-size:14px;border-radius:50%;background:var(--fill)}
+.facts{display:grid;gap:var(--s-5);margin:0}
+.facts>div{border-block-end:1px solid var(--line);padding-block-end:var(--s-3)}
+.facts dt{font-weight:600}
+.facts dd{margin:0}
+@media (min-width:48rem){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.close-inner{max-inline-size:40rem;margin-inline-start:auto}
+.close-line{font-family:var(--font-display);font-size:var(--step-3);line-height:1.25;color:var(--heading)}
+.contour{display:block;inline-size:120px;block-size:auto;margin-block-end:var(--s-5)}
+.site-footer{padding-block:var(--s-7);border-block-start:1px solid var(--line)}
+.site-footer nav a{min-block-size:44px;margin-inline-end:1rem}
+@media (prefers-reduced-motion:no-preference){.rv{animation:fade 600ms var(--e-out) both;animation-delay:calc(var(--i,0)*90ms)}@keyframes fade{from{opacity:0}}}
+@media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){main section>*{animation:reveal linear forwards;animation-timeline:view();animation-range:entry 0% entry 40%}@keyframes reveal{from{opacity:0;transform:translate3d(0,1.5rem,0)}}}}
+@media (prefers-contrast:more){:root{--muted:var(--ink);--line:currentColor}}
+@media (forced-colors:active){.btn{border:1px solid}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="wordmark" href="#top">Harbour Lane Physio</a>
+    <nav aria-label="Main">
+      <a href="#services">Services</a>
+      <a href="#how">How it works</a>
+      <a href="#visit">Visit us</a>
+      <a href="#book">Contact</a>
+    </nav>
+    <a class="btn" href="#book">Book online</a>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div class="hero-text rv" style="--i:0">
+      <h1>Physiotherapy in Cardiff, booked online</h1>
+      <p class="lede">Assessment and hands-on treatment for back and neck pain, sports injuries and recovery after surgery, from our clinic at [street address to confirm].</p>
+      <p class="actions"><a class="btn" href="#book">Book an appointment</a></p>
+      <p class="hours">Opening hours: [days and times to confirm]</p>
+    </div>
+    <figure class="rv" style="--i:1">
+      <img src="https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvZnJlbGVjdHJvc3RpbXVsYXRpb25fc3BvcnRfYmxlc3NfeW91XzAtaW1hZ2Uta3liZHRubG4uanBn.jpg" width="1024" height="683" alt="Stock photo of a physiotherapy treatment session" fetchpriority="high" loading="eager">
+      <figcaption>Stock photo, public domain (CC0), via Openverse. This is not a photo of our clinic. Photo credit: <a href="https://www.rawpixel.com/image/6038567/photo-image-public-domain-house-person" rel="noopener">rawpixel</a>.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="services" class="band">
+  <div class="wrap">
+    <h2>What we treat</h2>
+    <p>Every appointment starts with an assessment, then a plan you can follow between visits.</p>
+    <ul class="g">
+      <li>
+        <h3>Back and neck pain</h3>
+        <p>Stiffness, pain that comes and goes, or pain that has lasted for weeks. We look at how you move, how strong you are and what your day involves, then agree a plan with you.</p>
+      </li>
+      <li>
+        <h3>Sports injuries</h3>
+        <p>Muscle strains, sprains and overuse problems, from first assessment through to a graded return to training.</p>
+      </li>
+      <li>
+        <h3>Post-surgery rehabilitation</h3>
+        <p>Exercises and hands-on treatment after joint replacement, ligament repair or other surgery, timed to the advice your surgeon or GP has given you.</p>
+      </li>
+      <li>
+        <h3>Joint and muscle pain</h3>
+        <p>Shoulder, hip, knee, ankle and wrist problems, including pain that makes sleep or work difficult.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap split">
+    <div>
+      <h2>What happens next</h2>
+      <p>Booking happens online, at a time that suits you. Here is what to expect after you book.</p>
+    </div>
+    <ol class="timeline">
+      <li>
+        <h3>Choose a time</h3>
+        <p>Pick a service and a free slot in the online booking calendar.</p>
+      </li>
+      <li>
+        <h3>Come to the clinic</h3>
+        <p>Attend at [street address to confirm] for your appointment time.</p>
+      </li>
+      <li>
+        <h3>Agree a plan</h3>
+        <p>Your physiotherapist explains what they found and what to do next, and you decide together how to go on.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section id="visit" class="band">
+  <div class="wrap">
+    <h2>Visit us</h2>
+    <dl class="facts">
+      <div><dt>Address</dt><dd>[Full street address, Cardiff, to confirm]</dd></div>
+      <div><dt>Opening hours</dt><dd>[Days and times to confirm]</dd></div>
+      <div><dt>Telephone</dt><dd>[Phone number to confirm]</dd></div>
+      <div><dt>Email</dt><dd>[Email address to confirm]</dd></div>
+      <div><dt>Session fees</dt><dd>[Fee per session to confirm]</dd></div>
+      <div><dt>Parking and access</dt><dd>[Parking and step-free access details to confirm]</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section id="book">
+  <div class="wrap close-inner">
+    <svg class="contour" viewBox="0 0 120 60" aria-hidden="true" focusable="false">
+      <path d="M4 52 C30 20, 54 62, 80 30 S110 8, 116 14" fill="none" stroke="#76c8c8" stroke-width="3" stroke-linecap="round"/>
+      <path d="M4 40 C30 10, 54 50, 80 18 S110 -4, 116 2" fill="none" stroke="#76c8c8" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+    </svg>
+    <p class="close-line">Ready when you are. Choose a time that suits you.</p>
+    <p class="actions"><a class="btn" href="#book">Book online</a></p>
+    <p>Online booking link: [booking link to confirm]</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="wordmark">Harbour Lane Physio</p>
+    <nav aria-label="Footer">
+      <a href="#services">Services</a>
+      <a href="#visit">Visit us</a>
+      <a href="#book">Book online</a>
+    </nav>
+    <p>Harbour Lane Physio, Cardiff. Professional registration and insurance details: [to confirm].</p>
+    <p>&copy; 2026 Harbour Lane Physio</p>
+  </div>
+</footer>
+</body>
+</html>

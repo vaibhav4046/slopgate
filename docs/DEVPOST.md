@@ -41,7 +41,7 @@ Try it: https://slopgate-ten.vercel.app, or connect `https://slopgate-api.vercel
 
 **Utility (25%).** One URL, no sign-in, any MCP client. The people who benefit are the visitors who use screen readers, voice control, keyboard only or who see colour differently, and the small businesses who would otherwise ship pages those visitors cannot use.
 
-**Demo (15%).** The video shows the problem, a real recorded agent session with the check loop, a page heard before and after, and the measured results. The repo has the full benchmark: method, 24 prompts, run and measurement scripts and the blind judge brief (`benchmarks/ab/`).
+**Demo (15%).** The video shows the problem, a real recorded agent session with the check loop, a page heard before and after, and the measured results. The recorded accessibility session, with every tool call timed, is in `benchmarks/live-session-physio/`. The repo has the full benchmark: method, 24 prompts, run and measurement scripts and the blind judge brief (`benchmarks/ab/`).
 
 ## Challenges we ran into
 
