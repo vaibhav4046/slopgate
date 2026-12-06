@@ -37,7 +37,7 @@ function CopyRow({ label, value, wrap = false }: { label: string; value: string;
           window.setTimeout(() => setDone(false), 1800);
         }}
         aria-label={`Copy ${label}`}
-        className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-gate px-3 py-2 text-[12px] font-semibold text-black transition-colors hover:bg-cream"
+        className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-gate px-3 py-2 text-[12px] font-semibold text-black btn-press hover:bg-cream"
       >
         {done ? <Check weight="bold" className="h-3.5 w-3.5" /> : <Copy weight="bold" className="h-3.5 w-3.5" />}
         {done ? "Copied" : "Copy"}
@@ -133,7 +133,7 @@ export default function ConnectAgent() {
         type="button"
         onClick={openPanel}
         aria-haspopup="dialog"
-        className="connect-btn group relative inline-flex items-center gap-3 overflow-hidden rounded-full border border-gate/60 bg-black/50 px-8 py-4 text-[18px] font-bold tracking-tight text-gate transition-colors hover:bg-gate hover:text-black active:scale-[0.97]"
+        className="connect-btn group relative inline-flex items-center gap-3 overflow-hidden rounded-full border border-gate/60 bg-black/50 px-8 py-4 text-[18px] font-bold tracking-tight text-gate btn-press hover:bg-gate hover:text-black"
       >
         <Plugs weight="bold" className="relative z-10 h-6 w-6" />
         <span className="relative z-10">Connect your agent</span>
@@ -168,7 +168,7 @@ export default function ConnectAgent() {
                 type="button"
                 onClick={close}
                 aria-label="Close"
-                className="rounded-full border border-gate/30 p-2 text-cream transition-colors hover:bg-gate hover:text-black"
+                className="rounded-full border border-gate/30 p-2 text-cream btn-press hover:bg-gate hover:text-black"
               >
                 <X weight="bold" className="h-4 w-4" />
               </button>
@@ -192,7 +192,7 @@ export default function ConnectAgent() {
               <Step name="Cursor" logo="cursor">
                 <a
                   href={cursorLink(MCP_URL)}
-                  className="inline-flex rounded-full bg-gate px-4 py-1.5 text-[13px] font-semibold text-black transition-colors hover:bg-cream"
+                  className="inline-flex rounded-full bg-gate px-4 py-1.5 text-[13px] font-semibold text-black btn-press hover:bg-cream"
                 >
                   Open in Cursor
                 </a>
@@ -200,7 +200,7 @@ export default function ConnectAgent() {
               <Step name="VS Code" logo="vscode">
                 <a
                   href={vscodeLink(MCP_URL)}
-                  className="inline-flex rounded-full bg-gate px-4 py-1.5 text-[13px] font-semibold text-black transition-colors hover:bg-cream"
+                  className="inline-flex rounded-full bg-gate px-4 py-1.5 text-[13px] font-semibold text-black btn-press hover:bg-cream"
                 >
                   Open in VS Code
                 </a>

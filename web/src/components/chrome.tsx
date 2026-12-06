@@ -76,13 +76,13 @@ export function Nav() {
           </a>
         </nav>
         <div className="flex items-center gap-2">
-          <ConnectLink className="inline-flex rounded-full bg-gate px-3.5 py-1.5 text-[13px] font-semibold text-black transition-all hover:bg-cream active:scale-[0.97]" />
+          <ConnectLink className="inline-flex rounded-full bg-gate px-3.5 py-1.5 text-[13px] font-semibold text-black btn-press hover:bg-cream" />
           <button
             type="button"
             onClick={() => setMenuOpen((o) => !o)}
             aria-expanded={menuOpen}
             aria-controls="mobile-nav"
-            className="inline-flex items-center rounded-full border border-line px-3 py-1.5 text-[13px] font-medium text-ink-soft transition-all hover:border-ink active:scale-[0.97] md:hidden"
+            className="inline-flex items-center rounded-full border border-line px-3 py-1.5 text-[13px] font-medium text-ink-soft btn-press hover:border-ink md:hidden"
           >
             {menuOpen ? "Close" : "Menu"}
           </button>

@@ -96,7 +96,7 @@ footer.glass-deep {
   background: linear-gradient(90deg, #7a4f05, var(--color-gate) 45%, #fff2b8 70%, var(--color-gate-deep));
 }
 
-/* connect button: a slanted sheen sweeps across, faster on hover */
+/* connect button: a slanted sheen sweeps across, faster on hover. Moves by transform only. */
 .connect-btn::after {
   content: "";
   position: absolute;
@@ -104,25 +104,156 @@ footer.glass-deep {
   bottom: 0;
   left: -40%;
   width: 28%;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
-  transform: skewX(-28deg);
-  animation: sheen 3.6s ease-in-out infinite;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  transform: translateX(0) skewX(-28deg);
+  animation: sheen 4.2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  pointer-events: none;
 }
 @keyframes sheen {
-  0%, 55% { left: -40%; }
-  100% { left: 140%; }
-}
-.connect-btn:hover {
-  transform: translateY(-2px);
+  0%, 60% { transform: translateX(0) skewX(-28deg); }
+  100% { transform: translateX(650%) skewX(-28deg); }
 }
 .connect-btn:hover::after {
-  animation-duration: 1.4s;
+  animation-duration: 1.6s;
+}
+
+/* ---- buttons: lift on hover, settle on press. Colour eases, position moves by transform only. ---- */
+.btn-press {
+  transition:
+    transform 0.22s cubic-bezier(0.23, 1, 0.32, 1),
+    background-color 0.18s ease-out,
+    color 0.18s ease-out,
+    border-color 0.18s ease-out;
+}
+@media (hover: hover) {
+  .btn-press:hover:not(:disabled) {
+    transform: translateY(-2px);
+  }
+}
+.btn-press:active:not(:disabled) {
+  transform: translateY(0) scale(0.97);
+  transition-duration: 0.08s;
+}
+
+/* quiet credit links: the underline brightens rather than the text jumping */
+.link-quiet {
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 214, 10, 0.3);
+  text-underline-offset: 4px;
+  transition: color 0.18s ease-out, text-decoration-color 0.18s ease-out;
+}
+.link-quiet:hover {
+  color: var(--color-gate);
+  text-decoration-color: var(--color-gate);
+}
+
+/* hero logos: a small lift on hover */
+.logo-chip {
+  transition: transform 0.22s cubic-bezier(0.23, 1, 0.32, 1), opacity 0.22s ease-out;
+  opacity: 0.85;
+}
+.logo-chip:hover {
+  transform: translateY(-2px);
+  opacity: 1;
+}
+
+/* hero genome panel: an axis dims while its value is still decoding */
+.axis-row dd {
+  transition: opacity 0.25s ease-out;
+}
+.axis-row[data-on="0"] dd {
+  opacity: 0.45;
+}
+
+/* ---- motion that only runs when the reader has not asked for less ---- */
+@media (prefers-reduced-motion: no-preference) {
+  /* scroll reveal (components/Reveal.tsx adds these only to content below the fold) */
+  .reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+      opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .reveal.reveal-in {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* try box: the result rises in, then the palette swatches arrive one by one */
+  .result-in {
+    animation: rise-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .swatch-in {
+    animation: swatch-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  /* how-it-works: each box lights as the token reaches it */
+  .loop-hi {
+    animation: loop-hi 9s linear infinite;
+  }
+}
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes swatch-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.94); }
+  to { opacity: 1; transform: none; }
+}
+.loop-hi {
+  fill: rgba(255, 214, 10, 0.16);
+  stroke: #ffd60a;
+  stroke-width: 2.5;
+  opacity: 0;
+}
+@keyframes loop-hi {
+  0% { opacity: 0; }
+  1.5% { opacity: 1; }
+  11% { opacity: 0; }
+  100% { opacity: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .connect-btn::after {
     animation: none;
   }
+  .loop-run {
+    display: none;
+  }
+  .btn-press,
+  .logo-chip {
+    transition: none;
+  }
+  .btn-press:hover:not(:disabled),
+  .btn-press:active:not(:disabled),
+  .logo-chip:hover {
+    transform: none;
+  }
+}
+
+/* ---- scrollbars: thin, dark track, muted gold thumb, everywhere ---- */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 214, 10, 0.32) #0d0d0c;
+}
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #0d0d0c;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 214, 10, 0.32);
+  border: 2px solid #0d0d0c;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 214, 10, 0.55);
+}
+::-webkit-scrollbar-corner {
+  background: #0d0d0c;
 }
 
 /* ---- shared: focus, skeleton, spinner, skip link ---- */

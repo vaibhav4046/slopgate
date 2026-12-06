@@ -25,7 +25,7 @@ function Result({ brief, product }: { brief: Brief; product: string }) {
   const ink = brief.palette.find(([k]) => k === "heading")?.[1] ?? brief.palette.find(([k]) => k === "ink")?.[1] ?? "#000000";
   const accent = brief.palette.find(([k]) => k === "accent")?.[1] ?? ink;
   return (
-    <div className="mt-10 border-t border-gate/20 pt-8" aria-live="polite">
+    <div className="result-in mt-10 border-t border-gate/20 pt-8" aria-live="polite">
       {brief.fonts.url && <link rel="stylesheet" href={brief.fonts.url} precedence="default" />}
       <p className="font-mono text-[13px] text-gate">genome {brief.genomeId}</p>
       <h3 className="mt-2 font-display text-[24px] font-semibold leading-tight tracking-tight text-cream">{brief.direction}</h3>
@@ -63,8 +63,8 @@ function Result({ brief, product }: { brief: Brief; product: string }) {
 
       <h4 className="mt-10 text-[15px] font-semibold text-cream">Palette, checked for contrast</h4>
       <ul className="mt-3 grid grid-cols-3 gap-3 sm:grid-cols-6">
-        {brief.palette.map(([k, v]) => (
-          <li key={k}>
+        {brief.palette.map(([k, v], i) => (
+          <li key={k} className="swatch-in" style={{ animationDelay: `${200 + i * 70}ms` }}>
             <span className="block h-14 rounded-lg border border-white/10" style={{ background: v }} />
             <span className="mt-1.5 block font-mono text-[12px] text-ink-soft">{k}</span>
             <span className="block font-mono text-[12px] text-muted">{v}</span>
@@ -74,15 +74,15 @@ function Result({ brief, product }: { brief: Brief; product: string }) {
 
       {(brief.photos.length > 0 || brief.svg) && (
         <>
-          <h4 className="mt-10 text-[15px] font-semibold text-cream">{brief.photos.length > 0 ? "Real photos, free to use" : "Art from the brief"}</h4>
+          <h4 className="mt-10 text-[15px] font-semibold text-cream">{brief.photos.length > 0 ? "Photos for this page" : "Art from the brief"}</h4>
           <ul className="mt-3 grid gap-4 sm:grid-cols-2">
             {brief.photos.map((p) => (
               <li key={p.url}>
-                {/* eslint-disable-next-line @next/next/no-img-element -- remote CC0 photo, any host */}
+                {/* eslint-disable-next-line @next/next/no-img-element -- remote photo, any host */}
                 <img src={p.url} alt={`Photo suggested for ${product}`} width={p.width || 1200} height={p.height || 800} loading="lazy" className="aspect-[3/2] w-full rounded-xl object-cover" />
-                <p className="mt-2 text-[13px] text-muted">
+                <p className="mt-1.5 text-[12px] text-muted">
                   {p.source ? (
-                    <a href={p.source} target="_blank" rel="noopener noreferrer" className="underline decoration-gate/40 underline-offset-4 hover:text-gate">
+                    <a href={p.source} target="_blank" rel="noopener noreferrer" className="link-quiet">
                       {p.credit}<span className="sr-only"> (opens in a new tab)</span>
                     </a>
                   ) : (
@@ -102,7 +102,7 @@ function Result({ brief, product }: { brief: Brief; product: string }) {
       )}
 
       <details className="mt-10 rounded-xl border border-gate/20 bg-black/40">
-        <summary className="cursor-pointer px-4 py-3 text-[15px] font-medium text-cream hover:text-gate">Full brief for your agent (JSON)</summary>
+        <summary className="cursor-pointer px-4 py-3 text-[15px] font-medium text-cream transition-colors hover:text-gate">Full brief for your agent (JSON)</summary>
         <pre className="max-h-[28rem] overflow-auto border-t border-gate/15 p-4 font-mono text-[12px] leading-relaxed whitespace-pre-wrap break-words text-ink-soft">
           {JSON.stringify(brief.raw, null, 2)}
         </pre>
@@ -168,13 +168,13 @@ export default function TryBrief() {
           <button
             type="submit"
             disabled={busy}
-            className="h-[50px] rounded-xl bg-gate px-6 text-[16px] font-bold text-black transition-colors hover:bg-cream disabled:opacity-60"
+            className="btn-press h-[50px] rounded-xl bg-gate px-6 text-[16px] font-bold text-black hover:bg-cream disabled:opacity-60"
           >
             {busy ? "Writing the brief…" : "Get a brief"}
           </button>
         </form>
         {error && <p role="alert" className="mt-4 text-[15px] text-verdict-hallucinated">{error}</p>}
-        {result && <Result brief={result.brief} product={result.product} />}
+        {result && <Result key={result.brief.genomeId} brief={result.brief} product={result.product} />}
       </div>
     </section>
   );

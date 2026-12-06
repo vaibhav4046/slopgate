@@ -4,6 +4,7 @@ import "./globals.css";
 import { Nav, Footer } from "@/components/chrome";
 import SmoothScroll from "@/components/SmoothScroll";
 import GoldWave from "@/components/GoldWave";
+import Reveal from "@/components/Reveal";
 
 const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-archivo", display: "swap" });
 
@@ -32,6 +33,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a href="#main" className="skip-link">Skip to the content</a>
         <GoldWave />
         <SmoothScroll />
+        <Reveal />
         <Nav />
         <main id="main">{children}</main>
         <Footer />
