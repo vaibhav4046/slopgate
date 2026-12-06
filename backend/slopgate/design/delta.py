@@ -7,6 +7,7 @@ worse (19.9 -> 22.5 findings), so the agent gets edits it can apply mechanically
 """
 from __future__ import annotations
 
+import threading
 import re
 
 from . import genome as G
@@ -182,6 +183,9 @@ def surgical_delta(html: str, t: dict, failed: list[dict], tells: list[dict]) ->
     return items
 
 
+_PASS_LOCK = threading.Lock()  # one process; across serverless instances the store read in sync() is the limit
+
+
 def check_genome(html: str, genome_id: str, ledger=None, extra: list[dict] | None = None) -> dict:
     """Inner loop: findings, pass number, surgical delta from this genome's tokens. With a ledger: logs the pass's
     finding count and rewards the genome. Empty or placeholder image frames (frames.py) are always checked.
@@ -201,9 +205,10 @@ def check_genome(html: str, genome_id: str, ledger=None, extra: list[dict] | Non
     pass_no = 0
     genome_id = str(genome_id).strip().lower()  # one ledger key per genome, however the caller spells it
     if ledger is not None:
-        ledger.sync()  # another server instance may have issued this brief or logged earlier passes
-        previous = [x for x in ledger.passes.get(genome_id, []) if x >= 0]
-        pass_no = ledger.log_pass(genome_id, count)
+        with _PASS_LOCK:  # concurrent calls for one genome must get distinct pass numbers
+            ledger.sync()  # another server instance may have issued this brief or logged earlier passes
+            previous = [x for x in ledger.passes.get(genome_id, []) if x >= 0]
+            pass_no = ledger.log_pass(genome_id, count)
         # Only genomes a brief actually issued earn rewards, and only for the first MAX_PASSES checks: a caller
         # cannot invent ids or loop one id to tilt the sampler.
         if genome_id in ledger.emitted and pass_no < MAX_PASSES:
@@ -237,7 +242,7 @@ def apply_delta(html: str, delta: list[dict]) -> str:
 
 
 def check_text(r: dict) -> str:
-    lines = [f"Genome {r['genome_id']}, pass {r['pass'] + 1} of {r['max_passes']}: {r['findings']} findings "
+    lines = [f"Genome {r['genome_id']}, pass {min(r['pass'] + 1, r['max_passes'])} of {r['max_passes']}: {r['findings']} findings "
              f"(design score {r['score']}/100, house-style tells: {len(r['tells'])})"
              + (f"; earlier passes: {' -> '.join(str(x) for x in r['previous'])}" if r["previous"] else "") + "."]
     if r["delta"]:

@@ -297,7 +297,8 @@ def hear_text(result: dict, max_lines: int = 400) -> str:
     its text off as this tool's findings or as an instruction (prompt injection through page copy)."""
     out = [PAGE_OPEN]
     for i, x in enumerate(result["lines"][:max_lines], 1):
-        out.append(f"{i:>3}. {x['spoken'].lstrip('!').strip()}")
+        spoken = " ".join(x["spoken"].split()).lstrip("!").strip().replace("---", "—")  # one line; cannot forge a marker
+        out.append(f"{i:>3}. {spoken}")
         if x["issue"]:
             out.append(f"     ! {x['issue']} (WCAG {x['wcag']})")
     if len(result["lines"]) > max_lines:

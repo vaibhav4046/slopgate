@@ -155,7 +155,7 @@ def check_text(slop: dict, design: dict, taste: dict | None = None, tells: list[
     findings = slop.get("findings") or []
     failed = _failed(design.get("failed"))
     tells = tells or []
-    lines = [f'Slop score: {slop.get("slop_score")} ({slop.get("band")}), lower is better.',
+    lines = [f'Slop score: {slop.get("slop_score")} ({slop.get("band")}), lower is better. Older content metric, not accessibility.',
              f'Design score: {design.get("score")} out of 100, higher is better.']
     if taste and taste["in_domain"]:
         lines.append(f'Taste model: {taste["score"]} out of 100, higher means closer to the crafted '

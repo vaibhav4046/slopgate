@@ -753,3 +753,13 @@ def test_a_second_server_instance_sees_briefs_and_passes_the_first_one_wrote():
     assert second.sync(min_gap=0) is True
     assert gid in second.emitted and second.passes[gid] == [3]
     assert second.log_pass(gid, 1) == 1  # the next pass is number 1, not a fresh "pass 0"
+
+
+def test_parallel_checks_of_one_genome_get_distinct_pass_numbers():
+    from concurrent.futures import ThreadPoolExecutor
+    gid = B.design_brief("Sourdough bakery in Leeds", "swiss", "landing", None, salt=3)["genome_id"]
+    ledger, page = L.TasteLedger(), sloppy_page()
+    with ThreadPoolExecutor(8) as pool:
+        passes = sorted(pool.map(lambda _: D.check_genome(page, gid, ledger)["pass"], range(8)))
+    assert passes == list(range(8))
+    assert "pass 3 of 3" in D.check_text({**D.check_genome(page, gid, ledger), "pass": 9})  # display never exceeds the cap

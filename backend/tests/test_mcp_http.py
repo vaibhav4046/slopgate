@@ -318,3 +318,9 @@ def test_unexpected_exception_is_a_tool_error_not_http_500(monkeypatch):
 def test_a_wrong_typed_argument_is_a_tool_error_not_an_internal_error():
     res = call("design_brief", product="a bakery", genome_id=12345)
     assert res["isError"] is True and "invalid arguments" in res["content"][0]["text"]
+
+
+def test_check_site_wrong_typed_genome_id_is_a_tool_error_not_an_internal_error():
+    res = call("check_site", html=PAGE, genome_id=42)
+    text = res["content"][0]["text"]
+    assert res["isError"] is True and "invalid arguments" in text and "internal error" not in text

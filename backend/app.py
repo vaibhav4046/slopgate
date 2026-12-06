@@ -258,7 +258,7 @@ def _dependency_status() -> dict:
 
 @app.get("/health/live")
 def health_live():
-    return {"status": "ok", "service": "slopgate-broker",
+    return {"status": "ok", "service": "polira-api",
             "uptime_seconds": round(time.monotonic() - _STARTED, 1)}
 
 
@@ -279,7 +279,7 @@ def health_ready():
 
 @app.get("/api/v1/health")
 def health():
-    return {"status": "ok", "service": "slopgate-broker"}
+    return {"status": "ok", "service": "polira-api"}
 
 
 def _content_id(report_text: str, repo_url: str | None, commit: str | None) -> str:
@@ -912,6 +912,8 @@ def _mcp_tools(request: Request) -> dict[str, Tool]:
         def run(args: dict):
             try:
                 return call(args)
+            except ToolFailure:
+                raise
             except HTTPException as exc:
                 raise ToolFailure(str(exc.detail))
             except ValidationError as exc:

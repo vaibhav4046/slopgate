@@ -163,7 +163,7 @@ button, which overrode the page's `display:none` on the menu toggle. We fixed th
 | Seconds per run, mean | 60.5 | 69.8 | 228.1 |
 
 **Overall result.** Polira won 29 of 48 blind comparisons against Haiku alone and 30 of 48 against Haiku's
-own second pass. That is about 6 in 10: a real edge, but a modest one.
+own second pass. That is about 6 in 10, not statistically significant (sign test p about 0.19).
 
 **Where Polira won.** Photo-led pages for local businesses (dog walker, bakery, coffee roaster, beekeeper,
 bike shop, ramen bar, yoga studio, wedding photographer), product landing pages and the CLI tool.
@@ -232,6 +232,7 @@ round-5 axe failures on these same 24 requests, so some of the gain may be fitti
 - **Sample size.** 24 requests is small. A swing of 2 or 3 pages moves the result.
 - **Cost.** Polira's version costs more: in round 6 about 7 times the cost of asking Haiku for WCAG AA
   ($0.24 against $0.033 a page) and about 2.3 times the time, because the model reads a brief and checks its work.
+- **What the extra clean pages are.** Of the 8 pages that still failed after Haiku was simply asked for WCAG AA, 6 failed only label-in-name, 1 colour contrast and 1 a scroll area (`python benchmarks/ab/rules_r6.py` prints it). Most of Polira's 7 extra clean pages are therefore a strict naming rule, not contrast or keyboard barriers.
 - **Strict flags.** Some label-in-name flags are strict readings: Spoke & Chain's logo shows "&" while its name says "and". axe-core flags it, and we did not test with voice-control software, so we cannot say how often such a flag would stop a real user.
 - **Accessibility.** Automated tools catch only part of WCAG. A clean axe run is not conformance; no disabled
   person tested these pages.
