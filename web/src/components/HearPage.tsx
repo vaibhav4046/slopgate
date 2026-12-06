@@ -10,8 +10,8 @@ import { ApiError, requestHearing, type Hearing } from "@/lib/api";
  */
 
 const SAMPLES = [
-  { id: "pennyjar", name: "Penny Jar", prompt: "Build a landing page for a savings app called Penny Jar." },
-  { id: "goldenhive", name: "Golden Hive", prompt: "Build a landing page for a honey brand from a small beekeeper called Golden Hive." },
+  { id: "spokechain", name: "Spoke & Chain", prompt: "Build a landing page for a bike repair shop called Spoke & Chain." },
+  { id: "emberoak", name: "Ember & Oak", prompt: "Build a homepage for a specialty coffee roaster called Ember & Oak." },
 ] as const;
 type SampleId = (typeof SAMPLES)[number]["id"];
 
@@ -190,7 +190,7 @@ async function hearSample(src: string): Promise<Hearing> {
 }
 
 export default function HearPage() {
-  const [sample, setSample] = useState<SampleId>("pennyjar");
+  const [sample, setSample] = useState<SampleId>("spokechain");
   const [mode, setMode] = useState<Mode>("alone");
   const [vision, setVision] = useState<Vision>("none");
   const [url, setUrl] = useState("");

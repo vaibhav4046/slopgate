@@ -29,8 +29,8 @@ interface Arm {
 
 const ARMS: [string, string, string][] = [
   ["alone", "Haiku alone", "builds the page once"],
-  ["second_pass", "Haiku, second pass", "asked to improve its own page"],
-  ["polira", "Haiku with Polira", "with the check loop"],
+  ["asked", "Haiku, asked for WCAG AA", "told to meet WCAG 2.2 AA"],
+  ["polira", "Haiku with Polira", "same ask, plus Polira's checks"],
 ];
 
 function readA11y() {
@@ -42,9 +42,7 @@ function readA11y() {
     return clean === null || elements === null ? [] : [{ key, label, note, clean, elements }];
   });
   const top = obj(raw.top_failure_alone);
-  const cost = (Array.isArray(readJson("stats.json").stats) ? (readJson("stats.json").stats as unknown[]) : [])
-    .map(obj)
-    .find((r) => /^cost per page/i.test(str(r.label)));
+  const cost = obj(raw.cost_per_page);
   return {
     pages,
     arms,
@@ -128,7 +126,7 @@ export default function A11yProof() {
         {cost && (
           <p className="text-pretty text-[15px] leading-relaxed text-ink-soft">
             <strong className="font-semibold text-cream">It costs more.</strong> About ${cost.polira.toFixed(2)} per page with Polira against ${cost.alone.toFixed(3)} for
-            Haiku alone, because the agent builds, checks and fixes.
+            Haiku asked for WCAG AA on its own, because the agent builds, checks and fixes.
           </p>
         )}
       </div>

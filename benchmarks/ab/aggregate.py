@@ -8,7 +8,9 @@ AB = os.environ.get("AB_DIR", os.path.dirname(os.path.abspath(__file__))).rstrip
 ids = [l.split("\t")[0] for l in open(AB + "prompts.tsv", encoding="utf8").read().splitlines() if l.strip()]
 metrics = json.load(open(AB + "metrics.json", encoding="utf8"))
 DEFAULT_FONTS = {"system-ui", "-apple-system", "blinkmacsystemfont", "segoe ui", "inter", "roboto", "arial", "helvetica", "helvetica neue", "sans-serif", "ui-sans-serif"}
-NAMES = {"A": "Haiku alone", "C": "Haiku alone, second pass", "B": "Haiku with Polira"}
+NAMES = {"A": "Haiku alone", "C": "Haiku alone, second pass", "B": "Haiku with Polira",
+         "X": "Haiku alone, asked for WCAG AA", "P": "Haiku with Polira, asked for WCAG AA"}
+SIDES = tuple(os.environ.get("AB_SIDES", "A,C,B").split(","))  # round 6: AB_SIDES=A,X,P
 
 
 def run_info(rid, v):
@@ -30,7 +32,7 @@ def imp(rid, v):
 
 
 summary = {}
-for v in ("A", "C", "B"):
+for v in SIDES:
     rows = [(rid, metrics.get(rid, {}).get(v)) for rid in ids]
     rows = [(rid, m) for rid, m in rows if m]
     if not rows:
@@ -81,10 +83,10 @@ for label in ("AB", "CB"):
 summary["judge"] = judge
 json.dump(summary, open(AB + "summary.json", "w", encoding="utf8"), indent=1, default=list)
 
-lines = ["| Measure | " + " | ".join(NAMES[v] for v in ("A", "C", "B") if v in summary) + " |",
-         "|---|" + "---|" * len([v for v in ("A", "C", "B") if v in summary])]
+lines = ["| Measure | " + " | ".join(NAMES[v] for v in SIDES if v in summary) + " |",
+         "|---|" + "---|" * len([v for v in SIDES if v in summary])]
 def row(label, key, fmt=str):
-    vals = [fmt(summary[v].get(key)) for v in ("A", "C", "B") if v in summary]
+    vals = [fmt(summary[v].get(key)) for v in SIDES if v in summary]
     lines.append(f"| {label} | " + " | ".join(vals) + " |")
 row("Pages", "pages")
 row("Headline in a default font (system-ui, Inter, Roboto, Arial...)", "default_font_pages")
@@ -101,7 +103,7 @@ row("Cost per run, USD, mean", "cost_usd_mean")
 row("Seconds per run, mean", "seconds_mean")
 open(AB + "AB-RESULTS.table.md", "w", encoding="utf8").write("\n".join(lines) + "\n")
 print("\n".join(lines))
-for v in ("A", "C", "B"):
+for v in SIDES:
     if v in summary:
         print(v, "fonts:", summary[v]["heading_fonts"][:8])
         print(v, "hues:", summary[v]["accent_hues"])

@@ -1,6 +1,8 @@
 # Polira
 
-**A design harness for AI coding agents. The agent's model builds the page; Polira gives it a direction, real photos, guardrails and a check loop over MCP.**
+**An accessibility and design harness for AI coding agents. The agent's model builds the page; Polira checks it against WCAG 2.2 AA, hands back exact fixes, lets you hear it the way a screen-reader user does, and gives it a real design direction, over MCP.**
+
+Claude Haiku alone built 24 small-business pages: 20 had serious or critical WCAG failures (axe-core). Asked to meet WCAG AA, 8 still did. With Polira, 1 did.
 
 Polira was formerly SlopGate. The repo, package, URLs and env vars still use the old name (`vaibhav4046/slopgate`, `slopgate-ten.vercel.app`, `slopgate-api.vercel.app`, the Python package `slopgate`, `SLOPGATE_*`).
 
@@ -8,7 +10,7 @@ Built for the Zyrelyx Global AI Hackathon (1-7 Dec 2026).
 
 ## Try it in 30 seconds
 
-Open https://slopgate-ten.vercel.app and type what your page is for into the **Try a brief** box (for example "a neighbourhood bakery, art deco"). You get the brief an agent would get: a genome id, a palette with its contrast table, a fonts link, CSS tokens, a layout plan, motion code, SVG art and photo suggestions.
+Open https://slopgate-ten.vercel.app and use **Hear your page**: switch between a page Claude Haiku built alone and the one it built with Polira, read what a screen reader says on each, and see it through simulated colour blindness. Or paste a public URL. Lower down, type what your page is for into the **Try a brief** box (for example "a neighbourhood bakery, art deco"). You get the brief an agent would get: a genome id, a palette with its contrast table, a fonts link, CSS tokens, a layout plan, motion code, SVG art and photo suggestions.
 
 ## Connect it to your agent
 
@@ -64,7 +66,7 @@ flowchart LR
 1. **Direction.** `design_brief` samples a design genome: one value on each of eight axes (lineage, grid, type, colour, motion, motif, component, density). There are 28,094,155 distinct valid genomes, counted exactly by `compute_taste_space_size()` in `backend/slopgate/design/genome.py`. The brief turns the genome into things a small model can copy: an AA-checked palette, a fonts link, `:root` tokens, base and grid CSS, motion recipes that respect reduced motion, finished inline SVG art and a layout plan.
 2. **Real assets.** When a camera can see the subject, the brief includes up to two real CC0 or public-domain photos from Openverse, with width, height and a credit line. `find_images` fills any other photo slot.
 3. **Guardrails.** Each named style has a fixed canon (grounds, accent hues, type class, ornament) that the sampler cannot override. Each brief bans the AI "house style": a cream background, an italic accent word in the headline, a small uppercase kicker, a pair of pill buttons, a default font stack.
-4. **Check loop.** `check_site` with the `genome_id` returns the pass number, the findings and a surgical delta written in the genome's own tokens (lines to replace, elements to delete, CSS to add). The agent applies it and checks again, at most 3 times.
+4. **Check loop.** `check_site` checks WCAG 2.2 AA (contrast with exact replacement colours, names, labels, label-in-name for voice control, keyboard-reachable scroll areas, prohibited ARIA) and design. With the `genome_id` it returns the pass number, the findings and a surgical delta: exact tags to replace, elements to delete, CSS to add. `hear_page` reads the page the way a screen reader would. The agent applies the fixes and checks again, at most 3 times.
 5. **Taste ledger.** Each of the first 3 checks rewards the genome with its lint score (less from pass 2 on). Every star rating from the user counts 3 times as much. The next brief is a Thompson draw over those rewards, with 20% uniform exploration and a rule that rejects genomes too close to the last 24.
 
 Full detail, storage table and limits: [docs/HARNESS.md](docs/HARNESS.md). Module map: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
@@ -83,24 +85,23 @@ The same server also has older tools from earlier versions: `fix_site` (rebuild 
 
 ## Results
 
-We tested whether Polira helps a small model. Claude Haiku 5.5 built 24 one-page sites three ways: alone (A), alone with a second redesign pass (C), and redesigning with Polira's tools (B). Two judge models compared first-screen screenshots blind. Method: [benchmarks/ab/METHOD.md](benchmarks/ab/METHOD.md). Every round, including the one Polira lost: [docs/AB-RESULTS.md](docs/AB-RESULTS.md).
+We tested whether Polira helps a small model. Claude Haiku 5.5 built 24 one-page sites, then redesigned each one: alone, alone but told to meet WCAG 2.2 AA, and with Polira's tools under the same instruction. Two judge models compared first-screen screenshots blind. Method: [benchmarks/ab/METHOD.md](benchmarks/ab/METHOD.md). Every round, including the one Polira lost: [docs/AB-RESULTS.md](docs/AB-RESULTS.md).
 
 <!-- RESULTS:START -->
-Round 5 (the version we ship), 24 pages, Claude Haiku 5.5:
+Round 6 (the version we ship), 24 requests, Claude Haiku 5.5. Accessibility measured with axe-core 4.14.1 (Deque), WCAG 2.0/2.1/2.2 A and AA rules, at 1440x900 and 390x844.
 
-| Measure | A: Haiku alone | C: second pass | B: with Polira |
+| Measure | Haiku alone | Haiku, asked for WCAG AA | Haiku with Polira, same ask |
 |---|---|---|---|
-| Impeccable findings per page, mean (lower is better) | 19.92 | 22.5 | 8.67 |
+| Pages with no serious or critical axe violation | 4 of 24 | 16 of 24 | 23 of 24 |
+| Failing elements per page, mean | 5.25 | 0.33 | 0.04 |
+| Impeccable design findings per page, mean (lower is better) | 19.92 | 16.91 | 8 |
 | Headline in a default font | 7 | 2 | 0 |
-| Different headline fonts across the 24 pages | 13 | 11 | 23 |
-| Pages with real photos | 0 | 0 | 13 |
-| Pages that scroll sideways at 390 px | 0 | 2 | 0 |
-| Blind wins, B vs A (Opus / Sonnet) | 8 / 11 | | 16 / 13 |
-| Blind wins, B vs C (Opus / Sonnet) | | 8 / 10 | 16 / 14 |
-| Cost per run, USD, mean | 0.0123 | 0.0187 | 0.1851 |
-| Seconds per run, mean | 60.5 | 69.8 | 228.1 |
+| Pages with real photos | 0 | 0 | 12 |
+| Blind design wins, Polira page vs WCAG-asked page (Opus / Sonnet) | | 10 / 12 | 14 / 12 |
+| Cost per page, USD, mean | 0.0123 | 0.0326 | 0.2415 |
+| Seconds per page, mean | 60.5 | 119.1 | 278.7 |
 
-Polira won 29 of 48 blind comparisons against Haiku alone and 30 of 48 against the second pass: a real but modest edge. It wins most on photo-led pages for local businesses. It still loses most pages whose request names a strong retro or neon style. Every round, including the one Polira lost, is in [docs/AB-RESULTS.md](docs/AB-RESULTS.md).
+Asking Haiku for accessibility fixes most of it; Polira's checks close the rest (mostly colour contrast, and buttons whose spoken name does not match their visible text, which breaks voice control), and blind judges rate the pages about the same or slightly better. It costs about 7 times as much as asking. A clean axe run is not full WCAG conformance. Every round, including the one Polira lost: [docs/AB-RESULTS.md](docs/AB-RESULTS.md).
 <!-- RESULTS:END -->
 
 ## Honest limits

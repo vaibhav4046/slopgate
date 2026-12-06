@@ -1,0 +1,709 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ember &amp; Oak | Specialty Coffee Roasters</title>
+<meta name="description" content="Ember & Oak roasts small-batch specialty coffee with care, from carefully sourced green beans to the cup in your hand.">
+<style>
+  :root {
+    --bg: #f7f1e8;
+    --surface: #efe4d3;
+    --fg: #2b1d14;
+    --muted: #6e5a4b;
+    --accent: #c4501c;
+    --accent-fg: #fff8f0;
+    --oak: #5a3a22;
+    --line: #d9c7af;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #1c1410;
+      --surface: #271c16;
+      --fg: #f3e7d6;
+      --muted: #b7a18c;
+      --accent: #e8733a;
+      --accent-fg: #1c1410;
+      --oak: #c9a27a;
+      --line: #3d2d23;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #1c1410;
+    --surface: #271c16;
+    --fg: #f3e7d6;
+    --muted: #b7a18c;
+    --accent: #e8733a;
+    --accent-fg: #1c1410;
+    --oak: #c9a27a;
+    --line: #3d2d23;
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+    font-size: 17px;
+    line-height: 1.6;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  img, svg { max-width: 100%; }
+  a { color: inherit; }
+  h1, h2, h3 { line-height: 1.15; margin: 0 0 0.5em; font-weight: 700; letter-spacing: -0.01em; }
+  h1 { font-size: clamp(2.4rem, 6vw, 4.6rem); }
+  h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); }
+  h3 { font-size: 1.25rem; }
+  p { margin: 0 0 1em; }
+  .eyebrow {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+    display: block;
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; }
+  section { padding-block: clamp(3.5rem, 8vw, 6.5rem); }
+  .lead { font-size: 1.15rem; color: var(--muted); max-width: 40rem; }
+
+  .btn {
+    display: inline-block;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+    padding: 0.85rem 1.4rem;
+    border-radius: 999px;
+    border: 2px solid var(--accent);
+    background: var(--accent);
+    color: var(--accent-fg);
+    cursor: pointer;
+    transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn.ghost { background: transparent; color: var(--accent); }
+  .btn.ghost:hover { background: var(--accent); color: var(--accent-fg); }
+
+  /* Header */
+  header.site {
+    position: sticky;
+    top: env(safe-area-inset-top, 0px);
+    z-index: 20;
+    background: color-mix(in srgb, var(--bg) 92%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 0.9rem;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.15rem;
+  }
+  .brand svg { width: 34px; height: 34px; flex: none; }
+  .nav-links {
+    display: flex;
+    gap: 1.6rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 0.92rem;
+  }
+  .nav-links a { text-decoration: none; color: var(--muted); }
+  .nav-links a:hover { color: var(--fg); }
+  .menu-btn {
+    display: none;
+    background: none;
+    border: 1px solid var(--line);
+    color: var(--fg);
+    border-radius: 8px;
+    padding: 0.4rem 0.7rem;
+    font-size: 1rem;
+    cursor: pointer;
+  }
+  .theme-btn {
+    background: none;
+    border: 1px solid var(--line);
+    color: var(--muted);
+    border-radius: 999px;
+    padding: 0.3rem 0.7rem;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 0.8rem;
+    cursor: pointer;
+  }
+
+  /* Hero */
+  .hero {
+    padding-block: clamp(3rem, 9vw, 7rem);
+    background:
+      radial-gradient(circle at 85% 20%, color-mix(in srgb, var(--accent) 28%, transparent), transparent 45%),
+      radial-gradient(circle at 10% 90%, color-mix(in srgb, var(--oak) 22%, transparent), transparent 40%),
+      var(--bg);
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 3rem;
+    align-items: center;
+  }
+  .hero h1 em { color: var(--accent); font-style: italic; font-weight: 400; }
+  .hero .ctas { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1.8rem; }
+  .hero-art {
+    aspect-ratio: 4 / 5;
+    width: 100%;
+    max-width: 420px;
+    margin-left: auto;
+    border-radius: 200px 200px 24px 24px;
+    background:
+      linear-gradient(180deg, transparent 0 55%, color-mix(in srgb, var(--oak) 60%, #000) 55% 100%),
+      linear-gradient(160deg, #f3a25b 0%, var(--accent) 45%, #7a2a10 100%);
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 30px 60px -30px color-mix(in srgb, var(--accent) 60%, transparent);
+  }
+  .hero-art .sun {
+    position: absolute;
+    left: 50%; top: 22%;
+    width: 46%; aspect-ratio: 1;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    background: radial-gradient(circle, #ffe2b8 0%, #ffb36b 60%, transparent 72%);
+    opacity: 0.9;
+  }
+  .hero-art .tag {
+    position: absolute;
+    left: 50%; bottom: 14%;
+    transform: translateX(-50%);
+    text-align: center;
+    color: #fff8f0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .hero-art .tag strong { display: block; font-family: Georgia, serif; font-size: 1.8rem; letter-spacing: 0; text-transform: none; font-weight: 700; }
+
+  /* Ticker */
+  .ticker {
+    background: var(--oak);
+    color: var(--bg);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding-block: 0.9rem;
+    text-align: center;
+  }
+  .ticker span { margin-inline: 1rem; }
+
+  /* Cards */
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.25rem;
+    margin-top: 2.5rem;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 1.6rem;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .card .origin {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 0.78rem;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .card .notes { color: var(--muted); font-size: 0.95rem; flex: 1; }
+  .card .row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-top: 1.2rem;
+    padding-top: 1rem;
+    border-top: 1px dashed var(--line);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  .price { font-weight: 700; font-size: 1.05rem; }
+  .add {
+    background: none;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    border-radius: 999px;
+    padding: 0.35rem 0.9rem;
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .add:hover, .add.added { background: var(--accent); color: var(--accent-fg); }
+  .roast-dots { display: flex; gap: 4px; margin-top: 0.4rem; }
+  .roast-dots i { width: 14px; height: 6px; border-radius: 3px; background: var(--line); display: block; }
+  .roast-dots i.on { background: var(--accent); }
+
+  /* Split sections */
+  .split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(2rem, 6vw, 5rem);
+    align-items: center;
+  }
+  .split.flip > :first-child { order: 2; }
+  .steps { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; gap: 1.4rem; }
+  .steps li { display: grid; grid-template-columns: 2.6rem 1fr; gap: 1rem; }
+  .steps .n {
+    width: 2.6rem; height: 2.6rem;
+    border-radius: 50%;
+    display: grid; place-items: center;
+    background: var(--accent);
+    color: var(--accent-fg);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-weight: 700;
+  }
+  .steps h3 { margin-bottom: 0.2em; }
+  .steps p { margin: 0; color: var(--muted); font-size: 0.97rem; }
+
+  .panel {
+    background: var(--oak);
+    color: var(--bg);
+    border-radius: 24px;
+    padding: clamp(1.6rem, 4vw, 2.6rem);
+  }
+  .panel h3 { color: var(--bg); }
+  .panel .eyebrow { color: #f6b07e; }
+  .meter { margin-top: 1.4rem; display: grid; gap: 0.9rem; }
+  .meter div { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 0.9rem; }
+  .meter-bar { height: 8px; border-radius: 4px; background: rgba(255,255,255,0.18); margin-top: 0.35rem; overflow: hidden; }
+  .meter-bar b { display: block; height: 100%; background: #f6b07e; border-radius: 4px; }
+
+  /* Subscribe */
+  .subs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 1.25rem;
+    margin-top: 2.5rem;
+  }
+  .plan {
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 2rem 1.6rem;
+    background: var(--surface);
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    min-width: 0;
+  }
+  .plan.featured { border: 2px solid var(--accent); }
+  .plan .badge {
+    align-self: flex-start;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    background: var(--accent);
+    color: var(--accent-fg);
+    padding: 0.25rem 0.6rem;
+    border-radius: 999px;
+    font-weight: 700;
+  }
+  .plan .amount { font-size: 2.2rem; font-weight: 700; }
+  .plan .amount small { font-size: 0.95rem; color: var(--muted); font-weight: 400; }
+  .plan ul { margin: 0.4rem 0 1rem; padding-left: 1.1rem; color: var(--muted); font-size: 0.95rem; }
+  .plan .btn { margin-top: auto; text-align: center; }
+
+  /* Visit */
+  .visit {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+    margin-top: 2.5rem;
+  }
+  .info {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 1.6rem;
+    min-width: 0;
+  }
+  .info dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 0.5rem 1.2rem; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 0.95rem; }
+  .info dt { color: var(--muted); }
+  .info dd { margin: 0; }
+  .map-ph {
+    border-radius: 18px;
+    min-height: 260px;
+    background:
+      repeating-linear-gradient(45deg, transparent 0 22px, color-mix(in srgb, var(--oak) 14%, transparent) 22px 23px),
+      var(--surface);
+    border: 1px solid var(--line);
+    display: grid;
+    place-items: center;
+    color: var(--muted);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 0.9rem;
+    text-align: center;
+    padding: 1rem;
+  }
+
+  /* Newsletter */
+  form.signup { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.2rem; }
+  form.signup input {
+    flex: 1 1 220px;
+    min-width: 0;
+    padding: 0.85rem 1.1rem;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--fg);
+    font: inherit;
+    font-size: 0.95rem;
+  }
+  form.signup input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .msg { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 0.9rem; color: var(--accent); min-height: 1.4em; margin-top: 0.6rem; }
+
+  footer.site {
+    border-top: 1px solid var(--line);
+    padding-block: 2.5rem 3rem;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+  .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1.5rem; }
+  .foot ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 1.2rem; }
+  .foot a { text-decoration: none; }
+  .foot a:hover { color: var(--fg); }
+
+  /* Responsive */
+  @media (max-width: 860px) {
+    .hero-grid, .split, .visit { grid-template-columns: 1fr; }
+    .split.flip > :first-child { order: 0; }
+    .hero-art { margin: 0 auto; }
+  }
+  @media (max-width: 680px) {
+    body { font-size: 16px; }
+    .menu-btn { display: inline-block; }
+    .nav-links {
+      display: none;
+      position: absolute;
+      left: 0; right: 0;
+      top: 100%;
+      flex-direction: column;
+      gap: 0;
+      background: var(--bg);
+      border-bottom: 1px solid var(--line);
+      padding: 0.5rem max(16px, env(safe-area-inset-right, 0px)) 0.8rem max(16px, env(safe-area-inset-left, 0px));
+    }
+    .nav-links.open { display: flex; }
+    .nav-links li a { display: block; padding: 0.7rem 0; border-top: 1px solid var(--line); color: var(--fg); }
+    header.site { position: sticky; }
+    .nav { position: relative; }
+    .nav-right { display: flex; gap: 0.5rem; align-items: center; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .btn { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Ember and Oak home">
+      <svg viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="19" fill="var(--accent)"/>
+        <path d="M20 8c-4 6-8 9-8 15a8 8 0 0 0 16 0c0-6-4-9-8-15z" fill="var(--accent-fg)"/>
+        <path d="M20 18c-2 3-4 4.5-4 7.5a4 4 0 0 0 8 0c0-3-2-4.5-4-7.5z" fill="var(--accent)"/>
+      </svg>
+      <span>Ember &amp; Oak</span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#coffees">Coffees</a></li>
+      <li><a href="#roast">Our Roast</a></li>
+      <li><a href="#subscribe">Subscribe</a></li>
+      <li><a href="#visit">Visit</a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="theme-btn" id="themeBtn" type="button" aria-label="Toggle light and dark theme">Theme</button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu">Menu</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Small-batch specialty coffee</span>
+        <h1>Roasted slow, <em>warmed</em> by the fire.</h1>
+        <p class="lead">Ember &amp; Oak sources exceptional green coffee from farms we know by name, then roasts each batch in small lots to bring out sweetness, clarity and character in every cup.</p>
+        <div class="ctas">
+          <a class="btn" href="#coffees">Shop this week's coffees</a>
+          <a class="btn ghost" href="#subscribe">Start a subscription</a>
+        </div>
+      </div>
+      <div class="hero-art" role="img" aria-label="Illustration of a sunrise over a dark oak table">
+        <div class="sun"></div>
+        <div class="tag"><strong>Roasted Tuesdays</strong>Fresh every week</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ticker" aria-hidden="true">
+    <span>Single origin</span>&bull;<span>Small batch</span>&bull;<span>Roasted to order</span>&bull;<span>Direct trade</span>&bull;<span>Ships within 48 hours</span>
+  </div>
+
+  <!-- Coffees -->
+  <section id="coffees">
+    <div class="wrap">
+      <span class="eyebrow">This week's lineup</span>
+      <h2>Three coffees, roasted for this week.</h2>
+      <p class="lead">Every bag lists the farm, the altitude, the process and the roast date. Nothing sits on the shelf for long.</p>
+
+      <div class="cards">
+        <article class="card">
+          <span class="origin">Ethiopia &middot; Yirgacheffe &middot; 1,950 m</span>
+          <h3 style="margin-top:0.5rem">Kochere Lantern</h3>
+          <p class="notes">Jasmine and bergamot up front, with a silky body and a finish of ripe peach. Washed process.</p>
+          <div class="roast-dots" aria-label="Roast level: light"><i class="on"></i><i class="on"></i><i></i><i></i></div>
+          <div class="row">
+            <span class="price">$19 / 250g</span>
+            <button class="add" type="button" data-name="Kochere Lantern" data-price="19">Add to bag</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <span class="origin">Colombia &middot; Huila &middot; 1,800 m</span>
+          <h3 style="margin-top:0.5rem">Oak Hollow Blend</h3>
+          <p class="notes">Dark chocolate, toasted hazelnut and brown sugar. Built for milk drinks and slow mornings. Our everyday favourite.</p>
+          <div class="roast-dots" aria-label="Roast level: medium"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
+          <div class="row">
+            <span class="price">$17 / 250g</span>
+            <button class="add" type="button" data-name="Oak Hollow Blend" data-price="17">Add to bag</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <span class="origin">Guatemala &middot; Huehuetenango &middot; 1,700 m</span>
+          <h3 style="margin-top:0.5rem">Ember Reserve</h3>
+          <p class="notes">A deep, dark roast with cocoa nib, smoked cherry and a long, velvety finish. Made for espresso and cold brew.</p>
+          <div class="roast-dots" aria-label="Roast level: dark"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
+          <div class="row">
+            <span class="price">$22 / 250g</span>
+            <button class="add" type="button" data-name="Ember Reserve" data-price="22">Add to bag</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Roast / process -->
+  <section id="roast" style="padding-top:0">
+    <div class="wrap split">
+      <div>
+        <span class="eyebrow">How we roast</span>
+        <h2>Patience is the whole craft.</h2>
+        <p class="lead">We roast in a 5kg drum, small enough to watch every batch closely. Each roast is logged, cupped and adjusted until it tastes right.</p>
+        <ol class="steps">
+          <li>
+            <span class="n">1</span>
+            <div><h3>Sourcing</h3><p>We buy directly from producers and pay above market for quality, so growers can keep investing in their land.</p></div>
+          </li>
+          <li>
+            <span class="n">2</span>
+            <div><h3>Roasting</h3><p>Low, steady heat over 10 to 13 minutes. We stop each roast by ear and by thermometer, never by the clock alone.</p></div>
+          </li>
+          <li>
+            <span class="n">3</span>
+            <div><h3>Cupping</h3><p>Every lot is tasted within 24 hours of roasting, then tasted again before it ships.</p></div>
+          </li>
+        </ol>
+      </div>
+      <div class="panel">
+        <span class="eyebrow">Roast profile &middot; Oak Hollow Blend</span>
+        <h3>Balanced, sweet, and easy to love.</h3>
+        <p style="opacity:0.85">The profile below shows where this blend sits on our roast scale. Lighter roasts keep more fruit. Darker roasts bring out body and bitterness.</p>
+        <div class="meter" aria-label="Roast profile">
+          <div>Acidity<div class="meter-bar"><b style="width:55%"></b></div></div>
+          <div>Body<div class="meter-bar"><b style="width:70%"></b></div></div>
+          <div>Sweetness<div class="meter-bar"><b style="width:80%"></b></div></div>
+          <div>Roast depth<div class="meter-bar"><b style="width:60%"></b></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Subscribe -->
+  <section id="subscribe" style="padding-top:0">
+    <div class="wrap">
+      <span class="eyebrow">Subscribe &amp; save</span>
+      <h2>Fresh coffee on your schedule.</h2>
+      <p class="lead">Pick a rhythm. Skip, pause or change your coffee at any time. Free shipping on every subscription order.</p>
+      <div class="subs">
+        <div class="plan">
+          <h3>Weekly sip</h3>
+          <div class="amount">$15 <small>/ 250g bag</small></div>
+          <ul>
+            <li>One 250g bag every week</li>
+            <li>Choose any single origin or blend</li>
+            <li>Skip or pause anytime</li>
+          </ul>
+          <a class="btn ghost" href="#signup">Choose weekly</a>
+        </div>
+        <div class="plan featured">
+          <span class="badge">Most popular</span>
+          <h3>Every other week</h3>
+          <div class="amount">$16 <small>/ 250g bag</small></div>
+          <ul>
+            <li>One 250g bag every two weeks</li>
+            <li>Rotate between two coffees</li>
+            <li>Free brewing guide with each bag</li>
+          </ul>
+          <a class="btn" href="#signup">Choose every other week</a>
+        </div>
+        <div class="plan">
+          <h3>Monthly cupping box</h3>
+          <div class="amount">$38 <small>/ month</small></div>
+          <ul>
+            <li>Three 150g samples from new lots</li>
+            <li>Tasting notes and roaster's cards</li>
+            <li>Early access to limited releases</li>
+          </ul>
+          <a class="btn ghost" href="#signup">Join the box</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Visit -->
+  <section id="visit" style="padding-top:0">
+    <div class="wrap">
+      <span class="eyebrow">Visit the roastery</span>
+      <h2>Come smell the roast.</h2>
+      <p class="lead">Our café is a short walk from the old mill. Grab a cup at the bar, or stay for a cupping on Saturday mornings.</p>
+      <div class="visit">
+        <div class="info">
+          <dl>
+            <dt>Address</dt><dd>214 Millbrook Lane, Unit 3</dd>
+            <dt>Hours</dt><dd>Tue to Fri, 7am to 5pm<br>Sat and Sun, 8am to 4pm<br>Closed Mondays</dd>
+            <dt>Cupping</dt><dd>Saturdays at 10am, reserve a seat by email</dd>
+            <dt>Email</dt><dd>hello@emberoak.coffee</dd>
+          </dl>
+        </div>
+        <div class="map-ph" role="img" aria-label="Map placeholder">Map preview<br>214 Millbrook Lane</div>
+      </div>
+
+      <div class="info" id="signup" style="margin-top:1.25rem">
+        <h3>Get the roast calendar</h3>
+        <p style="color:var(--muted); font-size:0.95rem; margin:0">One email a week with new arrivals, tasting notes and cupping dates. No spam, unsubscribe any time.</p>
+        <form class="signup" id="signupForm" novalidate>
+          <label for="email" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Email address</label>
+          <input id="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+          <button class="btn" type="submit">Sign me up</button>
+        </form>
+        <div class="msg" id="signupMsg" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap foot">
+    <div>
+      <strong style="color:var(--fg)">Ember &amp; Oak Coffee Roasters</strong><br>
+      &copy; 2026 Ember &amp; Oak. Roasted with care.
+    </div>
+    <ul>
+      <li><a href="#coffees">Coffees</a></li>
+      <li><a href="#subscribe">Subscriptions</a></li>
+      <li><a href="#visit">Visit</a></li>
+      <li><a href="#visit">Wholesale</a></li>
+      <li><a href="#visit">Contact</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    // Mobile menu
+    var menuBtn = document.getElementById('menuBtn');
+    var navLinks = document.getElementById('navLinks');
+    menuBtn.addEventListener('click', function () {
+      var open = navLinks.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(open));
+      menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    });
+    navLinks.addEventListener('click', function (e) {
+      if (e.target.tagName === 'A') {
+        navLinks.classList.remove('open');
+        menuBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    // Theme toggle (remembers choice when storage is available)
+    var root = document.documentElement;
+    var themeBtn = document.getElementById('themeBtn');
+    var stored = null;
+    try { stored = localStorage.getItem('emberoak-theme'); } catch (e) {}
+    if (stored === 'light' || stored === 'dark') root.setAttribute('data-theme', stored);
+    themeBtn.addEventListener('click', function () {
+      var isDark = root.getAttribute('data-theme') === 'dark' ||
+        (!root.getAttribute('data-theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      var next = isDark ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('emberoak-theme', next); } catch (e) {}
+    });
+
+    // Add to bag buttons
+    var bagCount = 0;
+    document.querySelectorAll('.add').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        bagCount += 1;
+        btn.classList.add('added');
+        btn.textContent = 'Added (' + bagCount + ')';
+      });
+    });
+
+    // Newsletter form
+    var form = document.getElementById('signupForm');
+    var msg = document.getElementById('signupMsg');
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var value = document.getElementById('email').value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+        msg.textContent = 'Please enter a valid email address.';
+        return;
+      }
+      msg.textContent = 'Thanks! Your first roast calendar is on its way.';
+      form.reset();
+    });
+  })();
+</script>
+</body>
+</html>

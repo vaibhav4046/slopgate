@@ -1,6 +1,7 @@
 # Does Polira make a small model build better pages?
 
-Claude Haiku 5.5 built 24 one-page sites three ways, and we measured all three the same way. This file reports
+Claude Haiku 5.5 built 24 one-page sites three ways, and we measured all three the same way. Round 6 adds
+accessibility, measured with axe-core. This file reports
 every round we ran, including the one Polira lost. Scripts, prompts and judge brief: `benchmarks/ab/`.
 
 ## How this was run
@@ -144,7 +145,7 @@ We traced the Menu button to Polira itself. Its own tap-target fix added `displa
 button, which overrode the page's `display:none` on the menu toggle. We fixed the delta and added a
 `menu-beside-nav` check.
 
-## Round 5 (the version we ship)
+## Round 5
 
 | Measure | A: Haiku alone | C: second pass | B: with Polira |
 |---|---|---|---|
@@ -180,13 +181,58 @@ We stopped iterating here so we could ship. The numbers above are from the versi
 The genome count after these changes is 28,094,155 distinct design genomes. The earlier figure of
 30,228,715 is from after round 1.
 
+## Round 6: accessibility (the version we ship)
+
+Round 5 pages still failed accessibility checks. We measured them with **axe-core 4.14.1** (Deque's open-source
+WCAG engine, which we did not write), WCAG 2.0/2.1/2.2 A and AA rules, at 1440×900 and 390×844
+(`benchmarks/ab/axe_measure.py`). Haiku alone left 20 of 24 pages with serious or critical violations, mostly
+colour contrast (16 pages) and buttons or links whose accessible name does not contain their visible text
+(WCAG 2.5.3, which breaks voice control). Round-5 Polira pages: 12 of 24 clean.
+
+We added WCAG checks with literal fixes to `check_site` (label-in-name, keyboard-reachable scroll areas,
+prohibited ARIA naming, and contrast that copes with fade-in opacity and gradients), ARIA guardrails to the
+brief, and the `hear_page` tool. Then we ran a fairer test: the control is no longer a plain second pass but
+**Haiku alone told to meet WCAG 2.2 AA**, and Polira's run got exactly the same instruction (`run_one.sh`
+variants X and P). Same 24 requests, each redesigning the same round-5 page A.
+
+| Measure | Haiku alone | X: Haiku, asked for WCAG AA | P: Haiku with Polira, same ask |
+|---|---|---|---|
+| Pages with no serious or critical axe violation | 4 of 24 | 16 of 24 | 23 of 24 |
+| Failing elements per page, mean | 5.25 | 0.33 | 0.04 |
+| Impeccable findings per page, mean | 19.92 | 16.91 | 8 |
+| Impeccable warnings per page, mean | 17.42 | 15.57 | 6.42 |
+| Headline in a default font | 7 | 2 | 0 |
+| Different headline fonts across the 24 pages | 13 | 13 | 21 |
+| Pages with real photos | 0 | 0 | 12 |
+| Pages that scroll sideways at 390 px | 0 | 0 | 0 |
+| Blind design wins, P vs X (Opus / Sonnet) | | 10 / 12 | 14 / 12 |
+| Cost per page, USD, mean | 0.0123 | 0.0326 | 0.2415 |
+| Seconds per page, mean | 60.5 | 119.1 | 278.7 |
+
+Remaining violations: X failed label-in-name on 6 pages, colour contrast on 1 and a keyboard-unreachable scroll
+area on 1. P failed colour contrast on 1 page (stillpoint).
+
+**What this shows.** Simply asking a small model for accessibility does most of the work (4 → 16 clean pages).
+Polira's checks close most of the rest (16 → 23), and blind judges rate the Polira pages about the same or
+slightly better on design (26 of 48 judgements). That is the honest size of the effect.
+
+**Where the WCAG-asked page won on design.** Both judges: formvoid, ghostline, gildedowl, marginalia, shipit,
+sideb, staticbloom, stillpoint, sunledger and tinycastle; Sonnet also fernfig and pennyjar. Again mostly requests
+that name a strong retro, neon, pixel or brutalist style.
+
+**Measurement notes.** axe runs 600 ms after load; a few pages' text was still fading in at that moment, which
+can flip a contrast result between runs. One run per request. The harness was changed after looking at the
+round-5 axe failures on these same 24 requests, so some of the gain may be fitting to them.
+
 ## What these numbers do not show
 
 - **Judges.** The judges are language models, not people. Two of them agreeing is evidence, not proof of what
   people would prefer.
 - **Screenshots.** The judges see only the first screen at desktop size.
 - **Sample size.** 24 requests is small. A swing of 2 or 3 pages moves the result.
-- **Cost.** Polira's version costs more: about 15 times the cost of Haiku alone ($0.19 against $0.012 a
-  page) and about 4 times the time, because the model reads a brief and checks its work.
+- **Cost.** Polira's version costs more: in round 6 about 7 times the cost of asking Haiku for WCAG AA
+  ($0.24 against $0.033 a page) and about 2.3 times the time, because the model reads a brief and checks its work.
+- **Accessibility.** Automated tools catch only part of WCAG. A clean axe run is not conformance; no disabled
+  person tested these pages.
 - **Tuning.** We changed the harness between rounds after reading the judges' reasons, and the same 24
   requests were used each round. Some of the gain may be fitting to these 24 requests.

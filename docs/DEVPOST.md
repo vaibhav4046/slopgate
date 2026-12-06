@@ -1,100 +1,90 @@
 # Devpost submission: Zyrelyx Global AI Hackathon
 
-Every number here comes from `docs/HARNESS.md` or `docs/AB-RESULTS.md`. Polira was formerly SlopGate; the repo, hosts and package still use the old name.
+Every number here comes from `docs/AB-RESULTS.md` or `docs/HARNESS.md`. Polira was formerly SlopGate; the repo, hosts and package still use the old name.
 
 ## Title
 
-**Polira: a design harness for AI coding agents**
+**Polira: the accessibility harness for AI coding agents**
 
 ## Tagline
 
-Your agent builds the page. Polira gives it a design direction, real photos, guardrails and a check loop.
+Your agent builds the page. Polira makes sure everyone can use it, and lets you hear it the way a blind visitor does.
 
 ## Inspiration
 
-Ask a small model for a landing page and you get the same page every time: a warm off-white background, a serif headline with one italic word, a small uppercase label above it, two pill buttons, a default font. Nearly all of 24 pages Claude Haiku built on its own had this look. People can tell a model made them.
+AI coding agents now build a large share of new web pages, and they build them for everyone except the people who rely on assistive technology. We asked Claude Haiku to build landing pages for 24 small businesses and ran axe-core, Deque's open-source WCAG engine, on every one: 20 of 24 had serious or critical accessibility failures. Text too faint to read was the most common (16 pages). Next came buttons whose spoken name differs from their visible text, so a voice-control user who says "click Pricing" gets nothing.
 
-We wanted to know if a small, cheap model could build distinctive pages if it had what a designer brings: a point of view, real assets, rules for the style, and someone to check the work.
+That is a real cost for real people: about one in four adults in the US lives with a disability, and in Europe the Accessibility Act has applied to many online services since June 2025. Small businesses are exactly the ones who ship whatever the agent wrote.
 
 ## What it does
 
-Polira is an MCP server. A coding agent (Claude Code, Cursor, or another MCP client) connects to one URL and gets four tools:
+Polira is an MCP server. A coding agent (Claude Code, Cursor or any MCP client) connects to one URL and gets:
 
-- **`design_brief`** samples one design genome and turns it into a brief the agent can copy: an AA-checked palette with its contrast table, a fonts link, CSS tokens, base and grid CSS, a layout plan, reduced-motion-safe motion code, finished SVG art, real photo URLs and a list of banned patterns.
-- **`find_images`** returns CC0 and public-domain photos from Openverse, with size and credit.
-- **`check_site`** reads the page the agent built and returns a surgical fix list in the genome's own tokens. The agent applies it and checks again, at most 3 times.
-- **`rate_design`** sends the user's 1-5 stars back.
+- **`design_brief`**: one design direction to build from: an AA-checked palette with its contrast table, fonts, CSS tokens, layout, reduced-motion-safe motion code, real photos, and accessibility guardrails written as finished instructions a small model can follow.
+- **`check_site`**: checks the page the agent built against WCAG 2.2 AA and design rules, and returns **exact fixes**, not advice: the old tag and the new tag, or the exact replacement colour that reaches 4.5:1. The agent applies them and checks again, at most 3 times.
+- **`hear_page`**: what a screen-reader user hears, line by line, with every place they get stuck marked with its WCAG criterion. It makes accessibility something a sighted developer can actually experience.
+- **`find_images`** and **`rate_design`**: real photos with credits, and the user's star rating fed back into the taste ledger.
 
-Checks and ratings feed a taste ledger, so later briefs move toward what worked.
+On the website you can **hear a page**: switch between a page Haiku built alone and the one it built with Polira, read what a screen reader says on each, listen to it, and see the page through simulated colour blindness and low vision. Or paste any public URL.
 
-Try it: type a product into the **Try a brief** box at https://slopgate-ten.vercel.app, or connect `https://slopgate-api.vercel.app/mcp` to your agent.
+Try it: https://slopgate-ten.vercel.app, or connect `https://slopgate-api.vercel.app/mcp` to your agent.
 
 ## How we built it
 
 **Architecture (35%).**
-- A genome is one value on each of eight axes: lineage, grid, type, colour, motion, motif, component, density. Compatibility rules prune clashes. There are 28,094,155 valid genomes, counted exactly by `compute_taste_space_size()` and cross-checked by brute force on a reduced spec in the tests.
-- Each axis value has a Beta posterior. Briefs are Thompson draws with a 20% uniform exploration floor. Of 8 candidates, any within 2 axes of one of the last 24 genomes is rejected, so the sampler cannot collapse onto one look.
-- 37 named styles. Each named style has a canon the sampler cannot override: allowed grounds, accent hue families, type class, ornament. Exploration only varies values inside it.
-- `check_site` combines a static design lint, five AI house-style tells, empty-frame checks and content checks. With a genome id it returns a delta to apply mechanically, not "make it better".
-- Rewards: each of a genome's first 3 checks adds its lint score; a star rating counts 3 times as much.
-- The ledger starts from 472 blind judge verdicts on 118 Polira pages from our benchmark, tagged as LLM-judge evidence and weighted at a third of a star rating. They are held in memory, never written to the ratings store, and never allowed to lift a value the anti-slop priors demote. With this seed, the share of winning axis values in 200 bakery briefs rose from 0.48 to 0.69. That shows the prior takes effect, not that pages got better.
-- Remote MCP over stateless Streamable HTTP (FastAPI on Vercel), with REST twins, per-IP rate limits, an SSRF guard and size caps. The ledger goes to Postgres, a JSON file or memory.
+- A harness, not a generator: the agent's own model writes the page; Polira supplies direction, guardrails and a verified check loop over stateless Streamable HTTP MCP (FastAPI on Vercel), with REST twins, per-IP rate limits, an SSRF guard and size caps.
+- `check_site` parses the page without a browser and runs WCAG rules modelled on axe-core's: contrast (including text that fades in and text over gradients), names and labels, label-in-name (WCAG 2.5.3), keyboard-reachable scroll areas (2.1.1) and prohibited ARIA naming (4.1.2). With a genome id it returns a surgical delta: literal tag replacements, deletions and CSS. On the round-5 pages our rules caught every page axe flagged for those four failures.
+- `hear_page` computes accessible names (aria-labelledby, aria-label, labels, alt, content, title), skips hidden content, and linearises the page in screen-reader browse order: landmarks, heading levels, links, buttons, images, fields and lists, with plain-English problems.
+- Design direction comes from a genome sampler: eight axes, 28,094,155 valid genomes (counted exactly), Beta posteriors per value, Thompson draws with a 20% exploration floor and a rule that rejects genomes too close to recent ones, and 37 named style canons the sampler cannot break.
 
-**Innovation (25%).** The model does the building; the harness supplies taste. A sampled genome instead of a fixed theme, style canons that keep "art deco" looking like art deco, and a check loop that hands back exact edits a small model can apply.
+**Innovation (25%).** Accessibility usually arrives as an audit after launch, written for specialists. Polira puts it inside the agent's build loop as edits a small model applies mechanically, and turns the result into something you can hear.
 
-**Utility (25%).** One URL, no sign-in, for any client that speaks MCP over HTTP. A Claude Code plugin adds a skill that tells the agent when to call each tool.
+**Utility (25%).** One URL, no sign-in, any MCP client. The people who benefit are the visitors who use screen readers, voice control, keyboard only or who see colour differently, and the small businesses who would otherwise ship pages those visitors cannot use.
 
-**Demo (15%).** The video replays one real recorded session (`benchmarks/live-session/`). Claude Haiku, connected only to the hosted endpoint, built a florist landing page in 124 seconds for $0.032. Over 3 check passes the findings went 5, 3, 2 and the design score 94, 96, 98. The website's brief box shows a real brief with nothing to install. The repo has the blind A/B benchmark: method, the 24 prompts, the run and measurement scripts and the judge brief (`benchmarks/ab/`).
+**Demo (15%).** The video shows the problem, a real recorded agent session with the check loop, a page heard before and after, and the measured results. The repo has the full benchmark: method, 24 prompts, run and measurement scripts and the blind judge brief (`benchmarks/ab/`).
 
 ## Challenges we ran into
 
-- **Round 1: Polira lost.** Haiku with Polira cut outside-detector findings roughly in half, but both blind judges preferred the pages Haiku built alone: Opus 16 to 8, Sonnet 19 to 5. The variety engine had overridden the requested style (neon Y2K came out peach, art deco came out light), some layouts were too fragile for a small model, grounds were muddy grey, and art was off-topic. We added style canons, removed seven fragile layouts, rejected muddy grounds and put real photos first.
-- **Round 3: a step back.** We asked for one big hero piece per style. Art ran behind headlines, some pages left empty placeholder frames, and terminal output was clipped. Polira fell behind again (Opus 9 to 15, Sonnet 10 to 14 against Haiku alone). We kept the photos, removed art behind text, and added checks for empty frames.
-- **Round 4: our own fix caused a bug.** Judges kept marking down a stray Menu button next to the full desktop navigation. We traced it to Polira: its tap-target fix set `display:inline-flex` on every button, overriding the page's `display:none` on the menu toggle. We fixed the delta and added a check for it.
-- **A second try alone is not the answer.** Without Polira, Haiku's own redesign pass made pages worse on the outside detector (19.92 to 22.5 findings per page).
+- **Round 1: Polira lost.** Both blind judges preferred the pages Haiku built alone (Opus 16 to 8, Sonnet 19 to 5). The variety engine overrode the requested style. We added style canons and removed fragile layouts.
+- **Round 4: our own fix caused a bug.** A tap-target fix set `display:inline-flex` on every button, un-hiding the mobile menu toggle on desktop. We fixed the delta and added a check for it.
+- **Asking is most of the answer, and we say so.** Our fairest control tells Haiku alone to meet WCAG 2.2 AA. That alone takes it from 4 to 16 clean pages of 24. Polira's checks close most of the rest (23 of 24).
+- **Accessibility we were wrong about.** Our own contrast check judged text by its fade-in start state and ignored backgrounds under gradients. We compared our findings against axe on 48 pages until they agreed.
 
 ## Accomplishments that we're proud of
 
 <!-- RESULTS:START -->
-Round 5 (the version we ship), 24 pages, Claude Haiku 5.5:
+Round 6 (the version we ship), 24 requests, Claude Haiku 5.5, accessibility measured with axe-core 4.14.1:
 
-- Blind judging: Polira won 29 of 48 comparisons against Haiku alone and 30 of 48 against Haiku's own second pass. A real but modest edge.
-- Outside detector (Impeccable): 8.67 findings per page with Polira, against 19.92 alone and 22.5 for the second pass.
-- Headlines in a default font: 0 with Polira, 7 alone.
-- Different headline fonts across 24 pages: 23 with Polira, 13 alone.
-- Pages with real photos: 13 with Polira, 0 alone.
-- Where it still loses: most requests that name a strong retro or neon style (cassette, pixel, neon, cyberpunk, art deco), where Haiku alone already commits hard.
-- Cost: $0.19 a page against $0.012 alone, and about 4 times the time.
+- Pages with no serious or critical WCAG violations: **4 of 24** for Haiku alone, **16 of 24** when Haiku is asked for WCAG AA, **23 of 24** with Polira under the same ask.
+- Failing elements per page: 5.25 alone, 0.33 asked, 0.04 with Polira.
+- Design held up: the outside detector Impeccable found 8 problems per page with Polira against 16.91 for the WCAG-asked page; 0 headlines in a default font; real photos on 12 pages. Blind judges preferred the Polira page in 26 of 48 comparisons, about even.
+- Cost: $0.24 a page with Polira against $0.033 for asking, about 7 times as much, and about 2.3 times the time.
 <!-- RESULTS:END -->
 
-- In round 3, on the 4 pages where a real photo was the hero, Polira won all 8 judgements.
-- We published the round we lost and the round that regressed, with the reasons.
+- We published every round, including the one we lost and the one where our own fix broke pages.
+- The site practises what it preaches: zero axe violations on every page at desktop and phone sizes.
 
 ## What we learned
 
-- Fidelity before novelty. Variety that breaks the requested style loses.
-- Small models need finished pieces (tokens, SVG, CSS) and exact edits, not advice.
-- Real photos help most when a camera can see the subject.
+- Asking a model for accessibility gets you most of the way; verifying it closes the gap.
+- Small models need finished pieces and exact edits, not advice.
 - Measure with tools you did not write, and judge blind.
 - Check your own fixes: one of our worst regressions came from Polira's own patch.
 
 ## What's next
 
-- Run the benchmark with human judges, not only language models.
-- Judge whole pages and phone sizes, not only the first desktop screen.
-- Subject illustrations (a bowl, a cup, a jar) for the styles that use art.
-- Bring the cost down. Today a Polira run costs about 15 times as much as Haiku alone ($0.19 against $0.012 a page) and takes about 4 times as long.
-- Win the styles it still loses (retro, neon, pixel, cyberpunk, art deco), and test on requests the harness was not tuned on.
-- Authenticated ratings, and ledger state shared across server processes.
+- Test with disabled people using real screen readers, voice control and switch access, not only automated tools.
+- Judge whole pages and phone sizes; add dialogs, tables and live regions to `hear_page`.
+- Run a real browser in the check loop for the rules static parsing cannot see.
+- Bring the cost down, and test on requests the harness was not tuned on.
 
 ## Built with
 
-Python, FastAPI, MCP (Streamable HTTP), Next.js, TypeScript, Vercel, Postgres, Openverse, Claude Code, Claude Haiku, Playwright and Chromium (benchmark screenshots), Impeccable (outside detector).
+Python, FastAPI, MCP (Streamable HTTP), Next.js, TypeScript, Vercel, Postgres, Openverse, axe-core, Impeccable, Playwright and Chromium, Claude Code, Claude Haiku, ElevenLabs (video voice).
 
 ## Links
 
 - Repo: https://github.com/vaibhav4046/slopgate
 - Website: https://slopgate-ten.vercel.app
 - MCP endpoint: https://slopgate-api.vercel.app/mcp
-- How it works: `docs/HARNESS.md`, `docs/ARCHITECTURE.md`
-- Benchmark: `docs/AB-RESULTS.md`, `benchmarks/ab/METHOD.md`
+- Results: `docs/AB-RESULTS.md`; method: `benchmarks/ab/METHOD.md`

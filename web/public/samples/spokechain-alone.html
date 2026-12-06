@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spoke &amp; Chain | Bike Repair Shop</title>
+<meta name="description" content="Spoke & Chain is a neighborhood bike repair shop. Tune-ups, flat repairs, wheel building, and gear work by certified mechanics.">
+<style>
+  :root {
+    --bg: #f6f3ee;
+    --surface: #ffffff;
+    --ink: #1d2320;
+    --muted: #5d6661;
+    --line: #dcd6cc;
+    --brand: #1f4d3a;
+    --brand-ink: #ffffff;
+    --accent: #d8642b;
+    --accent-ink: #ffffff;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #141a17;
+      --surface: #1c2420;
+      --ink: #eef1ee;
+      --muted: #a7b1ab;
+      --line: #2e3a34;
+      --brand: #3f8a68;
+      --brand-ink: #0c1310;
+      --accent: #f08a4f;
+      --accent-ink: #1a0f08;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #141a17;
+    --surface: #1c2420;
+    --ink: #eef1ee;
+    --muted: #a7b1ab;
+    --line: #2e3a34;
+    --brand: #3f8a68;
+    --brand-ink: #0c1310;
+    --accent: #f08a4f;
+    --accent-ink: #1a0f08;
+    color-scheme: dark;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  img, svg { max-width: 100%; }
+  a { color: inherit; }
+  h1, h2, h3 { line-height: 1.2; margin: 0 0 .5em; }
+  h1 { font-size: clamp(2.2rem, 6vw, 3.8rem); letter-spacing: -.02em; }
+  h2 { font-size: clamp(1.6rem, 4vw, 2.3rem); }
+  h3 { font-size: 1.15rem; }
+  p { margin: 0 0 1em; }
+  .wrap { max-width: 1080px; margin: 0 auto; }
+  section { padding-block: 72px; }
+  .eyebrow {
+    display: inline-block;
+    font-size: .8rem;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: .75rem;
+  }
+  .lead { font-size: 1.15rem; color: var(--muted); max-width: 40rem; }
+
+  .skip {
+    position: absolute; left: -9999px; top: 8px;
+    background: var(--brand); color: var(--brand-ink);
+    padding: 8px 12px; border-radius: 6px; z-index: 100;
+  }
+  .skip:focus { left: 8px; }
+
+  /* Header */
+  header.site {
+    position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50;
+    background: color-mix(in srgb, var(--bg) 92%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .bar { display: flex; align-items: center; justify-content: space-between; min-height: 64px; gap: 16px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; text-decoration: none; font-size: 1.1rem; }
+  .brand svg { width: 32px; height: 32px; flex: none; }
+  nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 22px; }
+  nav a { text-decoration: none; color: var(--muted); font-weight: 500; }
+  nav a:hover, nav a:focus-visible { color: var(--ink); }
+  .menu-btn {
+    display: none; background: none; border: 1px solid var(--line); color: var(--ink);
+    border-radius: 8px; padding: 8px 12px; font: inherit; cursor: pointer;
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-block; padding: 13px 22px; border-radius: 10px;
+    font-weight: 700; text-decoration: none; border: 2px solid transparent; cursor: pointer; font: inherit;
+  }
+  .btn-accent { background: var(--accent); color: var(--accent-ink); }
+  .btn-accent:hover { filter: brightness(1.08); }
+  .btn-ghost { border-color: var(--line); color: var(--ink); background: transparent; }
+  .btn-ghost:hover { border-color: var(--ink); }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+  /* Hero */
+  .hero { padding-block: 84px 72px; }
+  .hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: center; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+  .hero-card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 18px;
+    padding: 28px; box-shadow: 0 12px 40px rgba(0,0,0,.08);
+  }
+  .hero-card dl { margin: 0; display: grid; gap: 14px; }
+  .hero-card dt { font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+  .hero-card dd { margin: 0; font-size: 1.25rem; font-weight: 700; }
+  .status { display: inline-flex; align-items: center; gap: 8px; color: var(--brand); font-weight: 700; }
+  .status::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--brand); }
+
+  /* Services */
+  .services { background: var(--surface); border-block: 1px solid var(--line); }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 36px; }
+  .card {
+    background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 24px;
+    display: flex; flex-direction: column; min-width: 0;
+  }
+  .card .icon { width: 44px; height: 44px; border-radius: 10px; background: var(--brand); color: var(--brand-ink);
+    display: grid; place-items: center; margin-bottom: 16px; }
+  .card .icon svg { width: 22px; height: 22px; }
+  .card p { color: var(--muted); font-size: .97rem; }
+  .price { margin-top: auto; padding-top: 14px; font-weight: 700; color: var(--brand); }
+
+  /* Steps */
+  .steps { counter-reset: step; list-style: none; padding: 0; margin: 36px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .steps li { counter-increment: step; position: relative; padding-top: 52px; }
+  .steps li::before {
+    content: counter(step); position: absolute; top: 0; left: 0;
+    width: 40px; height: 40px; border-radius: 50%;
+    background: var(--accent); color: var(--accent-ink); font-weight: 800; display: grid; place-items: center;
+  }
+  .steps p { color: var(--muted); font-size: .97rem; margin: 0; }
+
+  /* About */
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+  .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .stat { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 22px; }
+  .stat strong { display: block; font-size: 2rem; color: var(--brand); line-height: 1.1; }
+  .stat span { color: var(--muted); font-size: .95rem; }
+
+  /* Visit + booking */
+  .visit-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 40px; }
+  table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+  th, td { text-align: left; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  th { font-weight: 600; color: var(--muted); width: 45%; }
+  form.book { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 28px; display: grid; gap: 16px; min-width: 0; }
+  label { display: grid; gap: 6px; font-weight: 600; font-size: .95rem; }
+  input, select, textarea {
+    font: inherit; color: var(--ink); background: var(--bg);
+    border: 1px solid var(--line); border-radius: 8px; padding: 11px 12px; width: 100%; min-width: 0;
+  }
+  textarea { min-height: 110px; resize: vertical; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-note { font-size: .9rem; color: var(--muted); margin: 0; }
+  .form-status { font-weight: 700; color: var(--brand); margin: 0; min-height: 1.5em; }
+
+  /* Footer */
+  footer.site { border-top: 1px solid var(--line); padding-block: 36px; color: var(--muted); font-size: .92rem; }
+  .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; align-items: center; }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .hero-grid, .about-grid, .visit-grid { grid-template-columns: 1fr; }
+    .grid-3 { grid-template-columns: 1fr 1fr; }
+    .steps { grid-template-columns: 1fr 1fr; row-gap: 32px; }
+  }
+  @media (max-width: 640px) {
+    section { padding-block: 56px; }
+    .hero { padding-block: 56px 48px; }
+    .menu-btn { display: inline-block; }
+    nav { display: none; width: 100%; }
+    nav.open { display: block; }
+    nav ul { flex-direction: column; gap: 0; padding-block: 8px; }
+    nav li a { display: block; padding: 12px 0; border-top: 1px solid var(--line); }
+    .bar { flex-wrap: wrap; padding-block: 12px; }
+    .grid-3, .steps, .form-row { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="#top" aria-label="Spoke and Chain home">
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="2.5"/>
+        <path d="M16 2v28M2 16h28M6 6l20 20M26 6L6 26" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="16" cy="16" r="3.5" fill="var(--accent)"/>
+      </svg>
+      <span>Spoke &amp; Chain</span>
+    </a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#process">How it works</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#visit">Visit</a></li>
+        <li><a href="#book">Book</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Neighborhood bike repair</span>
+        <h1>Your bike, back on the road this week.</h1>
+        <p class="lead">Honest diagnoses, clean work, and fair prices from mechanics who ride every day. Flat fixes while you wait, full tune-ups, and custom wheel builds.</p>
+        <div class="hero-actions">
+          <a class="btn btn-accent" href="#book">Book a repair</a>
+          <a class="btn btn-ghost" href="#services">See services</a>
+        </div>
+      </div>
+      <aside class="hero-card" aria-label="Shop status">
+        <p class="status">Open today</p>
+        <dl>
+          <div><dt>Hours today</dt><dd>9:00 AM to 6:30 PM</dd></div>
+          <div><dt>Typical turnaround</dt><dd>Same day to 3 days</dd></div>
+          <div><dt>Walk-ins</dt><dd>Welcome for flats and quick adjustments</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <section class="services" id="services">
+    <div class="wrap">
+      <span class="eyebrow">Services</span>
+      <h2>Everything from quick fixes to full rebuilds</h2>
+      <p class="lead">Every job starts with a free inspection, and we will tell you what needs doing before we touch anything.</p>
+
+      <div class="grid-3">
+        <article class="card">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/></svg></div>
+          <h3>Flat tire repair</h3>
+          <p>Tube patch or replacement, tire inspection, and a check of the rim tape so the flat does not come back.</p>
+          <div class="price">From $15</div>
+        </article>
+        <article class="card">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20 14 10M14 10l6-6M20 4l-2 6"/></svg></div>
+          <h3>Tune-up</h3>
+          <p>Brake and shifter adjustment, drivetrain cleaning, chain lube, bolt torque check, and a safety inspection.</p>
+          <div class="price">From $75</div>
+        </article>
+        <article class="card">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h18M12 3v18M6 6l12 12M18 6 6 18"/></svg></div>
+          <h3>Wheel truing and building</h3>
+          <p>Spoke replacement, true and tension correction, and hand-built wheels matched to your riding style.</p>
+          <div class="price">From $40 (true), from $220 (build)</div>
+        </article>
+        <article class="card">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 3v18M18 3v18M6 9h12M6 15h12"/></svg></div>
+          <h3>Drivetrain and gears</h3>
+          <p>Chain and cassette replacement, derailleur setup, and indexing so every gear shifts cleanly.</p>
+          <div class="price">From $35</div>
+        </article>
+        <article class="card">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="4" width="14" height="16" rx="2"/><path d="M9 9h6M9 13h6"/></svg></div>
+          <h3>Brakes</h3>
+          <p>Pad replacement, cable and hose work, and hydraulic bleeds for disc brakes.</p>
+          <div class="price">From $30</div>
+        </article>
+        <article class="card">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8"/></svg></div>
+          <h3>Custom fit and upgrades</h3>
+          <p>Saddle, bar, and stem setup, plus component upgrades planned around your budget and goals.</p>
+          <div class="price">Quoted on inspection</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="process">
+    <div class="wrap">
+      <span class="eyebrow">How it works</span>
+      <h2>Simple from drop-off to pickup</h2>
+      <ol class="steps">
+        <li><h3>Book or walk in</h3><p>Pick a time online or stop by. Flats and small adjustments are often done while you wait.</p></li>
+        <li><h3>Free inspection</h3><p>We check the whole bike and send you a written quote. Nothing gets done without your yes.</p></li>
+        <li><h3>Expert repair</h3><p>Certified mechanics do the work, then test ride, brake, and shift to confirm everything.</p></li>
+        <li><h3>Pick up and ride</h3><p>We walk you through what was done and give you tips to keep the bike running well.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="about" style="background: var(--surface); border-block: 1px solid var(--line);">
+    <div class="wrap about-grid">
+      <div>
+        <span class="eyebrow">About the shop</span>
+        <h2>Built by riders, for riders</h2>
+        <p class="lead">Spoke &amp; Chain started in a single-bay garage with a used stand and a lot of spare tubes. We still work the same way: explain the problem plainly, fix it properly, and never sell you parts you do not need.</p>
+        <p>Our mechanics hold current certifications and ride commuter, gravel, road, and trail bikes themselves. Whether you are a daily commuter or a weekend racer, we treat your bike like our own.</p>
+      </div>
+      <div class="stats">
+        <div class="stat"><strong>12+</strong><span>Years in the neighborhood</span></div>
+        <div class="stat"><strong>5,000+</strong><span>Bikes serviced</span></div>
+        <div class="stat"><strong>90 days</strong><span>Warranty on our labor</span></div>
+        <div class="stat"><strong>4.9 / 5</strong><span>Average customer rating</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="visit">
+    <div class="wrap visit-grid">
+      <div>
+        <span class="eyebrow">Visit us</span>
+        <h2>Find the shop</h2>
+        <p class="lead">123 Example Street, Your City, ST 00000</p>
+        <p><a href="tel:+15550100100">(555) 010-0100</a> &middot; <a href="mailto:hello@spokeandchain.example">hello@spokeandchain.example</a></p>
+        <table>
+          <tr><th scope="row">Monday to Friday</th><td>9:00 AM to 6:30 PM</td></tr>
+          <tr><th scope="row">Saturday</th><td>9:00 AM to 4:00 PM</td></tr>
+          <tr><th scope="row">Sunday</th><td>Closed</td></tr>
+        </table>
+      </div>
+
+      <div id="book">
+        <span class="eyebrow">Book a repair</span>
+        <h2>Request an appointment</h2>
+        <form class="book" id="booking-form" novalidate>
+          <div class="form-row">
+            <label>Name
+              <input name="name" type="text" autocomplete="name" required>
+            </label>
+            <label>Phone or email
+              <input name="contact" type="text" autocomplete="tel" required>
+            </label>
+          </div>
+          <div class="form-row">
+            <label>Bike type
+              <select name="bike">
+                <option>Road</option>
+                <option>Hybrid or commuter</option>
+                <option>Mountain</option>
+                <option>Gravel</option>
+                <option>E-bike</option>
+                <option>Other</option>
+              </select>
+            </label>
+            <label>Service
+              <select name="service">
+                <option>Flat tire repair</option>
+                <option>Tune-up</option>
+                <option>Wheel truing or build</option>
+                <option>Drivetrain and gears</option>
+                <option>Brakes</option>
+                <option>Not sure yet</option>
+              </select>
+            </label>
+          </div>
+          <label>Preferred day
+            <input name="day" type="date">
+          </label>
+          <label>What is going on with the bike?
+            <textarea name="notes" placeholder="Squeaks, shifting issues, a flat, a noise, etc."></textarea>
+          </label>
+          <button class="btn btn-accent" type="submit">Send request</button>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+          <p class="form-note">We reply within one business day to confirm your appointment.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap foot">
+    <span>&copy; <span id="year"></span> Spoke &amp; Chain Bike Repair. All rights reserved.</span>
+    <span>123 Example Street &middot; Your City</span>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var btn = document.querySelector('.menu-btn');
+    var nav = document.getElementById('site-nav');
+    btn.addEventListener('click', function () {
+      var open = nav.classList.toggle('open');
+      btn.setAttribute('aria-expanded', String(open));
+    });
+    nav.addEventListener('click', function (e) {
+      if (e.target.tagName === 'A') {
+        nav.classList.remove('open');
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    var form = document.getElementById('booking-form');
+    var status = document.getElementById('form-status');
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var name = form.elements.name.value.trim();
+      var contact = form.elements.contact.value.trim();
+      if (!name || !contact) {
+        status.textContent = 'Please add your name and a phone or email so we can reach you.';
+        status.style.color = 'var(--accent)';
+        return;
+      }
+      status.style.color = '';
+      status.textContent = 'Thanks, ' + name + '. Your request is noted. We will be in touch shortly.';
+      form.reset();
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  })();
+</script>
+
+</body>
+</html>
