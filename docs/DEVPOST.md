@@ -37,18 +37,20 @@ Try it: type a product into the **Try a brief** box at https://slopgate-ten.verc
 - 37 named styles. Each named style has a canon the sampler cannot override: allowed grounds, accent hue families, type class, ornament. Exploration only varies values inside it.
 - `check_site` combines a static design lint, five AI house-style tells, empty-frame checks and content checks. With a genome id it returns a delta to apply mechanically, not "make it better".
 - Rewards: each of a genome's first 3 checks adds its lint score; a star rating counts 3 times as much.
+- The ledger starts from 472 blind judge verdicts on 118 Polira pages from our benchmark, tagged as LLM-judge evidence and weighted at a third of a star rating. They are held in memory, never written to the ratings store, and never allowed to lift a value the anti-slop priors demote. With this seed, the share of winning axis values in 200 bakery briefs rose from 0.48 to 0.69. That shows the prior takes effect, not that pages got better.
 - Remote MCP over stateless Streamable HTTP (FastAPI on Vercel), with REST twins, per-IP rate limits, an SSRF guard and size caps. The ledger goes to Postgres, a JSON file or memory.
 
 **Innovation (25%).** The model does the building; the harness supplies taste. A sampled genome instead of a fixed theme, style canons that keep "art deco" looking like art deco, and a check loop that hands back exact edits a small model can apply.
 
 **Utility (25%).** One URL, no sign-in, for any client that speaks MCP over HTTP. A Claude Code plugin adds a skill that tells the agent when to call each tool.
 
-**Demo (15%).** The website's brief box shows a real brief. The repo has the blind A/B benchmark: method, the 24 prompts, the run and measurement scripts and the judge brief (`benchmarks/ab/`).
+**Demo (15%).** The video replays one real recorded session (`benchmarks/live-session/`). Claude Haiku, connected only to the hosted endpoint, built a florist landing page in 124 seconds for $0.032. Over 3 check passes the findings went 5, 3, 2 and the design score 94, 96, 98. The website's brief box shows a real brief with nothing to install. The repo has the blind A/B benchmark: method, the 24 prompts, the run and measurement scripts and the judge brief (`benchmarks/ab/`).
 
 ## Challenges we ran into
 
 - **Round 1: Polira lost.** Haiku with Polira cut outside-detector findings roughly in half, but both blind judges preferred the pages Haiku built alone: Opus 16 to 8, Sonnet 19 to 5. The variety engine had overridden the requested style (neon Y2K came out peach, art deco came out light), some layouts were too fragile for a small model, grounds were muddy grey, and art was off-topic. We added style canons, removed seven fragile layouts, rejected muddy grounds and put real photos first.
 - **Round 3: a step back.** We asked for one big hero piece per style. Art ran behind headlines, some pages left empty placeholder frames, and terminal output was clipped. Polira fell behind again (Opus 9 to 15, Sonnet 10 to 14 against Haiku alone). We kept the photos, removed art behind text, and added checks for empty frames.
+- **Round 4: our own fix caused a bug.** Judges kept marking down a stray Menu button next to the full desktop navigation. We traced it to Polira: its tap-target fix set `display:inline-flex` on every button, overriding the page's `display:none` on the menu toggle. We fixed the delta and added a check for it.
 - **A second try alone is not the answer.** Without Polira, Haiku's own redesign pass made pages worse on the outside detector (19.92 to 22.5 findings per page).
 
 ## Accomplishments that we're proud of
@@ -74,13 +76,15 @@ Round 5 (the version we ship), 24 pages, Claude Haiku 5.5:
 - Small models need finished pieces (tokens, SVG, CSS) and exact edits, not advice.
 - Real photos help most when a camera can see the subject.
 - Measure with tools you did not write, and judge blind.
+- Check your own fixes: one of our worst regressions came from Polira's own patch.
 
 ## What's next
 
 - Run the benchmark with human judges, not only language models.
 - Judge whole pages and phone sizes, not only the first desktop screen.
 - Subject illustrations (a bowl, a cup, a jar) for the styles that use art.
-- Bring the cost down. Today a Polira run costs about 15 times as much as Haiku alone ($0.18 against $0.012 a page) and takes 3 to 4 times as long.
+- Bring the cost down. Today a Polira run costs about 15 times as much as Haiku alone ($0.19 against $0.012 a page) and takes about 4 times as long.
+- Win the styles it still loses (retro, neon, pixel, cyberpunk, art deco), and test on requests the harness was not tuned on.
 - Authenticated ratings, and ledger state shared across server processes.
 
 ## Built with
