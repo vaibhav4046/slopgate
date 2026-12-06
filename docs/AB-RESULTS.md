@@ -260,6 +260,25 @@ Every arm is Claude Haiku building the page from the one-line request, asked for
 
 **Limits of round 7.** One run per arm per request. Haiku only. axe-core measures the pages and Y's loop used it, so Y is measured by the tool it optimised against; Polira's checker is also modelled on axe-core, so neither arm is independent of it. Q's result comes from a fix made after seeing P's failures. Judges are language models. Raw runs, axe results (`axe.json`, plus `axe-settled.json` and `axe-scrolled.json`), Impeccable and hear_page results, judge verdicts and the unblinding key are in `benchmarks/ab7/`; `python benchmarks/ab7/summarize.py` recomputes the table.
 
+## Round 8: a pre-registered test of one claim, on 24 fresh requests
+
+Round 7 suggested one thing the axe-core loop does not give: pages whose colour contrast axe-core can fully check. When axe-core cannot decide a contrast result (text over an image, a gradient or an overlay) it reports the element as "needs review" rather than a violation, and a person has to check it. We wrote the plan before running anything (`benchmarks/ab8/README.md`, commit 5b7d278): 24 new requests, Polira's code frozen, the claim and the bar for believing it fixed in advance (P better than Y on this measure at p < 0.05, with no worse result on the plain axe-core count). Arms as in round 7: X asked, Y asked plus an axe-core loop, P asked plus Polira. Raw runs and results are in `benchmarks/ab8/`.
+
+| Measure (24 pages) | X asked | Y axe-core loop | P Polira |
+|---|---|---|---|
+| Pages with no serious axe-core violation | 11 | 24 | 24 |
+| Pages with some contrast axe-core could not verify | 16 | 15 | 7 |
+| Contrast elements needing manual review, total | 247 | 176 | 86 |
+| HTML_CodeSniffer, pages with no errors (pages it could read) | 16 of 23 | 21 of 24 | 22 of 22 |
+| Cost per page | $0.017 | $0.020 | $0.061 |
+
+- **Plain axe-core count: a tie** (24 against 24). Polira does not beat the axe-core loop on violations.
+- **Contrast axe-core could fully verify: Polira better in direction, short of our bar.** P had no unverifiable contrast on 17 pages and Y on 9; P only on 12 pages, Y only on 4, exact two-sided sign test p = 0.077. That is the same direction as round 7 (P 15 of 24 verifiable against Y 7) but it does **not** reach the p < 0.05 we set. Per page, P had fewer such elements than Y on 13 pages and more on 6.
+- **Pooling rounds 7 and 8** (48 requests, P held-out in both): P fully verifiable on 32 pages, Y on 16, P only 23, Y only 7, p = 0.005. This pooled figure is post hoc, because round 7 is where the hypothesis came from, so we do not rely on it; the clean statement is the round-8 result above.
+- **What the measure means, and does not.** "Needs review" is not a failure. It says the checker could not tell. Polira's palettes are solid, so axe-core can verify them; the axe-loop pages more often used gradients or images behind text, which axe-core cannot decide and the loop had no reason to remove. We did not manually check the unverified elements, so we do not know how many of them are real failures.
+- **Cost.** Polira cost about 3 times the axe-core loop this round (2.2 in round 7). HTML_CodeSniffer crashed on 3 of the 72 pages (X tidyup, P solarhome, P tidyup) and these are excluded from its row.
+- Two Polira runs (vetclinic, freightly) began before the local server was up and could not reach the tools; they were re-run once, identically, and the re-runs are the ones counted. Nothing else was re-run.
+
 ## What these numbers do not show
 
 - **Judges.** The judges are language models, not people. Two of them agreeing is evidence, not proof of what

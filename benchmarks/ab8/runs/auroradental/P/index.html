@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aurora Dental | Cosmetic Dentistry</title>
+<meta name="description" content="Aurora Dental is a cosmetic dentistry practice offering veneers, whitening, smile design and clear aligners, planned around your goals.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Italiana&family=Albert+Sans:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0c0a07;--surface:#171511;--ink:#f8f1e5;--muted:#c2bdb4;--heading:#f8f1e5;--link:#d7bf84;--accent:#d7bf84;--fill:#d7bf84;--fill-hover:#ebd397;--on-fill:#151107;--accent2:#c98f75;--line:#332e27;--field-line:#7a7366;--font-display:"Italiana",Georgia,"Times New Roman",serif;--font-body:"Albert Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--w-display:400;--step-n1:clamp(0.875rem,0.875rem + 0vw,0.875rem);--step-0:clamp(1rem,0.9643rem + 0.1786vw,1.125rem);--step-1:clamp(1.05rem,0.9963rem + 0.2686vw,1.238rem);--step-2:clamp(1.05rem,0.9454rem + 0.5229vw,1.416rem);--step-3:clamp(1.146rem,0.8186rem + 1.6371vw,2.292rem);--step-4:clamp(1.854rem,1.3243rem + 2.6486vw,3.708rem);--step-5:clamp(3rem,2.1429rem + 4.2857vw,6rem);--lh-display:1.15;--track-display:0em;--lh-body:1.7;--s-2:0.5rem;--s-3:0.75rem;--s-4:1rem;--s-5:1.5rem;--s-6:2rem;--s-7:3rem;--s-8:4rem;--section-pad:clamp(5rem,4rem + 6vw,10rem);--hero-min:88svh;--measure:62ch;--gap:var(--s-7);--r-card:0;--shadow:none;--d-fast:200ms;--d-base:300ms;--d-slow:600ms;--e-out:cubic-bezier(.25,1,.5,1);--e-inout:cubic-bezier(.45,0,.55,1)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark}}
+:root[data-theme="dark"]{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background-color:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:var(--step-0);line-height:var(--lh-body);text-wrap:pretty;overflow-x:clip;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+h1,h2,h3{font-family:var(--font-display);font-weight:var(--w-display);line-height:var(--lh-display);letter-spacing:var(--track-display);color:var(--heading);margin:0 0 var(--s-5);text-wrap:balance}
+h1{font-size:var(--step-5)}
+h2{font-size:var(--step-3)}
+h3{font-size:var(--step-1)}
+p,li{max-width:65ch}
+p{margin:0 0 var(--s-4)}
+section{padding-block:var(--section-pad);padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
+small,figcaption{font-size:var(--step-n1);color:var(--muted)}
+a{color:var(--link);text-underline-offset:.2em}
+a:hover{color:var(--ink)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+img,svg{display:block;max-inline-size:100%;block-size:auto}
+.g>*{min-inline-size:0}
+
+/* skip link */
+.skip{position:absolute;left:-999px;top:auto;z-index:20;background:var(--fill);color:var(--on-fill);padding:.75rem 1rem;text-decoration:none}
+.skip:focus{left:1rem;top:1rem}
+
+/* header and nav */
+.site-header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s-3) var(--s-5);padding-block:var(--s-3);padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px));border-bottom:1px solid var(--line);background:var(--bg)}
+.brand{font-family:var(--font-display);font-size:var(--step-2);color:var(--heading);text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.brand:hover{color:var(--accent)}
+nav ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-2) var(--s-4)}
+nav a{display:inline-flex;align-items:center;min-height:44px;padding-inline:.5rem;color:var(--ink);text-decoration:none}
+nav a:hover{color:var(--link);text-decoration:underline;text-underline-offset:.3em}
+
+/* buttons and links */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-inline-size:44px;padding:.75em 1.4em;border:2px solid var(--ink);border-radius:0;background:var(--fill);color:var(--on-fill);font:600 var(--step-0)/1 var(--font-body);text-decoration:none;cursor:pointer;transition:transform var(--d-fast) var(--e-out),background-color var(--d-fast),color var(--d-fast)}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn:active{transform:translate3d(0,1px,0)}
+.text-link{display:inline-flex;align-items:center;min-height:44px;color:var(--link);font-weight:600}
+.text-link:hover{color:var(--ink)}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-4) var(--s-6);margin-block:var(--s-6) 0}
+
+/* hero */
+.hero{min-block-size:var(--hero-min);padding-block:0;padding-inline:0}
+.g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-block-size:92svh;align-items:stretch}
+.hero-copy{display:flex;flex-direction:column;justify-content:center;padding:clamp(3rem,6vw,6rem) max(16px,5vw) clamp(3rem,6vw,6rem) max(16px,env(safe-area-inset-left,0px))}
+.g>:nth-child(2){block-size:100%;overflow:hidden;background:var(--bg)}
+.g>:nth-child(2)>*{block-size:100%;object-fit:cover}
+.hero .art{min-block-size:min(28rem,60svh);inline-size:100%;block-size:100%}
+.lead{font-size:var(--step-1);color:var(--muted);max-width:65ch}
+.meta{margin-top:var(--s-6);color:var(--muted);font-size:var(--step-n1);letter-spacing:.02em}
+
+/* motion (reduced-motion safe) */
+@media (prefers-reduced-motion:no-preference){
+  .rv{animation:fade var(--d-slow) var(--e-out) both;animation-delay:calc(var(--i,0)*90ms)}
+  @keyframes fade{from{opacity:0}}
+  @supports (animation-timeline: view()){main section>*{animation:reveal linear forwards;animation-timeline:view();animation-range:entry 0% entry 40%}}
+  @keyframes reveal{from{transform:translate3d(0,1.5rem,0)}}
+  .draw path,.draw rect{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 650ms var(--e-out) forwards;animation-delay:calc(var(--k,0)*20ms)}
+  @keyframes draw{to{stroke-dashoffset:0}}
+}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}}
+@media (prefers-contrast:more){:root{--muted:var(--ink);--line:currentColor}}
+@media (forced-colors:active){.btn{border:1px solid}}
+
+/* sections */
+.intro{max-width:60ch}
+.service-list{list-style:none;margin:var(--s-6) 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:var(--s-6) var(--s-7)}
+.service-list li{border-top:1px solid var(--line);padding-top:var(--s-5)}
+.service-list h3{margin-bottom:var(--s-3)}
+.service-list p{color:var(--muted);margin:0}
+.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:var(--s-7);align-items:start}
+.principles{list-style:none;margin:0;padding:0}
+.principles li{padding-block:var(--s-4);border-top:1px solid var(--line)}
+.principles li:last-child{border-bottom:1px solid var(--line)}
+.steps{margin:0;padding-inline-start:1.5em;display:grid;gap:var(--s-6)}
+.steps li{padding-inline-start:var(--s-3)}
+.steps h3{margin-bottom:var(--s-2)}
+.steps p{color:var(--muted);margin:0}
+.dark-band{background:var(--surface)}
+
+/* consultation form */
+.consult{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:var(--s-5) var(--s-6);margin-top:var(--s-6);max-width:52rem}
+.field{display:flex;flex-direction:column;gap:var(--s-2);min-inline-size:0}
+.field.wide{grid-column:1/-1}
+label{font-weight:600;color:var(--ink)}
+input,select,textarea{font:inherit;font-size:var(--step-0);color:var(--ink);background:var(--surface);border:1px solid var(--field-line);border-radius:0;padding:var(--s-3) var(--s-4);min-block-size:44px;inline-size:100%;max-inline-size:100%}
+textarea{min-block-size:9rem;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-color:var(--accent)}
+.form-actions{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-4) var(--s-5)}
+.status{min-block-size:1.7em;color:var(--ink);margin:0}
+.hint{color:var(--muted);font-size:var(--step-n1);margin:0}
+
+/* footer */
+.site-footer{border-top:1px solid var(--line);padding-block:var(--s-7);padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px));display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--s-5) var(--s-6);align-items:center}
+.site-footer p{margin:0;color:var(--muted);font-size:var(--step-n1)}
+.site-footer nav ul{gap:var(--s-2) var(--s-5)}
+
+/* narrow screens */
+@media (max-width:48rem){
+  .g{grid-template-columns:minmax(0,1fr)}
+  .g>:nth-child(2){min-block-size:20rem}
+  .hero-copy{padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px));padding-block:var(--s-7)}
+  .hero{min-block-size:0}
+  .g{min-block-size:0}
+  nav ul{gap:var(--s-1,0.25rem) var(--s-3)}
+  .site-header{justify-content:center;text-align:center}
+}
+:root{--s-1:.25rem;--s-2:.5rem;--s-3:.75rem;--s-4:1rem;--s-5:1.5rem;--s-6:2rem;--s-7:3rem;--s-8:4rem}
+body{font-size:clamp(1rem,.95rem + .25vw,1.125rem)}
+section#top{padding-block:clamp(3rem,6vw,6rem) clamp(4rem,7vw,8rem)}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <a class="brand" href="#top">Aurora Dental</a>
+  <nav aria-label="Primary">
+    <ul>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#practice">The practice</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#consult">Consultation</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="g">
+      <div class="hero-copy">
+        <h1 id="hero-title" class="rv" style="--i:0">A smile composed with precision and care.</h1>
+        <p class="lead rv" style="--i:1">Aurora Dental plans cosmetic treatment around your face, your goals and your comfort, from the first consultation to the final refinement.</p>
+        <div class="actions rv" style="--i:2">
+          <a class="btn" href="#consult">Book a consultation</a>
+          <a class="text-link" href="#services">Explore services</a>
+        </div>
+        <p class="meta rv" style="--i:3">Porcelain veneers &middot; Whitening &middot; Smile design &middot; Clear aligners</p>
+      </div>
+      <svg class="art draw" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect width="1200" height="640" fill="#0c0a07"/><g fill="none" stroke="#d7bf84" stroke-width="1.2"><path d="M583 650L205 650" pathLength="1" style="--k:0"/><path d="M584 642L49 582" pathLength="1" style="--k:1"/><path d="M585 634L217 550" pathLength="1" style="--k:2"/><path d="M587 627L79 449" pathLength="1" style="--k:3"/><path d="M590 620L250 456" pathLength="1" style="--k:4"/><path d="M594 613L138 327" pathLength="1" style="--k:5"/><path d="M599 606L303 371" pathLength="1" style="--k:6"/><path d="M604 601L223 220" pathLength="1" style="--k:7"/><path d="M610 595L374 300" pathLength="1" style="--k:8"/><path d="M616 591L330 135" pathLength="1" style="--k:9"/><path d="M623 587L459 246" pathLength="1" style="--k:10"/><path d="M630 584L452 76" pathLength="1" style="--k:11"/><path d="M638 582L554 213" pathLength="1" style="--k:12"/><path d="M645 580L585 46" pathLength="1" style="--k:13"/><path d="M653 580L653 202" pathLength="1" style="--k:14"/><path d="M661 580L721 46" pathLength="1" style="--k:15"/><path d="M669 582L753 213" pathLength="1" style="--k:16"/><path d="M676 584L854 76" pathLength="1" style="--k:17"/><path d="M684 587L848 246" pathLength="1" style="--k:18"/><path d="M691 591L977 135" pathLength="1" style="--k:19"/><path d="M697 595L933 300" pathLength="1" style="--k:20"/><path d="M703 601L1083 220" pathLength="1" style="--k:21"/><path d="M708 606L1004 371" pathLength="1" style="--k:22"/><path d="M713 613L1168 327" pathLength="1" style="--k:23"/><path d="M716 620L1057 456" pathLength="1" style="--k:24"/><path d="M719 627L1227 449" pathLength="1" style="--k:25"/><path d="M722 634L1090 550" pathLength="1" style="--k:26"/><path d="M723 642L1257 582" pathLength="1" style="--k:27"/><path d="M723 650L1101 650" pathLength="1" style="--k:28"/><path d="M474 650A179 179 0 0 1 832 650" pathLength="1" style="--k:28"/><path d="M365 650A288 288 0 0 1 941 650" pathLength="1" style="--k:29"/><path d="M256 650A397 397 0 0 1 1050 650" pathLength="1" style="--k:30"/><rect x="22" y="22" width="1156" height="596" pathLength="1" style="--k:32"/><rect x="34" y="34" width="1132" height="572" pathLength="1" style="--k:33"/></g><polygon points="453,650 453,610 513,610 513,570 583,570 583,530 723,530 723,570 793,570 793,610 853,610 853,650" fill="#171511" stroke="#d7bf84" stroke-width="1.2"/></svg>
+    </div>
+  </section>
+
+  <section id="services" aria-labelledby="services-title">
+    <h2 id="services-title">Services</h2>
+    <p class="intro">Each treatment is designed for the individual. We recommend only what your examination and your goals support.</p>
+    <ul class="service-list">
+      <li>
+        <h3>Porcelain veneers</h3>
+        <p>Thin, custom-made porcelain shells that refine shape, colour and alignment while keeping a natural translucency.</p>
+      </li>
+      <li>
+        <h3>Professional whitening</h3>
+        <p>Supervised whitening planned around enamel health and the shade you want to reach.</p>
+      </li>
+      <li>
+        <h3>Smile design</h3>
+        <p>A digital preview of the proposed result, so every decision is visible before treatment begins.</p>
+      </li>
+      <li>
+        <h3>Clear aligners</h3>
+        <p>Discreet tooth alignment, with progress reviewed at each stage of your plan.</p>
+      </li>
+    </ul>
+  </section>
+
+  <section id="practice" class="dark-band" aria-labelledby="practice-title">
+    <div class="split">
+      <div>
+        <h2 id="practice-title">Quiet rooms, deliberate work.</h2>
+        <p>Every plan begins with listening. We take the time to explain options, timing and costs in writing before anything is scheduled, so you can decide with full information.</p>
+      </div>
+      <ul class="principles">
+        <li><strong>Examination first.</strong> <span>No treatment is proposed until your teeth, gums and bite have been assessed.</span></li>
+        <li><strong>Options in writing.</strong> <span>You receive each recommended option with its timing and cost.</span></li>
+        <li><strong>Refinement included.</strong> <span>We review the result with you and adjust what does not feel right.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="process" aria-labelledby="process-title">
+    <h2 id="process-title">How treatment begins</h2>
+    <ol class="steps">
+      <li>
+        <h3>Consultation</h3>
+        <p>We discuss what you would like to change and why, and examine your teeth and gums.</p>
+      </li>
+      <li>
+        <h3>Smile plan</h3>
+        <p>You see a digital preview of the options, with the timing and cost of each.</p>
+      </li>
+      <li>
+        <h3>Treatment</h3>
+        <p>Your chosen plan is carried out in stages, with time to check comfort and fit.</p>
+      </li>
+      <li>
+        <h3>Refinement</h3>
+        <p>We review the finished result together and make any final adjustments.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section id="consult" class="dark-band" aria-labelledby="consult-title">
+    <h2 id="consult-title">Begin with a consultation</h2>
+    <p>Tell us a little about yourself and the change you have in mind. We will be in touch to confirm a time.</p>
+    <form class="consult" id="consult-form" novalidate>
+      <div class="field">
+        <label for="f-name">Full name <span aria-hidden="true">*</span></label>
+        <input id="f-name" name="name" type="text" autocomplete="name" required aria-required="true">
+      </div>
+      <div class="field">
+        <label for="f-email">Email address <span aria-hidden="true">*</span></label>
+        <input id="f-email" name="email" type="email" autocomplete="email" required aria-required="true">
+      </div>
+      <div class="field">
+        <label for="f-phone">Phone number <span class="hint">(optional)</span></label>
+        <input id="f-phone" name="phone" type="tel" autocomplete="tel">
+      </div>
+      <div class="field">
+        <label for="f-service">Service of interest</label>
+        <select id="f-service" name="service">
+          <option value="">Not sure yet</option>
+          <option value="veneers">Porcelain veneers</option>
+          <option value="whitening">Professional whitening</option>
+          <option value="smile-design">Smile design</option>
+          <option value="aligners">Clear aligners</option>
+        </select>
+      </div>
+      <div class="field wide">
+        <label for="f-message">What would you like to change?</label>
+        <textarea id="f-message" name="message" rows="5"></textarea>
+      </div>
+      <div class="form-actions">
+        <button class="btn" type="submit">Request consultation</button>
+        <p class="status" id="form-status" role="status" aria-live="polite"></p>
+      </div>
+    </form>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <p>&copy; 2026 Aurora Dental. Cosmetic dentistry.</p>
+  <nav aria-label="Footer">
+    <ul>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#consult">Consultation</a></li>
+    </ul>
+  </nav>
+</footer>
+
+<script>
+(function () {
+  var form = document.getElementById('consult-form');
+  var status = document.getElementById('form-status');
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    if (!form.checkValidity()) {
+      status.textContent = 'Please complete the highlighted fields: name and email are required.';
+      var firstInvalid = form.querySelector(':invalid');
+      if (firstInvalid) firstInvalid.focus();
+      return;
+    }
+    var name = form.elements.name.value.trim();
+    status.textContent = 'Thank you, ' + name + '. We will be in touch to confirm your consultation.';
+    form.reset();
+  });
+})();
+</script>
+</body>
+</html>

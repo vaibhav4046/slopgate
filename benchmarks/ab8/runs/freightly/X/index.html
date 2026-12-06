@@ -1,0 +1,846 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Freightly: Freight tracking for logistics teams</title>
+<meta name="description" content="Freightly gives logistics teams one live view of every ocean, air, road and rail shipment, with exception alerts and shared views for ops, sales and customers.">
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #0C0F14;
+    --surface: #141A22;
+    --surface-2: #1B232E;
+    --line: #2A3441;
+    --input-line: #6B7889;
+    --fg: #F3EFE7;
+    --muted: #B4BDC9;
+    --accent: #F2B33D;
+    --accent-ink: #0C0F14;
+    --focus: #7FD1FF;
+    --ok: #7ED9A4;
+    --warn: #FF9B8A;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font: 1rem/1.6 var(--sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  img, svg { max-width: 100%; }
+  a { color: inherit; }
+  h1, h2, h3, p { margin: 0; }
+  h1, h2 { font-family: var(--serif); font-weight: 400; letter-spacing: -0.015em; line-height: 1.08; }
+  h3 { font-size: 1.125rem; font-weight: 600; line-height: 1.3; }
+
+  :focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  .skip-link {
+    position: absolute;
+    left: 16px;
+    top: -100px;
+    z-index: 100;
+    background: var(--accent);
+    color: var(--accent-ink);
+    padding: 12px 18px;
+    border-radius: 8px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .skip-link:focus { top: 16px; }
+
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+  }
+
+  .wrap {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding-inline: max(20px, env(safe-area-inset-left, 0px)) max(20px, env(safe-area-inset-right, 0px));
+  }
+  @media (min-width: 720px) {
+    .wrap { padding-inline: max(40px, env(safe-area-inset-left, 0px)) max(40px, env(safe-area-inset-right, 0px)); }
+  }
+
+  .eyebrow {
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 0 22px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    font: 600 1rem/1 var(--sans);
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  }
+  .btn-primary { background: var(--accent); color: var(--accent-ink); }
+  .btn-primary:hover { background: #FFC45C; }
+  .btn-ghost { background: transparent; color: var(--fg); border-color: var(--input-line); }
+  .btn-ghost:hover { background: var(--surface-2); }
+
+  /* Header */
+  .site-header {
+    padding-top: env(safe-area-inset-top, 0px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 24px;
+    padding-block: 14px;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 1.125rem;
+    text-decoration: none;
+    min-height: 44px;
+  }
+  .brand .mark { width: 28px; height: 28px; color: var(--accent); flex: none; }
+  .nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 6px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .nav-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 12px;
+    border-radius: 8px;
+    color: var(--muted);
+    text-decoration: none;
+  }
+  .nav-links a:hover { color: var(--fg); background: var(--surface); }
+  .nav-links .btn { min-height: 44px; padding: 0 18px; margin-left: 6px; }
+  .nav-links .btn.btn-primary,
+  .nav-links .btn.btn-primary:hover { color: var(--accent-ink); background: var(--accent); }
+  .nav-links .btn.btn-primary:hover { background: #FFC45C; }
+
+  /* Hero */
+  .hero {
+    position: relative;
+    padding-block: clamp(48px, 9vw, 112px) clamp(56px, 8vw, 96px);
+    background:
+      radial-gradient(60% 60% at 85% 0%, rgba(242, 179, 61, 0.14), transparent 70%),
+      var(--bg);
+    overflow: hidden;
+  }
+  .hero-grid {
+    display: grid;
+    gap: 56px;
+    align-items: center;
+  }
+  @media (min-width: 900px) {
+    .hero-grid { grid-template-columns: 1.05fr 0.95fr; gap: 64px; }
+  }
+  .hero h1 {
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    margin-top: 18px;
+    max-width: 14ch;
+  }
+  .lede {
+    margin-top: 24px;
+    font-size: clamp(1.0625rem, 1.6vw, 1.25rem);
+    color: var(--muted);
+    max-width: 52ch;
+  }
+  .cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 36px;
+  }
+  .proof {
+    margin-top: 40px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    list-style: none;
+    padding: 0;
+  }
+  .proof li {
+    padding: 6px 14px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-size: 0.9375rem;
+    color: var(--muted);
+  }
+
+  /* Tracker card */
+  .tracker {
+    margin: 0;
+    background: linear-gradient(180deg, var(--surface-2), var(--surface));
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 24px;
+    box-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.7);
+  }
+  .tracker-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .tracker .label { font-size: 0.8125rem; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; }
+  .tracker .id { font-family: var(--serif); font-size: 1.5rem; margin-top: 2px; }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 32px;
+    padding: 0 12px;
+    border-radius: 999px;
+    background: rgba(126, 217, 164, 0.14);
+    color: var(--ok);
+    font-size: 0.875rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .route {
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 0.9375rem;
+  }
+  .steps {
+    list-style: none;
+    margin: 16px 0 0;
+    padding: 0;
+  }
+  .steps li {
+    position: relative;
+    display: grid;
+    grid-template-columns: 24px 1fr auto;
+    align-items: center;
+    gap: 12px;
+    padding-block: 10px;
+  }
+  .steps li:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    left: 11px;
+    top: 34px;
+    bottom: -10px;
+    width: 2px;
+    background: var(--line);
+  }
+  .steps .dot {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+    border: 2px solid var(--input-line);
+    color: var(--muted);
+    background: var(--surface);
+  }
+  .steps .done .dot { background: var(--ok); border-color: var(--ok); color: var(--accent-ink); }
+  .steps .current .dot { border-color: var(--accent); box-shadow: 0 0 0 4px rgba(242, 179, 61, 0.2); color: var(--accent); }
+  .steps .name { font-weight: 600; }
+  .steps .state { font-size: 0.875rem; color: var(--muted); text-align: right; }
+  .steps .current .state { color: var(--accent); font-weight: 600; }
+  .caption { margin-top: 12px; font-size: 0.8125rem; color: var(--muted); }
+
+  /* Sections */
+  section.block { padding-block: clamp(64px, 9vw, 112px); border-top: 1px solid var(--line); }
+  .section-head { max-width: 640px; }
+  .section-head h2 { font-size: clamp(2rem, 4vw, 3rem); margin-top: 14px; }
+  .section-head p { margin-top: 16px; color: var(--muted); font-size: 1.0625rem; }
+
+  .features {
+    list-style: none;
+    padding: 0;
+    margin: 48px 0 0;
+    display: grid;
+    gap: 16px;
+  }
+  @media (min-width: 640px) { .features { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1000px) { .features { grid-template-columns: repeat(3, 1fr); } }
+  .feature {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 28px;
+    min-width: 0;
+  }
+  .feature .icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--surface-2);
+    display: grid;
+    place-items: center;
+    color: var(--accent);
+    margin-bottom: 20px;
+  }
+  .feature .icon svg { width: 22px; height: 22px; }
+  .feature p { margin-top: 10px; color: var(--muted); font-size: 0.975rem; }
+
+  /* How it works */
+  .steps-how {
+    list-style: none;
+    padding: 0;
+    margin: 48px 0 0;
+    display: grid;
+    gap: 0;
+    counter-reset: how;
+  }
+  @media (min-width: 860px) {
+    .steps-how { grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  }
+  .steps-how li {
+    counter-increment: how;
+    padding: 28px 0;
+    border-top: 1px solid var(--line);
+    min-width: 0;
+  }
+  @media (min-width: 860px) { .steps-how li { padding-right: 16px; } }
+  .steps-how li::before {
+    content: counter(how, decimal-leading-zero);
+    display: block;
+    font-family: var(--serif);
+    font-size: 2.5rem;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 16px;
+  }
+  .steps-how p { margin-top: 10px; color: var(--muted); }
+
+  .chips {
+    list-style: none;
+    padding: 0;
+    margin: 28px 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .chips li {
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    font-size: 0.9375rem;
+  }
+
+  /* Contact form */
+  .contact-grid {
+    display: grid;
+    gap: 48px;
+  }
+  @media (min-width: 900px) {
+    .contact-grid { grid-template-columns: 0.9fr 1.1fr; gap: 72px; align-items: start; }
+  }
+  .contact-copy p { margin-top: 16px; color: var(--muted); }
+  .contact-copy ul { color: var(--muted); padding-left: 1.2em; margin: 24px 0 0; }
+  .contact-copy li + li { margin-top: 8px; }
+
+  .form-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: clamp(20px, 4vw, 36px);
+    min-width: 0;
+  }
+  .form-grid {
+    display: grid;
+    gap: 20px;
+  }
+  @media (min-width: 620px) {
+    .form-grid.two { grid-template-columns: 1fr 1fr; }
+  }
+  .field { display: grid; gap: 8px; min-width: 0; }
+  .field label { font-weight: 600; }
+  .field .req { color: var(--muted); font-weight: 400; font-size: 0.875rem; margin-left: 6px; }
+  .field .hint { font-size: 0.875rem; color: var(--muted); }
+  .field .error { font-size: 0.875rem; color: var(--warn); font-weight: 600; min-height: 0; }
+  .field .error:empty { display: none; }
+
+  input, select, textarea {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 14px;
+    background: var(--bg);
+    color: var(--fg);
+    border: 1px solid var(--input-line);
+    border-radius: 10px;
+    font: 1rem/1.4 var(--sans);
+  }
+  textarea { min-height: 112px; resize: vertical; }
+  select {
+    appearance: none;
+    background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%),
+      linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+    background-position: calc(100% - 20px) 50%, calc(100% - 14px) 50%;
+    background-size: 6px 6px, 6px 6px;
+    background-repeat: no-repeat;
+    padding-right: 40px;
+  }
+  input::placeholder, textarea::placeholder { color: #8D98A8; }
+  input[aria-invalid="true"], select[aria-invalid="true"], textarea[aria-invalid="true"] {
+    border-color: var(--warn);
+    border-width: 2px;
+  }
+  input:focus-visible, select:focus-visible, textarea:focus-visible { outline-offset: 2px; }
+
+  .error-summary {
+    margin-bottom: 20px;
+    padding: 16px 18px;
+    border: 1px solid var(--warn);
+    border-radius: 12px;
+    background: rgba(255, 155, 138, 0.08);
+  }
+  .error-summary h3 { color: var(--warn); }
+  .error-summary ul { margin: 8px 0 0; padding-left: 1.2em; }
+  .error-summary a { color: var(--fg); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+
+  .form-foot {
+    margin-top: 24px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px 20px;
+  }
+  .form-foot .btn { min-width: 200px; }
+  .form-foot .legal { font-size: 0.875rem; color: var(--muted); }
+  .form-status {
+    margin-top: 20px;
+    padding: 16px 18px;
+    border-radius: 12px;
+    background: rgba(126, 217, 164, 0.12);
+    color: var(--fg);
+  }
+  .form-status:empty { display: none; }
+
+  /* Footer */
+  .site-footer {
+    border-top: 1px solid var(--line);
+    padding-block: 32px 40px;
+    color: var(--muted);
+    font-size: 0.9375rem;
+  }
+  .foot-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px 24px;
+  }
+  .foot-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 8px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .foot-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 10px;
+    color: var(--muted);
+    border-radius: 8px;
+  }
+  .foot-links a:hover { color: var(--fg); }
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Freightly home">
+      <svg class="mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M3 6h11v9H3z M14 9h4l3 3v3h-7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+        <circle cx="7" cy="17.5" r="2" fill="currentColor"/>
+        <circle cx="17" cy="17.5" r="2" fill="currentColor"/>
+      </svg>
+      <span>Freightly</span>
+    </a>
+    <nav aria-label="Primary">
+      <ul class="nav-links">
+        <li><a href="#features">Product</a></li>
+        <li><a href="#how-it-works">How it works</a></li>
+        <li><a href="#teams">Teams</a></li>
+        <li><a href="#demo" class="btn btn-primary">Book a demo</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Freight tracking for logistics teams</p>
+        <h1 id="hero-title">Know where every load is, before your customer asks.</h1>
+        <p class="lede">Freightly brings ocean, air, road and rail shipments into one live view. Your ops, sales and customer teams see the same status, the same ETA and the same exceptions, without another spreadsheet.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#demo">Book a demo</a>
+          <a class="btn btn-ghost" href="#how-it-works">See how it works</a>
+        </div>
+        <ul class="proof" aria-label="What Freightly connects to">
+          <li>Ocean</li>
+          <li>Air</li>
+          <li>Road</li>
+          <li>Rail</li>
+          <li>Carrier APIs</li>
+        </ul>
+      </div>
+
+      <figure class="tracker" aria-label="Example shipment tracker">
+        <div class="tracker-head">
+          <div>
+            <p class="label">Shipment</p>
+            <p class="id">FRT-48213</p>
+          </div>
+          <span class="pill">On schedule</span>
+        </div>
+        <p class="route">Shanghai (CNSHA) to Rotterdam (NLRTM), 40ft reefer</p>
+        <ol class="steps">
+          <li class="done">
+            <span class="dot" aria-hidden="true">&#10003;</span>
+            <span class="name">Booking confirmed</span>
+            <span class="state">Done, 2 Nov</span>
+          </li>
+          <li class="done">
+            <span class="dot" aria-hidden="true">&#10003;</span>
+            <span class="name">Vessel departed origin</span>
+            <span class="state">Done, 6 Nov</span>
+          </li>
+          <li class="current" aria-current="step">
+            <span class="dot" aria-hidden="true"></span>
+            <span class="name">In transit</span>
+            <span class="state">In progress, ETA 14 Dec</span>
+          </li>
+          <li>
+            <span class="dot" aria-hidden="true"></span>
+            <span class="name">Customs clearance</span>
+            <span class="state">Pending</span>
+          </li>
+          <li>
+            <span class="dot" aria-hidden="true"></span>
+            <span class="name">Delivered to consignee</span>
+            <span class="state">Pending</span>
+          </li>
+        </ol>
+        <figcaption class="caption">Illustrative example. Shipment data shown is sample only.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="block" id="features" aria-labelledby="features-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Product</p>
+        <h2 id="features-title">One source of truth for every move.</h2>
+        <p>Stop chasing carriers by email. Freightly pulls status from the systems you already use and tells you when something needs a decision.</p>
+      </div>
+
+      <ul class="features">
+        <li class="feature">
+          <span class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 3 2.5 15 0 18M12 3c-2.5 3-2.5 15 0 18"/></svg>
+          </span>
+          <h3>Live multimodal tracking</h3>
+          <p>Ocean, air, road and rail in one timeline, with positions, milestones and ETAs refreshed as carriers report them.</p>
+        </li>
+        <li class="feature">
+          <span class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2.5 20h19L12 3z"/><path d="M12 10v4M12 17.5v.01"/></svg>
+          </span>
+          <h3>Exceptions that matter</h3>
+          <p>Get alerted to missed cut-offs, port congestion and dwell time, ranked by the revenue and customers they affect.</p>
+        </li>
+        <li class="feature">
+          <span class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c.6-3.2 3-5 6-5s5.4 1.8 6 5M15 15c2.4 0 4.5 1.5 5 4.5"/></svg>
+          </span>
+          <h3>Shared views for every team</h3>
+          <p>Give operations, sales and customers the level of detail each one needs, from one record, with no double entry.</p>
+        </li>
+        <li class="feature">
+          <span class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h13"/><circle cx="19" cy="12" r="1.5"/></svg>
+          </span>
+          <h3>Carrier-agnostic data</h3>
+          <p>Connect your carriers, forwarders and brokers through standard feeds, EDI and APIs. Switching carriers does not reset your history.</p>
+        </li>
+        <li class="feature">
+          <span class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="16" rx="2"/><path d="M9 9h6M9 13h6M9 17h3"/></svg>
+          </span>
+          <h3>Audit-ready history</h3>
+          <p>Every status change is time-stamped and attributed, so disputes, claims and quarterly reviews start with the facts.</p>
+        </li>
+        <li class="feature">
+          <span class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7 4 12l5 5M15 7l5 5-5 5M13.5 4.5l-3 15"/></svg>
+          </span>
+          <h3>API and webhooks</h3>
+          <p>Push shipment events into your TMS, ERP or customer portal with documented endpoints and signed webhooks.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block" id="how-it-works" aria-labelledby="how-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">How it works</p>
+        <h2 id="how-title">Live in days, not quarters.</h2>
+        <p>Most teams are tracking their first lanes within a week. Freightly fits around the workflows you already run.</p>
+      </div>
+
+      <ol class="steps-how">
+        <li>
+          <h3>Connect your carriers</h3>
+          <p>Link the ocean lines, airlines, road carriers and forwarders you use. We map their status codes to one shared set of milestones.</p>
+        </li>
+        <li>
+          <h3>Load your shipments</h3>
+          <p>Import bookings from a file, your TMS, or the API. Freightly matches each one to carrier references automatically.</p>
+        </li>
+        <li>
+          <h3>Track and act</h3>
+          <p>Work from one queue of exceptions, share the ETA with customers in a single click, and close the loop on every delay.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="block" id="teams" aria-labelledby="teams-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Teams</p>
+        <h2 id="teams-title">Built for the people who move freight.</h2>
+        <p>Freightly is designed around the daily work of each role, not around a generic dashboard.</p>
+      </div>
+      <ul class="chips" aria-label="Teams Freightly is built for">
+        <li>Logistics operations</li>
+        <li>Freight brokers</li>
+        <li>Shippers and importers</li>
+        <li>Third-party logistics (3PL)</li>
+        <li>Customer service</li>
+        <li>Finance and audit</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block" id="demo" aria-labelledby="demo-title">
+    <div class="wrap contact-grid">
+      <div class="contact-copy">
+        <p class="eyebrow">Book a demo</p>
+        <h2 id="demo-title" style="font-size: clamp(2rem, 4vw, 3rem); margin-top: 14px;">See your own lanes in a 20-minute walkthrough.</h2>
+        <p>Tell us a little about your team. We will set up a session with someone who works in freight every day.</p>
+        <ul>
+          <li>We bring a sample dataset, or your own shipments if you share them.</li>
+          <li>No commitment and no card required.</li>
+          <li>A written summary of what we covered, sent the same day.</li>
+        </ul>
+      </div>
+
+      <div class="form-card">
+        <form id="demo-form" novalidate>
+          <div id="error-summary" class="error-summary" tabindex="-1" hidden>
+            <h3>Please fix the following before sending:</h3>
+            <ul id="error-list"></ul>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-grid two">
+              <div class="field">
+                <label for="name">Full name <span class="req">(required)</span></label>
+                <input id="name" name="name" type="text" autocomplete="name" aria-describedby="name-error" required>
+                <p id="name-error" class="error" role="none"></p>
+              </div>
+              <div class="field">
+                <label for="email">Work email <span class="req">(required)</span></label>
+                <input id="email" name="email" type="email" autocomplete="email" inputmode="email" aria-describedby="email-hint email-error" required>
+                <p id="email-hint" class="hint">We will use this to schedule your session.</p>
+                <p id="email-error" class="error" role="none"></p>
+              </div>
+            </div>
+
+            <div class="form-grid two">
+              <div class="field">
+                <label for="company">Company <span class="req">(required)</span></label>
+                <input id="company" name="company" type="text" autocomplete="organization" aria-describedby="company-error" required>
+                <p id="company-error" class="error" role="none"></p>
+              </div>
+              <div class="field">
+                <label for="volume">Shipments per month</label>
+                <select id="volume" name="volume">
+                  <option value="">Choose a range</option>
+                  <option value="under-100">Under 100</option>
+                  <option value="100-500">100 to 500</option>
+                  <option value="500-2000">500 to 2,000</option>
+                  <option value="over-2000">Over 2,000</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="message">What would you like to track? <span class="req">(optional)</span></label>
+              <textarea id="message" name="message" rows="4" aria-describedby="message-hint"></textarea>
+              <p id="message-hint" class="hint">For example: lanes, modes, carriers or the reports you need.</p>
+            </div>
+          </div>
+
+          <div class="form-foot">
+            <button type="submit" class="btn btn-primary">Request my demo</button>
+            <p class="legal">By submitting, you agree to be contacted about Freightly. We never share your details.</p>
+          </div>
+
+          <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap foot-grid">
+    <p>&copy; 2026 Freightly. Freight tracking for logistics teams.</p>
+    <nav aria-label="Footer">
+      <ul class="foot-links">
+        <li><a href="#features">Product</a></li>
+        <li><a href="#how-it-works">How it works</a></li>
+        <li><a href="#teams">Teams</a></li>
+        <li><a href="#demo">Contact</a></li>
+        <li><a href="#top">Back to top</a></li>
+      </ul>
+    </nav>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var form = document.getElementById('demo-form');
+    var summary = document.getElementById('error-summary');
+    var list = document.getElementById('error-list');
+    var status = document.getElementById('form-status');
+    var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    var rules = [
+      { id: 'name', label: 'Full name', test: function (v) { return v.trim() !== ''; }, msg: 'Enter your full name.' },
+      { id: 'email', label: 'Work email', test: function (v) { return emailPattern.test(v.trim()); }, msg: 'Enter a valid work email, for example name@company.com.' },
+      { id: 'company', label: 'Company', test: function (v) { return v.trim() !== ''; }, msg: 'Enter your company name.' }
+    ];
+
+    function clearError(field) {
+      var err = document.getElementById(field.id + '-error');
+      field.removeAttribute('aria-invalid');
+      if (err) err.textContent = '';
+    }
+
+    function setError(field, msg) {
+      var err = document.getElementById(field.id + '-error');
+      field.setAttribute('aria-invalid', 'true');
+      if (err) err.textContent = msg;
+    }
+
+    // Clear an error as soon as the field is corrected.
+    rules.forEach(function (rule) {
+      var field = document.getElementById(rule.id);
+      field.addEventListener('input', function () {
+        if (field.getAttribute('aria-invalid') === 'true' && rule.test(field.value)) {
+          clearError(field);
+        }
+      });
+    });
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      status.textContent = '';
+
+      var problems = [];
+      rules.forEach(function (rule) {
+        var field = document.getElementById(rule.id);
+        if (!rule.test(field.value)) {
+          setError(field, rule.msg);
+          problems.push({ field: field, msg: rule.msg });
+        } else {
+          clearError(field);
+        }
+      });
+
+      if (problems.length) {
+        list.textContent = '';
+        problems.forEach(function (p) {
+          var li = document.createElement('li');
+          var a = document.createElement('a');
+          a.href = '#' + p.field.id;
+          a.textContent = p.msg;
+          li.appendChild(a);
+          list.appendChild(li);
+        });
+        summary.hidden = false;
+        summary.focus();
+        return;
+      }
+
+      summary.hidden = true;
+      list.textContent = '';
+      var name = document.getElementById('name').value.trim().split(' ')[0];
+      status.textContent = 'Thanks, ' + name + '. Your request is noted. A Freightly specialist will reply within one business day.';
+      form.reset();
+    });
+
+    // Let the error links move focus to the matching field.
+    list.addEventListener('click', function (event) {
+      var link = event.target.closest('a');
+      if (!link) return;
+      event.preventDefault();
+      var target = document.getElementById(link.getAttribute('href').slice(1));
+      if (target) target.focus();
+    });
+  })();
+</script>
+</body>
+</html>

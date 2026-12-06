@@ -1,0 +1,603 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Elm Street Primary School</title>
+<meta name="description" content="Elm Street Primary School: term dates, admissions, and how to visit us.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap">
+<style>
+  :root {
+    color-scheme: light;
+    --paper: #F6F1E7;
+    --card: #FFFCF5;
+    --ink: #1C2B24;
+    --muted: #4B5C53;
+    --brass: #8A5A12;
+    --line: #D8CDB6;
+    --green: #1C2B24;
+    --on-green: #F6F1E7;
+    --gold: #E8C27A;
+    --focus: #8A5A12;
+    --serif: "Fraunces", Georgia, "Times New Roman", serif;
+    --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+  }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 400 1rem/1.6 var(--sans);
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  img, svg { max-width: 100%; }
+  h1, h2, h3 { font-family: var(--serif); line-height: 1.1; margin: 0 0 .5em; font-weight: 600; letter-spacing: -.01em; }
+  h1 { font-size: clamp(2.4rem, 6vw, 4.6rem); font-weight: 600; }
+  h2 { font-size: clamp(1.9rem, 4vw, 2.8rem); }
+  h3 { font-size: 1.35rem; }
+  p { margin: 0 0 1em; }
+  em { font-style: italic; color: var(--brass); }
+  a { color: var(--ink); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  a:hover { color: var(--brass); }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 2px; }
+  .skip {
+    position: absolute; left: 16px; top: -100px; z-index: 100;
+    background: var(--ink); color: var(--on-green); padding: 12px 18px; border-radius: 6px;
+  }
+  .skip:focus { top: 12px; }
+  .wrap { max-width: 1120px; margin: 0 auto; }
+  .eyebrow {
+    font: 600 .8rem/1.2 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--brass);
+    display: flex; align-items: center; gap: 12px; margin-bottom: 1rem;
+  }
+  .eyebrow::before { content: ""; width: 36px; height: 1px; background: currentColor; }
+  section { padding-block: clamp(56px, 9vw, 104px); border-top: 1px solid var(--line); }
+  .lede { font-size: 1.15rem; color: var(--muted); max-width: 60ch; }
+
+  /* Header */
+  header.site {
+    position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20;
+    background: rgba(246, 241, 231, .96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding-block: 14px; }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; min-width: 0; }
+  .crest {
+    width: 44px; height: 44px; flex: none; border-radius: 50%;
+    background: var(--green); color: var(--gold);
+    display: grid; place-items: center; font: 600 1.25rem/1 var(--serif);
+  }
+  .brand-name { font: 600 1.2rem/1.1 var(--serif); }
+  .brand-sub { display: block; font: 500 .78rem/1.3 var(--sans); color: var(--muted); letter-spacing: .04em; }
+  nav.main ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 6px; }
+  nav.main a {
+    display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px;
+    text-decoration: none; font-weight: 500; border-radius: 999px;
+  }
+  nav.main a:hover { background: var(--card); }
+  nav.main a[aria-current="true"] { background: var(--green); color: var(--on-green); }
+
+  /* Hero */
+  .hero { padding-block: clamp(48px, 8vw, 96px) clamp(56px, 8vw, 88px); border-top: 0; }
+  .hero-grid { display: grid; gap: 48px; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); align-items: start; }
+  .hero h1 { margin-bottom: .6em; }
+  .hero .lede { margin-bottom: 2rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px;
+    border-radius: 999px; font-weight: 600; text-decoration: none; border: 1.5px solid var(--ink);
+  }
+  .btn-solid { background: var(--ink); color: var(--on-green); }
+  .btn-solid:hover { background: var(--brass); border-color: var(--brass); color: var(--on-green); }
+  .btn-ghost { background: transparent; color: var(--ink); }
+  .btn-ghost:hover { background: var(--card); color: var(--ink); }
+  .glance {
+    background: var(--green); color: var(--on-green); border-radius: 20px; padding: 32px 30px;
+    position: relative; overflow: hidden;
+  }
+  .glance::after {
+    content: ""; position: absolute; inset: auto -40px -60px auto; width: 200px; height: 200px;
+    border-radius: 50%; border: 1px solid rgba(232,194,122,.35); pointer-events: none;
+  }
+  .glance h2 { font-size: 1.6rem; color: var(--on-green); margin-bottom: 18px; }
+  .glance dl { margin: 0; display: grid; gap: 16px; position: relative; z-index: 1; }
+  .glance dt { font: 600 .75rem/1.2 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
+  .glance dd { margin: 4px 0 0; font: 500 1.02rem/1.45 var(--sans); }
+  .glance .note { font-size: .9rem; opacity: .9; margin-top: 18px; position: relative; z-index: 1; }
+
+  /* Stats */
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--line); }
+  .fact { padding: 26px 22px 26px 0; }
+  .fact + .fact { padding-left: 22px; border-left: 1px solid var(--line); }
+  .fact strong { display: block; font: 600 2.4rem/1 var(--serif); }
+  .fact span { color: var(--muted); font-size: .95rem; }
+
+  /* Welcome */
+  .split { display: grid; gap: 48px; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); }
+  .split > * { min-width: 0; }
+  .values { list-style: none; margin: 0; padding: 0; display: grid; gap: 22px; }
+  .values li { display: grid; grid-template-columns: 48px 1fr; gap: 6px 16px; }
+  .values .num { font: 600 1.05rem/1 var(--serif); color: var(--brass); padding-top: 4px; }
+  .values h3 { margin: 0 0 4px; font-size: 1.2rem; }
+  .values p { margin: 0; color: var(--muted); }
+
+  /* Term dates */
+  .section-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px 32px; margin-bottom: 36px; }
+  .section-head > div { min-width: 0; }
+  .table-wrap { overflow-x: auto; background: var(--card); border: 1px solid var(--line); border-radius: 18px; }
+  table { width: 100%; border-collapse: collapse; min-width: 640px; }
+  caption { text-align: left; padding: 22px 24px 4px; font: 600 1.15rem/1.3 var(--serif); caption-side: top; }
+  caption small { display: block; font: 400 .9rem/1.5 var(--sans); color: var(--muted); margin-top: 4px; }
+  th, td { text-align: left; padding: 16px 24px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  thead th { font: 600 .78rem/1.2 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); background: #F2EBDC; }
+  tbody tr:last-child td { border-bottom: 0; }
+  td.term { font-weight: 600; }
+  .pill {
+    display: inline-block; margin-left: 8px; padding: 2px 10px; border-radius: 999px;
+    background: var(--green); color: var(--on-green); font: 600 .75rem/1.6 var(--sans); letter-spacing: .04em; vertical-align: middle;
+  }
+  .break td { background: #F2EBDC; color: var(--muted); font-style: italic; }
+  .term-note { margin-top: 18px; color: var(--muted); font-size: .92rem; }
+
+  /* Admissions */
+  .steps { list-style: none; margin: 0; padding: 0; counter-reset: step; display: grid; gap: 0; }
+  .steps li {
+    counter-increment: step; display: grid; grid-template-columns: 64px 1fr; gap: 0 18px;
+    padding: 26px 0; border-top: 1px solid var(--line);
+  }
+  .steps li:last-child { border-bottom: 1px solid var(--line); }
+  .steps li::before {
+    content: counter(step, decimal-leading-zero); font: 600 2rem/1 var(--serif); color: var(--brass);
+  }
+  .steps h3 { margin-bottom: 6px; }
+  .steps p { margin: 0; color: var(--muted); }
+  .key-dates { background: var(--green); color: var(--on-green); border-radius: 20px; padding: 32px; }
+  .key-dates h3 { color: var(--on-green); font-size: 1.5rem; }
+  .key-dates ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+  .key-dates li { padding-bottom: 16px; border-bottom: 1px solid rgba(246,241,231,.2); }
+  .key-dates li:last-child { border-bottom: 0; padding-bottom: 0; }
+  .key-dates .when { display: block; font: 600 .78rem/1.3 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--gold); }
+  .key-dates .what { font-weight: 500; }
+  .eligible { margin-top: 40px; display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .eligible > div { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 26px; min-width: 0; }
+  .eligible ul { margin: 0; padding-left: 1.2em; color: var(--muted); }
+  .eligible li + li { margin-top: .4em; }
+
+  /* FAQ */
+  .faq details { border-top: 1px solid var(--line); }
+  .faq details:last-child { border-bottom: 1px solid var(--line); }
+  .faq summary {
+    cursor: pointer; list-style: none; min-height: 56px; padding: 18px 40px 18px 0; position: relative;
+    font: 600 1.1rem/1.4 var(--serif);
+  }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after {
+    content: "+"; position: absolute; right: 4px; top: 50%; transform: translateY(-50%);
+    font: 400 1.8rem/1 var(--sans); color: var(--brass);
+  }
+  .faq details[open] summary::after { content: "–"; }
+  .faq .answer { padding: 0 40px 22px 0; color: var(--muted); max-width: 70ch; }
+  .faq-wrap { max-width: 860px; }
+
+  /* Visit / contact */
+  .contact-grid { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .contact-card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 28px; min-width: 0; }
+  .contact-card h3 { font-size: 1.25rem; }
+  .contact-card p { color: var(--muted); margin-bottom: .6em; }
+  .contact-card a { overflow-wrap: anywhere; }
+  .hours { width: 100%; border-collapse: collapse; margin-top: 8px; }
+  .hours th, .hours td { text-align: left; padding: 8px 0; border-bottom: 1px solid var(--line); font-weight: 400; color: var(--muted); }
+  .hours td { color: var(--ink); text-align: right; }
+
+  /* Footer */
+  footer.site-foot { background: var(--green); color: var(--on-green); padding-block: 56px 36px; margin-top: 0; }
+  footer.site-foot a { color: var(--on-green); }
+  footer.site-foot a:hover { color: var(--gold); }
+  .foot-grid { display: grid; gap: 32px; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr); }
+  footer h2 { font: 600 .78rem/1.2 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--gold); margin-bottom: 14px; }
+  footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+  footer .fine { margin-top: 40px; padding-top: 24px; border-top: 1px solid rgba(246,241,231,.2); font-size: .88rem; opacity: .9; }
+  .brand-foot .crest { background: var(--gold); color: var(--green); }
+
+  @media (max-width: 860px) {
+    .hero-grid, .split, .foot-grid { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 520px) {
+    .fact + .fact { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); }
+    .steps li { grid-template-columns: 1fr; gap: 6px; }
+    .key-dates { padding: 24px; }
+    .glance { padding: 26px 22px; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="#top" aria-label="Elm Street Primary School, home">
+      <span class="crest" aria-hidden="true">E</span>
+      <span>
+        <span class="brand-name">Elm Street Primary</span>
+        <span class="brand-sub">Community school · Ages 4–11</span>
+      </span>
+    </a>
+    <nav class="main" aria-label="Main">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#terms">Term dates</a></li>
+        <li><a href="#admissions">Admissions</a></li>
+        <li><a href="#faq">Questions</a></li>
+        <li><a href="#visit">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<div class="hero wrap" id="top">
+  <div class="hero-grid">
+    <div>
+      <p class="eyebrow">Autumn term 2026</p>
+      <h1>Small enough to be known. <em>Ambitious</em> enough to grow.</h1>
+      <p class="lede">Elm Street is a two-form-entry primary school where curious children learn to read, reason and look after one another. Our classrooms are calm, our teaching is clear, and our doors are open to families.</p>
+      <div class="actions">
+        <a class="btn btn-solid" href="#admissions">Apply for a reception place</a>
+        <a class="btn btn-ghost" href="#terms">View term dates</a>
+      </div>
+    </div>
+    <aside class="glance" aria-labelledby="glance-title">
+      <h2 id="glance-title">At a glance</h2>
+      <dl>
+        <div><dt>Next day back</dt><dd>Wednesday 2 September 2026</dd></div>
+        <div><dt>Reception applications close</dt><dd>15 January 2027</dd></div>
+        <div><dt>Office hours</dt><dd>Monday to Friday, 8:00am to 4:30pm</dd></div>
+      </dl>
+      <p class="note">Dates are for the 2026/27 academic year. Check with the school office if anything changes.</p>
+    </aside>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="facts" role="list">
+    <div class="fact" role="listitem"><strong>420</strong><span>pupils on roll, Reception to Year 6</span></div>
+    <div class="fact" role="listitem"><strong>14</strong><span>languages spoken at home</span></div>
+    <div class="fact" role="listitem"><strong>Good</strong><span>latest Ofsted judgement</span></div>
+    <div class="fact" role="listitem"><strong>1:15</strong><span>adult to pupil ratio in Reception</span></div>
+  </div>
+</div>
+
+<section id="about" aria-labelledby="about-title">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">Our approach</p>
+      <h2 id="about-title">A school that takes its time, and <em>expects</em> a lot.</h2>
+      <p class="lede">We believe every child can flourish when lessons are well sequenced, reading comes first, and adults notice when something is wrong. Our teachers plan together, check learning every day, and keep the door open for families.</p>
+    </div>
+    <ol class="values" style="list-style:none">
+      <li>
+        <span class="num" aria-hidden="true">01</span>
+        <div>
+          <h3>Reading before everything</h3>
+          <p>Systematic phonics from the first week of Reception, with books that children can read on their own by Year 1.</p>
+        </div>
+      </li>
+      <li>
+        <span class="num" aria-hidden="true">02</span>
+        <div>
+          <h3>Kindness with structure</h3>
+          <p>Clear routines, a shared code of conduct, and a named adult every child can go to when they need help.</p>
+        </div>
+      </li>
+      <li>
+        <span class="num" aria-hidden="true">03</span>
+        <div>
+          <h3>The whole neighbourhood</h3>
+          <p>Gardening club, music on Thursdays, and a library run with local families. Our grounds are open after school for the community.</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section id="terms" aria-labelledby="terms-title">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Calendar</p>
+        <h2 id="terms-title">Term dates <em>2026/27</em></h2>
+      </div>
+      <p class="lede" style="margin:0;max-width:40ch">School is open Monday to Friday during term time. Please plan family holidays within the school holiday dates.</p>
+    </div>
+
+    <div class="table-wrap" tabindex="0" role="region" aria-labelledby="terms-cap">
+      <table>
+        <caption id="terms-cap">
+          Elm Street Primary School term dates
+          <small>Pupils return on the first day of each term. Bank holidays are noted where they fall in term time.</small>
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">Term</th>
+            <th scope="col">First day</th>
+            <th scope="col">Last day</th>
+            <th scope="col">Weeks</th>
+            <th scope="col">Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr data-start="2026-09-02" data-end="2026-10-23">
+            <th scope="row" class="term">Autumn 1</th>
+            <td>Wed 2 Sep 2026</td>
+            <td>Fri 23 Oct 2026</td>
+            <td>8</td>
+            <td>Reception starts Thu 3 Sep (staggered)</td>
+          </tr>
+          <tr class="break"><td colspan="5">Half term: Mon 26 Oct to Fri 30 Oct 2026</td></tr>
+          <tr data-start="2026-11-02" data-end="2026-12-18">
+            <th scope="row" class="term">Autumn 2</th>
+            <td>Mon 2 Nov 2026</td>
+            <td>Fri 18 Dec 2026</td>
+            <td>7</td>
+            <td>Christmas carol service in the week of 14 Dec</td>
+          </tr>
+          <tr class="break"><td colspan="5">Christmas holiday: Mon 21 Dec 2026 to Fri 1 Jan 2027</td></tr>
+          <tr data-start="2027-01-04" data-end="2027-02-12">
+            <th scope="row" class="term">Spring 1</th>
+            <td>Mon 4 Jan 2027</td>
+            <td>Fri 12 Feb 2027</td>
+            <td>6</td>
+            <td>Pupils return Mon 4 Jan</td>
+          </tr>
+          <tr class="break"><td colspan="5">Half term: Mon 15 Feb to Fri 19 Feb 2027</td></tr>
+          <tr data-start="2027-02-22" data-end="2027-03-19">
+            <th scope="row" class="term">Spring 2</th>
+            <td>Mon 22 Feb 2027</td>
+            <td>Fri 19 Mar 2027</td>
+            <td>4</td>
+            <td>Closed Fri 26 Mar (Good Friday) and Mon 29 Mar (Easter Monday)</td>
+          </tr>
+          <tr class="break"><td colspan="5">Easter holiday: Mon 22 Mar to Fri 9 Apr 2027</td></tr>
+          <tr data-start="2027-04-12" data-end="2027-05-28">
+            <th scope="row" class="term">Summer 1</th>
+            <td>Mon 12 Apr 2027</td>
+            <td>Fri 28 May 2027</td>
+            <td>7</td>
+            <td>Early May bank holiday Mon 3 May; Year 6 SATs week of 10 May</td>
+          </tr>
+          <tr class="break"><td colspan="5">Half term: Mon 31 May to Fri 4 Jun 2027</td></tr>
+          <tr data-start="2027-06-07" data-end="2027-07-23">
+            <th scope="row" class="term">Summer 2</th>
+            <td>Mon 7 Jun 2027</td>
+            <td>Fri 23 Jul 2027</td>
+            <td>7</td>
+            <td>Sports day Wed 16 Jun; Year 6 leavers’ assembly Thu 22 Jul</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="term-note">Term dates are published in advance and may change only in exceptional circumstances, such as severe weather or an emergency closure. We will tell families by text message and on this website. Inset (staff training) days: Mon 5 Oct 2026, Fri 4 Dec 2026, Mon 1 Feb 2027 and Fri 2 Jul 2027.</p>
+  </div>
+</section>
+
+<section id="admissions" aria-labelledby="adm-title">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Admissions</p>
+        <h2 id="adm-title">Joining <em>Reception</em></h2>
+      </div>
+      <p class="lede" style="margin:0;max-width:44ch">Children start in Reception in the September after their fourth birthday. Applications are made through your local council, not directly to the school.</p>
+    </div>
+
+    <div class="split" style="align-items:start">
+      <ol class="steps" style="grid-template-columns:minmax(0,1fr)">
+        <li>
+          <div>
+            <h3>Check you are eligible</h3>
+            <p>Your child must be four by 31 August 2027 to start in September 2027. Check the details in the eligibility panel below.</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h3>Apply to your council by 15 January 2027</h3>
+            <p>Apply online through your local authority’s website. You can list up to three schools in order of preference. Elm Street is listed as school code ES-1042.</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h3>Receive your offer on 16 April 2027</h3>
+            <p>Offers are issued on national offer day. If your child is not offered a place at a school you chose, you will be offered a place at the nearest school with a vacancy.</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h3>Accept and visit</h3>
+            <p>Accept your offer within the time stated on your letter. We host open mornings for prospective families and welcome visits by appointment.</p>
+          </div>
+        </li>
+      </ol>
+
+      <aside class="key-dates" aria-labelledby="kd-title">
+        <h3 id="kd-title">Key admissions dates</h3>
+        <ul>
+          <li><span class="when">Open morning</span><span class="what">Tue 10 Nov 2026, 9:15am to 10:30am</span></li>
+          <li><span class="when">Application deadline</span><span class="what">Fri 15 Jan 2027</span></li>
+          <li><span class="when">Offer day</span><span class="what">Fri 16 Apr 2027</span></li>
+          <li><span class="when">Acceptance deadline</span><span class="what">Fri 30 Apr 2027, unless your letter says otherwise</span></li>
+          <li><span class="when">Starting school</span><span class="what">Staggered start from Thu 2 Sep 2027</span></li>
+        </ul>
+      </aside>
+    </div>
+
+    <div class="eligible">
+      <div>
+        <h3>Who can apply</h3>
+        <ul>
+          <li>Children living within the school’s published catchment area</li>
+          <li>Children with an older sibling already attending Elm Street</li>
+          <li>Children of staff, where the council rules allow</li>
+          <li>Children with an Education, Health and Care plan naming the school</li>
+        </ul>
+      </div>
+      <div>
+        <h3>What you will need</h3>
+        <ul>
+          <li>Your child’s full birth certificate or passport</li>
+          <li>Proof of address, such as a council tax bill or tenancy agreement</li>
+          <li>Details of any siblings already at the school</li>
+          <li>Any medical or support information you would like us to know about</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Joining mid-year</h3>
+        <p style="margin:0;color:var(--muted)">Places in other year groups are sometimes available. Contact the office to ask about current vacancies and the in-year application process. Places are offered as they arise, and waiting lists apply.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" aria-labelledby="faq-title">
+  <div class="wrap faq-wrap">
+    <p class="eyebrow">Good to know</p>
+    <h2 id="faq-title">Common questions</h2>
+    <div class="faq">
+      <details>
+        <summary>What happens on the first day?</summary>
+        <div class="answer">Reception children start in small groups across the first two days, so that everyone gets time with their class teacher. Parents and carers are welcome to walk their child to the classroom door. Other year groups return on the first day of term as normal.</div>
+      </details>
+      <details>
+        <summary>Do you provide school meals and before- or after-school care?</summary>
+        <div class="answer">Hot lunches are served daily and free school meals are available to eligible families. Breakfast club opens at 7:45am, and after-school club runs until 6:00pm on weekdays. Both need to be booked in advance through the office.</div>
+      </details>
+      <details>
+        <summary>How do you support children with additional needs?</summary>
+        <div class="answer">Our SENCo works with class teachers, families and outside professionals to plan support for each child. We publish our SEN information report on this website and welcome early conversations before a child starts.</div>
+      </details>
+      <details>
+        <summary>Can I visit before applying?</summary>
+        <div class="answer">Yes. Our open morning is on Tuesday 10 November 2026. You can also book a private tour at any time during term. Tours last about 45 minutes and include a chance to see classrooms in action.</div>
+      </details>
+      <details>
+        <summary>How do I report an absence?</summary>
+        <div class="answer">Please call the school office before 9:00am on the day your child is absent, or use the absence line on our contact page. Let us know the reason and the expected return date. Routine medical appointments should be requested in advance.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section id="visit" aria-labelledby="visit-title">
+  <div class="wrap">
+    <p class="eyebrow">Get in touch</p>
+    <h2 id="visit-title">Visit us, call us, or <em>write</em> to us</h2>
+    <div class="contact-grid" style="margin-top:32px">
+      <div class="contact-card">
+        <h3>Find us</h3>
+        <p>12 Elm Street<br>Anytown<br>AN1 2AB</p>
+        <p><a href="https://maps.google.com/?q=12+Elm+Street+Anytown+AN1+2AB">Open in maps</a> (opens in a new tab)</p>
+      </div>
+      <div class="contact-card">
+        <h3>School office</h3>
+        <p>Phone: <a href="tel:01632960000">01632 960 000</a></p>
+        <p>Email: <a href="mailto:office@elmstreetprimary.example">office@elmstreetprimary.example</a></p>
+        <p>Replies within two working days.</p>
+      </div>
+      <div class="contact-card">
+        <h3>Office hours</h3>
+        <table class="hours">
+          <caption style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Office opening hours</caption>
+          <tbody>
+            <tr><th scope="row">Monday to Thursday</th><td>8:00am to 4:30pm</td></tr>
+            <tr><th scope="row">Friday</th><td>8:00am to 4:00pm</td></tr>
+            <tr><th scope="row">School holidays</th><td>9:00am to 1:00pm</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="brand-foot">
+        <p class="brand-name" style="font:600 1.5rem/1.2 var(--serif);margin-bottom:8px">Elm Street Primary School</p>
+        <p style="margin:0;max-width:44ch;opacity:.9">A community school for children aged 4 to 11. Part of a local learning partnership.</p>
+      </div>
+      <nav aria-label="Footer">
+        <h2>Explore</h2>
+        <ul>
+          <li><a href="#about">About us</a></li>
+          <li><a href="#terms">Term dates</a></li>
+          <li><a href="#admissions">Admissions</a></li>
+          <li><a href="#faq">Questions</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Families">
+        <h2>Families</h2>
+        <ul>
+          <li><a href="#visit">Contact the office</a></li>
+          <li><a href="#visit">Absence reporting</a></li>
+          <li><a href="#visit">Accessibility statement</a></li>
+        </ul>
+      </nav>
+    </div>
+    <p class="fine">© 2026 Elm Street Primary School. Term dates and admissions information is correct at the time of publication. Please check the school office for the latest.</p>
+  </div>
+</footer>
+
+<script>
+  // Mark the term that contains today's date, and show it in text as well as styling.
+  (function () {
+    try {
+      var today = new Date();
+      today.setHours(0, 0, 0, 0);
+      var rows = document.querySelectorAll('tr[data-start]');
+      for (var i = 0; i < rows.length; i++) {
+        var start = new Date(rows[i].getAttribute('data-start') + 'T00:00:00');
+        var end = new Date(rows[i].getAttribute('data-end') + 'T00:00:00');
+        if (today >= start && today <= end) {
+          var cell = rows[i].querySelector('th, td');
+          var pill = document.createElement('span');
+          pill.className = 'pill';
+          pill.textContent = 'Current term';
+          cell.appendChild(pill);
+          rows[i].setAttribute('aria-current', 'date');
+        }
+      }
+    } catch (e) { /* the table reads correctly without this */ }
+
+    // Mark the nav link for the section in view.
+    try {
+      var links = document.querySelectorAll('nav.main a');
+      var map = {};
+      links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
+      var obs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting && map[en.target.id]) {
+            links.forEach(function (a) { a.removeAttribute('aria-current'); });
+            map[en.target.id].setAttribute('aria-current', 'true');
+          }
+        });
+      }, { rootMargin: '-40% 0px -55% 0px' });
+      ['about', 'terms', 'admissions', 'faq', 'visit'].forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) obs.observe(el);
+      });
+    } catch (e) { /* navigation still works without this */ }
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,1279 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="FixItNow dispatches licensed plumbers and electricians on demand, with upfront pricing and a workmanship warranty on every visit.">
+<meta name="color-scheme" content="dark">
+<title>FixItNow | On-demand licensed plumbers and electricians</title>
+<style>
+  :root {
+    --bg: #0E1116;
+    --surface: #161B22;
+    --surface-2: #1D242D;
+    --text: #F3EEE4;
+    --muted: #BAC2CC;
+    --accent: #F2B84B;
+    --accent-ink: #0E1116;
+    --teal: #6FD9B8;
+    --line: #2B333E;
+    --field-border: #7A8594;
+    --danger: #FF9A90;
+    --focus: #F2B84B;
+    --radius: 18px;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 1rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  img, svg { max-width: 100%; display: block; }
+  h1, h2, h3 { line-height: 1.12; margin: 0 0 .5em; font-weight: 600; }
+  h1, h2 { font-family: var(--serif); letter-spacing: -0.01em; }
+  h1 { font-size: clamp(2.4rem, 6vw, 4.4rem); font-weight: 500; }
+  h2 { font-size: clamp(1.9rem, 4vw, 2.8rem); font-weight: 500; }
+  h3 { font-size: 1.2rem; }
+  p { margin: 0 0 1em; }
+  a { color: var(--text); text-underline-offset: 3px; }
+  a:hover { color: var(--accent); }
+  ul, ol { padding-left: 1.2em; margin: 0; }
+
+  :focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  .skip-link {
+    position: absolute;
+    left: 16px;
+    top: -100px;
+    background: var(--accent);
+    color: var(--accent-ink);
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-weight: 700;
+    z-index: 100;
+    text-decoration: none;
+  }
+  .skip-link:focus { top: 12px; }
+
+  .wrap {
+    width: 100%;
+    max-width: 1180px;
+    margin-inline: auto;
+    padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px));
+  }
+  .wrap-inner { padding-inline: clamp(0px, 2vw, 16px); }
+  section { padding-block: clamp(64px, 9vw, 120px); }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: .8rem;
+    font-weight: 700;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 18px;
+  }
+  .eyebrow::before {
+    content: "";
+    width: 28px;
+    height: 1px;
+    background: currentColor;
+  }
+  .lede { font-size: 1.1rem; color: var(--muted); max-width: 58ch; }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 12px 22px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    font: inherit;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform .2s ease, background-color .2s ease, border-color .2s ease;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-primary { background: var(--accent); color: var(--accent-ink); }
+  .btn-primary:hover { background: #FFC766; color: var(--accent-ink); }
+  .btn-ghost { border-color: #8A93A0; color: var(--text); background: transparent; }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* Header */
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(14, 17, 22, .88);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 72px;
+  }
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--serif);
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--text);
+    text-decoration: none;
+  }
+  .logo-mark {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: var(--accent);
+    display: grid;
+    place-items: center;
+  }
+  .site-nav ul {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .site-nav a {
+    text-decoration: none;
+    color: var(--muted);
+    font-size: .95rem;
+    padding-block: 6px;
+  }
+  .site-nav a:hover { color: var(--text); }
+  .header-actions { display: flex; align-items: center; gap: 12px; }
+  .header-actions .btn { min-height: 42px; padding: 8px 18px; font-size: .95rem; }
+  .menu-toggle {
+    display: none;
+    min-width: 48px;
+    min-height: 48px;
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    cursor: pointer;
+    font: inherit;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Hero */
+  .hero { padding-block: clamp(56px, 8vw, 110px) clamp(48px, 6vw, 80px); position: relative; overflow: hidden; }
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: -20% -10% auto auto;
+    width: min(620px, 80vw);
+    aspect-ratio: 1;
+    background: radial-gradient(closest-side, rgba(242, 184, 75, .16), transparent 70%);
+    pointer-events: none;
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.15fr .85fr;
+    gap: clamp(32px, 5vw, 72px);
+    align-items: center;
+    position: relative;
+  }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+  .hero-note {
+    margin-top: 22px;
+    font-size: .92rem;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .status-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--teal);
+    box-shadow: 0 0 0 0 rgba(111, 217, 184, .6);
+    animation: pulse 2s infinite;
+    flex: none;
+  }
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(111, 217, 184, .55); }
+    70% { box-shadow: 0 0 0 12px rgba(111, 217, 184, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(111, 217, 184, 0); }
+  }
+
+  .dispatch-card {
+    background: linear-gradient(160deg, var(--surface-2), var(--surface));
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    padding: 28px;
+    box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .7);
+  }
+  .dispatch-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 16px;
+    margin-bottom: 18px;
+  }
+  .dispatch-head strong { font-family: var(--serif); font-size: 1.3rem; font-weight: 500; }
+  .eta {
+    font-family: var(--serif);
+    font-size: 3.2rem;
+    line-height: 1;
+    color: var(--accent);
+    margin: 8px 0 4px;
+  }
+  .eta small { font-family: var(--sans); font-size: .95rem; color: var(--muted); margin-left: 6px; }
+  .timeline { list-style: none; padding: 0; margin: 18px 0 0; }
+  .timeline li {
+    position: relative;
+    padding: 0 0 18px 30px;
+    color: var(--muted);
+    font-size: .95rem;
+  }
+  .timeline li::before {
+    content: "";
+    position: absolute;
+    left: 6px;
+    top: 6px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 2px solid var(--line);
+    background: var(--surface);
+  }
+  .timeline li::after {
+    content: "";
+    position: absolute;
+    left: 11px;
+    top: 22px;
+    bottom: 0;
+    width: 2px;
+    background: var(--line);
+  }
+  .timeline li:last-child::after { display: none; }
+  .timeline li:last-child { padding-bottom: 0; }
+  .timeline li.done { color: var(--text); }
+  .timeline li.done::before { background: var(--teal); border-color: var(--teal); }
+  .timeline li.done::after { background: var(--teal); }
+  .timeline li.now::before { border-color: var(--accent); background: var(--accent); }
+  .timeline b { display: block; font-weight: 600; color: inherit; }
+  .timeline span { font-size: .88rem; }
+
+  /* Trust strip */
+  .trust {
+    border-block: 1px solid var(--line);
+    background: var(--surface);
+  }
+  .trust-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .trust-list li {
+    padding: 26px 20px;
+    border-right: 1px solid var(--line);
+  }
+  .trust-list li:last-child { border-right: 0; }
+  .trust-list strong { display: block; font-family: var(--serif); font-size: 1.35rem; font-weight: 500; color: var(--text); }
+  .trust-list span { font-size: .92rem; color: var(--muted); }
+
+  /* Services */
+  .section-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 48px; }
+  .section-head p { margin: 0; max-width: 46ch; color: var(--muted); }
+  .service-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+  .service {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: clamp(24px, 3vw, 40px);
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .service-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    display: grid;
+    place-items: center;
+    margin-bottom: 22px;
+    color: var(--accent);
+  }
+  .service h3 { font-family: var(--serif); font-size: 1.7rem; font-weight: 500; margin-bottom: 10px; }
+  .service ul { color: var(--muted); columns: 2; column-gap: 24px; margin-bottom: 26px; }
+  .service li { break-inside: avoid; margin-bottom: 8px; }
+  .service-foot {
+    margin-top: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    border-top: 1px solid var(--line);
+    padding-top: 20px;
+    flex-wrap: wrap;
+  }
+  .price { color: var(--muted); font-size: .95rem; }
+  .price strong { color: var(--text); font-size: 1.25rem; font-family: var(--serif); font-weight: 500; }
+
+  /* How it works */
+  .steps {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    counter-reset: step;
+  }
+  .steps li {
+    counter-increment: step;
+    padding: 32px 28px;
+    border-top: 2px solid var(--accent);
+    background: var(--surface);
+    border-radius: 0 0 var(--radius) var(--radius);
+  }
+  .steps li::before {
+    content: counter(step, decimal-leading-zero);
+    display: block;
+    font-family: var(--serif);
+    font-size: 2.6rem;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 18px;
+  }
+  .steps h3 { font-family: var(--serif); font-size: 1.5rem; font-weight: 500; }
+  .steps p { color: var(--muted); margin: 0; }
+
+  /* Pricing */
+  .pricing { background: var(--surface); border-block: 1px solid var(--line); }
+  .price-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    align-items: stretch;
+  }
+  .tier {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 36px 30px;
+    display: flex;
+    flex-direction: column;
+  }
+  .tier.featured { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
+  .tier-tag {
+    align-self: flex-start;
+    font-size: .78rem;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--accent-ink);
+    background: var(--accent);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 18px;
+  }
+  .tier h3 { font-family: var(--serif); font-size: 1.6rem; font-weight: 500; }
+  .tier .amount { font-family: var(--serif); font-size: 3rem; line-height: 1; margin: 14px 0 6px; }
+  .tier .amount small { font-family: var(--sans); font-size: .95rem; color: var(--muted); }
+  .tier p { color: var(--muted); }
+  .tier ul { list-style: none; padding: 0; margin: 18px 0 28px; color: var(--muted); }
+  .tier li { padding: 8px 0 8px 28px; position: relative; border-top: 1px solid var(--line); }
+  .tier li::before {
+    content: "";
+    position: absolute;
+    left: 2px;
+    top: 15px;
+    width: 12px;
+    height: 7px;
+    border-left: 2px solid var(--teal);
+    border-bottom: 2px solid var(--teal);
+    transform: rotate(-45deg);
+  }
+  .tier .btn { margin-top: auto; }
+  .pricing-note { margin-top: 28px; color: var(--muted); font-size: .92rem; }
+
+  /* Coverage */
+  .coverage-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(32px, 5vw, 64px);
+    align-items: start;
+  }
+  .zone-list { list-style: none; padding: 0; margin: 24px 0 0; display: flex; flex-wrap: wrap; gap: 10px; }
+  .zone-list li {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-size: .95rem;
+  }
+  .zip-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: clamp(24px, 3vw, 36px);
+  }
+  .zip-card h3 { font-family: var(--serif); font-size: 1.5rem; font-weight: 500; }
+  .zip-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 16px; }
+  .zip-result { min-height: 1.6em; margin: 16px 0 0; font-weight: 600; }
+  .zip-result.ok { color: var(--teal); }
+  .zip-result.no { color: var(--danger); }
+
+  /* Forms */
+  label, .legend {
+    display: block;
+    font-weight: 600;
+    font-size: .95rem;
+    margin-bottom: 8px;
+  }
+  .hint { display: block; font-weight: 400; color: var(--muted); font-size: .88rem; margin-top: 4px; }
+  input[type="text"], input[type="tel"], input[type="email"], select, textarea {
+    width: 100%;
+    min-height: 48px;
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--field-border);
+    border-radius: 12px;
+    padding: 12px 14px;
+    font: inherit;
+  }
+  textarea { min-height: 110px; resize: vertical; }
+  input::placeholder, textarea::placeholder { color: #98A1AD; opacity: 1; }
+  input:focus-visible, select:focus-visible, textarea:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+    border-color: var(--accent);
+  }
+  input[aria-invalid="true"], select[aria-invalid="true"], textarea[aria-invalid="true"] {
+    border-color: var(--danger);
+  }
+  .field-error { color: var(--danger); font-size: .9rem; margin-top: 6px; min-height: 0; }
+  .field-error:empty { display: none; }
+  .field { margin-bottom: 20px; min-width: 0; }
+  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; }
+
+  fieldset { border: 0; padding: 0; margin: 0 0 20px; min-width: 0; }
+  .choice-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .choice input { position: absolute; opacity: 0; pointer-events: none; }
+  .choice {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 52px;
+    padding: 12px 14px;
+    border: 1px solid var(--field-border);
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 500;
+    margin: 0;
+    background: var(--bg);
+  }
+  .choice::before {
+    content: "";
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 2px solid var(--field-border);
+    flex: none;
+  }
+  .choice:has(input:checked) { border-color: var(--accent); background: var(--surface-2); }
+  .choice:has(input:checked)::before { border-color: var(--accent); background: radial-gradient(circle, var(--accent) 45%, transparent 50%); }
+  .choice:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+  .form-summary {
+    border: 1px solid var(--danger);
+    background: rgba(255, 154, 144, .08);
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin-bottom: 22px;
+    color: var(--text);
+  }
+  .form-summary:empty, .form-summary[hidden] { display: none; }
+  .form-summary ul { margin-top: 6px; }
+  .form-summary a { color: var(--danger); font-weight: 600; }
+  .form-status { margin-top: 16px; font-weight: 600; min-height: 1.5em; }
+  .form-status.ok { color: var(--teal); }
+
+  /* Booking */
+  .booking { background: var(--bg); }
+  .booking-grid {
+    display: grid;
+    grid-template-columns: .9fr 1.1fr;
+    gap: clamp(32px, 5vw, 72px);
+    align-items: start;
+  }
+  .booking-aside ul { list-style: none; padding: 0; margin: 28px 0 0; color: var(--muted); }
+  .booking-aside li { padding: 12px 0; border-top: 1px solid var(--line); }
+  .booking-aside li:last-child { border-bottom: 1px solid var(--line); }
+  .booking-form {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    padding: clamp(24px, 3.5vw, 44px);
+  }
+  .booking-form .btn { width: 100%; margin-top: 6px; }
+
+  /* Testimonials */
+  .quotes {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .quotes figure {
+    margin: 0;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .quotes blockquote {
+    margin: 0 0 22px;
+    font-family: var(--serif);
+    font-size: 1.22rem;
+    line-height: 1.45;
+    color: var(--text);
+  }
+  .quotes figcaption { margin-top: auto; color: var(--muted); font-size: .92rem; }
+  .quotes figcaption strong { display: block; color: var(--text); font-size: 1rem; }
+
+  /* FAQ */
+  .faq-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(32px, 5vw, 72px); }
+  .faq details {
+    border-bottom: 1px solid var(--line);
+    padding: 20px 0;
+  }
+  .faq details:first-child { border-top: 1px solid var(--line); }
+  .faq summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    font-weight: 600;
+    font-size: 1.08rem;
+    min-height: 44px;
+  }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after {
+    content: "+";
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid var(--field-border);
+    display: grid;
+    place-items: center;
+    font-size: 1.3rem;
+    line-height: 1;
+    font-weight: 400;
+    transition: transform .2s ease;
+  }
+  .faq details[open] summary::after { content: "–"; }
+  .faq details p { color: var(--muted); margin: 14px 0 0; max-width: 62ch; }
+
+  /* Footer */
+  .site-footer { background: var(--surface); border-top: 1px solid var(--line); padding-block: 64px 36px; }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr 1fr;
+    gap: 36px;
+  }
+  .footer-grid h2 {
+    font-family: var(--sans);
+    font-size: .8rem;
+    font-weight: 700;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 14px;
+  }
+  .footer-grid ul { list-style: none; padding: 0; margin: 0; }
+  .footer-grid li { margin-bottom: 10px; }
+  .footer-grid a { text-decoration: none; color: var(--text); }
+  .footer-grid a:hover { color: var(--accent); text-decoration: underline; }
+  .footer-brand p { color: var(--muted); max-width: 36ch; margin-top: 14px; }
+  .legal {
+    margin-top: 48px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: .88rem;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  /* Responsive */
+  @media (max-width: 960px) {
+    .hero-grid, .coverage-grid, .booking-grid, .faq-grid { grid-template-columns: 1fr; }
+    .trust-list { grid-template-columns: repeat(2, 1fr); }
+    .trust-list li:nth-child(2) { border-right: 0; }
+    .trust-list li:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+    .service-grid, .price-grid, .quotes { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .menu-toggle { display: inline-flex; }
+    .site-nav {
+      display: none;
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 100%;
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      padding: 16px max(16px, env(safe-area-inset-right, 0px)) 20px max(16px, env(safe-area-inset-left, 0px));
+    }
+    .site-header.open .site-nav { display: block; }
+    .site-nav ul { flex-direction: column; gap: 0; }
+    .site-nav a { display: block; padding: 12px 0; font-size: 1rem; }
+    .header-actions .btn-ghost { display: none; }
+  }
+  @media (max-width: 600px) {
+    .trust-list { grid-template-columns: 1fr; }
+    .trust-list li { border-right: 0; border-bottom: 1px solid var(--line); }
+    .trust-list li:last-child { border-bottom: 0; }
+    .service ul { columns: 1; }
+    .field-row, .choice-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .hero-actions .btn { width: 100%; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation: none !important;
+      transition: none !important;
+      scroll-behavior: auto !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header" id="top">
+  <div class="wrap">
+    <div class="nav-row">
+      <a class="logo" href="#top" aria-label="FixItNow home">
+        <span class="logo-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0E1116" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg>
+        </span>
+        FixItNow
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <ul>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#how">How it works</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#coverage">Coverage</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-ghost" href="tel:+15550102377">(555) 010-2377</a>
+        <a class="btn btn-primary" href="#book">Book a visit</a>
+        <button class="menu-toggle" type="button" id="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <p class="eyebrow">Licensed plumbers and electricians, on demand</p>
+          <h1 id="hero-title">A licensed pro at your door, usually within the hour.</h1>
+          <p class="lede">Leaking pipe, flickering panel, dead outlet? Book a verified technician in a few taps. You see the price before any work starts, and every repair carries a 12-month workmanship warranty.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#book">Book a visit</a>
+            <a class="btn btn-ghost" href="#pricing">See upfront pricing</a>
+          </div>
+          <p class="hero-note">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Technicians are dispatching now in most covered areas.</span>
+          </p>
+        </div>
+
+        <aside class="dispatch-card" aria-label="Example dispatch status">
+          <div class="dispatch-head">
+            <strong>Live dispatch</strong>
+            <span>Request #4821</span>
+          </div>
+          <p style="margin:0;color:var(--muted)">Estimated arrival</p>
+          <div class="eta">38<small>minutes</small></div>
+          <ol class="timeline">
+            <li class="done"><b>Request received</b><span>Electrician needed, kitchen outlet</span></li>
+            <li class="done"><b>Technician assigned</b><span>Licensed, background-checked, within 6 miles</span></li>
+            <li class="now"><b>On the way</b><span>Live location shared by text</span></li>
+            <li><b>Fixed and warrantied</b><span>Final price approved before work begins</span></li>
+          </ol>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trust strip -->
+  <div class="trust" aria-label="Why FixItNow">
+    <div class="wrap">
+      <ul class="trust-list">
+        <li><strong>Licensed &amp; insured</strong><span>Every technician is verified before their first job.</span></li>
+        <li><strong>Upfront pricing</strong><span>You approve the quote on your phone first.</span></li>
+        <li><strong>12-month warranty</strong><span>On labor for every completed repair.</span></li>
+        <li><strong>Clean, on time</strong><span>Shoe covers, a tidy site, and a clear arrival window.</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Services -->
+  <section id="services" aria-labelledby="services-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Services</p>
+          <h2 id="services-title">Two trades. One fast, careful call.</h2>
+        </div>
+        <p>We cover the everyday problems that can't wait, and the planned upgrades you'd rather schedule. Same vetted network for both.</p>
+      </div>
+
+      <div class="service-grid">
+        <article class="service" aria-labelledby="svc-plumbing">
+          <div class="service-icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h6v4H4zM14 4h6v4h-6zM7 8v6a3 3 0 0 0 3 3h4a3 3 0 0 1 3 3v2"/></svg>
+          </div>
+          <h3 id="svc-plumbing">Plumbing</h3>
+          <ul>
+            <li>Leaks and burst pipes</li>
+            <li>Clogged drains</li>
+            <li>Water heater repair</li>
+            <li>Toilet and faucet repair</li>
+            <li>Sump and sewer backups</li>
+            <li>Gas line checks</li>
+          </ul>
+          <div class="service-foot">
+            <p class="price" style="margin:0">From <strong>$129</strong> diagnostic</p>
+            <a class="btn btn-ghost" href="#book">Book plumbing</a>
+          </div>
+        </article>
+
+        <article class="service" aria-labelledby="svc-electrical">
+          <div class="service-icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>
+          </div>
+          <h3 id="svc-electrical">Electrical</h3>
+          <ul>
+            <li>Outlets and switches</li>
+            <li>Breaker trips and panels</li>
+            <li>Ceiling fans and lighting</li>
+            <li>Smoke and CO alarms</li>
+            <li>EV charger installs</li>
+            <li>Surge and safety checks</li>
+          </ul>
+          <div class="service-foot">
+            <p class="price" style="margin:0">From <strong>$129</strong> diagnostic</p>
+            <a class="btn btn-ghost" href="#book">Book electrical</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section id="how" aria-labelledby="how-title" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">How it works</p>
+          <h2 id="how-title">From problem to fixed in three steps.</h2>
+        </div>
+      </div>
+      <ol class="steps">
+        <li>
+          <h3>Describe the problem</h3>
+          <p>Tell us what's wrong, where you are, and when you need help. Photos help us send the right tools.</p>
+        </li>
+        <li>
+          <h3>Approve the price</h3>
+          <p>A licensed technician confirms the issue on arrival and sends a fixed quote. Nothing starts until you say yes.</p>
+        </li>
+        <li>
+          <h3>Done, with a warranty</h3>
+          <p>We clean up, test everything with you, and send a receipt and warranty card to your email.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section id="pricing" class="pricing" aria-labelledby="pricing-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Pricing</p>
+          <h2 id="pricing-title">No surprise invoices.</h2>
+        </div>
+        <p>Know what you'll pay before the work begins. The diagnostic fee is credited toward any repair you approve.</p>
+      </div>
+
+      <div class="price-grid">
+        <article class="tier">
+          <h3>Diagnostic visit</h3>
+          <div class="amount">$129 <small>flat</small></div>
+          <p>Arrival, inspection, and a written quote. Credited toward your repair.</p>
+          <ul>
+            <li>Full inspection with photos</li>
+            <li>Written, itemized quote</li>
+            <li>Credit applied to approved work</li>
+          </ul>
+          <a class="btn btn-ghost" href="#book">Book a diagnostic</a>
+        </article>
+
+        <article class="tier featured">
+          <span class="tier-tag">Most booked</span>
+          <h3>Common repairs</h3>
+          <div class="amount">Flat rate</div>
+          <p>Set prices for frequent jobs, quoted in advance and locked in on approval.</p>
+          <ul>
+            <li>Faucet or toilet replacement</li>
+            <li>Outlet or switch replacement</li>
+            <li>Drain clearing, single fixture</li>
+            <li>12-month labor warranty</li>
+          </ul>
+          <a class="btn btn-primary" href="#book">Get a flat-rate quote</a>
+        </article>
+
+        <article class="tier">
+          <h3>Larger projects</h3>
+          <div class="amount">Estimate <small>in writing</small></div>
+          <p>Panel upgrades, repiping, water heaters, and EV chargers, scoped on site.</p>
+          <ul>
+            <li>Free on-site estimate</li>
+            <li>Permit handling included</li>
+            <li>Milestones agreed in writing</li>
+          </ul>
+          <a class="btn btn-ghost" href="#book">Request an estimate</a>
+        </article>
+      </div>
+      <p class="pricing-note">Prices shown are starting points. Final quotes depend on access, materials, and local code. Weekend and after-hours calls carry the same quote, with no surcharge on approved work.</p>
+    </div>
+  </section>
+
+  <!-- Coverage -->
+  <section id="coverage" aria-labelledby="coverage-title">
+    <div class="wrap">
+      <div class="coverage-grid">
+        <div>
+          <p class="eyebrow">Coverage</p>
+          <h2 id="coverage-title">Check if we reach your door.</h2>
+          <p class="lede">We currently dispatch in these metro areas. More neighborhoods open each month.</p>
+          <ul class="zone-list" aria-label="Covered metro areas">
+            <li>New York, NY</li>
+            <li>San Francisco, CA</li>
+            <li>Chicago, IL</li>
+            <li>Seattle, WA</li>
+            <li>Austin, TX</li>
+          </ul>
+        </div>
+
+        <div class="zip-card">
+          <h3 id="zip-title">Enter your ZIP code</h3>
+          <form id="zip-form" aria-labelledby="zip-title" novalidate>
+            <label for="zip-input">ZIP code</label>
+            <div class="zip-row">
+              <input type="text" id="zip-input" name="zip" inputmode="numeric" autocomplete="postal-code" maxlength="5" style="flex:1 1 180px;width:auto" aria-describedby="zip-hint zip-result">
+              <button class="btn btn-primary" type="submit">Check ZIP</button>
+            </div>
+            <span class="hint" id="zip-hint">Five digits, for example 10001.</span>
+            <p class="zip-result" id="zip-result" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section aria-labelledby="quotes-title" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Customer notes</p>
+          <h2 id="quotes-title">Calm people, clear prices.</h2>
+        </div>
+      </div>
+      <ul class="quotes">
+        <li>
+          <figure>
+            <blockquote>"The quote was on my phone before the technician had even taken off his boots. Fixed in one visit, no upsell."</blockquote>
+            <figcaption><strong>Dana K.</strong>Plumbing repair, Chicago</figcaption>
+          </figure>
+        </li>
+        <li>
+          <figure>
+            <blockquote>"Our panel started buzzing at 9 pm. The electrician was here within the hour, and the warranty card came the next morning."</blockquote>
+            <figcaption><strong>Marcus T.</strong>Electrical, Seattle</figcaption>
+          </figure>
+        </li>
+        <li>
+          <figure>
+            <blockquote>"I liked seeing the technician's location updating. I knew exactly when to expect them, and I didn't have to wait around."</blockquote>
+            <figcaption><strong>Priya S.</strong>Water heater, Austin</figcaption>
+          </figure>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Booking -->
+  <section id="book" class="booking" aria-labelledby="book-title">
+    <div class="wrap">
+      <div class="booking-grid">
+        <div class="booking-aside">
+          <p class="eyebrow">Book a visit</p>
+          <h2 id="book-title">Tell us what's happening.</h2>
+          <p class="lede">We'll confirm your arrival window by text within a few minutes. For an active emergency such as a gas smell or sparking wires, leave the area and call 911 first.</p>
+          <ul>
+            <li>Response in minutes, not days</li>
+            <li>Price approved before any work</li>
+            <li>Cancel free up to 30 minutes before arrival</li>
+          </ul>
+        </div>
+
+        <div class="booking-form">
+          <div class="form-summary" id="form-summary" role="alert" tabindex="-1" hidden></div>
+
+          <form id="booking-form" novalidate>
+            <div class="field-row">
+              <div class="field">
+                <label for="full-name">Full name</label>
+                <input type="text" id="full-name" name="name" autocomplete="name" required aria-describedby="name-error">
+                <div class="field-error" id="name-error"></div>
+              </div>
+              <div class="field">
+                <label for="phone">Mobile phone</label>
+                <input type="tel" id="phone" name="phone" autocomplete="tel" required aria-describedby="phone-hint phone-error">
+                <span class="hint" id="phone-hint">We text your technician's arrival window.</span>
+                <div class="field-error" id="phone-error"></div>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="email">Email for receipt</label>
+                <input type="email" id="email" name="email" autocomplete="email" aria-describedby="email-error">
+                <div class="field-error" id="email-error"></div>
+              </div>
+              <div class="field">
+                <label for="booking-zip">ZIP code</label>
+                <input type="text" id="booking-zip" name="zip" inputmode="numeric" autocomplete="postal-code" maxlength="5" required aria-describedby="zip-b-error">
+                <div class="field-error" id="zip-b-error"></div>
+              </div>
+            </div>
+
+            <fieldset aria-describedby="service-error">
+              <legend class="legend">What do you need help with?</legend>
+              <div class="choice-grid">
+                <label class="choice"><input type="radio" name="service" value="plumbing"> Plumbing</label>
+                <label class="choice"><input type="radio" name="service" value="electrical"> Electrical</label>
+                <label class="choice"><input type="radio" name="service" value="water-heater"> Water heater</label>
+                <label class="choice"><input type="radio" name="service" value="not-sure"> Not sure</label>
+              </div>
+              <div class="field-error" id="service-error"></div>
+            </fieldset>
+
+            <div class="field">
+              <label for="urgency">How soon?</label>
+              <select id="urgency" name="urgency">
+                <option value="now">Right now (emergency)</option>
+                <option value="today">Today</option>
+                <option value="tomorrow">Tomorrow or later</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="details">Describe the problem <span class="hint" style="display:inline">(optional)</span></label>
+              <textarea id="details" name="details" aria-describedby="details-hint"></textarea>
+              <span class="hint" id="details-hint">Where is it, and what have you already tried?</span>
+            </div>
+
+            <button class="btn btn-primary" type="submit">Request my technician</button>
+            <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" aria-labelledby="faq-title" style="padding-top:0">
+    <div class="wrap">
+      <div class="faq-grid">
+        <div>
+          <p class="eyebrow">FAQ</p>
+          <h2 id="faq-title">Good questions, straight answers.</h2>
+          <p class="lede">Still stuck? Call <a href="tel:+15550102377">(555) 010-2377</a> and a person will pick up.</p>
+        </div>
+        <div class="faq">
+          <details>
+            <summary>Are your technicians licensed?</summary>
+            <p>Yes. Every plumber and electrician holds a current state license for the trade they perform, and we check it before their first job and again each year.</p>
+          </details>
+          <details>
+            <summary>How fast can someone arrive?</summary>
+            <p>In most covered areas, a technician is on the way within the hour. The live tracker shows their location and an updated arrival time.</p>
+          </details>
+          <details>
+            <summary>Do I pay for the diagnostic if I don't go ahead?</summary>
+            <p>You pay the diagnostic visit fee, which covers travel and inspection. If you don't approve a repair, that's the only charge.</p>
+          </details>
+          <details>
+            <summary>What does the warranty cover?</summary>
+            <p>Labor on any repair we complete is covered for 12 months. Parts carry the manufacturer's warranty, and we'll help you claim it.</p>
+          </details>
+          <details>
+            <summary>Do you handle permits for larger projects?</summary>
+            <p>Yes. For panel upgrades, repiping, and EV chargers we pull the required permits and schedule inspections as part of the written estimate.</p>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="logo" href="#top">FixItNow</a>
+        <p>On-demand licensed plumbers and electricians, with upfront pricing and a warranty on every visit.</p>
+      </div>
+      <nav aria-label="Footer">
+        <h2>Services</h2>
+        <ul>
+          <li><a href="#services">Plumbing</a></li>
+          <li><a href="#services">Electrical</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#coverage">Coverage</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Company">
+        <h2>Company</h2>
+        <ul>
+          <li><a href="#how">How it works</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#book">Become a technician</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2>Contact</h2>
+        <ul>
+          <li><a href="tel:+15550102377">(555) 010-2377</a></li>
+          <li>Open 24 hours, every day</li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal">
+      <span>&copy; 2026 FixItNow. All rights reserved.</span>
+      <span>Licensed and insured. Service availability varies by area.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  // Mobile navigation
+  var header = document.querySelector(".site-header");
+  var toggle = document.getElementById("nav-toggle");
+  var nav = document.getElementById("site-nav");
+
+  function setMenu(open) {
+    header.classList.toggle("open", open);
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  }
+
+  toggle.addEventListener("click", function () {
+    setMenu(!header.classList.contains("open"));
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && header.classList.contains("open")) {
+      setMenu(false);
+      toggle.focus();
+    }
+  });
+
+  nav.addEventListener("click", function (e) {
+    if (e.target.closest("a")) setMenu(false);
+  });
+
+  // ZIP coverage check (demo data)
+  var covered = ["10001", "10002", "10003", "60601", "60614", "78701", "78704", "94103", "94110", "98101"];
+  var zipForm = document.getElementById("zip-form");
+  var zipInput = document.getElementById("zip-input");
+  var zipResult = document.getElementById("zip-result");
+
+  zipForm.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var zip = zipInput.value.trim();
+    zipInput.removeAttribute("aria-invalid");
+    zipResult.className = "zip-result";
+    if (!/^\d{5}$/.test(zip)) {
+      zipInput.setAttribute("aria-invalid", "true");
+      zipResult.classList.add("no");
+      zipResult.textContent = "Please enter a five-digit ZIP code.";
+      zipInput.focus();
+      return;
+    }
+    if (covered.indexOf(zip) !== -1) {
+      zipResult.classList.add("ok");
+      zipResult.textContent = "Good news: we dispatch technicians to " + zip + ". Book below.";
+    } else {
+      zipResult.classList.add("no");
+      zipResult.textContent = "We don't cover " + zip + " yet. Join the waitlist by calling (555) 010-2377.";
+    }
+  });
+
+  // Booking form validation
+  var form = document.getElementById("booking-form");
+  var summary = document.getElementById("form-summary");
+  var status = document.getElementById("form-status");
+
+  var fields = {
+    name: { el: document.getElementById("full-name"), err: document.getElementById("name-error"), label: "Full name" },
+    phone: { el: document.getElementById("phone"), err: document.getElementById("phone-error"), label: "Mobile phone" },
+    email: { el: document.getElementById("email"), err: document.getElementById("email-error"), label: "Email" },
+    zip: { el: document.getElementById("booking-zip"), err: document.getElementById("zip-b-error"), label: "ZIP code" }
+  };
+  var serviceErr = document.getElementById("service-error");
+
+  function validateField(key) {
+    var f = fields[key];
+    var v = f.el.value.trim();
+    var msg = "";
+    if (key === "name" && v.length < 2) msg = "Enter your full name.";
+    if (key === "phone" && v.replace(/\D/g, "").length < 10) msg = "Enter a 10-digit mobile number.";
+    if (key === "email" && v && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) msg = "Enter an email like name@example.com, or leave it blank.";
+    if (key === "zip" && !/^\d{5}$/.test(v)) msg = "Enter a five-digit ZIP code.";
+    f.err.textContent = msg;
+    if (msg) f.el.setAttribute("aria-invalid", "true");
+    else f.el.removeAttribute("aria-invalid");
+    return msg;
+  }
+
+  ["name", "phone", "email", "zip"].forEach(function (key) {
+    fields[key].el.addEventListener("blur", function () {
+      if (fields[key].el.value.trim() !== "" || fields[key].el.getAttribute("aria-invalid") === "true") {
+        validateField(key);
+      }
+    });
+  });
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    status.textContent = "";
+    status.className = "form-status";
+
+    var problems = [];
+    ["name", "phone", "email", "zip"].forEach(function (key) {
+      var msg = validateField(key);
+      if (msg) problems.push({ id: fields[key].el.id, text: msg });
+    });
+
+    var service = form.querySelector('input[name="service"]:checked');
+    if (!service) {
+      serviceErr.textContent = "Choose the type of help you need.";
+      problems.push({ id: "service-plumbing", text: "Choose the type of help you need." });
+    } else {
+      serviceErr.textContent = "";
+    }
+
+    if (problems.length) {
+      summary.innerHTML = "";
+      var heading = document.createElement("strong");
+      heading.textContent = "Please fix " + problems.length + (problems.length === 1 ? " issue" : " issues") + " before submitting:";
+      summary.appendChild(heading);
+      var list = document.createElement("ul");
+      problems.forEach(function (p) {
+        var li = document.createElement("li");
+        var a = document.createElement("a");
+        a.href = "#" + p.id;
+        a.textContent = p.text;
+        a.addEventListener("click", function (ev) {
+          ev.preventDefault();
+          var target = document.getElementById(p.id) || form.querySelector('input[name="service"]');
+          target.focus();
+        });
+        li.appendChild(a);
+        list.appendChild(li);
+      });
+      summary.appendChild(list);
+      summary.hidden = false;
+      summary.focus();
+      return;
+    }
+
+    summary.hidden = true;
+    summary.innerHTML = "";
+    status.classList.add("ok");
+    status.textContent = "Thanks, we've got your request. A technician will text you an arrival window shortly.";
+    form.reset();
+    Object.keys(fields).forEach(function (k) { fields[k].el.removeAttribute("aria-invalid"); fields[k].err.textContent = ""; });
+  });
+})();
+</script>
+</body>
+</html>

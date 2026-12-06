@@ -1,0 +1,656 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Willowbank Veterinary Clinic | Family vets in Leeds</title>
+<meta name="description" content="Willowbank Veterinary Clinic is a family-run veterinary practice in Leeds. Routine care, dentistry, surgery and diagnostics for dogs, cats and small animals.">
+<meta name="theme-color" content="#22372E">
+<style>
+  :root {
+    color-scheme: light;
+    --paper: #F6F2E9;
+    --paper-deep: #EDE6D6;
+    --ink: #1E2822;
+    --ink-soft: #4F5B54;
+    --forest: #2F5D4E;
+    --forest-deep: #22372E;
+    --brass: #6B5222;
+    --brass-light: #D9B972;
+    --line: #D6CCB6;
+    --white: #FFFFFF;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --radius: 14px;
+    --maxw: 1120px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; animation: none !important; } }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    overflow-x: hidden;
+  }
+  img, svg { max-width: 100%; }
+  a { color: var(--forest); text-underline-offset: 3px; }
+  a:hover { color: var(--forest-deep); }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 500; line-height: 1.15; color: var(--ink); margin: 0 0 0.5em; }
+  h1 { font-size: clamp(2.2rem, 5.2vw, 3.9rem); letter-spacing: -0.01em; }
+  h2 { font-size: clamp(1.8rem, 3.6vw, 2.6rem); }
+  h3 { font-size: 1.3rem; }
+  p { margin: 0 0 1em; }
+
+  :focus-visible { outline: 3px solid var(--forest); outline-offset: 3px; border-radius: 4px; }
+  .dark :focus-visible, footer :focus-visible, .hero :focus-visible { outline-color: var(--brass-light); }
+
+  .skip-link {
+    position: absolute; left: 16px; top: -100px; z-index: 100;
+    background: var(--ink); color: var(--paper); padding: 12px 18px; border-radius: 8px; text-decoration: none; font-weight: 600;
+  }
+  .skip-link:focus { top: 12px; }
+
+  .wrap { max-width: var(--maxw); margin: 0 auto; }
+  section { padding-block: clamp(64px, 9vw, 112px); }
+  .eyebrow {
+    display: inline-block; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--brass); margin-bottom: 1rem;
+  }
+  .lede { font-size: 1.18rem; color: var(--ink-soft); max-width: 60ch; }
+
+  /* Header */
+  .site-header {
+    position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50;
+    background: rgba(246, 242, 233, 0.94); backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 14px; }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); min-width: 0; }
+  .brand-name { font-family: var(--serif); font-size: 1.25rem; line-height: 1.1; }
+  .brand-name small { display: block; font-family: var(--sans); font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-soft); margin-top: 2px; }
+  .brand:hover { color: var(--ink); }
+  .nav-toggle {
+    display: none; align-items: center; gap: 8px; min-height: 44px; min-width: 44px; padding: 8px 14px;
+    background: transparent; border: 1px solid var(--ink); border-radius: 999px; color: var(--ink); font: inherit; font-weight: 600; cursor: pointer;
+  }
+  .nav-list { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; gap: 28px; }
+  .nav-list a { color: var(--ink); text-decoration: none; font-weight: 500; padding-block: 8px; display: inline-block; }
+  .nav-list a:hover { color: var(--forest); text-decoration: underline; text-underline-offset: 4px; }
+  .nav-cta { background: var(--forest); color: var(--white) !important; padding: 10px 18px !important; border-radius: 999px; }
+  .nav-cta:hover { background: var(--forest-deep); color: var(--white) !important; text-decoration: none !important; }
+
+  /* Hero */
+  .hero { background: var(--forest-deep); color: var(--paper); position: relative; overflow: hidden; padding-block: clamp(72px, 10vw, 128px); }
+  .hero::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(60% 80% at 85% 10%, rgba(217, 185, 114, 0.16), transparent 60%);
+  }
+  .hero .wrap { position: relative; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: clamp(32px, 6vw, 72px); align-items: center; }
+  .hero h1 { color: var(--paper); }
+  .hero h1 em { color: var(--brass-light); font-style: italic; }
+  .hero .lede { color: #DCE3DC; }
+  .hero .eyebrow { color: var(--brass-light); }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 12px 22px;
+    border-radius: 999px; font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; border: 2px solid transparent;
+  }
+  .btn-primary { background: var(--brass-light); color: var(--ink); }
+  .btn-primary:hover { background: #E6C98A; color: var(--ink); }
+  .btn-ghost { border-color: var(--paper); color: var(--paper); background: transparent; }
+  .btn-ghost:hover { background: rgba(246, 242, 233, 0.1); color: var(--paper); }
+  .hero-art { width: 100%; max-width: 420px; justify-self: center; }
+  .hero-note {
+    margin-top: 32px; padding: 16px 20px; border-left: 3px solid var(--brass-light); background: rgba(246, 242, 233, 0.06);
+    border-radius: 0 var(--radius) var(--radius) 0; font-size: 0.98rem; color: #E9EEE8; max-width: 60ch;
+  }
+
+  /* Services */
+  .services-head { display: grid; grid-template-columns: 1fr; gap: 16px; margin-bottom: 48px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; list-style: none; padding: 0; margin: 0; }
+  .card {
+    background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px 26px; height: 100%;
+    box-shadow: 0 1px 0 rgba(30, 40, 34, 0.04), 0 12px 30px -20px rgba(30, 40, 34, 0.25);
+  }
+  .card-icon { width: 44px; height: 44px; border-radius: 12px; background: var(--paper-deep); display: grid; place-items: center; margin-bottom: 18px; color: var(--forest); }
+  .card p { color: var(--ink-soft); margin: 0; font-size: 1rem; }
+
+  /* About band */
+  .band { background: var(--paper-deep); }
+  .split { display: grid; grid-template-columns: 1fr; gap: clamp(32px, 6vw, 80px); align-items: start; }
+  .values { list-style: none; padding: 0; margin: 28px 0 0; display: grid; gap: 18px; }
+  .values li { display: grid; grid-template-columns: 28px 1fr; gap: 14px; }
+  .values svg { color: var(--brass); margin-top: 4px; }
+  .values strong { display: block; font-family: var(--serif); font-weight: 500; font-size: 1.15rem; }
+  .values span { color: var(--ink-soft); }
+  .quote { font-family: var(--serif); font-size: clamp(1.35rem, 2.6vw, 1.75rem); line-height: 1.4; color: var(--forest-deep); border-top: 1px solid var(--line); padding-top: 28px; margin: 0; }
+  .quote cite { display: block; margin-top: 16px; font-family: var(--sans); font-style: normal; font-size: 0.92rem; color: var(--ink-soft); }
+
+  /* Hours & visit */
+  .visit { display: grid; grid-template-columns: 1fr; gap: 28px; }
+  .panel { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(24px, 4vw, 36px); }
+  table { width: 100%; border-collapse: collapse; }
+  caption { text-align: left; font-family: var(--serif); font-size: 1.4rem; padding-bottom: 12px; color: var(--ink); caption-side: top; }
+  th, td { text-align: left; padding: 14px 4px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-weight: 600; width: 45%; }
+  tr:last-child th, tr:last-child td { border-bottom: 0; }
+  .table-wrap { overflow-x: auto; }
+  .contact-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
+  .contact-list li { display: grid; grid-template-columns: 24px 1fr; gap: 12px; align-items: start; }
+  .contact-list svg { color: var(--forest); margin-top: 4px; }
+  .contact-list .label { display: block; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink-soft); font-weight: 700; }
+  .contact-list a { font-weight: 600; color: var(--ink); }
+  .emergency { margin-top: 24px; padding: 18px 20px; background: #F3E9D2; border-radius: var(--radius); border: 1px solid #DCC893; color: #3C2E12; }
+  .emergency strong { color: #2C2008; }
+
+  /* Booking form */
+  .book { background: var(--forest-deep); color: var(--paper); }
+  .book h2 { color: var(--paper); }
+  .book .lede { color: #DCE3DC; }
+  .book .eyebrow { color: var(--brass-light); }
+  .book-grid { display: grid; grid-template-columns: 1fr; gap: 40px; }
+  form.request { background: var(--paper); color: var(--ink); border-radius: var(--radius); padding: clamp(24px, 4vw, 40px); }
+  form.request fieldset { border: 0; padding: 0; margin: 0 0 8px; min-width: 0; }
+  form.request legend { font-family: var(--serif); font-size: 1.4rem; margin-bottom: 14px; padding: 0; }
+  .form-grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
+  .field label { display: block; font-weight: 600; margin-bottom: 6px; }
+  .field .hint { display: block; font-size: 0.9rem; color: var(--ink-soft); margin-bottom: 6px; font-weight: 400; }
+  .field input, .field select, .field textarea {
+    width: 100%; min-height: 48px; padding: 11px 14px; font: inherit; color: var(--ink); background: var(--white);
+    border: 1.5px solid #9C9079; border-radius: 10px;
+  }
+  .field textarea { min-height: 120px; resize: vertical; }
+  .field input:focus, .field select:focus, .field textarea:focus { outline: 3px solid var(--forest); outline-offset: 1px; border-color: var(--forest); }
+  .field input[aria-invalid="true"], .field select[aria-invalid="true"], .field textarea[aria-invalid="true"] { border-color: #A3361C; box-shadow: 0 0 0 1px #A3361C; }
+  .error { display: none; color: #8E2B14; font-weight: 600; font-size: 0.93rem; margin-top: 6px; }
+  .error.is-shown { display: block; }
+  .form-foot { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; }
+  .form-foot .btn-submit { background: var(--forest); color: var(--white); border: 0; }
+  .form-foot .btn-submit:hover { background: var(--forest-deep); }
+  .status { margin: 0; font-weight: 600; color: var(--forest-deep); }
+  .summary { display: none; background: #FBE9E4; border: 1.5px solid #A3361C; color: #5C1C0C; border-radius: 10px; padding: 14px 18px; margin-bottom: 20px; }
+  .summary.is-shown { display: block; }
+  .summary h3 { font-family: var(--sans); font-size: 1rem; margin: 0 0 6px; }
+  .summary ul { margin: 0; padding-left: 20px; }
+  .book-aside h2 { margin-bottom: 0.4em; }
+  .book-aside ul { padding-left: 20px; color: #DCE3DC; }
+  .book-aside li + li { margin-top: 8px; }
+
+  /* Footer */
+  footer { background: #17221C; color: #DCE3DC; padding-block: 56px 32px; }
+  footer a { color: #F6F2E9; }
+  footer a:hover { color: var(--brass-light); }
+  .foot-grid { display: grid; grid-template-columns: 1fr; gap: 32px; }
+  footer h2 { font-family: var(--sans); font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--brass-light); margin-bottom: 12px; }
+  footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+  footer .brand { color: var(--paper); }
+  footer .brand:hover { color: var(--paper); }
+  footer .brand-name small { color: #B7C2B9; }
+  .legal { margin-top: 40px; padding-top: 22px; border-top: 1px solid #2C3A32; font-size: 0.9rem; color: #B7C2B9; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+
+  /* Mobile navigation */
+  @media (max-width: 899px) {
+    .nav-toggle { display: inline-flex; }
+    .nav-list {
+      display: none; position: absolute; left: 0; right: 0; top: 100%;
+      flex-direction: column; align-items: stretch; gap: 0;
+      background: var(--paper); border-bottom: 1px solid var(--line); padding: 8px 16px 20px; box-shadow: 0 18px 30px -22px rgba(30,40,34,0.4);
+      padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+    }
+    .nav-list.is-open { display: flex; }
+    .nav-list li + li { border-top: 1px solid var(--line); }
+    .nav-list a { display: block; padding: 14px 4px; min-height: 48px; }
+    .nav-cta { text-align: center; margin-top: 12px; border-top: 0 !important; }
+    .site-header .wrap { position: relative; }
+  }
+
+  @media (min-width: 720px) {
+    .services-head { grid-template-columns: 1fr 1fr; align-items: end; }
+    .foot-grid { grid-template-columns: 2fr 1fr 1fr; }
+  }
+  @media (min-width: 900px) {
+    .split { grid-template-columns: 1fr 1fr; }
+    .visit { grid-template-columns: 1fr 1fr; }
+    .book-grid { grid-template-columns: 0.9fr 1.1fr; }
+    .form-grid { grid-template-columns: 1fr 1fr; }
+    .form-grid .full { grid-column: 1 / -1; }
+  }
+  @media (max-width: 899px) {
+    .hero .wrap { grid-template-columns: 1fr; }
+    .hero-art { order: -1; max-width: 300px; }
+  }
+  @media (max-width: 480px) {
+    .brand-name { font-size: 1.1rem; }
+    .hero-actions .btn { width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+        <circle cx="20" cy="20" r="19" fill="#2F5D4E"/>
+        <path d="M20 31 V14" stroke="#D9B972" stroke-width="2" stroke-linecap="round"/>
+        <path d="M20 22 C14 21 11 17 11 12 C16 12 20 15 20 22 Z" fill="#F6F2E9"/>
+        <path d="M20 19 C26 18 29 14 29 9 C24 9 20 12 20 19 Z" fill="#F6F2E9"/>
+      </svg>
+      <span class="brand-name">Willowbank<small>Veterinary Clinic</small></span>
+    </a>
+
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" id="nav-toggle">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><path d="M2 4h14M2 9h14M2 14h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <span>Menu</span>
+    </button>
+
+    <nav aria-label="Main">
+      <ul class="nav-list" id="site-nav">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#about">About us</a></li>
+        <li><a href="#visit">Hours &amp; contact</a></li>
+        <li><a class="nav-cta" href="#book">Book a visit</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- Hero -->
+  <div class="hero" id="top">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Family vets in Leeds</p>
+        <h1>Calm, careful care for <em>the animals</em> you love.</h1>
+        <p class="lede">Willowbank is a family-run practice where your pets are treated like members of the household. We see dogs, cats and small animals, with the time to explain every option before we begin.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#book">Request an appointment</a>
+          <a class="btn btn-ghost" href="#visit">See opening hours</a>
+        </div>
+        <p class="hero-note"><strong>Pet emergency?</strong> Phone us straight away on <a href="tel:+441130000000" style="color:#F6F2E9">0113 000 0000</a>. Do not wait for a callback.</p>
+      </div>
+
+      <svg class="hero-art" viewBox="0 0 400 420" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#D9B972" stop-opacity="0.9"/>
+            <stop offset="1" stop-color="#D9B972" stop-opacity="0.1"/>
+          </linearGradient>
+        </defs>
+        <circle cx="200" cy="210" r="172" fill="none" stroke="#D9B972" stroke-opacity="0.35" stroke-width="1.5"/>
+        <circle cx="200" cy="210" r="134" fill="none" stroke="#D9B972" stroke-opacity="0.22" stroke-width="1"/>
+        <path d="M200 400 V120" stroke="url(#g1)" stroke-width="3" fill="none"/>
+        <g fill="#2F5D4E" stroke="#D9B972" stroke-opacity="0.5" stroke-width="1.2">
+          <path d="M200 330 C160 326 128 296 120 246 C166 248 196 276 200 330 Z"/>
+          <path d="M200 300 C246 296 274 262 280 210 C234 214 204 246 200 300 Z"/>
+          <path d="M200 262 C158 256 130 224 126 176 C170 180 198 210 200 262 Z"/>
+          <path d="M200 228 C240 222 264 190 268 146 C226 152 202 182 200 228 Z"/>
+          <path d="M200 196 C166 190 146 162 144 124 C178 128 198 152 200 196 Z"/>
+        </g>
+        <g fill="#F6F2E9" fill-opacity="0.85">
+          <circle cx="120" cy="92" r="3"/><circle cx="286" cy="70" r="2.5"/><circle cx="92" cy="180" r="2"/><circle cx="312" cy="250" r="2.5"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Services -->
+  <section id="services" aria-labelledby="services-title">
+    <div class="wrap">
+      <div class="services-head">
+        <div>
+          <p class="eyebrow">What we do</p>
+          <h2 id="services-title">Everything your pet needs, under one roof.</h2>
+        </div>
+        <p class="lede" style="margin:0">From the first puppy vaccination to the calm years of old age, we keep a full picture of your pet's health with clear records and honest advice.</p>
+      </div>
+
+      <ul class="cards">
+        <li class="card">
+          <div class="card-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/></svg></div>
+          <h3>Routine care &amp; vaccinations</h3>
+          <p>Health checks, vaccinations, parasite control and microchipping, planned around your pet's age and lifestyle.</p>
+        </li>
+        <li class="card">
+          <div class="card-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3c-2 0-3 1.5-3 4 0 2.5 1 4 2 6s1 8 2.5 8c1.2 0 1.5-3 2.5-3s1.3 3 2.5 3c1.5 0 1.5-6 2-8s2-3.5 2-6c0-2.5-1-4-3-4-1.5 0-2.5 1-4 1S8.5 3 7 3z"/></svg></div>
+          <h3>Dental care</h3>
+          <p>Dental examinations, scale and polish under general anaesthetic, and extractions, with pain relief included.</p>
+        </li>
+        <li class="card">
+          <div class="card-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0 5 5L12 19l-7-7 7.7-7.7z"/><path d="M5 19l2-2"/></svg></div>
+          <h3>Soft-tissue surgery</h3>
+          <p>Neutering, lump removal and planned operations, with pre-anaesthetic bloods and monitored recovery.</p>
+        </li>
+        <li class="card">
+          <div class="card-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div>
+          <h3>In-house diagnostics</h3>
+          <p>Digital X-ray, blood and urine testing and ultrasound scanning, so most results are ready while you wait.</p>
+        </li>
+        <li class="card">
+          <div class="card-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="6" r="2"/><circle cx="17" cy="6" r="2"/><circle cx="4.5" cy="13" r="1.8"/><circle cx="19.5" cy="13" r="1.8"/><path d="M8 17c0-2 1.8-3.5 4-3.5s4 1.5 4 3.5v2H8z"/></svg></div>
+          <h3>Puppy &amp; kitten start</h3>
+          <p>A welcome plan for new arrivals: vaccines, worming, microchip, diet and training advice in one friendly visit.</p>
+        </li>
+        <li class="card">
+          <div class="card-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/><path d="M10 20v-5h4v5"/></svg></div>
+          <h3>Senior pet care</h3>
+          <p>Regular check-ups for older pets, with blood pressure, pain management and tailored plans for comfort.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="band" aria-labelledby="about-title">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">About Willowbank</p>
+        <h2 id="about-title">A practice that still knows your name.</h2>
+        <p class="lede">We are a small, independent clinic in Leeds. The same team looks after your pet from one visit to the next, so you never have to repeat the story.</p>
+        <ul class="values">
+          <li>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12l5 5L20 7"/></svg>
+            <div><strong>Time to talk</strong><span>Consultations are unhurried, and we will always explain costs and choices before treatment.</span></div>
+          </li>
+          <li>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12l5 5L20 7"/></svg>
+            <div><strong>Honest, proportionate care</strong><span>We recommend what your pet needs, and no more. Where a referral is better, we will say so.</span></div>
+          </li>
+          <li>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12l5 5L20 7"/></svg>
+            <div><strong>Gentle handling</strong><span>Quiet rooms, calm routines and plenty of treats for nervous cats and dogs alike.</span></div>
+          </li>
+        </ul>
+      </div>
+      <figure style="margin:0">
+        <blockquote class="quote">
+          "Every pet deserves a vet who knows their history and takes the time to explain each option."
+          <cite>Our promise to every family who visits Willowbank</cite>
+        </blockquote>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Hours & contact -->
+  <section id="visit" aria-labelledby="visit-title">
+    <div class="wrap">
+      <p class="eyebrow">Visit us</p>
+      <h2 id="visit-title">Opening hours and how to reach us.</h2>
+      <div class="visit" style="margin-top:36px">
+        <div class="panel">
+          <div class="table-wrap">
+            <table>
+              <caption>Opening hours</caption>
+              <tbody>
+                <tr><th scope="row">Monday to Friday</th><td>8:00 am to 7:00 pm</td></tr>
+                <tr><th scope="row">Saturday</th><td>9:00 am to 1:00 pm</td></tr>
+                <tr><th scope="row">Sunday</th><td>Closed. Emergency line only.</td></tr>
+                <tr><th scope="row">Bank holidays</th><td>Check our phone line for reduced hours.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="emergency" role="note">
+            <strong>Emergencies:</strong> if your pet is collapsed, bleeding heavily, struggling to breathe or has swallowed something harmful, call <a href="tel:+441130000000">0113 000 0000</a> now.
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3 style="font-family:var(--serif);font-size:1.4rem;margin-bottom:18px">Contact</h3>
+          <ul class="contact-list">
+            <li>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 16.5v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 1.1 4.2 2 2 0 0 1 3.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L7.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+              <div><span class="label">Phone</span><a href="tel:+441130000000">0113 000 0000</a></div>
+            </li>
+            <li>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+              <div><span class="label">Email</span><span>hello@willowbank-vets.example</span></div>
+            </li>
+            <li>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+              <div><span class="label">Address</span><span>Willowbank Veterinary Clinic, Leeds LS (street address to be confirmed)</span></div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Booking -->
+  <section id="book" class="book" aria-labelledby="book-title">
+    <div class="wrap book-grid">
+      <div class="book-aside">
+        <p class="eyebrow">Book a visit</p>
+        <h2 id="book-title">Tell us about your pet.</h2>
+        <p class="lede">Send a request and our reception team will call you back to confirm a time. For emergencies, please phone instead.</p>
+        <ul>
+          <li>Please bring your pet's medication and any previous records.</li>
+          <li>Fields marked <span aria-hidden="true">*</span><span class="sr-only">required</span> must be completed.</li>
+        </ul>
+      </div>
+
+      <form class="request" id="request-form" novalidate>
+        <div class="summary" id="error-summary" tabindex="-1" role="alert">
+          <h3>Please check the highlighted fields</h3>
+          <ul id="error-list"></ul>
+        </div>
+
+        <fieldset>
+          <legend>Your details</legend>
+          <div class="form-grid">
+            <div class="field">
+              <label for="owner-name">Full name <span aria-hidden="true">*</span><span class="sr-only"> (required)</span></label>
+              <input id="owner-name" name="owner-name" type="text" autocomplete="name" required aria-describedby="owner-name-err">
+              <p class="error" id="owner-name-err">Enter your full name.</p>
+            </div>
+            <div class="field">
+              <label for="owner-phone">Phone number <span aria-hidden="true">*</span><span class="sr-only"> (required)</span></label>
+              <input id="owner-phone" name="owner-phone" type="tel" autocomplete="tel" required aria-describedby="owner-phone-err">
+              <p class="error" id="owner-phone-err">Enter a phone number we can call you back on.</p>
+            </div>
+            <div class="field full">
+              <label for="owner-email">Email address <span class="hint" style="display:inline">(optional)</span></label>
+              <input id="owner-email" name="owner-email" type="email" autocomplete="email" aria-describedby="owner-email-err">
+              <p class="error" id="owner-email-err">Enter an email address in the form name@example.com.</p>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset style="margin-top:28px">
+          <legend>Your pet</legend>
+          <div class="form-grid">
+            <div class="field">
+              <label for="pet-name">Pet's name <span aria-hidden="true">*</span><span class="sr-only"> (required)</span></label>
+              <input id="pet-name" name="pet-name" type="text" required aria-describedby="pet-name-err">
+              <p class="error" id="pet-name-err">Enter your pet's name.</p>
+            </div>
+            <div class="field">
+              <label for="pet-species">Species <span aria-hidden="true">*</span><span class="sr-only"> (required)</span></label>
+              <select id="pet-species" name="pet-species" required aria-describedby="pet-species-err">
+                <option value="">Choose one</option>
+                <option>Dog</option>
+                <option>Cat</option>
+                <option>Rabbit</option>
+                <option>Guinea pig</option>
+                <option>Other small animal</option>
+              </select>
+              <p class="error" id="pet-species-err">Choose your pet's species.</p>
+            </div>
+            <div class="field full">
+              <label for="reason">Reason for visit <span aria-hidden="true">*</span><span class="sr-only"> (required)</span></label>
+              <select id="reason" name="reason" required aria-describedby="reason-err">
+                <option value="">Choose one</option>
+                <option>Routine check-up or vaccination</option>
+                <option>Dental concern</option>
+                <option>Illness or injury (not an emergency)</option>
+                <option>Surgery consultation</option>
+                <option>Puppy or kitten visit</option>
+                <option>Senior pet check</option>
+              </select>
+              <p class="error" id="reason-err">Choose a reason for the visit.</p>
+            </div>
+            <div class="field full">
+              <label for="details">Anything else we should know? <span class="hint" style="display:inline">(optional)</span></label>
+              <textarea id="details" name="details" rows="4"></textarea>
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="form-foot">
+          <button class="btn btn-submit" type="submit">Send request</button>
+          <p class="status" id="form-status" role="status"></p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="#top">
+          <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+            <circle cx="20" cy="20" r="19" fill="#2F5D4E" stroke="#D9B972" stroke-opacity="0.5"/>
+            <path d="M20 31 V14" stroke="#D9B972" stroke-width="2" stroke-linecap="round"/>
+            <path d="M20 22 C14 21 11 17 11 12 C16 12 20 15 20 22 Z" fill="#F6F2E9"/>
+            <path d="M20 19 C26 18 29 14 29 9 C24 9 20 12 20 19 Z" fill="#F6F2E9"/>
+          </svg>
+          <span class="brand-name">Willowbank<small>Veterinary Clinic</small></span>
+        </a>
+        <p style="margin-top:16px;max-width:42ch">A family-run veterinary practice in Leeds, caring for dogs, cats and small animals.</p>
+      </div>
+      <nav aria-labelledby="foot-nav-title">
+        <h2 id="foot-nav-title">Explore</h2>
+        <ul>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#about">About us</a></li>
+          <li><a href="#visit">Hours &amp; contact</a></li>
+          <li><a href="#book">Book a visit</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2>Emergency</h2>
+        <p style="margin:0">Phone <a href="tel:+441130000000">0113 000 0000</a> at any time.</p>
+      </div>
+    </div>
+    <div class="legal">
+      <span>&copy; 2026 Willowbank Veterinary Clinic</span>
+      <span>Leeds</span>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+</style>
+
+<script>
+(function () {
+  var toggle = document.getElementById('nav-toggle');
+  var nav = document.getElementById('site-nav');
+
+  function setOpen(open) {
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    toggle.querySelector('span').textContent = open ? 'Close' : 'Menu';
+    nav.classList.toggle('is-open', open);
+  }
+
+  toggle.addEventListener('click', function () {
+    setOpen(toggle.getAttribute('aria-expanded') !== 'true');
+  });
+
+  nav.addEventListener('click', function (e) {
+    if (e.target.tagName === 'A') setOpen(false);
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+      setOpen(false);
+      toggle.focus();
+    }
+  });
+
+  var form = document.getElementById('request-form');
+  var status = document.getElementById('form-status');
+  var summary = document.getElementById('error-summary');
+  var list = document.getElementById('error-list');
+
+  function fieldError(input) {
+    var msg = '';
+    var value = input.value.trim();
+    if (input.required && !value) msg = 'required';
+    if (!msg && input.type === 'tel' && value && !/^[0-9+()\s-]{7,}$/.test(value)) msg = 'phone';
+    if (!msg && input.type === 'email' && value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) msg = 'email';
+    return msg;
+  }
+
+  function setField(input, showError) {
+    var err = document.getElementById(input.id + '-err');
+    var bad = !!showError;
+    input.setAttribute('aria-invalid', bad ? 'true' : 'false');
+    if (err) err.classList.toggle('is-shown', bad);
+    return bad;
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var fields = Array.prototype.slice.call(form.querySelectorAll('input, select, textarea'));
+    var problems = [];
+    var firstBad = null;
+
+    fields.forEach(function (input) {
+      if (input.type === 'submit') return;
+      var problem = fieldError(input);
+      var bad = setField(input, problem !== '');
+      if (bad) {
+        var label = form.querySelector('label[for="' + input.id + '"]');
+        var name = label ? label.textContent.replace(/\(required\)|\(optional\)|\*/g, '').trim() : input.id;
+        var text = document.getElementById(input.id + '-err');
+        problems.push({ id: input.id, text: text ? text.textContent : name });
+        if (!firstBad) firstBad = input;
+      }
+    });
+
+    list.innerHTML = '';
+    if (problems.length) {
+      problems.forEach(function (p) {
+        var li = document.createElement('li');
+        var a = document.createElement('a');
+        a.href = '#' + p.id;
+        a.textContent = p.text;
+        li.appendChild(a);
+        list.appendChild(li);
+      });
+      summary.classList.add('is-shown');
+      status.textContent = '';
+      summary.focus();
+      return;
+    }
+
+    summary.classList.remove('is-shown');
+    status.textContent = 'Thank you. Your request has been checked. This page has no booking backend yet, so please also phone us to confirm.';
+    form.reset();
+  });
+
+  list.addEventListener('click', function (e) {
+    if (e.target.tagName === 'A') {
+      e.preventDefault();
+      var target = document.getElementById(e.target.getAttribute('href').slice(1));
+      if (target) target.focus();
+    }
+  });
+})();
+</script>
+</body>
+</html>

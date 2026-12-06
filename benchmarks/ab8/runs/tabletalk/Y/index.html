@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Tabletalk is the reservation book for independent restaurants: a live floor plan, guest notes that travel with every booking, and a waitlist that fills the gaps.">
+<title>Tabletalk: Reservations for independent restaurants</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #14110e;
+    --surface: #1f1a15;
+    --surface-2: #2a221b;
+    --fg: #f4ece0;
+    --muted: #bfb3a3;
+    --accent: #d9a45b;
+    --accent-hover: #e8b874;
+    --accent-ink: #14110e;
+    --line: #3a3129;
+    --edge: #8a7b69;
+    --ok: #9fd6a6;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--bg); }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  img, svg { max-width: 100%; }
+  a { color: inherit; }
+  h1, h2, h3 { margin: 0; }
+  p { margin: 0; }
+  ul, ol { margin: 0; padding: 0; }
+
+  :focus-visible { outline: 3px solid var(--fg); outline-offset: 3px; border-radius: 4px; }
+
+  .skip {
+    position: absolute;
+    left: 16px;
+    top: -100px;
+    z-index: 100;
+    background: var(--accent);
+    color: var(--accent-ink);
+    padding: 10px 16px;
+    border-radius: 999px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .skip:focus { top: 16px; }
+
+  .wrap {
+    max-width: 1120px;
+    margin-inline: auto;
+    padding-inline: clamp(16px, 4vw, 40px);
+  }
+
+  /* Header */
+  .site-header {
+    border-bottom: 1px solid var(--line);
+  }
+  .site-header .wrap {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 24px;
+    padding-block: 16px;
+  }
+  .brand {
+    font-family: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+    font-size: 1.5rem;
+    text-decoration: none;
+    letter-spacing: -0.01em;
+  }
+  .brand span { color: var(--accent); }
+  .nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 22px;
+    align-items: center;
+  }
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.95rem;
+    padding-block: 8px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+  .nav-links a:hover { color: var(--fg); text-decoration: underline; text-underline-offset: 4px; }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 12px 22px;
+    border-radius: 999px;
+    font: 600 1rem/1.2 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: var(--accent-ink);
+    border: 1px solid var(--accent);
+  }
+  .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+  .btn-ghost {
+    background: transparent;
+    color: var(--fg);
+    border: 1px solid var(--edge);
+  }
+  .btn-ghost:hover { background: var(--surface-2); }
+
+  /* Hero */
+  .hero {
+    position: relative;
+    padding-block: clamp(48px, 9vw, 110px);
+    overflow: hidden;
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: -20% -10% auto auto;
+    width: min(620px, 90vw);
+    aspect-ratio: 1;
+    background: radial-gradient(closest-side, rgba(217, 164, 91, 0.22), rgba(217, 164, 91, 0));
+    pointer-events: none;
+  }
+  .hero .wrap {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: clamp(40px, 6vw, 72px);
+    align-items: center;
+  }
+  .eyebrow {
+    color: var(--accent);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-family: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+    font-weight: 400;
+    font-size: clamp(2.6rem, 6.4vw, 4.8rem);
+    line-height: 1.02;
+    letter-spacing: -0.025em;
+    overflow-wrap: anywhere;
+  }
+  .hero h1 em { color: var(--accent); font-style: italic; }
+  .lede {
+    margin-top: 24px;
+    max-width: 34em;
+    color: var(--muted);
+    font-size: 1.125rem;
+  }
+  .cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 36px;
+  }
+  .cta .btn { flex: 0 1 auto; }
+
+  /* Decorative booking board */
+  .board {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    padding: 22px;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+    min-width: 0;
+  }
+  .board-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--line);
+  }
+  .board-head strong { font-family: Georgia, serif; font-weight: 400; font-size: 1.25rem; }
+  .board-head span { color: var(--muted); font-size: 0.875rem; }
+  .slot {
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr) auto;
+    gap: 12px;
+    align-items: center;
+    padding-block: 14px;
+    border-bottom: 1px solid var(--line);
+  }
+  .slot:last-child { border-bottom: 0; }
+  .time { color: var(--muted); font-variant-numeric: tabular-nums; font-size: 0.95rem; }
+  .chip {
+    background: var(--surface-2);
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-size: 0.95rem;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .chip small { display: block; color: var(--muted); font-size: 0.8rem; }
+  .status {
+    font-size: 0.78rem;
+    white-space: nowrap;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid currentColor;
+  }
+  .s-ok { color: var(--ok); }
+  .s-wait { color: var(--accent); }
+  .s-open { color: var(--muted); }
+
+  /* Sections */
+  section.block { padding-block: clamp(64px, 10vw, 120px); border-top: 1px solid var(--line); }
+  .section-head { max-width: 40em; margin-bottom: clamp(32px, 5vw, 56px); }
+  .section-head h2 {
+    font-family: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+    font-weight: 400;
+    font-size: clamp(2rem, 4.4vw, 3.2rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+  .section-head p { margin-top: 16px; color: var(--muted); font-size: 1.05rem; }
+
+  .features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    gap: 20px;
+    list-style: none;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 30px;
+    min-width: 0;
+  }
+  .card .icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--surface-2);
+    display: grid;
+    place-items: center;
+    color: var(--accent);
+    margin-bottom: 22px;
+  }
+  .card h3 {
+    font-family: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+    font-weight: 400;
+    font-size: 1.4rem;
+    line-height: 1.2;
+    margin-bottom: 10px;
+  }
+  .card p { color: var(--muted); }
+
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    gap: 36px 32px;
+    list-style: none;
+    counter-reset: step;
+  }
+  .steps li { min-width: 0; border-top: 2px solid var(--accent); padding-top: 22px; }
+  .step-num {
+    display: block;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    margin-bottom: 12px;
+  }
+  .steps h3 {
+    font-family: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+    font-weight: 400;
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+  }
+  .steps p { color: var(--muted); }
+
+  .split {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+    gap: clamp(32px, 6vw, 72px);
+    align-items: start;
+  }
+  .split > * { min-width: 0; }
+  .checks { list-style: none; display: grid; gap: 0; }
+  .checks li {
+    display: grid;
+    grid-template-columns: 28px minmax(0, 1fr);
+    gap: 14px;
+    padding-block: 18px;
+    border-bottom: 1px solid var(--line);
+    color: var(--fg);
+  }
+  .checks li:first-child { border-top: 1px solid var(--line); }
+  .checks svg { color: var(--accent); margin-top: 4px; }
+  .checks li span { color: var(--muted); display: block; font-size: 0.95rem; }
+
+  /* Access form */
+  .access-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    padding: clamp(24px, 4vw, 40px);
+    min-width: 0;
+  }
+  .field { display: grid; gap: 8px; margin-bottom: 20px; }
+  .field label { font-weight: 600; }
+  .field .hint { color: var(--muted); font-size: 0.9rem; }
+  .field input {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 14px;
+    background: var(--bg);
+    color: var(--fg);
+    border: 1px solid var(--edge);
+    border-radius: 12px;
+    font: inherit;
+  }
+  .field input:focus-visible { outline: 3px solid var(--fg); outline-offset: 2px; }
+  .field input[aria-invalid="true"] { border-color: #ffb4a6; }
+  .error { color: #ffb4a6; font-size: 0.95rem; font-weight: 500; }
+  .form-status { margin-top: 16px; color: var(--ok); min-height: 1.6em; }
+  .access-card .btn { width: 100%; }
+  @media (min-width: 560px) { .access-card .btn { width: auto; } }
+
+  /* Footer */
+  .site-footer { border-top: 1px solid var(--line); padding-block: 40px; color: var(--muted); font-size: 0.9rem; }
+  .site-footer .wrap {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px 28px;
+  }
+  .site-footer nav { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+  .site-footer a { color: var(--muted); text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
+  .site-footer a:hover { color: var(--fg); text-decoration: underline; text-underline-offset: 4px; }
+
+  /* Phone */
+  @media (max-width: 860px) {
+    .hero .wrap { grid-template-columns: minmax(0, 1fr); }
+    .hero::before { opacity: 0.6; }
+  }
+  @media (max-width: 520px) {
+    .nav-links { width: 100%; justify-content: space-between; gap: 4px 12px; }
+    .nav-links a { font-size: 0.9rem; }
+    .cta .btn { width: 100%; }
+    .slot { grid-template-columns: 48px minmax(0, 1fr); }
+    .slot .status { grid-column: 2; justify-self: start; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Tabletalk home">Table<span>talk</span></a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="#independents">For independents</a>
+      <a href="#access">Early access</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Booking for independent restaurants</p>
+        <h1 id="hero-title">Every table, <em>remembered.</em></h1>
+        <p class="lede">Tabletalk is the reservation book that keeps up with your room. A live floor plan, guest notes that travel with every booking, and a waitlist that fills the gaps, all on one calm screen.</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="#access">Request early access</a>
+          <a class="btn btn-ghost" href="#how">See how it works</a>
+        </div>
+      </div>
+
+      <div class="board" aria-hidden="true">
+        <div class="board-head">
+          <strong>Friday dinner</strong>
+          <span>4 of 12 tables open</span>
+        </div>
+        <div class="slot">
+          <span class="time">18:00</span>
+          <span class="chip">Table 2 &middot; Okafor, 4<small>Window seat, celebrating</small></span>
+          <span class="status s-ok">&#10003; Seated</span>
+        </div>
+        <div class="slot">
+          <span class="time">18:30</span>
+          <span class="chip">Table 6 &middot; Lindqvist, 2<small>Nut allergy noted</small></span>
+          <span class="status s-open">Arriving</span>
+        </div>
+        <div class="slot">
+          <span class="time">19:00</span>
+          <span class="chip">Waitlist &middot; party of 3<small>Offered table 9, 90 seconds</small></span>
+          <span class="status s-wait">&#9654; Offered</span>
+        </div>
+        <div class="slot">
+          <span class="time">19:15</span>
+          <span class="chip">Table 9 &middot; Patel, 5<small>Regular, usual booth</small></span>
+          <span class="status s-ok">&#10003; Confirmed</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="features" aria-labelledby="features-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="features-title">Everything a host needs, and nothing they don&rsquo;t.</h2>
+        <p>Tabletalk is built around the rhythm of a real dining room, from the first booking of the week to the last check of the night.</p>
+      </div>
+      <ul class="features">
+        <li class="card">
+          <div class="icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 10h8M13 10v11M13 15h8"/></svg>
+          </div>
+          <h3>A floor plan that thinks ahead</h3>
+          <p>See turn times, open seats and the next two hours at a glance, then drag a party to where it belongs.</p>
+        </li>
+        <li class="card">
+          <div class="icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>
+          </div>
+          <h3>Guest notes that travel</h3>
+          <p>Allergies, birthdays and the usual booth live on the guest, so every visit starts informed.</p>
+        </li>
+        <li class="card">
+          <div class="icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
+          </div>
+          <h3>A waitlist that moves itself</h3>
+          <p>When a table clears, Tabletalk offers it to the right party first, and the host stays in control of every decision.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block" id="how" aria-labelledby="how-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="how-title">Live in three steps.</h2>
+        <p>No consultants and no week of configuration. Start with the room you already have.</p>
+      </div>
+      <ol class="steps">
+        <li>
+          <span class="step-num">Step 1</span>
+          <h3>Draw your room</h3>
+          <p>Map tables, sections and turn times once. Change them whenever the room changes.</p>
+        </li>
+        <li>
+          <span class="step-num">Step 2</span>
+          <h3>Open the book</h3>
+          <p>Guests book from your website or a shared link, and every booking lands on the same live plan.</p>
+        </li>
+        <li>
+          <span class="step-num">Step 3</span>
+          <h3>Keep the room moving</h3>
+          <p>Track arrivals, fill cancellations from the waitlist and see the whole night at a glance.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="block" id="independents" aria-labelledby="independents-title">
+    <div class="wrap split">
+      <div>
+        <div class="section-head">
+          <h2 id="independents-title">Made for the people who run the room.</h2>
+          <p>Tabletalk is for owner-operated restaurants that know their regulars by name and want software that behaves the same way.</p>
+        </div>
+      </div>
+      <ul class="checks">
+        <li>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+          <div>Your guest list stays yours<span>Export your bookings and guest notes whenever you ask.</span></div>
+        </li>
+        <li>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+          <div>One screen for the whole team<span>The host stand, the owner&rsquo;s phone and the office laptop all show the same night.</span></div>
+        </li>
+        <li>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+          <div>Built with working hosts<span>Every decision in the product was checked against a real Friday service.</span></div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block" id="access" aria-labelledby="access-title">
+    <div class="wrap split">
+      <div>
+        <div class="section-head">
+          <h2 id="access-title">Get early access.</h2>
+          <p>We are opening Tabletalk to a small group of restaurants first. Leave your email and we will be in touch about a seat.</p>
+        </div>
+      </div>
+      <div class="access-card">
+        <form id="access-form" novalidate>
+          <div class="field">
+            <label for="email">Work email <span class="hint">(required)</span></label>
+            <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-hint email-error" aria-invalid="false">
+            <span class="hint" id="email-hint">We only use this to reach you about your seat.</span>
+            <span class="error" id="email-error" hidden></span>
+          </div>
+          <div class="field">
+            <label for="restaurant">Restaurant name <span class="hint">(optional)</span></label>
+            <input id="restaurant" name="restaurant" type="text" autocomplete="organization">
+          </div>
+          <button class="btn btn-primary" type="submit">Request access</button>
+          <p class="form-status" id="form-status" role="status"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>&copy; 2026 Tabletalk. Reservations for independent restaurants.</p>
+    <nav aria-label="Footer">
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="#access">Early access</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var form = document.getElementById('access-form');
+    var email = document.getElementById('email');
+    var error = document.getElementById('email-error');
+    var status = document.getElementById('form-status');
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      status.textContent = '';
+      if (!email.value.trim() || !email.checkValidity()) {
+        error.textContent = email.value.trim() ? 'Enter an email address in the form name@example.com.' : 'Enter your work email to request access.';
+        error.hidden = false;
+        email.setAttribute('aria-invalid', 'true');
+        email.focus();
+        return;
+      }
+      error.hidden = true;
+      error.textContent = '';
+      email.setAttribute('aria-invalid', 'false');
+      status.textContent = 'Thanks, your request is noted. This preview does not send it anywhere yet.';
+      form.reset();
+    });
+  })();
+</script>
+</body>
+</html>

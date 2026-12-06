@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lexicon Legal Writing</title>
+<meta name="description" content="Lexicon is an AI writing assistant that drafts, cites and redlines legal documents for in-house and law firm teams.">
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #0F1116;
+  --surface: #171A22;
+  --surface-2: #1E222C;
+  --ink: #EDE8DC;
+  --muted: #B7B0A2;
+  --brass: #C9A45C;
+  --brass-hi: #DDBB78;
+  --line: #3A3F4B;
+  --field: #8A8478;
+  --danger: #F2A49B;
+  --ok: #9FD6A8;
+  --del: #E8A09A;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 16px/1.6 var(--sans);
+  -webkit-font-smoothing: antialiased;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+img, svg { max-width: 100%; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--brass-hi); outline-offset: 3px; border-radius: 4px; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+.skip-link {
+  position: absolute; left: 16px; top: -100px; z-index: 100;
+  background: var(--brass); color: #0F1116; font-weight: 600;
+  padding: 12px 18px; border-radius: 8px; text-decoration: none;
+}
+.skip-link:focus { top: 12px; }
+
+.wrap { max-width: 1180px; margin: 0 auto; }
+
+/* Header */
+.site-header {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 8px 24px; padding-block: 16px; border-bottom: 1px solid var(--line);
+}
+.brand {
+  display: inline-flex; align-items: center; gap: 10px; text-decoration: none;
+  font-family: var(--serif); font-size: 1.5rem; letter-spacing: 0.02em; min-height: 44px;
+}
+.brand-mark {
+  width: 30px; height: 30px; display: grid; place-items: center;
+  border: 1.5px solid var(--brass); border-radius: 7px;
+  color: var(--brass); font-family: var(--serif); font-size: 1.05rem;
+}
+.nav-links { display: flex; flex-wrap: wrap; gap: 4px 4px; list-style: none; margin: 0; padding: 0; }
+.nav-links a {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px;
+  color: var(--muted); text-decoration: none; border-radius: 8px;
+}
+.nav-links a:hover { color: var(--ink); background: var(--surface); }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 48px; padding: 0 22px; border-radius: 999px;
+  font: 600 1rem/1 var(--sans); text-decoration: none; cursor: pointer;
+  border: 1.5px solid transparent; transition: background-color .2s, border-color .2s, color .2s;
+}
+.btn-primary { background: var(--brass); color: #0F1116; }
+.btn-primary:hover { background: var(--brass-hi); }
+.btn-ghost { background: transparent; color: var(--ink); border-color: var(--field); }
+.btn-ghost:hover { border-color: var(--ink); }
+
+/* Hero */
+.hero {
+  display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 56px; align-items: center; padding-block: clamp(48px, 9vw, 112px);
+}
+@media (max-width: 880px) { .hero { grid-template-columns: minmax(0, 1fr); } }
+.eyebrow {
+  font: 600 0.78rem/1.4 var(--sans); letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--brass); margin: 0 0 20px;
+}
+h1 {
+  font-family: var(--serif); font-weight: 400; line-height: 1.04; letter-spacing: -0.01em;
+  font-size: clamp(2.4rem, 6vw, 4.6rem); margin: 0 0 24px; text-wrap: balance;
+}
+h1 em { color: var(--brass); font-style: italic; }
+.lede { font-size: clamp(1.05rem, 1.5vw, 1.2rem); color: var(--muted); max-width: 34em; margin: 0 0 32px; }
+.cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+.hero-note { margin: 24px 0 0; font-size: 0.9rem; color: var(--muted); }
+
+/* Document mock */
+.doc {
+  margin: 0; min-width: 0;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+  padding: clamp(20px, 4vw, 32px);
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.6);
+  font-family: var(--serif); font-size: 1rem; line-height: 1.7;
+}
+.doc-head {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 12px;
+  font: 600 0.72rem/1.4 var(--sans); letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--muted); padding-bottom: 14px; margin-bottom: 18px; border-bottom: 1px solid var(--line);
+}
+.doc p { margin: 0 0 16px; }
+.doc del { color: var(--del); text-decoration: line-through; }
+.doc ins { color: var(--ok); text-decoration: underline; text-underline-offset: 3px; }
+.cite {
+  font: 600 0.7rem/1 var(--sans); color: var(--brass); white-space: nowrap;
+  border: 1px solid var(--brass); border-radius: 999px; padding: 4px 8px; vertical-align: 2px;
+}
+.doc-foot {
+  margin: 18px 0 0; padding-top: 14px; border-top: 1px solid var(--line);
+  font: 500 0.82rem/1.5 var(--sans); color: var(--muted);
+}
+
+/* Sections */
+section.band { padding-block: clamp(56px, 8vw, 104px); border-top: 1px solid var(--line); }
+.section-head { max-width: 44em; margin-bottom: 48px; }
+h2 {
+  font-family: var(--serif); font-weight: 400; line-height: 1.15;
+  font-size: clamp(1.9rem, 4vw, 2.8rem); margin: 0 0 16px; text-wrap: balance;
+}
+h3 { font: 600 1.1rem/1.3 var(--sans); margin: 0 0 10px; color: var(--ink); }
+.section-head p, .muted { color: var(--muted); margin: 0; font-size: 1.05rem; }
+
+.grid {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+}
+.card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+  padding: 28px; min-width: 0; margin: 0;
+}
+.card p { color: var(--muted); margin: 0; font-size: 0.98rem; }
+.step-num {
+  display: block; font-family: var(--serif); font-size: 2.3rem; line-height: 1;
+  color: var(--brass); margin: 0 0 18px;
+}
+
+/* Security */
+.split {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 48px; align-items: start;
+}
+@media (max-width: 880px) { .split { grid-template-columns: minmax(0, 1fr); gap: 32px; } }
+.check-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.check-list li {
+  padding: 18px 20px 18px 22px; background: var(--surface); border-left: 3px solid var(--brass);
+  border-radius: 0 12px 12px 0; color: var(--muted);
+}
+.check-list strong { display: block; color: var(--ink); font-weight: 600; margin-bottom: 4px; }
+
+/* Form */
+form { display: grid; gap: 20px; min-width: 0; }
+.form-row { display: grid; gap: 20px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 600px) { .form-row { grid-template-columns: minmax(0, 1fr); } }
+.field { min-width: 0; }
+label, .legend { display: block; font-weight: 600; font-size: 0.92rem; margin-bottom: 8px; }
+.req { font-weight: 400; color: var(--muted); }
+input[type="text"], input[type="email"], select {
+  width: 100%; min-height: 48px; padding: 10px 14px;
+  background: var(--surface); color: var(--ink);
+  border: 1.5px solid var(--field); border-radius: 10px;
+  font: 1rem var(--sans);
+}
+select option { background: var(--surface); color: var(--ink); }
+input[aria-invalid="true"], select[aria-invalid="true"] { border-color: var(--danger); }
+.error { min-height: 0; margin: 6px 0 0; font-size: 0.88rem; color: var(--danger); }
+.error:empty { display: none; }
+.check { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 12px; align-items: start; }
+.check input { width: 24px; height: 24px; margin: 2px 0 0; accent-color: var(--brass); }
+.check label { font-weight: 400; color: var(--muted); margin: 0; }
+.check-wrap .error { margin-left: 36px; }
+.form-status {
+  padding: 16px 18px; border-radius: 12px; background: var(--surface-2);
+  border: 1px solid var(--ok); color: var(--ink);
+}
+.form-status:empty { display: none; }
+.form-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+.form-actions .muted { font-size: 0.88rem; }
+.access-copy ul { color: var(--muted); padding-left: 1.2em; margin: 24px 0 0; }
+.access-copy li + li { margin-top: 8px; }
+
+/* Footer */
+.site-footer { border-top: 1px solid var(--line); padding-block: 40px 48px; }
+.footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px 32px; }
+.footer-inner p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="wrap site-header">
+  <a class="brand" href="#top">
+    <span class="brand-mark" aria-hidden="true">L</span>
+    <span>Lexicon</span>
+  </a>
+  <nav aria-label="Primary">
+    <ul class="nav-links">
+      <li><a href="#features">Features</a></li>
+      <li><a href="#workflow">Workflow</a></li>
+      <li><a href="#security">Security</a></li>
+      <li><a href="#access">Request access</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main" tabindex="-1">
+
+  <div id="top" class="wrap hero">
+    <div>
+      <p class="eyebrow">AI drafting for legal teams</p>
+      <h1>Draft like the strongest associate. Review like the partner.</h1>
+      <p class="lede">Lexicon drafts, cites and redlines contracts from your own precedents and playbooks, so every suggestion can be traced to the rule or clause behind it before anyone signs.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#access">Request early access</a>
+        <a class="btn btn-ghost" href="#workflow">See the workflow</a>
+      </div>
+      <p class="hero-note">Built for in-house counsel and law firm teams. Your documents stay within your matters.</p>
+    </div>
+
+    <figure class="doc">
+      <div class="doc-head">
+        <span>Master Services Agreement</span>
+        <span>Draft 3</span>
+      </div>
+      <p>This Agreement shall be governed by the laws of <del>the State of New York</del><ins>the State of Delaware</ins>, without regard to its conflict-of-laws principles. <span class="cite">Playbook 4.2</span></p>
+      <p>Liability for indirect damages is <del>uncapped</del><ins>limited to fees paid in the preceding twelve months</ins>. <span class="cite">Precedent 118</span></p>
+      <p>Either party may terminate on thirty days' written notice for convenience. <span class="cite">Playbook 2.1</span></p>
+      <figcaption class="doc-foot">2 changes proposed, each with its source. 0 unresolved.</figcaption>
+    </figure>
+  </div>
+
+  <section id="features" class="band" aria-labelledby="features-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="features-title">Built for how legal teams actually work</h2>
+        <p>Lexicon works from your precedents, your playbook and your matter, not from generic internet text.</p>
+      </div>
+      <ul class="grid">
+        <li class="card">
+          <h3>Clause-aware drafting</h3>
+          <p>New drafts start from your firm's precedent library, matched to clause type, jurisdiction and deal size.</p>
+        </li>
+        <li class="card">
+          <h3>A source on every suggestion</h3>
+          <p>Each proposed change links to the precedent or playbook rule behind it, so reviewers can check the reasoning in one click.</p>
+        </li>
+        <li class="card">
+          <h3>Redlines that open cleanly</h3>
+          <p>Changes arrive as standard tracked revisions in Word, ready to send to opposing counsel without reformatting.</p>
+        </li>
+        <li class="card">
+          <h3>Playbook enforcement</h3>
+          <p>Encode fallback positions once. Lexicon flags any clause that drifts outside them while you edit.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="workflow" class="band" aria-labelledby="workflow-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="workflow-title">From instruction to signed draft</h2>
+        <p>Three steps, with a lawyer making every decision at each one.</p>
+      </div>
+      <ol class="grid" style="list-style:none;padding:0;margin:0">
+        <li class="card">
+          <span class="step-num" aria-hidden="true">01</span>
+          <h3>Intake</h3>
+          <p>Tell Lexicon the deal type, parties and the positions you need. It pulls the matching precedents and playbook rules into the matter.</p>
+        </li>
+        <li class="card">
+          <span class="step-num" aria-hidden="true">02</span>
+          <h3>Draft and cite</h3>
+          <p>Lexicon produces a first draft and marks every departure from your standard language with the source it relies on.</p>
+        </li>
+        <li class="card">
+          <span class="step-num" aria-hidden="true">03</span>
+          <h3>Review and approve</h3>
+          <p>Accept, reject or edit each change. Every decision is recorded in the matter's audit trail before the document goes out.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="security" class="band" aria-labelledby="security-title">
+    <div class="wrap split">
+      <div>
+        <h2 id="security-title">Confidentiality is the product, not a footnote</h2>
+        <p class="muted">Client documents are privileged. Lexicon is designed so that each matter stays isolated and every AI action can be audited.</p>
+      </div>
+      <ul class="check-list">
+        <li>
+          <strong>Matter-level isolation</strong>
+          Each matter has its own context and access list. Nothing crosses client or matter boundaries.
+        </li>
+        <li>
+          <strong>Your documents are not used for training</strong>
+          Client text is not used to train shared models.
+        </li>
+        <li>
+          <strong>Encrypted in transit and at rest</strong>
+          Documents are encrypted end to end between your browser, our services and storage.
+        </li>
+        <li>
+          <strong>A complete audit trail</strong>
+          Every suggestion accepted, edited or rejected is logged with the user who made the decision.
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="access" class="band" aria-labelledby="access-title">
+    <div class="wrap split">
+      <div class="access-copy">
+        <h2 id="access-title">Request early access</h2>
+        <p class="muted">We are onboarding a small number of in-house and law firm teams. Tell us a little about your team and we will be in touch.</p>
+        <ul>
+          <li>Onboarding includes a playbook review with your team.</li>
+          <li>Your precedent library is imported and checked before anyone uses it.</li>
+        </ul>
+      </div>
+
+      <form id="access-form" novalidate>
+        <div class="form-row">
+          <div class="field">
+            <label for="name">Full name <span class="req">(required)</span></label>
+            <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-error">
+            <p class="error" id="name-error" role="alert"></p>
+          </div>
+          <div class="field">
+            <label for="email">Work email <span class="req">(required)</span></label>
+            <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error">
+            <p class="error" id="email-error" role="alert"></p>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="org">Organization <span class="req">(required)</span></label>
+          <input id="org" name="org" type="text" autocomplete="organization" required aria-describedby="org-error">
+          <p class="error" id="org-error" role="alert"></p>
+        </div>
+
+        <div class="field">
+          <label for="team">Team type <span class="req">(required)</span></label>
+          <select id="team" name="team" required aria-describedby="team-error">
+            <option value="">Select one</option>
+            <option value="in-house">In-house legal team</option>
+            <option value="firm-small">Law firm, 2 to 20 lawyers</option>
+            <option value="firm-large">Law firm, more than 20 lawyers</option>
+            <option value="other">Other</option>
+          </select>
+          <p class="error" id="team-error" role="alert"></p>
+        </div>
+
+        <div class="check-wrap">
+          <div class="check">
+            <input id="consent" name="consent" type="checkbox" required aria-describedby="consent-error">
+            <label for="consent">I would like early access to Lexicon and agree to be contacted about it. <span class="req">(required)</span></label>
+          </div>
+          <p class="error" id="consent-error" role="alert"></p>
+        </div>
+
+        <div class="form-actions">
+          <button class="btn btn-primary" type="submit">Request access</button>
+          <span class="muted">We never share your details.</span>
+        </div>
+
+        <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <a class="brand" href="#top">
+      <span class="brand-mark" aria-hidden="true">L</span>
+      <span>Lexicon</span>
+    </a>
+    <nav aria-label="Footer">
+      <ul class="nav-links">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#workflow">Workflow</a></li>
+        <li><a href="#security">Security</a></li>
+        <li><a href="#access">Request access</a></li>
+      </ul>
+    </nav>
+    <p>&copy; 2026 Lexicon. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var form = document.getElementById('access-form');
+  var status = document.getElementById('form-status');
+
+  var rules = [
+    { id: 'name', msg: 'Error: enter your full name.',
+      ok: function (el) { return el.value.trim().length > 1; } },
+    { id: 'email', msg: 'Error: enter a work email address, for example name@firm.com.',
+      ok: function (el) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim()); } },
+    { id: 'org', msg: 'Error: enter your organization name.',
+      ok: function (el) { return el.value.trim().length > 0; } },
+    { id: 'team', msg: 'Error: choose the option that fits your team.',
+      ok: function (el) { return el.value !== ''; } },
+    { id: 'consent', msg: 'Error: tick the box to request early access.',
+      ok: function (el) { return el.checked; } }
+  ];
+
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    var firstBad = null;
+    var firstName = '';
+
+    rules.forEach(function (rule) {
+      var el = document.getElementById(rule.id);
+      var err = document.getElementById(rule.id + '-error');
+      var valid = rule.ok(el);
+      if (valid) {
+        err.textContent = '';
+        el.removeAttribute('aria-invalid');
+      } else {
+        err.textContent = rule.msg;
+        el.setAttribute('aria-invalid', 'true');
+        if (!firstBad) firstBad = el;
+      }
+    });
+
+    if (firstBad) {
+      status.textContent = '';
+      firstBad.focus();
+      return;
+    }
+
+    firstName = document.getElementById('name').value.trim().split(/\s+/)[0];
+    status.textContent = 'Thanks, ' + firstName + '. Your request for early access has been received.';
+  });
+})();
+</script>
+</body>
+</html>

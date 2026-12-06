@@ -1,0 +1,901 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Sunlit designs and installs rooftop solar for homeowners. Free roof assessment, transparent pricing, and a 25-year workmanship warranty.">
+<meta name="color-scheme" content="dark">
+<title>Sunlit — Rooftop Solar for Homeowners</title>
+<style>
+  :root {
+    --bg: #0d1524;
+    --bg-2: #13203a;
+    --surface: #182847;
+    --line: #2c3f66;
+    --fg: #f5f0e6;
+    --muted: #c3cbdb;
+    --accent: #f6b93b;
+    --accent-ink: #0d1524;
+    --accent-soft: #ffd978;
+    --focus: #ffe08a;
+    --ok: #9ee6b8;
+    --err: #ffb4a8;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color-scheme: dark;
+  }
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme="dark"]) {
+      --bg: #fbf7f0;
+      --bg-2: #f3ecdf;
+      --surface: #ffffff;
+      --line: #d6c9b2;
+      --fg: #14202f;
+      --muted: #3f4a5c;
+      --accent: #f2a716;
+      --accent-ink: #14202f;
+      --accent-soft: #8a5a00;
+      --focus: #1d4ed8;
+      --ok: #14532d;
+      --err: #9f1d12;
+      color-scheme: light;
+    }
+  }
+  :root[data-theme="light"] {
+    --bg: #fbf7f0;
+    --bg-2: #f3ecdf;
+    --surface: #ffffff;
+    --line: #d6c9b2;
+    --fg: #14202f;
+    --muted: #3f4a5c;
+    --accent: #f2a716;
+    --accent-ink: #14202f;
+    --accent-soft: #8a5a00;
+    --focus: #1d4ed8;
+    --ok: #14532d;
+    --err: #9f1d12;
+    color-scheme: light;
+  }
+
+  :root {
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--sans);
+    font-size: 1rem;
+    line-height: 1.6;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  img, svg { max-width: 100%; }
+  [hidden] { display: none !important; }
+  a { color: inherit; }
+  :focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  .skip {
+    position: absolute;
+    left: 16px;
+    top: -100px;
+    background: var(--accent);
+    color: var(--accent-ink);
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-weight: 700;
+    z-index: 100;
+    text-decoration: none;
+  }
+  .skip:focus { top: 16px; }
+
+  .wrap {
+    max-width: 1120px;
+    margin: 0 auto;
+  }
+  .eyebrow {
+    font-size: 0.8125rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--accent-soft);
+    margin: 0 0 14px;
+  }
+  h1, h2, h3 {
+    font-family: var(--serif);
+    font-weight: 500;
+    line-height: 1.12;
+    letter-spacing: -0.01em;
+    margin: 0;
+  }
+  h1 { font-size: clamp(2.4rem, 6vw, 4.6rem); }
+  h2 { font-size: clamp(1.9rem, 4vw, 2.9rem); }
+  h3 { font-size: 1.35rem; }
+  p { margin: 0; }
+  .lead { font-size: clamp(1.05rem, 1.6vw, 1.25rem); color: var(--muted); max-width: 40ch; }
+  .section { padding-block: clamp(64px, 10vw, 120px); }
+  .section-head { max-width: 640px; margin-bottom: 48px; }
+  .section-head p { margin-top: 16px; color: var(--muted); }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 12px 22px;
+    border-radius: 999px;
+    border: 2px solid transparent;
+    font: inherit;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-primary { background: var(--accent); color: var(--accent-ink); }
+  .btn-primary:hover { background: var(--accent-soft); }
+  .btn-ghost { border-color: var(--line); color: var(--fg); background: transparent; }
+  .btn-ghost:hover { border-color: var(--fg); }
+
+  /* Header */
+  header.site {
+    position: sticky;
+    top: env(safe-area-inset-top, 0px);
+    z-index: 50;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    padding-block: 14px;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 22px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .nav ul a {
+    text-decoration: none;
+    font-weight: 500;
+    color: var(--muted);
+    padding-block: 6px;
+    border-bottom: 2px solid transparent;
+  }
+  .nav ul a:hover, .nav ul a[aria-current="true"] { color: var(--fg); border-bottom-color: var(--accent); }
+
+  /* Hero */
+  .hero {
+    position: relative;
+    padding-block: clamp(48px, 9vw, 110px) clamp(64px, 10vw, 120px);
+    overflow: hidden;
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: clamp(32px, 6vw, 72px);
+    align-items: center;
+  }
+  .hero h1 em { color: var(--accent); font-style: italic; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
+  .hero-facts {
+    list-style: none;
+    margin: 44px 0 0;
+    padding: 24px 0 0;
+    border-top: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .hero-facts strong {
+    display: block;
+    font-family: var(--serif);
+    font-size: clamp(1.6rem, 3.4vw, 2.2rem);
+    font-weight: 500;
+    color: var(--fg);
+    line-height: 1.1;
+  }
+  .hero-facts span { font-size: 0.9rem; color: var(--muted); }
+  .hero-art { min-width: 0; }
+  .hero-art svg { width: 100%; height: auto; display: block; }
+
+  /* Process */
+  .steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    counter-reset: step;
+  }
+  .steps li {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 28px 24px;
+    min-width: 0;
+  }
+  .step-num {
+    display: inline-flex;
+    width: 40px;
+    height: 40px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-weight: 800;
+    margin-bottom: 18px;
+  }
+  .steps p { margin-top: 10px; color: var(--muted); font-size: 0.97rem; }
+
+  /* Band */
+  .band { background: var(--bg-2); border-block: 1px solid var(--line); }
+
+  /* Calculator */
+  .calc {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(24px, 4vw, 56px);
+    align-items: start;
+  }
+  .calc-form, .calc-result {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    padding: clamp(24px, 4vw, 40px);
+    min-width: 0;
+  }
+  .field { margin-bottom: 28px; }
+  .field label, .field .label {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .field .hint { display: block; font-size: 0.9rem; color: var(--muted); margin-top: 6px; }
+  .input-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .money {
+    display: inline-flex;
+    align-items: center;
+    background: var(--bg);
+    border: 2px solid var(--line);
+    border-radius: 12px;
+    padding-inline: 14px;
+    min-height: 48px;
+    min-width: 0;
+    flex: 0 1 180px;
+  }
+  .money span[aria-hidden="true"] { font-weight: 700; color: var(--muted); }
+  .money input {
+    font: inherit;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--fg);
+    background: transparent;
+    border: 0;
+    width: 100%;
+    min-width: 0;
+    padding: 10px 6px;
+  }
+  .money input:focus { outline: none; }
+  .money:focus-within { outline: 3px solid var(--focus); outline-offset: 3px; }
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--accent);
+    min-height: 44px;
+  }
+  .range-scale { display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--muted); }
+
+  .result-big {
+    font-family: var(--serif);
+    font-size: clamp(2.4rem, 5vw, 3.4rem);
+    font-weight: 500;
+    line-height: 1.05;
+    margin: 6px 0 22px;
+  }
+  .result-list { list-style: none; margin: 0; padding: 0; }
+  .result-list li {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding-block: 14px;
+    border-top: 1px solid var(--line);
+  }
+  .result-list span:first-child { color: var(--muted); }
+  .result-list strong { text-align: right; }
+  .fine { font-size: 0.85rem; color: var(--muted); margin-top: 20px; }
+
+  /* Testimonials */
+  .quotes {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+  .quotes figure {
+    margin: 0;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 30px 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 0;
+    height: 100%;
+  }
+  .quotes blockquote { margin: 0; font-family: var(--serif); font-size: 1.2rem; line-height: 1.45; }
+  .quotes figcaption { color: var(--muted); font-size: 0.92rem; margin-top: auto; }
+  .quotes figcaption strong { color: var(--fg); display: block; }
+
+  /* FAQ */
+  .faq { max-width: 820px; }
+  .faq details {
+    border-bottom: 1px solid var(--line);
+    padding-block: 20px;
+  }
+  .faq details:first-child { border-top: 1px solid var(--line); }
+  .faq summary {
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 1.1rem;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    align-items: center;
+    min-height: 44px;
+  }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after {
+    content: "+";
+    font-size: 1.5rem;
+    line-height: 1;
+    color: var(--accent-soft);
+    flex-shrink: 0;
+  }
+  .faq details[open] summary::after { content: "−"; }
+  .faq details p { margin-top: 12px; color: var(--muted); max-width: 68ch; }
+
+  /* Contact */
+  .contact {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: clamp(32px, 6vw, 72px);
+    align-items: start;
+  }
+  .contact-list { list-style: none; padding: 0; margin: 32px 0 0; display: grid; gap: 18px; }
+  .contact-list strong { display: block; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent-soft); }
+  .contact-list a { text-decoration-thickness: 2px; text-underline-offset: 3px; word-break: break-word; }
+  form.lead-form {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    padding: clamp(24px, 4vw, 40px);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px 18px;
+    min-width: 0;
+  }
+  .lead-form .full { grid-column: 1 / -1; }
+  .lead-form label { display: block; font-weight: 700; margin-bottom: 8px; }
+  .lead-form input, .lead-form select, .lead-form textarea {
+    width: 100%;
+    font: inherit;
+    color: var(--fg);
+    background: var(--bg);
+    border: 2px solid var(--line);
+    border-radius: 12px;
+    padding: 12px 14px;
+    min-height: 48px;
+  }
+  .lead-form textarea { min-height: 110px; resize: vertical; }
+  .lead-form input:focus, .lead-form select:focus, .lead-form textarea:focus {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+    border-color: var(--focus);
+  }
+  .lead-form input[aria-invalid="true"] { border-color: var(--err); }
+  .err { display: block; color: var(--err); font-size: 0.9rem; margin-top: 6px; font-weight: 600; }
+  .consent { display: flex; gap: 12px; align-items: flex-start; font-size: 0.95rem; color: var(--muted); }
+  .consent input { width: 22px; height: 22px; margin-top: 3px; accent-color: var(--accent); flex-shrink: 0; }
+  .form-status { min-height: 1.6em; font-weight: 700; }
+  .form-status.ok { color: var(--ok); }
+  .form-status.bad { color: var(--err); }
+  .lead-form .btn { justify-self: start; }
+
+  /* Footer */
+  footer.site-foot {
+    border-top: 1px solid var(--line);
+    padding-block: 36px 48px;
+    color: var(--muted);
+    font-size: 0.92rem;
+  }
+  .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
+  .foot nav ul { display: flex; flex-wrap: wrap; gap: 8px 20px; list-style: none; margin: 0; padding: 0; }
+  .foot a { color: var(--muted); }
+  .foot a:hover { color: var(--fg); }
+
+  /* Responsive */
+  @media (max-width: 960px) {
+    .hero-grid, .calc, .contact { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .quotes { grid-template-columns: 1fr; }
+    .hero-art { max-width: 520px; }
+  }
+  @media (max-width: 640px) {
+    .steps { grid-template-columns: 1fr; }
+    .hero-facts { grid-template-columns: 1fr; gap: 14px; }
+    .hero-facts li { display: flex; gap: 12px; align-items: baseline; }
+    .hero-facts strong { min-width: 6.5ch; }
+    form.lead-form { grid-template-columns: 1fr; }
+    .result-list li { flex-direction: column; gap: 4px; }
+    .result-list strong { text-align: left; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Sunlit home">
+      <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <circle cx="16" cy="16" r="7" fill="var(--accent)"/>
+        <g stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round">
+          <line x1="16" y1="2" x2="16" y2="5"/><line x1="16" y1="27" x2="16" y2="30"/>
+          <line x1="2" y1="16" x2="5" y2="16"/><line x1="27" y1="16" x2="30" y2="16"/>
+          <line x1="6" y1="6" x2="8" y2="8"/><line x1="24" y1="24" x2="26" y2="26"/>
+          <line x1="26" y1="6" x2="24" y2="8"/><line x1="8" y1="24" x2="6" y2="26"/>
+        </g>
+      </svg>
+      Sunlit
+    </a>
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="#process">How it works</a></li>
+        <li><a href="#estimate">Savings estimate</a></li>
+        <li><a href="#stories">Stories</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- Hero -->
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Rooftop solar for homeowners</p>
+        <h1 id="hero-title">Power your home with the <em>light you already have.</em></h1>
+        <p class="lead" style="margin-top:24px">Sunlit designs, permits, and installs rooftop solar with one crew, one point of contact, and pricing you can read before you sign anything.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#contact">Book a free roof assessment</a>
+          <a class="btn btn-ghost" href="#estimate">Estimate my savings</a>
+        </div>
+        <ul class="hero-facts">
+          <li><strong>25 yr</strong><span>Workmanship warranty</span></li>
+          <li><strong>4.9 / 5</strong><span>Average homeowner rating</span></li>
+          <li><strong>30 days</strong><span>Typical site-to-switch-on</span></li>
+        </ul>
+      </div>
+
+      <div class="hero-art">
+        <svg viewBox="0 0 480 420" role="img" aria-labelledby="art-title art-desc">
+          <title id="art-title">A pitched home roof with a grid of solar panels catching sunlight</title>
+          <desc id="art-desc">Illustration of a house with a gabled roof covered in dark solar panels under a warm gold sun.</desc>
+          <defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#1b2d52"/>
+              <stop offset="1" stop-color="#0d1524"/>
+            </linearGradient>
+            <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#2d4b8a"/>
+              <stop offset="1" stop-color="#11204a"/>
+            </linearGradient>
+            <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+              <stop offset="0" stop-color="#ffd978" stop-opacity="0.9"/>
+              <stop offset="1" stop-color="#f6b93b" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect width="480" height="420" rx="28" fill="url(#sky)"/>
+          <circle cx="368" cy="92" r="120" fill="url(#glow)"/>
+          <circle cx="368" cy="92" r="46" fill="#f6b93b"/>
+          <!-- house body -->
+          <rect x="112" y="220" width="256" height="150" fill="#f5f0e6" opacity="0.94"/>
+          <!-- roof -->
+          <polygon points="80,232 240,108 400,232" fill="#22345e"/>
+          <polygon points="240,108 400,232 240,232" fill="#1a2a4f" opacity="0.7"/>
+          <!-- panels on roof -->
+          <g fill="url(#panel)" stroke="#8fb0ff" stroke-width="1.2" stroke-opacity="0.5">
+            <polygon points="150,212 200,140 232,140 182,212"/>
+            <polygon points="196,212 240,140 272,140 228,212"/>
+            <polygon points="242,212 282,140 314,140 274,212"/>
+            <polygon points="288,212 322,160 350,160 316,212"/>
+          </g>
+          <g stroke="#8fb0ff" stroke-opacity="0.35" stroke-width="1">
+            <line x1="172" y1="176" x2="222" y2="176"/>
+            <line x1="218" y1="176" x2="268" y2="176"/>
+            <line x1="264" y1="176" x2="304" y2="176"/>
+          </g>
+          <!-- door and windows -->
+          <rect x="222" y="284" width="36" height="86" rx="3" fill="#0d1524"/>
+          <rect x="150" y="262" width="48" height="40" rx="3" fill="#0d1524" opacity="0.85"/>
+          <rect x="302" y="262" width="48" height="40" rx="3" fill="#0d1524" opacity="0.85"/>
+          <!-- ground -->
+          <rect x="60" y="368" width="360" height="10" rx="5" fill="#2c3f66"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section class="section band" id="process" aria-labelledby="process-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">How it works</p>
+        <h2 id="process-title">From first call to switch-on, in four steps.</h2>
+        <p>No surprise site visits and no hidden line items. Each step ends with a written summary you can review.</p>
+      </div>
+      <ol class="steps">
+        <li>
+          <span class="step-num" aria-hidden="true">1</span>
+          <h3>Roof assessment</h3>
+          <p>A certified designer reviews your roof, shading, and usage history, then sends a written proposal within 48 hours.</p>
+        </li>
+        <li>
+          <span class="step-num" aria-hidden="true">2</span>
+          <h3>Design and permits</h3>
+          <p>We model your system in detail and handle utility and municipal paperwork, including interconnection.</p>
+        </li>
+        <li>
+          <span class="step-num" aria-hidden="true">3</span>
+          <h3>Installation</h3>
+          <p>Our own crew installs in one or two days. They clean up every day and walk you through the finished system.</p>
+        </li>
+        <li>
+          <span class="step-num" aria-hidden="true">4</span>
+          <h3>Switch-on and monitoring</h3>
+          <p>We schedule utility inspection and activation, then give you an app that shows production in real time.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Estimate -->
+  <section class="section" id="estimate" aria-labelledby="estimate-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Savings estimate</p>
+        <h2 id="estimate-title">See roughly what your roof could return.</h2>
+        <p>Enter your average monthly electricity bill. This is an illustration only. Your proposal uses your actual roof, usage, and local incentives.</p>
+      </div>
+
+      <div class="calc">
+        <form class="calc-form" id="calc-form" aria-labelledby="calc-form-title" novalidate>
+          <h3 id="calc-form-title" style="margin-bottom:28px">Your home</h3>
+
+          <div class="field">
+            <label for="bill">Average monthly electric bill</label>
+            <div class="input-row">
+              <div class="money">
+                <span aria-hidden="true">$</span>
+                <input id="bill" name="bill" type="number" inputmode="decimal" min="20" max="1000" step="5" value="220" aria-describedby="bill-hint bill-err" aria-invalid="false">
+              </div>
+            </div>
+            <span class="hint" id="bill-hint">Between $20 and $1,000 per month.</span>
+            <span class="err" id="bill-err" hidden>Enter an amount between $20 and $1,000.</span>
+          </div>
+
+          <div class="field">
+            <label for="bill-range">Adjust with slider</label>
+            <input id="bill-range" type="range" min="20" max="1000" step="5" value="220" aria-describedby="range-scale">
+            <div class="range-scale" id="range-scale" aria-hidden="true"><span>$20</span><span>$1,000</span></div>
+          </div>
+
+          <div class="field">
+            <label for="sun">How sunny is your location?</label>
+            <select id="sun" name="sun">
+              <option value="0.9">Very sunny (Southwest, Sun Belt)</option>
+              <option value="0.8" selected>Typical (most of the country)</option>
+              <option value="0.7">Cloudy (Pacific Northwest, Northeast)</option>
+            </select>
+            <span class="hint">Local sunshine changes how much a system produces.</span>
+          </div>
+        </form>
+
+        <div class="calc-result" aria-labelledby="result-title">
+          <p class="eyebrow" id="result-title">Your estimate</p>
+          <p class="result-big" id="result-main" aria-live="polite">$0</p>
+          <p class="lead" style="font-size:1rem">Estimated savings over the first year.</p>
+          <ul class="result-list">
+            <li><span>System size</span><strong id="r-size">—</strong></li>
+            <li><span>Estimated net cost after 30% federal credit</span><strong id="r-cost">—</strong></li>
+            <li><span>Savings over 25 years</span><strong id="r-25">—</strong></li>
+            <li><span>Estimated payback</span><strong id="r-payback">—</strong></li>
+          </ul>
+          <p class="fine">Illustrative only. Assumes $2.90 per watt installed, a 30% federal tax credit, and today's utility rates with no rate increases. Incentives vary by state and utility.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stories -->
+  <section class="section band" id="stories" aria-labelledby="stories-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Homeowner stories</p>
+        <h2 id="stories-title">Quiet roofs, loud savings.</h2>
+      </div>
+      <ul class="quotes">
+        <li>
+          <figure>
+            <blockquote><p>“They told me the real numbers before I signed. Eleven months in, the bill is almost zero.”</p></blockquote>
+            <figcaption><strong>Maya R.</strong>Austin, TX · 6.8 kW system</figcaption>
+          </figure>
+        </li>
+        <li>
+          <figure>
+            <blockquote><p>“The crew left the yard cleaner than they found it. The app alone was worth the call.”</p></blockquote>
+            <figcaption><strong>David O.</strong>Sacramento, CA · 9.2 kW system</figcaption>
+          </figure>
+        </li>
+        <li>
+          <figure>
+            <blockquote><p>“Permits and utility paperwork were handled for us. I didn't make a single phone call to the city.”</p></blockquote>
+            <figcaption><strong>Priya K.</strong>Columbus, OH · 7.4 kW system</figcaption>
+          </figure>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Questions</p>
+        <h2 id="faq-title">Good questions, plainly answered.</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>Will solar work on my roof?</summary>
+          <p>Most pitched and flat roofs in good repair can host a system. During your roof assessment we check age, orientation, shading, and structure, and we tell you honestly if a roof needs work first.</p>
+        </details>
+        <details>
+          <summary>What does the warranty cover?</summary>
+          <p>Sunlit provides a 25-year workmanship warranty on installation, covering roof penetrations and wiring. Panel and inverter warranties come from the manufacturers and typically run 25 years for panels and 10 to 12 years for inverters.</p>
+        </details>
+        <details>
+          <summary>Do I need to replace my roof first?</summary>
+          <p>If your roof has less than about 10 years of life left, we recommend replacing it before installing panels. Removing and reinstalling panels later costs money, and we would rather you plan for that up front.</p>
+        </details>
+        <details>
+          <summary>What happens during a power outage?</summary>
+          <p>Standard grid-tied systems shut off during an outage for crew safety. If you want backup power, we can add battery storage that keeps essential circuits running.</p>
+        </details>
+        <details>
+          <summary>Can I finance the system?</summary>
+          <p>Yes. We offer loans with fixed monthly payments and no prepayment penalty, plus cash and lease options. Your proposal shows each option side by side so you can compare the total cost.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="section band" id="contact" aria-labelledby="contact-title">
+    <div class="wrap contact">
+      <div>
+        <p class="eyebrow">Free roof assessment</p>
+        <h2 id="contact-title">Let's see what your roof can do.</h2>
+        <p class="lead" style="margin-top:20px">Share a few details and a designer will call within one business day to schedule your no-obligation assessment.</p>
+        <ul class="contact-list">
+          <li><strong>Phone</strong><a href="tel:+18005550199">(800) 555-0199</a></li>
+          <li><strong>Email</strong><a href="mailto:hello@sunlit.example">hello@sunlit.example</a></li>
+          <li><strong>Hours</strong><span>Mon–Fri, 8 am to 6 pm local time</span></li>
+        </ul>
+      </div>
+
+      <form class="lead-form" id="lead-form" novalidate>
+        <div>
+          <label for="f-name">Full name</label>
+          <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-err">
+          <span class="err" id="f-name-err" hidden>Please enter your name.</span>
+        </div>
+        <div>
+          <label for="f-email">Email</label>
+          <input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="f-email-err">
+          <span class="err" id="f-email-err" hidden>Enter an email address like name@example.com.</span>
+        </div>
+        <div>
+          <label for="f-phone">Phone <span style="font-weight:400;color:var(--muted)">(optional)</span></label>
+          <input id="f-phone" name="phone" type="tel" autocomplete="tel">
+        </div>
+        <div>
+          <label for="f-zip">ZIP code</label>
+          <input id="f-zip" name="zip" type="text" inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{5}" required aria-describedby="f-zip-err">
+          <span class="err" id="f-zip-err" hidden>Enter a 5-digit ZIP code.</span>
+        </div>
+        <div class="full">
+          <label for="f-notes">Anything we should know? <span style="font-weight:400;color:var(--muted)">(optional)</span></label>
+          <textarea id="f-notes" name="notes" rows="4"></textarea>
+        </div>
+        <div class="full consent">
+          <input id="f-consent" name="consent" type="checkbox" required aria-describedby="f-consent-err">
+          <label for="f-consent" style="font-weight:400;margin:0">I agree to be contacted by Sunlit about my request. I can opt out at any time.</label>
+        </div>
+        <span class="err full" id="f-consent-err" hidden>Please agree to be contacted so we can respond.</span>
+        <div class="full" style="display:flex;flex-wrap:wrap;gap:16px;align-items:center">
+          <button class="btn btn-primary" type="submit">Request my assessment</button>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot">
+    <p>&copy; 2026 Sunlit Solar, Inc. Licensed and insured.</p>
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="#process">How it works</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#top">Back to top</a></li>
+      </ul>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // ---------- Savings estimate ----------
+  var billInput = document.getElementById('bill');
+  var billRange = document.getElementById('bill-range');
+  var sunSelect = document.getElementById('sun');
+  var billErr = document.getElementById('bill-err');
+  var money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
+  var num = new Intl.NumberFormat('en-US', { maximumFractionDigits: 1 });
+
+  function setResult(id, text) {
+    document.getElementById(id).textContent = text;
+  }
+
+  function calculate() {
+    var bill = parseFloat(billInput.value);
+    var valid = isFinite(bill) && bill >= 20 && bill <= 1000;
+    billInput.setAttribute('aria-invalid', valid ? 'false' : 'true');
+    billErr.hidden = valid;
+    if (!valid) {
+      setResult('result-main', '—');
+      ['r-size', 'r-cost', 'r-25', 'r-payback'].forEach(function (id) { setResult(id, '—'); });
+      return;
+    }
+    var sun = parseFloat(sunSelect.value);
+    var annualKwh = (bill * 12) / 0.17;              // ~$0.17 per kWh
+    var sizeKw = annualKwh / (1400 * sun / 0.8);     // production scales with sunshine
+    var grossCost = sizeKw * 2900;                   // $2.90 per watt installed
+    var netCost = grossCost * 0.7;                   // after 30% federal credit
+    var annualSavings = bill * 12 * 0.9;             // offsets about 90% of usage
+    var savings25 = annualSavings * 25;
+    var payback = netCost / annualSavings;
+
+    setResult('result-main', money.format(annualSavings) + ' a year');
+    setResult('r-size', num.format(sizeKw) + ' kW');
+    setResult('r-cost', money.format(netCost));
+    setResult('r-25', money.format(savings25));
+    setResult('r-payback', num.format(payback) + ' years');
+  }
+
+  billInput.addEventListener('input', function () {
+    billRange.value = billInput.value || billRange.value;
+    calculate();
+  });
+  billRange.addEventListener('input', function () {
+    billInput.value = billRange.value;
+    calculate();
+  });
+  sunSelect.addEventListener('change', calculate);
+  document.getElementById('calc-form').addEventListener('submit', function (e) { e.preventDefault(); calculate(); });
+  calculate();
+
+  // ---------- Lead form ----------
+  var form = document.getElementById('lead-form');
+  var status = document.getElementById('form-status');
+
+  function fieldError(input, errEl, message) {
+    var bad = !!message;
+    input.setAttribute('aria-invalid', bad ? 'true' : 'false');
+    errEl.hidden = !bad;
+    return bad;
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = document.getElementById('f-name');
+    var email = document.getElementById('f-email');
+    var zip = document.getElementById('f-zip');
+    var consent = document.getElementById('f-consent');
+
+    var errors = [];
+    if (fieldError(name, document.getElementById('f-name-err'), name.value.trim() ? '' : 'x')) errors.push(name);
+    var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim());
+    if (fieldError(email, document.getElementById('f-email-err'), emailOk ? '' : 'x')) errors.push(email);
+    var zipOk = /^[0-9]{5}$/.test(zip.value.trim());
+    if (fieldError(zip, document.getElementById('f-zip-err'), zipOk ? '' : 'x')) errors.push(zip);
+    if (fieldError(consent, document.getElementById('f-consent-err'), consent.checked ? '' : 'x')) errors.push(consent);
+
+    if (errors.length) {
+      status.className = 'form-status bad';
+      status.textContent = 'Please fix the ' + errors.length + (errors.length === 1 ? ' field' : ' fields') + ' highlighted above.';
+      errors[0].focus();
+      return;
+    }
+
+    status.className = 'form-status ok';
+    status.textContent = 'Thank you, ' + name.value.trim().split(' ')[0] + '. A designer will contact you within one business day.';
+    form.reset();
+    calculate();
+  });
+
+  // Clear an error as soon as the user fixes it
+  form.addEventListener('input', function (e) {
+    var t = e.target;
+    var errEl = document.getElementById(t.id + '-err');
+    if (errEl && t.getAttribute('aria-invalid') === 'true') {
+      var ok = t.type === 'email' ? /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(t.value.trim())
+             : t.id === 'f-zip' ? /^[0-9]{5}$/.test(t.value.trim())
+             : t.value.trim().length > 0;
+      if (ok) { t.setAttribute('aria-invalid', 'false'); errEl.hidden = true; }
+    }
+  });
+  form.addEventListener('change', function (e) {
+    if (e.target.id === 'f-consent' && e.target.checked) {
+      e.target.setAttribute('aria-invalid', 'false');
+      document.getElementById('f-consent-err').hidden = true;
+    }
+  });
+})();
+</script>
+</body>
+</html>

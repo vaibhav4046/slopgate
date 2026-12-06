@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Willowbank Veterinary Clinic, Leeds</title>
+<meta name="description" content="Willowbank Veterinary Clinic, a family vet practice in Leeds. Routine care, vaccinations, dental care, surgery and emergency advice for dogs, cats and small animals.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Italiana&family=Albert+Sans:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#06110e;--surface:#101d19;--ink:#e0f8ef;--muted:#b0c3bc;--heading:#e0f8ef;--link:#e0f8ef;--accent:#d8a282;--fill:#d8a282;--fill-hover:#ecb594;--on-fill:#190f09;--accent2:#cc8b87;--line:#2b3833;--font-display:"Italiana",Georgia,serif;--font-body:"Albert Sans",system-ui,sans-serif;--w-display:400;--step-n1:0.875rem;--step-0:clamp(1rem,0.9643rem + 0.1786vw,1.125rem);--step-1:clamp(1.05rem,0.8071rem + 1.2143vw,1.9rem);--step-2:clamp(1.267rem,0.9053rem + 1.8086vw,2.533rem);--step-3:clamp(1.688rem,1.2054rem + 2.4129vw,3.377rem);--step-4:clamp(2.251rem,1.6081rem + 3.2143vw,4.501rem);--step-5:clamp(3rem,2.1429rem + 4.2857vw,6rem);--lh-display:1.05;--track-display:-0.01em;--lh-body:1.6;--s-2:0.5rem;--s-3:0.75rem;--s-4:1rem;--s-5:1.5rem;--s-6:2rem;--s-7:3rem;--s-8:4rem;--section-pad:clamp(4rem,3rem + 4vw,7rem);--measure:66ch;--d-fast:180ms;--d-base:260ms;--d-slow:480ms;--e-out:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box}
+body{margin:0;background-color:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:var(--step-0);line-height:var(--lh-body);text-wrap:pretty;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px));overflow-x:clip}
+h1,h2,h3{font-family:var(--font-display);font-weight:var(--w-display);line-height:var(--lh-display);letter-spacing:var(--track-display);color:var(--heading);margin:0 0 var(--s-5);text-wrap:balance}
+h1{font-size:var(--step-5)}h2{font-size:var(--step-3)}h3{font-size:var(--step-1)}
+p,li{max-width:var(--measure)}
+section{padding-block:var(--section-pad)}
+.wrap{max-width:72rem;margin-inline:auto}
+header.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s-3);padding-block:var(--s-4);border-bottom:1px solid var(--line)}
+.brand{font-family:var(--font-display);font-size:var(--step-1);color:var(--heading);text-decoration:none}
+header nav{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-3)}
+nav a{display:inline-flex;align-items:center;min-height:44px;padding-inline:.5rem;color:var(--link)}
+a{color:var(--link);text-underline-offset:.2em}
+a:hover{color:var(--ink)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:0;background:var(--fill);color:var(--on-fill);padding:.5rem 1rem;z-index:5}
+.skip:focus{left:1rem;top:1rem}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:var(--s-7);align-items:center;min-block-size:70svh;padding-block:clamp(3rem,6vw,6rem) clamp(4rem,7vw,8rem)}
+.hero > *{min-width:0}
+.hero .lede{font-size:var(--step-1);color:var(--muted);max-width:40ch;margin-block-end:var(--s-6)}
+.actions{display:flex;flex-wrap:wrap;gap:var(--s-4);margin-block-start:var(--s-6)}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:.75em 1.4em;border:2px solid var(--ink);background:var(--fill);color:var(--on-fill);font:600 var(--step-0)/1 var(--font-body);text-decoration:none;cursor:pointer;border-radius:0;transition:transform var(--d-fast) var(--e-out),background-color var(--d-fast)}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn:active{transform:translate3d(0,1px,0)}
+.btn-line{display:inline-flex;align-items:center;min-height:44px;padding:.75em 1.4em;border:2px solid var(--ink);background:transparent;color:var(--ink);font:600 var(--step-0)/1 var(--font-body);text-decoration:none;border-radius:0}
+.btn-line:hover{background:var(--surface)}
+figure{margin:0}
+figcaption{font-size:var(--step-0);color:var(--muted);margin-block-start:var(--s-3)}
+figcaption a{color:var(--muted)}
+.hero img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;max-width:100%;border:1px solid var(--line)}
+.g{column-width:18rem;column-gap:var(--s-5)}
+.g > *{break-inside:avoid;margin-block-end:var(--s-5);display:block}
+.tile{background:var(--surface);border:1px solid var(--line);padding:var(--s-6)}
+.tile p{color:var(--muted)}
+.g img{width:100%;height:auto;display:block;border:1px solid var(--line)}
+.rule{border:0;border-top:1px solid var(--line);margin:0}
+.proof p.statement{font-family:var(--font-display);font-size:var(--step-3);line-height:1.15;color:var(--heading);max-width:28ch}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s-7);align-items:start}
+.split > *{min-width:0}
+ul.plain{list-style:none;padding:0;margin:0}
+ul.plain li{padding-block:var(--s-4);border-top:1px solid var(--line)}
+ul.plain li:last-child{border-bottom:1px solid var(--line)}
+.table-wrap{overflow-x:auto;border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;min-width:20rem}
+caption{text-align:start;padding:var(--s-4);color:var(--muted)}
+th,td{text-align:start;padding:var(--s-4);border-top:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--heading)}
+footer{padding-block:var(--s-7);border-top:1px solid var(--line);color:var(--muted)}
+footer p{max-width:none}
+.emergency{border:1px solid var(--accent2);padding:var(--s-6)}
+@media (max-width:48rem){
+  .hero,.split{grid-template-columns:minmax(0,1fr)}
+  .g{display:grid;grid-template-columns:minmax(0,1fr);column-width:auto}
+  .g > *{grid-column:1/-1}
+}
+@media (prefers-reduced-motion:no-preference){
+  .rv{animation:rise var(--d-slow) var(--e-out) both;animation-delay:calc(var(--i,0)*70ms)}
+  @keyframes rise{from{opacity:0;transform:translate3d(0,1rem,0)}}
+  @supports (animation-timeline:view()){
+    .unveil{animation:unveil linear forwards;animation-timeline:view();animation-range:entry 10% cover 35%}
+    @keyframes unveil{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+  }
+}
+@media (prefers-contrast:more){:root{--muted:var(--ink);--line:currentColor}}
+@media (forced-colors:active){.btn,.btn-line{border:1px solid}}
+a.btn,nav a{display:inline-flex;align-items:center}a.btn,button,nav a,[class*=btn]{min-height:44px}
+.brand,.skip{display:inline-flex;align-items:center;min-height:44px}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<div class="wrap">
+<header class="top">
+  <a class="brand" href="#top">Willowbank Veterinary Clinic</a>
+  <nav aria-label="Main">
+    <a href="#services">Services</a>
+    <a href="#team">Our approach</a>
+    <a href="#hours">Hours</a>
+    <a href="#emergency">Emergencies</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="main">
+
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <div>
+    <h1 id="hero-title" class="rv" style="--i:0">Careful care for the animals you love.</h1>
+    <p class="lede rv" style="--i:1">Willowbank is a family veterinary practice in Leeds, caring for dogs, cats and small animals with unhurried consultations and clear advice.</p>
+    <div class="actions rv" style="--i:2">
+      <a class="btn" href="#contact">Book an appointment</a>
+      <a class="btn-line" href="#emergency">Urgent advice</a>
+    </div>
+  </div>
+  <figure class="rv" style="--i:3">
+    <img class="unveil" src="https://cdn.stocksnap.io/img-thumbs/960w/4T0BQID9GS.jpg" width="960" height="640" alt="A dog looking up attentively, photographed close to the camera" loading="eager" fetchpriority="high">
+    <figcaption>Photo: <a href="https://stocksnap.io/photo/dog-pet-4T0BQID9GS" rel="noopener">Michal Kulesza</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license noopener">CC0</a>, via Openverse</figcaption>
+  </figure>
+</section>
+
+<section class="proof" aria-labelledby="proof-title">
+  <h2 id="proof-title">Medicine with patience.</h2>
+  <p class="statement">Every appointment starts with listening, then a plain-English plan you can take home.</p>
+</section>
+
+<hr class="rule">
+
+<section id="services" aria-labelledby="services-title">
+  <h2 id="services-title">Services</h2>
+  <div class="g">
+    <div class="tile">
+      <h3>Routine health checks</h3>
+      <p>Regular examinations to catch small changes early, with weight, teeth and joints checked at every visit.</p>
+    </div>
+    <figure class="unveil">
+      <img src="https://cdn.stocksnap.io/img-thumbs/960w/JHPVE3XLUE.jpg" width="960" height="640" alt="A pug dog sitting and facing the camera" loading="lazy">
+      <figcaption>Photo: <a href="https://stocksnap.io/photo/pug-dog-JHPVE3XLUE" rel="noopener">Matthew Henry</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license noopener">CC0</a>, via Openverse</figcaption>
+    </figure>
+    <div class="tile">
+      <h3>Vaccinations and parasite control</h3>
+      <p>Up-to-date protection for puppies, kittens and adult pets, with a reminder when the next dose is due.</p>
+    </div>
+    <div class="tile">
+      <h3>Dental care</h3>
+      <p>Examination, cleaning and treatment, so that teeth stay comfortable and eating stays easy.</p>
+    </div>
+    <figure class="unveil">
+      <img src="https://cdn.stocksnap.io/img-thumbs/960w/824XB7BXYU.jpg" width="960" height="640" alt="A dog asleep and relaxed" loading="lazy">
+      <figcaption>Photo: <a href="https://stocksnap.io/photo/dog-sleeping-824XB7BXYU" rel="noopener">Patrycja Tomaszczyk</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license noopener">CC0</a>, via Openverse</figcaption>
+    </figure>
+    <div class="tile">
+      <h3>Surgery and recovery</h3>
+      <p>Planned operations with pain relief and a careful recovery plan, explained before anything is booked.</p>
+    </div>
+    <div class="tile">
+      <h3>Microchipping and pet passports</h3>
+      <p>Quick, documented procedures for travel and for keeping your animal traceable.</p>
+    </div>
+    <figure class="unveil">
+      <img src="https://cdn.stocksnap.io/img-thumbs/960w/YNI4E0XAAS.jpg" width="960" height="640" alt="A dog and a cat sitting together" loading="lazy">
+      <figcaption>Photo: <a href="https://stocksnap.io/photo/dog-cat-YNI4E0XAAS" rel="noopener">Krista Mangulsone</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license noopener">CC0</a>, via Openverse</figcaption>
+    </figure>
+  </div>
+</section>
+
+<hr class="rule">
+
+<section id="team" aria-labelledby="team-title">
+  <div class="split">
+    <div>
+      <h2 id="team-title">Our approach</h2>
+      <p>Willowbank is a family practice. We know many of our patients by name, and we know their history, which means we can spot a change early and talk it through with you in person.</p>
+    </div>
+    <ul class="plain">
+      <li>Unhurried consultations, with time for questions.</li>
+      <li>Written plans you can keep and share with anyone who helps care for your animal.</li>
+      <li>Honest cost discussions before any treatment begins.</li>
+      <li>Gentle handling for nervous animals, with quiet rooms on request.</li>
+    </ul>
+  </div>
+</section>
+
+<hr class="rule">
+
+<section id="hours" aria-labelledby="hours-title">
+  <h2 id="hours-title">Opening hours</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-labelledby="hours-caption">
+    <table>
+      <caption id="hours-caption">Clinic opening hours</caption>
+      <thead>
+        <tr><th scope="col">Day</th><th scope="col">Hours</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Monday to Friday</th><td>[Add clinic hours]</td></tr>
+        <tr><th scope="row">Saturday</th><td>[Add clinic hours]</td></tr>
+        <tr><th scope="row">Sunday</th><td>[Add clinic hours]</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<hr class="rule">
+
+<section id="emergency" aria-labelledby="emergency-title">
+  <div class="emergency">
+    <h2 id="emergency-title">Emergencies</h2>
+    <p>If your animal is collapsed, bleeding heavily, struggling to breathe or has swallowed something harmful, call us straight away. Do not wait for a routine slot.</p>
+    <p>Out-of-hours emergency number: [Add out-of-hours number]</p>
+  </div>
+</section>
+
+<hr class="rule">
+
+<section id="contact" aria-labelledby="contact-title">
+  <div class="split">
+    <div>
+      <h2 id="contact-title">Book an appointment</h2>
+      <p>Call the front desk to book, or ask for a callback. We will confirm your slot and the details you need to bring.</p>
+      <div class="actions">
+        <a class="btn" href="tel:[add-clinic-number]">Call the clinic</a>
+      </div>
+    </div>
+    <div>
+      <h3>Find us</h3>
+      <p>Willowbank Veterinary Clinic<br>[Add street address]<br>Leeds</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Willowbank Veterinary Clinic, Leeds. Family veterinary care for dogs, cats and small animals.</p>
+    <p>Photos are CC0 and credited beneath each image.</p>
+  </div>
+</footer>
+</div>
+</body>
+</html>

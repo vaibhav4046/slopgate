@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Night Owl</title>
+<meta name="description" content="Night Owl is a sleep-tracking wearable. It reads your light, deep and REM sleep and gives you one clear reading for the morning.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bellefair&family=Jost:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0a0907;--surface:#151411;--ink:#f7f1e7;--muted:#c2bdb5;--heading:#f7f1e7;--link:#dabc87;--accent:#dabc87;--fill:#dabc87;--fill-hover:#edcf9a;--on-fill:#161107;--accent2:#c79070;--line:#322d25;--font-display:"Bellefair",Georgia,serif;--font-body:"Jost",sans-serif;--font-mono:"Red Hat Mono",monospace;--w-display:400;--step-n1:clamp(0.875rem,0.875rem + 0vw,0.875rem);--step-0:clamp(1rem,0.9643rem + 0.1786vw,1.125rem);--step-1:clamp(1.05rem,0.8071rem + 1.2143vw,1.9rem);--step-2:clamp(1.267rem,0.9053rem + 1.8086vw,2.533rem);--step-3:clamp(1.688rem,1.2054rem + 2.4129vw,3.377rem);--step-4:clamp(2.251rem,1.6081rem + 3.2143vw,4.501rem);--step-5:clamp(3rem,2.1429rem + 4.2857vw,6rem);--lh-display:0.95;--track-display:-0.025em;--lh-body:1.5;--s-2:0.5rem;--s-3:0.75rem;--s-4:1rem;--s-5:1.5rem;--s-6:2rem;--s-7:3rem;--s-8:4rem;--section-pad:clamp(4rem,3rem + 4vw,7rem);--hero-min:70svh;--measure:66ch;--gap:var(--s-6);--r-card:0;--shadow:none;--d-fast:180ms;--d-base:260ms;--d-slow:480ms;--e-out:cubic-bezier(.16,1,.3,1);--e-inout:cubic-bezier(.65,0,.35,1)}
+*{box-sizing:border-box}
+body{margin:0;background-color:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:1rem;line-height:var(--lh-body);text-wrap:pretty;overflow-x:clip}
+h1,h2,h3{font-family:var(--font-display);font-weight:var(--w-display);line-height:var(--lh-display);letter-spacing:var(--track-display);color:var(--heading);margin:0 0 var(--s-5);text-wrap:balance}
+h1{font-size:clamp(2rem,1.4rem + 2vw,3rem)}
+h2{font-size:var(--step-3)}
+h3{font-size:var(--step-1)}
+section{padding-block:var(--section-pad)}
+p,li{max-width:66ch}
+p{margin:0 0 var(--s-5)}
+small,figcaption{font-size:var(--step-n1);color:var(--muted)}
+a{color:var(--link);text-underline-offset:.2em}
+a:hover{color:var(--ink)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:.75em 1.4em;border:0;background:var(--fill);color:var(--on-fill);font:600 var(--step-0)/1 var(--font-body);text-decoration:none;cursor:pointer;transition:transform var(--d-fast) var(--e-out),background-color var(--d-fast)}
+.btn:hover{background:var(--fill-hover);color:var(--on-fill)}
+.btn:active{transform:translate3d(0,1px,0)}
+.btn{border-radius:0;border:2px solid var(--ink);background:var(--fill);color:var(--on-fill)}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.skip{position:absolute;left:-999px;top:0;min-height:44px;padding:.5rem 1rem;background:var(--fill);color:var(--on-fill)}
+.skip:focus{left:1rem;top:1rem;z-index:5}
+img,svg{display:block;max-inline-size:100%;block-size:auto}
+.wrap{max-width:72rem;margin-inline:auto;padding-inline-start:max(16px,env(safe-area-inset-left,0px));padding-inline-end:max(16px,env(safe-area-inset-right,0px))}
+
+/* grid */
+.g{display:grid;grid-template-columns:[full-start] minmax(var(--s-5),1fr) [content-start] minmax(0,72rem) [content-end] minmax(var(--s-5),1fr) [full-end]}
+.g>*{grid-column:content;min-inline-size:0}
+.g>.bleed{grid-column:full}
+@media (max-width:48rem){
+  .g{grid-template-columns:minmax(0,1fr)}
+  .g>*{grid-column:1/-1;padding-inline-start:max(16px,env(safe-area-inset-left,0px));padding-inline-end:max(16px,env(safe-area-inset-right,0px))}
+}
+
+/* header */
+.site{border-bottom:1px solid var(--line);padding-block:var(--s-5)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s-3) var(--s-6)}
+.wordmark{font-family:var(--font-display);font-size:var(--step-1);color:var(--heading);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.site nav,.foot nav{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-3)}
+.site nav a,.foot nav a{display:inline-flex;align-items:center;min-height:44px;padding-inline:.5rem;color:var(--ink);text-decoration:none}
+.site nav a:hover,.foot nav a:hover{color:var(--link);text-decoration:underline}
+
+/* hero */
+.hero{min-block-size:var(--hero-min);padding-block:clamp(3rem,6vw,6rem) clamp(4rem,7vw,8rem);align-content:start}
+.hero-row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:var(--s-6);align-items:center;padding-block:var(--s-6) var(--s-7)}
+.hero-row>*{min-width:0}
+@media (max-width:48rem){.hero-row{grid-template-columns:minmax(0,1fr)}}
+.lede{font-size:var(--step-1);color:var(--muted);line-height:1.4}
+.band{background:var(--surface);border-block:1px solid var(--line)}
+.band-inner{max-width:72rem;margin-inline:auto;padding-block:clamp(2rem,4vw,3.5rem);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s-6);align-items:center}
+.band-inner.single{grid-template-columns:minmax(0,40rem);justify-content:center}
+.band-inner>*{min-width:0}
+@media (max-width:48rem){.band-inner{grid-template-columns:minmax(0,1fr)}}
+
+.screen{margin:0;background:var(--bg);border:1px solid var(--line);padding:var(--s-6);min-width:0}
+.screen-date{margin:0 0 var(--s-3);color:var(--muted);font-size:var(--step-0)}
+.score{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--s-3) var(--s-5);margin:0 0 var(--s-5)}
+.score-num{font-family:var(--font-display);font-size:var(--step-4);line-height:1;color:var(--heading)}
+.score-label{font-size:var(--step-0);color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s-5);margin:0 0 var(--s-5)}
+.stats dt{color:var(--muted);font-size:var(--step-0)}
+.stats dd{margin:0;font-family:var(--font-display);font-size:var(--step-2);line-height:1.1;color:var(--heading)}
+.strip{display:flex;align-items:flex-end;gap:4px;height:120px;border-bottom:1px solid var(--line);margin-block:var(--s-5) var(--s-3)}
+.strip span{flex:1;block-size:var(--h);background:var(--accent)}
+.strip span:nth-child(3n){background:var(--accent2)}
+.screen figcaption{margin-top:var(--s-3)}
+
+.art-fig{margin:0;min-width:0}
+.art-fig svg{width:100%;height:auto;border:1px solid var(--line)}
+.art-fig figcaption{margin-top:var(--s-3)}
+
+/* proof */
+.proof-intro{grid-column:content;padding-block:0 var(--s-6)}
+
+/* details */
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-5)}
+.tile{position:relative;overflow:hidden;background:var(--surface);border:1px solid var(--line);padding:var(--s-6);min-width:0}
+.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(218,188,135,.14) 50%,transparent 70%);transform:translateX(-100%);pointer-events:none}
+.tile.lead{grid-column:span 2}
+.tile.lead h3{font-size:var(--step-2)}
+.tile.wide{grid-column:1/-1}
+.tile p:last-child{margin-bottom:0}
+@media (prefers-reduced-motion:no-preference){
+  .tile:hover::after{transform:translateX(100%);transition:transform var(--d-slow) var(--e-out)}
+}
+@media (max-width:48rem){
+  .tiles{grid-template-columns:minmax(0,1fr)}
+  .tile.lead{grid-column:auto}
+  .tile.wide{grid-column:auto}
+}
+
+/* specifics */
+.specs{margin:0;border-bottom:1px solid var(--line)}
+.specs>div{display:grid;grid-template-columns:minmax(0,12rem) minmax(0,1fr);gap:var(--s-5);padding-block:var(--s-5);border-top:1px solid var(--line)}
+.specs dt{font-weight:600;color:var(--heading)}
+.specs dd{margin:0;color:var(--ink)}
+@media (max-width:48rem){.specs>div{grid-template-columns:minmax(0,1fr);gap:var(--s-2)}}
+
+/* close */
+.close-inner{justify-self:end;max-width:36rem;text-align:start}
+.close-inner p{margin-bottom:var(--s-6)}
+
+/* footer */
+.site-foot{border-top:1px solid var(--line);padding-block:var(--s-7);font-size:var(--step-0)}
+.foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s-5)}
+.foot p{margin:0;color:var(--muted);font-size:var(--step-0)}
+
+/* motion */
+@media (prefers-reduced-motion:no-preference){
+  .rv{animation:rise var(--d-slow) var(--e-out) both;animation-delay:calc(var(--i,0)*70ms)}
+  @keyframes rise{from{opacity:0;transform:translate3d(0,1rem,0)}}
+  @supports (animation-timeline:view()){
+    .unveil{animation:unveil linear forwards;animation-timeline:view();animation-range:entry 10% cover 35%}
+    @keyframes unveil{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+  }
+}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}}
+@media (prefers-contrast:more){:root{--muted:var(--ink);--line:currentColor}}
+@media (forced-colors:active){.btn{border:1px solid}}
+h1{font-size:clamp(2.75rem,1rem + 6vw,6rem);line-height:1.05}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site">
+  <div class="wrap bar">
+    <a class="wordmark" href="#top">Night Owl</a>
+    <nav aria-label="Main">
+      <a href="#features">Features</a>
+      <a href="#proof">Morning view</a>
+      <a href="#specs">Specs</a>
+    </nav>
+    <a class="btn" href="#specs">Get Night Owl</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero g" id="top" aria-labelledby="hero-h">
+    <div class="hero-row">
+      <div class="rv" style="--i:0">
+        <h1 id="hero-h">Know how you slept, every night.</h1>
+        <p class="lede rv" style="--i:1">Night Owl is worn through the night. It reads your light, deep and REM sleep, then gives you one clear reading for the morning.</p>
+        <p class="rv" style="--i:2"><a class="btn" href="#features">See how it tracks</a></p>
+      </div>
+      <figure class="art-fig unveil rv" style="--i:3">
+        <svg class="art" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect width="1200" height="640" fill="#0a0907"/><g fill="none" stroke="#dabc87" stroke-width="1.2"><path d="M479 650L101 650" pathLength="1" style="--k:0"/><path d="M479 641L-54 571" pathLength="1" style="--k:1"/><path d="M481 632L116 534" pathLength="1" style="--k:2"/><path d="M484 623L-13 417" pathLength="1" style="--k:3"/><path d="M488 615L161 426" pathLength="1" style="--k:4"/><path d="M493 607L66 280" pathLength="1" style="--k:5"/><path d="M499 601L232 333" pathLength="1" style="--k:6"/><path d="M506 594L179 168" pathLength="1" style="--k:7"/><path d="M514 589L325 262" pathLength="1" style="--k:8"/><path d="M522 585L316 88" pathLength="1" style="--k:9"/><path d="M531 582L433 217" pathLength="1" style="--k:10"/><path d="M540 581L469 47" pathLength="1" style="--k:11"/><path d="M549 580L549 202" pathLength="1" style="--k:12"/><path d="M558 581L628 47" pathLength="1" style="--k:13"/><path d="M567 582L665 217" pathLength="1" style="--k:14"/><path d="M575 585L781 88" pathLength="1" style="--k:15"/><path d="M584 589L773 262" pathLength="1" style="--k:16"/><path d="M591 594L919 168" pathLength="1" style="--k:17"/><path d="M598 601L865 333" pathLength="1" style="--k:18"/><path d="M604 607L1031 280" pathLength="1" style="--k:19"/><path d="M609 615L937 426" pathLength="1" style="--k:20"/><path d="M613 623L1110 417" pathLength="1" style="--k:21"/><path d="M616 632L981 534" pathLength="1" style="--k:22"/><path d="M618 641L1152 571" pathLength="1" style="--k:23"/><path d="M619 650L997 650" pathLength="1" style="--k:24"/><path d="M370 650A179 179 0 0 1 728 650" pathLength="1" style="--k:24"/><path d="M261 650A288 288 0 0 1 837 650" pathLength="1" style="--k:25"/><path d="M152 650A397 397 0 0 1 946 650" pathLength="1" style="--k:26"/><rect x="22" y="22" width="1156" height="596" pathLength="1" style="--k:28"/><rect x="34" y="34" width="1132" height="572" pathLength="1" style="--k:29"/></g><polygon points="349,650 349,610 409,610 409,570 479,570 479,530 619,530 619,570 689,570 689,610 749,610 749,650" fill="#151411" stroke="#dabc87" stroke-width="1.2"/></svg>
+        <figcaption>Abstract line art: the night sits above one horizon.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="g proof" id="proof" aria-labelledby="proof-h">
+    <div class="proof-intro">
+      <h2 id="proof-h">The morning reading, from one night.</h2>
+      <p>The reading is built from the whole night, so a late evening and a short sleep show up in the same place.</p>
+    </div>
+    <div class="bleed band">
+      <div class="band-inner single">
+        <figure class="screen">
+          <p class="screen-date">Sample night</p>
+          <p class="score"><span class="score-num">84</span><span class="score-label">Morning readiness</span></p>
+          <dl class="stats">
+            <div><dt>Asleep</dt><dd>7 h 32 min</dd></div>
+            <div><dt>Deep</dt><dd>1 h 41 min</dd></div>
+            <div><dt>REM</dt><dd>1 h 36 min</dd></div>
+            <div><dt>Awake</dt><dd>12 min</dd></div>
+          </dl>
+          <div class="strip" aria-hidden="true"><span style="--h:40%"></span><span style="--h:70%"></span><span style="--h:55%"></span><span style="--h:90%"></span><span style="--h:100%"></span><span style="--h:85%"></span><span style="--h:60%"></span><span style="--h:45%"></span><span style="--h:80%"></span><span style="--h:95%"></span><span style="--h:70%"></span><span style="--h:50%"></span><span style="--h:35%"></span><span style="--h:65%"></span><span style="--h:90%"></span><span style="--h:100%"></span><span style="--h:75%"></span><span style="--h:55%"></span><span style="--h:40%"></span><span style="--h:60%"></span><span style="--h:80%"></span><span style="--h:70%"></span><span style="--h:45%"></span><span style="--h:30%"></span></div>
+          <figcaption>Illustrative numbers from a sample night, not a real reading.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="g" id="features" aria-labelledby="features-h">
+    <div>
+      <h2 id="features-h">What it does with the night.</h2>
+      <p>Three things it gives you each morning, and the reasons behind them.</p>
+    </div>
+    <div class="tiles">
+      <article class="tile lead">
+        <h3>Stages, not just hours.</h3>
+        <p>Light, deep and REM sleep are shown as separate parts of the night, so you can see what a late evening or a rough week actually changed.</p>
+      </article>
+      <article class="tile">
+        <h3>One reading each morning.</h3>
+        <p>A single readiness number built from the night, with the stages behind it.</p>
+      </article>
+      <article class="tile wide">
+        <h3>Wakes inside a window you set.</h3>
+        <p>Choose the earliest and latest time you can get up. Night Owl looks for a lighter moment inside that window.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="g" id="specs" aria-labelledby="specs-h">
+    <div>
+      <h2 id="specs-h">Night Owl at a glance.</h2>
+      <dl class="specs">
+        <div><dt>Worn</dt><dd>Overnight, from bedtime to wake.</dd></div>
+        <div><dt>Reads</dt><dd>Light, deep and REM sleep, and time awake.</dd></div>
+        <div><dt>Morning</dt><dd>One readiness reading with the night behind it.</dd></div>
+        <div><dt>Wake</dt><dd>Within a window you set yourself.</dd></div>
+        <div><dt>Price</dt><dd>Confirmed before launch.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="g close" aria-labelledby="close-h">
+    <div class="close-inner">
+      <h2 id="close-h">Start with your next night.</h2>
+      <p>Wear Night Owl to bed and the first morning reading is waiting when you wake.</p>
+      <a class="btn" href="#specs">Get Night Owl</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot">
+    <p class="wordmark">Night Owl</p>
+    <nav aria-label="Footer">
+      <a href="#top">Back to top</a>
+      <a href="#features">Features</a>
+      <a href="#specs">Specs</a>
+    </nav>
+    <p>&copy; 2026 Night Owl. Contact details and purchase terms will be published at launch.</p>
+  </div>
+</footer>
+</body>
+</html>

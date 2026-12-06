@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loopback: a coding bootcamp for career changers</title>
+<meta name="description" content="Loopback is a coding bootcamp for career changers. Learn by shipping real projects, get feedback from working engineers, and build a portfolio.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Hanken+Grotesk:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0a0804;--surface:#15120c;--ink:#f9f1e2;--muted:#c3bdb2;--heading:#e7958d;--link:#ddba85;--accent:#ddba85;--fill:#ddba85;--fill-hover:#f1cd98;--on-fill:#171007;--accent2:#cc8b85;--line:#302c24;--font-display:"Cormorant Garamond",Georgia,serif;--font-body:"Hanken Grotesk",sans-serif;--w-display:700;--step-0:clamp(1rem,0.9643rem + 0.1786vw,1.125rem);--step-1:clamp(1.05rem,0.9963rem + 0.2686vw,1.238rem);--step-2:clamp(1.05rem,0.9454rem + 0.5229vw,1.416rem);--step-3:clamp(1.146rem,0.8186rem + 1.6371vw,2.292rem);--step-4:clamp(1.854rem,1.3243rem + 2.6486vw,3.708rem);--step-5:clamp(3rem,2.1429rem + 4.2857vw,6rem);--lh-display:0.95;--track-display:-0.025em;--lh-body:1.5;--s-2:0.5rem;--s-3:0.75rem;--s-4:1rem;--s-5:1.5rem;--s-6:2rem;--s-7:3rem;--s-8:4rem;--section-pad:clamp(4rem,3rem + 4vw,7rem);--hero-min:70svh;--measure:66ch;--gap:var(--s-6);--d-fast:180ms;--d-base:260ms;--d-slow:480ms;--e-out:cubic-bezier(.16,1,.3,1);--e-inout:cubic-bezier(.65,0,.35,1)}
+*{box-sizing:border-box}
+body{margin:0;background-color:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:var(--step-0);line-height:var(--lh-body);text-wrap:pretty;overflow-x:clip;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--font-display);font-weight:var(--w-display);line-height:var(--lh-display);letter-spacing:var(--track-display);color:var(--heading);margin:0 0 var(--s-5);text-wrap:balance}
+h1{font-size:var(--step-5)}
+h2{font-size:var(--step-3)}
+h3{font-size:var(--step-1);letter-spacing:0}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+section{padding-block:var(--section-pad)}
+.wrap{max-inline-size:72rem;margin-inline:auto}
+.hero{min-block-size:var(--hero-min);padding-block:clamp(3rem,6vw,6rem) clamp(4rem,7vw,8rem)}
+p,li{max-width:66ch}
+header.site{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s-3);max-inline-size:72rem;margin-inline:auto;padding-block:var(--s-4)}
+header.site nav{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-3)}
+nav a{display:inline-flex;align-items:center;min-height:44px;padding-inline:.5rem}
+.logo{font-family:var(--font-display);font-weight:var(--w-display);font-size:var(--step-2);color:var(--ink);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.skip{position:absolute;left:-999px;top:0;background:var(--fill);color:var(--on-fill);padding:.6em 1em;text-decoration:none;font-weight:600;z-index:10}
+.skip:focus{left:1rem;top:1rem}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:var(--s-7);align-items:center}
+.hero .lede{font-size:var(--step-1);max-width:60ch}
+.hero .art{min-block-size:min(28rem,60svh);inline-size:100%;block-size:100%}
+@media (max-width:48rem){.hero-grid{grid-template-columns:minmax(0,1fr)}}
+.g{column-width:18rem;column-gap:var(--s-5)}
+.g>*{break-inside:avoid;margin-block-end:var(--s-5);min-inline-size:0}
+@media (max-width:48rem){.g{display:grid;grid-template-columns:minmax(0,1fr);column-width:auto}.g>*{grid-column:1/-1}}
+.tile{position:relative;overflow:hidden;background:var(--surface);border:1px solid var(--line);padding:var(--s-5)}
+.tile.tall{min-block-size:14rem}
+.tile p{margin:0;color:var(--muted)}
+.tile::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 40%,rgba(221,186,133,.10) 50%,transparent 60%);transform:translateX(-100%)}
+.tile:hover::after{transform:translateX(100%);transition:transform var(--d-slow) var(--e-inout)}
+.list{list-style:none;padding:0;margin:0}
+.list li{padding-block:var(--s-4);border-top:1px solid var(--line)}
+.list li:last-child{border-bottom:1px solid var(--line)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:var(--s-7);align-items:start}
+.stack>*+*{margin-block-start:var(--s-5)}
+@media (max-width:48rem){.split{grid-template-columns:minmax(0,1fr)}}
+small,figcaption{font-size:var(--step-0);color:var(--muted)}
+a{color:var(--link);text-underline-offset:.2em}
+a:hover{color:var(--ink)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:.75em 1.4em;border:2px solid var(--ink);border-radius:0;background:var(--fill);color:var(--on-fill);font:600 var(--step-0)/1 var(--font-body);text-decoration:none;cursor:pointer;transition:transform var(--d-fast) var(--e-out),background-color var(--d-fast)}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn:active{transform:translate3d(0,1px,0)}
+.ol{padding-inline-start:1.25rem;margin:0}
+.ol li{padding-block:var(--s-3);border-top:1px solid var(--line)}
+.ol li:last-child{border-bottom:1px solid var(--line)}
+footer{border-top:1px solid var(--line);padding-block:var(--s-6)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--s-4);align-items:center}
+footer nav{display:flex;flex-wrap:wrap;gap:var(--s-3)}
+img,svg{display:block;max-inline-size:100%;block-size:auto}
+@media (prefers-reduced-motion:no-preference){.rv{animation:rise var(--d-slow) var(--e-out) both;animation-delay:calc(var(--i,0)*70ms)}@keyframes rise{from{opacity:0;transform:translate3d(0,1rem,0)}}}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}.tile:hover::after{transition:none;transform:translateX(-100%)}}
+@media (prefers-contrast:more){:root{--muted:var(--ink);--line:currentColor}}
+@media (forced-colors:active){.btn{border:1px solid}}
+a.btn,button,nav a,[class*=btn]{min-height:44px}
+a.btn,nav a{display:inline-flex;align-items:center}
+.tile h2{font-size:var(--step-1);letter-spacing:0;margin:0 0 var(--s-3)}
+@media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){main section>*{animation:reveal linear forwards;animation-timeline:view();animation-range:entry 0% entry 40%}@keyframes reveal{from{transform:translate3d(0,1.5rem,0)}}}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site">
+  <a class="logo" href="#top">Loopback</a>
+  <nav aria-label="Primary">
+    <a href="#program">Program</a>
+    <a href="#outcomes">Outcomes</a>
+    <a href="#schedule">Schedule</a>
+    <a href="#apply">Apply</a>
+  </nav>
+</header>
+
+<main id="main">
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <h1 class="rv" style="--i:0">Change careers by building the work itself.</h1>
+        <p class="rv lede" style="--i:1">Loopback is a coding bootcamp for career changers. You learn by shipping real projects, get feedback from working engineers, and leave with a portfolio you can show an employer.</p>
+        <p class="rv" style="--i:2"><a class="btn" href="#apply">Start your application</a></p>
+      </div>
+      <svg class="art rv" style="--i:1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect width="1200" height="640" fill="#0a0804"/><g fill="none" stroke="#ddba85" stroke-width="1.2"><path d="M539 650L161 650" pathLength="1" style="--k:0"/><path d="M540 642L5 582" pathLength="1" style="--k:1"/><path d="M541 634L172 550" pathLength="1" style="--k:2"/><path d="M543 627L35 449" pathLength="1" style="--k:3"/><path d="M546 620L205 456" pathLength="1" style="--k:4"/><path d="M550 613L94 327" pathLength="1" style="--k:5"/><path d="M554 606L259 371" pathLength="1" style="--k:6"/><path d="M560 601L179 220" pathLength="1" style="--k:7"/><path d="M565 595L330 300" pathLength="1" style="--k:8"/><path d="M572 591L286 135" pathLength="1" style="--k:9"/><path d="M579 587L415 246" pathLength="1" style="--k:10"/><path d="M586 584L408 76" pathLength="1" style="--k:11"/><path d="M593 582L509 213" pathLength="1" style="--k:12"/><path d="M601 580L541 46" pathLength="1" style="--k:13"/><path d="M609 580L609 202" pathLength="1" style="--k:14"/><path d="M617 580L677 46" pathLength="1" style="--k:15"/><path d="M625 582L709 213" pathLength="1" style="--k:16"/><path d="M632 584L810 76" pathLength="1" style="--k:17"/><path d="M639 587L803 246" pathLength="1" style="--k:18"/><path d="M646 591L933 135" pathLength="1" style="--k:19"/><path d="M653 595L888 300" pathLength="1" style="--k:20"/><path d="M659 601L1039 220" pathLength="1" style="--k:21"/><path d="M664 606L959 371" pathLength="1" style="--k:22"/><path d="M668 613L1124 327" pathLength="1" style="--k:23"/><path d="M672 620L1013 456" pathLength="1" style="--k:24"/><path d="M675 627L1183 449" pathLength="1" style="--k:25"/><path d="M677 634L1046 550" pathLength="1" style="--k:26"/><path d="M679 642L1213 582" pathLength="1" style="--k:27"/><path d="M679 650L1057 650" pathLength="1" style="--k:28"/><path d="M430 650A179 179 0 0 1 788 650" pathLength="1" style="--k:28"/><path d="M321 650A288 288 0 0 1 897 650" pathLength="1" style="--k:29"/><path d="M212 650A397 397 0 0 1 1006 650" pathLength="1" style="--k:30"/><rect x="22" y="22" width="1156" height="596" pathLength="1" style="--k:32"/><rect x="34" y="34" width="1132" height="572" pathLength="1" style="--k:33"/></g><polygon points="409,650 409,610 469,610 469,570 539,570 539,530 679,530 679,570 749,570 749,610 809,610 809,650" fill="#15120c" stroke="#ddba85" stroke-width="1.2"/></svg>
+    </div>
+
+    <div class="g" style="margin-top:var(--s-8)">
+      <article class="tile rv" style="--i:3">
+        <h2>Projects, not slides</h2>
+        <p>Every module ends in something you build, run and can explain.</p>
+      </article>
+      <article class="tile tall rv" style="--i:4">
+        <h2>Built around a working life</h2>
+        <p>Designed for people who already have a job, a family or both to keep going while they learn.</p>
+      </article>
+      <article class="tile rv" style="--i:5">
+        <h2>Feedback from engineers</h2>
+        <p>Your code is reviewed the way it would be on a real team: direct, specific and kind.</p>
+      </article>
+      <article class="tile rv" style="--i:6">
+        <h2>Career support</h2>
+        <p>Resume and interview practice starts well before the program ends.</p>
+      </article>
+      <article class="tile tall rv" style="--i:7">
+        <h2>Who it is for</h2>
+        <p>People changing careers who want to build software for a living and are willing to practise steadily.</p>
+      </article>
+      <article class="tile rv" style="--i:8">
+        <h2>Ask first</h2>
+        <p>Talk to an admissions advisor before you commit to anything.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="outcomes" aria-labelledby="outcomes-h">
+  <div class="wrap split">
+    <h2 id="outcomes-h">What you leave with.</h2>
+    <ul class="list stack">
+      <li>A portfolio of finished projects, each with readable code and a short write-up of the decisions behind it.</li>
+      <li>Practice explaining your work clearly, in interviews and on a team.</li>
+      <li>Working habits that carry into a first engineering role: version control, code review and testing.</li>
+      <li>A group of classmates and engineers who have made the same kind of switch.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="program" aria-labelledby="program-h">
+  <div class="wrap">
+    <h2 id="program-h">How the program works.</h2>
+    <div class="g" style="margin-top:var(--s-6)">
+      <article class="tile">
+        <h3>Foundations</h3>
+        <p>The core of programming: how code runs, how data is shaped, and how to read other people's code before writing your own.</p>
+      </article>
+      <article class="tile tall">
+        <h3>Applied projects</h3>
+        <p>You build small products, then larger ones, and work in a shared repository with regular review. Each project replaces the last one's shortcuts with better ones.</p>
+      </article>
+      <article class="tile">
+        <h3>Capstone and job search</h3>
+        <p>A final project you own from idea to deployment, then focused preparation for the roles you want.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="schedule" aria-labelledby="schedule-h">
+  <div class="wrap split">
+    <h2 id="schedule-h">Schedule and format.</h2>
+    <div class="stack">
+      <p>Start dates, weekly hours and tuition are confirmed with an admissions advisor before you enrol, so you can plan the change around your job, not the other way round.</p>
+      <p>Ask about part-time options, payment plans and how to get a clear answer on what the program will cost you before you decide.</p>
+    </div>
+  </div>
+</section>
+
+<section id="apply" aria-labelledby="apply-h">
+  <div class="wrap split">
+    <h2 id="apply-h">How to apply.</h2>
+    <div>
+      <ol class="ol">
+        <li>Tell us about your background and why you want to change careers.</li>
+        <li>Talk with an admissions advisor about schedule, cost and what a good week looks like.</li>
+        <li>Complete a short technical screen so we can place you at the right starting point.</li>
+        <li>Start with the next cohort.</li>
+      </ol>
+      <p style="margin-block-start:var(--s-6)"><a class="btn" href="#apply">Start your application</a></p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="close-h">
+  <div class="wrap">
+    <h2 id="close-h">Your next project starts with one conversation.</h2>
+    <p><a class="btn" href="#apply">Start your application</a></p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p style="margin:0">&copy; 2026 Loopback</p>
+    <nav aria-label="Footer">
+      <a href="#program">Program</a>
+      <a href="#schedule">Schedule</a>
+      <a href="#apply">Apply</a>
+    </nav>
+  </div>
+</footer>
+
+</body>
+</html>

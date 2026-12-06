@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Heartline is a telehealth service for adults managing diabetes, hypertension, asthma or heart failure: video visits, shared readings and one up-to-date care plan.">
+<title>Heartline: telehealth for chronic conditions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Italiana&family=Albert+Sans:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#08100c;--surface:#121b16;--ink:#e4f7ed;--muted:#b3c2ba;--heading:#e7958d;--link:#d7a17d;--accent:#d7a17d;--fill:#d7a17d;--fill-hover:#ebb48f;--on-fill:#190f09;--accent2:#cc8b85;--line:#2d3631;--font-display:"Italiana",Georgia,serif;--font-body:"Albert Sans",sans-serif;--font-mono:"Red Hat Mono",monospace;--w-display:400;--step-n1:clamp(0.875rem,0.875rem + 0vw,0.875rem);--step-0:clamp(1rem,0.9643rem + 0.1786vw,1.125rem);--step-1:clamp(1.05rem,0.9963rem + 0.2686vw,1.238rem);--step-2:clamp(1.05rem,0.9454rem + 0.5229vw,1.416rem);--step-3:clamp(1.146rem,0.8186rem + 1.6371vw,2.292rem);--step-4:clamp(1.854rem,1.3243rem + 2.6486vw,3.708rem);--step-5:clamp(3rem,2.1429rem + 4.2857vw,6rem);--lh-display:1.15;--track-display:0em;--lh-body:1.7;--s-2:0.5rem;--s-3:0.75rem;--s-4:1rem;--s-5:1.5rem;--s-6:2rem;--s-7:3rem;--s-8:4rem;--section-pad:clamp(3rem,2rem + 3vw,6rem);--hero-min:64svh;--measure:60ch;--gap:var(--s-5);--r-card:0;--shadow:none;--d-fast:200ms;--d-base:300ms;--d-slow:600ms;--e-out:cubic-bezier(.25,1,.5,1);--e-inout:cubic-bezier(.45,0,.55,1)}
+*{box-sizing:border-box}
+body{margin:0;background-color:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:var(--step-0);line-height:var(--lh-body);text-wrap:pretty;overflow-x:clip}
+h1,h2,h3{font-family:var(--font-display);font-weight:var(--w-display);line-height:var(--lh-display);letter-spacing:var(--track-display);color:var(--heading);margin:0 0 var(--s-5);text-wrap:balance}
+h1{font-size:var(--step-5)}h2{font-size:var(--step-3)}h3{font-size:var(--step-1)}
+section{padding-block:var(--section-pad)}
+.hero{min-block-size:var(--hero-min);padding-block:clamp(3rem,6vw,6rem) clamp(4rem,7vw,8rem)}
+p,li{max-width:60ch}
+.page{max-width:76rem;margin-inline:auto;padding-inline-start:max(16px,env(safe-area-inset-left,0px));padding-inline-end:max(16px,env(safe-area-inset-right,0px))}
+nav a{display:inline-flex;align-items:center;min-height:44px;padding-inline:.5rem}
+@media (min-width:48rem){.menu-btn{display:none!important}}
+.g>*{min-inline-size:0}
+small,figcaption{font-size:var(--step-n1);color:var(--muted)}
+a{color:var(--link);text-underline-offset:.2em}
+a:hover{color:var(--ink)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:.75em 1.4em;border:0;background:var(--fill);color:var(--on-fill);font:600 var(--step-0)/1 var(--font-body);text-decoration:none;cursor:pointer;transition:transform var(--d-fast) var(--e-out),background-color var(--d-fast)}
+.btn:hover{background:var(--fill-hover);color:var(--on-fill)}
+.btn:active{transform:translate3d(0,1px,0)}
+.btn{border-radius:0;border:2px solid var(--ink);background:var(--fill);color:var(--on-fill)}
+.btn:hover{background:var(--ink);color:var(--bg)}
+header nav{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-3)}
+.site-head{padding-block:var(--s-5);border-bottom:1px solid var(--line)}
+.brand{font-family:var(--font-display);font-size:var(--step-2);color:var(--heading);text-decoration:none;margin-inline-end:auto}
+.menu-toggle{display:none}
+@media (max-width:48rem){.menu-toggle{display:inline-flex}}
+.skip{position:absolute;left:-999px;top:0;z-index:10}
+.skip:focus{left:1rem;top:1rem;background:var(--fill);color:var(--on-fill);padding:.5rem 1rem;min-height:44px;display:inline-flex;align-items:center}
+img,svg{display:block;max-inline-size:100%;block-size:auto}
+.g{display:grid;overflow:clip}
+.g>:first-child :is(h1,h2),.g>:is(h1,h2):first-child{white-space:nowrap;margin-inline-start:-.04em;line-height:.9}
+.g>:nth-child(n+2){max-inline-size:40rem}
+@media (max-width:48rem){.g{display:grid;grid-template-columns:minmax(0,1fr);column-width:auto}.g>*{grid-column:1/-1;grid-row:auto;grid-area:auto;rotate:none}}
+@media (min-width:60rem){.hero .g{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:var(--s-6)}}
+.hero .art{min-block-size:min(28rem,60svh);inline-size:100%;block-size:100%}
+.hero-text p{margin-block:0 var(--s-5)}
+.hero-text .btn{margin-block-start:var(--s-5)}
+.cards{list-style:none;padding:0;margin:0;display:grid;gap:var(--s-5);grid-template-columns:minmax(0,1fr)}
+@media (min-width:48rem){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cards li{background:var(--surface);border-top:1px solid var(--line);padding:var(--s-5);max-width:none}
+.cards h3{margin-block-end:var(--s-3)}
+.cards p{margin:0}
+.steps{padding-inline-start:1.25rem;margin:0;display:grid;gap:var(--s-5)}
+.steps li{padding-inline-start:var(--s-3)}
+.steps h3{margin-block-end:var(--s-2)}
+.steps p{margin:0}
+.incl{padding:0;margin:0;list-style:none;display:grid;gap:var(--s-3)}
+.incl li{border-bottom:1px solid var(--line);padding-block:var(--s-3);max-width:none}
+.close{background:var(--surface)}
+.close .btn{margin-block-start:var(--s-5)}
+.site-foot{border-top:1px solid var(--line);padding-block:var(--s-6);display:grid;gap:var(--s-4)}
+.site-foot p{margin:0}
+.site-foot nav{display:flex;flex-wrap:wrap;gap:var(--s-3)}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;max-inline-size:100%}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}}
+@media (prefers-reduced-motion:no-preference){.rv{animation:fade var(--d-slow) var(--e-out) both;animation-delay:calc(var(--i,0)*90ms)}@keyframes fade{from{opacity:0}}}
+@media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){main section>*{animation:reveal linear forwards;animation-timeline:view();animation-range:entry 0% entry 40%}@keyframes reveal{from{transform:translate3d(0,1.5rem,0)}}}}
+@media (prefers-reduced-motion:no-preference){.draw path,.draw rect{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 700ms var(--e-out) forwards;animation-delay:calc(var(--k,0)*60ms)}@keyframes draw{to{stroke-dashoffset:0}}}
+@media (prefers-contrast:more){:root{--muted:var(--ink);--line:currentColor}}
+@media (forced-colors:active){.btn{border:1px solid}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<div class="page">
+<header class="site-head">
+<nav aria-label="Main">
+<a class="brand" href="#top">Heartline</a>
+<a href="#conditions">Conditions</a>
+<a href="#how">How it works</a>
+<a href="#included">What is included</a>
+<a href="#book">Book a consultation</a>
+</nav>
+</header>
+
+<main id="main">
+
+<section class="hero" id="top" aria-labelledby="hero-title">
+<div class="g">
+<div class="hero-text">
+<h1 id="hero-title" class="rv" style="--i:0">Steady care,<br>from home.</h1>
+<p class="rv" style="--i:1">Heartline is a telehealth service for people managing chronic conditions. See a clinician by video, share your readings, and keep one care plan that stays current between visits.</p>
+<p class="rv" style="--i:2"><a class="btn" href="#book">Book a consultation</a></p>
+</div>
+<svg class="art draw" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect width="1200" height="640" fill="#08100c"/><g fill="none" stroke="#d7a17d" stroke-width="1.2"><path d="M631 650L253 650" pathLength="1" style="--k:0"/><path d="M632 643L96 590" pathLength="1" style="--k:1"/><path d="M633 636L262 563" pathLength="1" style="--k:2"/><path d="M634 630L119 474" pathLength="1" style="--k:3"/><path d="M637 623L287 479" pathLength="1" style="--k:4"/><path d="M640 617L165 363" pathLength="1" style="--k:5"/><path d="M643 611L329 401" pathLength="1" style="--k:6"/><path d="M647 606L231 264" pathLength="1" style="--k:7"/><path d="M652 601L385 333" pathLength="1" style="--k:8"/><path d="M657 596L316 180" pathLength="1" style="--k:9"/><path d="M662 592L452 278" pathLength="1" style="--k:10"/><path d="M668 588L415 114" pathLength="1" style="--k:11"/><path d="M675 585L530 236" pathLength="1" style="--k:12"/><path d="M681 583L525 68" pathLength="1" style="--k:13"/><path d="M688 581L614 211" pathLength="1" style="--k:14"/><path d="M694 580L642 45" pathLength="1" style="--k:15"/><path d="M701 580L701 202" pathLength="1" style="--k:16"/><path d="M708 580L761 45" pathLength="1" style="--k:17"/><path d="M715 581L789 211" pathLength="1" style="--k:18"/><path d="M722 583L878 68" pathLength="1" style="--k:19"/><path d="M728 585L873 236" pathLength="1" style="--k:20"/><path d="M734 588L988 114" pathLength="1" style="--k:21"/><path d="M740 592L950 278" pathLength="1" style="--k:22"/><path d="M746 596L1087 180" pathLength="1" style="--k:23"/><path d="M751 601L1018 333" pathLength="1" style="--k:24"/><path d="M755 606L1171 264" pathLength="1" style="--k:25"/><path d="M760 611L1074 401" pathLength="1" style="--k:26"/><path d="M763 617L1238 363" pathLength="1" style="--k:27"/><path d="M766 623L1115 479" pathLength="1" style="--k:28"/><path d="M768 630L1283 474" pathLength="1" style="--k:29"/><path d="M770 636L1141 563" pathLength="1" style="--k:30"/><path d="M771 643L1306 590" pathLength="1" style="--k:31"/><path d="M771 650L1149 650" pathLength="1" style="--k:32"/><path d="M522 650A179 179 0 0 1 881 650" pathLength="1" style="--k:32"/><path d="M413 650A288 288 0 0 1 989 650" pathLength="1" style="--k:33"/><path d="M305 650A397 397 0 0 1 1098 650" pathLength="1" style="--k:34"/><rect x="22" y="22" width="1156" height="596" pathLength="1" style="--k:36"/><rect x="34" y="34" width="1132" height="572" pathLength="1" style="--k:37"/></g><polygon points="501,650 501,610 561,610 561,570 631,570 631,530 771,530 771,570 841,570 841,610 901,610 901,650" fill="#121b16" stroke="#d7a17d" stroke-width="1.2"/></svg>
+</div>
+</section>
+
+<section id="conditions" aria-labelledby="conditions-title">
+<h2 id="conditions-title">Built for the conditions you already manage</h2>
+<ul class="cards">
+<li>
+<h3>Diabetes</h3>
+<p>Review blood sugar readings and medicines with a clinician who knows your history, and adjust the plan together.</p>
+</li>
+<li>
+<h3>Hypertension</h3>
+<p>Log blood pressure at home and look at trends over time, so changes to treatment are based on your own numbers.</p>
+</li>
+<li>
+<h3>Asthma</h3>
+<p>Check inhaler technique, track symptoms, and arrange an earlier review when your breathing changes.</p>
+</li>
+<li>
+<h3>Heart failure</h3>
+<p>Share daily weight and symptoms, so small changes are noticed before they become emergencies.</p>
+</li>
+</ul>
+</section>
+
+<section id="how" aria-labelledby="how-title">
+<h2 id="how-title">How a visit works</h2>
+<ol class="steps">
+<li>
+<h3>Tell us about your care</h3>
+<p>Answer a short intake about your conditions, your medicines and the clinician you see now.</p>
+</li>
+<li>
+<h3>Meet your clinician</h3>
+<p>Join a secure video visit at a time that suits you, from a phone, tablet or computer.</p>
+</li>
+<li>
+<h3>Share your readings</h3>
+<p>Connect the devices you already use, or enter values by hand between visits.</p>
+</li>
+<li>
+<h3>Keep your plan current</h3>
+<p>Receive a written care plan after each visit and follow-up messages for the next steps.</p>
+</li>
+</ol>
+</section>
+
+<section id="included" aria-labelledby="included-title">
+<h2 id="included-title">What is included</h2>
+<ul class="incl">
+<li>Video visits with a licensed clinician</li>
+<li>A written care plan you can open on any device</li>
+<li>Secure messages between visits for questions that are not urgent</li>
+<li>Prescription review, with refills where a clinician judges them appropriate</li>
+<li>Clear guidance on when to contact your usual care team or seek in-person and emergency care</li>
+</ul>
+</section>
+
+<section class="close" id="book" aria-labelledby="book-title">
+<h2 id="book-title">Start with a conversation</h2>
+<p>A first consultation is a video call. Bring your current medicines and your latest readings, and a clinician will go through your options with you.</p>
+<p><a class="btn" href="#book">Book your consultation</a></p>
+</section>
+
+</main>
+
+<footer class="site-foot">
+<p>Heartline is not for emergencies. If you think you are having a medical emergency, call your local emergency number now.</p>
+<nav aria-label="Footer">
+<a href="#conditions">Conditions</a>
+<a href="#how">How it works</a>
+<a href="#included">What is included</a>
+</nav>
+<p><small>&copy; Heartline</small></p>
+</footer>
+</div>
+</body>
+</html>

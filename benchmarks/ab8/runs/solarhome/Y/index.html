@@ -1,0 +1,841 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sunlit | Rooftop Solar for Homeowners</title>
+<meta name="description" content="Sunlit designs, installs and monitors rooftop solar for homeowners. Get a free roof assessment and an honest savings estimate.">
+<meta name="theme-color" content="#0F1B26">
+<style>
+  /* ---------- Tokens ---------- */
+  :root {
+    --cream: #FBF6EC;
+    --paper: #F4EDDF;
+    --ink: #13202C;
+    --ink-2: #3E4A57;      /* body copy on cream: 8.9:1 */
+    --ink-soft: #55606D;   /* secondary text on cream: 6.1:1 */
+    --night: #0F1B26;
+    --night-2: #17273A;
+    --on-night: #F6EFE2;   /* 15.6:1 on night */
+    --on-night-2: #BAC4CE; /* 9.2:1 on night */
+    --gold: #F4B63F;       /* fills only, always with ink text (11:1) */
+    --gold-text: #F6C25E;  /* text on night: 10.7:1 */
+    --amber: #8A4A00;      /* accent text on cream: 6.8:1 */
+    --line: #D9CDB6;
+    --line-night: #2C4057;
+    --focus: #0B5FA8;      /* focus ring on cream: 6.6:1 */
+    --focus-night: #F6C25E;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { color-scheme: light; }
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+  body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--ink-2);
+    font-family: ui-sans-serif, "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+  img, svg { max-width: 100%; }
+  h1, h2, h3 {
+    color: var(--ink);
+    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+    font-weight: 600;
+    line-height: 1.12;
+    letter-spacing: -0.01em;
+    margin: 0 0 0.5em;
+  }
+  h1 { font-size: clamp(2.3rem, 6vw, 4.4rem); }
+  h2 { font-size: clamp(1.85rem, 4vw, 2.8rem); }
+  h3 { font-size: 1.3rem; }
+  p { margin: 0 0 1em; }
+  a { color: var(--amber); text-underline-offset: 0.2em; }
+  a:hover { text-decoration-thickness: 2px; }
+
+  .wrap {
+    width: 100%;
+    max-width: 1160px;
+    margin-inline: auto;
+    padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px));
+  }
+  .wrap > * { min-width: 0; }
+  section { padding-block: clamp(64px, 9vw, 112px); }
+  .eyebrow {
+    display: inline-block;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 1rem;
+  }
+  .lede { font-size: 1.15rem; color: var(--ink-2); max-width: 36em; }
+
+  /* ---------- Skip link + focus ---------- */
+  .skip {
+    position: absolute;
+    left: 16px;
+    top: -100px;
+    z-index: 100;
+    background: var(--ink);
+    color: var(--cream);
+    padding: 12px 18px;
+    border-radius: 8px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .skip:focus { top: 12px; }
+  :focus { outline: none; }
+  :focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  .on-night :focus-visible { outline-color: var(--focus-night); }
+
+  /* ---------- Buttons ---------- */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5em;
+    min-height: 48px;
+    padding: 12px 24px;
+    border-radius: 999px;
+    border: 2px solid transparent;
+    font: inherit;
+    font-weight: 650;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+  }
+  .btn-gold { background: var(--gold); color: var(--ink); }
+  .btn-gold:hover { background: #FFC85A; }
+  .btn-ink { background: var(--ink); color: var(--cream); }
+  .btn-ink:hover { background: #22364A; }
+  .btn-ghost { border-color: currentColor; background: transparent; color: var(--on-night); }
+  .btn-ghost:hover { background: rgba(246, 239, 226, 0.08); }
+
+  /* ---------- Header ---------- */
+  .site-header {
+    position: relative;
+    z-index: 10;
+    background: var(--night);
+    color: var(--on-night);
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-block: 14px;
+    flex-wrap: wrap;
+  }
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--on-night);
+    text-decoration: none;
+    letter-spacing: 0.01em;
+  }
+  .logo svg { width: 30px; height: 30px; flex: none; }
+  .nav { display: flex; align-items: center; gap: 6px 18px; flex-wrap: wrap; }
+  .nav a:not(.btn) {
+    color: var(--on-night-2);
+    text-decoration: none;
+    font-size: 0.97rem;
+    padding: 10px 2px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+  .nav a:not(.btn):hover { color: var(--on-night); text-decoration: underline; text-underline-offset: 0.3em; }
+  .nav .btn { min-height: 44px; padding: 8px 18px; font-size: 0.95rem; }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    position: relative;
+    background:
+      radial-gradient(900px 480px at 85% 10%, rgba(244, 182, 63, 0.22), transparent 60%),
+      linear-gradient(160deg, var(--night) 0%, var(--night-2) 100%);
+    color: var(--on-night);
+    overflow: hidden;
+    padding-block: clamp(56px, 9vw, 120px) clamp(64px, 9vw, 110px);
+  }
+  .on-night .eyebrow { color: var(--gold-text); }
+  .hero h1 { color: var(--on-night); max-width: 13ch; }
+  .hero h1 em { font-style: italic; color: var(--gold-text); }
+  .hero .lede { color: var(--on-night-2); }
+  .hero-grid {
+    display: grid;
+    gap: 48px;
+    align-items: center;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin: 48px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .facts li {
+    border-top: 1px solid var(--line-night);
+    padding-top: 14px;
+  }
+  .facts strong {
+    display: block;
+    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    font-size: clamp(1.5rem, 3.5vw, 2.1rem);
+    font-weight: 600;
+    color: var(--gold-text);
+    line-height: 1.1;
+  }
+  .facts span { font-size: 0.9rem; color: var(--on-night-2); }
+  .hero-art { width: 100%; height: auto; display: block; }
+
+  /* ---------- Steps ---------- */
+  .steps {
+    display: grid;
+    gap: 20px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    list-style: none;
+    padding: 0;
+    margin: 48px 0 0;
+    counter-reset: step;
+  }
+  .steps li {
+    background: #FFFDF8;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 28px 24px;
+  }
+  .step-num {
+    display: inline-grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: var(--gold-text);
+    font-family: "Iowan Old Style", Georgia, serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 18px;
+  }
+  .steps h3 { margin-bottom: 8px; }
+  .steps p { font-size: 0.97rem; color: var(--ink-soft); margin: 0; }
+
+  /* ---------- Calculator ---------- */
+  .split {
+    display: grid;
+    gap: 48px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+  }
+  .calc {
+    background: var(--ink);
+    color: var(--on-night);
+    border-radius: 24px;
+    padding: clamp(24px, 4vw, 40px);
+  }
+  .calc h3 { color: var(--on-night); font-size: 1.6rem; }
+  .calc p { color: var(--on-night-2); font-size: 0.97rem; }
+  .field { margin-bottom: 22px; }
+  .field label, .field .label {
+    display: block;
+    font-weight: 650;
+    color: var(--on-night);
+    margin-bottom: 8px;
+  }
+  .input {
+    width: 100%;
+    min-height: 48px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 1px solid #5B7189;
+    background: #0B1520;
+    color: var(--on-night);
+    font: inherit;
+    font-size: 1.05rem;
+  }
+  .input::placeholder { color: #8D9BAA; }
+  .hint { font-size: 0.88rem; color: var(--on-night-2); margin: 6px 0 0; }
+  input[type="range"] {
+    width: 100%;
+    min-height: 44px;
+    accent-color: var(--gold);
+  }
+  .result {
+    margin: 8px 0 0;
+    padding: 22px;
+    border-radius: 16px;
+    background: rgba(244, 182, 63, 0.1);
+    border: 1px solid rgba(244, 182, 63, 0.35);
+  }
+  .result-row { display: flex; justify-content: space-between; gap: 16px; padding: 6px 0; flex-wrap: wrap; }
+  .result-row output {
+    font-family: "Iowan Old Style", Georgia, serif;
+    font-size: 1.6rem;
+    color: var(--gold-text);
+    font-weight: 600;
+  }
+  .result small { display: block; color: var(--on-night-2); margin-top: 10px; font-size: 0.85rem; }
+
+  .benefits { list-style: none; padding: 0; margin: 28px 0 0; }
+  .benefits li {
+    position: relative;
+    padding: 16px 0 16px 40px;
+    border-bottom: 1px solid var(--line);
+    color: var(--ink-2);
+  }
+  .benefits li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 19px;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--gold);
+    box-shadow: inset 0 0 0 7px var(--ink);
+  }
+  .benefits strong { color: var(--ink); }
+
+  /* ---------- Stories ---------- */
+  .band { background: var(--paper); }
+  .quotes {
+    display: grid;
+    gap: 24px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin: 48px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .quotes figure {
+    margin: 0;
+    background: var(--cream);
+    border-radius: 20px;
+    padding: 30px 26px;
+    border: 1px solid var(--line);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+  .quotes blockquote {
+    margin: 0 0 20px;
+    font-family: "Iowan Old Style", Palatino, Georgia, serif;
+    font-size: 1.12rem;
+    line-height: 1.5;
+    color: var(--ink);
+    flex: 1;
+  }
+  .quotes figcaption { font-size: 0.9rem; color: var(--ink-soft); }
+  .quotes figcaption strong { color: var(--ink); display: block; }
+
+  /* ---------- FAQ ---------- */
+  .faq { max-width: 820px; margin-top: 40px; }
+  details {
+    border-bottom: 1px solid var(--line);
+    padding-block: 4px;
+  }
+  summary {
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    min-height: 56px;
+    padding-block: 12px;
+    font-family: "Iowan Old Style", Palatino, Georgia, serif;
+    font-size: 1.22rem;
+    color: var(--ink);
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after {
+    content: "+";
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1.5px solid var(--ink);
+    font-family: ui-sans-serif, system-ui, sans-serif;
+    font-size: 1.2rem;
+    line-height: 1;
+  }
+  details[open] summary::after { content: "\2212"; background: var(--gold); border-color: var(--gold); }
+  details p { color: var(--ink-2); padding: 0 0 20px; max-width: 46em; }
+
+  /* ---------- Contact ---------- */
+  .contact-grid {
+    display: grid;
+    gap: 48px;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    align-items: start;
+  }
+  .contact-card {
+    background: var(--night);
+    color: var(--on-night);
+    border-radius: 24px;
+    padding: clamp(28px, 4vw, 44px);
+  }
+  .contact-card h2 { color: var(--on-night); }
+  .contact-card p, .contact-card li { color: var(--on-night-2); }
+  .contact-list { list-style: none; padding: 0; margin: 24px 0 0; }
+  .contact-list li { padding: 12px 0; border-top: 1px solid var(--line-night); }
+  .contact-list a { color: var(--gold-text); }
+  .form {
+    background: #FFFDF8;
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    padding: clamp(24px, 4vw, 40px);
+  }
+  .form-grid { display: grid; gap: 0 18px; grid-template-columns: 1fr 1fr; }
+  .form-grid .full { grid-column: 1 / -1; }
+  .form .field label { color: var(--ink); }
+  .form .input {
+    background: #FFFFFF;
+    color: var(--ink);
+    border-color: #8C7F69;
+  }
+  .form .input::placeholder { color: #6B6558; }
+  .form .input:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .form .hint { color: var(--ink-soft); }
+  textarea.input { min-height: 120px; resize: vertical; }
+  .check {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    color: var(--ink-2);
+    font-size: 0.95rem;
+    margin-bottom: 22px;
+  }
+  .check input {
+    width: 24px;
+    height: 24px;
+    margin: 0;
+    flex: none;
+    accent-color: var(--ink);
+  }
+  .error-text { color: #9B1C1C; font-size: 0.9rem; margin: 6px 0 0; }
+  .status {
+    margin: 16px 0 0;
+    min-height: 1.6em;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .form .btn { width: 100%; }
+
+  /* ---------- Footer ---------- */
+  .site-footer {
+    background: var(--night);
+    color: var(--on-night-2);
+    padding-block: 40px;
+    font-size: 0.92rem;
+    padding-bottom: calc(40px + env(safe-area-inset-bottom, 0px));
+  }
+  .foot {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 32px;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .foot nav { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+  .foot a { color: var(--on-night); }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 980px) {
+    .hero-grid, .split, .contact-grid { grid-template-columns: minmax(0, 1fr); }
+    .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .quotes { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 620px) {
+    body { font-size: 16px; }
+    .facts { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+    .steps { grid-template-columns: minmax(0, 1fr); }
+    .form-grid { grid-template-columns: minmax(0, 1fr); }
+    .nav { width: 100%; justify-content: flex-start; }
+    .nav a:not(.btn) { padding-inline: 0; }
+    .cta-row .btn { width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to main content</a>
+
+<header class="site-header on-night">
+  <div class="wrap bar">
+    <a class="logo" href="#top" aria-label="Sunlit home">
+      <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <circle cx="16" cy="16" r="6.5" fill="#F6C25E"/>
+        <g stroke="#F6C25E" stroke-width="2.2" stroke-linecap="round">
+          <line x1="16" y1="2.5" x2="16" y2="6"/><line x1="16" y1="26" x2="16" y2="29.5"/>
+          <line x1="2.5" y1="16" x2="6" y2="16"/><line x1="26" y1="16" x2="29.5" y2="16"/>
+          <line x1="6.4" y1="6.4" x2="8.9" y2="8.9"/><line x1="23.1" y1="23.1" x2="25.6" y2="25.6"/>
+          <line x1="6.4" y1="25.6" x2="8.9" y2="23.1"/><line x1="23.1" y1="8.9" x2="25.6" y2="6.4"/>
+        </g>
+      </svg>
+      Sunlit
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#how">How it works</a>
+      <a href="#savings">Savings</a>
+      <a href="#stories">Stories</a>
+      <a href="#faq">FAQ</a>
+      <a class="btn btn-gold" href="#contact">Get a free quote</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- Hero -->
+  <section class="hero on-night" id="top" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Rooftop solar, designed around your home</span>
+        <h1 id="hero-title">Your roof, quietly <em>paying you back.</em></h1>
+        <p class="lede">Sunlit designs, installs and monitors solar systems for homeowners who want lower bills and a clear, honest number before anyone climbs a ladder.</p>
+        <div class="cta-row">
+          <a class="btn btn-gold" href="#contact">Book a free roof assessment</a>
+          <a class="btn btn-ghost" href="#how">See how it works</a>
+        </div>
+        <ul class="facts" aria-label="Key facts">
+          <li><strong>25 yr</strong><span>Panel performance warranty</span></li>
+          <li><strong>4 weeks</strong><span>Typical time from signed to switched on</span></li>
+          <li><strong>$0</strong><span>Upfront cost on most plans</span></li>
+        </ul>
+      </div>
+
+      <svg class="hero-art" viewBox="0 0 480 400" role="img" aria-label="Illustration of a sloped roof with solar panels under a low sun">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#17273A"/><stop offset="1" stop-color="#0F1B26"/>
+          </linearGradient>
+          <linearGradient id="panel" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#2E4C6E"/><stop offset="1" stop-color="#14263A"/>
+          </linearGradient>
+        </defs>
+        <rect width="480" height="400" rx="28" fill="url(#sky)"/>
+        <circle cx="352" cy="118" r="62" fill="#F4B63F" opacity="0.22"/>
+        <circle cx="352" cy="118" r="38" fill="#F6C25E"/>
+        <polygon points="60,300 240,160 420,300" fill="#22364A"/>
+        <polygon points="240,160 420,300 420,340 240,200" fill="#1A2B3D"/>
+        <g fill="url(#panel)" stroke="#6F8FB3" stroke-width="2">
+          <polygon points="150,276 214,226 232,240 168,290"/>
+          <polygon points="222,220 286,170 304,184 240,234"/>
+          <polygon points="294,164 340,128 356,142 310,178"/>
+          <polygon points="236,252 300,202 318,216 254,266"/>
+          <polygon points="308,196 362,154 378,168 324,210"/>
+        </g>
+        <g stroke="#6F8FB3" stroke-opacity="0.5" stroke-width="1">
+          <line x1="184" y1="258" x2="200" y2="245"/><line x1="252" y1="206" x2="268" y2="193"/>
+          <line x1="320" y1="150" x2="332" y2="141"/><line x1="270" y1="238" x2="286" y2="225"/>
+        </g>
+        <rect x="0" y="330" width="480" height="70" fill="#0B1520"/>
+        <path d="M0 330 H480" stroke="#2C4057" stroke-width="2"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section id="how" aria-labelledby="how-title">
+    <div class="wrap">
+      <span class="eyebrow">How it works</span>
+      <h2 id="how-title">Four steps, no surprises.</h2>
+      <p class="lede">We do the paperwork, the engineering and the permits, so you only make the decisions that matter.</p>
+      <ol class="steps">
+        <li>
+          <span class="step-num" aria-hidden="true">1</span>
+          <h3>Roof assessment</h3>
+          <p>A certified designer reviews your roof, shading and usage history, then sends a written estimate.</p>
+        </li>
+        <li>
+          <span class="step-num" aria-hidden="true">2</span>
+          <h3>Custom design</h3>
+          <p>We size the system to your real consumption, not a generic package, and show the projected savings year by year.</p>
+        </li>
+        <li>
+          <span class="step-num" aria-hidden="true">3</span>
+          <h3>Installation</h3>
+          <p>Our crew typically finishes a standard roof in one to two days, with daily clean-up and a single point of contact.</p>
+        </li>
+        <li>
+          <span class="step-num" aria-hidden="true">4</span>
+          <h3>Monitor and save</h3>
+          <p>An app shows production and savings in real time, and our team watches over the system after switch-on.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Savings calculator -->
+  <section id="savings" class="band" aria-labelledby="savings-title">
+    <div class="wrap split">
+      <div>
+        <span class="eyebrow">Savings</span>
+        <h2 id="savings-title">See what your roof could return.</h2>
+        <p class="lede">Enter your typical monthly electricity bill. This is a rough planning estimate; your written assessment will use your actual tariff and roof.</p>
+        <ul class="benefits">
+          <li><strong>Lower bills from day one.</strong> Most homes offset the majority of their daytime usage.</li>
+          <li><strong>Predictable pricing.</strong> Your quote is fixed in writing before installation begins.</li>
+          <li><strong>Backup options.</strong> Add battery storage now or later, without re-wiring your home.</li>
+        </ul>
+      </div>
+
+      <form class="calc" id="calc" aria-labelledby="calc-title" novalidate>
+        <h3 id="calc-title">Estimate your savings</h3>
+        <p>Adjust the inputs to update the estimate.</p>
+
+        <div class="field">
+          <label for="bill">Average monthly electricity bill (USD)</label>
+          <input class="input" id="bill" name="bill" type="number" inputmode="decimal" min="20" max="2000" step="5" value="180" aria-describedby="bill-hint">
+          <p class="hint" id="bill-hint">Between $20 and $2,000.</p>
+          <p class="error-text" id="bill-error" role="alert" hidden>Enter an amount between $20 and $2,000.</p>
+        </div>
+
+        <div class="field">
+          <label for="years">Years you plan to stay in the home</label>
+          <input id="years" name="years" type="range" min="3" max="30" step="1" value="15" aria-valuetext="15 years">
+          <p class="hint"><span id="years-out">15</span> years</p>
+        </div>
+
+        <div class="result" aria-live="polite">
+          <div class="result-row">
+            <span>Estimated yearly savings</span>
+            <output id="out-year" for="bill">$0</output>
+          </div>
+          <div class="result-row">
+            <span>Estimated savings over your stay</span>
+            <output id="out-total" for="years">$0</output>
+          </div>
+          <small>Illustrative only. Assumes about 80% of your current bill is offset and rising tariffs of roughly 3% a year.</small>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Stories -->
+  <section id="stories" aria-labelledby="stories-title">
+    <div class="wrap">
+      <span class="eyebrow">Stories</span>
+      <h2 id="stories-title">Homes that stopped guessing.</h2>
+      <ul class="quotes">
+        <li>
+          <figure>
+            <blockquote>“The assessment was the first time anyone showed me a number I could check. The system matched it within a few percent in the first year.”</blockquote>
+            <figcaption><strong>Homeowner, Sacramento, CA</strong>Installed on a gabled roof</figcaption>
+          </figure>
+        </li>
+        <li>
+          <figure>
+            <blockquote>“Installers were on site at eight, the roof was clean by five, and the app told me the second we were switched on.”</blockquote>
+            <figcaption><strong>Homeowner, Phoenix, AZ</strong>Installed with battery backup</figcaption>
+          </figure>
+        </li>
+        <li>
+          <figure>
+            <blockquote>“We compared three quotes. Sunlit was the only one that explained the tariff maths and didn't push a bigger system than we needed.”</blockquote>
+            <figcaption><strong>Homeowner, Raleigh, NC</strong>Installed on a hip roof</figcaption>
+          </figure>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="band" aria-labelledby="faq-title">
+    <div class="wrap">
+      <span class="eyebrow">FAQ</span>
+      <h2 id="faq-title">Questions, answered plainly.</h2>
+      <div class="faq">
+        <details>
+          <summary>Will solar work on my roof?</summary>
+          <p>Most pitched and flat roofs in good condition are suitable. During your assessment we check orientation, shading, structural condition and age, and tell you clearly if a roof needs repair first.</p>
+        </details>
+        <details>
+          <summary>Do I need to pay upfront?</summary>
+          <p>Many homeowners choose a no-deposit plan. Others pay in full or use a loan. Every option is shown side by side in your written quote, with the total cost stated before you sign.</p>
+        </details>
+        <details>
+          <summary>What happens during bad weather or at night?</summary>
+          <p>Your system stays connected to the grid, so you draw from it when panels are not producing. Output drops on cloudy days, and your monitoring app shows that clearly.</p>
+        </details>
+        <details>
+          <summary>Who handles permits and utility paperwork?</summary>
+          <p>Sunlit does. We file permits, manage the utility interconnection request and keep you updated at each stage. You will not need to chase anyone.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" aria-labelledby="contact-title">
+    <div class="wrap contact-grid">
+      <div class="contact-card on-night">
+        <span class="eyebrow">Free assessment</span>
+        <h2 id="contact-title">Tell us about your home.</h2>
+        <p>Share a few details and a designer will reply within one business day to arrange your no-obligation roof assessment.</p>
+        <ul class="contact-list">
+          <li>Phone: <a href="tel:+18005550142">(800) 555-0142</a></li>
+          <li>Hours: Monday to Saturday, 8 am to 6 pm</li>
+          <li>Service area: California, Arizona, North Carolina and Texas</li>
+        </ul>
+      </div>
+
+      <form class="form" id="lead" novalidate>
+        <h3>Request your assessment</h3>
+        <div class="form-grid">
+          <div class="field">
+            <label for="name">Full name</label>
+            <input class="input" id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-error">
+            <p class="error-text" id="name-error" hidden>Please enter your name.</p>
+          </div>
+          <div class="field">
+            <label for="email">Email address</label>
+            <input class="input" id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error email-hint">
+            <p class="hint" id="email-hint">We reply here, never to a third party.</p>
+            <p class="error-text" id="email-error" hidden>Enter an email address like name@example.com.</p>
+          </div>
+          <div class="field">
+            <label for="phone">Phone (optional)</label>
+            <input class="input" id="phone" name="phone" type="tel" autocomplete="tel">
+          </div>
+          <div class="field">
+            <label for="zip">ZIP or postal code</label>
+            <input class="input" id="zip" name="zip" type="text" autocomplete="postal-code" inputmode="numeric" required aria-describedby="zip-error">
+            <p class="error-text" id="zip-error" hidden>Please enter your ZIP code.</p>
+          </div>
+          <div class="field full">
+            <label for="roof">Roof type</label>
+            <select class="input" id="roof" name="roof">
+              <option value="">Not sure yet</option>
+              <option value="pitched">Pitched (shingle or tile)</option>
+              <option value="flat">Flat</option>
+              <option value="metal">Metal</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label for="message">Anything we should know? (optional)</label>
+            <textarea class="input" id="message" name="message" rows="4"></textarea>
+          </div>
+        </div>
+        <div class="check">
+          <input id="consent" name="consent" type="checkbox" required aria-describedby="consent-error">
+          <label for="consent">I agree that Sunlit may contact me about my request. I can opt out at any time.</label>
+        </div>
+        <p class="error-text" id="consent-error" hidden>Please tick the box to continue.</p>
+        <button class="btn btn-ink" type="submit">Request my free assessment</button>
+        <p class="status" id="status" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer on-night">
+  <div class="wrap foot">
+    <p class="logo" style="margin:0;font-size:1.2rem;color:var(--on-night)">Sunlit</p>
+    <nav aria-label="Footer">
+      <a href="#how">How it works</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <p style="margin:0">&copy; 2026 Sunlit Solar. Estimates are illustrative and not a contract offer.</p>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var fmt = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
+
+    // Savings calculator
+    var bill = document.getElementById("bill");
+    var billError = document.getElementById("bill-error");
+    var years = document.getElementById("years");
+    var yearsOut = document.getElementById("years-out");
+    var outYear = document.getElementById("out-year");
+    var outTotal = document.getElementById("out-total");
+
+    function recalc() {
+      var monthly = parseFloat(bill.value);
+      var valid = !isNaN(monthly) && monthly >= 20 && monthly <= 2000;
+      billError.hidden = valid || bill.value === "";
+      bill.setAttribute("aria-invalid", valid ? "false" : "true");
+      var y = parseInt(years.value, 10);
+      yearsOut.textContent = y;
+      years.setAttribute("aria-valuetext", y + " years");
+      if (!valid) { outYear.textContent = "–"; outTotal.textContent = "–"; return; }
+      var first = monthly * 12 * 0.8;
+      var total = 0;
+      for (var i = 0; i < y; i++) { total += first * Math.pow(1.03, i); }
+      outYear.textContent = fmt.format(first);
+      outTotal.textContent = fmt.format(total);
+    }
+    bill.addEventListener("input", recalc);
+    years.addEventListener("input", recalc);
+    recalc();
+
+    // Lead form validation
+    var form = document.getElementById("lead");
+    var status = document.getElementById("status");
+    var fields = {
+      name: { el: form.elements.name, err: document.getElementById("name-error"), test: function (v) { return v.trim().length > 1; } },
+      email: { el: form.elements.email, err: document.getElementById("email-error"), test: function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()); } },
+      zip: { el: form.elements.zip, err: document.getElementById("zip-error"), test: function (v) { return v.trim().length >= 3; } },
+      consent: { el: form.elements.consent, err: document.getElementById("consent-error"), test: function (v, el) { return el.checked; } }
+    };
+
+    function check(key) {
+      var f = fields[key];
+      var ok = f.test(f.el.type === "checkbox" ? "" : f.el.value, f.el);
+      f.err.hidden = ok;
+      f.el.setAttribute("aria-invalid", ok ? "false" : "true");
+      return ok;
+    }
+
+    Object.keys(fields).forEach(function (key) {
+      var el = fields[key].el;
+      el.addEventListener(el.type === "checkbox" ? "change" : "blur", function () { check(key); });
+    });
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var firstBad = null;
+      Object.keys(fields).forEach(function (key) {
+        if (!check(key) && !firstBad) { firstBad = fields[key].el; }
+      });
+      if (firstBad) {
+        status.textContent = "Please fix the highlighted fields.";
+        firstBad.focus();
+        return;
+      }
+      status.textContent = "Thanks. A designer will reply within one business day.";
+      form.reset();
+    });
+  })();
+</script>
+</body>
+</html>

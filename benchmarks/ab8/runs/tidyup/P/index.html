@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tidy Up: Home Cleaning and Decluttering</title>
+<meta name="description" content="Tidy Up offers regular cleaning, deep cleans, decluttering sessions and move-in or move-out cleans, with a written quote before every job.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Italiana&family=Albert+Sans:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#070e0b;--surface:#111a16;--ink:#e4f7ef;--muted:#b3c2bb;--heading:#e4f7ef;--link:#d9c08d;--accent:#d9c08d;--fill:#d9c08d;--fill-hover:#edd4a0;--on-fill:#161107;--accent2:#c88f73;--line:#2b3430;--field-line:#8fa198;--font-display:"Italiana",Georgia,serif;--font-body:"Albert Sans",sans-serif;--w-display:400;--step-n1:clamp(0.875rem,0.875rem + 0vw,0.875rem);--step-0:clamp(1rem,0.9643rem + 0.1786vw,1.125rem);--step-1:clamp(1.05rem,0.8071rem + 1.2143vw,1.9rem);--step-2:clamp(1.267rem,0.9053rem + 1.8086vw,2.533rem);--step-3:clamp(1.688rem,1.2054rem + 2.4129vw,3.377rem);--step-4:clamp(2.251rem,1.6081rem + 3.2143vw,4.501rem);--step-5:clamp(3rem,2.1429rem + 4.2857vw,6rem);--lh-display:1.05;--track-display:-0.01em;--lh-body:1.6;--s-2:0.5rem;--s-3:0.75rem;--s-4:1rem;--s-5:1.5rem;--s-6:2rem;--s-7:3rem;--s-8:4rem;--section-pad:clamp(4rem,3rem + 4vw,7rem);--measure:66ch;--gap:var(--s-6);--d-fast:200ms;--d-base:300ms;--d-slow:600ms;--e-out:cubic-bezier(.25,1,.5,1)}
+*{box-sizing:border-box}
+body{margin:0;background-color:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:var(--step-0);line-height:var(--lh-body);text-wrap:pretty;overflow-x:clip}
+h1,h2,h3{font-family:var(--font-display);font-weight:var(--w-display);line-height:var(--lh-display);letter-spacing:var(--track-display);color:var(--heading);margin:0 0 var(--s-5);text-wrap:balance}
+h1{font-size:var(--step-5)}
+h2{font-size:var(--step-3)}
+h3{font-size:var(--step-1)}
+p,li{max-width:var(--measure)}
+section{padding-block:var(--section-pad)}
+.wrap{max-width:72rem;margin-inline:auto;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
+.wrap-head{padding-block:var(--s-5)}
+a{color:var(--link);text-underline-offset:.2em}
+a:hover{color:var(--ink)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:auto;background:var(--fill);color:var(--on-fill);padding:var(--s-3) var(--s-4);z-index:20;text-decoration:none}
+.skip:focus{left:1rem;top:1rem}
+.site-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s-3) var(--s-5)}
+.brand{font-family:var(--font-display);font-size:var(--step-2);color:var(--heading);text-decoration:none;letter-spacing:var(--track-display)}
+.brand:hover{color:var(--link)}
+nav ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-2) var(--s-4)}
+nav a{display:inline-flex;align-items:center;min-height:44px;padding-inline:.5rem;color:var(--ink);text-decoration:none}
+nav a:hover{color:var(--link);text-decoration:underline}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:.75em 0;border:0;background:transparent;color:var(--accent);font:600 var(--step-0)/1 var(--font-body);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.3em;cursor:pointer;transition:color var(--d-fast) var(--e-out)}
+.btn:hover{color:var(--ink)}
+.btn-solid{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.75em 1.4em;border:0;background:var(--fill);color:var(--on-fill);font:600 var(--step-0)/1 var(--font-body);cursor:pointer;transition:background-color var(--d-fast) var(--e-out),transform var(--d-fast) var(--e-out)}
+.btn-solid:hover{background:var(--fill-hover);color:var(--on-fill)}
+.btn-solid:active{transform:translate3d(0,1px,0)}
+.hero{min-block-size:70svh;padding-block:clamp(3rem,6vw,6rem) clamp(4rem,7vw,8rem)}
+.hero-grid{display:grid;gap:var(--s-7);align-items:center}
+@media (min-width:60rem){.hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}}
+.hero-copy p{font-size:var(--step-1);line-height:1.5;color:var(--muted);margin:0 0 var(--s-5)}
+.art{display:block;max-inline-size:100%;block-size:auto;min-block-size:min(28rem,60svh);inline-size:100%}
+.hero .art{block-size:100%}
+.eyebrow-rule{display:block;inline-size:4rem;block-size:1px;background:var(--accent);margin-block-end:var(--s-5)}
+.g{column-width:18rem;column-gap:var(--s-5)}
+.g>*{break-inside:avoid;margin-block-end:var(--s-5)}
+.item{position:relative;overflow:hidden;background:var(--surface);border:1px solid var(--line);padding:var(--s-5)}
+.item p{margin:0 0 var(--s-4);color:var(--muted)}
+.item .btn{min-height:44px}
+.item::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgba(217,192,141,.14) 50%,transparent 60%);transform:translate3d(-100%,0,0);pointer-events:none}
+.item:hover::after{transform:translate3d(100%,0,0);transition:transform var(--d-slow) var(--e-out)}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:var(--s-6)}
+@media (min-width:48rem){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.steps li{border-top:1px solid var(--line);padding-top:var(--s-5)}
+.steps h3{font-size:var(--step-2)}
+.steps p{color:var(--muted);margin:0}
+.split{display:grid;gap:var(--s-6)}
+@media (min-width:60rem){.split{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s-8)}}
+.checks{list-style:none;margin:0;padding:0}
+.checks li{padding-block:var(--s-3);border-bottom:1px solid var(--line)}
+.checks li:first-child{border-top:1px solid var(--line)}
+.form{display:grid;gap:var(--s-5);max-width:40rem}
+.field{display:grid;gap:var(--s-2)}
+.field label{font-weight:600;color:var(--heading)}
+.field .hint{color:var(--muted);font-size:var(--step-n1)}
+.field input,.field select,.field textarea{font:inherit;font-size:var(--step-0);color:var(--ink);background:var(--surface);border:1px solid var(--field-line);border-radius:0;padding:.7em .85em;min-height:44px;width:100%;max-width:100%}
+.field textarea{min-height:7rem;resize:vertical}
+.field input:focus-visible,.field select:focus-visible,.field textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.field-row{display:grid;gap:var(--s-5)}
+@media (min-width:36rem){.field-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+#status{min-height:1.6em;color:var(--ink);margin:0}
+.site-foot{border-top:1px solid var(--line)}
+.site-foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--s-4);padding-block:var(--s-6)}
+.site-foot p{margin:0;color:var(--muted);font-size:var(--step-n1)}
+@media (prefers-reduced-motion:no-preference){
+  .rv{animation:fade var(--d-slow) var(--e-out) both;animation-delay:calc(var(--i,0)*90ms)}
+  @keyframes fade{from{opacity:0}}
+  @supports (animation-timeline: view()){
+    main section>*{animation:reveal linear forwards;animation-timeline:view();animation-range:entry 0% entry 40%}
+    @keyframes reveal{from{transform:translate3d(0,1.5rem,0)}}
+  }
+}
+@media (prefers-reduced-motion:reduce){
+  .item::after{display:none}
+  .btn,.btn-solid{transition:none}
+}
+@media (prefers-contrast:more){:root{--muted:var(--ink);--line:currentColor;--field-line:currentColor}}
+@media (forced-colors:active){.btn-solid{border:1px solid}}
+body{font-size:clamp(1rem,.95rem + .25vw,1.125rem)}
+a.btn,nav a{display:inline-flex;align-items:center}a.btn,button,nav a,[class*=btn]{min-height:44px}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="wrap wrap-head">
+  <div class="site-head">
+    <a class="brand" href="#top">Tidy Up</a>
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#process">How it works</a></li>
+        <li><a href="#details">What is included</a></li>
+        <li><a href="#book">Book</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero wrap" id="top" aria-labelledby="hero-title">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow-rule rv" style="--i:0" aria-hidden="true"></span>
+        <h1 id="hero-title" class="rv" style="--i:1">A calmer home, kept in order.</h1>
+        <p class="rv" style="--i:2">Regular cleaning, deep cleans and decluttering sessions for homes that deserve more than a quick wipe. Every visit follows a written checklist, and every quote is agreed before we start.</p>
+        <p class="rv" style="--i:3"><a class="btn" href="#book">Request a booking</a></p>
+      </div>
+      <svg class="art rv" style="--i:4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect width="1200" height="640" fill="#070e0b"/><g fill="none" stroke="#d9c08d" stroke-width="1.2"><path d="M666 650L288 650" pathLength="1"/><path d="M666 643L131 590" pathLength="1"/><path d="M667 636L296 563" pathLength="1"/><path d="M669 630L154 474" pathLength="1"/><path d="M671 623L322 479" pathLength="1"/><path d="M674 617L199 363" pathLength="1"/><path d="M677 611L363 401" pathLength="1"/><path d="M682 606L266 264" pathLength="1"/><path d="M686 601L419 333" pathLength="1"/><path d="M691 596L350 180" pathLength="1"/><path d="M697 592L487 278" pathLength="1"/><path d="M703 588L449 114" pathLength="1"/><path d="M709 585L564 236" pathLength="1"/><path d="M715 583L559 68" pathLength="1"/><path d="M722 581L648 211" pathLength="1"/><path d="M729 580L676 45" pathLength="1"/><path d="M736 580L736 202" pathLength="1"/><path d="M743 580L795 45" pathLength="1"/><path d="M749 581L823 211" pathLength="1"/><path d="M756 583L912 68" pathLength="1"/><path d="M762 585L907 236" pathLength="1"/><path d="M769 588L1022 114" pathLength="1"/><path d="M775 592L985 278" pathLength="1"/><path d="M780 596L1121 180" pathLength="1"/><path d="M785 601L1052 333" pathLength="1"/><path d="M790 606L1206 264" pathLength="1"/><path d="M794 611L1108 401" pathLength="1"/><path d="M797 617L1272 363" pathLength="1"/><path d="M800 623L1150 479" pathLength="1"/><path d="M803 630L1317 474" pathLength="1"/><path d="M804 636L1175 563" pathLength="1"/><path d="M805 643L1341 590" pathLength="1"/><path d="M806 650L1184 650" pathLength="1"/><path d="M556 650A179 179 0 0 1 915 650" pathLength="1"/><path d="M448 650A288 288 0 0 1 1024 650" pathLength="1"/><path d="M339 650A397 397 0 0 1 1132 650" pathLength="1"/><rect x="22" y="22" width="1156" height="596" pathLength="1"/><rect x="34" y="34" width="1132" height="572" pathLength="1"/></g><polygon points="536,650 536,610 596,610 596,570 666,570 666,530 806,530 806,570 876,570 876,610 936,610 936,650" fill="#111a16" stroke="#d9c08d" stroke-width="1.2"/></svg>
+    </div>
+  </section>
+
+  <section id="services" aria-labelledby="services-title">
+    <div class="wrap">
+      <h2 id="services-title">Services</h2>
+      <div class="g">
+        <article class="item">
+          <h3>Regular clean</h3>
+          <p>Weekly, fortnightly or monthly visits. Kitchens, bathrooms, floors and surfaces, done to the same checklist each time so nothing drifts.</p>
+          <p><a class="btn" href="#book">Book regular cleans</a></p>
+        </article>
+        <article class="item">
+          <h3>Deep clean</h3>
+          <p>Inside ovens and fridges, behind appliances, along skirting boards and across light fittings. Best before a move, a visit or a new season.</p>
+          <p><a class="btn" href="#book">Book a deep clean</a></p>
+        </article>
+        <article class="item">
+          <h3>Decluttering session</h3>
+          <p>We work through one room at a time with you. Every item is sorted into keep, give away, recycle or store, and you make every call.</p>
+          <p><a class="btn" href="#book">Book a decluttering session</a></p>
+        </article>
+        <article class="item">
+          <h3>Move-in and move-out</h3>
+          <p>A thorough clean to leave a property ready for the next person, or to settle into a space you can trust from the first night.</p>
+          <p><a class="btn" href="#book">Book a move clean</a></p>
+        </article>
+        <article class="item">
+          <h3>One-off visit</h3>
+          <p>For the week the house got away from you. A single visit, booked around your schedule, with the same care as a regular clean.</p>
+          <p><a class="btn" href="#book">Book a one-off visit</a></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="process" aria-labelledby="process-title">
+    <div class="wrap">
+      <h2 id="process-title">How it works</h2>
+      <ul class="steps">
+        <li>
+          <h3>Tell us about your home</h3>
+          <p>Share the address, the rooms and the kind of service you need. The form below takes about two minutes.</p>
+        </li>
+        <li>
+          <h3>Receive a written quote</h3>
+          <p>We confirm the scope and price in writing before anything is booked. No surprise line items.</p>
+        </li>
+        <li>
+          <h3>We arrive and follow the checklist</h3>
+          <p>The same standard, every visit. You can see exactly what was done and what was left for next time.</p>
+        </li>
+        <li>
+          <h3>Walk through it together</h3>
+          <p>We finish with a short walk-through of the rooms. Anything that needs another look is put right.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="details" aria-labelledby="details-title">
+    <div class="wrap split">
+      <div>
+        <h2 id="details-title">What every visit includes</h2>
+        <p>Cleaning supplies and equipment are brought by us, so you do not need to stock anything. Each visit is planned around your home, not a fixed template.</p>
+      </div>
+      <ul class="checks">
+        <li>Supplies and equipment provided</li>
+        <li>A written checklist for each visit</li>
+        <li>Your priorities noted before the first clean</li>
+        <li>Rooms reviewed with you on completion</li>
+        <li>Changes to your plan agreed in writing</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="pricing" aria-labelledby="pricing-title">
+    <div class="wrap split">
+      <div>
+        <h2 id="pricing-title">Clear pricing, no surprises</h2>
+        <p>Every quote is written after a short walkthrough, in person or by video. The price covers labour, supplies and equipment. It stays fixed once you accept, unless you add rooms or tasks.</p>
+      </div>
+      <div>
+        <p><a class="btn" href="#book">Ask for a written quote</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="book" aria-labelledby="book-title">
+    <div class="wrap">
+      <h2 id="book-title">Request a booking</h2>
+      <p>Tell us a little about your home and we will reply with a written quote. Fields marked as required must be filled in.</p>
+      <form class="form" id="booking" novalidate>
+        <div class="field-row">
+          <div class="field">
+            <label for="name">Full name (required)</label>
+            <input id="name" name="name" type="text" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="email">Email address (required)</label>
+            <input id="email" name="email" type="email" autocomplete="email" required>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="phone">Phone number (optional)</label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel">
+          </div>
+          <div class="field">
+            <label for="address">Address or postcode (required)</label>
+            <input id="address" name="address" type="text" autocomplete="street-address" required>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="service">Service</label>
+            <select id="service" name="service">
+              <option value="regular">Regular clean</option>
+              <option value="deep">Deep clean</option>
+              <option value="declutter">Decluttering session</option>
+              <option value="move">Move-in or move-out</option>
+              <option value="oneoff">One-off visit</option>
+              <option value="unsure">Not sure yet</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="start">Preferred start date (optional)</label>
+            <input id="start" name="start" type="date">
+          </div>
+        </div>
+        <div class="field">
+          <label for="notes">Anything we should know (optional)</label>
+          <textarea id="notes" name="notes" rows="5"></textarea>
+        </div>
+        <div>
+          <button class="btn-solid" type="submit">Send booking request</button>
+        </div>
+        <p id="status" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>&copy; 2026 Tidy Up. Home cleaning and decluttering.</p>
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#process">How it works</a></li>
+        <li><a href="#book">Book</a></li>
+      </ul>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var form = document.getElementById('booking');
+  var status = document.getElementById('status');
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    if (!form.reportValidity()) {
+      status.textContent = 'Please complete the required fields highlighted above.';
+      return;
+    }
+    var name = document.getElementById('name').value.trim();
+    // Connect this handler to your booking system before launch; for now it only confirms on the page.
+    status.textContent = 'Thank you, ' + name + '. Your request is noted and we will reply with a written quote.';
+    form.reset();
+  });
+})();
+</script>
+</body>
+</html>

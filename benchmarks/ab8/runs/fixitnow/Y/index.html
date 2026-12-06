@@ -1,0 +1,665 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FixItNow | Licensed plumbers and electricians on demand</title>
+<meta name="description" content="Book a vetted, licensed plumber or electrician in minutes. Transparent upfront pricing, a 12-month workmanship guarantee, and arrival windows you can rely on.">
+<meta name="color-scheme" content="light dark">
+<style>
+  :root {
+    --bg: #F6F3EE;
+    --bg-2: #EFEAE2;
+    --surface: #FFFFFF;
+    --fg: #14171C;
+    --muted: #50555E;
+    --line: #D9D2C6;
+    --accent: #B4541B;
+    --accent-text: #9A4614;
+    --accent-fg: #FFFFFF;
+    --ink: #14171C;
+    --ink-fg: #F6F3EE;
+    --ink-muted: #C4C9D1;
+    --ink-line: #353B45;
+    --ink-accent: #F0A374;
+    --focus: #9A4614;
+    --error: #A11D1D;
+    --radius: 18px;
+    --serif: ui-serif, "Iowan Old Style", "Palatino Linotype", Georgia, "Times New Roman", serif;
+    --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #101216;
+      --bg-2: #171A20;
+      --surface: #1B1F26;
+      --fg: #F3EFE8;
+      --muted: #B9BEC7;
+      --line: #343A44;
+      --accent: #E0834A;
+      --accent-text: #F0A374;
+      --accent-fg: #101216;
+      --ink: #0A0B0E;
+      --ink-fg: #F3EFE8;
+      --ink-muted: #C4C9D1;
+      --ink-line: #2A2F38;
+      --ink-accent: #F0A374;
+      --focus: #F0A374;
+      --error: #FF8A8A;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #101216;
+    --bg-2: #171A20;
+    --surface: #1B1F26;
+    --fg: #F3EFE8;
+    --muted: #B9BEC7;
+    --line: #343A44;
+    --accent: #E0834A;
+    --accent-text: #F0A374;
+    --accent-fg: #101216;
+    --ink: #0A0B0E;
+    --ink-fg: #F3EFE8;
+    --ink-muted: #C4C9D1;
+    --ink-line: #2A2F38;
+    --ink-accent: #F0A374;
+    --focus: #F0A374;
+    --error: #FF8A8A;
+    color-scheme: dark;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--sans);
+    font-size: 1rem;
+    line-height: 1.6;
+    overflow-x: hidden;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  img, svg { max-width: 100%; display: block; }
+  a { color: var(--accent-text); text-underline-offset: 0.2em; }
+  h1, h2, h3 { line-height: 1.12; margin: 0; font-weight: 600; text-wrap: balance; }
+  h1 { font-family: var(--serif); font-size: clamp(2.3rem, 6vw, 4.4rem); letter-spacing: -0.02em; font-weight: 500; }
+  h2 { font-family: var(--serif); font-size: clamp(1.9rem, 4vw, 2.9rem); letter-spacing: -0.015em; font-weight: 500; }
+  h3 { font-size: 1.2rem; }
+  p { margin: 0; }
+  ul, ol { margin: 0; padding: 0; }
+
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 6px; }
+
+  .skip {
+    position: absolute; left: 16px; top: -100px; z-index: 100;
+    background: var(--ink); color: var(--ink-fg);
+    padding: 12px 18px; border-radius: 10px; text-decoration: none; font-weight: 600;
+  }
+  .skip:focus { top: 16px; }
+
+  .wrap { max-width: 1200px; margin: 0 auto; }
+  .eyebrow {
+    font-size: 0.8rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--accent-text); margin-bottom: 16px; display: inline-flex; align-items: center; gap: 10px;
+  }
+  .eyebrow::before { content: ""; width: 28px; height: 2px; background: currentColor; border-radius: 2px; }
+  .lead { font-size: clamp(1.05rem, 1.6vw, 1.25rem); color: var(--muted); max-width: 40ch; }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    min-height: 48px; padding: 12px 22px; border-radius: 999px;
+    border: 1px solid transparent; font: inherit; font-weight: 650; text-decoration: none;
+    cursor: pointer; transition: background-color .2s ease, transform .2s ease, border-color .2s ease;
+  }
+  .btn-primary { background: var(--accent); color: var(--accent-fg); }
+  .btn-primary:hover { transform: translateY(-1px); filter: brightness(1.05); }
+  .btn-ghost { border-color: var(--line); color: var(--fg); background: transparent; }
+  .btn-ghost:hover { border-color: var(--fg); }
+  .btn-light { background: var(--ink-fg); color: var(--ink); }
+  .btn-light:hover { transform: translateY(-1px); }
+  .btn svg { width: 18px; height: 18px; flex: none; }
+
+  /* Header */
+  .site-header {
+    position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: saturate(140%) blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    min-height: 72px; flex-wrap: wrap; padding-block: 10px;
+  }
+  .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--fg); font-family: var(--serif); font-size: 1.35rem; font-weight: 600; letter-spacing: -0.01em; }
+  .brand-mark { width: 34px; height: 34px; flex: none; }
+  .nav-links { display: flex; align-items: center; gap: clamp(12px, 2.4vw, 28px); flex-wrap: wrap; }
+  .nav-links a { color: var(--fg); text-decoration: none; font-weight: 500; font-size: 0.97rem; padding: 6px 2px; }
+  .nav-links a:hover { color: var(--accent-text); text-decoration: underline; text-underline-offset: 0.25em; }
+  .nav-cta { display: flex; align-items: center; gap: 12px; }
+  .nav-cta .btn { min-height: 44px; padding: 10px 18px; }
+
+  /* Hero */
+  .hero { position: relative; padding-block: clamp(48px, 8vw, 110px) clamp(56px, 8vw, 110px); overflow: hidden; }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
+  .hero-copy > * + * { margin-top: 22px; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px !important; }
+  .hero-proof { display: flex; flex-wrap: wrap; gap: 14px 26px; margin-top: 36px !important; padding: 0; list-style: none; color: var(--muted); font-size: 0.95rem; }
+  .hero-proof li { display: flex; align-items: center; gap: 8px; }
+  .hero-proof svg { width: 18px; height: 18px; color: var(--accent-text); flex: none; }
+
+  .book-card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 28px;
+    padding: clamp(22px, 3vw, 34px); box-shadow: 0 30px 60px -30px rgba(20, 23, 28, .28);
+    min-width: 0;
+  }
+  .book-card h2 { font-size: 1.6rem; font-family: var(--serif); }
+  .book-card .sub { color: var(--muted); font-size: 0.95rem; margin-top: 6px; }
+  .field { display: grid; gap: 8px; margin-top: 18px; min-width: 0; }
+  .field label { font-weight: 600; font-size: 0.95rem; }
+  .field input, .field select {
+    width: 100%; min-height: 50px; padding: 12px 14px; border-radius: 12px;
+    border: 1px solid var(--line); background: var(--bg); color: var(--fg); font: inherit;
+  }
+  .field input:focus-visible, .field select:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .hint { font-size: 0.88rem; color: var(--muted); }
+  .error-text { font-size: 0.9rem; color: var(--error); font-weight: 600; min-height: 1.2em; }
+  .book-card .btn { width: 100%; margin-top: 22px; }
+  .form-status { margin-top: 14px; font-size: 0.95rem; color: var(--fg); min-height: 1.4em; }
+
+  /* Trust band */
+  .band { background: var(--bg-2); border-block: 1px solid var(--line); }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0; margin: 0; padding-block: 36px; }
+  .stat { padding: 8px 24px; border-left: 1px solid var(--line); min-width: 0; }
+  .stat:first-child { border-left: 0; padding-left: 0; }
+  .stat dt { font-size: 0.88rem; color: var(--muted); order: 2; margin-top: 4px; }
+  .stat dd { margin: 0; font-family: var(--serif); font-size: clamp(2rem, 3.6vw, 2.7rem); font-weight: 500; line-height: 1; }
+  .stat { display: flex; flex-direction: column; }
+
+  /* Sections */
+  section.block { padding-block: clamp(64px, 9vw, 120px); }
+  .section-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 20px 40px; margin-bottom: clamp(32px, 5vw, 56px); }
+  .section-head p { max-width: 46ch; color: var(--muted); }
+
+  /* Services */
+  .services { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 20px; list-style: none; }
+  .service {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 30px; display: flex; flex-direction: column; gap: 16px; min-width: 0;
+  }
+  .service-icon {
+    width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center;
+    background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent-text);
+  }
+  .service-icon svg { width: 26px; height: 26px; }
+  .service p { color: var(--muted); }
+  .service ul { list-style: none; display: grid; gap: 8px; margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line); font-size: 0.95rem; }
+  .service li { display: flex; justify-content: space-between; gap: 12px; }
+  .service li span:last-child { font-weight: 650; white-space: nowrap; }
+
+  /* How it works */
+  .steps { list-style: none; counter-reset: step; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 0; border-top: 1px solid var(--line); }
+  .step { padding: 32px 28px 8px 0; min-width: 0; }
+  .step + .step { padding-left: 28px; border-left: 1px solid var(--line); }
+  .step::before {
+    counter-increment: step; content: "0" counter(step);
+    font-family: var(--serif); font-size: 1.1rem; color: var(--accent-text); display: block; margin-bottom: 14px;
+  }
+  .step h3 { margin-bottom: 10px; }
+  .step p { color: var(--muted); }
+
+  /* Testimonial */
+  .quote-block { display: grid; gap: 22px; max-width: 880px; margin: 0; }
+  .quote-block blockquote { margin: 0; font-family: var(--serif); font-size: clamp(1.4rem, 2.8vw, 2.2rem); line-height: 1.3; letter-spacing: -0.01em; }
+  .quote-block figcaption { color: var(--muted); font-size: 0.97rem; }
+  .quote-block figcaption strong { color: var(--fg); }
+
+  /* Pros dark band */
+  .ink { background: var(--ink); color: var(--ink-fg); border-radius: 32px; padding: clamp(36px, 6vw, 72px); position: relative; overflow: hidden; min-width: 0; }
+  .ink-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: clamp(28px, 5vw, 64px); align-items: center; }
+  .ink h2 { color: var(--ink-fg); }
+  .ink p { color: var(--ink-muted); margin-top: 18px; max-width: 52ch; }
+  .ink .eyebrow { color: var(--ink-accent); }
+  .ink ul { list-style: none; display: grid; gap: 14px; }
+  .ink li { display: flex; gap: 12px; align-items: flex-start; color: var(--ink-fg); border-bottom: 1px solid var(--ink-line); padding-bottom: 14px; }
+  .ink li svg { width: 20px; height: 20px; color: var(--ink-accent); flex: none; margin-top: 3px; }
+  .ink .btn { margin-top: 28px; }
+
+  /* FAQ */
+  .faq { max-width: 860px; display: grid; gap: 12px; }
+  .faq details { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 0 22px; }
+  .faq summary {
+    cursor: pointer; list-style: none; min-height: 60px; display: flex; justify-content: space-between; align-items: center; gap: 16px;
+    font-weight: 600; font-size: 1.05rem; padding-block: 16px;
+  }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after {
+    content: "+"; font-size: 1.6rem; line-height: 1; color: var(--accent-text); flex: none; transition: transform .2s ease;
+  }
+  .faq details[open] summary::after { content: "–"; }
+  .faq details p { color: var(--muted); padding-bottom: 20px; max-width: 65ch; }
+
+  /* Footer */
+  .site-footer { background: var(--bg-2); border-top: 1px solid var(--line); padding-block: 56px 36px; }
+  .foot-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr)); gap: 32px; }
+  .foot-grid h2 { font-family: var(--sans); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); font-weight: 700; margin-bottom: 14px; }
+  .foot-grid ul { list-style: none; display: grid; gap: 10px; }
+  .foot-grid a { color: var(--fg); text-decoration: none; }
+  .foot-grid a:hover { text-decoration: underline; }
+  .foot-about p { color: var(--muted); margin-top: 14px; max-width: 36ch; }
+  .legal { margin-top: 44px; padding-top: 22px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 0.9rem; }
+
+  /* Reveal */
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+  }
+
+  /* Responsive */
+  @media (max-width: 960px) {
+    .hero-grid, .ink-grid, .foot-grid { grid-template-columns: 1fr; }
+    .foot-grid { gap: 28px; }
+    .step + .step { padding-left: 0; border-left: 0; }
+    .step { padding-right: 0; border-bottom: 1px solid var(--line); padding-bottom: 28px; }
+    .stat { border-left: 0; padding-left: 0; }
+  }
+  @media (max-width: 640px) {
+    .nav { min-height: 0; }
+    .nav-cta .btn-ghost { display: none; }
+    .stats { grid-template-columns: 1fr 1fr; }
+    .stat:nth-child(odd) { padding-left: 0; }
+    .stat { border-left: 0; }
+    .stat:nth-child(even) { border-left: 1px solid var(--line); }
+    .btn { width: 100%; }
+    .hero-actions .btn { width: 100%; }
+    .nav-cta .btn { width: auto; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="FixItNow home">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+        <rect width="40" height="40" rx="11" fill="var(--accent)"/>
+        <path d="M12 27V15.5a5.5 5.5 0 0 1 5.5-5.5H28" fill="none" stroke="var(--accent-fg)" stroke-width="3.2" stroke-linecap="round"/>
+        <circle cx="28" cy="10" r="2.6" fill="var(--accent-fg)"/>
+      </svg>
+      FixItNow
+    </a>
+    <nav aria-label="Primary">
+      <ul class="nav-links" style="list-style:none;margin:0;padding:0;">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#pros">Become a pro</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-ghost" href="#pros">Log in</a>
+      <a class="btn btn-primary" href="#book">Book a pro</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- Hero -->
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Licensed plumbers and electricians</p>
+        <h1 id="hero-title">A trusted pro at your door, often within the hour.</h1>
+        <p class="lead">Describe the job, see a fixed price before you confirm, and get a licensed, background-checked professional who arrives in the window you chose.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#book">
+            Get an instant quote
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="#how">See how it works</a>
+        </div>
+        <ul class="hero-proof">
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>
+            Fixed price before you book
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>
+            12-month workmanship guarantee
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>
+            Arrival windows you can rely on
+          </li>
+        </ul>
+      </div>
+
+      <form class="book-card" id="book" aria-labelledby="book-title" novalidate>
+        <h2 id="book-title">Book a pro</h2>
+        <p class="sub">Takes about 60 seconds. No obligation until you confirm.</p>
+
+        <div class="field">
+          <label for="service">What do you need?</label>
+          <select id="service" name="service" aria-describedby="service-err" required>
+            <option value="">Choose a service</option>
+            <option value="plumbing">Plumbing repair</option>
+            <option value="drain">Blocked drain</option>
+            <option value="water-heater">Water heater</option>
+            <option value="electrical">Electrical repair</option>
+            <option value="outlet">Outlet or switch install</option>
+            <option value="panel">Consumer unit or panel</option>
+            <option value="emergency">Emergency call-out</option>
+          </select>
+          <p class="error-text" id="service-err" role="alert"></p>
+        </div>
+
+        <div class="field">
+          <label for="postcode">Postcode or ZIP code</label>
+          <input id="postcode" name="postcode" type="text" autocomplete="postal-code" inputmode="text" aria-describedby="postcode-hint postcode-err" required>
+          <span class="hint" id="postcode-hint">We use this to find pros who cover your area.</span>
+          <p class="error-text" id="postcode-err" role="alert"></p>
+        </div>
+
+        <div class="field">
+          <label for="when">When do you need them?</label>
+          <select id="when" name="when">
+            <option value="now">As soon as possible</option>
+            <option value="today">Later today</option>
+            <option value="tomorrow">Tomorrow morning</option>
+            <option value="week">Within the week</option>
+          </select>
+        </div>
+
+        <button class="btn btn-primary" type="submit">See my fixed price</button>
+        <p class="form-status" id="form-status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Trust band -->
+  <section class="band" aria-label="FixItNow in numbers">
+    <div class="wrap">
+      <dl class="stats">
+        <div class="stat">
+          <dd>4.9<span aria-hidden="true"> ★</span><span class="sr-only"> out of 5 stars</span></dd>
+          <dt>Average rating from 38,000+ jobs</dt>
+        </div>
+        <div class="stat">
+          <dd>100%</dd>
+          <dt>Pros are licensed and background-checked</dt>
+        </div>
+        <div class="stat">
+          <dd>62 min</dd>
+          <dt>Median time to arrival in cities we serve</dt>
+        </div>
+        <div class="stat">
+          <dd>12 mo</dd>
+          <dt>Workmanship guarantee on every job</dt>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="block" id="services" aria-labelledby="services-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Services</p>
+          <h2 id="services-title">Everything wet, live or urgent.</h2>
+        </div>
+        <p>Every price below is the price you will see at checkout. Parts and call-out are included unless the job turns out to need more work, and you approve that before anything changes.</p>
+      </div>
+
+      <ul class="services">
+        <li class="service">
+          <span class="service-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 12h4a4 4 0 0 0 0-8H4"/><path d="M4 12v8h16v-8"/><path d="M12 12v8"/></svg>
+          </span>
+          <h3>Plumbing</h3>
+          <p>Leaks, running toilets, taps, pipe repair and water heater service from certified plumbers.</p>
+          <ul>
+            <li><span>Tap or toilet repair</span><span>from $89</span></li>
+            <li><span>Water heater service</span><span>from $129</span></li>
+          </ul>
+        </li>
+        <li class="service">
+          <span class="service-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>
+          </span>
+          <h3>Electrical</h3>
+          <p>Outlets, lighting, fault finding and consumer unit upgrades, installed to code by licensed electricians.</p>
+          <ul>
+            <li><span>Outlet or switch</span><span>from $99</span></li>
+            <li><span>Fault finding</span><span>from $139</span></li>
+          </ul>
+        </li>
+        <li class="service">
+          <span class="service-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
+          </span>
+          <h3>Emergencies</h3>
+          <p>Burst pipes, sparking sockets and no power. Priority dispatch to the nearest available pro, around the clock.</p>
+          <ul>
+            <li><span>Emergency call-out</span><span>from $159</span></li>
+            <li><span>Overnight surcharge</span><span>none</span></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="block" id="how" aria-labelledby="how-title" style="padding-top:0;">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">How it works</p>
+          <h2 id="how-title">Three steps, no surprises.</h2>
+        </div>
+      </div>
+      <ol class="steps">
+        <li class="step">
+          <h3>Describe the job</h3>
+          <p>Choose a service, add your postcode and a few details. You will see a fixed price straight away.</p>
+        </li>
+        <li class="step">
+          <h3>Pick your window</h3>
+          <p>Choose an arrival slot that suits you. Your pro is verified, rated and insured before they accept.</p>
+        </li>
+        <li class="step">
+          <h3>Pay when it is done</h3>
+          <p>Approve any extra work in the app first. Pay by card once you are happy, and get a guarantee on the work.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Testimonial -->
+  <section class="block" style="padding-top:0;" aria-label="Customer story">
+    <div class="wrap">
+      <figure class="quote-block">
+        <blockquote>
+          <p>“The leak was fixed before I had finished my coffee, and the price was exactly what the app showed. I have not called anyone else since.”</p>
+        </blockquote>
+        <figcaption><strong>Priya M.</strong>, homeowner, Austin</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Pros -->
+  <section class="block" id="pros" aria-labelledby="pros-title" style="padding-top:0;">
+    <div class="wrap">
+      <div class="ink ink-grid">
+        <div>
+          <p class="eyebrow">For professionals</p>
+          <h2 id="pros-title">Keep your diary full, and keep every dollar you earn.</h2>
+          <p>Join a network of licensed plumbers and electricians. We bring the jobs, handle payments and invoicing, and pay out within 24 hours of completion.</p>
+          <a class="btn btn-light" href="#pros-apply">Apply to join</a>
+        </div>
+        <ul aria-label="Benefits for pros">
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>
+            <span>Keep 88% of every job, with no monthly fee</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>
+            <span>Choose the jobs and areas you want to work</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>
+            <span>Free insurance cover while on a job</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="block" id="faq" aria-labelledby="faq-title" style="padding-top:0;">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Questions</p>
+          <h2 id="faq-title">Good questions, straight answers.</h2>
+        </div>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>How is the price calculated?</summary>
+          <p>The price is set by the service and the work described in your booking. It includes the call-out, labour and standard parts. If the pro finds extra work, they show you the cost and you approve it before they start.</p>
+        </details>
+        <details>
+          <summary>Are the pros licensed and insured?</summary>
+          <p>Yes. Every pro must show a current licence for their trade, pass a background check and hold public liability insurance before they can accept a job.</p>
+        </details>
+        <details>
+          <summary>What if the work is not right?</summary>
+          <p>Every job carries a 12-month workmanship guarantee. Contact us through the app and we will arrange a return visit at no cost to you.</p>
+        </details>
+        <details>
+          <summary>Do you cover my area?</summary>
+          <p>Enter your postcode or ZIP code in the booking form. If we do not yet cover your area, you can join the waitlist and we will tell you as soon as we arrive.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-about">
+        <a class="brand" href="#top" aria-label="FixItNow home">
+          <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+            <rect width="40" height="40" rx="11" fill="var(--accent)"/>
+            <path d="M12 27V15.5a5.5 5.5 0 0 1 5.5-5.5H28" fill="none" stroke="var(--accent-fg)" stroke-width="3.2" stroke-linecap="round"/>
+            <circle cx="28" cy="10" r="2.6" fill="var(--accent-fg)"/>
+          </svg>
+          FixItNow
+        </a>
+        <p>On-demand licensed plumbers and electricians, with fixed prices and a guarantee on every job.</p>
+      </div>
+      <nav aria-labelledby="foot-services">
+        <h2 id="foot-services">Services</h2>
+        <ul>
+          <li><a href="#services">Plumbing</a></li>
+          <li><a href="#services">Electrical</a></li>
+          <li><a href="#services">Emergencies</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="foot-company">
+        <h2 id="foot-company">Company</h2>
+        <ul>
+          <li><a href="#how">How it works</a></li>
+          <li><a href="#pros">Become a pro</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="foot-contact">
+        <h2 id="foot-contact">Contact</h2>
+        <ul>
+          <li><a href="#faq">Help centre</a></li>
+          <li><a href="#book">Book a pro</a></li>
+          <li><a href="#pros-apply">Pro support</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="legal">
+      <span>&copy; 2026 FixItNow. All rights reserved.</span>
+      <span>Licensed and insured professionals in every city we serve.</span>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+</style>
+<script>
+  (function () {
+    var form = document.getElementById('book');
+    var service = document.getElementById('service');
+    var postcode = document.getElementById('postcode');
+    var serviceErr = document.getElementById('service-err');
+    var postcodeErr = document.getElementById('postcode-err');
+    var status = document.getElementById('form-status');
+
+    function setError(input, errEl, message) {
+      errEl.textContent = message;
+      if (message) {
+        input.setAttribute('aria-invalid', 'true');
+      } else {
+        input.removeAttribute('aria-invalid');
+      }
+    }
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      var ok = true;
+
+      if (!service.value) {
+        setError(service, serviceErr, 'Choose the service you need.');
+        ok = false;
+      } else {
+        setError(service, serviceErr, '');
+      }
+
+      var pc = postcode.value.trim();
+      if (!pc) {
+        setError(postcode, postcodeErr, 'Enter your postcode or ZIP code.');
+        ok = false;
+      } else if (pc.length < 3 || pc.length > 10) {
+        setError(postcode, postcodeErr, 'That does not look like a postcode or ZIP code.');
+        ok = false;
+      } else {
+        setError(postcode, postcodeErr, '');
+      }
+
+      if (!ok) {
+        status.textContent = 'Please fix the highlighted fields to see your price.';
+        var firstInvalid = form.querySelector('[aria-invalid="true"]');
+        if (firstInvalid) { firstInvalid.focus(); }
+        return;
+      }
+
+      status.textContent = 'Checking pros near ' + pc.toUpperCase() + '. Your fixed price will appear here.';
+    });
+
+    [service, postcode].forEach(function (el) {
+      el.addEventListener('input', function () {
+        if (el.getAttribute('aria-invalid') === 'true') {
+          el.removeAttribute('aria-invalid');
+          (el === service ? serviceErr : postcodeErr).textContent = '';
+        }
+      });
+    });
+  })();
+</script>
+</body>
+</html>

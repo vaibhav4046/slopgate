@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Moon Roast: Small-Batch Coffee</title>
+<meta name="description" content="Moon Roast is a small-batch coffee roaster. Whole-bean coffee roasted in small lots and shipped whole.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bellefair&family=Jost:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#060f0b;--surface:#101a16;--ink:#e2f8ee;--muted:#b2c2bb;--heading:#e2f8ee;--link:#e2f8ee;--accent:#d59d83;--fill:#d59d83;--fill-hover:#e9b095;--on-fill:#190f0a;--accent2:#c69170;--line:#2a3530;--font-display:"Bellefair",Georgia,serif;--font-body:"Jost",sans-serif;--w-display:400;--step-n1:clamp(0.875rem,0.8679rem + 0.0357vw,0.9rem);--step-0:clamp(1rem,0.9643rem + 0.1786vw,1.125rem);--step-1:clamp(1.229rem,0.8779rem + 1.7557vw,2.458rem);--step-2:clamp(1.536rem,1.0971rem + 2.1943vw,3.072rem);--step-3:clamp(1.92rem,1.3714rem + 2.7429vw,3.84rem);--step-4:clamp(2.4rem,1.7143rem + 3.4286vw,4.8rem);--step-5:clamp(3rem,2.1429rem + 4.2857vw,6rem);--lh-display:1.05;--track-display:-0.01em;--lh-body:1.6;--s-2:0.5rem;--s-3:0.75rem;--s-4:1rem;--s-5:1.5rem;--s-6:2rem;--s-7:3rem;--s-8:4rem;--section-pad:clamp(5rem,4rem + 6vw,10rem);--hero-min:88svh;--measure:62ch;--gap:var(--s-7);--d-fast:200ms;--d-base:300ms;--d-slow:600ms;--e-out:cubic-bezier(.25,1,.5,1)}
+*{box-sizing:border-box}
+body{margin:0;background-color:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:var(--step-0);line-height:var(--lh-body);text-wrap:pretty;overflow-x:clip;padding-inline-start:max(16px,env(safe-area-inset-left,0px));padding-inline-end:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--font-display);font-weight:var(--w-display);line-height:var(--lh-display);letter-spacing:var(--track-display);color:var(--heading);margin:0 0 var(--s-5);text-wrap:balance}
+h1{font-size:var(--step-5)}h2{font-size:var(--step-3)}h3{font-size:var(--step-1)}
+section{padding-block:var(--section-pad)}
+.wrap{max-inline-size:76rem;margin-inline:auto}
+p,li{max-width:62ch}
+a{color:var(--link);text-underline-offset:.2em}
+a:hover{color:var(--ink)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+small,figcaption{font-size:var(--step-n1);color:var(--muted)}
+figure{margin:0}
+img{display:block;max-inline-size:100%;block-size:auto;border:1px solid var(--line)}
+.skip{position:absolute;left:-999px;top:0;background:var(--surface);color:var(--ink);padding:.75rem 1rem;z-index:10}
+.skip:focus{left:1rem;top:1rem}
+.site-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:var(--s-3);padding-block:var(--s-4)}
+.brand{font-family:var(--font-display);font-size:var(--step-1);color:var(--heading);text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+#site-nav{display:none;flex-wrap:wrap;align-items:center;gap:var(--s-3)}
+#site-nav.open{display:flex;flex-direction:column;align-items:stretch;inline-size:100%}
+#site-nav a{display:inline-flex;align-items:center;min-height:44px;padding-inline:.5rem;text-decoration:none}
+#site-nav a:hover{text-decoration:underline}
+.menu-btn{display:inline-flex;align-items:center;min-height:44px;min-width:44px;padding:.5em 1em;background:transparent;color:var(--ink);border:2px solid var(--muted);font:600 var(--step-0)/1 var(--font-body);cursor:pointer}
+@media (min-width:48rem){
+  #site-nav,#site-nav.open{display:flex;flex-direction:row;inline-size:auto}
+  .menu-btn{display:none!important}
+}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.75em 1.4em;border:2px solid var(--ink);border-radius:0;background:var(--fill);color:var(--on-fill);font:600 var(--step-0)/1 var(--font-body);text-decoration:none;cursor:pointer;transition:transform var(--d-fast) var(--e-out),background-color var(--d-fast)}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn:active{transform:translate3d(0,1px,0)}
+.btn--primary{}
+.btn--ghost{background:transparent;color:var(--ink)}
+.btn--ghost:hover{background:var(--ink);color:var(--bg)}
+.hero{min-block-size:var(--hero-min);padding-block:clamp(3rem,6vw,6rem) clamp(4rem,7vw,8rem)}
+.hero-grid{display:grid;gap:var(--gap);align-items:center}
+.hero-grid>*{min-inline-size:0}
+@media (min-width:48rem){.hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}}
+.hero p.lead{font-size:var(--step-1);line-height:1.4;color:var(--muted);margin-block-end:var(--s-6)}
+.g{column-width:18rem;column-gap:var(--s-5);margin-block-start:var(--s-7)}
+.g>*{break-inside:avoid;margin-block-end:var(--s-5)}
+@media (max-width:48rem){.g{display:grid;grid-template-columns:minmax(0,1fr);column-width:auto}.g>*{grid-column:1/-1}}
+.card{background:var(--surface);border:1px solid var(--line);padding:var(--s-5)}
+.card p{margin-block:0 var(--s-3)}
+.card ul{padding-inline-start:1.1rem;margin:0}
+.roasts{display:grid;gap:var(--gap)}
+@media (min-width:48rem){.roasts{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.roasts>*{min-inline-size:0}
+.roasts article{border-block-start:1px solid var(--accent2);padding-block-start:var(--s-5)}
+.split{display:grid;gap:var(--gap)}
+@media (min-width:48rem){.split{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
+.split>*{min-inline-size:0}
+dl{margin:0}
+dt{font-family:var(--font-display);font-size:var(--step-1);color:var(--heading);margin-block-start:var(--s-5)}
+dd{margin:var(--s-2) 0 0;color:var(--muted)}
+.field{display:grid;gap:var(--s-2);max-inline-size:32rem;margin-block-start:var(--s-5)}
+.field label{font-weight:600}
+.field input{min-height:44px;padding:.6em .8em;background:var(--surface);color:var(--ink);border:2px solid var(--muted);font:var(--step-0)/1.2 var(--font-body);font-size:16px;border-radius:0}
+.field-row{display:flex;flex-wrap:wrap;gap:var(--s-3);align-items:stretch}
+.field-row input{flex:1 1 16rem}
+.status{min-height:1.6em;color:var(--muted);margin-block-start:var(--s-3)}
+footer{border-block-start:1px solid var(--line);padding-block:var(--s-7);color:var(--muted)}
+footer nav{display:flex;flex-wrap:wrap;gap:var(--s-3)}
+footer nav a{display:inline-flex;align-items:center;min-height:44px;padding-inline:.5rem;color:var(--muted)}
+footer nav a:hover{color:var(--ink)}
+@media (prefers-reduced-motion:no-preference){
+  .rv{animation:fade var(--d-slow) var(--e-out) both;animation-delay:calc(var(--i,0)*90ms)}
+  @keyframes fade{from{opacity:0}}
+}
+@media (prefers-reduced-motion:no-preference){
+  @supports (animation-timeline:view()){
+    main section>*{animation:reveal linear forwards;animation-timeline:view();animation-range:entry 0% entry 40%}
+    @keyframes reveal{from{transform:translate3d(0,1.5rem,0)}}
+  }
+}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}}
+@media (prefers-contrast:more){:root{--muted:var(--ink);--line:currentColor}}
+@media (forced-colors:active){.btn,.menu-btn{border:1px solid}}
+a.btn,nav a{display:inline-flex;align-items:center}a.btn,button,nav a,[class*=btn]{min-height:44px}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="wrap site-head">
+  <a class="brand" href="#top">Moon Roast</a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" id="menu-toggle">Menu</button>
+  <nav id="site-nav" aria-label="Primary">
+    <a href="#roast">Roasts</a>
+    <a href="#about">About</a>
+    <a href="#coffees">Coffees</a>
+    <a href="#subscribe">Visit and subscribe</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="hero wrap" id="top" aria-labelledby="hero-title">
+    <div class="hero-grid">
+      <div>
+        <h1 id="hero-title" class="rv" style="--i:0">Moon Roast</h1>
+        <p class="lead rv" style="--i:1">Small-batch coffee, roasted in small lots and shipped whole.</p>
+        <div class="field-row rv" style="--i:2">
+          <a class="btn btn--primary" href="#coffees">Shop whole-bean coffee</a>
+          <a class="btn btn--ghost" href="#subscribe">Subscribe for news</a>
+        </div>
+      </div>
+      <figure class="rv" style="--i:1">
+        <img src="https://cdn.stocksnap.io/img-thumbs/960w/LIB0TB3A8K.jpg" width="960" height="493" alt="Coffee latte served in a cup" loading="eager" fetchpriority="high">
+        <figcaption>Photo: fireskystudios.com, CC0, via Openverse</figcaption>
+      </figure>
+    </div>
+
+    <div class="g">
+      <figure>
+        <img src="https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvZnJjb2ZmZWVfY29mZmVlX2JlYW5zX2NhZmVfMjMtaW1hZ2Uta3liZHlocDAuanBn.jpg" width="1024" height="732" alt="Roasted coffee beans spread on a plate" loading="lazy">
+        <figcaption>Photo: rawpixel, CC0, via Openverse</figcaption>
+      </figure>
+      <div class="card">
+        <h2>Roasted to order</h2>
+        <p>We roast in small batches and ship the beans whole. Grinding is left to you, so the coffee keeps its aroma until the cup.</p>
+      </div>
+      <figure>
+        <img src="https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9zdGF0aWMvaW1hZ2Uvd2Vic2l0ZS8yMDIyLTA0L2xyL2JzMjMyLWltYWdlLWt3dng2OHF6LmpwZw.jpg" width="1024" height="683" alt="Close view of roasted coffee beans" loading="lazy">
+        <figcaption>Photo: rawpixel, CC0, via Openverse</figcaption>
+      </figure>
+      <div class="card">
+        <h2>What you get</h2>
+        <ul>
+          <li>Whole beans in a sealed bag</li>
+          <li>The roast date printed on every bag</li>
+          <li>The origin and roast level listed on the label</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="roast" class="wrap" aria-labelledby="roast-title">
+    <h2 id="roast-title">Three roasts, one rule: taste the bean first</h2>
+    <div class="roasts">
+      <article>
+        <h3>Light roast</h3>
+        <p>Roasted briefly, so the fruit and floral notes of the origin stay forward. Best for filter brewing.</p>
+      </article>
+      <article>
+        <h3>Medium roast</h3>
+        <p>A balance of sweetness and body. A good everyday coffee for espresso and pour-over alike.</p>
+      </article>
+      <article>
+        <h3>Dark roast</h3>
+        <p>Roasted longer for a rounder, deeper cup with notes of cocoa and toast. Suits milk drinks.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="about" class="wrap split" aria-labelledby="about-title">
+    <div>
+      <h2 id="about-title">How we roast</h2>
+      <p>Each batch is small enough to watch from start to finish. We roast by sight, sound and smell, and we taste every batch before it leaves the roastery.</p>
+      <p>We keep the roast simple: one clear profile per coffee, and no flavouring added after roasting.</p>
+    </div>
+    <div>
+      <p>Moon Roast is a small roastery. Our aim is a bag of coffee you can trust, from the first cup to the last.</p>
+    </div>
+  </section>
+
+  <section id="coffees" class="wrap" aria-labelledby="coffees-title">
+    <h2 id="coffees-title">Read the bag</h2>
+    <p>Every coffee we sell shows what is inside it, so you can choose with confidence.</p>
+    <dl>
+      <dt>Origin</dt>
+      <dd>The country or region where the coffee was grown.</dd>
+      <dt>Process</dt>
+      <dd>How the cherry was handled after picking, which shapes the flavour of the cup.</dd>
+      <dt>Roast level</dt>
+      <dd>Light, medium or dark, so you know what to expect before you brew.</dd>
+      <dt>Roast date</dt>
+      <dd>The day the batch was roasted. Brew within a few weeks for the best flavour.</dd>
+    </dl>
+  </section>
+
+  <section id="subscribe" class="wrap" aria-labelledby="subscribe-title">
+    <h2 id="subscribe-title">Get the next roast first</h2>
+    <p>Leave your email and we will write when the next small batch is ready. Visits and bag pickup are arranged by email.</p>
+    <form class="field" id="subscribe-form" novalidate>
+      <label for="email">Email address</label>
+      <div class="field-row">
+        <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-hint status" aria-invalid="false">
+        <button class="btn" type="submit">Subscribe</button>
+      </div>
+      <small id="email-hint">We will use your address only for roast news.</small>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+</main>
+
+<footer class="wrap">
+  <nav aria-label="Footer">
+    <a href="#roast">Roasts</a>
+    <a href="#about">About</a>
+    <a href="#coffees">Coffees</a>
+    <a href="#subscribe">Visit and subscribe</a>
+  </nav>
+  <p>Image credits: <a href="https://stocksnap.io/photo/coffee-latte-LIB0TB3A8K" rel="noopener">fireskystudios.com (StockSnap)</a>, <a href="https://www.rawpixel.com/image/6039162/photo-image-background-public-domain-coffee" rel="noopener">rawpixel</a>, <a href="https://www.rawpixel.com/image/5919592/photo-image-textures-public-domain-coffee" rel="noopener">rawpixel</a>. All CC0 via Openverse, <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license noopener">CC0 1.0</a>.</p>
+  <p>&copy; 2026 Moon Roast. Small-batch coffee.</p>
+</footer>
+
+<script>
+(function () {
+  var toggle = document.getElementById('menu-toggle');
+  var nav = document.getElementById('site-nav');
+  toggle.addEventListener('click', function () {
+    var open = nav.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+
+  var form = document.getElementById('subscribe-form');
+  var email = document.getElementById('email');
+  var status = document.getElementById('status');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var value = email.value.trim();
+    var valid = value.length > 0 && email.checkValidity();
+    email.setAttribute('aria-invalid', valid ? 'false' : 'true');
+    status.textContent = valid
+      ? 'Thank you. Your address is noted for roast news.'
+      : 'Please enter a valid email address.';
+  });
+})();
+</script>
+</body>
+</html>

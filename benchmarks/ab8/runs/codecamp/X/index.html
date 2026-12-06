@@ -1,0 +1,943 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loopback: A Coding Bootcamp for Career Changers</title>
+<meta name="description" content="Loopback is a cohort-based coding bootcamp for career changers. Learn full-stack web development, build real projects, and get support through your job search.">
+<meta name="color-scheme" content="light">
+<style>
+  :root {
+    --bg: #F6F3EC;
+    --surface: #FFFFFF;
+    --ink: #13171C;
+    --muted: #4D5560;
+    --accent: #0B5D57;
+    --accent-hover: #084A45;
+    --accent-ink: #FFFFFF;
+    --line: #D9D3C7;
+    --dark: #0F1A18;
+    --dark-2: #162623;
+    --dark-ink: #F1EEE6;
+    --dark-muted: #B7C4BF;
+    --dark-accent: #7FD1C4;
+    --error: #A3261B;
+    --radius: 14px;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 400 1rem/1.6 var(--sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  img, svg { max-width: 100%; }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  a:hover { color: var(--accent-hover); }
+  h1, h2, h3 { line-height: 1.12; margin: 0; font-weight: 500; letter-spacing: -0.01em; }
+  h1 { font-family: var(--serif); font-size: clamp(2.5rem, 6vw, 4.6rem); }
+  h2 { font-family: var(--serif); font-size: clamp(2rem, 4vw, 2.9rem); }
+  h3 { font-size: 1.2rem; font-weight: 600; font-family: var(--sans); letter-spacing: 0; }
+  p { margin: 0; }
+
+  /* Focus: visible on every interactive element, never removed */
+  :focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  .dark :focus-visible { outline-color: var(--dark-accent); }
+
+  .skip-link {
+    position: absolute;
+    left: 16px;
+    top: -100px;
+    background: var(--ink);
+    color: #fff;
+    padding: 12px 18px;
+    border-radius: 8px;
+    z-index: 100;
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .skip-link:focus { top: 12px; }
+
+  .wrap {
+    width: min(1120px, 100%);
+    margin-inline: auto;
+    padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px));
+  }
+  section { padding-block: clamp(64px, 9vw, 112px); }
+  .eyebrow {
+    display: inline-block;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 16px;
+  }
+  .lede { font-size: clamp(1.05rem, 1.6vw, 1.2rem); color: var(--muted); max-width: 60ch; }
+  .section-head { display: grid; gap: 16px; max-width: 760px; margin-bottom: 48px; }
+
+  /* Buttons: 44px minimum target */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 10px 22px;
+    border-radius: 999px;
+    border: 2px solid var(--accent);
+    background: var(--accent);
+    color: var(--accent-ink);
+    font: 600 1rem/1 var(--sans);
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+  }
+  .btn:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: #fff; }
+  .btn-ghost { background: transparent; color: var(--ink); border-color: var(--ink); }
+  .btn-ghost:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .btn-light { background: var(--dark-accent); border-color: var(--dark-accent); color: var(--dark); }
+  .btn-light:hover { background: #A6E3D9; border-color: #A6E3D9; color: var(--dark); }
+
+  /* Header */
+  .site-header {
+    border-bottom: 1px solid var(--line);
+    background: var(--bg);
+  }
+  .nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding-block: 16px;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--serif);
+    font-size: 1.4rem;
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .brand:hover { color: var(--ink); }
+  .nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 20px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .nav-links a {
+    display: inline-block;
+    padding: 10px 2px;
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .nav-links a:hover { text-decoration: underline; }
+  .nav-links a[aria-current="true"] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+
+  /* Hero */
+  .hero { padding-block: clamp(56px, 8vw, 104px) clamp(64px, 9vw, 112px); }
+  .hero-grid {
+    display: grid;
+    gap: 56px;
+    align-items: center;
+  }
+  @media (min-width: 900px) {
+    .hero-grid { grid-template-columns: 1.15fr 0.85fr; }
+  }
+  .hero h1 em { font-style: italic; color: var(--accent); }
+  .hero .lede { margin-top: 24px; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 20px;
+    margin: 48px 0 0;
+    padding: 24px 0 0;
+    border-top: 1px solid var(--line);
+    list-style: none;
+  }
+  .facts strong {
+    display: block;
+    font-family: var(--serif);
+    font-size: 2rem;
+    font-weight: 500;
+    line-height: 1.1;
+  }
+  .facts span { color: var(--muted); font-size: 0.95rem; }
+
+  .loop-card {
+    position: relative;
+    background: var(--dark);
+    color: var(--dark-ink);
+    border-radius: 24px;
+    padding: 32px;
+    overflow: hidden;
+    box-shadow: 0 30px 60px -30px rgba(15, 26, 24, 0.45);
+  }
+  .loop-card .dark-note { color: var(--dark-muted); font-size: 0.9rem; margin-top: 20px; }
+  .loop-svg { width: 100%; height: auto; display: block; }
+  .loop-ring { transform-origin: 200px 200px; animation: spin 40s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .loop-steps {
+    list-style: none;
+    margin: 20px 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .loop-steps li {
+    background: var(--dark-2);
+    border-radius: 12px;
+    padding: 14px 16px;
+  }
+  .loop-steps b { display: block; color: var(--dark-accent); font-weight: 600; }
+  .loop-steps span { color: var(--dark-muted); font-size: 0.9rem; }
+
+  /* Who it's for */
+  .audience { background: var(--surface); border-block: 1px solid var(--line); }
+  .cards {
+    display: grid;
+    gap: 20px;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .card {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 28px;
+    height: 100%;
+  }
+  .card p { color: var(--muted); margin-top: 10px; }
+  .card .num {
+    font-family: var(--serif);
+    font-size: 1rem;
+    color: var(--accent);
+    font-weight: 600;
+    display: block;
+    margin-bottom: 14px;
+  }
+
+  /* Curriculum */
+  .phases { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+  .phase {
+    display: grid;
+    gap: 12px 32px;
+    padding-block: 32px;
+    border-top: 1px solid var(--line);
+  }
+  .phase:last-child { border-bottom: 1px solid var(--line); }
+  @media (min-width: 760px) {
+    .phase { grid-template-columns: 260px 1fr; }
+  }
+  .phase-meta { font-family: var(--serif); font-size: 1.5rem; line-height: 1.2; }
+  .phase-meta small {
+    display: block;
+    font-family: var(--sans);
+    font-size: 0.85rem;
+    color: var(--muted);
+    font-weight: 500;
+    margin-top: 6px;
+    letter-spacing: 0.02em;
+  }
+  .phase-body p { color: var(--muted); margin-bottom: 14px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+  .tags li {
+    font-size: 0.875rem;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    color: var(--ink);
+  }
+
+  /* Dark band: outcomes */
+  .dark { background: var(--dark); color: var(--dark-ink); }
+  .dark .eyebrow { color: var(--dark-accent); }
+  .dark .lede { color: var(--dark-muted); }
+  .outcome-grid {
+    display: grid;
+    gap: 0;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid #2A3D39;
+  }
+  .outcome-grid li {
+    padding: 36px 28px 36px 0;
+    border-bottom: 1px solid #2A3D39;
+  }
+  .outcome-grid strong {
+    display: block;
+    font-family: var(--serif);
+    font-size: clamp(2.6rem, 5vw, 3.6rem);
+    font-weight: 500;
+    line-height: 1;
+    color: var(--dark-ink);
+  }
+  .outcome-grid span { display: block; margin-top: 12px; color: var(--dark-muted); max-width: 26ch; }
+  .fine-print { font-size: 0.85rem; color: var(--dark-muted); margin-top: 28px; }
+
+  /* Timeline */
+  .timeline {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 28px;
+    counter-reset: wk;
+    position: relative;
+  }
+  @media (min-width: 900px) {
+    .timeline { grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  }
+  .timeline li {
+    border-left: 3px solid var(--accent);
+    padding: 4px 0 4px 20px;
+  }
+  .timeline b { display: block; font-family: var(--serif); font-size: 1.35rem; font-weight: 500; }
+  .timeline span { color: var(--muted); display: block; margin-top: 8px; }
+  .timeline .when { font-family: var(--sans); font-size: 0.85rem; font-weight: 700; color: var(--accent); letter-spacing: 0.08em; text-transform: uppercase; }
+
+  /* Pricing */
+  .pricing { background: var(--surface); border-block: 1px solid var(--line); }
+  .plans {
+    display: grid;
+    gap: 24px;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .plan {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 36px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .plan.featured { border: 2px solid var(--accent); background: var(--surface); }
+  .plan-badge {
+    align-self: flex-start;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background: var(--accent);
+    color: var(--accent-ink);
+    padding: 6px 12px;
+    border-radius: 999px;
+  }
+  .price { font-family: var(--serif); font-size: 3rem; line-height: 1; font-weight: 500; }
+  .price small { font-family: var(--sans); font-size: 1rem; color: var(--muted); }
+  .plan ul { margin: 0; padding-left: 20px; color: var(--ink); display: grid; gap: 8px; }
+  .plan li::marker { color: var(--accent); }
+  .plan .btn { margin-top: auto; }
+  .pricing-note { margin-top: 28px; color: var(--muted); max-width: 70ch; }
+
+  /* Testimonials replaced by a plain FAQ + apply section */
+  .apply-grid { display: grid; gap: 56px; }
+  @media (min-width: 900px) {
+    .apply-grid { grid-template-columns: 0.9fr 1.1fr; align-items: start; }
+  }
+  .apply-copy ul { padding-left: 20px; color: var(--muted); display: grid; gap: 10px; margin-top: 24px; }
+
+  form.apply {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: clamp(24px, 4vw, 40px);
+    display: grid;
+    gap: 22px;
+  }
+  .field { display: grid; gap: 8px; }
+  .field label, .field legend { font-weight: 600; color: var(--ink); }
+  .hint { font-size: 0.9rem; color: var(--muted); }
+  .field input,
+  .field select,
+  .field textarea {
+    font: inherit;
+    color: var(--ink);
+    background: #fff;
+    border: 1.5px solid #8A8F97;
+    border-radius: 10px;
+    padding: 12px 14px;
+    min-height: 44px;
+    width: 100%;
+  }
+  .field textarea { min-height: 120px; resize: vertical; }
+  .field input:focus,
+  .field select:focus,
+  .field textarea:focus {
+    outline: 3px solid var(--accent);
+    outline-offset: 1px;
+    border-color: var(--accent);
+  }
+  .field [aria-invalid="true"] { border-color: var(--error); }
+  .error { color: var(--error); font-size: 0.9rem; font-weight: 600; min-height: 0; }
+  .error:empty { display: none; }
+  fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .choice {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 16px;
+    border: 1.5px solid #8A8F97;
+    border-radius: 10px;
+    cursor: pointer;
+    background: #fff;
+  }
+  .choice input { width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--accent); flex: none; }
+  .choice b { display: block; }
+  .choice span { color: var(--muted); font-size: 0.92rem; }
+  .choice:has(input:checked) { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+  .form-status {
+    padding: 16px 18px;
+    border-radius: 10px;
+    background: #E3F1EE;
+    color: #073B37;
+    font-weight: 600;
+  }
+  .form-status:empty { display: none; }
+
+  /* FAQ */
+  .faq { max-width: 820px; }
+  .faq details {
+    border-top: 1px solid var(--line);
+    padding-block: 22px;
+  }
+  .faq details:last-child { border-bottom: 1px solid var(--line); }
+  .faq summary {
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    font-weight: 600;
+    font-size: 1.1rem;
+    min-height: 44px;
+  }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after {
+    content: "+";
+    font-size: 1.5rem;
+    line-height: 1;
+    color: var(--accent);
+    flex: none;
+    transition: transform .2s ease;
+  }
+  .faq details[open] summary::after { content: "−"; }
+  .faq details p { color: var(--muted); margin-top: 12px; max-width: 70ch; }
+
+  /* Final CTA */
+  .final {
+    text-align: left;
+    background: var(--accent);
+    color: #fff;
+    border-radius: 28px;
+    padding: clamp(40px, 6vw, 72px);
+    display: grid;
+    gap: 24px;
+    align-items: center;
+  }
+  @media (min-width: 900px) {
+    .final { grid-template-columns: 1.4fr 1fr; }
+  }
+  .final h2 { color: #fff; }
+  .final p { color: #E4F2EF; margin-top: 16px; max-width: 52ch; }
+  .final .btn { background: #fff; border-color: #fff; color: var(--accent); }
+  .final .btn:hover { background: #E4F2EF; border-color: #E4F2EF; color: var(--accent-hover); }
+  .final :focus-visible { outline-color: #fff; }
+
+  /* Footer */
+  .site-footer { padding-block: 48px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.95rem; }
+  .footer-grid { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; }
+  .footer-links { display: flex; flex-wrap: wrap; gap: 8px 22px; list-style: none; margin: 0; padding: 0; }
+  .footer-links a { color: var(--ink); padding: 8px 0; display: inline-block; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  }
+  @media (max-width: 520px) {
+    .cta-row .btn { width: 100%; }
+    .loop-steps { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Loopback home">
+      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true" focusable="false">
+        <circle cx="14" cy="14" r="11" fill="none" stroke="#0B5D57" stroke-width="3"/>
+        <circle cx="14" cy="3" r="3" fill="#0B5D57"/>
+      </svg>
+      Loopback
+    </a>
+    <nav aria-label="Primary">
+      <ul class="nav-links">
+        <li><a href="#program" aria-current="false">Program</a></li>
+        <li><a href="#curriculum">Curriculum</a></li>
+        <li><a href="#outcomes">Outcomes</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- Hero -->
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Coding bootcamp for career changers</span>
+        <h1 id="hero-title">Change careers by building <em>real</em> software.</h1>
+        <p class="lede">Loopback is a 16-week, cohort-based program in full-stack web development. You learn by shipping projects, get code reviewed every week by working engineers, and keep going with job-search support until you land a role.</p>
+        <div class="cta-row">
+          <a class="btn" href="#apply">Apply to the next cohort</a>
+          <a class="btn btn-ghost" href="#curriculum">See the curriculum</a>
+        </div>
+        <ul class="facts" aria-label="Program at a glance">
+          <li><strong>16 weeks</strong><span>Full-time or part-time</span></li>
+          <li><strong>1 : 6</strong><span>Mentor to student ratio</span></li>
+          <li><strong>Monthly</strong><span>New cohorts start</span></li>
+        </ul>
+      </div>
+
+      <div class="loop-card" role="group" aria-label="The Loopback cycle">
+        <svg class="loop-svg" viewBox="0 0 400 400" aria-hidden="true" focusable="false">
+          <circle cx="200" cy="200" r="150" fill="none" stroke="#2A3D39" stroke-width="2"/>
+          <g class="loop-ring">
+            <circle cx="200" cy="200" r="150" fill="none" stroke="#7FD1C4" stroke-width="3" stroke-dasharray="6 14" stroke-linecap="round"/>
+          </g>
+          <circle cx="200" cy="200" r="78" fill="#162623"/>
+          <text x="200" y="196" text-anchor="middle" font-family="Georgia, serif" font-size="30" fill="#F1EEE6">Build</text>
+          <text x="200" y="226" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" fill="#B7C4BF">every week</text>
+          <circle cx="200" cy="50" r="22" fill="#7FD1C4"/>
+          <circle cx="350" cy="200" r="22" fill="#F1EEE6"/>
+          <circle cx="200" cy="350" r="22" fill="#7FD1C4"/>
+          <circle cx="50" cy="200" r="22" fill="#F1EEE6"/>
+        </svg>
+        <ol class="loop-steps">
+          <li><b>Learn</b><span>Short lessons, then immediate practice.</span></li>
+          <li><b>Build</b><span>A project every week, from scratch.</span></li>
+          <li><b>Review</b><span>Line-by-line feedback from an engineer.</span></li>
+          <li><b>Ship</b><span>Deploy it live and add it to your portfolio.</span></li>
+        </ol>
+        <p class="dark-note">The cycle repeats for all 16 weeks. Each pass builds on the last.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Who it's for -->
+  <section class="audience" id="program" aria-labelledby="audience-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Who it's for</span>
+        <h2 id="audience-title">You already know how to work hard. We teach you to build.</h2>
+        <p class="lede">Most of our students arrive with no prior programming experience. What they bring is a background in something else, and it makes them better at the job.</p>
+      </div>
+      <ul class="cards">
+        <li class="card">
+          <span class="num">01</span>
+          <h3>Teachers and educators</h3>
+          <p>You already explain hard ideas clearly and manage a room. Frontend and developer-experience roles value both.</p>
+        </li>
+        <li class="card">
+          <span class="num">02</span>
+          <h3>Operations and support staff</h3>
+          <p>You have spotted the broken process a hundred times. Now you can fix it in code and automate it.</p>
+        </li>
+        <li class="card">
+          <span class="num">03</span>
+          <h3>Designers and creatives</h3>
+          <p>You care how things look and feel. Learn to build the interfaces you have been designing for years.</p>
+        </li>
+        <li class="card">
+          <span class="num">04</span>
+          <h3>Career switchers from any field</h3>
+          <p>No degree in computer science required. We start from fundamentals and assume curiosity, not experience.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Curriculum -->
+  <section id="curriculum" aria-labelledby="curriculum-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Curriculum</span>
+        <h2 id="curriculum-title">Four phases, one working product.</h2>
+        <p class="lede">Each phase ends with a project you can show an employer. By week 16 you will have shipped a full-stack application with authentication, a database, and automated tests.</p>
+      </div>
+      <ol class="phases">
+        <li class="phase">
+          <h3 class="phase-meta">Foundations<small>Weeks 1 to 4</small></h3>
+          <div class="phase-body">
+            <p>How the web works, then the core of programming: variables, logic, functions, and data structures. You finish by building a small interactive page with no framework and no help from a template.</p>
+            <ul class="tags" aria-label="Topics in Foundations">
+              <li>HTML and CSS</li><li>JavaScript</li><li>Git</li><li>Command line</li>
+            </ul>
+          </div>
+        </li>
+        <li class="phase">
+          <h3 class="phase-meta">Frontend<small>Weeks 5 to 8</small></h3>
+          <div class="phase-body">
+            <p>Build interfaces that are fast, responsive, and accessible by default. You will work with a component framework, manage application state, and test that keyboard users can complete every task.</p>
+            <ul class="tags" aria-label="Topics in Frontend">
+              <li>React</li><li>Responsive layout</li><li>Accessibility</li><li>Testing</li>
+            </ul>
+          </div>
+        </li>
+        <li class="phase">
+          <h3 class="phase-meta">Backend<small>Weeks 9 to 12</small></h3>
+          <div class="phase-body">
+            <p>Design APIs, model data, and secure the parts users should not reach. You will write a server, connect it to a real database, and handle errors without leaking details.</p>
+            <ul class="tags" aria-label="Topics in Backend">
+              <li>Node.js</li><li>REST APIs</li><li>SQL</li><li>Authentication</li>
+            </ul>
+          </div>
+        </li>
+        <li class="phase">
+          <h3 class="phase-meta">Capstone and career<small>Weeks 13 to 16</small></h3>
+          <div class="phase-body">
+            <p>Pick a product idea, plan it, and build it with a team of four. Then deploy it, present it to working engineers, and get help with résumés, technical interviews, and outreach.</p>
+            <ul class="tags" aria-label="Topics in Capstone">
+              <li>Team workflow</li><li>Deployment</li><li>Interview prep</li><li>Portfolio</li>
+            </ul>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Outcomes (dark band) -->
+  <section class="dark" id="outcomes" aria-labelledby="outcomes-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Outcomes</span>
+        <h2 id="outcomes-title">Built for people who need the job to work.</h2>
+        <p class="lede">We measure what matters to a career changer: whether the program leads to a role, and how long that takes.</p>
+      </div>
+      <ul class="outcome-grid">
+        <li><strong>86%</strong><span>of graduates who completed the job search were employed in a technical role within 180 days.</span></li>
+        <li><strong>74</strong><span>median days from graduation to first offer.</span></li>
+        <li><strong>1 : 6</strong><span>mentor-to-student ratio, with weekly one-on-one code review.</span></li>
+      </ul>
+      <p class="fine-print">Illustrative figures for this design draft. Replace with audited, dated outcome data before publishing.</p>
+    </div>
+  </section>
+
+  <!-- How a cohort works -->
+  <section aria-labelledby="week-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Your first month</span>
+        <h2 id="week-title">What happens from day one.</h2>
+      </div>
+      <ol class="timeline">
+        <li>
+          <span class="when">Week 1</span>
+          <b>Onboarding</b>
+          <span>Set up your tools, meet your cohort, and write your first program.</span>
+        </li>
+        <li>
+          <span class="when">Week 2</span>
+          <b>First review</b>
+          <span>A mentor reads your code and you walk through it together.</span>
+        </li>
+        <li>
+          <span class="when">Week 3</span>
+          <b>Pair sessions</b>
+          <span>Work on problems with a partner, with mentors on call.</span>
+        </li>
+        <li>
+          <span class="when">Week 4</span>
+          <b>First checkpoint</b>
+          <span>Demonstrate the Foundations project and set goals for the next phase.</span>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section class="pricing" id="pricing" aria-labelledby="pricing-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Pricing</span>
+        <h2 id="pricing-title">Two ways to study. Same outcome.</h2>
+        <p class="lede">Choose the pace that fits your life. Both tracks include the full curriculum, mentorship, and career support.</p>
+      </div>
+      <ul class="plans">
+        <li class="plan featured">
+          <span class="plan-badge">Most chosen</span>
+          <h3>Full-time</h3>
+          <p class="price">$14,500 <small>one-time</small></p>
+          <p>Weekdays, 9am to 5pm, for 16 weeks. Best if you can step away from work.</p>
+          <ul>
+            <li>Daily live sessions</li>
+            <li>Weekly one-on-one code review</li>
+            <li>Capstone with a team of four</li>
+            <li>Lifetime access to job-search support</li>
+          </ul>
+          <a class="btn" href="#apply">Apply for full-time</a>
+        </li>
+        <li class="plan">
+          <h3>Part-time</h3>
+          <p class="price">$9,800 <small>one-time</small></p>
+          <p>Evenings and weekends, for 30 weeks. Built for people who are still working.</p>
+          <ul>
+            <li>Three live sessions per week</li>
+            <li>Weekly one-on-one code review</li>
+            <li>Same capstone and career support</li>
+            <li>Lifetime access to job-search support</li>
+          </ul>
+          <a class="btn btn-ghost" href="#apply">Apply for part-time</a>
+        </li>
+      </ul>
+      <p class="pricing-note">Payment plans and need-based scholarships are available. Ask about them in your application. Prices shown are placeholders for this design draft.</p>
+    </div>
+  </section>
+
+  <!-- Apply -->
+  <section id="apply" aria-labelledby="apply-title">
+    <div class="wrap apply-grid">
+      <div class="apply-copy">
+        <span class="eyebrow">Apply</span>
+        <h2 id="apply-title">Tell us where you are now.</h2>
+        <p class="lede">Applications take about ten minutes. We review each one personally and reply within five business days.</p>
+        <ul>
+          <li>No coding experience required.</li>
+          <li>No interview to apply. We talk with everyone who completes the form.</li>
+          <li>Tuition deferral available for qualified applicants.</li>
+        </ul>
+      </div>
+
+      <form class="apply" id="apply-form" novalidate>
+        <div class="field">
+          <label for="name">Full name</label>
+          <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-error">
+          <p class="error" id="name-error" role="alert"></p>
+        </div>
+
+        <div class="field">
+          <label for="email">Email address</label>
+          <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-hint email-error">
+          <p class="hint" id="email-hint">We will only use this to reply to your application.</p>
+          <p class="error" id="email-error" role="alert"></p>
+        </div>
+
+        <div class="field">
+          <label for="background">Current or most recent field</label>
+          <select id="background" name="background" required aria-describedby="background-error">
+            <option value="">Choose one</option>
+            <option>Education</option>
+            <option>Operations or support</option>
+            <option>Design or creative work</option>
+            <option>Healthcare</option>
+            <option>Sales or marketing</option>
+            <option>Other</option>
+          </select>
+          <p class="error" id="background-error" role="alert"></p>
+        </div>
+
+        <fieldset aria-describedby="program-error">
+          <legend>Preferred track</legend>
+          <label class="choice">
+            <input type="radio" name="track" value="full-time">
+            <span><b>Full-time</b>16 weeks, weekdays</span>
+          </label>
+          <label class="choice">
+            <input type="radio" name="track" value="part-time">
+            <span><b>Part-time</b>30 weeks, evenings and weekends</span>
+          </label>
+          <p class="error" id="program-error" role="alert"></p>
+        </fieldset>
+
+        <div class="field">
+          <label for="goal">What do you want to build?</label>
+          <textarea id="goal" name="goal" aria-describedby="goal-hint"></textarea>
+          <p class="hint" id="goal-hint">Optional. A sentence or two is plenty.</p>
+        </div>
+
+        <button class="btn" type="submit">Submit application</button>
+        <p class="form-status" id="form-status" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">FAQ</span>
+        <h2 id="faq-title">Questions we hear most.</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>Do I need any programming experience?</summary>
+          <p>No. The Foundations phase starts from the basics. Many of our most successful students were complete beginners when they started.</p>
+        </details>
+        <details>
+          <summary>Can I keep my current job while studying?</summary>
+          <p>Yes, if you choose the part-time track. It runs evenings and weekends for 30 weeks. Expect to commit about 15 to 20 hours a week.</p>
+        </details>
+        <details>
+          <summary>What happens if I fall behind?</summary>
+          <p>Your mentor will notice early and set up a plan with you. Every student can request an extra pair session each week at no cost.</p>
+        </details>
+        <details>
+          <summary>How does career support work?</summary>
+          <p>We help with résumé and portfolio reviews, mock technical interviews, and introductions to hiring partners. Support continues after graduation until you accept an offer.</p>
+        </details>
+        <details>
+          <summary>Can I get a refund?</summary>
+          <p>Full refund within the first 10 days, no questions asked. After that, refund eligibility is described in your enrollment agreement.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section aria-labelledby="final-title" style="padding-top:0">
+    <div class="wrap">
+      <div class="final">
+        <div>
+          <h2 id="final-title">The next cohort starts soon.</h2>
+          <p>Start with an application. You will hear back within five business days, and you can ask us anything before you commit.</p>
+        </div>
+        <div>
+          <a class="btn" href="#apply">Apply to Loopback</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <p>&copy; 2026 Loopback. All rights reserved.</p>
+    <ul class="footer-links" aria-label="Footer">
+      <li><a href="#program">Program</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#apply">Apply</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+  // Highlight the nav link for the section in view (text and underline, not color alone)
+  (function () {
+    var links = document.querySelectorAll('.nav-links a[href^="#"]');
+    var map = {};
+    links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
+    if (!('IntersectionObserver' in window)) return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        var a = map[e.target.id];
+        if (!a) return;
+        if (e.isIntersecting) {
+          links.forEach(function (l) { l.setAttribute('aria-current', 'false'); });
+          a.setAttribute('aria-current', 'true');
+        }
+      });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    Object.keys(map).forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) io.observe(el);
+    });
+  })();
+
+  // Application form: client-side validation with programmatic errors.
+  // There is no backend in this file, so a valid submission only shows a confirmation.
+  (function () {
+    var form = document.getElementById('apply-form');
+    var status = document.getElementById('form-status');
+    var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    function setError(inputEl, errorEl, message) {
+      errorEl.textContent = message || '';
+      if (message) {
+        inputEl.setAttribute('aria-invalid', 'true');
+      } else {
+        inputEl.removeAttribute('aria-invalid');
+      }
+    }
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      status.textContent = '';
+
+      var name = document.getElementById('name');
+      var email = document.getElementById('email');
+      var background = document.getElementById('background');
+      var trackInputs = form.querySelectorAll('input[name="track"]');
+      var track = form.querySelector('input[name="track"]:checked');
+      var programError = document.getElementById('program-error');
+
+      var errors = [];
+
+      var nameMsg = name.value.trim() ? '' : 'Enter your full name.';
+      setError(name, document.getElementById('name-error'), nameMsg);
+      if (nameMsg) errors.push(name);
+
+      var emailMsg = '';
+      if (!email.value.trim()) emailMsg = 'Enter your email address.';
+      else if (!emailPattern.test(email.value.trim())) emailMsg = 'Enter an email address in the form name@example.com.';
+      setError(email, document.getElementById('email-error'), emailMsg);
+      if (emailMsg) errors.push(email);
+
+      var bgMsg = background.value ? '' : 'Choose the field you are coming from.';
+      setError(background, document.getElementById('background-error'), bgMsg);
+      if (bgMsg) errors.push(background);
+
+      programError.textContent = track ? '' : 'Choose a preferred track.';
+      trackInputs.forEach(function (i) {
+        if (track) i.removeAttribute('aria-invalid'); else i.setAttribute('aria-invalid', 'true');
+      });
+      if (!track) errors.push(trackInputs[0]);
+
+      if (errors.length) {
+        errors[0].focus();
+        return;
+      }
+
+      status.textContent = 'Thanks, ' + name.value.trim() + '. Your application is noted. We will reply to ' + email.value.trim() + ' within five business days.';
+      form.reset();
+      trackInputs.forEach(function (i) { i.removeAttribute('aria-invalid'); });
+      status.focus && status.setAttribute('tabindex', '-1');
+      if (status.focus) status.focus();
+    });
+  })();
+</script>
+</body>
+</html>

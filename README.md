@@ -113,6 +113,7 @@ Solo, with AI assistance: Claude Code wrote most of the code under the author's 
 - **The judges are language models** (Claude Opus and Claude Sonnet), not people.
 - **24 pages** is a small sample. A swing of 2 or 3 pages moves the result.
 - **First screen only.** The judges saw the first screen at desktop size.
+- **A pre-registered round 8.** On 24 fresh requests, an axe-core loop and Polira both got 24 of 24 pages with no serious violation. Polira's pages left less contrast that axe-core could not verify (7 of 24 pages with some, against 15 for the axe loop; p = 0.077, short of the p < 0.05 bar fixed before the run; same direction as round 7). It cost about 3 times the loop. `docs/AB-RESULTS.md`, round 8.
 - **Cost and time.** In round 6 a Polira run costs about 7 times as much as asking Haiku for WCAG AA ($0.24 against $0.033 a page) and takes about 2.3 times as long, because the model reads a brief and checks its work. Against Haiku with no accessibility ask it is about 20 times ($0.012 a page). In round 7 (new requests, built from scratch) it was 2.8 times asking and 2.2 times an axe-core loop; the dollar figures are not comparable across rounds, only the ratios within one.
 - **The check is static.** `check_site` reads HTML and CSS; it is not a browser. A clean result means the rules pass, not that the design is good. The stars are the only taste signal.
 - **The canon is hand-written,** our reading of each style, not learned.

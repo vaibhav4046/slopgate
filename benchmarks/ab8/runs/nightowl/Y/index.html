@@ -1,0 +1,883 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Night Owl is a sleep-tracking wearable that reads your stages of sleep, wakes you gently in light sleep, and helps you wind down.">
+<meta name="color-scheme" content="dark">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Night Owl: Sleep tracking wearable</title>
+<style>
+  :root {
+    --bg: #0a0d1a;
+    --bg-2: #0e1324;
+    --surface: #131a2e;
+    --surface-2: #1b2440;
+    --fg: #eef0f8;
+    --muted: #b4bdd6;
+    --accent: #f5c26b;
+    --accent-ink: #0a0d1a;
+    --line: #2a3556;
+    --control-line: #7a88b3;
+    --focus: #ffd98a;
+    --deep: #7c8cff;
+    --rem: #f5a3c7;
+    --light: #6fd3c4;
+    --awake: #f5c26b;
+    color-scheme: dark;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 1rem;
+    line-height: 1.6;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background:
+      radial-gradient(1200px 600px at 85% -10%, rgba(124, 140, 255, 0.18), transparent 60%),
+      radial-gradient(900px 500px at -10% 30%, rgba(245, 194, 107, 0.10), transparent 60%),
+      var(--bg);
+    pointer-events: none;
+  }
+
+  img, svg { max-width: 100%; }
+
+  a { color: var(--accent); text-underline-offset: 3px; }
+  a:hover { color: #ffe0a3; }
+
+  :focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  .skip-link {
+    position: absolute;
+    left: 16px;
+    top: -100px;
+    z-index: 100;
+    background: var(--accent);
+    color: var(--accent-ink);
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .skip-link:focus { top: 12px; }
+
+  .wrap {
+    max-width: 1120px;
+    margin: 0 auto;
+  }
+
+  /* Header */
+  .site-header {
+    padding-block: 20px;
+  }
+  .site-header .wrap {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 24px;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--fg);
+    text-decoration: none;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    font-size: 1.05rem;
+  }
+  .brand:hover { color: var(--fg); }
+  .brand-mark { width: 28px; height: 28px; flex: none; }
+
+  .site-nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 22px;
+  }
+  .site-nav a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.95rem;
+    padding: 6px 2px;
+    display: inline-block;
+  }
+  .site-nav a:hover { color: var(--fg); text-decoration: underline; text-underline-offset: 4px; }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 12px 22px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    font: inherit;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+  .btn-primary:hover { background: #ffd58a; color: var(--accent-ink); }
+  .btn-ghost {
+    background: transparent;
+    color: var(--fg);
+    border-color: var(--control-line);
+  }
+  .btn-ghost:hover { border-color: var(--fg); color: var(--fg); }
+
+  /* Hero */
+  .hero {
+    padding-block: clamp(40px, 8vw, 96px) clamp(56px, 9vw, 112px);
+  }
+  .hero .wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: clamp(32px, 5vw, 64px);
+    align-items: center;
+  }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 18px;
+    padding: 6px 12px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    color: var(--muted);
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background: rgba(19, 26, 46, 0.6);
+  }
+  .eyebrow::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 12px var(--accent);
+  }
+  h1 {
+    font-family: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, "Times New Roman", serif;
+    font-weight: 500;
+    font-size: clamp(2.4rem, 6vw, 4.4rem);
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    margin: 0 0 22px;
+  }
+  h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+  .lead {
+    font-size: clamp(1.05rem, 2vw, 1.2rem);
+    color: var(--muted);
+    max-width: 36em;
+    margin: 0 0 32px;
+  }
+  .cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .fine-print {
+    margin: 18px 0 0;
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+
+  /* Device art (decorative) */
+  .device-stage {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    width: 100%;
+    max-width: 440px;
+    justify-self: center;
+  }
+  .device-stage svg { width: 100%; height: auto; display: block; }
+
+  /* Sections */
+  section.block {
+    padding-block: clamp(56px, 8vw, 104px);
+    border-top: 1px solid var(--line);
+  }
+  .section-head {
+    max-width: 680px;
+    margin-bottom: 40px;
+  }
+  .kicker {
+    color: var(--accent);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin: 0 0 12px;
+  }
+  h2 {
+    font-family: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, "Times New Roman", serif;
+    font-weight: 500;
+    font-size: clamp(1.9rem, 4vw, 2.8rem);
+    line-height: 1.15;
+    margin: 0 0 14px;
+  }
+  .section-head p { color: var(--muted); margin: 0; }
+
+  h3 {
+    font-size: 1.15rem;
+    margin: 0 0 8px;
+    line-height: 1.3;
+  }
+
+  /* Features */
+  .feature-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    gap: 16px;
+  }
+  .feature {
+    background: linear-gradient(180deg, var(--surface-2), var(--surface));
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 26px;
+    min-width: 0;
+  }
+  .feature-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    background: rgba(245, 194, 107, 0.12);
+    color: var(--accent);
+    margin-bottom: 18px;
+  }
+  .feature-icon svg { width: 22px; height: 22px; }
+  .feature p { margin: 0; color: var(--muted); font-size: 0.97rem; }
+
+  /* Sleep report */
+  .report {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    gap: 24px;
+    align-items: stretch;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: clamp(20px, 4vw, 32px);
+    min-width: 0;
+  }
+  .card-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px 16px;
+    margin-bottom: 16px;
+  }
+  .card-head h3 { margin: 0; }
+  .muted { color: var(--muted); }
+  .score {
+    font-size: 2.6rem;
+    font-weight: 600;
+    line-height: 1;
+    color: var(--accent);
+    margin: 0;
+  }
+  .score small {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--muted);
+    margin-left: 6px;
+  }
+
+  .hypnogram {
+    width: 100%;
+    height: auto;
+    display: block;
+    overflow: visible;
+  }
+  .hypnogram .grid-line { stroke: var(--line); stroke-width: 1; }
+  .hypnogram .trace { fill: none; stroke: var(--light); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+  .hypnogram text { fill: var(--muted); font-size: 13px; font-family: inherit; }
+
+  .stage-list {
+    list-style: none;
+    margin: 20px 0 0;
+    padding: 0;
+    display: grid;
+    gap: 12px;
+  }
+  .stage-list li {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.97rem;
+  }
+  .swatch {
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+    display: inline-block;
+  }
+  .bar {
+    height: 8px;
+    border-radius: 999px;
+    background: var(--bg-2);
+    overflow: hidden;
+    min-width: 0;
+  }
+  .bar > span {
+    display: block;
+    height: 100%;
+    border-radius: 999px;
+  }
+  .stage-time {
+    font-variant-numeric: tabular-nums;
+    color: var(--fg);
+    white-space: nowrap;
+  }
+
+  .tips { display: grid; gap: 18px; }
+  .tip {
+    padding: 18px 20px;
+    border-radius: 14px;
+    background: var(--bg-2);
+    border: 1px solid var(--line);
+  }
+  .tip p { margin: 0; color: var(--muted); font-size: 0.97rem; }
+
+  /* Steps */
+  .steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    gap: 32px;
+    counter-reset: step;
+  }
+  .steps li {
+    position: relative;
+    padding-top: 56px;
+    min-width: 0;
+    border-top: 1px solid var(--line);
+  }
+  .steps li::before {
+    counter-increment: step;
+    content: counter(step, decimal-leading-zero);
+    position: absolute;
+    top: 18px;
+    left: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.6rem;
+    color: var(--accent);
+  }
+  .steps p { margin: 0; color: var(--muted); }
+
+  /* Details (FAQ) */
+  .faq { max-width: 760px; }
+  details {
+    border-bottom: 1px solid var(--line);
+    padding: 4px 0;
+  }
+  details:first-child { border-top: 1px solid var(--line); }
+  summary {
+    cursor: pointer;
+    list-style: none;
+    padding: 18px 40px 18px 0;
+    position: relative;
+    font-weight: 600;
+    font-size: 1.05rem;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after {
+    content: "+";
+    position: absolute;
+    right: 4px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: var(--accent);
+    line-height: 1;
+  }
+  details[open] summary::after { content: "\2212"; }
+  details p {
+    margin: 0 0 20px;
+    color: var(--muted);
+  }
+  summary:focus-visible { border-radius: 6px; }
+
+  /* Waitlist */
+  .waitlist {
+    background:
+      radial-gradient(600px 300px at 100% 0%, rgba(245, 194, 107, 0.16), transparent 70%),
+      linear-gradient(180deg, var(--surface-2), var(--surface));
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    padding: clamp(28px, 6vw, 56px);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 32px;
+    align-items: center;
+  }
+  .waitlist h2 { margin-bottom: 12px; }
+  .waitlist p { margin: 0; color: var(--muted); }
+
+  form.signup { min-width: 0; }
+  .field-label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .field-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .field-row input {
+    flex: 1 1 220px;
+    min-width: 0;
+    min-height: 48px;
+    padding: 12px 16px;
+    border-radius: 999px;
+    border: 1px solid var(--control-line);
+    background: var(--bg-2);
+    color: var(--fg);
+    font: inherit;
+  }
+  .field-row input::placeholder { color: #9aa6c8; opacity: 1; }
+  .field-row input:focus {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+    border-color: var(--focus);
+  }
+  .hint {
+    margin: 10px 0 0;
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+  .error {
+    margin: 10px 0 0;
+    font-size: 0.95rem;
+    color: #ffb4a8;
+    font-weight: 600;
+  }
+  .status {
+    margin: 14px 0 0;
+    min-height: 1.6em;
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  /* Footer */
+  .site-footer {
+    border-top: 1px solid var(--line);
+    padding-block: 36px 48px;
+    color: var(--muted);
+    font-size: 0.92rem;
+  }
+  .site-footer .wrap {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 16px 24px;
+  }
+  .site-footer ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+  }
+  .site-footer a { color: var(--muted); }
+  .site-footer a:hover { color: var(--fg); }
+
+  /* Responsive */
+  @media (max-width: 860px) {
+    .hero .wrap,
+    .report,
+    .waitlist {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .device-stage { max-width: 340px; order: -1; }
+    .hero .copy { order: 0; }
+  }
+
+  @media (max-width: 520px) {
+    .site-nav ul { gap: 4px 16px; }
+    .btn { width: 100%; }
+    .cta-row .btn { flex: 1 1 100%; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Night Owl home">
+      <svg class="brand-mark" viewBox="0 0 28 28" aria-hidden="true" focusable="false">
+        <circle cx="14" cy="14" r="13" fill="none" stroke="#f5c26b" stroke-width="2"/>
+        <path d="M18.5 16.8A6.6 6.6 0 0 1 11.2 9.5a6.6 6.6 0 1 0 7.3 7.3z" fill="#f5c26b"/>
+      </svg>
+      Night Owl
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <ul>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#report">Sleep report</a></li>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#waitlist">Join waitlist</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- Hero -->
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div class="copy">
+        <p class="eyebrow">Now taking waitlist sign-ups</p>
+        <h1 id="hero-title">Sleep that <em>finally</em> makes sense.</h1>
+        <p class="lead">Night Owl is a slim, all-night wearable that reads your sleep stages, wakes you in your lightest window, and walks you into bed with a calm wind-down routine.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#waitlist">Join the waitlist</a>
+          <a class="btn btn-ghost" href="#report">See a sample report</a>
+        </div>
+        <p class="fine-print">Free shipping in the first wave. Cancel any time before we ship.</p>
+      </div>
+
+      <div class="device-stage" aria-hidden="true">
+        <svg viewBox="0 0 400 400" focusable="false">
+          <defs>
+            <radialGradient id="glow" cx="50%" cy="45%" r="55%">
+              <stop offset="0%" stop-color="#f5c26b" stop-opacity="0.35"/>
+              <stop offset="60%" stop-color="#7c8cff" stop-opacity="0.12"/>
+              <stop offset="100%" stop-color="#7c8cff" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="band" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#2a3556"/>
+              <stop offset="100%" stop-color="#131a2e"/>
+            </linearGradient>
+            <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#ffe3a6"/>
+              <stop offset="100%" stop-color="#d9934a"/>
+            </linearGradient>
+          </defs>
+          <circle cx="200" cy="200" r="190" fill="url(#glow)"/>
+          <circle cx="200" cy="200" r="150" fill="none" stroke="#2a3556" stroke-width="1"/>
+          <circle cx="200" cy="200" r="118" fill="none" stroke="#2a3556" stroke-width="1" stroke-dasharray="2 6"/>
+          <rect x="150" y="60" width="100" height="280" rx="50" fill="url(#band)" stroke="#3a4670" stroke-width="1.5"/>
+          <circle cx="200" cy="200" r="46" fill="#0a0d1a" stroke="url(#ring)" stroke-width="5"/>
+          <path d="M214 214a26 26 0 1 1-30-30 20 20 0 0 0 30 30z" fill="#f5c26b"/>
+          <circle cx="262" cy="150" r="3" fill="#f5c26b"/>
+          <circle cx="118" cy="268" r="2.5" fill="#7c8cff"/>
+          <circle cx="282" cy="262" r="2" fill="#f5a3c7"/>
+          <circle cx="110" cy="120" r="2" fill="#eef0f8"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="block" id="features" aria-labelledby="features-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">What it does</p>
+        <h2 id="features-title">Four things, done quietly.</h2>
+        <p>No subscription tiers, no screen to stare at. Night Owl works in the background and tells you what mattered in the morning.</p>
+      </div>
+
+      <ul class="feature-grid">
+        <li class="feature">
+          <div class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+              <path d="M3 12h3l2-6 4 12 2-6h7"/>
+            </svg>
+          </div>
+          <h3>Sleep stage tracking</h3>
+          <p>See deep, light, REM and awake time for every night, based on heart rate and movement.</p>
+        </li>
+        <li class="feature">
+          <div class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+              <circle cx="12" cy="12" r="8"/>
+              <path d="M12 8v4l2.5 2"/>
+            </svg>
+          </div>
+          <h3>Smart wake window</h3>
+          <p>Choose a 30-minute window. Night Owl gives a soft vibration in your lightest sleep inside it.</p>
+        </li>
+        <li class="feature">
+          <div class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+              <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>
+            </svg>
+          </div>
+          <h3>Wind-down routine</h3>
+          <p>Guided breathing and a gradual dimming schedule that starts an hour before your bedtime.</p>
+        </li>
+        <li class="feature">
+          <div class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+              <rect x="3.5" y="4.5" width="17" height="16" rx="3"/>
+              <path d="M3.5 9.5h17M8 3v3M16 3v3"/>
+            </svg>
+          </div>
+          <h3>Weekly trends</h3>
+          <p>Spot patterns across weeks, such as how late dinners or long screen evenings affect your deep sleep.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Sleep report -->
+  <section class="block" id="report" aria-labelledby="report-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Morning report</p>
+        <h2 id="report-title">Your night, in one glance.</h2>
+        <p>Below is a sample night. Each line shows one stage of sleep across the night, and the table lists the totals in plain text.</p>
+      </div>
+
+      <div class="report">
+        <figure class="card" style="margin:0">
+          <div class="card-head">
+            <h3>Sample night, Tuesday</h3>
+            <p class="score" aria-label="Sleep score 86 out of 100">86<small>sleep score</small></p>
+          </div>
+
+          <svg class="hypnogram" viewBox="0 0 600 200" role="img" aria-labelledby="hyp-title hyp-desc">
+            <title id="hyp-title">Hypnogram for a sample night</title>
+            <desc id="hyp-desc">Sleep moves between awake, REM, light and deep stages from 11:00 pm to 7:00 am. Deep sleep is concentrated in the first half of the night. The stage totals are listed beneath the chart.</desc>
+            <line class="grid-line" x1="60" y1="20" x2="600" y2="20"/>
+            <line class="grid-line" x1="60" y1="60" x2="600" y2="60"/>
+            <line class="grid-line" x1="60" y1="100" x2="600" y2="100"/>
+            <line class="grid-line" x1="60" y1="140" x2="600" y2="140"/>
+            <text x="0" y="24">Awake</text>
+            <text x="0" y="64">REM</text>
+            <text x="0" y="104">Light</text>
+            <text x="0" y="144">Deep</text>
+            <path class="trace" d="M60 100H100V140H170V100H210V60H250V100H290V140H360V100H390V20H410V100H440V60H480V100H520V140H560V100H600V100"/>
+            <text x="60" y="186">11 pm</text>
+            <text x="300" y="186" text-anchor="middle">3 am</text>
+            <text x="600" y="186" text-anchor="end">7 am</text>
+          </svg>
+
+          <ul class="stage-list">
+            <li>
+              <span class="swatch" style="background:var(--deep)" aria-hidden="true"></span>
+              <span>Deep sleep</span>
+              <span class="stage-time">1 h 42 m</span>
+            </li>
+            <li>
+              <span class="swatch" style="background:var(--light)" aria-hidden="true"></span>
+              <span>Light sleep</span>
+              <span class="stage-time">3 h 49 m</span>
+            </li>
+            <li>
+              <span class="swatch" style="background:var(--rem)" aria-hidden="true"></span>
+              <span>REM sleep</span>
+              <span class="stage-time">1 h 58 m</span>
+            </li>
+            <li>
+              <span class="swatch" style="background:var(--awake)" aria-hidden="true"></span>
+              <span>Awake</span>
+              <span class="stage-time">13 m</span>
+            </li>
+          </ul>
+        </figure>
+
+        <aside class="card" aria-labelledby="tips-title">
+          <div class="card-head">
+            <h3 id="tips-title">Tonight's notes</h3>
+          </div>
+          <div class="tips">
+            <div class="tip">
+              <h3>Deep sleep was strong</h3>
+              <p>Most of your deep sleep came before 2 am, which is typical after a day with a good amount of movement.</p>
+            </div>
+            <div class="tip">
+              <h3>Try a cooler room</h3>
+              <p>Your awake time rose after 5 am. A slightly lower room temperature may help you stay asleep longer.</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="block" id="how" aria-labelledby="how-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">How it works</p>
+        <h2 id="how-title">Three steps, then you're done.</h2>
+      </div>
+      <ol class="steps">
+        <li>
+          <h3>Wear it to bed</h3>
+          <p>Night Owl is a soft, lightweight band that sits on your wrist. Forget it is there.</p>
+        </li>
+        <li>
+          <h3>Sleep as usual</h3>
+          <p>It records heart rate, movement and stages in the background. Nothing to start or stop.</p>
+        </li>
+        <li>
+          <h3>Read your morning report</h3>
+          <p>Open the app for a short summary, and pick one small change for tomorrow night.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="block" id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Questions</p>
+        <h2 id="faq-title">Good questions, straight answers.</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>Does Night Owl need a subscription?</summary>
+          <p>No. The device, the app and the sleep reports are included. We will tell you about any optional features before they launch.</p>
+        </details>
+        <details>
+          <summary>Is it comfortable to sleep in?</summary>
+          <p>The band is designed for side and back sleepers. It is made from a soft fabric and weighs under 20 grams.</p>
+        </details>
+        <details>
+          <summary>How long does the battery last?</summary>
+          <p>Night Owl is designed to run for several nights on one charge. Charging takes about an hour, so you can top it up during the day.</p>
+        </details>
+        <details>
+          <summary>Who sees my sleep data?</summary>
+          <p>Only you. Your data stays on your device and in your account, and you can delete it at any time from the app.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Waitlist -->
+  <section class="block" id="waitlist" aria-labelledby="waitlist-title">
+    <div class="wrap">
+      <div class="waitlist">
+        <div>
+          <h2 id="waitlist-title">Be first in the nest.</h2>
+          <p>Join the waitlist and we will email you when your preorder window opens. No spam, and you can leave at any time.</p>
+        </div>
+
+        <form class="signup" id="signup-form" novalidate>
+          <label class="field-label" for="email">Email address</label>
+          <div class="field-row">
+            <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="email-hint email-error" placeholder="you@example.com">
+            <button class="btn btn-primary" type="submit">Join the waitlist</button>
+          </div>
+          <p class="hint" id="email-hint">We will only use this address for launch news.</p>
+          <p class="error" id="email-error" hidden>Please enter an email address in the format name@example.com.</p>
+          <p class="status" id="signup-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p style="margin:0">&copy; 2026 Night Owl. Sleep data is for wellness, not medical diagnosis.</p>
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#waitlist">Waitlist</a></li>
+      </ul>
+    </nav>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var form = document.getElementById('signup-form');
+    var input = document.getElementById('email');
+    var error = document.getElementById('email-error');
+    var status = document.getElementById('signup-status');
+    var pattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      var value = input.value.trim();
+
+      if (!pattern.test(value)) {
+        error.hidden = false;
+        input.setAttribute('aria-invalid', 'true');
+        status.textContent = '';
+        input.focus();
+        return;
+      }
+
+      error.hidden = true;
+      input.removeAttribute('aria-invalid');
+      status.textContent = 'Thanks, you are on the list. We will be in touch.';
+      form.reset();
+    });
+
+    input.addEventListener('input', function () {
+      if (!error.hidden && pattern.test(input.value.trim())) {
+        error.hidden = true;
+        input.removeAttribute('aria-invalid');
+      }
+    });
+  })();
+</script>
+
+</body>
+</html>

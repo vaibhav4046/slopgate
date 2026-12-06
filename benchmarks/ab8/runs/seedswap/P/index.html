@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Seed Swap: community garden and seed library</title>
+<meta name="description" content="Seed Swap is a community garden and seed library. Borrow heirloom seed, grow it through the season, and return seed for the next neighbour.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#0e110f;--surface:#191d1a;--ink:#eaf5ec;--muted:#b7c0b9;--heading:#eaf5ec;
+  --link:#f9b329;--accent:#f9b329;--fill:#f9b329;--fill-hover:#fecc7b;--on-fill:#161107;
+  --accent2:#6f9fe8;--line:#313933;
+  --font-display:"Space Mono",monospace;--font-body:"Atkinson Hyperlegible",sans-serif;
+  --w-display:700;
+  --step-n1:clamp(0.875rem,0.8721rem + 0.0143vw,0.885rem);
+  --step-0:clamp(1rem,0.9823rem + 0.0886vw,1.062rem);
+  --step-1:clamp(1.447rem,1.0336rem + 2.0671vw,2.894rem);
+  --step-2:clamp(1.736rem,1.24rem + 2.48vw,3.472rem);
+  --step-3:clamp(2.083rem,1.4876rem + 2.9771vw,4.167rem);
+  --step-4:clamp(2.5rem,1.7857rem + 3.5714vw,5rem);
+  --lh-display:0.95;--track-display:-0.025em;--lh-body:1.5;
+  --s-2:0.5rem;--s-3:0.75rem;--s-4:1rem;--s-5:1.5rem;--s-6:2rem;--s-7:3rem;--s-8:4rem;
+  --section-pad:clamp(3rem,2rem + 3vw,6rem);
+  --measure:60ch;--gap:var(--s-5);
+  --d-fast:150ms;--d-base:220ms;--d-slow:400ms;
+  --e-out:cubic-bezier(.2,.8,.2,1);--e-inout:cubic-bezier(.4,0,.2,1);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background-color:var(--bg);color:var(--ink);
+  font-family:var(--font-body);font-size:var(--step-0);line-height:var(--lh-body);text-wrap:pretty;
+  padding-inline-start:max(16px,env(safe-area-inset-left,0px));
+  padding-inline-end:max(16px,env(safe-area-inset-right,0px));
+  overflow-x:clip;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background-image:linear-gradient(rgb(49 57 51/0.55) 1px,transparent 1px),linear-gradient(90deg,rgb(49 57 51/0.55) 1px,transparent 1px);
+  background-size:32px 32px;
+}
+h1,h2,h3{
+  font-family:var(--font-display);font-weight:var(--w-display);line-height:var(--lh-display);
+  letter-spacing:var(--track-display);color:var(--heading);margin:0 0 var(--s-5);text-wrap:balance;
+}
+h1{font-size:var(--step-4)}
+h2{font-size:var(--step-3)}
+h3{font-size:var(--step-1)}
+p,li,dd{max-width:var(--measure)}
+p{margin:0 0 var(--s-4)}
+section{padding-block:var(--section-pad)}
+main{display:block}
+a{color:var(--link);text-underline-offset:.2em}
+a:hover{color:var(--ink)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+img,svg{display:block;max-inline-size:100%;block-size:auto}
+
+/* Skip link */
+.skip{position:absolute;left:-999px;top:0;z-index:20;padding:.75em 1em;background:var(--fill);color:var(--on-fill);font-weight:600;text-decoration:none}
+.skip:focus{left:1rem;top:1rem}
+
+/* Header and nav */
+.site-header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s-3);padding-block:var(--s-4);border-bottom:1px solid var(--line)}
+.brand{margin:0;font-family:var(--font-display);font-weight:700;font-size:var(--step-0)}
+.brand a{color:var(--heading);text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+nav ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-2) var(--s-3)}
+nav a{display:inline-flex;align-items:center;min-height:44px;padding-inline:.5rem}
+
+/* Terminal and buttons */
+.hero{min-block-size:64svh;padding-block:clamp(3rem,6vw,6rem) clamp(4rem,7vw,8rem)}
+.hero-grid{display:grid;gap:var(--s-7);align-items:center}
+.hero-grid>*{min-width:0}
+@media (min-width:60rem){.hero-grid{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}}
+.cursor{display:inline-block;width:.55em;height:.85em;background:var(--accent);vertical-align:-.08em;margin-inline-start:.1em}
+@media (prefers-reduced-motion:no-preference){
+  .cursor{animation:blink 1.06s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+}
+.lede{font-size:var(--step-0)}
+.actions{display:flex;flex-wrap:wrap;gap:var(--s-4);align-items:center;margin-block:var(--s-5)}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.75em 1.4em;
+  border:2px solid var(--ink);border-radius:0;background:var(--fill);color:var(--on-fill);
+  font:600 var(--step-0)/1 var(--font-body);text-decoration:none;cursor:pointer;
+  transition:transform var(--d-fast) var(--e-out),background-color var(--d-fast);
+}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn:active{transform:translate3d(0,1px,0)}
+.text-link{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+.term{
+  margin:0;background:var(--surface);border:1px solid var(--line);padding:var(--s-5);
+  font-family:var(--font-display);font-size:var(--step-n1);line-height:1.6;color:var(--ink);
+  white-space:pre-wrap;overflow-wrap:anywhere;max-inline-size:100%;
+}
+.term .prompt{color:var(--accent)}
+.term .note{color:var(--muted)}
+pre code{white-space:inherit}
+
+/* Hero entrance: edge wipe */
+@media (prefers-reduced-motion:no-preference){
+  .rv{animation:wipe var(--d-base) var(--e-inout) both;animation-delay:calc(var(--i,0)*60ms)}
+  @keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(-.5em)}}
+}
+
+/* Scroll reveal for direct children of sections in main */
+@media (prefers-reduced-motion:no-preference){
+  @supports (animation-timeline:view()){
+    main section>*{animation:reveal linear forwards;animation-timeline:view();animation-range:entry 0% entry 40%}
+    @keyframes reveal{from{transform:translate3d(0,1.5rem,0)}}
+  }
+}
+
+/* Masonry */
+.g{column-width:18rem;column-gap:var(--s-5)}
+.g>*{break-inside:avoid;margin-block-end:var(--s-5);min-width:0}
+.card{background:var(--surface);border:1px solid var(--line);padding:var(--s-5)}
+.card p:last-child{margin-bottom:0}
+@media (max-width:48rem){
+  .g{display:grid;grid-template-columns:minmax(0,1fr);column-width:auto}
+  .g>*{grid-column:1/-1}
+}
+
+/* Figures */
+figure{margin:0 0 var(--s-5);min-width:0}
+figure img{border:1px solid var(--line)}
+figcaption{font-size:var(--step-n1);color:var(--muted);margin-block-start:var(--s-2)}
+figcaption a{color:var(--link)}
+
+/* Lists and definitions */
+ol.steps,ul.points{padding-inline-start:1.25rem;margin:0 0 var(--s-5)}
+ol.steps li,ul.points li{margin-block-end:var(--s-3);max-width:var(--measure)}
+dl.specs{margin:0}
+dl.specs div{border-top:1px solid var(--line);padding-block:var(--s-4);display:grid;gap:var(--s-2)}
+@media (min-width:48rem){dl.specs div{grid-template-columns:minmax(0,14rem) minmax(0,1fr);gap:var(--s-5)}}
+dt{font-family:var(--font-display);font-weight:700;color:var(--heading)}
+dd{margin:0}
+
+.band{display:grid;gap:var(--s-7)}
+@media (min-width:60rem){.band{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
+.band>*{min-width:0}
+
+footer{border-top:1px solid var(--line);padding-block:var(--s-6)}
+footer nav ul{gap:0 var(--s-3)}
+footer a{display:inline-flex;align-items:center;min-height:44px}
+
+@media (prefers-contrast:more){:root{--muted:var(--ink);--line:currentColor}}
+@media (forced-colors:active){.btn{border:1px solid}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+body{font-size:clamp(1rem,.95rem + .25vw,1.125rem)}
+body{font-family:"Atkinson Hyperlegible",sans-serif}h1,h2,h3{font-family:"Space Mono",monospace}
+:root{--step-0:1rem;--step-1:1.25rem;--step-2:1.563rem;--step-3:1.953rem;--step-4:2.441rem;--step-5:3.052rem;}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+
+<header class="site-header">
+  <p class="brand"><a href="#top">Seed Swap</a></p>
+  <nav aria-label="Main">
+    <ul>
+      <li><a href="#borrow">Borrow</a></li>
+      <li><a href="#donate">Donate</a></li>
+      <li><a href="#work">Work days</a></li>
+      <li><a href="#plots">Plots</a></li>
+      <li><a href="#visit">Visit</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="content">
+
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <h1 id="hero-title" class="rv" style="--i:0">Borrow a seed, grow it, return some.<span class="cursor" aria-hidden="true"></span></h1>
+        <p class="lede rv" style="--i:1">Seed Swap is a community garden and seed library. Take home heirloom seed, grow it through the season, and return seed from your best plants for the next neighbour.</p>
+        <div class="actions rv" style="--i:2">
+          <a class="btn" href="#borrow">Start with a borrowed seed</a>
+          <a class="text-link" href="#work">See work days</a>
+        </div>
+      </div>
+      <pre class="term rv" style="--i:3"><span class="prompt">$</span> seedswap borrow "Brandywine tomato"
+Borrowed: 1 packet
+Labelled: variety, grower, year
+<span class="note"># Save seed from your best plant and
+# return it at the next swap.</span>
+
+<span class="prompt">$</span> seedswap return --packet 1
+Thank you. Your seed is on the shelf.</pre>
+    </div>
+  </section>
+
+  <section aria-labelledby="what-title">
+    <h2 id="what-title">What we do</h2>
+    <div class="g">
+      <article class="card" id="borrow">
+        <h3>Borrow</h3>
+        <p>Take home a packet of heirloom seed from the library shelves. Every packet is labelled with its variety, the grower who saved it, and the year, so you know what you are planting.</p>
+      </article>
+      <article class="card" id="donate">
+        <h3>Donate</h3>
+        <p>Saved your own seed? Bring clean, dry seed in labelled envelopes. Donations are checked before they go on the shelf.</p>
+      </article>
+      <article class="card" id="work">
+        <h3>Work days</h3>
+        <p>Volunteers weed, water, build beds and tidy the seed room together. Come once, or come every week. Gloves and a water bottle are all you need to bring.</p>
+      </article>
+      <article class="card" id="plots">
+        <h3>Garden plots</h3>
+        <p>Rent a bed in the shared garden for a season. Plots are assigned as they become free. Ask at the seed table about the waiting list.</p>
+      </article>
+      <article class="card">
+        <h3>Learn to save seed</h3>
+        <p>Short sessions cover drying, cleaning and storing seed, so it stays viable from one season to the next.</p>
+      </article>
+      <article class="card">
+        <h3>Why return seed?</h3>
+        <p>Heirloom varieties only stay true to type while people keep growing and saving them. Each returned packet keeps a variety on the shelf for the next grower.</p>
+      </article>
+    </div>
+  </section>
+
+  <section aria-labelledby="proof-title">
+    <h2 id="proof-title">Seed kept by the people who grew it</h2>
+    <div class="band">
+      <div>
+        <ul class="points">
+          <li>Each packet names the grower who saved the seed.</li>
+          <li>Seed is kept in dry, labelled jars between swaps.</li>
+          <li>Returned seed comes from plants grown in this garden or by members at home.</li>
+        </ul>
+      </div>
+      <figure>
+        <img src="https://cdn.stocksnap.io/img-thumbs/960w/I5S20VPNF1.jpg" width="960" height="640" alt="Dry bean seeds spread on a surface, ready to be sorted and labelled." loading="lazy">
+        <figcaption>Photo: <a href="https://stocksnap.io/photo/beans-seeds-I5S20VPNF1" rel="noopener">Matthew Henry</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license noopener">CC0</a>, via Openverse</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section aria-labelledby="details-title">
+    <h2 id="details-title">How a swap works</h2>
+    <div class="band">
+      <ol class="steps">
+        <li>Pick a packet from the shelf and note it on the sign-out card.</li>
+        <li>Grow the plants through the season, keeping a few of the best.</li>
+        <li>Return seed from those plants at the next swap, with a short note on how they grew.</li>
+      </ol>
+      <figure>
+        <img src="https://cdn.stocksnap.io/img-thumbs/960w/WV6Q25F8ZJ.jpg" width="960" height="640" alt="Potted plants and gardening containers set out in a row." loading="lazy">
+        <figcaption>Photo: <a href="https://stocksnap.io/photo/gardening-pots-WV6Q25F8ZJ" rel="noopener">Neslihan Gunaydin</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license noopener">CC0</a>, via Openverse</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section aria-labelledby="specs-title">
+    <h2 id="specs-title">What to bring and what to expect</h2>
+    <dl class="specs">
+      <div>
+        <dt>Who it is for</dt>
+        <dd>Anyone in the neighbourhood, from first-time growers to people who have saved seed for years.</dd>
+      </div>
+      <div>
+        <dt>Cost</dt>
+        <dd>Borrowing seed and joining work days are free.</dd>
+      </div>
+      <div>
+        <dt>Bring</dt>
+        <dd>Labelled envelopes for any seed you return. Gardening tools are shared; bring your own gloves if you have a pair.</dd>
+      </div>
+    </dl>
+  </section>
+
+  <section id="visit" aria-labelledby="visit-title">
+    <h2 id="visit-title">Come to a work day</h2>
+    <p>The next work day and seed swap dates are posted at the garden gate and on the seed library board. Bring a question about seed and a pair of hands.</p>
+    <div class="actions">
+      <a class="btn" href="#work">See what work days involve</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <nav aria-label="Footer">
+    <ul>
+      <li><a href="#borrow">Borrow</a></li>
+      <li><a href="#donate">Donate</a></li>
+      <li><a href="#work">Work days</a></li>
+      <li><a href="#plots">Plots</a></li>
+      <li><a href="#top">Back to top</a></li>
+    </ul>
+  </nav>
+  <p style="margin-top:var(--s-4)">Seed Swap, a community garden and seed library.</p>
+</footer>
+</body>
+</html>

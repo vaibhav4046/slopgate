@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ironbridge Brewing Co</title>
+<meta name="description" content="Ironbridge Brewing Co is a craft brewery with a taproom. Plan your visit and sign up for news.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Darker+Grotesque:wght@500;800&family=Archivo:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#f9f9f6;--surface:#eeedeb;--ink:#230c1f;--muted:#644d5e;--heading:#230c1f;--link:#ad389a;--accent:#ad389a;--fill:#bb46a7;--fill-hover:#aa3597;--on-fill:#ffffff;--accent2:#c9ba40;--line:#cac8bd;--font-display:"Darker Grotesque",sans-serif;--font-body:"Archivo",sans-serif;--font-mono:"Space Mono",monospace;--w-display:800;--step-n1:0.875rem;--step-0:clamp(1rem,0.9643rem + 0.1786vw,1.125rem);--step-1:clamp(1.05rem,0.9963rem + 0.2686vw,1.238rem);--step-2:clamp(1.05rem,0.9454rem + 0.5229vw,1.416rem);--step-3:clamp(1.146rem,0.8186rem + 1.6371vw,2.292rem);--step-4:clamp(1.854rem,1.3243rem + 2.6486vw,3.708rem);--step-5:clamp(3rem,2.1429rem + 4.2857vw,6rem);--lh-display:1.15;--track-display:0em;--lh-body:1.7;--s-1:.25rem;--s-2:0.5rem;--s-3:0.75rem;--s-4:1rem;--s-5:1.5rem;--s-6:2rem;--s-7:3rem;--s-8:4rem;--section-pad:clamp(3rem,2rem + 3vw,6rem);--hero-min:64svh;--measure:60ch;--gap:var(--s-5);--r-card:0;--shadow:6px 6px 0 var(--ink);--d-fast:150ms;--d-base:200ms;--d-slow:360ms;--e-out:steps(4,end);--e-inout:steps(6,end)}
+*{box-sizing:border-box}
+body{margin:0;background-color:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:var(--step-0);line-height:var(--lh-body);text-wrap:pretty;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px));overflow-x:clip}
+h1,h2,h3{font-family:var(--font-display);font-weight:var(--w-display);line-height:var(--lh-display);letter-spacing:var(--track-display);color:var(--heading);margin:0 0 var(--s-5);text-wrap:balance}
+h1{font-size:var(--step-5)}h2{font-size:var(--step-3)}h3{font-size:var(--step-1)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgb(202 200 189/0.55) 1px,transparent 1px),linear-gradient(90deg,rgb(202 200 189/0.55) 1px,transparent 1px);background-size:32px 32px}
+.wrap{max-inline-size:1280px;margin-inline:auto}
+section{padding-block:clamp(4rem,7vw,8rem)}
+p,li{max-width:60ch}
+figure{margin:0}
+small,figcaption{font-size:var(--step-n1);color:var(--muted)}
+a{color:var(--link);text-underline-offset:.2em}
+a:hover{color:var(--ink)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:auto}
+.skip:focus{left:1rem;top:1rem;z-index:5;background:var(--bg);color:var(--ink);padding:var(--s-3) var(--s-4);border:3px solid var(--ink)}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:var(--s-3) var(--s-5);border:3px solid var(--ink);border-radius:0;background:var(--fill);color:var(--on-fill);font:600 var(--step-0)/1 var(--font-body);text-decoration:none;cursor:pointer;box-shadow:5px 5px 0 var(--ink);transition:transform var(--d-fast) var(--e-out),background-color var(--d-fast),box-shadow var(--d-fast)}
+.btn:hover{background:var(--fill-hover);color:var(--on-fill);transform:translate3d(-2px,-2px,0);box-shadow:7px 7px 0 var(--ink)}
+.btn:active{transform:translate3d(5px,5px,0);box-shadow:0 0 0 var(--ink)}
+.btn:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+button.btn{font-family:var(--font-body)}
+.site-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s-3);padding-block:var(--s-3);border-block-end:3px solid var(--ink)}
+.wordmark{display:inline-flex;align-items:center;min-height:44px;font-family:var(--font-display);font-weight:800;font-size:var(--step-2);color:var(--ink);text-decoration:none;text-transform:uppercase;letter-spacing:-.01em}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-2)}
+nav a{position:relative;display:inline-flex;align-items:center;min-height:44px;padding-inline:.5rem;color:var(--ink);font-weight:700;text-decoration:none}
+nav a::after{content:"";position:absolute;inset-inline:.5rem;bottom:var(--s-2);height:4px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform var(--d-fast) var(--e-out)}
+nav a:hover::after,nav a:focus-visible::after{transform:scaleX(1)}
+.hero{min-block-size:var(--hero-min);padding-block:clamp(2rem,5vw,4rem) clamp(3rem,6vw,5rem);overflow:clip}
+.hero h1{font-size:clamp(4rem,1rem + 15vw,17rem);line-height:.82;text-transform:uppercase;letter-spacing:-.04em;margin:0 0 var(--s-4) -.05em;font-weight:800}
+.hero h1 .sub{display:block;font-size:.2em;line-height:1.1;letter-spacing:0;margin-block-start:var(--s-2)}
+.rule{border:0;border-block-start:6px solid var(--ink);margin:0}
+.g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s-5);border-block:3px double var(--ink);padding-block:var(--s-5)}
+.g>*{min-inline-size:0}
+.g>:first-child{grid-column:span 3;column-count:2;column-gap:var(--s-5)}
+.standfirst{font-family:var(--font-display);font-weight:500;font-size:var(--step-2);color:var(--heading)}
+.lead p{break-inside:avoid}
+.brief{border:3px solid var(--ink);background:var(--surface);padding:var(--s-4);box-shadow:var(--shadow);align-self:start}
+.brief h2{font-size:var(--step-2);margin-block-end:var(--s-4)}
+.brief dl{margin:0}
+.brief dt{font-weight:700}
+.brief dd{margin:0 0 var(--s-4)}
+.brief img,.frame img,.frame-sm img{display:block;width:100%;height:auto;border:3px solid var(--ink)}
+.frame img{box-shadow:var(--shadow)}
+.proof{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s-6);align-items:center}
+.proof>*{min-inline-size:0}
+.proof img{display:block;width:100%;height:auto;border:3px solid var(--ink);box-shadow:var(--shadow)}
+.points{list-style:none;padding:var(--s-5) 0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s-5);border-block:3px solid var(--ink);max-width:none}
+.points li{max-width:none;border:3px solid var(--ink);padding:var(--s-4);background:var(--bg)}
+.points li.lead-tile{grid-column:span 2;background:var(--surface)}
+.points h3{margin-block-end:var(--s-3)}
+.points p{margin:0}
+.facts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);border-block:3px solid var(--ink);margin:0}
+.facts dt,.facts dd{margin:0;padding:var(--s-4);border-block-end:1px solid var(--line)}
+.facts dt{font-weight:700}
+.signup{display:flex;flex-wrap:wrap;gap:var(--s-4);align-items:flex-end;margin-block-start:var(--s-5)}
+.field{flex:1 1 16rem;min-inline-size:0}
+.field label{display:block;font-weight:700;margin-block-end:var(--s-2)}
+.field input{display:block;width:100%;min-height:44px;padding:var(--s-3) var(--s-4);border:3px solid var(--ink);border-radius:0;background:var(--bg);color:var(--ink);font:inherit}
+.field input:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.status{min-block-size:1.7em;margin-block-start:var(--s-4);font-weight:700}
+.close{max-inline-size:44rem;margin-inline-start:auto;text-align:end;border-block:6px solid var(--ink)}
+.close p{font-family:var(--font-display);font-weight:500;font-size:var(--step-3);line-height:1.1;margin:0 0 var(--s-5);margin-inline-start:auto;color:var(--heading)}
+.close .btn{margin-inline-start:auto}
+footer{border-block-start:3px solid var(--ink);padding-block:var(--s-6)}
+footer .cols{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--s-5)}
+footer nav{flex-wrap:wrap}
+footer p{margin:0 0 var(--s-3)}
+@media (max-width:48rem){
+  .g{grid-template-columns:minmax(0,1fr)}
+  .g>:first-child{grid-column:1/-1;column-count:1}
+  .proof{grid-template-columns:minmax(0,1fr)}
+  .points{grid-template-columns:minmax(0,1fr)}
+  .points li.lead-tile{grid-column:1/-1}
+  .facts{grid-template-columns:minmax(0,1fr)}
+  .facts dd{border-block-end:3px solid var(--ink)}
+}
+.rv{animation:none}
+@media (prefers-reduced-motion:no-preference){.rv{animation:pop var(--d-base) steps(3,end) both;animation-delay:calc(var(--i,0)*90ms)}@keyframes pop{from{opacity:0;transform:translate3d(0,8px,0)}}}
+@media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){main section>*{animation:reveal linear forwards;animation-timeline:view();animation-range:entry 0% entry 40%}@keyframes reveal{from{transform:translate3d(0,1.5rem,0)}}}}
+@media (prefers-reduced-motion:reduce){.btn,nav a::after{transition:none}}
+@media (prefers-contrast:more){:root{--muted:var(--ink);--line:currentColor}}
+@media (forced-colors:active){.btn{border:1px solid}}
+body,p,li{line-height:1.7}h1,h2,h3{line-height:1.15}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<header class="site-head">
+  <a class="wordmark" href="#top">Ironbridge Brewing Co</a>
+  <nav aria-label="Main">
+    <a href="#taproom">Taproom</a>
+    <a href="#details">Details</a>
+    <a href="#visit">Visit</a>
+    <a href="#news">News</a>
+  </nav>
+  <a class="btn" href="#news">Join the list</a>
+</header>
+
+<main id="main">
+<section class="hero" aria-labelledby="hero-title">
+  <h1 id="hero-title" class="rv" style="--i:0">Ironbridge<span class="sub">Brewing Co.</span></h1>
+  <hr class="rule rv" style="--i:1">
+  <div class="g rv" style="--i:2">
+    <div class="lead">
+      <p class="standfirst">Ironbridge is a craft brewery with a taproom. We brew on site and pour our beer at the bar, so you can drink it where it was made.</p>
+      <p>Come in for a pint, a table, or a longer afternoon. The taproom is for anyone who likes good beer and a bit of company. Check the visit details before you come, and sign up for news to hear what is new on tap.</p>
+      <p><a class="btn" href="#visit">Plan your visit</a></p>
+    </div>
+    <aside class="brief" aria-labelledby="brief-title">
+      <h2 id="brief-title">Visit today</h2>
+      <figure>
+        <img src="https://cdn.stocksnap.io/img-thumbs/960w/EWO2FJILM1.jpg" width="960" height="640" alt="A glass of beer on a table" loading="eager" fetchpriority="high">
+        <figcaption>Photo: Tim Savage, CC0, via Openverse</figcaption>
+      </figure>
+      <dl>
+        <dt>Taproom hours</dt>
+        <dd>[Add opening hours]</dd>
+        <dt>Address</dt>
+        <dd>[Add street address]</dd>
+        <dt>Phone</dt>
+        <dd>[Add phone number]</dd>
+      </dl>
+    </aside>
+  </div>
+  <hr class="rule rv" style="--i:3">
+</section>
+
+<section id="taproom" class="proof" aria-labelledby="taproom-title">
+  <figure>
+    <img src="https://cdn.stocksnap.io/img-thumbs/960w/CS5KND10L2.jpg" width="960" height="640" alt="A beer tap at the bar" loading="lazy">
+    <figcaption>Photo: <a href="https://stocksnap.io/photo/beer-tap-CS5KND10L2" rel="noopener">Maciej Korsan</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license noopener">CC0</a>, via Openverse</figcaption>
+  </figure>
+  <div>
+    <h2 id="taproom-title">The taproom</h2>
+    <p>The taproom is the heart of Ironbridge. Pull up a stool at the bar, ask what is running, and take a glass to a table if you want to stay a while.</p>
+    <p>Beers rotate with the brewing schedule, so the tap list is never quite the same twice.</p>
+  </div>
+</section>
+
+<section id="details" aria-labelledby="details-title">
+  <h2 id="details-title">What you will find here</h2>
+  <ul class="points">
+    <li class="lead-tile">
+      <h3>Brewed in this building</h3>
+      <p>Every beer on tap is brewed on site. Ask the bar about the batch in your glass.</p>
+    </li>
+    <li>
+      <h3>Stay and drink</h3>
+      <p>Sit at the bar or at a table, whichever suits your visit.</p>
+    </li>
+    <li>
+      <h3>Rotating taps</h3>
+      <p>The list changes. Sign up for news to hear about new releases.</p>
+    </li>
+    <li>
+      <h3>Bring a group</h3>
+      <p>Come with friends. Ask at the bar about seating for a larger party.</p>
+    </li>
+  </ul>
+  <figure class="frame" style="margin-block-start:var(--s-6);max-inline-size:44rem">
+    <img src="https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvZnJiZWVyX2FsY29ob2xfYnJld19icmF1ZXItaW1hZ2Uta3liZWFtcG0uanBn.jpg" width="1024" height="768" alt="Brewhouse equipment in a brewery" loading="lazy">
+    <figcaption>Photo: <a href="https://www.rawpixel.com/image/6041555/photo-image-public-domain-interior-free" rel="noopener">rawpixel</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license noopener">CC0</a>, via Openverse</figcaption>
+  </figure>
+</section>
+
+<section id="visit" aria-labelledby="visit-title">
+  <h2 id="visit-title">Visit</h2>
+  <dl class="facts">
+    <dt>Address</dt>
+    <dd>[Add street address]</dd>
+    <dt>Opening hours</dt>
+    <dd>[Add opening hours]</dd>
+    <dt>Phone</dt>
+    <dd>[Add phone number]</dd>
+    <dt>Getting here</dt>
+    <dd>[Add directions or nearest transport]</dd>
+  </dl>
+</section>
+
+<section id="news" aria-labelledby="news-title">
+  <h2 id="news-title">Get news from the taproom</h2>
+  <p>New beers, events and opening changes, sent when there is something to say.</p>
+  <form class="signup" id="signup" novalidate>
+    <div class="field">
+      <label for="email">Email address</label>
+      <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-hint">
+      <small id="email-hint">We will only use this for taproom news.</small>
+    </div>
+    <button class="btn" type="submit">Sign up for news</button>
+  </form>
+  <p class="status" id="signup-status" role="status"></p>
+</section>
+
+<section class="close" aria-labelledby="close-title">
+  <h2 id="close-title" class="visually-hidden" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Closing</h2>
+  <p>Come in, grab a pint, and tell us what you think.</p>
+  <a class="btn" href="#visit">Plan your visit</a>
+</section>
+</main>
+
+<footer>
+  <div class="cols">
+    <div>
+      <p><strong>Ironbridge Brewing Co</strong></p>
+      <p>Craft beer, brewed and poured on site.</p>
+      <p>[Add address] &middot; [Add phone]</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="#taproom">Taproom</a>
+      <a href="#details">Details</a>
+      <a href="#visit">Visit</a>
+      <a href="#news">News</a>
+      <a href="#top">Back to top</a>
+    </nav>
+  </div>
+</footer>
+</div>
+
+<script>
+(function () {
+  var form = document.getElementById('signup');
+  var email = document.getElementById('email');
+  var status = document.getElementById('signup-status');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!email.value || !email.checkValidity()) {
+      status.textContent = 'Enter a valid email address to sign up.';
+      email.focus();
+      return;
+    }
+    status.textContent = 'Thanks. This page does not send email yet, so connect the form to your mailing list.';
+    form.reset();
+  });
+})();
+</script>
+</body>
+</html>

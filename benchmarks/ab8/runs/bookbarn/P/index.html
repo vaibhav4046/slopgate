@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Book Barn, Hay-on-Wye</title>
+<meta name="description" content="The Book Barn is a second-hand bookshop in Hay-on-Wye. Come to browse, take your time, and find something you did not know you needed.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;600&family=Karla:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#fafafa;--surface:#eeeeee;--ink:#171611;--muted:#565550;--heading:#171611;--link:#0b666c;--accent:#0b666c;--fill:#0b666c;--fill-hover:#045459;--on-fill:#ffffff;--accent2:#e6a3a0;--line:#cbc9be;--font-display:"Jost",sans-serif;--font-body:"Karla",sans-serif;--w-display:600;--step-n1:0.875rem;--step-0:clamp(1rem,0.9823rem + 0.0886vw,1.062rem);--step-1:clamp(1.229rem,0.8779rem + 1.7557vw,2.458rem);--step-2:clamp(1.536rem,1.0971rem + 2.1943vw,3.072rem);--step-3:clamp(1.92rem,1.3714rem + 2.7429vw,3.84rem);--step-4:clamp(2.4rem,1.7143rem + 3.4286vw,4.8rem);--step-5:clamp(3rem,2.1429rem + 4.2857vw,6rem);--lh-display:1.15;--lh-body:1.7;--s-2:0.5rem;--s-3:0.75rem;--s-4:1rem;--s-5:1.5rem;--s-6:2rem;--s-7:3rem;--s-8:4rem;--section-pad:clamp(4rem,3rem + 5vw,8rem);--measure:62ch;--d-fast:200ms;--d-base:300ms;--d-slow:600ms;--e-out:cubic-bezier(.25,1,.5,1)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background-color:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:var(--step-0);line-height:var(--lh-body);text-wrap:pretty;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px));overflow-x:clip}
+h1,h2,h3{font-family:var(--font-display);font-weight:var(--w-display);line-height:var(--lh-display);color:var(--heading);margin:0 0 var(--s-5);text-wrap:balance}
+h1{font-size:var(--step-5)}
+h2{font-size:var(--step-3)}
+h3{font-size:var(--step-1)}
+p,li,dd{max-width:var(--measure)}
+p{margin:0 0 var(--s-5)}
+section{padding-block:var(--section-pad)}
+.inner{max-inline-size:76rem;margin-inline:auto}
+a{color:var(--link);text-underline-offset:.2em}
+a:hover{color:var(--ink)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:0;background:var(--fill);color:var(--on-fill);padding:var(--s-3) var(--s-4);z-index:5;text-decoration:none}
+.skip:focus{left:1rem;top:1rem}
+.site-header .inner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s-3);padding-block:var(--s-4)}
+.wordmark{font-family:var(--font-display);font-weight:var(--w-display);font-size:var(--step-1);color:var(--heading);text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.wordmark:hover{color:var(--link)}
+.site-nav ul{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-2) var(--s-4);list-style:none;margin:0;padding:0}
+.site-nav a{display:inline-flex;align-items:center;min-height:44px;padding-inline:.5rem;color:var(--ink);text-decoration:none;text-underline-offset:.2em}
+.site-nav a:hover{text-decoration:underline;color:var(--link)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.75em 1.4em;border:2px solid var(--ink);border-radius:0;background:var(--fill);color:var(--on-fill);font:700 var(--step-0)/1 var(--font-body);text-decoration:none;cursor:pointer;transition:transform var(--d-fast) var(--e-out),background-color var(--d-fast)}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn:active{transform:translate3d(0,1px,0)}
+.hero{min-block-size:auto;padding-block:clamp(3rem,6vw,6rem) clamp(4rem,7vw,8rem)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--s-7);align-items:start}
+.hero-grid>*{min-width:0}
+.hero-copy{padding-block-start:var(--s-6)}
+.hero-copy .lede{font-size:var(--step-1);line-height:1.5;color:var(--ink);max-width:34ch}
+.actions{display:flex;flex-wrap:wrap;gap:var(--s-4);margin-block-start:var(--s-6)}
+figure{margin:0}
+figcaption{font-size:var(--step-n1);color:var(--muted);margin-block-start:var(--s-2);max-width:var(--measure)}
+img{display:block;max-inline-size:100%;block-size:auto;height:auto}
+.hero-figure img{width:100%}
+.g{column-width:18rem;column-gap:var(--s-5)}
+.g>*{break-inside:avoid;margin-block-end:var(--s-5)}
+.tile{background:var(--surface);padding:var(--s-5)}
+.tile p:last-child{margin-block-end:0}
+.rules{list-style:none;margin:0;padding:0;max-width:var(--measure)}
+.rules li{border-block-end:1px solid var(--line);padding-block:var(--s-4)}
+.rules li:first-child{border-block-start:1px solid var(--line)}
+.facts{margin:0;max-width:52rem}
+.facts div{display:grid;gap:var(--s-2);padding-block:var(--s-4);border-block-end:1px solid var(--line)}
+.facts dt{font-family:var(--font-display);font-weight:var(--w-display);font-size:var(--step-1);color:var(--heading);line-height:1.2}
+.facts dd{margin:0;color:var(--ink)}
+.close{margin-inline-start:auto;max-inline-size:36rem;text-align:start}
+.close p{font-size:var(--step-2);font-family:var(--font-display);line-height:1.3;color:var(--heading)}
+.site-footer{border-block-start:1px solid var(--line);padding-block:var(--s-7)}
+.site-footer .inner{display:flex;flex-wrap:wrap;gap:var(--s-5) var(--s-7);justify-content:space-between;align-items:flex-start}
+.site-footer ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:var(--s-2) var(--s-4)}
+.site-footer a{display:inline-flex;align-items:center;min-height:44px;font-size:var(--step-0)}
+.site-footer p{font-size:var(--step-0);margin:0;color:var(--muted)}
+.placeholder{color:var(--ink);font-style:normal;background:var(--surface);padding:0 .25em}
+@media (min-width:48rem){.facts div{grid-template-columns:14rem minmax(0,1fr);align-items:baseline}}
+@media (max-width:48rem){.hero-grid{grid-template-columns:minmax(0,1fr);gap:var(--s-6)}.hero-copy{padding-block-start:0}.g{display:grid;grid-template-columns:minmax(0,1fr);column-width:auto}.g>*{grid-column:1/-1}}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}}
+@media (prefers-contrast:more){:root{--muted:var(--ink);--line:currentColor}}
+@media (forced-colors:active){.btn{border:1px solid}}
+@media (prefers-reduced-motion:no-preference){.rv{animation:fade var(--d-slow) var(--e-out) both;animation-delay:calc(var(--i,0)*90ms)}@keyframes fade{from{opacity:0}}}
+@media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){main section>*{animation:reveal linear forwards;animation-timeline:view();animation-range:entry 0% entry 40%}@keyframes reveal{from{transform:translate3d(0,1.5rem,0)}}}}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="wordmark" href="#top">The Book Barn</a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="#browse">Browse</a></li>
+        <li><a href="#expect">What to expect</a></li>
+        <li><a href="#visit">Visit</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="inner hero-grid">
+      <div class="hero-copy">
+        <h1 id="hero-title" class="rv" style="--i:0">Second-hand books in the town of books.</h1>
+        <p class="lede rv" style="--i:1">The Book Barn is a second-hand bookshop in Hay-on-Wye. Come to browse, take your time, and leave with something you did not know you needed.</p>
+        <div class="actions rv" style="--i:2">
+          <a class="btn" href="#visit">Plan your visit</a>
+        </div>
+      </div>
+      <figure class="hero-figure rv" style="--i:3">
+        <img src="https://cdn.stocksnap.io/img-thumbs/960w/K4BCIJPVOE.jpg" width="5691" height="3376" alt="Shelves of second-hand books in a bookshop, lit by daylight" loading="eager" fetchpriority="high">
+        <figcaption>Photo: Suzy Hazelwood, CC0, via Openverse</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="browse" aria-labelledby="browse-title">
+    <div class="inner">
+      <h2 id="browse-title">Browse the shelves</h2>
+      <p>Stacks, shelves and the occasional surprise. Bring a bag and some time.</p>
+      <div class="g">
+        <figure>
+          <img src="https://cdn.stocksnap.io/img-thumbs/960w/ANC5ACJ7V0.jpg" width="5472" height="3648" alt="A wall of books filling shelves in a bookshop" loading="lazy">
+          <figcaption>Photo: <a href="https://stocksnap.io/photo/books-wall-ANC5ACJ7V0" rel="noopener">Patrick Tomasso</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license noopener">CC0</a>, via Openverse</figcaption>
+        </figure>
+        <div class="tile">
+          <h3>Used books, read before</h3>
+          <p>Every book here has had a previous life. Check the spine and the pages, then take what suits you.</p>
+        </div>
+        <figure>
+          <img src="https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvdXB3azYxODA2ODQ5LXdpa2ltZWRpYS1pbWFnZS1rb3dxNDdhNi5qcGc.jpg" width="2400" height="1600" alt="Stacks of old books piled together" loading="lazy">
+          <figcaption>Photo: <a href="https://www.rawpixel.com/image/3301849/free-photo-image-book-store-pile-books-blog" rel="noopener">rawpixel</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license noopener">CC0</a>, via Openverse</figcaption>
+        </figure>
+        <figure>
+          <img src="https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9zdGF0aWMvaW1hZ2Uvd2Vic2l0ZS8yMDIyLTA0L2xyL3B4MTUyMDMzOS1pbWFnZS1rd3Z2dWI3YS5qcGc.jpg" width="6000" height="3376" alt="Old books standing on a wooden shelf" loading="lazy">
+          <figcaption>Photo: <a href="https://www.rawpixel.com/image/5910820/image-book-public-domain-wood" rel="noopener">rawpixel</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license noopener">CC0</a>, via Openverse</figcaption>
+        </figure>
+        <div class="tile">
+          <h3>Looking for one title?</h3>
+          <p>Ask at the desk and we will help you search the shop.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="expect" aria-labelledby="expect-title">
+    <div class="inner">
+      <h2 id="expect-title">What to expect</h2>
+      <ul class="rules">
+        <li>Browse without hurry: nobody will rush you along the shelves. Best for slow readers, less suited to a quick errand.</li>
+        <li>Bring a bag: most visitors leave with more than they planned. Good for collectors, less suited to travelling light.</li>
+        <li>Ask at the desk for a particular title. Useful when you know what you want, less so when you are browsing with no list.</li>
+        <li>Hay-on-Wye is the town of books, so you are in good company. Ideal for a book-lover's day, less suited to a quiet beach holiday.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="visit" aria-labelledby="visit-title">
+    <div class="inner">
+      <h2 id="visit-title">Visit</h2>
+      <dl class="facts">
+        <div>
+          <dt>Opening hours</dt>
+          <dd><span class="placeholder">Add current opening hours before publishing</span></dd>
+        </div>
+        <div>
+          <dt>Address</dt>
+          <dd><span class="placeholder">Add the street address</span></dd>
+        </div>
+        <div>
+          <dt>Get in touch</dt>
+          <dd><span class="placeholder">Add a phone number or email address</span></dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section aria-labelledby="close-title">
+    <div class="inner">
+      <div class="close">
+        <h2 id="close-title">Come in and see what is on the shelves today.</h2>
+        <a class="btn" href="#visit">Plan your visit</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <div>
+      <p>The Book Barn, Hay-on-Wye</p>
+      <p>&copy; 2026 The Book Barn</p>
+    </div>
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="#browse">Browse</a></li>
+        <li><a href="#expect">What to expect</a></li>
+        <li><a href="#visit">Visit</a></li>
+        <li><a href="#top">Back to top</a></li>
+      </ul>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

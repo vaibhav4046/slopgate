@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Trailmap is an offline hiking maps app: save topographic maps before you leave, then follow your GPS position and routes on the trail with no signal.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Trailmap</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bellefair&family=Jost:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0b1410;--surface:#151f1b;--ink:#e3f8ee;--muted:#b2c2bb;--heading:#e3f8ee;--link:#e9b392;--accent:#e9b392;--fill:#e9b392;--fill-hover:#fdc6a4;--on-fill:#190f09;--accent2:#c79170;--line:#313a36;--font-display:"Bellefair",Georgia,serif;--font-body:"Jost",sans-serif;--font-mono:"Red Hat Mono",monospace;--w-display:400;--s-1:.25rem;--s-2:.5rem;--s-3:.75rem;--s-4:1rem;--s-5:1.5rem;--s-6:2rem;--s-7:3rem;--s-8:4rem;--step-n1:0.875rem;--step-0:clamp(1rem,0.9643rem + 0.1786vw,1.125rem);--step-1:clamp(1.05rem,0.8071rem + 1.2143vw,1.9rem);--step-2:clamp(1.267rem,0.9053rem + 1.8086vw,2.533rem);--step-3:clamp(1.688rem,1.2054rem + 2.4129vw,3.377rem);--step-4:clamp(2.251rem,1.6081rem + 3.2143vw,4.501rem);--step-5:clamp(3rem,2.1429rem + 4.2857vw,6rem);--lh-display:0.95;--track-display:-0.025em;--lh-body:1.5;--section-pad:clamp(5rem,4rem + 6vw,10rem);--hero-min:88svh;--measure:62ch;--gap:var(--s-7);--r-card:0;--shadow:none;--d-fast:200ms;--d-base:300ms;--d-slow:600ms;--e-out:cubic-bezier(.25,1,.5,1);--e-inout:cubic-bezier(.45,0,.55,1)}
+*{box-sizing:border-box}
+body{margin:0;background-color:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:var(--step-0);line-height:var(--lh-body);text-wrap:pretty;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--font-display);font-weight:var(--w-display);line-height:var(--lh-display);letter-spacing:var(--track-display);color:var(--heading);margin:0 0 var(--s-5);text-wrap:balance}
+h1{font-size:var(--step-5)}h2{font-size:var(--step-3)}h3{font-size:var(--step-1)}
+section{padding-block:var(--section-pad)}
+.hero{min-block-size:var(--hero-min);padding-block:clamp(3rem,6vw,6rem) clamp(4rem,7vw,8rem)}
+p,li{max-width:62ch}
+nav a{display:inline-flex;align-items:center;min-height:44px;padding-inline:var(--s-2)}
+@media (min-width:48rem){.menu-btn{display:none!important}}
+body{overflow-x:clip}
+.g>*{min-inline-size:0}
+small,figcaption{font-size:var(--step-n1);color:var(--muted)}
+a{color:var(--link);text-underline-offset:.2em}
+a:hover{color:var(--ink)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:var(--s-3) var(--s-6);border:0;background:var(--fill);color:var(--on-fill);font:600 var(--step-0)/1 var(--font-body);text-decoration:none;cursor:pointer;transition:transform var(--d-fast) var(--e-out),background-color var(--d-fast)}
+.btn:hover{background:var(--fill-hover);color:var(--on-fill)}
+.btn:active{transform:translate3d(0,1px,0)}
+.btn{border-radius:12px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;max-inline-size:100%}
+img,svg{display:block;max-inline-size:100%;block-size:auto}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}}
+@media (prefers-contrast:more){:root{--muted:var(--ink);--line:currentColor}}
+@media (forced-colors:active){.btn{border:1px solid}}
+
+/* Trailmap components */
+.wrap{max-inline-size:72rem;margin-inline:auto}
+.skip{position:absolute;left:-999px;top:auto;background:var(--fill);color:var(--on-fill);padding:var(--s-3) var(--s-4);z-index:5}
+.skip:focus{left:1rem;top:1rem}
+.site{border-block-end:1px solid var(--line)}
+.bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--s-3);padding-block:var(--s-3)}
+.bar nav{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-2)}
+.brand{display:inline-flex;align-items:center;min-height:44px;font-family:var(--font-display);font-size:var(--step-1);color:var(--heading);text-decoration:none}
+.hero-grid{display:grid;gap:var(--s-7);align-items:center}
+.hero-grid>*{min-width:0}
+@media (min-width:56rem){.hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.lede{color:var(--muted);font-size:var(--step-0)}
+.mock{background:var(--surface);border:1px solid var(--line);padding:var(--s-5);max-inline-size:100%}
+.mock-top{display:flex;justify-content:space-between;align-items:center;gap:var(--s-3);flex-wrap:wrap;font-size:var(--step-n1)}
+.status{color:var(--ink);border:1px solid var(--line);padding:var(--s-1) var(--s-2)}
+.mock-muted{color:var(--muted)}
+.mock-title{font-family:var(--font-display);font-size:var(--step-2);color:var(--heading);margin:var(--s-4) 0 0;line-height:1.1}
+.mock-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-3);margin:var(--s-4) 0 0}
+.mock-stats dt{color:var(--muted);font-size:var(--step-n1)}
+.mock-stats dd{margin:0;font-family:var(--font-display);font-size:var(--step-1);color:var(--heading)}
+.profile{inline-size:100%;block-size:auto;margin-block:var(--s-4)}
+.mock-list{padding-inline-start:var(--s-5);margin:0;color:var(--muted)}
+.mock-list li{margin-block-end:var(--s-2)}
+.g{column-width:18rem;column-gap:var(--s-5)}
+.g>*{break-inside:avoid;margin-block-end:var(--s-5)}
+.card{background:var(--surface);padding:var(--s-5)}
+.card p{color:var(--muted)}
+.card.tall{padding-block:var(--s-7)}
+.card.short{padding-block:var(--s-4)}
+.split{display:grid;gap:var(--s-7);align-items:center}
+@media (min-width:56rem){.split{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.split>*{min-width:0}
+figure{margin:0}
+figure img{inline-size:100%;block-size:auto}
+figcaption{margin-block-start:var(--s-3)}
+.steps h3{margin-block-start:var(--s-5)}
+.steps p{color:var(--muted)}
+.specs{padding-inline-start:var(--s-5);margin:0}
+.specs li{margin-block-end:var(--s-4)}
+.close{max-inline-size:44rem}
+.close .art{margin-block-start:var(--s-7);inline-size:100%;block-size:auto}
+.site-foot{border-block-start:1px solid var(--line);padding-block:var(--s-6);font-size:var(--step-n1);color:var(--muted)}
+.site-foot .wrap{display:flex;flex-wrap:wrap;gap:var(--s-3);justify-content:space-between;align-items:center}
+.site-foot nav{display:flex;flex-wrap:wrap;gap:var(--s-2)}
+
+/* Motion: hero stagger fade */
+@media (prefers-reduced-motion:no-preference){.rv{animation:fade var(--d-slow) var(--e-out) both;animation-delay:calc(var(--i,0)*90ms)}@keyframes fade{from{opacity:0}}}
+/* Motion: scroll reveal */
+@media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){main section>*{animation:reveal linear forwards;animation-timeline:view();animation-range:entry 0% entry 40%}@keyframes reveal{from{transform:translate3d(0,1.5rem,0)}}}}
+
+/* Mobile: masonry becomes one column */
+@media (max-width:48rem){.g{display:grid;grid-template-columns:minmax(0,1fr);column-width:auto}.g>*{grid-column:1/-1}}
+</style>
+<style>
+a.btn,nav a{display:inline-flex;align-items:center}a.btn,button,nav a,[class*=btn]{min-height:44px}
+body,p,li{line-height:1.5}h1,h2,h3{line-height:0.95}
+body{font-family:"Jost",sans-serif}h1,h2,h3{font-family:"Bellefair",Georgia,serif}
+h1{font-size:clamp(2.75rem,1rem + 6vw,6rem);line-height:1.05}body{font-size:1rem}
+</style>
+</head>
+<body id="top">
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="#top">Trailmap</a>
+    <nav aria-label="Main">
+      <a href="#features">Features</a>
+      <a href="#details">How it works</a>
+      <a href="#specifics">Details</a>
+      <a href="#download">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div>
+        <h1 id="hero-title" class="rv" style="--i:0">Trail maps that still work when your signal doesn't.</h1>
+        <p class="lede rv" style="--i:1">Trailmap stores topographic maps on your phone before you leave. It shows your GPS position and routes you along the trail with no mobile signal.</p>
+        <p class="rv" style="--i:2"><a class="btn" href="#download">Get Trailmap</a></p>
+        <p class="rv" style="--i:3"><a href="#features">See what it does</a></p>
+      </div>
+
+      <div class="mock rv" style="--i:2" role="img" aria-label="Example Trailmap screen: a saved ridge loop route of 12.4 kilometres with 640 metres of climb, an elevation profile, and a label showing it is saved offline.">
+        <div class="mock-top">
+          <span class="status">Saved offline</span>
+          <span class="mock-muted">Example data</span>
+        </div>
+        <p class="mock-title">Ridge loop</p>
+        <dl class="mock-stats">
+          <div><dt>Distance</dt><dd>12.4 km</dd></div>
+          <div><dt>Climb</dt><dd>640 m</dd></div>
+          <div><dt>Time</dt><dd>4 h 10</dd></div>
+        </dl>
+        <svg class="profile" viewBox="0 0 400 140" aria-hidden="true" focusable="false">
+          <path d="M0 120 L50 96 L95 104 L140 60 L190 72 L240 28 L290 50 L340 22 L400 70 L400 140 L0 140 Z" style="fill:var(--line);opacity:.5"/>
+          <path d="M0 120 L50 96 L95 104 L140 60 L190 72 L240 28 L290 50 L340 22 L400 70" fill="none" stroke="#e9b392" stroke-width="2"/>
+        </svg>
+        <ul class="mock-list">
+          <li>Contours and water shown</li>
+          <li>Route recalculates on the device</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="features" aria-labelledby="features-title">
+    <div class="wrap">
+      <h2 id="features-title">Everything you need on the trail, and nothing that needs a bar of signal.</h2>
+      <div class="g">
+        <article class="card">
+          <h3>Maps saved in advance</h3>
+          <p>Choose an area at home and download its topographic layers to your device. They open in the same place with no connection.</p>
+        </article>
+        <article class="card tall">
+          <h3>GPS without a signal</h3>
+          <p>Your position comes from satellites, not the network, so the blue dot keeps moving in a valley where there are no bars.</p>
+          <p>Your track is recorded on the phone as you walk, and you can review it later at home.</p>
+        </article>
+        <article class="card">
+          <h3>Routing offline</h3>
+          <p>Plan a loop before you leave. If you take a wrong turn, the route is recalculated on the device.</p>
+        </article>
+        <article class="card short">
+          <h3>Layers you choose</h3>
+          <p>Contours, water and shelter, shown or hidden per map.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="details" aria-labelledby="details-title">
+    <div class="wrap split">
+      <div class="steps">
+        <h2 id="details-title">How it works, start to finish</h2>
+        <h3>Download at home</h3>
+        <p>Pick the area you will walk and save its maps while you still have a connection.</p>
+        <h3>Walk without bars</h3>
+        <p>Open the saved map and follow your position. Nothing needs the network once it is on your phone.</p>
+        <h3>Come back with your track</h3>
+        <p>Your recorded track stays on the device, ready to review when you are home.</p>
+      </div>
+      <figure>
+        <img src="https://cdn.stocksnap.io/img-thumbs/960w/K29UC45CG8.jpg" width="960" height="636" alt="Hikers walking a mountain trail" loading="lazy">
+        <figcaption>Photo: <a href="https://stocksnap.io/photo/hiking-trekking-K29UC45CG8" rel="noopener">Will Langenberg</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license noopener">CC0</a>, via Openverse</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="specifics" aria-labelledby="specifics-title">
+    <div class="wrap split">
+      <figure>
+        <img src="https://cdn.stocksnap.io/img-thumbs/960w/M7FXFSIDOG.jpg" width="960" height="640" alt="A long trail winding through a mountain landscape" loading="lazy">
+        <figcaption>Photo: <a href="https://stocksnap.io/photo/hiking-trail-M7FXFSIDOG" rel="noopener">Matt Bango</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license noopener">CC0</a>, via Openverse</figcaption>
+      </figure>
+      <div>
+        <h2 id="specifics-title">What is in the app</h2>
+        <ul class="specs">
+          <li>Offline topographic base maps, saved per area</li>
+          <li>GPS position and track recording that need no network</li>
+          <li>Routing that runs on the device once the route is saved</li>
+          <li>Saved maps and tracks stay on your phone</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="download" aria-labelledby="download-title">
+    <div class="wrap close">
+      <h2 id="download-title">Download before you leave.</h2>
+      <p>Save your maps while you have signal. Trailmap does the rest on the trail.</p>
+      <p><a class="btn" href="#download">Get Trailmap</a></p>
+      <svg class="art" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect width="1200" height="640" fill="#0b1410"/><g fill="none" stroke="#e9b392" stroke-width="1.2"><path d="M551 650L173 650"/><path d="M552 641L18 571"/><path d="M554 632L188 534"/><path d="M557 623L59 417"/><path d="M561 615L233 426"/><path d="M566 607L139 280"/><path d="M572 601L304 333"/><path d="M579 594L251 168"/><path d="M586 589L397 262"/><path d="M594 585L389 88"/><path d="M603 582L505 217"/><path d="M612 581L542 47"/><path d="M621 580L621 202"/><path d="M630 581L701 47"/><path d="M639 582L737 217"/><path d="M648 585L854 88"/><path d="M656 589L845 262"/><path d="M664 594L991 168"/><path d="M671 601L938 333"/><path d="M677 607L1104 280"/><path d="M682 615L1009 426"/><path d="M686 623L1183 417"/><path d="M689 632L1054 534"/><path d="M691 641L1224 571"/><path d="M691 650L1069 650"/><path d="M442 650A179 179 0 0 1 800 650"/><path d="M333 650A288 288 0 0 1 909 650"/><path d="M224 650A397 397 0 0 1 1018 650"/><rect x="22" y="22" width="1156" height="596"/><rect x="34" y="34" width="1132" height="572"/></g><polygon points="421,650 421,610 481,610 481,570 551,570 551,530 691,530 691,570 761,570 761,610 821,610 821,650" fill="#151f1b" stroke="#e9b392" stroke-width="1.2"/></svg>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>Trailmap &middot; &copy; 2026</p>
+    <nav aria-label="Footer">
+      <a href="#features">Features</a>
+      <a href="#details">How it works</a>
+      <a href="#specifics">Details</a>
+      <a href="#download">Download</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

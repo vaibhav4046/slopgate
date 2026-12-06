@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ridgeline Outfitters</title>
+<meta name="description" content="Ridgeline Outfitters sells hiking and climbing gear: packs, shell jackets, harnesses and ropes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Italiana&family=Albert+Sans:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0b0907;--surface:#161411;--ink:#f9f0e6;--muted:#c3bdb4;--heading:#f9f0e6;--link:#eeb195;--accent:#eeb195;--fill:#eeb195;--fill-hover:#ffc6ab;--on-fill:#190f0a;--accent2:#65a9c5;--line:#332e26;--font-display:"Italiana",Georgia,serif;--font-body:"Albert Sans",sans-serif;--w-display:400;--step-n1:0.875rem;--step-0:clamp(1rem,0.9643rem + 0.1786vw,1.125rem);--step-1:clamp(1.05rem,0.8071rem + 1.2143vw,1.9rem);--step-2:clamp(1.267rem,0.9053rem + 1.8086vw,2.533rem);--step-3:clamp(1.688rem,1.2054rem + 2.4129vw,3.377rem);--step-4:clamp(2.251rem,1.6081rem + 3.2143vw,4.501rem);--step-5:clamp(3rem,2.1429rem + 4.2857vw,6rem);--lh-display:0.95;--track-display:-0.025em;--lh-body:1.5;--s-2:0.5rem;--s-3:0.75rem;--s-4:1rem;--s-5:1.5rem;--s-6:2rem;--s-7:3rem;--s-8:4rem;--section-pad:clamp(3rem,2rem + 3vw,6rem);--measure:60ch;--d-fast:200ms;--d-base:300ms;--d-slow:600ms;--e-out:cubic-bezier(.25,1,.5,1)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){color-scheme:dark}}
+:root[data-theme="dark"]{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background-color:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:var(--step-0);line-height:var(--lh-body);text-wrap:pretty;overflow-x:clip;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--font-display);font-weight:var(--w-display);line-height:var(--lh-display);letter-spacing:var(--track-display);color:var(--heading);margin:0 0 var(--s-5);text-wrap:balance}
+h1{font-size:clamp(1.25rem,1rem + .8vw,1.75rem);margin:0}
+h2{font-size:var(--step-3)}
+h3{font-size:var(--step-1);margin:0 0 var(--s-2)}
+p,li{max-width:var(--measure)}
+section{padding-block:var(--section-pad)}
+section.band-short{padding-block:var(--s-7)}
+a{color:var(--link);text-underline-offset:.2em}
+a:hover{color:var(--ink)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:auto;background:var(--fill);color:var(--on-fill);padding:.5rem 1rem;border-radius:12px;z-index:10}
+.skip:focus{left:1rem;top:1rem}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.topbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s-3);padding-block:var(--s-4);border-bottom:1px solid var(--line)}
+.topbar nav ul{list-style:none;display:flex;flex-wrap:wrap;gap:var(--s-3);margin:0;padding:0}
+.topbar nav a{display:inline-flex;align-items:center;min-height:44px;padding-inline:.5rem;color:var(--muted);text-decoration:none}
+.topbar nav a:hover{color:var(--ink);text-decoration:underline}
+.cart{display:inline-flex;align-items:center;gap:var(--s-2);min-height:44px;padding:.5rem 1rem;border-radius:12px;background:transparent;color:var(--ink);border:1px solid var(--line);font:600 var(--step-0)/1 var(--font-body);text-decoration:none;cursor:pointer}
+.cart:hover{border-color:var(--link);color:var(--ink)}
+.intro p{color:var(--muted);font-size:var(--step-1);line-height:1.35;font-family:var(--font-display);margin:0}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s-5);list-style:none;margin:0;padding:0}
+.grid>li{min-width:0}
+.card{position:relative;overflow:hidden;background:var(--surface);border-radius:0;display:flex;flex-direction:column;height:100%}
+.card::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgba(238,177,149,.16) 50%,transparent 60%);transform:translateX(-100%);pointer-events:none}
+.card:hover::after{transform:translateX(100%);transition:transform var(--d-slow) var(--e-out)}
+.card img{width:100%;height:12rem;object-fit:cover;display:block}
+.card-body{padding:var(--s-4);display:flex;flex-direction:column;gap:var(--s-3);flex:1}
+.card-body p{margin:0;color:var(--muted)}
+.price{font-weight:600;color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.75em 1.4em;border:0;border-radius:12px;background:var(--fill);color:var(--on-fill);font:600 var(--step-0)/1 var(--font-body);text-decoration:none;cursor:pointer;margin-top:auto;transition:transform var(--d-fast) var(--e-out),background-color var(--d-fast)}
+.btn:hover{background:var(--fill-hover);color:var(--on-fill)}
+.btn:active{transform:translate3d(0,1px,0)}
+.feature{display:grid;gap:var(--s-6);align-items:center}
+.feature figure{margin:0}
+.feature img{width:100%;height:auto;display:block}
+figcaption{font-size:var(--step-n1);color:var(--muted);margin-top:var(--s-2)}
+figcaption a{color:var(--muted)}
+.policies{display:grid;gap:var(--s-5);grid-template-columns:repeat(3,minmax(0,1fr));list-style:none;margin:0;padding:0}
+.policies li{border-top:1px solid var(--line);padding-top:var(--s-4);min-width:0}
+.policies p{color:var(--muted);margin:0}
+footer{border-top:1px solid var(--line);padding-block:var(--s-7);color:var(--muted)}
+footer .cols{display:grid;gap:var(--s-6);grid-template-columns:repeat(2,minmax(0,1fr))}
+footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;align-items:flex-start;gap:var(--s-2)}
+footer ul a{display:inline-flex;align-items:center;min-height:44px;color:var(--muted)}
+footer ul a:hover{color:var(--ink)}
+footer small{color:var(--muted)}
+.credits{font-size:var(--step-n1);color:var(--muted)}
+.credits a{color:var(--muted)}
+@media (max-width:64rem){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:48rem){.grid{grid-template-columns:minmax(0,1fr)}.policies{grid-template-columns:minmax(0,1fr)}.feature{grid-template-columns:minmax(0,1fr)}footer .cols{grid-template-columns:minmax(0,1fr)}}
+@media (min-width:48rem){.feature{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){main section>*{animation:reveal linear forwards;animation-timeline:view();animation-range:entry 0% entry 40%}@keyframes reveal{from{transform:translate3d(0,1.5rem,0)}}}}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}.card:hover::after{transition:none}}
+@media (prefers-contrast:more){:root{--muted:var(--ink);--line:currentColor}}
+@media (forced-colors:active){.btn{border:1px solid}.card::after{display:none}}
+body{font-size:clamp(1rem,.95rem + .25vw,1.125rem)}
+a.btn,nav a{display:inline-flex;align-items:center}a.btn,button,nav a,[class*=btn]{min-height:44px}
+h1{font-size:clamp(2.75rem,1rem + 6vw,6rem);line-height:1.05;}
+body{font-size:1rem;}
+@media (prefers-reduced-motion:no-preference){.rv{animation:rise 600ms cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--i,0)*70ms)}@keyframes rise{from{opacity:0;transform:translate3d(0,1rem,0)}to{opacity:1;transform:none}}}
+section{padding-block:clamp(4rem,7vw,8rem)}
+header{padding-block:clamp(3rem,6vw,6rem) clamp(4rem,7vw,8rem)}
+</style>
+</head>
+<body>
+<a class="skip" href="#catalogue">Skip to products</a>
+
+<header>
+  <div class="topbar">
+    <h1><a href="#top" style="color:var(--heading);text-decoration:none" id="top">Ridgeline Outfitters</a></h1>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#catalogue">Packs</a></li>
+        <li><a href="#catalogue">Shells</a></li>
+        <li><a href="#catalogue">Climbing</a></li>
+        <li><a href="#policies">Policies</a></li>
+      </ul>
+    </nav>
+    <a class="cart" href="#cart">Cart <span id="cart-count">(0)</span><span class="sr-only"> items</span></a>
+  </div>
+</header>
+
+<main>
+  <section class="intro rv" style="--i:0" aria-labelledby="intro-h">
+    <h2 id="intro-h" class="sr-only">Introduction</h2>
+    <p class="rv" style="--i:1">Packs, shells, harnesses and ropes, chosen for weather, rock and long days out.</p>
+  </section>
+
+  <section id="catalogue" aria-labelledby="catalogue-h">
+    <h2 id="catalogue-h">The catalogue</h2>
+    <ul class="grid">
+      <li>
+        <article class="card">
+          <figure style="margin:0">
+            <img src="https://cdn.stocksnap.io/img-thumbs/960w/A150E71AFE.jpg" width="960" height="640" alt="Two hikers walking a mountain trail with packs on their backs" loading="eager" fetchpriority="high">
+          </figure>
+          <div class="card-body">
+            <h3>Summit 38 Pack</h3>
+            <p>A 38-litre pack with a load-carrying frame for day and overnight hikes.</p>
+            <p class="price">$240</p>
+            <button class="btn" type="button" data-add="Summit 38 Pack">Add to cart<span class="sr-only">: Summit 38 Pack</span></button>
+          </div>
+        </article>
+      </li>
+      <li>
+        <article class="card">
+          <figure style="margin:0">
+            <img src="https://cdn.stocksnap.io/img-thumbs/960w/Z5ZVY4FM28.jpg" width="960" height="640" alt="A hiker on a path through open country" loading="lazy">
+          </figure>
+          <div class="card-body">
+            <h3>Ridge Shell Jacket</h3>
+            <p>A waterproof, breathable shell that packs down small for changing weather.</p>
+            <p class="price">$310</p>
+            <button class="btn" type="button" data-add="Ridge Shell Jacket">Add to cart<span class="sr-only">: Ridge Shell Jacket</span></button>
+          </div>
+        </article>
+      </li>
+      <li>
+        <article class="card">
+          <figure style="margin:0">
+            <img src="https://cdn.stocksnap.io/img-thumbs/960w/E6D29J6TG3.jpg" width="960" height="640" alt="A climber working up a rock face" loading="lazy">
+          </figure>
+          <div class="card-body">
+            <h3>Crag Harness</h3>
+            <p>A lightweight sport and trad harness with adjustable leg loops and gear loops.</p>
+            <p class="price">$135</p>
+            <button class="btn" type="button" data-add="Crag Harness">Add to cart<span class="sr-only">: Crag Harness</span></button>
+          </div>
+        </article>
+      </li>
+      <li>
+        <article class="card">
+          <figure style="margin:0">
+            <img src="https://cdn.stocksnap.io/img-thumbs/960w/JFYETACCUU.jpg" width="960" height="640" alt="A coiled climbing rope" loading="lazy">
+          </figure>
+          <div class="card-body">
+            <h3>Static Rope 60 m</h3>
+            <p>A low-stretch static rope for hauling, rappelling and fixed lines.</p>
+            <p class="price">$189</p>
+            <button class="btn" type="button" data-add="Static Rope 60 m">Add to cart<span class="sr-only">: Static Rope 60 m</span></button>
+          </div>
+        </article>
+      </li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="feature-h">
+    <div class="feature">
+      <div>
+        <h2 id="feature-h">Built for the ridge and the rock</h2>
+        <p>Every item is tested on the trails and crags we climb ourselves. Ask the team before you buy and we will help you choose the right kit for the route.</p>
+      </div>
+      <figure>
+        <img src="https://cdn.stocksnap.io/img-thumbs/960w/LP0YZCWGC5.jpg" width="960" height="640" alt="A climber and a hiker on a rugged mountain ridge" loading="lazy">
+        <figcaption>Photo: <a href="https://stocksnap.io/photo/hiking-climbing-LP0YZCWGC5" rel="noopener">Markus Spiske</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license noopener">CC0</a>, via Openverse</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="policies" aria-labelledby="policies-h">
+    <h2 id="policies-h">Policies</h2>
+    <ul class="policies">
+      <li>
+        <h3>Shipping</h3>
+        <p>Orders are dispatched from our store with tracking details sent by email.</p>
+      </li>
+      <li>
+        <h3>Returns</h3>
+        <p>Unworn items can be returned within the return window shown at checkout.</p>
+      </li>
+      <li>
+        <h3>Repairs</h3>
+        <p>We repair zips, buckles and webbing on the gear we sell. Ask us about the options.</p>
+      </li>
+    </ul>
+  </section>
+</main>
+
+<footer id="cart">
+  <div class="cols">
+    <div>
+      <p><strong style="color:var(--ink)">Ridgeline Outfitters</strong></p>
+      <p id="cart-status" role="status" aria-live="polite">Your cart is empty.</p>
+    </div>
+    <div>
+      <ul>
+        <li><a href="#catalogue">Catalogue</a></li>
+        <li><a href="#policies">Policies</a></li>
+        <li><a href="#top">Back to top</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="credits" style="margin-top:var(--s-6)">Photographs: <a href="https://cdn.stocksnap.io/img-thumbs/960w/A150E71AFE.jpg">Austin Ban</a>, <a href="https://cdn.stocksnap.io/img-thumbs/960w/Z5ZVY4FM28.jpg">Nick Scheerbart</a>, <a href="https://cdn.stocksnap.io/img-thumbs/960w/E6D29J6TG3.jpg">Tommy Lisbin</a>, <a href="https://cdn.stocksnap.io/img-thumbs/960w/JFYETACCUU.jpg">Burst</a>, all CC0 via Openverse.</p>
+  <small>&copy; 2026 Ridgeline Outfitters</small>
+</footer>
+
+<script>
+(function(){
+  var count = 0;
+  var countEl = document.getElementById('cart-count');
+  var status = document.getElementById('cart-status');
+  var buttons = document.querySelectorAll('[data-add]');
+  for (var i = 0; i < buttons.length; i++) {
+    buttons[i].addEventListener('click', function(e){
+      count++;
+      countEl.textContent = '(' + count + ')';
+      status.textContent = count === 1 ? '1 item in your cart.' : count + ' items in your cart.';
+    });
+  }
+})();
+</script>
+</body>
+</html>

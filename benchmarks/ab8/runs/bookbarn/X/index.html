@@ -1,0 +1,621 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Book Barn — Second-hand books in Hay-on-Wye</title>
+<meta name="description" content="The Book Barn is a second-hand bookshop in Hay-on-Wye, the town of books. Browse our shelves, visit us, or sell us your library.">
+<meta name="color-scheme" content="light dark">
+<style>
+  /* ---------- Tokens ---------- */
+  :root {
+    --paper: #F5EFE3;        /* page ground */
+    --paper-2: #EBE2D0;      /* raised panels */
+    --ink: #1E1A16;          /* body text  (15.9:1 on paper) */
+    --ink-soft: #4A4239;     /* secondary text (8.9:1 on paper) */
+    --oxblood: #6B1E24;      /* primary accent, buttons (10:1 on paper) */
+    --oxblood-ink: #F5EFE3;  /* text on oxblood */
+    --brass: #7A5C22;        /* small accents and rules (5.4:1 on paper) */
+    --night: #1C2722;        /* deep green-black band */
+    --night-ink: #EFE8D8;    /* text on night */
+    --night-soft: #C9C1AE;   /* secondary text on night (9.2:1) */
+    --line: #CDBF9F;         /* decorative rules only */
+    --focus: #0B4F8A;        /* focus ring (7.6:1 on paper) */
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Times New Roman", serif;
+    --sans: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #151311;
+      --paper-2: #1F1B17;
+      --ink: #F1EBDD;
+      --ink-soft: #CFC6B4;
+      --oxblood: #E7B9A9;
+      --oxblood-ink: #151311;
+      --brass: #D7B56E;
+      --night: #0F1613;
+      --night-ink: #EFE8D8;
+      --night-soft: #C9C1AE;
+      --line: #4A4134;
+      --focus: #8CC4FF;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #151311; --paper-2: #1F1B17; --ink: #F1EBDD; --ink-soft: #CFC6B4;
+    --oxblood: #E7B9A9; --oxblood-ink: #151311; --brass: #D7B56E; --night: #0F1613;
+    --night-ink: #EFE8D8; --night-soft: #C9C1AE; --line: #4A4134; --focus: #8CC4FF;
+    color-scheme: dark;
+  }
+
+  /* ---------- Base ---------- */
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  img, svg { max-width: 100%; display: block; }
+  a { color: var(--ink); text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+  a:hover { color: var(--oxblood); }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 500; line-height: 1.15; margin: 0; letter-spacing: -0.01em; }
+  p { margin: 0 0 1em; }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 2px; }
+
+  .wrap {
+    width: 100%;
+    max-width: 1160px;
+    margin-inline: auto;
+    padding-inline: max(20px, env(safe-area-inset-left, 0px)) max(20px, env(safe-area-inset-right, 0px));
+  }
+  .eyebrow {
+    font-family: var(--sans);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--brass);
+    margin-bottom: 0.9rem;
+  }
+  .section { padding-block: clamp(56px, 9vw, 112px); }
+  .section-head { max-width: 640px; margin-bottom: clamp(32px, 5vw, 56px); }
+  .section-head h2 { font-size: clamp(1.9rem, 4.2vw, 2.9rem); }
+  .lede { font-size: 1.1875rem; color: var(--ink-soft); }
+
+  /* ---------- Skip link ---------- */
+  .skip {
+    position: absolute; left: 16px; top: -100px; z-index: 100;
+    background: var(--oxblood); color: var(--oxblood-ink);
+    padding: 12px 18px; border-radius: 4px; font-weight: 600; text-decoration: none;
+  }
+  .skip:focus { top: 12px; }
+
+  /* ---------- Header ---------- */
+  .site-header {
+    border-bottom: 1px solid var(--line);
+    background: var(--paper);
+  }
+  .site-header .wrap {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 12px 24px; padding-block: 18px;
+  }
+  .brand { text-decoration: none; display: inline-flex; align-items: baseline; gap: 10px; }
+  .brand-name {
+    font-family: var(--serif); font-size: 1.6rem; font-weight: 500; letter-spacing: -0.01em;
+  }
+  .brand-mark {
+    font-family: var(--sans); font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-soft);
+  }
+  .site-nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 6px; }
+  .site-nav a {
+    display: inline-flex; align-items: center; min-height: 44px; padding: 8px 12px;
+    text-decoration: none; font-size: 0.975rem; border-radius: 4px;
+  }
+  .site-nav a:hover { background: var(--paper-2); color: var(--ink); text-decoration: underline; }
+  .site-nav a[aria-current="page"] { color: var(--oxblood); font-weight: 600; }
+
+  /* ---------- Buttons ---------- */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 48px; padding: 12px 24px;
+    font: inherit; font-weight: 600; font-size: 1rem;
+    text-decoration: none; border-radius: 3px; cursor: pointer;
+    border: 1.5px solid var(--oxblood);
+    background: var(--oxblood); color: var(--oxblood-ink);
+    transition: background-color .2s ease, color .2s ease;
+  }
+  .btn:hover { background: transparent; color: var(--oxblood); }
+  .btn-ghost { background: transparent; color: var(--ink); border-color: var(--ink); }
+  .btn-ghost:hover { background: var(--ink); color: var(--paper); }
+
+  /* ---------- Hero ---------- */
+  .hero { padding-block: clamp(48px, 8vw, 104px) clamp(56px, 8vw, 96px); }
+  .hero-grid {
+    display: grid; gap: clamp(40px, 6vw, 80px); align-items: center;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  }
+  .hero h1 {
+    font-size: clamp(2.6rem, 6.4vw, 5rem);
+    line-height: 1.02;
+    letter-spacing: -0.025em;
+    margin-bottom: 0.4em;
+  }
+  .hero h1 em { font-style: italic; color: var(--oxblood); }
+  .hero .lede { max-width: 34em; margin-bottom: 2rem; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+  .hero-meta {
+    margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line);
+    display: flex; flex-wrap: wrap; gap: 12px 40px; font-size: 0.95rem; color: var(--ink-soft);
+  }
+  .hero-meta strong { display: block; font-family: var(--serif); font-size: 1.5rem; font-weight: 500; color: var(--ink); }
+
+  /* Decorative shelf of spines */
+  .shelf {
+    position: relative; padding: 28px 22px 0; background: var(--paper-2);
+    border: 1px solid var(--line); border-radius: 4px;
+    box-shadow: 0 30px 60px -30px rgba(30, 26, 22, .35);
+  }
+  .shelf-row {
+    display: flex; align-items: flex-end; gap: 4px; height: 280px;
+    border-bottom: 10px solid var(--brass);
+    padding-bottom: 0;
+  }
+  .spine {
+    flex: 1 1 0; min-width: 0; border-radius: 2px 2px 0 0;
+    display: flex; align-items: flex-start; justify-content: center; padding-top: 14px;
+  }
+  .spine::after {
+    content: ""; width: 60%; height: 2px; background: currentColor; opacity: .35;
+    margin-top: 10px; display: block;
+  }
+  .spine.s1 { height: 84%;  background: #6B1E24; color: #F5EFE3; }
+  .spine.s2 { height: 96%;  background: #1C2722; color: #EFE8D8; }
+  .spine.s3 { height: 72%;  background: #C9A96A; color: #1E1A16; }
+  .spine.s4 { height: 90%;  background: #2E3D5C; color: #F1EBDD; }
+  .spine.s5 { height: 100%; background: #E7DCC4; color: #1E1A16; border: 1px solid var(--line); border-bottom: 0; }
+  .spine.s6 { height: 78%;  background: #5A3A2A; color: #F5EFE3; }
+  .spine.s7 { height: 88%;  background: #2F4A3E; color: #EFE8D8; }
+  .spine.s8 { height: 66%;  background: #8A6A2B; color: #FFF8EA; }
+  .spine.s9 { height: 94%;  background: #4B2B4F; color: #F5EFE3; }
+  .shelf-caption {
+    padding: 14px 4px 18px; font-size: .9rem; color: var(--ink-soft); display: flex; justify-content: space-between; gap: 12px;
+  }
+
+  /* ---------- Sections ---------- */
+  .band-dark { background: var(--night); color: var(--night-ink); }
+  .band-dark .eyebrow { color: #D7B56E; }
+  .band-dark .lede, .band-dark .muted { color: var(--night-soft); }
+  .band-dark a { color: var(--night-ink); }
+  .band-dark a:hover { color: #D7B56E; }
+  .band-dark :focus-visible { outline-color: #8CC4FF; }
+
+  .categories {
+    display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line);
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  }
+  .category { background: var(--paper); padding: 32px 28px 30px; }
+  .category .num { font-family: var(--serif); font-style: italic; color: var(--brass); font-size: 1rem; }
+  .category h3 { font-size: 1.5rem; margin: 6px 0 10px; }
+  .category p { color: var(--ink-soft); font-size: 0.975rem; margin: 0; }
+
+  .picks { display: grid; gap: clamp(20px, 3vw, 36px); grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .pick { margin: 0; }
+  .pick-cover {
+    aspect-ratio: 3 / 4; border-radius: 2px 6px 6px 2px; position: relative; overflow: hidden;
+    display: flex; flex-direction: column; justify-content: space-between; padding: 22px 22px 20px;
+    box-shadow: 0 24px 40px -22px rgba(0,0,0,.55);
+  }
+  .pick-cover::before {
+    content: ""; position: absolute; inset: 0 auto 0 0; width: 12px; background: rgba(0,0,0,.18);
+  }
+  .pick-cover .t { font-family: var(--serif); font-size: 1.6rem; line-height: 1.1; }
+  .pick-cover .a { font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; }
+  .pick-cover.c1 { background: #6B1E24; color: #F5EFE3; }
+  .pick-cover.c2 { background: #E7DCC4; color: #1E1A16; }
+  .pick-cover.c3 { background: #2E3D5C; color: #F1EBDD; }
+  .pick-cover.c4 { background: #2F4A3E; color: #EFE8D8; }
+  .pick figcaption { margin-top: 16px; }
+  .pick figcaption h3 { font-size: 1.2rem; }
+  .pick figcaption p { color: var(--ink-soft); font-size: .95rem; margin: 4px 0 0; }
+
+  .split { display: grid; gap: clamp(36px, 6vw, 80px); grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+  .visit-list { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
+  .visit-row { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .visit-list dt { font-weight: 600; }
+  .visit-list dd { margin: 0; color: var(--ink-soft); }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+  .card {
+    background: var(--paper-2); border: 1px solid var(--line); border-radius: 4px; padding: clamp(24px, 4vw, 40px);
+  }
+  .card h3 { font-size: 1.7rem; margin-bottom: .5em; }
+
+  /* ---------- Forms ---------- */
+  form { display: grid; gap: 20px; }
+  .field { display: grid; gap: 6px; }
+  .field label { font-weight: 600; font-size: .975rem; }
+  .field .hint { font-size: .9rem; color: var(--ink-soft); }
+  .field input, .field textarea, .field select {
+    font: inherit; color: var(--ink); background: var(--paper);
+    border: 1.5px solid var(--ink-soft); border-radius: 3px;
+    padding: 12px 14px; min-height: 48px; width: 100%;
+  }
+  .field textarea { min-height: 140px; resize: vertical; }
+  .field input:focus-visible, .field textarea:focus-visible, .field select:focus-visible { outline-offset: 2px; }
+  .field [aria-invalid="true"] { border-color: #8E1B1B; box-shadow: 0 0 0 1px #8E1B1B; }
+  .error { color: #8E1B1B; font-size: .925rem; font-weight: 600; min-height: 0; }
+  :root[data-theme="dark"] .error, .error-dark { color: #FFB4A8; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .error { color: #FFB4A8; } }
+  .form-status { font-weight: 600; color: var(--brass); min-height: 1.6em; margin: 0; }
+  .form-status:empty { display: none; }
+
+  /* ---------- Footer ---------- */
+  .site-footer { padding-block: 48px 40px; border-top: 1px solid var(--line); font-size: .95rem; color: var(--ink-soft); }
+  .footer-grid { display: flex; flex-wrap: wrap; gap: 24px 48px; justify-content: space-between; align-items: flex-start; }
+  .site-footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 4px; }
+  .site-footer a { display: inline-flex; min-height: 32px; align-items: center; }
+  .fine { margin-top: 32px; font-size: .85rem; }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 900px) {
+    .hero-grid, .split { grid-template-columns: 1fr; }
+    .shelf-row { height: 220px; }
+  }
+  @media (max-width: 520px) {
+    body { font-size: 1rem; }
+    .visit-row { grid-template-columns: 1fr; gap: 4px; }
+    .btn { width: 100%; }
+    .site-nav a { padding-inline: 10px; }
+    .brand-mark { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="The Book Barn, home">
+      <span class="brand-name">The Book Barn</span>
+      <span class="brand-mark">Hay-on-Wye</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="#shelves" aria-current="page">Shelves</a></li>
+        <li><a href="#picks">Picks</a></li>
+        <li><a href="#visit">Visit</a></li>
+        <li><a href="#sell">Sell books</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- Hero -->
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Second-hand &amp; antiquarian books since the town became a book town</p>
+        <h1 id="hero-title">Books that have <em>already</em> been loved.</h1>
+        <p class="lede">The Book Barn is a crooked, comfortable bookshop on the Welsh border, stacked floor to rafter with second-hand, out-of-print and rare books. Every volume has been read by someone before you, and most still have a pencilled note or two.</p>
+        <div class="cta-row">
+          <a class="btn" href="#shelves">Browse the shelves</a>
+          <a class="btn btn-ghost" href="#visit">Plan your visit</a>
+        </div>
+        <div class="hero-meta">
+          <div><strong>Tens of thousands</strong>volumes on our shelves</div>
+          <div><strong>Every subject</strong>from poetry to pulp and plant guides</div>
+        </div>
+      </div>
+
+      <figure class="shelf" aria-label="Illustration: a row of colourful book spines">
+        <div class="shelf-row" aria-hidden="true">
+          <span class="spine s1">&nbsp;</span>
+          <span class="spine s2">&nbsp;</span>
+          <span class="spine s3">&nbsp;</span>
+          <span class="spine s4">&nbsp;</span>
+          <span class="spine s5">&nbsp;</span>
+          <span class="spine s6">&nbsp;</span>
+          <span class="spine s7">&nbsp;</span>
+          <span class="spine s8">&nbsp;</span>
+          <span class="spine s9">&nbsp;</span>
+        </div>
+        <figcaption class="shelf-caption">
+          <span>Hand-shelved, by subject and by mood</span>
+          <span>Est. in the town of books</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Shelves -->
+  <section class="section" id="shelves" aria-labelledby="shelves-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">What we stock</p>
+        <h2 id="shelves-title">Rooms, not just categories</h2>
+        <p class="lede">Each room of the barn has its own character. Ask us anything; the person behind the till has probably read the book you are looking for.</p>
+      </div>
+      <div class="categories">
+        <article class="category">
+          <p class="num">i.</p>
+          <h3>Fiction &amp; Poetry</h3>
+          <p>First editions, Penguin paperbacks, well-thumbed Russians and the slim volumes that never sold.</p>
+        </article>
+        <article class="category">
+          <p class="num">ii.</p>
+          <h3>Welsh &amp; Border History</h3>
+          <p>Castles, drovers' roads, parish histories and maps of the Marches, many of them local and hard to find.</p>
+        </article>
+        <article class="category">
+          <p class="num">iii.</p>
+          <h3>Art, Photography &amp; Design</h3>
+          <p>Heavy monographs, exhibition catalogues and picture books that are better on paper than on a screen.</p>
+        </article>
+        <article class="category">
+          <p class="num">iv.</p>
+          <h3>Nature, Gardens &amp; Walking</h3>
+          <p>Field guides, botanies, rural life and the trail guides that have sat in rucksacks across the hills.</p>
+        </article>
+        <article class="category">
+          <p class="num">v.</p>
+          <h3>Children &amp; Young Readers</h3>
+          <p>Picture books, annuals and adventure stories with the library-stamped corners still intact.</p>
+        </article>
+        <article class="category">
+          <p class="num">vi.</p>
+          <h3>Rare &amp; Collectable</h3>
+          <p>Signed copies, private press, ephemera and antiquarian pieces, identified and described honestly.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Picks (dark band) -->
+  <section class="section band-dark" id="picks" aria-labelledby="picks-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">From the staff</p>
+        <h2 id="picks-title">Four we keep pressing into hands</h2>
+        <p class="lede">Our booksellers choose a few favourites each season. These are the ones on the counter right now.</p>
+      </div>
+      <div class="picks">
+        <figure class="pick">
+          <div class="pick-cover c1" role="img" aria-label="Cover: a deep oxblood design titled The Long Field">
+            <span class="t">The Long Field</span>
+            <span class="a">Staff pick · Fiction</span>
+          </div>
+          <figcaption>
+            <h3>A slow novel about a single summer</h3>
+            <p>Quiet, exact and far funnier than its cover suggests.</p>
+          </figcaption>
+        </figure>
+        <figure class="pick">
+          <div class="pick-cover c2" role="img" aria-label="Cover: a cream design titled River Maps">
+            <span class="t">River Maps</span>
+            <span class="a">Staff pick · Nature</span>
+          </div>
+          <figcaption>
+            <h3>Walks along the Wye and its tributaries</h3>
+            <p>Out of print for years. Ours is a clean, annotated copy.</p>
+          </figcaption>
+        </figure>
+        <figure class="pick">
+          <div class="pick-cover c3" role="img" aria-label="Cover: a navy design titled Letters from the Marches">
+            <span class="t">Letters from the Marches</span>
+            <span class="a">Staff pick · History</span>
+          </div>
+          <figcaption>
+            <h3>Correspondence from the border country</h3>
+            <p>Short, human and surprisingly moving.</p>
+          </figcaption>
+        </figure>
+        <figure class="pick">
+          <div class="pick-cover c4" role="img" aria-label="Cover: a green design titled The Quiet Hand">
+            <span class="t">The Quiet Hand</span>
+            <span class="a">Staff pick · Poetry</span>
+          </div>
+          <figcaption>
+            <h3>Poems to read aloud in the evening</h3>
+            <p>Each one a small room you will want to return to.</p>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Visit -->
+  <section class="section" id="visit" aria-labelledby="visit-title">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">Visit us</p>
+        <h2 id="visit-title" class="section-head" style="font-size: clamp(1.9rem, 4.2vw, 2.9rem); margin-bottom: 1.25rem;">Come in out of the rain</h2>
+        <p class="lede">The shop is up a few steps and through a door that sticks in wet weather. Once you are inside, take your time. Nobody is in a hurry to close the book on your afternoon.</p>
+        <dl class="visit-list">
+          <div class="visit-row">
+            <dt>Address</dt><dd>High Town, Hay-on-Wye, Powys, Wales</dd>
+          </div>
+          <div class="visit-row">
+            <dt>Opening</dt><dd>Daily, 10:00 to 17:30. Closed on Christmas Day and Boxing Day.</dd>
+          </div>
+          <div class="visit-row">
+            <dt>Access</dt><dd>Ground-floor reading area with step-free access. Ask at the desk for the lower-level rooms.</dd>
+          </div>
+          <div class="visit-row">
+            <dt>Dogs</dt><dd>Well-behaved dogs are welcome in the shop and the courtyard.</dd>
+          </div>
+        </dl>
+      </div>
+      <div class="card">
+        <h3>Finding us</h3>
+        <p>We are a few minutes' walk from the castle, on the main street through the town. Hay is small enough that you will find us whichever way you arrive.</p>
+        <p>Parking is available in the town car parks. The nearest bus stop is on the main road, and the walk is level and well signed.</p>
+        <p class="cta-row" style="margin-top:20px;">
+          <a class="btn btn-ghost" href="https://www.openstreetmap.org/search?query=Hay-on-Wye%2C%20Powys" rel="noopener">Open in a map (new tab)</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sell -->
+  <section class="section" id="sell" aria-labelledby="sell-title" style="padding-top:0;">
+    <div class="wrap">
+      <div class="card" style="display:grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); align-items:center;">
+        <div>
+          <p class="eyebrow">Sell or swap</p>
+          <h2 id="sell-title" style="font-size: clamp(1.9rem, 4vw, 2.6rem);">Have a library to part with?</h2>
+          <p class="lede" style="margin:0;">We buy single volumes and whole collections. Bring what you have, or send us a list and photographs, and we will tell you honestly what we can offer. We never take books we cannot sell.</p>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:12px;">
+          <p style="margin:0; color: var(--ink-soft);">Bring your books in during opening hours, or send a note through the contact form. Please allow a few days for a reply.</p>
+          <a class="btn" href="#contact">Send us a list</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="section" id="contact" aria-labelledby="contact-title" style="padding-top:0;">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">Get in touch</p>
+        <h2 id="contact-title" style="font-size: clamp(1.9rem, 4.2vw, 2.9rem); margin-bottom: 1.25rem;">Looking for something in particular?</h2>
+        <p class="lede">Tell us the title, author or subject. We keep wants lists and will write when a copy turns up. We also send a short letter now and then about new arrivals and events.</p>
+      </div>
+
+      <form id="enquiry" novalidate aria-describedby="form-intro">
+        <p id="form-intro" class="hint" style="margin:0; color: var(--ink-soft);">Fields marked <span aria-hidden="true">*</span><span class="sr-only">with an asterisk</span> are required.</p>
+
+        <div class="field">
+          <label for="name">Full name <span aria-hidden="true">*</span></label>
+          <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-err">
+          <p id="name-err" class="error" role="alert" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="email">Email address <span aria-hidden="true">*</span></label>
+          <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="email-err">
+          <p id="email-err" class="error" role="alert" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="topic">What is this about?</label>
+          <select id="topic" name="topic">
+            <option value="want">Looking for a book (wants list)</option>
+            <option value="sell">Selling or valuing books</option>
+            <option value="visit">Visiting or opening times</option>
+            <option value="other">Something else</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="message">Message <span aria-hidden="true">*</span></label>
+          <span id="message-hint" class="hint">Titles, authors, editions or a rough description are all helpful.</span>
+          <textarea id="message" name="message" required aria-describedby="message-hint message-err"></textarea>
+          <p id="message-err" class="error" role="alert" hidden></p>
+        </div>
+
+        <div>
+          <button class="btn" type="submit">Send message</button>
+        </div>
+        <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <p style="font-family: var(--serif); font-size: 1.5rem; color: var(--ink); margin: 0 0 6px;">The Book Barn</p>
+        <p style="margin:0;">High Town, Hay-on-Wye, Powys, Wales</p>
+      </div>
+      <nav aria-label="Footer">
+        <ul>
+          <li><a href="#shelves">Shelves</a></li>
+          <li><a href="#picks">Staff picks</a></li>
+          <li><a href="#visit">Visit us</a></li>
+          <li><a href="#sell">Sell books</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+    <p class="fine">&copy; <span id="year">2026</span> The Book Barn. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var year = document.getElementById('year');
+    if (year) year.textContent = new Date().getFullYear();
+
+    var form = document.getElementById('enquiry');
+    var status = document.getElementById('form-status');
+
+    function setError(input, errEl, message) {
+      if (message) {
+        errEl.textContent = message;
+        errEl.hidden = false;
+        input.setAttribute('aria-invalid', 'true');
+      } else {
+        errEl.textContent = '';
+        errEl.hidden = true;
+        input.removeAttribute('aria-invalid');
+      }
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var name = document.getElementById('name');
+      var email = document.getElementById('email');
+      var message = document.getElementById('message');
+      var nameErr = document.getElementById('name-err');
+      var emailErr = document.getElementById('email-err');
+      var messageErr = document.getElementById('message-err');
+      var firstInvalid = null;
+
+      var nameMsg = name.value.trim() ? '' : 'Please enter your name.';
+      var emailMsg = '';
+      if (!email.value.trim()) {
+        emailMsg = 'Please enter your email address.';
+      } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) {
+        emailMsg = 'That email address does not look quite right. Please check it, for example name@example.com.';
+      }
+      var messageMsg = message.value.trim() ? '' : 'Please write a short message so we know how to help.';
+
+      setError(name, nameErr, nameMsg);
+      setError(email, emailErr, emailMsg);
+      setError(message, messageErr, messageMsg);
+
+      if (nameMsg) firstInvalid = name;
+      else if (emailMsg) firstInvalid = email;
+      else if (messageMsg) firstInvalid = message;
+
+      if (firstInvalid) {
+        status.textContent = '';
+        firstInvalid.focus();
+        return;
+      }
+
+      form.reset();
+      status.textContent = 'Thank you. Your message has been noted and we will reply within a few days.';
+    });
+  })();
+</script>
+</body>
+</html>

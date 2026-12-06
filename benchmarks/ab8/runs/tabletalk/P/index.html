@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tabletalk: book a table at independent restaurants</title>
+<meta name="description" content="Tabletalk is a booking app for independent restaurants. Find a table and book it in a few taps.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bellefair&family=Jost:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#110c08;--surface:#1c1712;--ink:#fff0d7;--muted:#cbbca1;--heading:#fff0d7;--link:#d3b27a;--accent:#d3b27a;--fill:#d3b27a;--fill-hover:#e7c68d;--on-fill:#161107;--accent2:#cc8b89;--line:#38312b;--font-display:"Bellefair",Georgia,serif;--font-body:"Jost",sans-serif;--w-display:400;--step-n1:0.875rem;--step-0:clamp(1rem,0.9643rem + 0.1786vw,1.125rem);--step-1:clamp(1.05rem,0.8071rem + 1.2143vw,1.9rem);--step-2:clamp(1.267rem,0.9053rem + 1.8086vw,2.533rem);--step-3:clamp(1.688rem,1.2054rem + 2.4129vw,3.377rem);--step-5:clamp(3rem,2.1429rem + 4.2857vw,6rem);--lh-display:0.95;--track-display:-0.025em;--lh-body:1.5;--s-1:.25rem;--s-2:0.5rem;--s-3:0.75rem;--s-4:1rem;--s-5:1.5rem;--s-6:2rem;--s-7:3rem;--s-8:4rem;--section-pad:clamp(4rem,3rem + 4vw,7rem);--hero-min:70svh;--measure:66ch;--gap:var(--s-6);--r-card:0;--shadow:none;--d-fast:200ms;--d-base:300ms;--d-slow:600ms;--e-out:cubic-bezier(.25,1,.5,1)}
+*{box-sizing:border-box}
+body{margin:0;background-color:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:1rem;line-height:var(--lh-body);text-wrap:pretty;overflow-x:clip}
+h1,h2,h3{font-family:var(--font-display);font-weight:var(--w-display);line-height:var(--lh-display);letter-spacing:var(--track-display);color:var(--heading);margin:0 0 var(--s-5);text-wrap:balance}
+h1{font-size:var(--step-5)}
+h2{font-size:var(--step-3)}
+h3{font-size:var(--step-1)}
+section{padding-block:var(--section-pad)}
+p,li{max-width:66ch}
+small,figcaption{font-size:var(--step-n1);color:var(--muted)}
+a{color:var(--link);text-underline-offset:.2em}
+a:hover{color:var(--ink)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:.75em 1.4em;font:600 var(--step-0)/1 var(--font-body);text-decoration:none;cursor:pointer;border-radius:4px;border:1px solid currentColor;background:transparent;color:var(--accent);transition:transform var(--d-fast) var(--e-out),background-color var(--d-fast),color var(--d-fast)}
+.btn:hover{background:var(--fill);color:var(--on-fill)}
+.btn:active{transform:translate3d(0,1px,0)}
+img,svg{display:block;max-inline-size:100%;block-size:auto}
+figure{margin:0}
+.skip{position:absolute;left:-999px;top:0;padding:.5rem 1rem;background:var(--fill);color:var(--on-fill);font-weight:600;text-decoration:none}
+.skip:focus{left:1rem;top:1rem;z-index:10}
+.wrap{max-width:72rem;margin-inline:auto;padding-inline-start:max(16px,env(safe-area-inset-left,0px));padding-inline-end:max(16px,env(safe-area-inset-right,0px))}
+.site-header{border-bottom:1px solid var(--line)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s-3);padding-block:var(--s-3)}
+.brand{font-family:var(--font-display);font-size:var(--step-1);color:var(--heading);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+nav ul{display:flex;flex-wrap:wrap;gap:var(--s-3);list-style:none;margin:0;padding:0}
+nav a{display:inline-flex;align-items:center;min-height:44px;padding-inline:.5rem}
+.hero{min-block-size:var(--hero-min);padding-block:clamp(3rem,6vw,6rem) clamp(4rem,7vw,8rem);display:flex;align-items:center}
+.hero-grid{display:grid;gap:var(--s-7);align-items:center;width:100%}
+.hero-copy{min-width:0}
+.hero h1{font-size:clamp(2rem,1.4rem + 2vw,3rem)}
+.hero-copy p{font-size:var(--step-0)}
+@media (min-width:60rem){.hero-grid{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)}}
+.screen{background:var(--surface);border:1px solid var(--line);padding:var(--s-5);min-width:0}
+.screen-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--s-2);margin:0 0 var(--s-4);color:var(--muted);font-size:var(--step-n1)}
+.screen-title{font-family:var(--font-display);font-size:var(--step-2);color:var(--heading);margin:0 0 var(--s-4);line-height:1.1}
+.slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s-3);list-style:none;margin:0 0 var(--s-5);padding:0}
+.slots li{border:1px solid var(--line);padding:var(--s-2) var(--s-3);min-height:44px;display:flex;flex-direction:column;justify-content:center;max-width:none}
+.slots li span{color:var(--muted);font-size:var(--step-n1)}
+.facts{display:flex;flex-wrap:wrap;gap:var(--s-5);margin:0 0 var(--s-5)}
+.facts dt{color:var(--muted);font-size:var(--step-n1)}
+.facts dd{margin:0;color:var(--heading)}
+.screen-note{margin-top:var(--s-4)}
+.sec-head{margin-bottom:var(--s-6)}
+.sec-head p{color:var(--muted)}
+.g{column-width:18rem;column-gap:var(--s-5)}
+.g>*{break-inside:avoid;margin-block-end:var(--s-5);min-width:0}
+.tile{border:1px solid var(--line);padding:var(--s-5)}
+.tile p{margin:0;color:var(--muted)}
+.photo img{width:100%;height:auto}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:var(--s-6)}
+.steps li{border-top:1px solid var(--line);padding-top:var(--s-5)}
+.steps h3{margin-bottom:var(--s-3)}
+.steps p{margin:0;color:var(--muted)}
+.split{display:grid;gap:var(--s-7)}
+@media (min-width:60rem){.split{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}}
+.split figure img{width:100%;height:auto}
+.feat{list-style:none;margin:0;padding:0;display:grid;gap:var(--s-5)}
+.feat li{border-inline-start:1px solid var(--accent);padding-inline-start:var(--s-4)}
+.feat strong{display:block;font-family:var(--font-display);font-weight:400;font-size:var(--step-1);color:var(--heading);margin-bottom:var(--s-2)}
+.feat span{color:var(--muted)}
+.close{text-align:start;border-top:1px solid var(--line)}
+.close p{color:var(--muted);margin-bottom:var(--s-6)}
+.site-footer{border-top:1px solid var(--line);padding-block:var(--s-7)}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--s-5)}
+.foot ul{display:flex;flex-wrap:wrap;gap:var(--s-3);list-style:none;margin:0;padding:0}
+.foot a{display:inline-flex;align-items:center;min-height:44px;padding-inline:.5rem}
+.foot small{color:var(--muted)}
+@media (prefers-reduced-motion:no-preference){.rv{animation:fade var(--d-slow) var(--e-out) both;animation-delay:calc(var(--i,0)*90ms)}@keyframes fade{from{opacity:0}}}
+@media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){main section>*{animation:reveal linear forwards;animation-timeline:view();animation-range:entry 0% entry 40%}@keyframes reveal{from{transform:translate3d(0,1.5rem,0)}}}}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}}
+@media (prefers-contrast:more){:root{--muted:var(--ink);--line:currentColor}}
+@media (forced-colors:active){.btn{border:1px solid}}
+a.btn,nav a{display:inline-flex;align-items:center}
+a.btn,button,nav a,[class*=btn]{min-height:44px}
+h1{font-size:clamp(2.75rem,1rem + 6vw,6rem);line-height:1.05}
+.art{display:block;width:100%;height:auto;max-inline-size:100%;margin-block-start:var(--s-6)}
+.skip{min-height:44px;display:inline-flex;align-items:center}
+h2{font-size:clamp(1.5rem,1rem + 2vw,2.5rem)}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="#top">Tabletalk</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#guests">For guests</a></li>
+        <li><a href="#restaurants">For restaurants</a></li>
+        <li><a href="#details">Details</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero wrap" aria-labelledby="hero-title">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <h1 id="hero-title" class="rv" style="--i:0">Tables at the independent restaurants you love</h1>
+        <p class="rv" style="--i:1">Tabletalk lets you find a table at small local restaurants and book it in a few taps. Restaurants get a simple way to manage their floor and their bookings.</p>
+        <p class="rv" style="--i:2"><a class="btn" href="#guests">Find a table</a></p>
+        <svg class="art draw" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect width="1200" height="640" fill="#110c08"/><g fill="none" stroke="#d3b27a" stroke-width="1.2"><path d="M526 650L148 650" pathLength="1" style="--k:0"/><path d="M526 641L-7 571" pathLength="1" style="--k:1"/><path d="M528 632L163 534" pathLength="1" style="--k:2"/><path d="M531 623L34 417" pathLength="1" style="--k:3"/><path d="M535 615L208 426" pathLength="1" style="--k:4"/><path d="M540 607L113 280" pathLength="1" style="--k:5"/><path d="M546 601L279 333" pathLength="1" style="--k:6"/><path d="M553 594L225 168" pathLength="1" style="--k:7"/><path d="M561 589L372 262" pathLength="1" style="--k:8"/><path d="M569 585L363 88" pathLength="1" style="--k:9"/><path d="M577 582L480 217" pathLength="1" style="--k:10"/><path d="M586 581L516 47" pathLength="1" style="--k:11"/><path d="M596 580L596 202" pathLength="1" style="--k:12"/><path d="M605 581L675 47" pathLength="1" style="--k:13"/><path d="M614 582L711 217" pathLength="1" style="--k:14"/><path d="M622 585L828 88" pathLength="1" style="--k:15"/><path d="M631 589L820 262" pathLength="1" style="--k:16"/><path d="M638 594L966 168" pathLength="1" style="--k:17"/><path d="M645 601L912 333" pathLength="1" style="--k:18"/><path d="M651 607L1078 280" pathLength="1" style="--k:19"/><path d="M656 615L984 426" pathLength="1" style="--k:20"/><path d="M660 623L1157 417" pathLength="1" style="--k:21"/><path d="M663 632L1028 534" pathLength="1" style="--k:22"/><path d="M665 641L1198 571" pathLength="1" style="--k:23"/><path d="M666 650L1044 650" pathLength="1" style="--k:24"/><path d="M416 650A179 179 0 0 1 775 650" pathLength="1" style="--k:24"/><path d="M308 650A288 288 0 0 1 884 650" pathLength="1" style="--k:25"/><path d="M199 650A397 397 0 0 1 992 650" pathLength="1" style="--k:26"/><rect x="22" y="22" width="1156" height="596" pathLength="1" style="--k:28"/><rect x="34" y="34" width="1132" height="572" pathLength="1" style="--k:29"/></g><polygon points="396,650 396,610 456,610 456,570 526,570 526,530 666,530 666,570 736,570 736,610 796,610 796,650" fill="#1c1712" stroke="#d3b27a" stroke-width="1.2"/></svg>
+      </div>
+
+      <figure class="screen rv" style="--i:1" aria-labelledby="sample-cap">
+        <p class="screen-head"><span>Sample booking</span><span>Party of 2</span></p>
+        <p class="screen-title">Saturday, 7:30 pm</p>
+        <ul class="slots" aria-label="Sample time slots">
+          <li>6:00 pm <span>Open</span></li>
+          <li>6:30 pm <span>Open</span></li>
+          <li>7:00 pm <span>Full</span></li>
+          <li>7:30 pm <span>Open</span></li>
+          <li>8:00 pm <span>Open</span></li>
+          <li>8:30 pm <span>Full</span></li>
+        </ul>
+        <dl class="facts">
+          <div><dt>Guests</dt><dd>2</dd></div>
+          <div><dt>Seating</dt><dd>Window</dd></div>
+          <div><dt>Status</dt><dd>Confirmed by email</dd></div>
+        </dl>
+        <figcaption id="sample-cap" class="screen-note">This is a sample screen with made-up times.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="guests" class="wrap" aria-labelledby="guests-title">
+    <div class="sec-head">
+      <h2 id="guests-title">Find a table tonight</h2>
+      <p>Browse small restaurants near you, see which times are open, and reserve in one step.</p>
+    </div>
+
+    <div class="g">
+      <figure class="photo">
+        <img src="https://cdn.stocksnap.io/img-thumbs/960w/Z83G7FTDUG.jpg" width="960" height="640" loading="lazy" alt="Dining tables set out in a restaurant room">
+        <figcaption>Photo: <a href="https://stocksnap.io/photo/restaurant-tables-Z83G7FTDUG" rel="noopener">Dave Meier</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license noopener">CC0</a>, via Openverse</figcaption>
+      </figure>
+
+      <div class="tile">
+        <h3>Pick a time, see what is open</h3>
+        <p>Every restaurant shows its open times for the date you choose, so you never have to call to ask.</p>
+      </div>
+
+      <figure class="photo">
+        <img src="https://cdn.stocksnap.io/img-thumbs/960w/1LJRY530IN.jpg" width="960" height="640" loading="lazy" alt="A restaurant dish plated and ready to serve">
+        <figcaption>Photo: <a href="https://stocksnap.io/photo/food-restaurant-1LJRY530IN" rel="noopener">Davide Cantelli</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license noopener">CC0</a>, via Openverse</figcaption>
+      </figure>
+
+      <div class="tile">
+        <h3>Confirmation in your inbox</h3>
+        <p>You get a confirmation with the time, the party size and the restaurant's address, so there is nothing to remember.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="how" class="wrap" aria-labelledby="how-title">
+    <div class="sec-head">
+      <h2 id="how-title">How booking works</h2>
+    </div>
+    <ul class="steps">
+      <li>
+        <h3>Search by area or cuisine</h3>
+        <p>Start with the neighbourhood or the kind of food you want.</p>
+      </li>
+      <li>
+        <h3>Choose a time and party size</h3>
+        <p>Only the times the restaurant has open are shown for your party.</p>
+      </li>
+      <li>
+        <h3>Get a confirmation</h3>
+        <p>The restaurant sees your booking at once, and you receive a confirmation by email.</p>
+      </li>
+    </ul>
+  </section>
+
+  <section id="restaurants" class="wrap" aria-labelledby="restaurants-title">
+    <div class="split">
+      <div>
+        <h2 id="restaurants-title">For independent restaurants</h2>
+        <p>Tabletalk is built for the restaurants that make a neighbourhood worth visiting. Bookings come to you directly, and your floor stays under your control.</p>
+        <ul class="feat">
+          <li><strong>Your tables, your times</strong><span>Set the seating and service times that match how your room actually runs.</span></li>
+          <li><strong>One list for every booking</strong><span>Walk-ins and reservations sit side by side for the whole evening.</span></li>
+          <li><strong>Guests reach you directly</strong><span>Bookings arrive from your own page, not from a crowd of other listings.</span></li>
+        </ul>
+      </div>
+      <figure>
+        <img src="https://cdn.stocksnap.io/img-thumbs/960w/0HCMIT272C.jpg" width="960" height="623" loading="lazy" alt="A restaurant kitchen during service">
+        <figcaption>Photo: <a href="https://stocksnap.io/photo/restaurant-kitchen-0HCMIT272C" rel="noopener">Michael Browning</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license noopener">CC0</a>, via Openverse</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="details" class="wrap" aria-labelledby="details-title">
+    <div class="sec-head">
+      <h2 id="details-title">Details</h2>
+    </div>
+    <div class="g">
+      <div class="tile">
+        <h3>Works on any phone</h3>
+        <p>Tabletalk runs in the browser, so there is nothing to install before you book.</p>
+      </div>
+      <div class="tile">
+        <h3>Changes are easy</h3>
+        <p>Need to move your table or change your party size? Update the booking from the same confirmation.</p>
+      </div>
+      <div class="tile">
+        <h3>Your details stay private</h3>
+        <p>Your contact details are shared only with the restaurant you book.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="close wrap" aria-labelledby="close-title">
+    <h2 id="close-title">Your next table is a few taps away</h2>
+    <p>Find a restaurant that suits your evening and see what is open right now.</p>
+    <p><a class="btn" href="#guests">Find a table</a></p>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap foot">
+    <p class="brand" style="margin:0">Tabletalk</p>
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#restaurants">For restaurants</a></li>
+        <li><a href="#details">Details</a></li>
+        <li><a href="#top">Back to top</a></li>
+      </ul>
+    </nav>
+    <small>&copy; 2026 Tabletalk</small>
+  </div>
+</footer>
+
+</body>
+</html>

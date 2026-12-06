@@ -1,0 +1,697 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seed Swap | Community Garden &amp; Seed Library</title>
+<meta name="description" content="Seed Swap is a community garden and seed library. Borrow open-pollinated seed in spring, grow it, and return saved seed in autumn.">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+
+  :root {
+    --paper: #f6f1e7;
+    --paper-2: #ece5d3;
+    --card: #fffdf8;
+    --ink: #1d2b22;
+    --ink-2: #4a5247;
+    --moss: #2f5d46;
+    --moss-deep: #24493a;
+    --clay: #a4482b;
+    --marigold: #e9b949;
+    --field: #6e7566;
+    --line: #d9d0bb;
+    --night: #1d2b22;
+    --night-ink: #f6f1e7;
+    --night-2: #c9d1c4;
+    --focus: #a4482b;
+    --serif: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, "Times New Roman", serif;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color-scheme: light;
+  }
+
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 1rem/1.6 var(--sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  img, svg { max-width: 100%; }
+  a { color: var(--ink); text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+  a:hover { text-decoration-thickness: 2px; }
+  p { margin: 0 0 1em; }
+  h1, h2, h3 { margin: 0; line-height: 1.12; }
+
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
+
+  .wrap {
+    width: min(1120px, 100%);
+    margin-inline: auto;
+    padding-left: max(20px, env(safe-area-inset-left, 0px));
+    padding-right: max(20px, env(safe-area-inset-right, 0px));
+  }
+  .section { padding-block: clamp(56px, 9vw, 104px); }
+  .section.tint { background: var(--paper-2); }
+
+  .sr-only {
+    position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+
+  .skip {
+    position: absolute; left: 16px; top: -100px; z-index: 50;
+    background: var(--ink); color: var(--paper); padding: 10px 16px; border-radius: 8px;
+    text-decoration: none; font-weight: 600;
+  }
+  .skip:focus { top: 12px; }
+
+  .eyebrow {
+    font-size: 0.78rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--clay); margin-bottom: 14px;
+  }
+
+  /* Header */
+  .site-header { border-bottom: 1px solid var(--line); }
+  .bar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 8px 20px; padding-block: 14px;
+  }
+  .brand {
+    display: inline-flex; align-items: center; gap: 10px; text-decoration: none;
+    font-family: var(--serif); font-size: 1.35rem; font-weight: 600; letter-spacing: -0.01em;
+    min-height: 44px;
+  }
+  .mark {
+    width: 26px; height: 26px; border-radius: 50% 0 50% 50%; background: var(--moss);
+    transform: rotate(-20deg); position: relative;
+  }
+  .mark::after {
+    content: ""; position: absolute; left: 50%; top: 50%; width: 9px; height: 9px;
+    margin: -4.5px 0 0 -4.5px; border-radius: 50%; background: var(--marigold);
+  }
+  .site-nav ul { display: flex; flex-wrap: wrap; gap: 0 22px; list-style: none; margin: 0; padding: 0; }
+  .site-nav a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 500; }
+
+  /* Hero */
+  .hero { padding-block: clamp(48px, 8vw, 96px) clamp(56px, 9vw, 110px); position: relative; overflow: hidden; }
+  .hero-grid {
+    display: grid; gap: 48px; align-items: center;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  }
+  .hero h1 {
+    font-family: var(--serif); font-weight: 500; font-size: clamp(2.6rem, 6.4vw, 4.9rem);
+    letter-spacing: -0.025em; line-height: 1.02; margin-bottom: 24px;
+  }
+  .hero h1 em { font-style: italic; color: var(--clay); }
+  .lead { font-size: clamp(1.08rem, 1.6vw, 1.25rem); color: var(--ink-2); max-width: 36ch; margin-bottom: 32px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 48px; padding: 0.7rem 1.3rem; border-radius: 999px; border: 2px solid transparent;
+    font: 600 1rem/1.2 var(--sans); text-decoration: none; cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+  .btn.primary { background: var(--moss); color: #fff; }
+  .btn.primary:hover { background: var(--moss-deep); }
+  .btn.ghost { background: transparent; color: var(--ink); border-color: var(--ink); }
+  .btn.ghost:hover { background: var(--ink); color: var(--paper); }
+
+  .packet-stage { position: relative; display: grid; place-items: center; min-height: 380px; }
+  .packet {
+    position: relative; width: min(300px, 82%); aspect-ratio: 3 / 4;
+    background: var(--moss); border-radius: 16px 16px 8px 8px; padding: 14px 14px 14px;
+    transform: rotate(-5deg);
+    box-shadow: 0 40px 70px -36px rgba(29, 43, 34, 0.6);
+  }
+  .packet::before {
+    content: ""; position: absolute; top: -8px; left: 0; right: 0; height: 16px;
+    background: radial-gradient(circle at 8px 8px, var(--moss) 7px, transparent 7.5px) 0 0 / 16px 16px repeat-x;
+  }
+  .packet-label {
+    height: 100%; background: var(--paper); border: 2px solid var(--ink); border-radius: 6px;
+    padding: 18px 16px; display: flex; flex-direction: column; justify-content: space-between;
+    color: var(--ink);
+  }
+  .packet-label .kind { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 700; color: var(--clay); }
+  .packet-label .name { font-family: var(--serif); font-size: 2.1rem; line-height: 1; font-weight: 500; }
+  .packet-label .latin { font-family: var(--serif); font-style: italic; color: var(--ink-2); }
+  .packet-label .days { border-top: 1px solid var(--ink); padding-top: 10px; font-size: 0.85rem; display: flex; justify-content: space-between; }
+  .stamp {
+    position: absolute; right: 2%; bottom: 6%; width: 104px; height: 104px; border-radius: 50%;
+    background: var(--marigold); color: var(--ink); display: grid; place-items: center; text-align: center;
+    font: 700 0.72rem/1.2 var(--sans); letter-spacing: 0.08em; text-transform: uppercase;
+    box-shadow: 0 14px 30px -18px rgba(29, 43, 34, 0.7);
+    transform: rotate(12deg);
+    border: 2px dashed var(--ink);
+    outline: 4px solid var(--marigold);
+    outline-offset: -10px;
+  }
+
+  /* Section heads, cards, tools */
+  .sec-head { max-width: 640px; margin-bottom: 36px; }
+  .sec-head h2, .split h2 {
+    font-family: var(--serif); font-weight: 500; font-size: clamp(2rem, 4.2vw, 3rem);
+    letter-spacing: -0.02em; margin-bottom: 14px;
+  }
+  .sec-head p { color: var(--ink-2); margin: 0; }
+
+  .tools { display: grid; gap: 18px; margin-bottom: 14px; }
+  .field { display: grid; gap: 8px; min-width: 0; }
+  .field label, .form-label { font-weight: 600; }
+  .field input, .field select, .field textarea {
+    width: 100%; min-height: 48px; padding: 0.6rem 0.9rem; border-radius: 10px;
+    border: 1.5px solid var(--field); background: var(--card); color: var(--ink);
+    font: inherit;
+  }
+  .field textarea { min-height: 120px; resize: vertical; }
+  .field input::placeholder { color: var(--field); opacity: 1; }
+  .field input[aria-invalid="true"], .field select[aria-invalid="true"], .field textarea[aria-invalid="true"] {
+    border-color: var(--clay); border-width: 2px;
+  }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; }
+  .chip {
+    min-height: 44px; padding: 0.4rem 1.05rem; border-radius: 999px; font: 600 0.95rem/1 var(--sans);
+    border: 1.5px solid var(--ink); background: var(--card); color: var(--ink); cursor: pointer;
+  }
+  .chip[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+  .chip:hover { background: var(--paper-2); }
+  .chip[aria-pressed="true"]:hover { background: var(--ink); }
+
+  .count { color: var(--ink-2); font-size: 0.95rem; min-height: 1.6em; margin: 14px 0 18px; }
+
+  .seed-grid {
+    list-style: none; margin: 0; padding: 0;
+    display: grid; gap: 20px;
+    grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
+  }
+  .seed {
+    background: var(--card); border: 1px solid var(--line); border-radius: 18px; overflow: hidden;
+    display: flex; flex-direction: column; min-width: 0;
+  }
+  .swatch {
+    height: 92px; flex: none;
+    background:
+      radial-gradient(circle at 26% 40%, rgba(255, 255, 255, 0.38) 0 9%, transparent 10%),
+      radial-gradient(circle at 70% 62%, rgba(255, 255, 255, 0.22) 0 12%, transparent 13%),
+      var(--c);
+  }
+  .seed-body { padding: 18px 18px 20px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+  .seed h3 { font-family: var(--serif); font-size: 1.45rem; font-weight: 500; letter-spacing: -0.01em; }
+  .seed .meta { font-size: 0.92rem; color: var(--ink-2); margin: 0; }
+  .seed .note { margin: 0; color: var(--ink); }
+  .tag {
+    display: inline-block; align-self: flex-start; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.06em;
+    text-transform: uppercase; background: var(--marigold); color: var(--ink); padding: 3px 10px; border-radius: 999px;
+  }
+  .facts { display: flex; gap: 20px; margin: 4px 0 6px; }
+  .facts div { display: flex; flex-direction: column; }
+  .facts dt { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-2); font-weight: 700; }
+  .facts dd { margin: 0; font-weight: 600; }
+  .add {
+    margin-top: auto; min-height: 48px; width: 100%; border-radius: 12px; cursor: pointer;
+    font: 600 1rem/1.2 var(--sans); background: transparent; color: var(--moss); border: 2px solid var(--moss);
+  }
+  .add:hover { background: var(--paper-2); }
+  .add[aria-pressed="true"] { background: var(--moss); color: #fff; }
+  .add[aria-pressed="true"]:hover { background: var(--moss-deep); }
+  .add:disabled { border-color: var(--field); color: var(--ink-2); background: var(--paper-2); cursor: not-allowed; }
+
+  .basket { margin-top: 26px; font-weight: 600; color: var(--moss); min-height: 1.6em; }
+
+  /* Split layouts */
+  .split { display: grid; gap: 48px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+  .split p { color: var(--ink-2); }
+  .rules { padding-left: 1.2em; margin: 20px 0 0; color: var(--ink); }
+  .rules li { margin-bottom: 8px; }
+
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: clamp(22px, 4vw, 36px);
+    display: grid; gap: 18px; min-width: 0;
+    box-shadow: 0 24px 50px -40px rgba(29, 43, 34, 0.5);
+  }
+  .card h3 { font-family: var(--serif); font-size: 1.6rem; font-weight: 500; }
+  .card .btn { justify-self: start; }
+  .card.form h3 { margin-bottom: -4px; }
+
+  .errors {
+    background: #fbe9e2; border: 2px solid var(--clay); border-radius: 12px; padding: 14px 18px; color: var(--ink);
+  }
+  .errors p { margin: 0 0 6px; font-weight: 700; }
+  .errors ul { margin: 0; padding-left: 1.2em; }
+  .hint-err { margin: 0; font-size: 0.92rem; color: #8f3a1f; font-weight: 600; min-height: 0; }
+  .hint-err:empty { display: none; }
+  .form-status { font-weight: 600; color: var(--moss); margin: 0; }
+
+  /* Calendar */
+  .events { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+  .events li {
+    display: grid; grid-template-columns: minmax(8.5rem, 10rem) minmax(0, 1fr); gap: 22px;
+    background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px; align-items: start;
+  }
+  .events time {
+    font-family: var(--serif); font-size: 1.35rem; font-weight: 500; color: var(--clay); line-height: 1.2;
+  }
+  .events h3 { font-size: 1.2rem; font-weight: 700; margin-bottom: 4px; font-family: var(--sans); }
+  .events p { margin: 0; color: var(--ink-2); }
+
+  /* Night band */
+  .night { background: var(--night); color: var(--night-ink); }
+  .night h2 { font-family: var(--serif); font-weight: 500; font-size: clamp(2rem, 4.2vw, 3rem); letter-spacing: -0.02em; margin-bottom: 14px; }
+  .night .eyebrow { color: var(--marigold); }
+  .night p { color: var(--night-2); }
+  .night-card {
+    background: transparent; border: 1px solid rgba(246, 241, 231, 0.32); border-radius: 20px;
+    padding: clamp(22px, 4vw, 36px); display: grid; gap: 14px; min-width: 0;
+  }
+  .night-card h3 { font-family: var(--serif); font-size: 1.6rem; font-weight: 500; color: var(--night-ink); }
+  .night-card .btn.primary { background: var(--marigold); color: var(--ink); justify-self: start; }
+  .night-card .btn.primary:hover { background: #f1c963; }
+  .night :focus-visible { outline-color: var(--marigold); }
+  .address { font-style: normal; color: var(--night-ink); line-height: 1.7; }
+  .hours { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; color: var(--night-ink); }
+  .hours li { display: flex; justify-content: space-between; gap: 16px; border-bottom: 1px solid rgba(246,241,231,0.18); padding-bottom: 6px; }
+
+  .site-footer { padding-block: 28px; border-top: 1px solid var(--line); color: var(--ink-2); font-size: 0.92rem; }
+  .site-footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 20px; }
+
+  /* Responsive */
+  @media (max-width: 880px) {
+    .hero-grid, .split { grid-template-columns: minmax(0, 1fr); }
+    .packet-stage { min-height: 320px; }
+  }
+  @media (min-width: 760px) {
+    .tools { grid-template-columns: minmax(0, 1fr) auto; align-items: end; }
+  }
+  @media (max-width: 560px) {
+    .events li { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+    .site-nav ul { gap: 0 16px; }
+    .packet-stage { min-height: 300px; }
+    .stamp { width: 88px; height: 88px; font-size: 0.64rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="#top">
+      <span class="mark" aria-hidden="true"></span>
+      <span>Seed Swap</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="#library">Seed library</a></li>
+        <li><a href="#swap">Swap</a></li>
+        <li><a href="#calendar">Calendar</a></li>
+        <li><a href="#visit">Visit</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Community garden &amp; seed library</p>
+        <h1 id="hero-title">Save a seed. <em>Share</em> a harvest.</h1>
+        <p class="lead">Seed Swap keeps open-pollinated and heirloom varieties on loan to neighbours. Borrow a packet in spring, grow it, and return saved seed in autumn.</p>
+        <div class="actions">
+          <a class="btn primary" href="#library">Browse the library</a>
+          <a class="btn ghost" href="#swap">Bring seed to swap</a>
+        </div>
+      </div>
+      <div class="packet-stage" aria-hidden="true">
+        <div class="packet">
+          <div class="packet-label">
+            <span class="kind">Heirloom · Open-pollinated</span>
+            <span class="name">Brandywine</span>
+            <span class="latin">Solanum lycopersicum</span>
+            <span class="days"><span>Maturity</span><span>85 days</span></span>
+          </div>
+        </div>
+        <div class="stamp">Seed<br>Swap<br>2026</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tint" id="library" aria-labelledby="library-title">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="eyebrow">The library</p>
+        <h2 id="library-title">Seeds on the shelf this season</h2>
+        <p>Choose a packet, add it to your basket, and collect it at Saturday open hours. Each borrower returns seed in autumn.</p>
+      </header>
+
+      <div class="tools">
+        <div class="field">
+          <label for="seed-search">Search by name, type or note</label>
+          <input id="seed-search" type="search" autocomplete="off" placeholder="Try “tomato” or “bees”">
+        </div>
+        <div class="chips" role="group" aria-label="Filter by category">
+          <button type="button" class="chip" aria-pressed="true" data-cat="All">All</button>
+          <button type="button" class="chip" aria-pressed="false" data-cat="Vegetables">Vegetables</button>
+          <button type="button" class="chip" aria-pressed="false" data-cat="Herbs">Herbs</button>
+          <button type="button" class="chip" aria-pressed="false" data-cat="Flowers">Flowers</button>
+          <button type="button" class="chip" aria-pressed="false" data-cat="Heirloom">Heirloom</button>
+        </div>
+      </div>
+
+      <p class="count" id="seed-count" role="status" aria-live="polite"></p>
+      <ul class="seed-grid" id="seed-list"></ul>
+      <p class="basket" id="basket-status" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="section" id="swap" aria-labelledby="swap-title">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">Seed swap · Saturdays, 10 am</p>
+        <h2 id="swap-title">Bring seed, take seed</h2>
+        <p>Every swap is a conversation as much as a trade. Tell us what you are bringing and what you are hoping to grow, and we will hold a packet for you at the table.</p>
+        <ul class="rules">
+          <li>Label every packet with name, year and grower.</li>
+          <li>Bring open-pollinated or heirloom seed only.</li>
+          <li>Hybrids are welcome to talk about, but not to shelve.</li>
+        </ul>
+      </div>
+
+      <form class="card form" id="swap-form" novalidate>
+        <h3>Request a swap</h3>
+
+        <div class="errors" id="swap-errors" tabindex="-1" hidden>
+          <p>Please fix the following before sending:</p>
+          <ul id="swap-error-list"></ul>
+        </div>
+
+        <div class="field">
+          <label for="f-name">Your name</label>
+          <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="e-name">
+          <p class="hint-err" id="e-name"></p>
+        </div>
+
+        <div class="field">
+          <label for="f-email">Email address</label>
+          <input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="e-email">
+          <p class="hint-err" id="e-email"></p>
+        </div>
+
+        <div class="field">
+          <label for="f-bring">Seed you are bringing</label>
+          <select id="f-bring" name="bring" required aria-describedby="e-bring"></select>
+          <p class="hint-err" id="e-bring"></p>
+        </div>
+
+        <div class="field">
+          <label for="f-want">Seed you would like</label>
+          <select id="f-want" name="want" required aria-describedby="e-want"></select>
+          <p class="hint-err" id="e-want"></p>
+        </div>
+
+        <div class="field">
+          <label for="f-note">Anything we should know? <span style="font-weight:400;color:var(--ink-2)">(optional)</span></label>
+          <textarea id="f-note" name="note" rows="4"></textarea>
+        </div>
+
+        <button class="btn primary" type="submit">Send swap request</button>
+        <p class="form-status" id="swap-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <section class="section tint" id="calendar" aria-labelledby="cal-title">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="eyebrow">Calendar</p>
+        <h2 id="cal-title">The growing year</h2>
+        <p>Workshops are free and open to everyone. Bring questions, boots and a pen.</p>
+      </header>
+      <ol class="events">
+        <li>
+          <time datetime="2027-01-16">Sat 16 Jan</time>
+          <div>
+            <h3>Seed-starting workshop</h3>
+            <p>Sowing depth, soil blocks and how to label trays so you can find them in March.</p>
+          </div>
+        </li>
+        <li>
+          <time datetime="2027-02-06">Sat 6 Feb</time>
+          <div>
+            <h3>Seed library stocktake</h3>
+            <p>Volunteers test germination on every packet on the shelf. Come and help count.</p>
+          </div>
+        </li>
+        <li>
+          <time datetime="2027-03-13">Sat 13 Mar</time>
+          <div>
+            <h3>Spring seed swap</h3>
+            <p>The big table of the year. Trade your saved seed and collect this season&rsquo;s borrows.</p>
+          </div>
+        </li>
+        <li>
+          <time datetime="2027-05-15">Sat 15 May</time>
+          <div>
+            <h3>Planting day</h3>
+            <p>Beds are prepared, seedlings are hardened off and everyone gets their hands dirty together.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section night" id="visit" aria-labelledby="visit-title">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">Visit</p>
+        <h2 id="visit-title">Open Saturdays, 9 am to 1 pm</h2>
+        <p>The garden gate is on Alder Lane, beside the old rail bridge. There is a step-free path from the car park to the seed shelves.</p>
+        <address class="address">
+          Seed Swap Community Garden<br>
+          Alder Lane, beside the old rail bridge<br>
+          Email: hello@seedswap.example
+        </address>
+      </div>
+      <div class="night-card">
+        <h3>Join the garden</h3>
+        <p>Membership is $20 a year and includes borrowing privileges, two workshops and a share of every harvest.</p>
+        <ul class="hours" aria-label="Opening hours">
+          <li><span>Saturday</span><span>9 am to 1 pm</span></li>
+          <li><span>Wednesday</span><span>5 pm to 7 pm</span></li>
+          <li><span>Sunday</span><span>Closed</span></li>
+        </ul>
+        <a class="btn primary" href="#swap">Start your membership</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>&copy; 2026 Seed Swap Community Garden</span>
+    <span>Seeds are shared freely. Grow something, save something, share something.</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var SEEDS = [
+    { id: "brandywine", name: "Brandywine Tomato", latin: "Solanum lycopersicum", cat: "Vegetables", heirloom: true, days: 85, stock: 6, color: "#b5452d", note: "Pink beefsteaks with sweet, dense flesh. Grown in this garden since the 1980s." },
+    { id: "runner-bean", name: "Scarlet Runner Bean", latin: "Phaseolus coccineus", cat: "Vegetables", heirloom: true, days: 70, stock: 9, color: "#9c3a2e", note: "Red flowers for hummingbirds. Eat the young pods or let them dry for winter beans." },
+    { id: "dragon-carrot", name: "Dragon Carrot", latin: "Daucus carota", cat: "Vegetables", heirloom: false, days: 75, stock: 4, color: "#6b4f7a", note: "Purple outside, orange inside. Sweet, deep roots that suit heavy soil." },
+    { id: "lacinato-kale", name: "Lacinato Kale", latin: "Brassica oleracea", cat: "Vegetables", heirloom: false, days: 60, stock: 12, color: "#2f5d46", note: "Dinosaur kale that stays tender well into the first frosts." },
+    { id: "amaranth", name: "Hopi Red Dye Amaranth", latin: "Amaranthus cruentus", cat: "Vegetables", heirloom: true, days: 75, stock: 5, color: "#8c2f4b", note: "Leaves and seed heads flush deep magenta in late summer." },
+    { id: "corn", name: "Painted Mountain Corn", latin: "Zea mays", cat: "Vegetables", heirloom: true, days: 100, stock: 3, color: "#7a5a2e", note: "Flint corn in a rainbow of kernels. Save the cobs for winter decoration." },
+    { id: "genovese-basil", name: "Genovese Basil", latin: "Ocimum basilicum", cat: "Herbs", heirloom: false, days: 60, stock: 14, color: "#3f7a4d", note: "The classic pesto basil. Pinch the tops to keep the plant bushy." },
+    { id: "german-chamomile", name: "German Chamomile", latin: "Matricaria chamomilla", cat: "Herbs", heirloom: false, days: 45, stock: 20, color: "#c79a1b", note: "Self-seeds freely. Dried flower heads make a gentle evening tea." },
+    { id: "lemon-thyme", name: "Lemon Thyme", latin: "Thymus citriodorus", cat: "Herbs", heirloom: false, days: 90, stock: 0, color: "#7d8f5a", note: "Sown in spring only. Back on the shelf after the stocktake." },
+    { id: "cosmos", name: "Cosmos Sensation", latin: "Cosmos bipinnatus", cat: "Flowers", heirloom: false, days: 70, stock: 10, color: "#c2587a", note: "Tall pinks and whites that bees visit all through August." },
+    { id: "french-marigold", name: "French Lemon Marigold", latin: "Tagetes patula", cat: "Flowers", heirloom: true, days: 55, stock: 15, color: "#d88a1c", note: "Plant beside tomatoes to deter whitefly and soil nematodes." },
+    { id: "painted-sunflower", name: "Painted Sunflower", latin: "Helianthus annuus", cat: "Flowers", heirloom: true, days: 80, stock: 8, color: "#a86a1f", note: "Bicolour rust and gold petals. Seed heads feed goldfinches in winter." }
+  ];
+
+  var state = { cat: "All", query: "", basket: {} };
+
+  var listEl = document.getElementById("seed-list");
+  var countEl = document.getElementById("seed-count");
+  var basketEl = document.getElementById("basket-status");
+  var searchEl = document.getElementById("seed-search");
+
+  function seedById(id) {
+    for (var i = 0; i < SEEDS.length; i++) { if (SEEDS[i].id === id) return SEEDS[i]; }
+    return null;
+  }
+
+  function basketCount() {
+    var n = 0;
+    for (var k in state.basket) { if (state.basket[k]) n++; }
+    return n;
+  }
+
+  function packetsLeft(seed) {
+    return seed.stock - (state.basket[seed.id] ? 1 : 0);
+  }
+
+  function cardHTML(s) {
+    var inBasket = !!state.basket[s.id];
+    var soldOut = s.stock === 0;
+    var button = soldOut
+      ? '<button type="button" class="add" disabled>Out until spring<span class="sr-only"> ' + s.name + '</span></button>'
+      : '<button type="button" class="add" aria-pressed="' + inBasket + '" data-id="' + s.id + '">' +
+          (inBasket ? 'In basket' : 'Add to basket') + '<span class="sr-only"> ' + s.name + '</span></button>';
+    return '' +
+      '<li class="seed">' +
+        '<div class="swatch" aria-hidden="true" style="--c:' + s.color + '"></div>' +
+        '<div class="seed-body">' +
+          (s.heirloom ? '<span class="tag">Heirloom</span>' : '') +
+          '<h3>' + s.name + '</h3>' +
+          '<p class="meta"><em>' + s.latin + '</em> · ' + s.cat + '</p>' +
+          '<p class="note">' + s.note + '</p>' +
+          '<dl class="facts">' +
+            '<div><dt>Days to harvest</dt><dd>' + s.days + '</dd></div>' +
+            '<div><dt>Packets left</dt><dd data-stock="' + s.id + '">' + packetsLeft(s) + '</dd></div>' +
+          '</dl>' +
+          button +
+        '</div>' +
+      '</li>';
+  }
+
+  function matches(s) {
+    var catOk = state.cat === "All" || (state.cat === "Heirloom" ? s.heirloom : s.cat === state.cat);
+    if (!catOk) return false;
+    var q = state.query.trim().toLowerCase();
+    if (!q) return true;
+    return (s.name + " " + s.latin + " " + s.cat + " " + s.note + (s.heirloom ? " heirloom" : "")).toLowerCase().indexOf(q) !== -1;
+  }
+
+  function renderList() {
+    var shown = SEEDS.filter(matches);
+    listEl.innerHTML = shown.map(cardHTML).join("");
+    countEl.textContent = shown.length
+      ? "Showing " + shown.length + " of " + SEEDS.length + " varieties."
+      : "No varieties match “" + state.query + "”. Try another word or choose All.";
+  }
+
+  function updateBasketStatus() {
+    var n = basketCount();
+    basketEl.textContent = n === 0
+      ? ""
+      : n + (n === 1 ? " packet" : " packets") + " in your basket. Collect them at Saturday open hours.";
+  }
+
+  // Add to basket: update the one button in place so keyboard focus stays where it is.
+  listEl.addEventListener("click", function (e) {
+    var btn = e.target.closest("button.add[data-id]");
+    if (!btn) return;
+    var id = btn.getAttribute("data-id");
+    var seed = seedById(id);
+    if (!seed) return;
+    var nowIn = !state.basket[id];
+    if (nowIn) { state.basket[id] = true; } else { delete state.basket[id]; }
+    btn.setAttribute("aria-pressed", String(nowIn));
+    btn.firstChild.nodeValue = nowIn ? "In basket" : "Add to basket";
+    var stockEl = listEl.querySelector('[data-stock="' + id + '"]');
+    if (stockEl) stockEl.textContent = packetsLeft(seed);
+    updateBasketStatus();
+  });
+
+  searchEl.addEventListener("input", function () {
+    state.query = searchEl.value;
+    renderList();
+  });
+
+  var chips = document.querySelectorAll(".chip[data-cat]");
+  Array.prototype.forEach.call(chips, function (chip) {
+    chip.addEventListener("click", function () {
+      state.cat = chip.getAttribute("data-cat");
+      Array.prototype.forEach.call(chips, function (c) {
+        c.setAttribute("aria-pressed", String(c === chip));
+      });
+      renderList();
+    });
+  });
+
+  // Populate the swap form selects from the same data.
+  var bring = document.getElementById("f-bring");
+  var want = document.getElementById("f-want");
+  function fillSelect(sel, placeholder) {
+    var html = '<option value="">' + placeholder + '</option>';
+    SEEDS.forEach(function (s) { html += '<option value="' + s.id + '">' + s.name + '</option>'; });
+    sel.innerHTML = html;
+  }
+  fillSelect(bring, "Choose a packet you can offer");
+  fillSelect(want, "Choose a packet you would like");
+
+  // Swap form validation: messages sit next to each field, and a summary is focused on failure.
+  var form = document.getElementById("swap-form");
+  var errBox = document.getElementById("swap-errors");
+  var errList = document.getElementById("swap-error-list");
+  var statusEl = document.getElementById("swap-status");
+
+  var FIELDS = [
+    { id: "f-name", key: "name", label: "Your name", check: function (v) { return v.trim() ? "" : "Enter your name."; } },
+    { id: "f-email", key: "email", label: "Email address", check: function (v) {
+        if (!v.trim()) return "Enter your email address.";
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? "" : "Enter an email address like name@example.com.";
+      } },
+    { id: "f-bring", key: "bring", label: "Seed you are bringing", check: function (v) { return v ? "" : "Choose the packet you are bringing."; } },
+    { id: "f-want", key: "want", label: "Seed you would like", check: function (v) { return v ? "" : "Choose the packet you would like."; } }
+  ];
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var problems = [];
+    FIELDS.forEach(function (f) {
+      var el = document.getElementById(f.id);
+      var msg = f.check(el.value);
+      var hint = document.getElementById("e-" + f.key);
+      hint.textContent = msg;
+      el.setAttribute("aria-invalid", msg ? "true" : "false");
+      if (msg) problems.push({ id: f.id, msg: msg });
+    });
+
+    if (problems.length) {
+      errList.innerHTML = "";
+      problems.forEach(function (p) {
+        var li = document.createElement("li");
+        var a = document.createElement("a");
+        a.href = "#" + p.id;
+        a.textContent = p.msg;
+        li.appendChild(a);
+        errList.appendChild(li);
+      });
+      errBox.hidden = false;
+      statusEl.textContent = "";
+      errBox.focus();
+      return;
+    }
+
+    errBox.hidden = true;
+    var name = document.getElementById("f-name").value.trim();
+    form.reset();
+    FIELDS.forEach(function (f) {
+      document.getElementById(f.id).setAttribute("aria-invalid", "false");
+      document.getElementById("e-" + f.key).textContent = "";
+    });
+    statusEl.textContent = "Thank you, " + name + ". Your swap request is noted. We will reply within a week.";
+  });
+
+  renderList();
+})();
+</script>
+</body>
+</html>

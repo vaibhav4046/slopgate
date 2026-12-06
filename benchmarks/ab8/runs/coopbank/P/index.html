@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Halden Credit Union</title>
+<meta name="description" content="Halden Credit Union is a member-owned savings and loans cooperative.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bellefair&family=Jost:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#07110c;--surface:#111d17;--ink:#e2f8eb;--muted:#b1c3b9;--heading:#e2f8eb;--link:#d5bf86;--accent:#d5bf86;--fill:#d5bf86;--fill-hover:#e8d298;--on-fill:#151107;--accent2:#8a9dd1;--line:#2c3831;--font-display:"Bellefair",Georgia,serif;--font-body:"Jost",sans-serif;--w-display:400;--step-n1:0.875rem;--step-0:clamp(1rem,0.9643rem + 0.1786vw,1.125rem);--step-1:clamp(1.05rem,0.8071rem + 1.2143vw,1.9rem);--step-2:clamp(1.267rem,0.9053rem + 1.8086vw,2.533rem);--step-3:clamp(1.688rem,1.2054rem + 2.4129vw,3.377rem);--step-4:clamp(2.251rem,1.6081rem + 3.2143vw,4.501rem);--step-5:clamp(3rem,2.1429rem + 4.2857vw,6rem);--lh-display:0.95;--track-display:-0.025em;--lh-body:1.5;--s-2:0.5rem;--s-3:0.75rem;--s-4:1rem;--s-5:1.5rem;--s-6:2rem;--s-7:3rem;--s-8:4rem;--section-pad:clamp(5rem,4rem + 6vw,10rem);--hero-min:88svh;--gap:var(--s-7);--d-fast:200ms;--d-base:300ms;--d-slow:600ms;--e-out:cubic-bezier(.25,1,.5,1)}
+*{box-sizing:border-box}
+body{margin:0;background-color:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:var(--step-0);line-height:var(--lh-body);text-wrap:pretty;overflow-x:clip}
+h1,h2,h3{font-family:var(--font-display);font-weight:var(--w-display);line-height:var(--lh-display);letter-spacing:var(--track-display);color:var(--heading);margin:0 0 var(--s-5);text-wrap:balance}
+h1{font-size:var(--step-5)}
+h2{font-size:var(--step-3)}
+h3{font-size:var(--step-1)}
+p,li,dd{max-width:62ch}
+section{padding-block:var(--section-pad)}
+.wrap{padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
+body>header,body>footer,main{padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
+a{color:var(--link);text-underline-offset:.2em}
+a:hover{color:var(--ink)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+small,figcaption{font-size:var(--step-n1);color:var(--muted)}
+img,svg{display:block;max-inline-size:100%;block-size:auto}
+.skip{position:absolute;left:-999px;top:auto;z-index:20;background:var(--fill);color:var(--on-fill);padding:.75em 1em;font-weight:600;text-decoration:none}
+.skip:focus{left:1rem;top:1rem}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:.75em 1.4em;border:2px solid var(--ink);border-radius:0;background:var(--fill);color:var(--on-fill);font:600 var(--step-0)/1 var(--font-body);text-decoration:none;cursor:pointer;transition:transform var(--d-fast) var(--e-out),background-color var(--d-fast)}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn:active{transform:translate3d(0,1px,0)}
+
+/* header */
+.site-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s-3);padding-block:var(--s-4);border-bottom:1px solid var(--line)}
+.brand{font-family:var(--font-display);font-size:var(--step-1);color:var(--heading);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.site-head nav{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-3)}
+.site-head nav a{display:inline-flex;align-items:center;min-height:44px;padding-inline:.5rem}
+.menu-toggle{display:none}
+@media (max-width:48rem){
+  .menu-toggle{display:inline-flex}
+  #site-nav{display:none;width:100%}
+  #site-nav.open{display:flex;flex-direction:column;align-items:flex-start}
+}
+
+/* hero */
+.hero{min-block-size:var(--hero-min);padding-block:clamp(3rem,6vw,6rem) clamp(4rem,7vw,8rem)}
+.hero-inner{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);column-gap:var(--s-7);row-gap:var(--s-6);align-items:center;overflow:clip}
+.hero-inner>h1{grid-column:1/-1;white-space:nowrap;margin-inline-start:-.04em;line-height:.9;margin-block-end:var(--s-6)}
+.hero-inner>h1 span{display:block}
+.hero-copy{grid-column:1;grid-row:2}
+.hero-copy .lede{font-size:var(--step-1);line-height:1.35;color:var(--ink);margin-block-end:var(--s-6)}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-4) var(--s-5)}
+.hero .art{grid-column:2;grid-row:2;min-block-size:min(28rem,60svh);inline-size:100%;block-size:100%}
+@media (max-width:48rem){
+  .hero-inner{grid-template-columns:minmax(0,1fr)}
+  .hero-inner>h1{white-space:normal;font-size:var(--step-4)}
+  .hero-copy,.hero .art{grid-column:1;grid-row:auto}
+  .hero .art{min-block-size:0}
+}
+
+/* sections */
+.points{list-style:none;padding:0;margin:0;display:grid;gap:var(--s-6)}
+.points li{border-top:1px solid var(--line);padding-top:var(--s-5)}
+.points h3{margin-block-end:var(--s-3)}
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s-7)}
+.split article{border-top:1px solid var(--line);padding-top:var(--s-5)}
+.split ul{padding-inline-start:1.2em;margin:0}
+.split li{margin-block-end:var(--s-3)}
+dl.facts{display:grid;gap:var(--s-6);margin:0}
+dl.facts div{border-top:1px solid var(--line);padding-top:var(--s-5)}
+dl.facts dt{font-family:var(--font-display);font-size:var(--step-2);color:var(--heading);margin-block-end:var(--s-3)}
+dl.facts dd{margin:0}
+.close{text-align:start}
+.close .actions{margin-block-start:var(--s-6)}
+.table-wrap{overflow-x:auto}
+@media (max-width:48rem){
+  .split{grid-template-columns:minmax(0,1fr)}
+}
+@media (min-width:48rem){
+  .points{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-7)}
+}
+
+/* footer */
+.site-foot{border-top:1px solid var(--line);padding-block:var(--s-7);display:grid;gap:var(--s-5)}
+.site-foot nav{display:flex;flex-wrap:wrap;gap:var(--s-3)}
+.site-foot nav a{display:inline-flex;align-items:center;min-height:44px;padding-inline:.5rem}
+.site-foot p{color:var(--muted);font-size:var(--step-n1)}
+
+/* motion */
+@media (prefers-reduced-motion:no-preference){
+  .rv{animation:fade var(--d-slow) var(--e-out) both;animation-delay:calc(var(--i,0)*90ms)}
+  @keyframes fade{from{opacity:0}}
+  @supports (animation-timeline: view()) {
+    main section>*{animation:reveal linear forwards;animation-timeline:view();animation-range:entry 0% entry 40%}
+    @keyframes reveal{from{transform:translate3d(0,1.5rem,0)}}
+  }
+}
+@media (prefers-reduced-motion:reduce){
+  .btn{transition:none}
+}
+@media (prefers-contrast:more){
+  :root{--muted:var(--ink);--line:currentColor}
+}
+@media (forced-colors:active){
+  .btn{border:1px solid}
+}
+body{font-size:clamp(1rem,.95rem + .25vw,1.125rem)}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<header class="site-head">
+  <a class="brand" href="#top">Halden Credit Union</a>
+  <button class="btn menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+  <nav id="site-nav" aria-label="Main">
+    <a href="#about">About</a>
+    <a href="#details">Savings and loans</a>
+    <a href="#specifics">Membership</a>
+    <a href="#join">Join</a>
+  </nav>
+</header>
+
+<main id="main" tabindex="-1">
+
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="hero-inner">
+      <h1 id="hero-title" class="rv" style="--i:0"><span>Owned</span><span>by its</span><span>members.</span></h1>
+      <div class="hero-copy rv" style="--i:1">
+        <p class="lede">Halden is a member-owned savings and loans cooperative. Members save together, borrow for what matters, and vote on how the credit union is run.</p>
+        <div class="actions">
+          <a class="btn" href="#join">Open a membership</a>
+          <a href="#details">See savings and loans</a>
+        </div>
+      </div>
+      <svg class="art draw rv" style="--i:2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect width="1200" height="640" fill="#07110c"/><g fill="none" stroke="#d5bf86" stroke-width="1.2"><path d="M510 650L132 650" pathLength="1" style="--k:0"/><path d="M511 642L-24 582" pathLength="1" style="--k:1"/><path d="M512 634L144 550" pathLength="1" style="--k:2"/><path d="M514 627L6 449" pathLength="1" style="--k:3"/><path d="M517 620L177 456" pathLength="1" style="--k:4"/><path d="M521 613L66 327" pathLength="1" style="--k:5"/><path d="M526 606L230 371" pathLength="1" style="--k:6"/><path d="M531 601L150 220" pathLength="1" style="--k:7"/><path d="M537 595L301 300" pathLength="1" style="--k:8"/><path d="M543 591L257 135" pathLength="1" style="--k:9"/><path d="M550 587L386 246" pathLength="1" style="--k:10"/><path d="M557 584L380 76" pathLength="1" style="--k:11"/><path d="M565 582L481 213" pathLength="1" style="--k:12"/><path d="M573 580L512 46" pathLength="1" style="--k:13"/><path d="M580 580L580 202" pathLength="1" style="--k:14"/><path d="M588 580L648 46" pathLength="1" style="--k:15"/><path d="M596 582L680 213" pathLength="1" style="--k:16"/><path d="M603 584L781 76" pathLength="1" style="--k:17"/><path d="M611 587L775 246" pathLength="1" style="--k:18"/><path d="M618 591L904 135" pathLength="1" style="--k:19"/><path d="M624 595L860 300" pathLength="1" style="--k:20"/><path d="M630 601L1010 220" pathLength="1" style="--k:21"/><path d="M635 606L931 371" pathLength="1" style="--k:22"/><path d="M640 613L1095 327" pathLength="1" style="--k:23"/><path d="M643 620L984 456" pathLength="1" style="--k:24"/><path d="M646 627L1154 449" pathLength="1" style="--k:25"/><path d="M649 634L1017 550" pathLength="1" style="--k:26"/><path d="M650 642L1185 582" pathLength="1" style="--k:27"/><path d="M650 650L1028 650" pathLength="1" style="--k:28"/><path d="M401 650A179 179 0 0 1 760 650" pathLength="1" style="--k:28"/><path d="M292 650A288 288 0 0 1 868 650" pathLength="1" style="--k:29"/><path d="M184 650A397 397 0 0 1 977 650" pathLength="1" style="--k:30"/><rect x="22" y="22" width="1156" height="596" pathLength="1" style="--k:32"/><rect x="34" y="34" width="1132" height="572" pathLength="1" style="--k:33"/></g><polygon points="380,650 380,610 440,610 440,570 510,570 510,530 650,530 650,570 720,570 720,610 780,610 780,650" fill="#111d17" stroke="#d5bf86" stroke-width="1.2"/></svg>
+    </div>
+  </section>
+
+  <section id="about" aria-labelledby="about-title">
+    <h2 id="about-title">A bank that answers to its members</h2>
+    <p>Halden is a cooperative, which means the people who bank with us are also the people who own it. Earnings go back to members rather than to outside shareholders.</p>
+    <ul class="points" style="margin-block-start:var(--s-7)">
+      <li>
+        <h3>One member, one vote</h3>
+        <p>Board elections are decided by members. Your vote does not depend on how much you have saved.</p>
+      </li>
+      <li>
+        <h3>Savings for every goal</h3>
+        <p>Keep everyday money close at hand, or set money aside for goals further away.</p>
+      </li>
+      <li>
+        <h3>Loans for real life</h3>
+        <p>Members borrow for vehicles, homes, education and the unexpected, on terms set by the cooperative.</p>
+      </li>
+    </ul>
+  </section>
+
+  <section id="details" aria-labelledby="details-title">
+    <h2 id="details-title">Savings and loans</h2>
+    <div class="split">
+      <article aria-labelledby="savings-title">
+        <h3 id="savings-title">Savings</h3>
+        <ul>
+          <li>Share and savings accounts for members of all ages.</li>
+          <li>Regular savings accounts that make it easy to build a balance over time.</li>
+          <li>Deposits held in trust for members, with ownership that stays with you.</li>
+        </ul>
+      </article>
+      <article aria-labelledby="loans-title">
+        <h3 id="loans-title">Loans</h3>
+        <ul>
+          <li>Vehicle, home and personal loans for members.</li>
+          <li>Application support from a member team that explains each option in plain language.</li>
+          <li>Rates and terms are shown before you apply, so you can compare before you commit.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section id="specifics" aria-labelledby="specifics-title">
+    <h2 id="specifics-title">How membership works</h2>
+    <dl class="facts">
+      <div>
+        <dt>Who can join</dt>
+        <dd>Anyone who meets the membership requirements in our bylaws. A member team member can tell you what applies to you.</dd>
+      </div>
+      <div>
+        <dt>What you own</dt>
+        <dd>A share in the cooperative, held for as long as you remain a member.</dd>
+      </div>
+      <div>
+        <dt>How decisions are made</dt>
+        <dd>Members elect the board at the annual meeting and receive a report on the year's results.</dd>
+      </div>
+    </dl>
+  </section>
+
+  <section id="join" class="close" aria-labelledby="join-title">
+    <h2 id="join-title">Become a member</h2>
+    <p>Opening a membership takes a few minutes. A member team member can walk you through the requirements first.</p>
+    <div class="actions">
+      <a class="btn" href="#footer-contact">Start your membership</a>
+      <a href="#specifics">Read how membership works</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot" id="footer-contact">
+  <p><strong>Halden Credit Union</strong><br>A member-owned savings and loans cooperative.</p>
+  <p>Branch locations and contact details: [to be added before launch]</p>
+  <nav aria-label="Footer">
+    <a href="#about">About</a>
+    <a href="#details">Savings and loans</a>
+    <a href="#specifics">Membership</a>
+    <a href="#join">Join</a>
+  </nav>
+  <p>[Insurance and regulatory notice to be added before launch.]</p>
+</footer>
+
+<script>
+(function () {
+  var btn = document.querySelector('.menu-toggle');
+  var nav = document.getElementById('site-nav');
+  if (!btn || !nav) return;
+  btn.addEventListener('click', function () {
+    var open = nav.classList.toggle('open');
+    btn.setAttribute('aria-expanded', String(open));
+  });
+})();
+</script>
+</body>
+</html>

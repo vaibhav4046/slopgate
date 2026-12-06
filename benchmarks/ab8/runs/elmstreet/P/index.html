@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elm Street Primary School</title>
+<meta name="description" content="Welcome to Elm Street Primary School: term dates, admissions and contact information for parents and carers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;700&family=Figtree:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light;--bg:#ffb6a4;--surface:#ffcabc;--ink:#22110d;--muted:#5f4e4a;--heading:#22110d;--link:#015d52;--accent:#015d52;--fill:#22110d;--fill-hover:#5f4e4a;--on-fill:#ffb6a4;--accent2:#5ecebc;--line:#db7f68;--font-display:"Baloo 2",system-ui,sans-serif;--font-body:"Figtree",system-ui,sans-serif;--w-display:700;--step-n1:clamp(0.875rem,0.857rem + 0.09vw,0.938rem);--step-0:clamp(1rem,0.9643rem + 0.1786vw,1.125rem);--step-1:clamp(1.447rem,1.0336rem + 2.0671vw,2.894rem);--step-2:clamp(1.736rem,1.24rem + 2.48vw,3.472rem);--step-3:clamp(2.083rem,1.4876rem + 2.9771vw,4.167rem);--step-4:clamp(2.5rem,1.7857rem + 3.5714vw,5rem);--step-5:clamp(3rem,2.1429rem + 4.2857vw,6rem);--lh-display:1.05;--track-display:-0.01em;--lh-body:1.6;--s-2:0.5rem;--s-3:0.75rem;--s-4:1rem;--s-5:1.5rem;--s-6:2rem;--s-7:3rem;--s-8:4rem;--section-pad:clamp(4rem,3rem + 5vw,8rem);--measure:62ch;--d-fast:180ms;--d-slow:480ms;--e-out:cubic-bezier(.16,1,.3,1);--shadow:inset -6px -6px 12px rgb(0 0 0/.08),inset 6px 6px 12px rgb(255 255 255/.7),0 16px 32px -16px rgb(0 0 0/.25)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:light}}
+:root[data-theme="dark"]{color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background-color:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:var(--step-0);line-height:var(--lh-body);text-wrap:pretty;overflow-x:clip;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--font-display);font-weight:var(--w-display);line-height:var(--lh-display);letter-spacing:var(--track-display);color:var(--heading);margin:0 0 var(--s-5);text-wrap:balance}
+h1{font-size:var(--step-5)}
+h2{font-size:var(--step-3)}
+h3{font-size:var(--step-1)}
+p,li{max-width:var(--measure)}
+p{margin:0 0 var(--s-4)}
+section{padding-block:var(--section-pad)}
+a{color:var(--link);text-underline-offset:.2em}
+a:hover{color:var(--ink)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+small,figcaption,.note{font-size:var(--step-n1);color:var(--muted)}
+.skip{position:absolute;left:-999px;top:auto;background:var(--fill);color:var(--on-fill);padding:.75em 1em;border-radius:12px;z-index:10;text-decoration:none}
+.skip:focus{left:1rem;top:1rem}
+.wrap{max-width:76rem;margin-inline:auto}
+header.site{padding-block:var(--s-5);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s-4)}
+.wordmark{font-family:var(--font-display);font-weight:var(--w-display);font-size:var(--step-1);color:var(--heading);text-decoration:none;line-height:1.1}
+nav ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-2) var(--s-4)}
+nav a{display:inline-flex;align-items:center;min-height:44px;padding-inline:.5rem;font-weight:600;color:var(--link)}
+nav a[aria-current="page"]{text-decoration:underline}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.75em 1.4em;border:0;background:var(--fill);color:var(--on-fill);font:600 var(--step-0)/1 var(--font-body);text-decoration:none;cursor:pointer;border-radius:14px;box-shadow:inset 0 1px 0 rgb(255 255 255/.35),0 3px 0 var(--line),0 8px 18px -10px rgb(0 0 0/.4);transition:transform var(--d-fast) var(--e-out),background-color var(--d-fast)}
+.btn:hover{background:var(--fill-hover);color:var(--on-fill)}
+.btn:active{transform:translate3d(0,3px,0);box-shadow:inset 0 1px 0 rgb(255 255 255/.2),0 0 0 var(--line)}
+.g{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,5fr) minmax(0,3fr);column-gap:var(--s-6);align-items:start}
+.g>*{min-inline-size:0}
+.hero{min-block-size:80svh;padding-block:clamp(2.5rem,5vw,5rem) clamp(3rem,6vw,6rem);align-items:center}
+.notes{display:grid;gap:var(--s-5)}
+.notes div{background:var(--surface);border-radius:var(--r-card,28px);padding:var(--s-5);box-shadow:var(--shadow)}
+.notes dt{font-weight:600;color:var(--heading)}
+.notes dd{margin:0;color:var(--muted);font-size:var(--step-n1)}
+.hero .art{min-block-size:min(28rem,60svh);inline-size:100%;block-size:100%;border-radius:var(--r-card,28px)}
+.lede{font-size:var(--step-1);line-height:1.4;color:var(--ink);max-width:40ch}
+.actions{display:flex;flex-wrap:wrap;gap:var(--s-4);margin-top:var(--s-6)}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s-5)}
+.tile{background:var(--surface);border-radius:var(--r-card,28px);padding:var(--s-6);box-shadow:var(--shadow)}
+.tile.lead{grid-column:1/-1;font-size:var(--step-1)}
+.tile.lead h3{font-size:var(--step-2)}
+.tile p:last-child{margin-bottom:0}
+.table-wrap{overflow-x:auto;background:var(--surface);border-radius:var(--r-card,28px);box-shadow:var(--shadow)}
+table{border-collapse:collapse;width:100%;min-inline-size:32rem}
+caption{text-align:start;font-family:var(--font-display);font-weight:700;font-size:var(--step-2);color:var(--heading);padding:var(--s-5) var(--s-5) var(--s-3)}
+th,td{text-align:start;padding:var(--s-4) var(--s-5);border-top:1px solid var(--line)}
+th{font-weight:600;color:var(--heading)}
+.dl{display:grid;gap:var(--s-5);margin:0}
+.dl div{border-top:2px solid var(--line);padding-top:var(--s-4)}
+.dl dt{font-family:var(--font-display);font-weight:700;font-size:var(--step-1);color:var(--heading)}
+.dl dd{margin:var(--s-2) 0 0;max-width:var(--measure)}
+.close{padding-block:var(--section-pad)}
+.close .wrap{padding-inline-start:clamp(0rem,8vw,8rem)}
+.close h2{max-width:20ch}
+footer{padding-block:var(--s-7);border-top:2px solid var(--line)}
+footer ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:var(--s-2) var(--s-5)}
+footer a{display:inline-flex;align-items:center;min-height:44px;font-size:var(--step-0)}
+.figure{margin:0}
+figure.figure img{border-radius:var(--r-card,28px)}
+@media (max-width:48rem){
+  .g{grid-template-columns:minmax(0,1fr);row-gap:var(--s-7)}
+  .g>*{grid-column:1/-1}
+  .tiles{grid-template-columns:minmax(0,1fr)}
+  .close .wrap{padding-inline-start:0}
+}
+@media (prefers-reduced-motion:no-preference){
+  .rv{animation:rise var(--d-slow) var(--e-out) both;animation-delay:calc(var(--i,0)*70ms)}
+  @keyframes rise{from{opacity:0;transform:translate3d(0,1rem,0)}}
+  @supports (animation-timeline:view()){
+    .unveil{animation:unveil linear forwards;animation-timeline:view();animation-range:entry 10% cover 35%}
+    @keyframes unveil{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+  }
+}
+@media (prefers-contrast:more){:root{--muted:var(--ink);--line:currentColor}}
+@media (forced-colors:active){.btn{border:1px solid}}
+body{font-size:clamp(1rem,.95rem + .25vw,1.125rem)}
+a.btn,button,nav a,[class*=btn],.wordmark,footer a{min-height:44px}
+.note,small,figcaption{font-size:clamp(1rem,.95rem + .25vw,1.125rem)}
+.ruled{list-style:none;margin:0;padding:0;display:grid}
+.ruled li{border-top:1px solid var(--line);padding-block:var(--s-5);border-radius:0;box-shadow:none;max-width:none}
+.ruled li:first-child{border-top:0}
+.ruled h3{margin-bottom:var(--s-2)}
+.ruled p{margin:0}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<div class="wrap">
+<header class="site">
+  <a class="wordmark" href="#top" id="top">Elm Street Primary School</a>
+  <nav aria-label="Main">
+    <ul>
+      <li><a href="#term-dates">Term dates</a></li>
+      <li><a href="#admissions">Admissions</a></li>
+      <li><a href="#visit">Visit us</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+
+<section class="hero g" aria-labelledby="hero-title">
+  <aside class="notes" aria-label="At a glance">
+    <div class="rv" style="--i:0"><dl><dt>Ages</dt><dd>4 to 11, Reception to Year 6</dd></dl></div>
+    <div class="rv" style="--i:1"><dl><dt>Term dates</dt><dd>Published for each school year</dd></dl></div>
+  </aside>
+
+  <div>
+    <h1 id="hero-title" class="rv" style="--i:0">Where every child in Elm Street learns, plays and belongs.</h1>
+    <p class="lede rv" style="--i:1">A caring primary school with clear routines, strong reading foundations and a warm welcome for families.</p>
+    <div class="actions rv" style="--i:2">
+      <a class="btn" href="#admissions">Apply or enquire about a place</a>
+    </div>
+  </div>
+
+  <div class="rv" style="--i:3">
+    <svg class="art unveil" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><defs><radialGradient id="r72954" cx=".32" cy=".28" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".12"/></radialGradient></defs><rect width="1200" height="640" fill="#ffb6a4"/><ellipse cx="788" cy="555" rx="180" ry="22" fill="#22110d" fill-opacity=".08"/><path d="M616 418C613 455 582 498 555 512C528 525 481 513 455 500C428 487 412 460 396 435C380 411 347 378 358 352C369 325 427 287 463 277C499 267 547 269 573 292C598 316 619 381 616 418Z" fill="#5ecebc"/><path d="M1084 197C1082 217 1074 236 1057 250C1039 265 1002 289 978 284C955 280 922 244 915 224C909 204 930 182 941 164C953 146 963 121 984 116C1005 111 1053 118 1069 132C1086 145 1086 178 1084 197Z" fill="#ffcabc" stroke="#db7f68" stroke-width="2"/><path d="M943 321C944 369 940 423 905 452C871 482 781 502 734 499C687 496 640 471 624 434C608 398 614 329 637 278C661 227 718 147 762 128C806 109 871 132 901 164C931 196 942 273 943 321Z" fill="#22110d"/><path d="M943 321C944 369 940 423 905 452C871 482 781 502 734 499C687 496 640 471 624 434C608 398 614 329 637 278C661 227 718 147 762 128C806 109 871 132 901 164C931 196 942 273 943 321Z" fill="url(#r72954)"/></svg>
+  </div>
+</section>
+
+<section aria-labelledby="details-title">
+  <h2 id="details-title">What makes our school different</h2>
+  <div class="tiles">
+    <div class="tile lead">
+      <h3>A calm start for every child</h3>
+      <p>Reception children settle in through a phased start, with time to learn routines, make friends and feel safe before the full day begins.</p>
+    </div>
+    <ul class="ruled" style="grid-column:1/-1">
+      <li>
+        <h3>Reading first</h3>
+        <p>Daily phonics and guided reading give every pupil the tools to read confidently.</p>
+      </li>
+      <li>
+        <h3>Play and outdoor learning</h3>
+        <p>Lessons move outside when they can, so children learn by doing as well as by listening.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section id="term-dates" aria-labelledby="terms-title">
+  <h2 id="terms-title">Term dates</h2>
+  <p>Dates for the current school year are listed below. The school office confirms any changes; check here before booking holidays.</p>
+  <div class="table-wrap" role="region" aria-labelledby="terms-caption" tabindex="0">
+    <table>
+      <caption id="terms-caption">School year term dates</caption>
+      <thead>
+        <tr><th scope="col">Term</th><th scope="col">First day</th><th scope="col">Last day</th><th scope="col">Half-term break</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Autumn term</th><td>To be confirmed</td><td>To be confirmed</td><td>To be confirmed</td></tr>
+        <tr><th scope="row">Spring term</th><td>To be confirmed</td><td>To be confirmed</td><td>To be confirmed</td></tr>
+        <tr><th scope="row">Summer term</th><td>To be confirmed</td><td>To be confirmed</td><td>To be confirmed</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">Inset days, when the school is closed to pupils, are listed separately by the school office.</p>
+</section>
+
+<section id="admissions" aria-labelledby="admissions-title">
+  <h2 id="admissions-title">Admissions</h2>
+  <dl class="dl">
+    <div>
+      <dt>Applying for Reception</dt>
+      <dd>Children starting in September apply through their home local authority, not directly to the school. In England the national closing date is normally 15 January, and offers are sent on national offer day in April.</dd>
+    </div>
+    <div>
+      <dt>Joining in other year groups</dt>
+      <dd>Places in other year groups depend on availability. Contact the school office to ask about an in-year application.</dd>
+    </div>
+    <div>
+      <dt>Visiting before you apply</dt>
+      <dd>Families are welcome to arrange a visit. Please phone the school office to book a time.</dd>
+    </div>
+  </dl>
+</section>
+
+<section id="visit" aria-labelledby="visit-title">
+  <h2 id="visit-title">Visit us</h2>
+  <figure class="figure">
+    <svg class="art unveil" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Decorative illustration of coloured shapes representing the school's welcome"><rect width="1200" height="640" fill="#ffcabc"/><circle cx="330" cy="330" r="150" fill="#5ecebc"/><rect x="620" y="200" width="300" height="300" rx="60" fill="#22110d"/><ellipse cx="960" cy="180" rx="110" ry="70" fill="#ffb6a4" stroke="#db7f68" stroke-width="3"/></svg>
+    <figcaption>Families are always welcome. Please book a visit through the school office.</figcaption>
+  </figure>
+</section>
+
+<section class="close" aria-labelledby="close-title">
+  <div class="wrap">
+    <h2 id="close-title">Come and see us in Elm Street.</h2>
+    <a class="btn" href="#contact">Get in touch</a>
+  </div>
+</section>
+
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2>Contact</h2>
+    <p>Elm Street Primary School<br>Elm Street, [town and postcode to confirm]</p>
+    <p>Telephone: [to confirm]<br>Email: [to confirm]</p>
+    <ul>
+      <li><a href="#term-dates">Term dates</a></li>
+      <li><a href="#admissions">Admissions</a></li>
+      <li><a href="#visit">Visit us</a></li>
+    </ul>
+    <p class="note">&copy; Elm Street Primary School. Accessibility statement and privacy notice available from the school office.</p>
+  </div>
+</footer>
+</div>
+</body>
+</html>

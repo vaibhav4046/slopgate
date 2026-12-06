@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Yoga Loft is a yoga studio offering drop-in classes for every level and a teacher training course for people who want to teach.">
+<title>Yoga Loft</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Italiana&family=Albert+Sans:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#070f0c;--surface:#111a17;--ink:#e3f7f0;--muted:#b2c2bc;--heading:#e3f7f0;--link:#cba975;--accent:#cba975;--fill:#cba975;--fill-hover:#dfbc87;--on-fill:#171007;--accent2:#7fa0d0;--line:#2b3532;--field:#7d8f88;--font-display:"Italiana",Georgia,serif;--font-body:"Albert Sans",sans-serif;--w-display:400;--step-n1:clamp(0.875rem,0.875rem + 0vw,0.875rem);--step-0:clamp(1rem,0.9643rem + 0.1786vw,1.125rem);--step-1:clamp(1.05rem,0.9963rem + 0.2686vw,1.238rem);--step-2:clamp(1.05rem,0.9454rem + 0.5229vw,1.416rem);--step-3:clamp(1.146rem,0.8186rem + 1.6371vw,2.292rem);--step-4:clamp(1.854rem,1.3243rem + 2.6486vw,3.708rem);--step-5:clamp(3rem,2.1429rem + 4.2857vw,6rem);--lh-display:1.15;--track-display:0em;--lh-body:1.7;--s-2:0.5rem;--s-3:0.75rem;--s-4:1rem;--s-5:1.5rem;--s-6:2rem;--s-7:3rem;--s-8:4rem;--section-pad:clamp(4rem,3rem + 4vw,7rem);--hero-min:70svh;--measure:66ch;--d-fast:200ms;--d-base:300ms;--d-slow:600ms;--e-out:cubic-bezier(.25,1,.5,1)}
+*{box-sizing:border-box}
+body{margin:0;background-color:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:var(--step-0);line-height:var(--lh-body);text-wrap:pretty;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px));overflow-x:clip}
+h1,h2,h3{font-family:var(--font-display);font-weight:var(--w-display);line-height:var(--lh-display);letter-spacing:var(--track-display);color:var(--heading);margin:0 0 var(--s-5);text-wrap:balance}
+h1{font-size:var(--step-5)}
+h2{font-size:var(--step-3)}
+h3{font-size:var(--step-1)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+section{padding-block:var(--section-pad)}
+section+section{border-top:1px solid var(--line)}
+p,li{max-width:66ch}
+a{color:var(--link);text-underline-offset:.2em}
+a:hover{color:var(--ink)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:0;z-index:20;padding:.5rem 1rem;background:var(--fill);color:var(--on-fill);text-decoration:none}
+.skip:focus{left:1rem;top:1rem}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+img,svg{display:block;max-inline-size:100%;block-size:auto}
+figcaption{font-size:var(--step-n1);color:var(--muted);margin-top:var(--s-2)}
+.g>*{min-inline-size:0}
+.g{display:grid;overflow:clip}
+
+/* header */
+.site-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s-3);padding-block:var(--s-3)}
+.logo{font-family:var(--font-display);font-size:var(--step-2);color:var(--heading);text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.site-header nav{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-3)}
+.site-header nav a{display:inline-flex;align-items:center;min-height:44px;padding-inline:.5rem;text-decoration:none}
+
+/* hero */
+.hero{min-block-size:var(--hero-min);padding-block:clamp(3rem,6vw,6rem) clamp(4rem,7vw,8rem)}
+.hero-grid{gap:var(--s-6);grid-template-columns:minmax(0,1fr);grid-template-areas:"h1" "copy" "fig";align-items:center}
+@media (min-width:48rem){.hero-grid{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-areas:"h1 h1" "copy fig"}.hero h1{margin-inline-end:-12vw}}
+.hero h1{grid-area:h1;margin:0}
+.hero h1 .ln{display:block;white-space:nowrap}
+@media (max-width:48rem){.hero h1 .ln{white-space:normal}}
+.hero-copy{grid-area:copy}
+.hero-copy p{font-size:var(--step-1)}
+.hero-fig{grid-area:fig;margin:0}
+.hero-fig img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-4)}
+
+/* buttons and links */
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:.75em 1.4em;border:0;border-radius:12px;background:var(--fill);color:var(--on-fill);font:600 var(--step-0)/1 var(--font-body);text-decoration:none;cursor:pointer;transition:transform var(--d-fast) var(--e-out),background-color var(--d-fast)}
+.btn:hover{background:var(--fill-hover);color:var(--on-fill)}
+.btn:active{transform:translate3d(0,1px,0)}
+.text-link{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+
+/* proof */
+.proof-list{list-style:none;padding:0;margin:0;display:grid;gap:var(--s-6)}
+@media (min-width:48rem){.proof-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.proof-list li{border-top:1px solid var(--accent);padding-top:var(--s-5);max-width:none}
+.proof-list p{margin:0}
+
+/* sessions */
+.sessions{list-style:none;padding:0;margin:var(--s-6) 0 0;display:grid;gap:var(--s-5)}
+@media (min-width:48rem){.sessions{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.sessions li{max-width:none;min-width:0}
+.sessions article{position:relative;overflow:hidden;background:var(--surface);border:1px solid var(--line);padding:var(--s-5);height:100%;display:flex;flex-direction:column;gap:var(--s-3)}
+.sessions article::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(203,169,117,.16) 50%,transparent 65%);transform:translate3d(-100%,0,0);pointer-events:none}
+@media (prefers-reduced-motion:no-preference){.sessions article:is(:hover,:focus-within)::after{transform:translate3d(100%,0,0);transition:transform var(--d-slow) var(--e-out)}}
+.sessions article a{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+.sessions article p{margin:0}
+
+/* split layouts */
+.split{display:grid;gap:var(--s-6);align-items:center}
+@media (min-width:48rem){.split{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.split figure{margin:0}
+.split img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.plain{padding-inline-start:1.25rem}
+.plain li{margin-block:.25rem}
+
+/* close */
+.close p{margin:0}
+
+/* contact form */
+.enquiry{display:grid;gap:var(--s-5);max-inline-size:40rem;margin-block-start:var(--s-6)}
+.field{display:grid;gap:var(--s-2)}
+label{font-weight:600;color:var(--heading)}
+.opt{font-weight:400;color:var(--muted)}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--field);border-radius:0;padding:.75em 1em;min-height:44px;inline-size:100%;max-inline-size:100%}
+textarea{min-block-size:8rem;resize:vertical}
+#form-status{min-block-size:1.7em;color:var(--heading);margin:0}
+.enquiry .btn{justify-self:start}
+
+/* footer */
+.site-footer{border-top:1px solid var(--line);padding-block:var(--s-7)}
+.foot{display:grid;gap:var(--s-4)}
+.foot p{margin:0;color:var(--muted);font-size:var(--step-n1)}
+.foot nav{display:flex;flex-wrap:wrap;gap:var(--s-3)}
+.foot nav a{display:inline-flex;align-items:center;min-height:44px}
+
+/* motion */
+@media (prefers-reduced-motion:no-preference){.rv{animation:fade var(--d-slow) var(--e-out) both;animation-delay:calc(var(--i,0)*90ms)}@keyframes fade{from{opacity:0}}}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}}
+
+@media (prefers-contrast:more){:root{--muted:var(--ink);--line:currentColor}}
+@media (forced-colors:active){.btn{border:1px solid}}
+body{font-size:clamp(1rem,.95rem + .25vw,1.125rem)}
+a.btn,nav a{display:inline-flex;align-items:center}
+a.btn,button,nav a,[class*=btn]{min-height:44px}
+@media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){main section>*{animation:reveal linear forwards;animation-timeline:view();animation-range:entry 0% entry 40%}@keyframes reveal{from{transform:translate3d(0,1.5rem,0)}}}}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="bar">
+    <a class="logo" href="#top">Yoga Loft</a>
+    <nav aria-label="Main">
+      <a href="#classes">Drop-in classes</a>
+      <a href="#training">Teacher training</a>
+      <a href="#visit">Visit</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="g hero-grid">
+      <h1 id="hero-title" class="rv" style="--i:0"><span class="ln">Stillness</span><span class="ln">in every</span><span class="ln">breath.</span></h1>
+      <div class="hero-copy rv" style="--i:1">
+        <p>Yoga Loft is a studio for drop-in classes at every level, and a teacher training course for people who want to teach.</p>
+        <p class="actions">
+          <a class="btn" href="#classes">Book a drop-in class</a>
+          <a class="text-link" href="#training">Explore teacher training</a>
+        </p>
+      </div>
+      <figure class="hero-fig rv" style="--i:2">
+        <img src="https://cdn.stocksnap.io/img-thumbs/960w/D8SW90PLFX.jpg" width="960" height="640" alt="Person practising yoga" loading="eager" fetchpriority="high">
+        <figcaption>Photo: Patrick Hendry, CC0, via Openverse (stocksnap.io/photo/taichee-yoga-D8SW90PLFX)</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section aria-labelledby="proof-title">
+    <h2 id="proof-title">Why Yoga Loft</h2>
+    <ul class="proof-list">
+      <li>
+        <h3>Drop in, no commitment</h3>
+        <p>Come to a single class when it suits you. There is nothing to sign up for first.</p>
+      </li>
+      <li>
+        <h3>Beginners welcome</h3>
+        <p>You do not need experience to start. Teachers guide you through every pose, with options for every body.</p>
+      </li>
+      <li>
+        <h3>Train to teach</h3>
+        <p>A teacher training course for people who want to deepen their practice or lead classes of their own.</p>
+      </li>
+    </ul>
+  </section>
+
+  <section id="classes" aria-labelledby="classes-title">
+    <h2 id="classes-title">Drop-in classes</h2>
+    <p>Choose a session that fits your day. Send us an enquiry below and we will confirm your place.</p>
+    <ul class="sessions">
+      <li>
+        <article>
+          <h3>Gentle start</h3>
+          <p>A slower pace, clear cues and time to find your footing on the mat.</p>
+          <a class="text-link" href="#contact">Book<span class="vh"> a Gentle start class</span></a>
+        </article>
+      </li>
+      <li>
+        <article>
+          <h3>Flow</h3>
+          <p>Breath-led movement that links poses into one steady sequence.</p>
+          <a class="text-link" href="#contact">Book<span class="vh"> a Flow class</span></a>
+        </article>
+      </li>
+      <li>
+        <article>
+          <h3>Restore</h3>
+          <p>Longer holds and props for rest, recovery and a quieter evening.</p>
+          <a class="text-link" href="#contact">Book<span class="vh"> a Restore class</span></a>
+        </article>
+      </li>
+    </ul>
+  </section>
+
+  <section id="training" aria-labelledby="training-title">
+    <div class="split">
+      <div>
+        <h2 id="training-title">Teacher training</h2>
+        <p>Our teacher training course is for students who want to understand yoga deeply: how poses work, how to sequence a class, and how to teach with care.</p>
+        <h3>What the course covers</h3>
+        <ul class="plain">
+          <li>Anatomy and alignment for the body in motion</li>
+          <li>Sequencing and building a class from start to finish</li>
+          <li>Teaching practice, with feedback from trainers</li>
+          <li>Philosophy, ethics and the responsibilities of a teacher</li>
+        </ul>
+        <p><a class="btn" href="#contact">Enquire about the course</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="visit" aria-labelledby="visit-title">
+    <div class="split">
+      <figure>
+        <img src="https://cdn.stocksnap.io/img-thumbs/960w/NK0FIGBQJM.jpg" width="960" height="640" alt="Woman practising yoga" loading="lazy">
+        <figcaption>Photo: <a href="https://stocksnap.io/photo/woman-yoga-NK0FIGBQJM" rel="noopener">Bruce Mars</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license noopener">CC0</a>, via Openverse</figcaption>
+      </figure>
+      <div>
+        <h2 id="visit-title">Come as you are</h2>
+        <p>Wear something you can move in and bring water. Arrive a few minutes before your class so you can settle in.</p>
+        <p>Ask us anything before you book. We are happy to help you choose the right class.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="close" aria-labelledby="close-title">
+    <h2 id="close-title">Begin with a single class.</h2>
+    <p><a class="btn" href="#contact">Get in touch</a></p>
+  </section>
+
+  <section id="contact" aria-labelledby="contact-title">
+    <h2 id="contact-title">Get in touch</h2>
+    <p>Tell us which you are interested in and we will reply.</p>
+    <form class="enquiry" id="enquiry">
+      <div class="field">
+        <label for="f-name">Full name</label>
+        <input id="f-name" name="name" type="text" autocomplete="name" required>
+      </div>
+      <div class="field">
+        <label for="f-email">Email</label>
+        <input id="f-email" name="email" type="email" autocomplete="email" required>
+      </div>
+      <div class="field">
+        <label for="f-interest">I am interested in</label>
+        <select id="f-interest" name="interest">
+          <option value="drop-in">Drop-in classes</option>
+          <option value="training">Teacher training</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="f-message">Message <span class="opt">(optional)</span></label>
+        <textarea id="f-message" name="message" rows="5"></textarea>
+      </div>
+      <button class="btn" type="submit">Send enquiry</button>
+      <p id="form-status" role="status"></p>
+    </form>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="foot">
+    <p>Yoga Loft</p>
+    <nav aria-label="Footer">
+      <a href="#classes">Drop-in classes</a>
+      <a href="#training">Teacher training</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <p>&copy; 2026 Yoga Loft. Photos are CC0 via Openverse.</p>
+  </div>
+</footer>
+
+<script>
+document.getElementById('enquiry').addEventListener('submit', function (e) {
+  e.preventDefault();
+  document.getElementById('form-status').textContent = 'Thank you. Your enquiry has been noted and we will be in touch.';
+});
+</script>
+</body>
+</html>

@@ -44,11 +44,16 @@ function readA11y() {
   const top = obj(raw.top_failure_alone);
   const cost = obj(raw.cost_per_page);
   const h = obj(raw.heldout);
+  const r8 = obj(raw.round8);
+  const round8 = ["requests", "axe_clean_loop", "axe_clean_polira", "unverifiable_pages_loop", "unverifiable_pages_polira", "p"].every((k) => num(r8[k]) !== null)
+    ? { n: num(r8.requests)!, loopClean: num(r8.axe_clean_loop)!, polClean: num(r8.axe_clean_polira)!, loopUnv: num(r8.unverifiable_pages_loop)!, polUnv: num(r8.unverifiable_pages_polira)!, p: num(r8.p)! }
+    : null;
   const heldout = ["requests", "asked_clean", "axe_loop_clean", "polira_clean", "polira_fixed_clean", "cost_axe_loop", "cost_polira"].every((k) => num(h[k]) !== null)
     ? { n: num(h.requests)!, asked: num(h.asked_clean)!, loop: num(h.axe_loop_clean)!, polira: num(h.polira_clean)!, fixed: num(h.polira_fixed_clean)!, costLoop: num(h.cost_axe_loop)!, costPolira: num(h.cost_polira)! }
     : null;
   return {
     heldout,
+    round8,
     pages,
     arms,
     round: num(raw.round),
@@ -71,7 +76,7 @@ function PageDots({ clean, pages, highlight }: { clean: number; pages: number; h
 }
 
 export default function A11yProof() {
-  const { pages, arms, round, measuredWith, limits, top, cost, heldout } = readA11y();
+  const { pages, arms, round, measuredWith, limits, top, cost, heldout, round8 } = readA11y();
   if (!pages || arms.length === 0) return null;
   const maxElements = Math.max(...arms.map((a) => a.elements));
   return (
@@ -138,6 +143,11 @@ export default function A11yProof() {
       {heldout && (
         <p className="mt-8 max-w-[70ch] text-pretty text-[15px] leading-relaxed text-ink-soft">
           <strong className="font-semibold text-cream">On new requests, a plain checker loop did as well or better.</strong> We tuned Polira on the {pages} requests above, so we also ran {heldout.n} requests written beforehand. Asked for WCAG AA, Haiku left {heldout.asked} pages clean. With a plain axe-core loop, {heldout.loop}. With Polira, {heldout.polira} ({heldout.fixed} after we fixed a fade our own motion code caused; that run is no longer held-out). The axe-core loop cost ${heldout.costLoop.toFixed(3)} a page against ${heldout.costPolira.toFixed(3)} for Polira, and blind design judging showed no preference. Polira&rsquo;s case is one hosted URL with nothing to install, the screen-reader readout and a design direction, not a higher score. Details: docs/AB-RESULTS.md, round 7.
+        </p>
+      )}
+      {round8 && (
+        <p className="mt-6 max-w-[70ch] text-pretty text-[15px] leading-relaxed text-ink-soft">
+          <strong className="font-semibold text-cream">One more test, plan fixed before the run.</strong> On {round8.n} fresh requests the axe-core loop and Polira both left {round8.loopClean === round8.polClean ? `all ${round8.loopClean}` : `${round8.loopClean} and ${round8.polClean}`} pages with no serious violation. Polira&rsquo;s pages left less contrast that axe-core could not check by itself ({round8.polUnv} of {round8.n} pages had some, against {round8.loopUnv} for the loop). That points the same way as the round before, but p = {round8.p.toFixed(3)} misses the 0.05 bar we set, so we call it suggestive, not shown. Details: docs/AB-RESULTS.md, round 8.
         </p>
       )}
       <p className="mt-6 max-w-[70ch] text-pretty text-[14px] leading-relaxed text-muted">

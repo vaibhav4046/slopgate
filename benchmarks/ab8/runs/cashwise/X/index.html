@@ -1,0 +1,784 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cashwise: Budgeting for students</title>
+<meta name="description" content="Cashwise maps loan payments, part-time pay and rent to your semester, so you always know what is safe to spend.">
+<meta name="theme-color" content="#14201B">
+<style>
+  :root {
+    --bg: #F7F3EC;
+    --surface: #FFFFFF;
+    --ink: #14201B;
+    --muted: #4A5A54;
+    --accent: #0F5A46;
+    --accent-hover: #0B4536;
+    --amber: #E9A23B;
+    --line: #DCD3C4;
+    --track: #EFE9DD;
+    --field-edge: #6B7B74;
+    --error: #9B1C1C;
+    --ok: #0F5A46;
+    --dark-text: #F3EFE7;
+    --dark-muted: #B9C7C1;
+    color-scheme: light;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 400 1rem/1.6 system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  img, svg { max-width: 100%; }
+
+  h1, h2, h3 {
+    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+    margin: 0;
+    text-wrap: balance;
+  }
+  p { margin: 0; }
+
+  a { color: var(--accent); text-underline-offset: 0.2em; }
+  a:hover { color: var(--accent-hover); }
+
+  :focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  .wrap {
+    width: 100%;
+    max-width: 1120px;
+    margin-inline: auto;
+    padding-inline: max(20px, env(safe-area-inset-left, 0px));
+  }
+
+  .skip-link {
+    position: absolute;
+    left: 16px;
+    top: -100px;
+    z-index: 100;
+    background: var(--ink);
+    color: var(--dark-text);
+    padding: 12px 18px;
+    border-radius: 999px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .skip-link:focus { top: 16px; }
+
+  /* Header */
+  .site-header {
+    border-bottom: 1px solid var(--line);
+    background: var(--bg);
+  }
+  .site-header .wrap {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 24px;
+    padding-block: 14px;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--ink);
+    text-decoration: none;
+    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    font-size: 1.35rem;
+    font-weight: 600;
+    min-height: 44px;
+  }
+  .brand:hover { color: var(--ink); }
+  .brand svg { flex: none; }
+
+  .nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 6px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .nav-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 12px;
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 500;
+    border-radius: 999px;
+  }
+  .nav-links a:hover { background: rgba(20, 32, 27, 0.06); color: var(--ink); }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 10px 22px;
+    border: 2px solid transparent;
+    border-radius: 999px;
+    font: inherit;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn-primary { background: var(--accent); color: #FFFFFF; }
+  .btn-primary:hover { background: var(--accent-hover); color: #FFFFFF; }
+  .btn-amber { background: var(--amber); color: var(--ink); }
+  .btn-amber:hover { background: #F0B150; color: var(--ink); }
+  .btn-outline { border-color: var(--ink); color: var(--ink); background: transparent; }
+  .btn-outline:hover { background: var(--ink); color: var(--dark-text); }
+  .btn-header { min-height: 44px; padding: 8px 18px; }
+
+  /* Hero */
+  .hero {
+    display: grid;
+    gap: 56px;
+    align-items: center;
+    padding-block: 72px 96px;
+  }
+  @media (min-width: 920px) {
+    .hero { grid-template-columns: 1.05fr 0.95fr; }
+  }
+  .eyebrow {
+    display: inline-block;
+    color: var(--accent);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-size: clamp(2.5rem, 6.2vw, 4.75rem);
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+  .lede {
+    font-size: clamp(1.05rem, 1.6vw, 1.2rem);
+    color: var(--muted);
+    max-width: 36em;
+    margin-top: 24px;
+  }
+  .cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 32px;
+  }
+  .micro {
+    margin-top: 18px;
+    font-size: 0.92rem;
+    color: var(--muted);
+  }
+
+  /* Hero mock card */
+  .mock {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    padding: 24px;
+    box-shadow: 0 40px 70px -40px rgba(20, 32, 27, 0.45);
+    min-width: 0;
+  }
+  .mock-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+  .mock-figure {
+    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    font-size: clamp(2.2rem, 5vw, 3rem);
+    line-height: 1;
+    margin: 12px 0 4px;
+  }
+  .mock-sub { color: var(--muted); font-size: 0.95rem; }
+  .mock-rows { display: grid; gap: 16px; margin-top: 24px; }
+  .mock-row-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 0.95rem;
+    font-weight: 500;
+  }
+  .mock-row-head span:last-child { color: var(--muted); font-weight: 400; }
+  .bar {
+    height: 8px;
+    border-radius: 99px;
+    background: var(--track);
+    overflow: hidden;
+    margin-top: 8px;
+  }
+  .bar > span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--accent);
+  }
+  .bar.amber > span { background: var(--amber); }
+  .mock-foot {
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px dashed var(--line);
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+
+  /* Sections */
+  section { padding-block: 96px; }
+  @media (max-width: 719px) {
+    section { padding-block: 64px; }
+  }
+  .section-head {
+    max-width: 680px;
+    margin-bottom: 56px;
+  }
+  .section-head h2 { font-size: clamp(2rem, 4.2vw, 3.1rem); }
+  .section-head p { color: var(--muted); margin-top: 16px; font-size: 1.05rem; }
+
+  .grid {
+    display: grid;
+    gap: 20px;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 28px;
+    min-width: 0;
+  }
+  .card-icon {
+    display: inline-flex;
+    width: 44px;
+    height: 44px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+    background: #E4EFEA;
+    color: var(--accent);
+    margin-bottom: 20px;
+  }
+  .card h3 { font-size: 1.4rem; margin-bottom: 10px; }
+  .card p { color: var(--muted); }
+
+  /* How it works (dark band) */
+  .dark {
+    background: var(--ink);
+    color: var(--dark-text);
+  }
+  .dark .section-head p { color: var(--dark-muted); }
+  .dark .eyebrow { color: var(--amber); }
+  .steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 40px;
+    counter-reset: step;
+  }
+  @media (min-width: 820px) {
+    .steps { grid-template-columns: repeat(3, 1fr); gap: 32px; }
+  }
+  .step {
+    border-top: 1px solid rgba(243, 239, 231, 0.2);
+    padding-top: 24px;
+    min-width: 0;
+  }
+  .step-num {
+    display: block;
+    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--amber);
+    margin-bottom: 12px;
+  }
+  .step h3 { font-size: 1.6rem; margin-bottom: 10px; }
+  .step p { color: var(--dark-muted); }
+
+  /* Pricing */
+  .price-grid {
+    display: grid;
+    gap: 20px;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    max-width: 840px;
+  }
+  .plan {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .plan.featured { border: 2px solid var(--ink); }
+  .plan-name { font-weight: 600; font-size: 0.95rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--accent); }
+  .plan h3 { font-size: 2.4rem; }
+  .plan h3 small { font-family: system-ui, "Segoe UI", Roboto, sans-serif; font-size: 1rem; color: var(--muted); font-weight: 400; letter-spacing: 0; }
+  .plan ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 12px;
+    color: var(--muted);
+  }
+  .plan li {
+    position: relative;
+    padding-left: 28px;
+  }
+  .plan li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.5em;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 4px #E4EFEA;
+  }
+  .plan .btn { margin-top: auto; }
+  .fine { font-size: 0.9rem; color: var(--muted); margin-top: 24px; }
+
+  /* FAQ */
+  .faq { max-width: 760px; border-top: 1px solid var(--line); }
+  .faq details { border-bottom: 1px solid var(--line); }
+  .faq summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    min-height: 56px;
+    padding: 16px 0;
+    cursor: pointer;
+    list-style: none;
+    font-weight: 600;
+    font-size: 1.08rem;
+  }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after {
+    content: "+";
+    flex: none;
+    width: 36px;
+    height: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1.5px solid var(--ink);
+    border-radius: 50%;
+    font-size: 1.25rem;
+    font-weight: 400;
+    line-height: 1;
+  }
+  .faq details[open] summary::after { content: "\2212"; }
+  .faq details p {
+    color: var(--muted);
+    padding: 0 48px 22px 0;
+  }
+
+  /* Waitlist */
+  .signup {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 28px;
+    padding: clamp(28px, 5vw, 56px);
+    display: grid;
+    gap: 36px;
+  }
+  @media (min-width: 860px) {
+    .signup { grid-template-columns: 1fr 1fr; align-items: center; }
+  }
+  .signup h2 { font-size: clamp(2rem, 4vw, 2.8rem); }
+  .signup p.lead { color: var(--muted); margin-top: 16px; }
+  form.waitlist { display: grid; gap: 14px; min-width: 0; }
+  .field-label { font-weight: 600; }
+  .field-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .field-row input {
+    flex: 1 1 220px;
+    min-width: 0;
+    min-height: 52px;
+    padding: 12px 16px;
+    font: inherit;
+    color: var(--ink);
+    background: #FFFFFF;
+    border: 1.5px solid var(--field-edge);
+    border-radius: 999px;
+  }
+  .field-row input::placeholder { color: var(--muted); opacity: 1; }
+  .field-row input:focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 2px;
+  }
+  .field-row input[aria-invalid="true"] { border-color: var(--error); }
+  .hint { font-size: 0.92rem; color: var(--muted); }
+  .status { min-height: 1.6em; font-weight: 600; }
+  .status.error { color: var(--error); }
+  .status.ok { color: var(--ok); }
+
+  /* Footer */
+  .site-footer {
+    border-top: 1px solid var(--line);
+    padding-block: 40px 56px;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+  .site-footer .wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px 32px;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .site-footer nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 20px;
+  }
+  .site-footer nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--ink);
+  }
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Cashwise home">
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true" focusable="false">
+        <circle cx="15" cy="15" r="14" fill="#14201B"/>
+        <path d="M19.5 10.2c-.9-.9-2.3-1.4-4.1-1.4-2.9 0-4.7 1.5-4.7 3.6 0 4.8 9.2 2.4 9.2 7.2 0 2.2-1.9 3.7-4.8 3.7-2 0-3.7-.6-4.9-1.8" fill="none" stroke="#E9A23B" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M15 6.5v2.2M15 21.3v2.2" stroke="#E9A23B" stroke-width="2.4" stroke-linecap="round"/>
+      </svg>
+      Cashwise
+    </a>
+    <nav aria-label="Primary">
+      <ul class="nav-links">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a class="btn btn-primary btn-header" href="#waitlist">Get early access</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- Hero -->
+  <div id="top" class="wrap hero">
+    <div>
+      <span class="eyebrow">Budgeting for student life</span>
+      <h1>Know what you can spend, <em>before</em> the month spends it.</h1>
+      <p class="lede">Cashwise turns loan payments, part-time shifts and rent into one calm plan for the whole semester. You see a safe-to-spend number for today, not just the balance in your account.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#waitlist">Join the early-access list</a>
+        <a class="btn btn-outline" href="#how">See how it works</a>
+      </div>
+      <p class="micro">Free to start. Add your income and bills by hand in about five minutes.</p>
+    </div>
+
+    <div class="mock" aria-hidden="true">
+      <div class="mock-top">
+        <span>Semester budget, Sep to Dec</span>
+        <span>Day 42 of 110</span>
+      </div>
+      <p class="mock-figure">$412</p>
+      <p class="mock-sub">Safe to spend until your next paycheck, in 9 days</p>
+
+      <div class="mock-rows">
+        <div>
+          <div class="mock-row-head"><span>Rent share</span><span>$380 of $380</span></div>
+          <div class="bar"><span style="width: 100%"></span></div>
+        </div>
+        <div>
+          <div class="mock-row-head"><span>Groceries</span><span>$96 of $180</span></div>
+          <div class="bar"><span style="width: 53%"></span></div>
+        </div>
+        <div>
+          <div class="mock-row-head"><span>Going out</span><span>$54 of $90</span></div>
+          <div class="bar amber"><span style="width: 60%"></span></div>
+        </div>
+        <div>
+          <div class="mock-row-head"><span>Transit</span><span>$32 of $60</span></div>
+          <div class="bar"><span style="width: 53%"></span></div>
+        </div>
+      </div>
+
+      <div class="mock-foot">
+        <span>Loan disbursement: $1,850</span>
+        <span>Smoothed over 12 weeks</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Features -->
+  <section id="features" aria-labelledby="features-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Features</span>
+        <h2 id="features-title">Built around how students actually get paid.</h2>
+        <p>Irregular loan payouts, shift pay and a bill due the day after rent. Cashwise is designed for that mix, not for a salary on the first of the month.</p>
+      </div>
+
+      <div class="grid">
+        <article class="card">
+          <span class="card-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>
+          </span>
+          <h3>Term-aware planning</h3>
+          <p>Lump-sum loan deposits get spread into a weekly safe-to-spend figure, so a big payment does not quietly become a bad month.</p>
+        </article>
+
+        <article class="card">
+          <span class="card-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          </span>
+          <h3>Bills that warn you first</h3>
+          <p>Rent, phone and subscriptions appear ahead of their due dates, with what is left after each one shown clearly.</p>
+        </article>
+
+        <article class="card">
+          <span class="card-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c.6-3.3 3-5 6-5s5.4 1.7 6 5M15 15c2.4 0 4.2 1.4 4.8 4"/></svg>
+          </span>
+          <h3>Shared costs, settled fairly</h3>
+          <p>Split groceries and utilities with housemates, see who owes what, and close the month without the group-chat reminders.</p>
+        </article>
+
+        <article class="card">
+          <span class="card-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h16M8 15l3-4 3 2 5-6"/></svg>
+          </span>
+          <h3>Plain-language insights</h3>
+          <p>Short notes such as "Going out is 40% over pace this week" in place of charts you have to decode before you can act.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section id="how" class="dark" aria-labelledby="how-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">How it works</span>
+        <h2 id="how-title">Set up in three quiet steps.</h2>
+        <p>Most students finish setup between lectures. You can always edit anything later.</p>
+      </div>
+
+      <ol class="steps">
+        <li class="step">
+          <span class="step-num" aria-hidden="true">01</span>
+          <h3>Add what comes in</h3>
+          <p>Enter your loan, bursary, part-time pay or allowance, and how often each one lands.</p>
+        </li>
+        <li class="step">
+          <span class="step-num" aria-hidden="true">02</span>
+          <h3>Mark what goes out</h3>
+          <p>Rent, bills and subscriptions go in once. Cashwise repeats them every month without another entry.</p>
+        </li>
+        <li class="step">
+          <span class="step-num" aria-hidden="true">03</span>
+          <h3>Spend with a number you trust</h3>
+          <p>Your daily and weekly safe-to-spend figure updates each time you log a purchase.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section id="pricing" aria-labelledby="pricing-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Pricing</span>
+        <h2 id="pricing-title">Free for the semester. Plus when you want more.</h2>
+        <p>No credit card to start. Plus is priced for a student budget.</p>
+      </div>
+
+      <div class="price-grid">
+        <div class="card plan">
+          <div>
+            <p class="plan-name">Free</p>
+            <h3>$0 <small>for every term</small></h3>
+          </div>
+          <ul>
+            <li>One term plan with income and bills</li>
+            <li>Up to 5 spending categories</li>
+            <li>Bill reminders</li>
+          </ul>
+          <a class="btn btn-outline" href="#waitlist">Start free<span class="visually-hidden"> on the early-access list</span></a>
+        </div>
+
+        <div class="card plan featured">
+          <div>
+            <p class="plan-name">Plus</p>
+            <h3>$3 <small>per month, or $24 a year</small></h3>
+          </div>
+          <ul>
+            <li>Unlimited categories</li>
+            <li>Shared flat budgets with housemates</li>
+            <li>Multi-term history and CSV export</li>
+          </ul>
+          <a class="btn btn-primary" href="#waitlist">Choose Plus<span class="visually-hidden"> on the early-access list</span></a>
+        </div>
+      </div>
+      <p class="fine">Prices are shown in US dollars and may change before launch.</p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">FAQ</span>
+        <h2 id="faq-title">Questions students ask first.</h2>
+      </div>
+
+      <div class="faq">
+        <details>
+          <summary>Do I need to connect my bank account?</summary>
+          <p>No. Cashwise works from figures you enter yourself. If we add bank linking later, it will be optional and explained before you switch it on.</p>
+        </details>
+        <details>
+          <summary>Can I use it with my housemates?</summary>
+          <p>Yes. Plus lets you create a shared budget for a flat, split costs, and see who has paid what.</p>
+        </details>
+        <details>
+          <summary>Does my data get sold?</summary>
+          <p>No. We do not sell your financial data and we do not show ads.</p>
+        </details>
+        <details>
+          <summary>Does it work on my phone?</summary>
+          <p>Yes. Cashwise is designed for small screens first and works with a keyboard, screen reader and large text settings.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Waitlist -->
+  <section id="waitlist" aria-labelledby="waitlist-title" style="padding-top: 0;">
+    <div class="wrap">
+      <div class="signup">
+        <div>
+          <h2 id="waitlist-title">Be first in line for early access.</h2>
+          <p class="lead">Leave your student email and we will tell you when Cashwise opens for your campus. That is the only thing we will use it for.</p>
+        </div>
+
+        <form class="waitlist" id="waitlist-form" novalidate>
+          <label class="field-label" for="email">Student email address</label>
+          <div class="field-row">
+            <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="email-hint form-status" placeholder="name@university.edu">
+            <button class="btn btn-primary" type="submit">Join the list</button>
+          </div>
+          <p class="hint" id="email-hint">For example, name@university.edu. We will never share it.</p>
+          <p class="status" id="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>&copy; 2026 Cashwise. Budgeting for students.</p>
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#waitlist">Early access</a></li>
+      </ul>
+    </nav>
+  </div>
+</footer>
+
+<style>
+  .visually-hidden {
+    position: absolute !important;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+</style>
+
+<script>
+  (function () {
+    var form = document.getElementById('waitlist-form');
+    var input = document.getElementById('email');
+    var status = document.getElementById('form-status');
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      var value = input.value.trim();
+      var valid = value !== '' && input.checkValidity();
+
+      if (!valid) {
+        input.setAttribute('aria-invalid', 'true');
+        status.className = 'status error';
+        status.textContent = value === ''
+          ? 'Please enter your student email address.'
+          : 'That does not look like an email address. Check it and try again.';
+        input.focus();
+        return;
+      }
+
+      input.removeAttribute('aria-invalid');
+      status.className = 'status ok';
+      status.textContent = "You're on the list. We'll email you when early access opens.";
+      form.reset();
+    });
+  })();
+</script>
+
+</body>
+</html>

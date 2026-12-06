@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sunlit Rooftop Solar</title>
+<meta name="description" content="Sunlit designs and installs rooftop solar for homeowners who want lower electricity bills and a clear plan from survey to switch-on.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Italiana&family=Albert+Sans:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#06110d;--surface:#0f1d18;--ink:#e0f9ee;--muted:#b0c3bb;--heading:#e0f9ee;--link:#e2a587;--accent:#e2a587;--fill:#e2a587;--fill-hover:#f6b89a;--on-fill:#190f0a;--accent2:#65a9c5;--line:#2b3832;--font-display:"Italiana",Georgia,serif;--font-body:"Albert Sans",system-ui,sans-serif;--w-display:400;--step-n1:0.875rem;--step-0:clamp(1rem,0.9643rem + 0.1786vw,1.125rem);--step-1:clamp(1.05rem,0.8071rem + 1.2143vw,1.9rem);--step-2:clamp(1.267rem,0.9053rem + 1.8086vw,2.533rem);--step-3:clamp(1.688rem,1.2054rem + 2.4129vw,3.377rem);--step-4:clamp(2.251rem,1.6081rem + 3.2143vw,4.501rem);--step-5:clamp(3rem,2.1429rem + 4.2857vw,6rem);--lh-display:1.05;--track-display:-0.01em;--lh-body:1.6;--s-2:0.5rem;--s-3:0.75rem;--s-4:1rem;--s-5:1.5rem;--s-6:2rem;--s-7:3rem;--s-8:4rem;--section-pad:clamp(3rem,2rem + 3vw,6rem);--hero-min:64svh;--measure:60ch;--gap:var(--s-5);--r-card:0;--d-fast:180ms;--d-base:280ms;--d-slow:500ms;--e-out:cubic-bezier(.22,1,.36,1)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background-color:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:var(--step-0);line-height:var(--lh-body);text-wrap:pretty;padding-inline-start:max(16px,env(safe-area-inset-left,0px));padding-inline-end:max(16px,env(safe-area-inset-right,0px));overflow-x:clip}
+h1,h2,h3{font-family:var(--font-display);font-weight:var(--w-display);line-height:var(--lh-display);letter-spacing:var(--track-display);color:var(--heading);margin:0 0 var(--s-5);text-wrap:balance}
+h1{font-size:var(--step-5)}h2{font-size:var(--step-3)}h3{font-size:var(--step-1)}
+section{padding-block:var(--section-pad)}
+p,li{max-width:60ch}
+.wrap{max-width:76rem;margin-inline:auto}
+header.top{padding-block:var(--s-4);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s-3)}
+.brand{font-family:var(--font-display);font-size:var(--step-2);color:var(--heading);text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+nav ul{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-2);list-style:none;margin:0;padding:0}
+nav a{display:inline-flex;align-items:center;min-height:44px;padding-inline:.5rem;color:var(--ink);text-decoration:none}
+nav a:hover{color:var(--link);text-decoration:underline;text-underline-offset:.2em}
+.hero{min-block-size:var(--hero-min);padding-block:clamp(3rem,6vw,6rem) clamp(4rem,7vw,8rem)}
+.hero .wrap{display:grid;gap:var(--s-7);align-items:center}
+.hero .lede{font-size:var(--step-1);color:var(--muted);max-width:44ch}
+@media (min-width:60rem){.hero .wrap{grid-template-columns:minmax(0,0.9fr) minmax(0,1.1fr)}}
+.g{column-width:18rem;column-gap:var(--s-5)}
+.g>*{break-inside:avoid;margin-block-end:var(--s-5);min-inline-size:0}
+.g figure{margin:0}
+.panel{background:var(--surface);border:1px solid var(--line);padding:var(--s-5)}
+.panel p{margin:0}
+@media (max-width:48rem){.g{display:grid;grid-template-columns:minmax(0,1fr);column-width:auto}.g>*{grid-column:1/-1;grid-row:auto;grid-area:auto;rotate:none}}
+small,figcaption{font-size:var(--step-n1);color:var(--muted)}
+figcaption a{color:var(--muted)}
+a{color:var(--link);text-underline-offset:.2em}
+a:hover{color:var(--ink)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.75em 1.4em;border:2px solid var(--ink);border-radius:0;background:var(--fill);color:var(--on-fill);font:600 var(--step-0)/1 var(--font-body);text-decoration:none;cursor:pointer;transition:transform var(--d-fast) var(--e-out),background-color var(--d-fast)}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn:active{transform:translate3d(0,1px,0)}
+.textlink{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);text-decoration:underline;text-underline-offset:.2em}
+.textlink:hover{color:var(--link)}
+.skip{position:absolute;left:-999px;top:0;background:var(--fill);color:var(--on-fill);padding:.75rem 1rem;z-index:10;text-decoration:none}
+.skip:focus{left:1rem;top:1rem}
+img{display:block;max-inline-size:100%;block-size:auto}
+.hero figure img{width:100%;height:auto}
+.rule{border:0;border-top:1px solid var(--line);margin:0}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:var(--s-6)}
+.steps li{border-top:1px solid var(--line);padding-top:var(--s-4)}
+.steps h3{margin-bottom:var(--s-3)}
+.facts{display:grid;gap:var(--s-5);margin:0}
+.facts div{border-top:1px solid var(--line);padding-top:var(--s-4)}
+.facts dt{font-family:var(--font-display);font-size:var(--step-1);color:var(--heading);margin:0 0 var(--s-2)}
+.facts dd{margin:0;color:var(--muted);max-width:60ch}
+@media (min-width:48rem){.facts{grid-template-columns:1fr 1fr}}
+@media (min-width:60rem){.details .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s-7);align-items:start}}
+.assess{display:grid;gap:var(--s-5);max-width:36rem}
+.field{display:grid;gap:var(--s-2)}
+.field label{font-weight:600}
+.field input{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--muted);border-radius:0;padding:.7em .8em;min-height:44px;inline-size:100%}
+.field input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.field .hint{font-size:var(--step-n1);color:var(--muted)}
+#status{min-height:1.6em;color:var(--ink)}
+footer{border-top:1px solid var(--line);padding-block:var(--s-6)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:var(--s-4);justify-content:space-between;color:var(--muted);font-size:var(--step-n1)}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}}
+@media (prefers-reduced-motion:no-preference){.rv{animation:rise var(--d-slow) var(--e-out) both;animation-delay:calc(var(--i,0)*70ms)}@keyframes rise{from{opacity:0;transform:translate3d(0,1rem,0)}}}
+@media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){main section>*{animation:reveal linear forwards;animation-timeline:view();animation-range:entry 0% entry 40%}@keyframes reveal{from{transform:translate3d(0,1.5rem,0)}}}}
+@media (prefers-contrast:more){:root{--muted:var(--ink);--line:currentColor}}
+@media (forced-colors:active){.btn{border:1px solid}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" id="top">Sunlit</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#proof">Why solar</a></li>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#details">Details</a></li>
+        <li><a href="#assess">Free assessment</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div>
+        <h1 id="hero-title" class="rv" style="--i:0">Your roof, quietly making power.</h1>
+        <p class="lede rv" style="--i:1">Sunlit designs and installs rooftop solar for homeowners who want lower electricity bills and a clear plan from the first survey to the day the system switches on.</p>
+        <p class="rv" style="--i:2"><a class="btn" href="#assess">Request a free roof assessment</a></p>
+        <p class="rv" style="--i:3;margin-top:var(--s-4)"><a class="textlink" href="#how">See how it works</a></p>
+      </div>
+      <div class="g">
+        <figure class="rv" style="--i:1">
+          <img src="https://cdn.stocksnap.io/img-thumbs/960w/EFYB8VJXNT.jpg" width="960" height="640" loading="eager" fetchpriority="high" alt="Dark solar panels laid out across a sloped roof in bright daylight">
+          <figcaption>Photo: Matt Bango, CC0, via Openverse (stocksnap.io, photo EFYB8VJXNT)</figcaption>
+        </figure>
+        <article class="panel rv" style="--i:2">
+          <h2>Start with the roof you have</h2>
+          <p>We look at your roof's structure, orientation and shading before we propose a system, so the design fits the house rather than the other way round.</p>
+        </article>
+        <figure class="rv" style="--i:3">
+          <img src="https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvd2s4ODQ2OTEyMC1pbWFnZS1rcDZpeXhzcy5qcGc.jpg" width="1024" height="678" loading="lazy" alt="Rooftop solar panels on a residential building with a clear sky behind them">
+          <figcaption>Photo: rawpixel, CC0, via Openverse</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="proof" aria-labelledby="proof-title">
+    <div class="wrap">
+      <h2 id="proof-title">Why look up from the bill</h2>
+      <div class="g">
+        <article class="panel">
+          <h3>Electricity you generate</h3>
+          <p>Every kilowatt-hour your panels produce during daylight is one you do not buy from the grid. The size of the saving depends on your roof, your usage and your local tariff, which is why we model it for your home first.</p>
+        </article>
+        <article>
+          <h3>Installed by a small team</h3>
+          <p>Sunlit works in a defined service area so the people who survey your roof are the people who fit it and check it afterwards.</p>
+        </article>
+        <article class="panel">
+          <h3>Paperwork handled</h3>
+          <p>We prepare the permit and grid-connection paperwork for your local authority and utility, and tell you plainly what each step needs from you.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="how" aria-labelledby="how-title">
+    <div class="wrap">
+      <h2 id="how-title">How it works</h2>
+      <ol class="steps" style="list-style:none;padding:0">
+        <li>
+          <h3>Survey</h3>
+          <p>A site visit to measure the roof, check shading and confirm where the inverter and meter can go.</p>
+        </li>
+        <li>
+          <h3>Design and quote</h3>
+          <p>A system sized to your roof and your usage, with the quote written out line by line so you can compare it with others.</p>
+        </li>
+        <li>
+          <h3>Permits</h3>
+          <p>We file what the authorities need, and you hear from us at each stage rather than wondering what happens next.</p>
+        </li>
+        <li>
+          <h3>Installation and switch-on</h3>
+          <p>The crew installs the system, the utility inspects it, and it is switched on once everything has passed.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="details" class="details" aria-labelledby="details-title">
+    <div class="wrap">
+      <figure style="margin:0">
+        <img src="https://cdn.stocksnap.io/img-thumbs/960w/EPYDFKPLZJ.jpg" width="960" height="640" loading="lazy" alt="A modern building with dark solar panels covering a large part of its roof">
+        <figcaption style="margin-top:var(--s-3)">Photo: <a href="https://stocksnap.io/photo/solar-building-EPYDFKPLZJ" rel="noopener">Matt Bango</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license noopener">CC0</a>, via Openverse</figcaption>
+      </figure>
+      <div>
+        <h2 id="details-title">The details, in writing</h2>
+        <dl class="facts">
+          <div>
+            <dt>What the survey covers</dt>
+            <dd>Roof structure and condition, orientation, shading from trees and neighbouring buildings, and the route for cabling.</dd>
+          </div>
+          <div>
+            <dt>What the quote shows</dt>
+            <dd>Equipment, installation labour, permits and the expected output for your roof, each as its own line.</dd>
+          </div>
+          <div>
+            <dt>What you get after switch-on</dt>
+            <dd>Access to your system's output so you can see what it generates and how it compares with your bill.</dd>
+          </div>
+          <div>
+            <dt>What you are not locked into</dt>
+            <dd>You can ask questions or walk away at any point before installation is booked.</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section id="assess" aria-labelledby="assess-title">
+    <div class="wrap">
+      <h2 id="assess-title">Get a free roof assessment</h2>
+      <p>Tell us where the house is and we will arrange a survey to see what your roof can carry.</p>
+      <!-- Developer note: this form has no backend yet. Connect the submit handler to your booking system before launch. -->
+      <form class="assess" id="assess-form" novalidate>
+        <div class="field">
+          <label for="f-name">Full name</label>
+          <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-err">
+          <span id="f-name-err" class="hint" hidden>Enter your name.</span>
+        </div>
+        <div class="field">
+          <label for="f-email">Email address</label>
+          <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="f-email-err">
+          <span id="f-email-err" class="hint" hidden>Enter an email address, such as name@example.com.</span>
+        </div>
+        <div class="field">
+          <label for="f-address">Street address of the house</label>
+          <input id="f-address" name="address" type="text" autocomplete="street-address" required aria-describedby="f-address-err">
+          <span id="f-address-err" class="hint" hidden>Enter the street address.</span>
+        </div>
+        <div>
+          <button class="btn" type="submit">Request my free assessment</button>
+        </div>
+        <p id="status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p style="margin:0">Sunlit &middot; Rooftop solar for homeowners</p>
+    <p style="margin:0">&copy; 2026 Sunlit. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var form = document.getElementById('assess-form');
+  var status = document.getElementById('status');
+  var fields = [
+    { input: document.getElementById('f-name'), err: document.getElementById('f-name-err') },
+    { input: document.getElementById('f-email'), err: document.getElementById('f-email-err') },
+    { input: document.getElementById('f-address'), err: document.getElementById('f-address-err') }
+  ];
+  function check(f) {
+    var ok = f.input.value.trim() !== '' && (f.input.type !== 'email' || f.input.validity.valid);
+    f.input.setAttribute('aria-invalid', ok ? 'false' : 'true');
+    f.err.hidden = ok;
+    return ok;
+  }
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var allOk = true, firstBad = null;
+    fields.forEach(function (f) {
+      var ok = check(f);
+      if (!ok && !firstBad) firstBad = f.input;
+      allOk = allOk && ok;
+    });
+    if (!allOk) {
+      status.textContent = 'Please fix the highlighted fields.';
+      firstBad.focus();
+      return;
+    }
+    var name = fields[0].input.value.trim().split(' ')[0];
+    status.textContent = 'Thank you, ' + name + '. We have your details and will reach out about your roof survey.';
+  });
+  fields.forEach(function (f) {
+    f.input.addEventListener('input', function () { if (f.input.getAttribute('aria-invalid') === 'true') check(f); });
+  });
+})();
+</script>
+</body>
+</html>

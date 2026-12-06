@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FixItNow: Plumbers and Electricians on Demand</title>
+<meta name="description" content="FixItNow connects you with vetted local plumbers and electricians for urgent repairs, with the price shown before you confirm.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bellefair&family=Jost:wght@400;600&display=swap">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#081410;--surface:#11201b;--ink:#dff9f0;--muted:#afc3bc;--heading:#dff9f0;
+  --link:#e2a78b;--accent:#e2a78b;--fill:#e2a78b;--fill-hover:#f6ba9d;--on-fill:#190f0a;
+  --accent2:#cc8b86;--line:#2d3b36;
+  --font-display:"Bellefair",Georgia,serif;--font-body:"Jost",system-ui,sans-serif;
+  --step-n1:0.875rem;
+  --step-0:clamp(1rem,0.9643rem + 0.1786vw,1.125rem);
+  --step-1:clamp(1.3rem,1.02rem + 1.2vw,1.9rem);
+  --step-3:clamp(2rem,1.3rem + 3vw,3.4rem);
+  --step-5:clamp(2.8rem,1.6rem + 5vw,5.6rem);
+  --lh-display:0.95;--track-display:-0.025em;--lh-body:1.5;
+  --s-2:0.5rem;--s-3:0.75rem;--s-4:1rem;--s-5:1.5rem;--s-6:2rem;--s-7:3rem;--s-8:4rem;
+  --section-pad:clamp(4rem,3rem + 5vw,8rem);
+  --d-fast:200ms;--d-slow:600ms;--e-out:cubic-bezier(.25,1,.5,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background-color:var(--bg);color:var(--ink);
+  font-family:var(--font-body);font-size:var(--step-0);line-height:var(--lh-body);
+  text-wrap:pretty;overflow-x:clip;
+  padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px));
+}
+h1,h2,h3{
+  font-family:var(--font-display);font-weight:400;line-height:var(--lh-display);
+  letter-spacing:var(--track-display);color:var(--heading);margin:0 0 var(--s-5);text-wrap:balance;
+}
+h1{font-size:var(--step-5)}
+h2{font-size:var(--step-3)}
+h3{font-size:var(--step-1);letter-spacing:0}
+p,li{max-width:58ch}
+ul{padding:0;margin:0;list-style:none}
+small,figcaption{font-size:var(--step-n1);color:var(--muted);line-height:1.5}
+a{color:var(--link);text-underline-offset:.2em}
+a:hover{color:var(--ink)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+img{display:block;max-width:100%;height:auto}
+figure{margin:0}
+
+.skip{position:absolute;inset-inline-start:1rem;top:-4rem;background:var(--fill);color:var(--on-fill);padding:.75rem 1rem;z-index:10;text-decoration:none}
+.skip:focus{top:1rem}
+
+/* header */
+.site-header{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s-3);
+  padding-block:var(--s-4);border-bottom:1px solid var(--line);
+}
+.brand{font-family:var(--font-display);font-size:var(--step-1);color:var(--heading);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.site-header nav{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-2) var(--s-3)}
+.site-header nav a{display:inline-flex;align-items:center;min-height:44px;padding-inline:.5rem;color:var(--ink);text-decoration:none}
+.site-header nav a:hover{color:var(--link);text-decoration:underline}
+
+/* buttons */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.75em 1.4em;
+  border:1px solid currentColor;border-radius:4px;background:transparent;color:var(--accent);
+  font:600 var(--step-0)/1 var(--font-body);text-decoration:none;cursor:pointer;
+  transition:transform var(--d-fast) var(--e-out),background-color var(--d-fast),color var(--d-fast);
+}
+.btn:hover{background:var(--fill);color:var(--on-fill)}
+.btn:active{transform:translate3d(0,1px,0)}
+
+/* hero */
+.hero{padding-block:clamp(3rem,6vw,6rem) clamp(4rem,7vw,7rem)}
+.hero-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--s-5);row-gap:var(--s-7)}
+.hero-text{grid-column:1 / span 9;grid-row:1;min-width:0}
+.hero-fig{grid-column:4 / -1;grid-row:2;min-width:0}
+.lede{font-size:var(--step-1);line-height:1.4;color:var(--muted);margin:0 0 var(--s-6)}
+.hero-fig img{width:100%;height:auto;aspect-ratio:960 / 643;object-fit:cover}
+.hero-fig figcaption{margin-top:var(--s-3)}
+
+/* booking form */
+.book-form{display:flex;flex-wrap:wrap;align-items:flex-end;gap:var(--s-4);margin-block:var(--s-6) var(--s-3)}
+.field{display:flex;flex-direction:column;gap:var(--s-2);min-width:0;flex:1 1 12rem}
+.field label{font-weight:600}
+.field input,.field select{
+  min-height:44px;padding:.6em .8em;font:inherit;color:var(--ink);background:var(--surface);
+  border:1px solid var(--muted);border-radius:4px;width:100%;
+}
+.field input:focus-visible,.field select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.err{margin:0;color:var(--link);font-size:var(--step-n1)}
+#book-status{min-height:1.5em;color:var(--ink);margin:0}
+
+/* sections */
+section{padding-block:var(--section-pad);border-top:1px solid var(--line)}
+.hero{border-top:0}
+.steps{display:grid;gap:var(--s-6);grid-template-columns:repeat(3,minmax(0,1fr))}
+.steps li{border-top:1px solid var(--line);padding-top:var(--s-5);min-width:0}
+.steps p{color:var(--muted);margin:0}
+.trade-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--s-5);row-gap:var(--s-6)}
+.trade-fig{grid-column:1 / span 6;min-width:0}
+.trade-fig img{width:100%;height:auto;aspect-ratio:960 / 619;object-fit:cover}
+.trade-lists{grid-column:8 / -1;min-width:0;display:grid;gap:var(--s-7)}
+.trade-lists li{padding-block:var(--s-2);border-bottom:1px solid var(--line);color:var(--ink)}
+.trade-lists ul{margin-bottom:0}
+.close{text-align:start}
+.close p{color:var(--muted)}
+footer{padding-block:var(--s-7);border-top:1px solid var(--line);color:var(--muted)}
+footer p{margin:0}
+
+/* responsive */
+@media (max-width:48rem){
+  .hero-text,.hero-fig,.trade-fig,.trade-lists{grid-column:1 / -1;grid-row:auto}
+  .steps{grid-template-columns:minmax(0,1fr)}
+}
+
+/* motion (Polira-supplied, reduced-motion safe) */
+@media (prefers-reduced-motion:no-preference){
+  .rv{animation:fade var(--d-slow) var(--e-out) both;animation-delay:calc(var(--i,0)*90ms)}
+  @keyframes fade{from{opacity:0}}
+}
+@media (prefers-reduced-motion:no-preference){
+  @supports (animation-timeline:view()){
+    main section>*{animation:reveal linear forwards;animation-timeline:view();animation-range:entry 0% entry 40%}
+    @keyframes reveal{from{transform:translate3d(0,1.5rem,0)}}
+  }
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .btn{transition:none}
+}
+@media (prefers-contrast:more){
+  :root{--muted:var(--ink);--line:currentColor}
+}
+@media (forced-colors:active){
+  .btn{border:1px solid}
+}
+</style>
+</head>
+<body id="top">
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <a class="brand" href="#top">FixItNow</a>
+  <nav aria-label="Main">
+    <a href="#how">How it works</a>
+    <a href="#trades">Plumbing and electrical</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#book">Book a pro</a>
+  </nav>
+</header>
+
+<main id="main">
+
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-grid">
+      <div class="hero-text rv" style="--i:0">
+        <h1 id="hero-title">Vetted plumbers and electricians, booked in minutes.</h1>
+        <p class="lede">FixItNow matches you with a local, licensed pro for urgent plumbing and electrical repairs. You see the price before you confirm.</p>
+        <a class="btn" href="#book">Find a pro near me</a>
+      </div>
+
+      <figure class="hero-fig rv" style="--i:1">
+        <img src="https://cdn.stocksnap.io/img-thumbs/960w/F91K0WLE2D.jpg" width="960" height="643" loading="eager" fetchpriority="high" alt="Wrench tools laid out for a repair job">
+        <figcaption>Photo: <a href="https://stocksnap.io/photo/wrench-tools-F91K0WLE2D" rel="noopener">Krzysztof Puszczyński</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license noopener">CC0</a>, via Openverse</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="book" aria-labelledby="book-title">
+    <h2 id="book-title">Tell us what needs fixing.</h2>
+    <form class="book-form" novalidate>
+      <div class="field">
+        <label for="postcode">Postcode</label>
+        <input id="postcode" name="postcode" type="text" autocomplete="postal-code" aria-describedby="postcode-err">
+        <p id="postcode-err" class="err" hidden>Error: enter your postcode to check availability.</p>
+      </div>
+      <div class="field">
+        <label for="trade">What do you need?</label>
+        <select id="trade" name="trade">
+          <option value="plumbing">Plumbing</option>
+          <option value="electrical">Electrical</option>
+          <option value="unsure">Not sure yet</option>
+        </select>
+      </div>
+      <button class="btn" type="submit">Check availability</button>
+    </form>
+    <p id="book-status" role="status" aria-live="polite"></p>
+  </section>
+
+  <section id="how" aria-labelledby="how-title">
+    <h2 id="how-title">How it works</h2>
+    <ul class="steps">
+      <li>
+        <h3>Describe the problem</h3>
+        <p>Tell us your postcode and whether it is plumbing or electrical. Add a short note about what is happening.</p>
+      </li>
+      <li>
+        <h3>Choose a vetted pro</h3>
+        <p>Pick from local plumbers and electricians who are available for your job, each with their details shown.</p>
+      </li>
+      <li>
+        <h3>Confirm the price</h3>
+        <p>The price for the job is shown before you confirm. You book only when you are happy with it.</p>
+      </li>
+    </ul>
+  </section>
+
+  <section id="trades" aria-labelledby="trades-title">
+    <h2 id="trades-title">Plumbing and electrical, covered.</h2>
+    <div class="trade-grid">
+      <figure class="trade-fig">
+        <img src="https://cdn.stocksnap.io/img-thumbs/960w/C605E19108.jpg" width="960" height="619" loading="lazy" alt="Industrial pipes running across a building">
+        <figcaption>Photo: <a href="https://stocksnap.io/photo/industrial-pipes-C605E19108" rel="noopener">André Robillard</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license noopener">CC0</a>, via Openverse</figcaption>
+      </figure>
+      <div class="trade-lists">
+        <div>
+          <h3>Plumbing</h3>
+          <ul>
+            <li>Leaking taps and valves</li>
+            <li>Burst or frozen pipes</li>
+            <li>Blocked drains and toilets</li>
+            <li>Water heater faults</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Electrical</h3>
+          <ul>
+            <li>Tripped breakers</li>
+            <li>Dead outlets and switches</li>
+            <li>Light and fixture installs</li>
+            <li>Faulty wiring checks</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing" aria-labelledby="pricing-title">
+    <h2 id="pricing-title">The price is shown before you confirm.</h2>
+    <p>Every booking shows the quoted price for the job before you commit. You decide whether to go ahead, and nothing is booked until you confirm.</p>
+  </section>
+
+  <section class="close" aria-labelledby="close-title">
+    <h2 id="close-title">Something leaking or sparking?</h2>
+    <p>Check availability in your area and see who can come out to you.</p>
+    <a class="btn" href="#book">Check availability</a>
+  </section>
+
+</main>
+
+<footer>
+  <p>&copy; 2026 FixItNow. All rights reserved.</p>
+</footer>
+
+<script>
+(function () {
+  var form = document.querySelector('.book-form');
+  var postcode = document.getElementById('postcode');
+  var err = document.getElementById('postcode-err');
+  var trade = document.getElementById('trade');
+  var status = document.getElementById('book-status');
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var value = postcode.value.trim();
+    if (!value) {
+      err.hidden = false;
+      postcode.setAttribute('aria-invalid', 'true');
+      status.textContent = '';
+      postcode.focus();
+      return;
+    }
+    err.hidden = true;
+    postcode.removeAttribute('aria-invalid');
+    var label = trade.options[trade.selectedIndex].textContent.toLowerCase();
+    status.textContent = 'Checking pros near ' + value + ' for ' + label + ' work.';
+  });
+})();
+</script>
+</body>
+</html>

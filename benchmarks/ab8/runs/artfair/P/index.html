@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Northern Art Fair</title>
+<meta name="description" content="Northern Art Fair is a three-day fair of contemporary art: galleries, talks and new work.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:wght@400;600&family=Source+Sans+3:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light;--bg:#fafafa;--surface:#eeeeee;--ink:#181611;--muted:#575550;--heading:#922d2a;--link:#1f53a0;--accent:#1f53a0;--fill:#1f53a0;--fill-hover:#0b418d;--on-fill:#ffffff;--accent2:#f29e95;--line:#cdc8be;--font-display:"Newsreader",Georgia,serif;--font-body:"Source Sans 3",sans-serif;--w-display:600;--step-n1:clamp(0.875rem,0.857rem + 0.09vw,0.938rem);--step-0:clamp(1rem,0.9643rem + 0.1786vw,1.125rem);--step-1:clamp(1.447rem,1.0336rem + 2.0671vw,2.894rem);--step-2:clamp(1.736rem,1.24rem + 2.48vw,3.472rem);--step-3:clamp(2.083rem,1.4876rem + 2.9771vw,4.167rem);--step-5:clamp(3rem,2.1429rem + 4.2857vw,6rem);--lh-display:1.15;--lh-body:1.7;--s-2:0.5rem;--s-3:0.75rem;--s-4:1rem;--s-5:1.5rem;--s-6:2rem;--s-7:3rem;--s-8:4rem;--section-pad:clamp(4rem,3rem + 4vw,7rem);--measure:66ch;--d-fast:200ms;--d-base:300ms;--d-slow:600ms;--e-out:cubic-bezier(.25,1,.5,1)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background-color:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:var(--step-0);line-height:var(--lh-body);text-wrap:pretty;overflow-x:clip}
+h1,h2,h3{font-family:var(--font-display);font-weight:var(--w-display);line-height:var(--lh-display);color:var(--heading);margin:0 0 var(--s-5);text-wrap:balance}
+h1{font-size:var(--step-5)}
+h2{font-size:var(--step-3)}
+h3{font-size:var(--step-1)}
+p,li,dd{max-width:var(--measure)}
+p{margin:0 0 var(--s-4)}
+a{color:var(--link);text-underline-offset:.2em}
+a:hover{color:var(--ink)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+small,figcaption{font-size:var(--step-n1);color:var(--muted)}
+.wrap{padding-inline:max(var(--s-5),env(safe-area-inset-left,0px)) max(var(--s-5),env(safe-area-inset-right,0px));max-width:72rem;margin-inline:auto}
+section{padding-block:var(--section-pad)}
+.skip{position:absolute;left:-999px;top:auto;background:var(--bg);color:var(--ink);padding:var(--s-3) var(--s-4);z-index:20}
+.skip:focus{left:var(--s-4);top:var(--s-4)}
+/* masthead */
+.masthead{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.masthead .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s-3) var(--s-6);padding-block:var(--s-3)}
+.wordmark{font-family:var(--font-display);font-weight:var(--w-display);font-size:var(--step-1);line-height:1.2;color:var(--heading);text-decoration:none}
+.wordmark:hover{color:var(--ink)}
+nav ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-2) var(--s-4)}
+nav a{display:inline-flex;align-items:center;min-height:44px;padding-inline:.5rem;color:var(--ink);text-decoration:none}
+nav a:hover{text-decoration:underline}
+.progress{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--accent2);transform:scaleX(0);transform-origin:0 50%}
+@supports (animation-timeline:scroll()){
+  @media (prefers-reduced-motion:no-preference){
+    .progress{animation:grow linear both;animation-timeline:scroll(root);}
+    @keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  }
+}
+/* buttons */
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:.75em 1.4em;border:2px solid var(--ink);border-radius:0;background:var(--fill);color:var(--on-fill);font:600 var(--step-0)/1 var(--font-body);text-decoration:none;cursor:pointer;transition:transform var(--d-fast) var(--e-out),background-color var(--d-fast)}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn:active{transform:translate3d(0,1px,0)}
+/* hero */
+.hero{min-block-size:70svh;padding-block:clamp(3rem,6vw,6rem) clamp(4rem,7vw,8rem)}
+.hero .wrap{display:grid;gap:var(--s-7);align-items:center}
+@media (min-width:48rem){.hero .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}}
+.hero .lead{font-size:var(--step-1);line-height:1.4;color:var(--ink);font-family:var(--font-display);max-width:34ch;margin:0 0 var(--s-6)}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-4) var(--s-6)}
+.hero .art{display:block;inline-size:100%;block-size:auto;min-block-size:min(28rem,60svh)}
+.rule-link{display:inline-flex;align-items:center;min-height:44px}
+/* band */
+.band{background:var(--surface);}
+.band .wrap{display:grid;gap:var(--s-6)}
+@media (min-width:48rem){.band .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s-8);align-items:start}}
+.band p{font-size:var(--step-0)}
+/* details */
+.points{list-style:none;margin:0;padding:0;display:grid;gap:0;border-top:1px solid var(--line)}
+@media (min-width:48rem){.points{grid-template-columns:repeat(2,minmax(0,1fr))}.points li:first-child{grid-column:1/-1}}
+.points li{padding-block:var(--s-5);border-bottom:1px solid var(--line);padding-inline-end:var(--s-5)}
+.points h3{font-size:var(--step-1);margin-bottom:var(--s-3)}
+.points li:first-child h3{font-size:var(--step-2)}
+/* specifics */
+.specs{margin:0;display:grid;gap:0;border-top:2px solid var(--ink)}
+@media (min-width:40rem){.specs{grid-template-columns:minmax(10rem,1fr) minmax(0,2fr)}}
+.specs dt,.specs dd{padding-block:var(--s-4);border-bottom:1px solid var(--line);margin:0}
+.specs dt{font-weight:600}
+.specs dd{color:var(--ink)}
+.specs-wrap{overflow-x:auto}
+/* close */
+.close .wrap{display:grid;gap:var(--s-5);justify-items:start;margin-inline-start:auto;max-width:44rem;padding-inline-start:max(var(--s-5),env(safe-area-inset-left,0px))}
+.close h2{margin:0}
+/* footer */
+footer{padding-block:var(--s-7);border-top:1px solid var(--line)}
+footer .wrap{display:grid;gap:var(--s-5)}
+footer ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:var(--s-2) var(--s-4)}
+footer a{display:inline-flex;align-items:center;min-height:44px;font-size:var(--step-0)}
+footer small{font-size:var(--step-0);color:var(--muted)}
+img,svg{display:block;max-inline-size:100%;block-size:auto}
+/* motion, reduced-motion safe */
+@media (prefers-reduced-motion:no-preference){
+  .rv{animation:fade var(--d-slow) var(--e-out) both;animation-delay:calc(var(--i,0)*90ms)}
+  @keyframes fade{from{opacity:0}}
+  .dr{stroke-dasharray:1;animation:draw var(--d-slow) var(--e-out) both;animation-delay:calc(var(--k,0)*70ms)}
+  @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+}
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference){
+    main section>*{animation:reveal linear forwards;animation-timeline:view();animation-range:entry 0% entry 40%}
+    @keyframes reveal{from{transform:translate3d(0,1.5rem,0)}}
+  }
+}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}}
+@media (prefers-contrast:more){:root{--muted:var(--ink);--line:currentColor}}
+@media (forced-colors:active){.btn{border:1px solid}}
+a.btn,nav a{display:inline-flex;align-items:center}a.btn,button,nav a,[class*=btn]{min-height:44px}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="masthead">
+  <div class="wrap">
+    <a class="wordmark" href="#top">Northern Art Fair</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#programme">Programme</a></li>
+        <li><a href="#galleries">Galleries</a></li>
+        <li><a href="#visit">Visit</a></li>
+        <li><a href="#about">About</a></li>
+      </ul>
+    </nav>
+    <a class="btn" href="#visit">Plan your visit</a>
+  </div>
+  <div class="progress" aria-hidden="true"></div>
+</header>
+
+<main id="main">
+
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div>
+        <h1 id="hero-title" class="rv" style="--i:0">Three days of contemporary art.</h1>
+        <p class="lead rv" style="--i:1">Northern Art Fair brings galleries, artists and curators together to show new contemporary work over three days.</p>
+        <div class="actions rv" style="--i:2">
+          <a class="btn" href="#visit">Plan your visit</a>
+          <a class="rule-link" href="#programme">See the programme</a>
+        </div>
+      </div>
+      <svg class="art draw rv" style="--i:3" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect width="1200" height="400" fill="#fafafa"/><g fill="none" stroke-width="1.5"><circle cx="912" cy="448" r="320" fill="#eeeeee"/><circle class="dr" pathLength="1" style="--k:1" cx="912" cy="448" r="80" stroke="#181611" stroke-width="1.6"/><circle class="dr" pathLength="1" style="--k:2" cx="912" cy="448" r="160" stroke="#cdc8be" stroke-width="1.2"/><circle class="dr" pathLength="1" style="--k:3" cx="912" cy="448" r="240" stroke="#cdc8be" stroke-width="1.2"/><circle class="dr" pathLength="1" style="--k:4" cx="912" cy="448" r="320" stroke="#181611" stroke-width="1.6"/><circle class="dr" pathLength="1" style="--k:5" cx="912" cy="448" r="400" stroke="#cdc8be" stroke-width="1.2"/><circle class="dr" pathLength="1" style="--k:6" cx="912" cy="448" r="480" stroke="#cdc8be" stroke-width="1.2"/><circle class="dr" pathLength="1" style="--k:7" cx="912" cy="448" r="560" stroke="#181611" stroke-width="1.6"/><circle class="dr" pathLength="1" style="--k:8" cx="912" cy="448" r="640" stroke="#cdc8be" stroke-width="1.2"/><circle class="dr" pathLength="1" style="--k:9" cx="912" cy="448" r="720" stroke="#cdc8be" stroke-width="1.2"/><circle cx="240" cy="120" r="28" fill="#1f53a0"/><circle class="dr" pathLength="1" style="--k:10" cx="366" cy="331" r="16" stroke="#f29e95" stroke-opacity=".6"/><circle class="dr" pathLength="1" style="--k:11" cx="745" cy="93" r="14" stroke="#f29e95" stroke-opacity=".6"/><path class="dr" pathLength="1" style="--k:12" d="M433 78h14M440 71v14" stroke="#575550" stroke-opacity=".5"/><circle cx="1065" cy="314" r="4" fill="#575550" fill-opacity=".4"/><path class="dr" pathLength="1" style="--k:13" d="M847 225h14M854 218v14" stroke="#575550" stroke-opacity=".5"/><circle cx="187" cy="320" r="3" fill="#575550" fill-opacity=".4"/><circle cx="1135" cy="331" r="4" fill="#575550" fill-opacity=".4"/><circle class="dr" pathLength="1" style="--k:14" cx="498" cy="287" r="10" stroke="#f29e95" stroke-opacity=".6"/><circle cx="236" cy="77" r="4" fill="#575550" fill-opacity=".4"/><path class="dr" pathLength="1" style="--k:15" d="M908 145h14M915 138v14" stroke="#575550" stroke-opacity=".5"/><circle class="dr" pathLength="1" style="--k:16" cx="347" cy="146" r="12" stroke="#f29e95" stroke-opacity=".6"/><circle cx="985" cy="100" r="5" fill="#575550" fill-opacity=".4"/></g></svg>
+    </div>
+  </section>
+
+  <section class="band" id="galleries" aria-labelledby="galleries-title">
+    <div class="wrap">
+      <h2 id="galleries-title">Galleries show new work. Talks place it in context.</h2>
+      <div>
+        <p>Each gallery brings work it represents to the fair, so visitors can see contemporary practice in one place rather than across many visits.</p>
+        <p>Public conversations with artists and curators run alongside the galleries, so the work on show can be discussed as it is seen.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="programme" aria-labelledby="programme-title">
+    <div class="wrap">
+      <h2 id="programme-title">What the three days hold</h2>
+      <ul class="points">
+        <li>
+          <h3>Galleries</h3>
+          <p>Contemporary galleries present new work from the artists they represent, with staff on hand to talk through it.</p>
+        </li>
+        <li>
+          <h3>Talks</h3>
+          <p>Curators and artists discuss the work on show in public conversations across the three days.</p>
+        </li>
+        <li>
+          <h3>New commissions</h3>
+          <p>Work made for the fair is shown for the first time here.</p>
+        </li>
+        <li>
+          <h3>Guided visits</h3>
+          <p>Short guided walks through the galleries for visitors who want context before they look.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="visit" aria-labelledby="visit-title">
+    <div class="wrap">
+      <h2 id="visit-title">Visiting the fair</h2>
+      <div class="specs-wrap" tabindex="0" role="region" aria-label="Scrollable content">
+        <dl class="specs">
+          <dt>Dates</dt>
+          <dd>To be announced</dd>
+          <dt>Venue</dt>
+          <dd>To be announced</dd>
+          <dt>Opening hours</dt>
+          <dd>To be announced</dd>
+          <dt>Tickets</dt>
+          <dd>Sold online. Prices to be announced.</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="close" aria-labelledby="close-title">
+    <div class="wrap">
+      <h2 id="close-title">Plan your visit before the doors open.</h2>
+      <a class="btn" href="#visit">See visitor details</a>
+    </div>
+  </section>
+
+  <section id="about" aria-labelledby="about-title">
+    <div class="wrap">
+      <h2 id="about-title">About the fair</h2>
+      <p>Northern Art Fair is a three-day fair of contemporary art. Details of exhibitors, dates and tickets are published here as they are confirmed.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="#programme">Programme</a></li>
+        <li><a href="#galleries">Galleries</a></li>
+        <li><a href="#visit">Visit</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#top">Back to top</a></li>
+      </ul>
+    </nav>
+    <small>Contact details and the terms and privacy notice will be published here.</small>
+    <small>&copy; 2026 Northern Art Fair</small>
+  </div>
+</footer>
+</body>
+</html>

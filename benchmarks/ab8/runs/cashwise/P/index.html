@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cashwise</title>
+<meta name="description" content="Cashwise is a budgeting app for students. Track allowance, part-time pay, rent and flatmate splits in one place.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Italiana&family=Albert+Sans:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#08120f;--surface:#121d1a;--ink:#e1f8f1;--muted:#b1c2bd;--heading:#e09c71;--link:#d4bb7f;--accent:#d4bb7f;--fill:#d4bb7f;--fill-hover:#e8cf92;--on-fill:#151107;--accent2:#c79170;--line:#2d3835;--font-display:"Italiana",Georgia,serif;--font-body:"Albert Sans",sans-serif;--font-mono:"Red Hat Mono",monospace;--w-display:400;--step-n1:clamp(0.875rem,0.875rem + 0vw,0.875rem);--step-0:clamp(1rem,0.9643rem + 0.1786vw,1.125rem);--step-1:clamp(1.05rem,0.8071rem + 1.2143vw,1.9rem);--step-2:clamp(1.267rem,0.9053rem + 1.8086vw,2.533rem);--step-3:clamp(1.688rem,1.2054rem + 2.4129vw,3.377rem);--step-4:clamp(2.251rem,1.6081rem + 3.2143vw,4.501rem);--step-5:clamp(3rem,2.1429rem + 4.2857vw,6rem);--lh-display:1.05;--track-display:-0.01em;--lh-body:1.6;--s-2:0.5rem;--s-3:0.75rem;--s-4:1rem;--s-5:1.5rem;--s-6:2rem;--s-7:3rem;--s-8:4rem;--section-pad:clamp(5rem,4rem + 6vw,10rem);--hero-min:88svh;--measure:62ch;--gap:var(--s-7);--r-card:0;--shadow:none;--d-fast:200ms;--d-base:300ms;--d-slow:600ms;--e-out:cubic-bezier(.25,1,.5,1);--e-inout:cubic-bezier(.45,0,.55,1)}
+*{box-sizing:border-box}
+body{margin:0;background-color:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:var(--step-0);line-height:var(--lh-body);text-wrap:pretty;overflow-x:clip}
+h1,h2,h3{font-family:var(--font-display);font-weight:var(--w-display);line-height:var(--lh-display);letter-spacing:var(--track-display);color:var(--heading);margin:0 0 var(--s-5);text-wrap:balance}
+h1{font-size:var(--step-5)}h2{font-size:var(--step-3)}h3{font-size:var(--step-1)}
+section{padding-block:var(--section-pad)}
+.hero{min-block-size:var(--hero-min);padding-block:clamp(3rem,6vw,6rem) clamp(4rem,7vw,8rem)}
+p,li{max-width:62ch}
+nav a{display:inline-flex;align-items:center;min-height:44px;padding-inline:.5rem}
+@media (min-width:48rem){.menu-btn{display:none!important}}
+.g>*{min-inline-size:0}
+small,figcaption{font-size:var(--step-n1);color:var(--muted)}
+a{color:var(--link);text-underline-offset:.2em}
+a:hover{color:var(--ink)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:.75em 1.4em;border:0;background:var(--fill);color:var(--on-fill);font:600 var(--step-0)/1 var(--font-body);text-decoration:none;cursor:pointer;transition:transform var(--d-fast) var(--e-out),background-color var(--d-fast)}
+.btn:hover{background:var(--fill-hover);color:var(--on-fill)}
+.btn:active{transform:translate3d(0,1px,0)}
+.btn{border-radius:0;border:2px solid var(--ink);background:var(--fill);color:var(--on-fill)}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.skip{position:absolute;left:-999px;top:0;min-height:44px;display:inline-flex;align-items:center;padding:.5rem 1rem;z-index:10}
+.skip:focus{left:1rem;top:1rem;background:var(--fill);color:var(--on-fill)}
+img,svg{display:block;max-inline-size:100%;block-size:auto}
+.wrap{max-inline-size:80rem;margin-inline:auto;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
+.g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--s-5);row-gap:var(--s-6)}
+.g>:first-child{grid-column:1/span 9}
+.g>:nth-child(2){grid-column:4/-1}
+.g>:nth-child(n+3){grid-column:span 4}
+@media (max-width:48rem){.g{display:grid;grid-template-columns:minmax(0,1fr)}.g>*{grid-column:1/-1;grid-row:auto;grid-area:auto}}
+
+/* header */
+.site-header{border-block-end:1px solid var(--line)}
+.head-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s-3);padding-block:var(--s-3)}
+.brand{font-family:var(--font-display);font-size:var(--step-2);color:var(--heading);text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.brand:hover{color:var(--ink)}
+.site-nav ul{list-style:none;display:flex;flex-wrap:wrap;gap:var(--s-2);margin:0;padding:0}
+.menu-btn{min-height:44px;padding:.5rem 1rem;background:transparent;color:var(--ink);border:2px solid var(--ink);font:600 var(--step-n1)/1 var(--font-body);cursor:pointer}
+.menu-btn:hover{background:var(--ink);color:var(--bg)}
+@media (max-width:48rem){.js .site-nav:not(.open){display:none}.site-nav.open{inline-size:100%}}
+
+/* hero */
+.hero .g{align-items:start}
+@media (min-width:48rem){.hero .g>:first-child{grid-column:1/span 5}.hero .g>:nth-child(2){grid-column:7/-1;grid-row:1}}
+.hero h1{font-size:clamp(2rem,1.4rem + 2vw,3rem);max-inline-size:20ch}
+.lede{font-size:var(--step-1);color:var(--muted);max-inline-size:var(--measure);margin:0}
+.actions{margin-block-start:var(--s-6);display:flex;flex-wrap:wrap;gap:var(--s-4);align-items:center}
+
+/* sample app screen */
+.screen{margin:0;background:var(--surface);border:1px solid var(--line);padding:var(--s-6);color:var(--ink)}
+.screen-head{display:flex;justify-content:space-between;flex-wrap:wrap;gap:var(--s-3);color:var(--muted);font-size:var(--step-n1);border-block-end:1px solid var(--line);padding-block-end:var(--s-4);margin-block-end:var(--s-5)}
+.screen .label{display:block;color:var(--muted);font-size:var(--step-n1)}
+.big{display:block;font-family:var(--font-display);font-weight:400;font-size:var(--step-4);color:var(--heading);line-height:1;margin-block:var(--s-2) var(--s-5)}
+.chart{display:flex;block-size:14px;gap:2px;background:var(--bg)}
+.seg{display:block;block-size:100%;min-inline-size:2px}
+.s1{background:var(--fill)}.s2{background:var(--accent2)}.s3{background:var(--muted)}.s4{background:var(--ink)}.s5{background:var(--surface);outline:1px solid var(--line);outline-offset:-1px}
+.accts{list-style:none;margin:var(--s-5) 0 0;padding:0}
+.acct{position:relative;isolation:isolate;overflow:hidden;display:flex;justify-content:space-between;align-items:center;gap:var(--s-3);min-height:44px;padding-block:var(--s-3);border-block-end:1px solid var(--line)}
+.acct::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(105deg,transparent 35%,rgba(212,187,127,.16) 50%,transparent 65%);transform:translate3d(-100%,0,0);pointer-events:none}
+.acct:hover::after{transform:translate3d(100%,0,0);transition:transform var(--d-slow) var(--e-inout)}
+.acct .amt{font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.acct::after{display:none}}
+
+/* proof */
+.facts{list-style:none;margin:0;padding:0;display:grid;gap:var(--s-5)}
+.facts li{padding-block-start:var(--s-5);border-block-start:1px solid var(--line);font-size:var(--step-0);max-inline-size:none}
+@media (min-width:48rem){.facts{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--s-7)}}
+
+/* details */
+.features{display:grid;gap:var(--s-7)}
+.features article{border-block-start:1px solid var(--line);padding-block-start:var(--s-5)}
+.features p{margin:0}
+@media (min-width:48rem){.features{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-6)}}
+
+/* specifics */
+.table-wrap{overflow-x:auto;border:1px solid var(--line);max-inline-size:100%}
+table{width:100%;border-collapse:collapse;min-inline-size:32rem}
+caption{text-align:start;padding:var(--s-4);color:var(--muted);font-size:var(--step-n1)}
+th,td{text-align:start;padding:var(--s-4);border-block-start:1px solid var(--line);vertical-align:top}
+th{color:var(--heading);font-weight:600}
+td.num,th.num{text-align:end;font-variant-numeric:tabular-nums}
+
+/* close */
+.art{width:100%;height:auto;margin-block-end:var(--s-6)}
+.signup{display:grid;gap:var(--s-4);max-inline-size:36rem;margin-block-start:var(--s-6)}
+.signup label{display:block;font-weight:600}
+.form-row{display:flex;flex-wrap:wrap;gap:var(--s-3);align-items:stretch}
+.signup input{flex:1 1 14rem;min-height:44px;padding:.75em 1em;background:var(--surface);color:var(--ink);border:2px solid var(--line);font:inherit}
+.signup input:focus-visible{border-color:var(--accent)}
+.signup input[aria-invalid="true"]{border-color:var(--heading)}
+.error{color:var(--heading);margin:0}
+.status{color:var(--muted);margin:0;min-block-size:1.6em}
+
+.site-footer{border-block-start:1px solid var(--line);padding-block:var(--s-6)}
+.site-footer p{margin:0;color:var(--muted);font-size:var(--step-n1)}
+
+/* motion (reduced-motion safe) */
+@media (prefers-reduced-motion:no-preference){.rv{animation:fade var(--d-slow) var(--e-out) both;animation-delay:calc(var(--i,0)*90ms)}@keyframes fade{from{opacity:0}}}
+@media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){main section>*{animation:reveal linear forwards;animation-timeline:view();animation-range:entry 0% entry 40%}@keyframes reveal{from{transform:translate3d(0,1.5rem,0)}}}}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}}
+
+@media (prefers-contrast:more){:root{--muted:var(--ink);--line:currentColor}}
+@media (forced-colors:active){.btn{border:1px solid}}
+body{font-size:clamp(1rem,.95rem + .25vw,1.125rem)}
+h1 { font-size: clamp(2.75rem, 1rem + 6vw, 6rem); line-height: 1.05; }
+:root{--step-0:1rem;--step-1:1.25rem;--step-2:1.563rem;--step-3:1.953rem;--step-4:2.441rem;--step-5:3.052rem;}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap head-row">
+    <a class="brand" href="#top">Cashwise</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="#proof">What you see</a></li>
+        <li><a href="#details">How it works</a></li>
+        <li><a href="#specifics">Split bills</a></li>
+        <li><a href="#close">Get started</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap g">
+    <div class="hero-copy">
+      <h1 id="hero-title" class="rv" style="--i:0">Know what's left before the weekend.</h1>
+      <p class="lede rv" style="--i:1">Cashwise puts your allowance, part-time pay, rent and flatmate splits in one place, so you can see what is safe to spend.</p>
+      <div class="actions rv" style="--i:2">
+        <a class="btn" href="#close">Start your budget</a>
+        <a href="#details">See how it works</a>
+      </div>
+    </div>
+
+    <figure class="screen rv" style="--i:3" aria-label="Sample month in Cashwise">
+      <div class="screen-head">
+        <span>This month</span>
+        <span>Sample data</span>
+      </div>
+      <p class="label">Safe to spend until Sunday</p>
+      <strong class="big">$213</strong>
+      <div class="chart" role="img" aria-label="Where this month's $1,020 goes: rent 54 percent, groceries 18 percent, transport 4 percent, your flatmate split 3 percent, left to spend 21 percent.">
+        <span class="seg s1" aria-hidden="true" style="flex-grow:54"></span>
+        <span class="seg s2" aria-hidden="true" style="flex-grow:18"></span>
+        <span class="seg s3" aria-hidden="true" style="flex-grow:4"></span>
+        <span class="seg s4" aria-hidden="true" style="flex-grow:3"></span>
+        <span class="seg s5" aria-hidden="true" style="flex-grow:21"></span>
+      </div>
+      <ul class="accts">
+        <li class="acct"><span>Allowance</span><span class="amt">+$600 in</span></li>
+        <li class="acct"><span>Part-time pay</span><span class="amt">+$420 in</span></li>
+        <li class="acct"><span>Rent, due the 1st</span><span class="amt">−$550 out</span></li>
+        <li class="acct"><span>Groceries</span><span class="amt">−$180 out</span></li>
+        <li class="acct"><span>Electricity, your share</span><span class="amt">−$32 out</span></li>
+      </ul>
+      <figcaption>Sample month for illustration. These are not real account figures.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="proof" aria-labelledby="proof-title">
+  <div class="wrap">
+    <h2 id="proof-title">See the month before you spend it.</h2>
+    <ul class="facts">
+      <li>Money in, by source: allowance, part-time pay, and anything else you add.</li>
+      <li>Rent and bills, dated, so nothing lands unseen on the day it leaves.</li>
+      <li>A safe-to-spend figure for the days until your next payment arrives.</li>
+      <li>Who owes what on a shared bill, worked out before the reminder message.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="details" aria-labelledby="details-title">
+  <div class="wrap">
+    <h2 id="details-title">Built for money that arrives in pieces.</h2>
+    <div class="features">
+      <article>
+        <h3>Allowance and part-time pay</h3>
+        <p>Log each payment when it lands. Irregular shifts and a monthly allowance can sit side by side in the same month.</p>
+      </article>
+      <article>
+        <h3>Rent and bills, on their dates</h3>
+        <p>Recurring costs show up before they are due, so the number you see is the number you can spend.</p>
+      </article>
+      <article>
+        <h3>Flatmate splits, settled</h3>
+        <p>Add a shared bill once and Cashwise works out each person's share and what is still owed.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="specifics" aria-labelledby="specifics-title">
+  <div class="wrap">
+    <h2 id="specifics-title">Split bills, worked out in full.</h2>
+    <div class="table-wrap" tabindex="0" role="region" aria-labelledby="specifics-caption">
+      <table>
+        <caption id="specifics-caption">Sample bill split for one month</caption>
+        <thead>
+          <tr>
+            <th scope="col">Bill</th>
+            <th scope="col" class="num">Total</th>
+            <th scope="col" class="num">Your share</th>
+            <th scope="col" class="num">Flatmate's share</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Electricity</th>
+            <td class="num">$64</td>
+            <td class="num">$32</td>
+            <td class="num">$32</td>
+          </tr>
+          <tr>
+            <th scope="row">Wi-Fi</th>
+            <td class="num">$30</td>
+            <td class="num">$15</td>
+            <td class="num">$15</td>
+          </tr>
+          <tr>
+            <th scope="row">Gas</th>
+            <td class="num">$48</td>
+            <td class="num">$24</td>
+            <td class="num">$24</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="close" aria-labelledby="close-title">
+  <div class="wrap">
+    <svg class="art" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect width="1200" height="640" fill="#08120f"/><g fill="none" stroke="#d4bb7f" stroke-width="1.2"><path d="M619 650L241 650"/><path d="M619 643L84 590"/><path d="M620 636L249 563"/><path d="M622 630L107 474"/><path d="M624 623L275 479"/><path d="M627 617L153 363"/><path d="M631 611L316 401"/><path d="M635 606L219 264"/><path d="M639 601L372 333"/><path d="M644 596L303 180"/><path d="M650 592L440 278"/><path d="M656 588L402 114"/><path d="M662 585L517 236"/><path d="M669 583L512 68"/><path d="M675 581L601 211"/><path d="M682 580L629 45"/><path d="M689 580L689 202"/><path d="M696 580L748 45"/><path d="M702 581L776 211"/><path d="M709 583L865 68"/><path d="M716 585L860 236"/><path d="M722 588L975 114"/><path d="M728 592L938 278"/><path d="M733 596L1075 180"/><path d="M738 601L1006 333"/><path d="M743 606L1159 264"/><path d="M747 611L1061 401"/><path d="M751 617L1225 363"/><path d="M754 623L1103 479"/><path d="M756 630L1271 474"/><path d="M757 636L1128 563"/><path d="M758 643L1294 590"/><path d="M759 650L1137 650"/><path d="M510 650A179 179 0 0 1 868 650"/><path d="M401 650A288 288 0 0 1 977 650"/><path d="M292 650A397 397 0 0 1 1086 650"/><rect x="22" y="22" width="1156" height="596"/><rect x="34" y="34" width="1132" height="572"/></g><polygon points="489,650 489,610 549,610 549,570 619,570 619,530 759,530 759,570 829,570 829,610 889,610 889,650" fill="#121d1a" stroke="#d4bb7f" stroke-width="1.2"/></svg>
+    <h2 id="close-title">Start with this month's numbers.</h2>
+    <p class="lede">Enter an email address to be told when Cashwise is ready to use.</p>
+    <form class="signup" id="signup" novalidate>
+      <div>
+        <label for="email">Email address</label>
+      </div>
+      <p class="error" id="email-error" hidden></p>
+      <div class="form-row">
+        <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error signup-status">
+        <button class="btn" type="submit">Notify me at launch</button>
+      </div>
+      <p class="status" id="signup-status" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Cashwise is a budgeting app for students.</p>
+  </div>
+</footer>
+
+<script>
+document.documentElement.classList.add('js');
+(function () {
+  var btn = document.querySelector('.menu-btn');
+  var nav = document.getElementById('site-nav');
+  btn.addEventListener('click', function () {
+    var open = nav.classList.toggle('open');
+    btn.setAttribute('aria-expanded', String(open));
+  });
+  nav.addEventListener('click', function (e) {
+    if (e.target.closest('a') && nav.classList.contains('open')) {
+      nav.classList.remove('open');
+      btn.setAttribute('aria-expanded', 'false');
+    }
+  });
+
+  var form = document.getElementById('signup');
+  var email = document.getElementById('email');
+  var err = document.getElementById('email-error');
+  var status = document.getElementById('signup-status');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    status.textContent = '';
+    if (!email.checkValidity() || email.value.trim() === '') {
+      email.setAttribute('aria-invalid', 'true');
+      err.textContent = 'Error: enter an email address such as name@example.com.';
+      err.hidden = false;
+      email.focus();
+      return;
+    }
+    email.removeAttribute('aria-invalid');
+    err.hidden = true;
+    err.textContent = '';
+    status.textContent = 'Thanks. This page does not save addresses yet, so nothing was sent.';
+  });
+})();
+</script>
+</body>
+</html>

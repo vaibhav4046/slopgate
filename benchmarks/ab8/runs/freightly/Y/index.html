@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Freightly — Freight tracking for logistics teams</title>
+<meta name="description" content="Freightly gives logistics teams one live view of every load, carrier, and milestone, with exceptions surfaced before they become delays.">
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #0b1220;
+    --surface: #111b2e;
+    --surface-2: #162238;
+    --line: #2a3850;
+    --fg: #eef2f8;
+    --muted: #b4bfd0;
+    --subtle: #8f9bb0;
+    --accent: #f5b841;
+    --accent-ink: #0b1220;
+    --ok: #4ade80;
+    --danger: #ff8a7a;
+    --focus: #ffd98a;
+    --radius: 14px;
+    --max: 1160px;
+    --display: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  }
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme="dark"]) { color-scheme: dark; }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 96px; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font: 400 1rem/1.6 var(--sans);
+    overflow-x: hidden;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  img, svg { max-width: 100%; }
+  a { color: var(--fg); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  a:hover { color: var(--accent); }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
+  .wrap { max-width: var(--max); margin: 0 auto; }
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+  }
+  .skip {
+    position: absolute; left: 16px; top: -100px; z-index: 100;
+    background: var(--accent); color: var(--accent-ink); padding: 12px 18px;
+    border-radius: 10px; font-weight: 700; text-decoration: none;
+  }
+  .skip:focus { top: 16px; }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 44px; padding: 10px 20px; border-radius: 999px;
+    font: 600 1rem/1.2 var(--sans); text-decoration: none; cursor: pointer;
+    border: 1px solid transparent; transition: background-color .2s, color .2s, border-color .2s;
+  }
+  .btn-primary { background: var(--accent); color: var(--accent-ink); }
+  .btn-primary:hover { background: #ffc85c; color: var(--accent-ink); }
+  .btn-ghost { border-color: var(--muted); color: var(--fg); background: transparent; }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* Header */
+  header.site {
+    position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50;
+    background: rgba(11, 18, 32, .92);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    min-height: 72px; flex-wrap: wrap; padding-block: 12px;
+  }
+  .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font: 700 1.25rem/1 var(--display); letter-spacing: .01em; color: var(--fg); }
+  .brand svg { flex: none; }
+  nav.main ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 4px 24px; flex-wrap: wrap; }
+  nav.main a { color: var(--muted); text-decoration: none; padding: 8px 2px; display: inline-block; }
+  nav.main a:hover { color: var(--fg); text-decoration: underline; }
+  header.site .btn { min-height: 40px; padding: 8px 16px; }
+
+  /* Hero */
+  .hero { position: relative; padding-block: clamp(56px, 9vw, 120px) clamp(56px, 8vw, 96px); overflow: hidden; }
+  .hero::before {
+    content: ""; position: absolute; inset: -20% -10% auto; height: 80%;
+    background: radial-gradient(60% 60% at 75% 30%, rgba(245, 184, 65, .16), transparent 70%);
+    pointer-events: none;
+  }
+  .hero-grid { position: relative; display: grid; gap: 48px; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: center; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 10px; margin: 0 0 20px;
+    font: 600 .8125rem/1.4 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--accent);
+  }
+  .eyebrow::before { content: ""; width: 28px; height: 1px; background: currentColor; }
+  h1 {
+    margin: 0 0 22px; font: 400 clamp(2.4rem, 6vw, 4.25rem)/1.05 var(--display);
+    letter-spacing: -.015em; text-wrap: balance; overflow-wrap: anywhere;
+  }
+  h1 em { font-style: italic; color: var(--accent); }
+  .lede { margin: 0 0 32px; max-width: 34em; font-size: clamp(1.0625rem, 1.5vw, 1.2rem); color: var(--muted); }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; }
+  .proof { margin: 36px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 12px 32px; color: var(--muted); font-size: .9375rem; }
+  .proof strong { display: block; font: 400 1.75rem/1.1 var(--display); color: var(--fg); }
+
+  /* Tracker panel */
+  .panel {
+    background: linear-gradient(180deg, var(--surface-2), var(--surface));
+    border: 1px solid var(--line); border-radius: 20px; padding: 24px;
+    box-shadow: 0 30px 80px -30px rgba(0, 0, 0, .6);
+    min-width: 0;
+  }
+  .panel-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
+  .panel-head h2 { margin: 0; font: 400 1.25rem/1.3 var(--display); }
+  .mono { font-family: var(--mono); font-size: .8125rem; color: var(--muted); }
+  .pill {
+    display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px;
+    background: rgba(74, 222, 128, .12); color: var(--ok); font: 600 .8125rem/1 var(--sans);
+  }
+  .pill::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--ok); }
+  .route { width: 100%; height: auto; display: block; margin: 8px 0 18px; }
+  .shipments { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .shipments li {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; align-items: center;
+    padding: 12px 14px; background: rgba(255, 255, 255, .03); border: 1px solid var(--line); border-radius: 12px;
+  }
+  .shipments .id { font-family: var(--mono); font-size: .875rem; color: var(--fg); }
+  .shipments .lane { grid-column: 1; font-size: .875rem; color: var(--muted); overflow-wrap: anywhere; }
+  .status { grid-row: 1 / span 2; grid-column: 2; font-size: .8125rem; font-weight: 600; white-space: nowrap; }
+  .s-ok { color: var(--ok); }
+  .s-warn { color: var(--accent); }
+  .s-risk { color: var(--danger); }
+
+  /* Sections */
+  section { padding-block: clamp(64px, 9vw, 112px); border-top: 1px solid var(--line); }
+  .section-head { display: grid; gap: 16px; margin-bottom: 48px; max-width: 46em; }
+  h2.title { margin: 0; font: 400 clamp(2rem, 4vw, 2.75rem)/1.12 var(--display); letter-spacing: -.01em; text-wrap: balance; }
+  .intro { margin: 0; color: var(--muted); font-size: 1.0625rem; }
+
+  .features { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); list-style: none; padding: 0; margin: 0; }
+  .feature {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 28px; min-width: 0;
+  }
+  .icon {
+    width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center;
+    background: rgba(245, 184, 65, .14); color: var(--accent); margin-bottom: 20px;
+  }
+  .feature h3 { margin: 0 0 10px; font: 600 1.1875rem/1.3 var(--sans); }
+  .feature p { margin: 0; color: var(--muted); font-size: .975rem; }
+
+  /* Steps */
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; counter-reset: step; border-left: 1px solid var(--line); }
+  .steps li { position: relative; padding: 0 0 36px 40px; min-width: 0; }
+  .steps li:last-child { padding-bottom: 0; }
+  .steps li::before {
+    content: counter(step, decimal-leading-zero); counter-increment: step;
+    position: absolute; left: -22px; top: 0; width: 44px; height: 44px; border-radius: 50%;
+    display: grid; place-items: center; background: var(--bg); border: 1px solid var(--accent);
+    color: var(--accent); font: 600 .875rem/1 var(--mono);
+  }
+  .steps h3 { margin: 6px 0 8px; font: 600 1.1875rem/1.3 var(--sans); }
+  .steps p { margin: 0; color: var(--muted); max-width: 40em; }
+  .split { display: grid; gap: 56px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+
+  /* Quote */
+  .quote {
+    margin: 0; padding: clamp(28px, 4vw, 48px); border-radius: 20px;
+    background: var(--surface); border: 1px solid var(--line);
+  }
+  .quote p { margin: 0 0 24px; font: 400 clamp(1.4rem, 2.6vw, 1.875rem)/1.4 var(--display); }
+  .quote footer { color: var(--muted); font-size: .95rem; }
+  .quote footer strong { color: var(--fg); font-weight: 600; }
+
+  /* Pricing */
+  .plans { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); list-style: none; margin: 0; padding: 0; }
+  .plan { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 32px; min-width: 0; }
+  .plan.featured { border-color: var(--accent); background: linear-gradient(180deg, rgba(245,184,65,.08), var(--surface) 60%); }
+  .plan h3 { margin: 0; font: 600 1.25rem/1.3 var(--sans); }
+  .plan .tag { margin: 4px 0 20px; color: var(--muted); font-size: .95rem; }
+  .price { margin: 0 0 24px; font: 400 2.75rem/1 var(--display); }
+  .price small { font: 400 .95rem/1.4 var(--sans); color: var(--muted); }
+  .plan ul { margin: 0 0 28px; padding: 0; list-style: none; display: grid; gap: 10px; color: var(--muted); font-size: .975rem; }
+  .plan li { display: flex; gap: 10px; }
+  .plan li::before { content: "✓"; color: var(--accent); font-weight: 700; flex: none; }
+  .plan .btn { margin-top: auto; width: 100%; }
+  .badge { align-self: flex-start; margin-bottom: 14px; padding: 4px 10px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font: 700 .75rem/1.4 var(--sans); letter-spacing: .04em; text-transform: uppercase; }
+
+  /* Contact */
+  .contact { background: linear-gradient(135deg, #1b2a47, var(--surface)); border: 1px solid var(--line); border-radius: 24px; padding: clamp(28px, 5vw, 56px); }
+  form.demo { display: grid; gap: 18px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  form.demo .full { grid-column: 1 / -1; }
+  .field { display: grid; gap: 8px; min-width: 0; }
+  .field label { font-weight: 600; font-size: .9375rem; }
+  .field .hint { font-size: .875rem; color: var(--subtle); }
+  input, select, textarea {
+    width: 100%; min-height: 48px; padding: 12px 14px; border-radius: 10px;
+    background: var(--surface-2); color: var(--fg); border: 1px solid #3b4d6b;
+    font: 400 1rem/1.4 var(--sans);
+  }
+  textarea { min-height: 120px; resize: vertical; }
+  input::placeholder, textarea::placeholder { color: var(--subtle); opacity: 1; }
+  input:focus, select:focus, textarea:focus { border-color: var(--accent); outline: 3px solid var(--focus); outline-offset: 0; }
+  input[aria-invalid="true"] { border-color: var(--danger); }
+  .error { color: var(--danger); font-size: .875rem; min-height: 1.2em; margin: 0; }
+  .form-actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+  .form-status { margin: 0; color: var(--ok); font-weight: 600; }
+  .consent { grid-column: 1 / -1; display: flex; gap: 12px; align-items: flex-start; color: var(--muted); font-size: .9375rem; }
+  .consent input { width: 20px; min-height: 20px; height: 20px; margin: 3px 0 0; flex: none; accent-color: var(--accent); }
+
+  /* Footer */
+  footer.site { border-top: 1px solid var(--line); padding-block: 40px 48px; color: var(--subtle); font-size: .9375rem; }
+  .foot { display: flex; flex-wrap: wrap; gap: 20px 40px; justify-content: space-between; align-items: center; }
+  footer.site ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 8px 24px; flex-wrap: wrap; }
+  footer.site a { color: var(--muted); }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .hero-grid, .split { grid-template-columns: minmax(0, 1fr); }
+    nav.main { width: 100%; }
+    nav.main ul { gap: 4px 18px; }
+  }
+  @media (max-width: 560px) {
+    form.demo { grid-template-columns: minmax(0, 1fr); }
+    .cta .btn { flex: 1 1 100%; }
+    .proof { gap: 16px 24px; }
+    .bar { min-height: 0; }
+    header.site .btn { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="#top" aria-label="Freightly home">
+      <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <rect width="32" height="32" rx="9" fill="#f5b841"/>
+        <path d="M7 20.5 13 14l4 4 8-9" fill="none" stroke="#0b1220" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="25" cy="9" r="2.4" fill="#0b1220"/>
+      </svg>
+      Freightly
+    </a>
+    <nav class="main" aria-label="Primary">
+      <ul>
+        <li><a href="#features">Platform</a></li>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#contact">Book a demo</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-primary" href="#contact">Book a demo</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <div class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Freight tracking for logistics teams</p>
+        <h1>Every load, every lane, <em>one live view.</em></h1>
+        <p class="lede">Freightly connects your carriers, brokers, and TMS into a single timeline for each shipment. You see delays, missed pickups, and dwell time while there is still time to act.</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="#contact">Book a 20-minute demo</a>
+          <a class="btn btn-ghost" href="#how">See how it works</a>
+        </div>
+        <ul class="proof" aria-label="Results from customers">
+          <li><strong>38%</strong>fewer late-delivery escalations</li>
+          <li><strong>2.4 h</strong>median early warning on exceptions</li>
+          <li><strong>140+</strong>carrier integrations</li>
+        </ul>
+      </div>
+
+      <div class="panel" aria-labelledby="panel-title">
+        <div class="panel-head">
+          <h2 id="panel-title">Active shipments</h2>
+          <span class="pill">Live · 3 lanes</span>
+        </div>
+        <svg class="route" viewBox="0 0 520 150" aria-hidden="true" focusable="false">
+          <path d="M20 110 C 120 20, 200 150, 300 70 S 440 30, 500 60" fill="none" stroke="#2a3850" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>
+          <path d="M20 110 C 120 20, 200 150, 300 70" fill="none" stroke="#f5b841" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="20" cy="110" r="7" fill="#0b1220" stroke="#eef2f8" stroke-width="2.5"/>
+          <circle cx="300" cy="70" r="9" fill="#f5b841"/>
+          <circle cx="300" cy="70" r="18" fill="none" stroke="#f5b841" stroke-opacity=".4" stroke-width="2"/>
+          <circle cx="500" cy="60" r="7" fill="#4ade80"/>
+        </svg>
+        <ul class="shipments">
+          <li>
+            <span class="id">FR-40817</span>
+            <span class="status s-ok">On time</span>
+            <span class="lane">Rotterdam → Chicago · ETA Dec 9</span>
+          </li>
+          <li>
+            <span class="id">FR-40822</span>
+            <span class="status s-warn">Dwell 6 h</span>
+            <span class="lane">Laredo → Atlanta · Customs hold</span>
+          </li>
+          <li>
+            <span class="id">FR-40830</span>
+            <span class="status s-risk">Missed pickup</span>
+            <span class="lane">Newark → Columbus · Re-tender queued</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <section id="features" aria-labelledby="features-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">The platform</p>
+        <h2 class="title" id="features-title">Built for the people who answer “where is it?” all day.</h2>
+        <p class="intro">Freightly replaces status emails and spreadsheet chasing with a timeline your whole team trusts.</p>
+      </div>
+      <ul class="features">
+        <li class="feature">
+          <div class="icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          </div>
+          <h3>Live milestone timeline</h3>
+          <p>Pickup, departure, border crossing, and delivery in one ordered view, with timestamps and sources for each event.</p>
+        </li>
+        <li class="feature">
+          <div class="icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2.5 20h19L12 3Z"/><path d="M12 10v4M12 17h.01"/></svg>
+          </div>
+          <h3>Exception alerts before delays</h3>
+          <p>Rules flag dwell, route deviation, and missed appointments early, with the owner and next step attached.</p>
+        </li>
+        <li class="feature">
+          <div class="icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/></svg>
+          </div>
+          <h3>Carrier scorecards</h3>
+          <p>On-time rate, tender acceptance, and claims by lane, so rate reviews rest on evidence rather than memory.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="how" aria-labelledby="how-title">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">How it works</p>
+        <h2 class="title" id="how-title">Live in a week, without replacing your TMS.</h2>
+        <p class="intro" style="margin-top:16px">Freightly sits alongside the systems you already run. Nothing needs to be ripped out.</p>
+      </div>
+      <ol class="steps">
+        <li>
+          <h3>Connect your sources</h3>
+          <p>Link your TMS, ELD and carrier APIs, or forward carrier EDI and email updates. Most connections take under an hour.</p>
+        </li>
+        <li>
+          <h3>Map your lanes and rules</h3>
+          <p>Set appointment windows, dwell thresholds and escalation contacts once. Freightly applies them to every load.</p>
+        </li>
+        <li>
+          <h3>Run the team from one screen</h3>
+          <p>Dispatch, customer service and finance all see the same status, so nobody asks for the update twice.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section aria-labelledby="quote-title">
+    <div class="wrap">
+      <h2 class="sr-only" id="quote-title">What customers say</h2>
+      <figure class="quote">
+        <blockquote style="margin:0">
+          <p>“We used to learn about a missed pickup from the customer. Now the alert reaches the right person before the truck leaves the yard.”</p>
+        </blockquote>
+        <figcaption><strong>Dana Okafor</strong>, Director of Transportation, Harbor &amp; Pine Foods</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="pricing" aria-labelledby="pricing-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Pricing</p>
+        <h2 class="title" id="pricing-title">Priced per active shipment, not per seat.</h2>
+        <p class="intro">Every plan includes unlimited users, the full timeline and onboarding support.</p>
+      </div>
+      <ul class="plans">
+        <li class="plan">
+          <h3>Starter</h3>
+          <p class="tag">For teams moving up to 500 loads a month.</p>
+          <p class="price">$690 <small>/ month</small></p>
+          <ul>
+            <li>Up to 500 active shipments</li>
+            <li>10 carrier integrations</li>
+            <li>Email and chat support</li>
+          </ul>
+          <a class="btn btn-ghost" href="#contact">Start with Starter<span class="sr-only"> plan</span></a>
+        </li>
+        <li class="plan featured">
+          <span class="badge">Most chosen</span>
+          <h3>Growth</h3>
+          <p class="tag">For multi-lane shippers running dispatch in house.</p>
+          <p class="price">$1,950 <small>/ month</small></p>
+          <ul>
+            <li>Up to 2,500 active shipments</li>
+            <li>Unlimited carrier integrations</li>
+            <li>Exception rules and scorecards</li>
+            <li>Priority support and SSO</li>
+          </ul>
+          <a class="btn btn-primary" href="#contact">Choose Growth<span class="sr-only"> plan</span></a>
+        </li>
+        <li class="plan">
+          <h3>Enterprise</h3>
+          <p class="tag">For networks and 3PLs with custom volume.</p>
+          <p class="price">Custom</p>
+          <ul>
+            <li>Unlimited shipments</li>
+            <li>Dedicated success lead</li>
+            <li>Audit logs and data residency options</li>
+          </ul>
+          <a class="btn btn-ghost" href="#contact">Talk to sales<span class="sr-only"> about Enterprise</span></a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <div class="contact">
+        <div class="section-head" style="margin-bottom:32px">
+          <p class="eyebrow">Book a demo</p>
+          <h2 class="title" id="contact-title">See your own lanes in Freightly.</h2>
+          <p class="intro">Tell us a little about your network. We will reply within one business day with a time that works.</p>
+        </div>
+        <form class="demo" id="demo-form" novalidate>
+          <div class="field">
+            <label for="f-name">Full name</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="e-name">
+            <p class="error" id="e-name" role="alert"></p>
+          </div>
+          <div class="field">
+            <label for="f-email">Work email</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="e-email h-email">
+            <span class="hint" id="h-email">We use this only to reply about your demo.</span>
+            <p class="error" id="e-email" role="alert"></p>
+          </div>
+          <div class="field">
+            <label for="f-company">Company</label>
+            <input id="f-company" name="company" type="text" autocomplete="organization" required aria-describedby="e-company">
+            <p class="error" id="e-company" role="alert"></p>
+          </div>
+          <div class="field">
+            <label for="f-volume">Loads per month</label>
+            <select id="f-volume" name="volume">
+              <option value="">Choose a range</option>
+              <option>Under 500</option>
+              <option>500 to 2,500</option>
+              <option>2,500 to 10,000</option>
+              <option>More than 10,000</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label for="f-notes">What do you want to fix first? <span class="hint">(optional)</span></label>
+            <textarea id="f-notes" name="notes" rows="4"></textarea>
+          </div>
+          <div class="consent">
+            <input id="f-consent" name="consent" type="checkbox">
+            <label for="f-consent" style="font-weight:400">I agree that Freightly may contact me about this demo request.</label>
+          </div>
+          <div class="form-actions">
+            <button class="btn btn-primary" type="submit">Request my demo</button>
+            <p class="form-status" id="form-status" role="status"></p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap foot">
+    <p style="margin:0">© 2026 Freightly, Inc. Freight tracking for logistics teams.</p>
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="#features">Platform</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#top">Back to top</a></li>
+      </ul>
+    </nav>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var form = document.getElementById('demo-form');
+    var status = document.getElementById('form-status');
+    var rules = [
+      { id: 'f-name', err: 'e-name', msg: 'Enter your full name.' },
+      { id: 'f-email', err: 'e-email', msg: 'Enter a work email address, such as name@company.com.', email: true },
+      { id: 'f-company', err: 'e-company', msg: 'Enter your company name.' }
+    ];
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var firstBad = null;
+      status.textContent = '';
+      rules.forEach(function (r) {
+        var input = document.getElementById(r.id);
+        var value = input.value.trim();
+        var bad = !value || (r.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value));
+        input.setAttribute('aria-invalid', bad ? 'true' : 'false');
+        document.getElementById(r.err).textContent = bad ? r.msg : '';
+        if (bad && !firstBad) firstBad = input;
+      });
+      if (firstBad) { firstBad.focus(); return; }
+      status.textContent = 'Thanks. We will reply within one business day.';
+      form.reset();
+      rules.forEach(function (r) { document.getElementById(r.id).setAttribute('aria-invalid', 'false'); });
+    });
+  })();
+</script>
+</body>
+</html>

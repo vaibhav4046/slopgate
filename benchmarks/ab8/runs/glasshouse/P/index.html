@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Glasshouse Florist: Luxury Wedding Flowers</title>
+<meta name="description" content="Glasshouse Florist designs bespoke wedding flowers for couples and planners: bridal bouquets, ceremony installations and reception arrangements, built around flowers in season.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Italiana&family=Albert+Sans:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0e0d0b;--surface:#191815;--ink:#f6f1e7;--muted:#c1bdb5;--heading:#f6f1e7;--link:#bfa973;--accent:#bfa973;--fill:#bfa973;--fill-hover:#d3bc85;--on-fill:#151107;--accent2:#899dd1;--line:#36322a;--font-display:"Italiana",Georgia,serif;--font-body:"Albert Sans",sans-serif;--w-display:400;--step-n1:clamp(1rem,0.9643rem + 0.1786vw,1.125rem);--step-0:clamp(1rem,0.9643rem + 0.1786vw,1.125rem);--step-1:clamp(1.05rem,0.9963rem + 0.2686vw,1.238rem);--step-2:clamp(1.05rem,0.9454rem + 0.5229vw,1.416rem);--step-3:clamp(1.146rem,0.8186rem + 1.6371vw,2.292rem);--step-4:clamp(1.854rem,1.3243rem + 2.6486vw,3.708rem);--step-5:clamp(3rem,2.1429rem + 4.2857vw,6rem);--lh-display:1.15;--track-display:0em;--lh-body:1.7;--s-2:0.5rem;--s-3:0.75rem;--s-4:1rem;--s-5:1.5rem;--s-6:2rem;--s-7:3rem;--s-8:4rem;--section-pad:clamp(4rem,3rem + 4vw,7rem);--hero-min:70svh;--measure:66ch;--gap:var(--s-6);--d-fast:180ms;--d-base:280ms;--d-slow:500ms;--e-out:cubic-bezier(.22,1,.36,1);--e-inout:cubic-bezier(.65,0,.35,1)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark}}
+:root[data-theme="dark"]{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background-color:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:var(--step-0);line-height:var(--lh-body);text-wrap:pretty;overflow-x:clip;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--font-display);font-weight:var(--w-display);line-height:var(--lh-display);letter-spacing:var(--track-display);color:var(--heading);margin:0 0 var(--s-5);text-wrap:balance}
+h1{font-size:var(--step-5)}
+h2{font-size:var(--step-3)}
+h3{font-size:var(--step-1);font-family:var(--font-body);font-weight:600;letter-spacing:.01em}
+p,li{max-width:66ch}
+p{margin:0 0 var(--s-4)}
+section{padding-block:var(--section-pad)}
+.hero{padding-block:0;min-block-size:var(--hero-min)}
+small,figcaption{font-size:var(--step-n1);color:var(--muted)}
+a{color:var(--link);text-underline-offset:.2em}
+a:hover{color:var(--ink)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.75em 1.4em;border:2px solid var(--ink);border-radius:0;background:var(--fill);color:var(--on-fill);font:600 var(--step-0)/1 var(--font-body);text-decoration:none;cursor:pointer;transition:transform var(--d-fast) var(--e-out),background-color var(--d-fast),color var(--d-fast)}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn:active{transform:translate3d(0,1px,0)}
+.skip{position:absolute;left:-999px;top:0;z-index:10;background:var(--fill);color:var(--on-fill);padding:.5rem 1rem}
+.skip:focus{left:1rem;top:1rem}
+img,svg{display:block;max-inline-size:100%;block-size:auto}
+
+/* header */
+.site-header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s-3);padding-block:var(--s-4);border-bottom:1px solid var(--line)}
+.brand{font-family:var(--font-display);font-size:var(--step-2);color:var(--heading);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.brand:hover{color:var(--ink)}
+.menu-toggle{display:inline-flex;align-items:center;min-height:44px;padding:0 var(--s-3);background:transparent;color:var(--ink);border:1px solid var(--line);font:600 var(--step-0)/1 var(--font-body);cursor:pointer}
+.site-nav{display:none;width:100%}
+.site-nav[data-open="true"]{display:block}
+.site-nav ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.site-nav a{display:inline-flex;align-items:center;min-height:44px;padding-inline:.5rem;color:var(--ink);text-decoration:none}
+.site-nav a:hover{color:var(--link)}
+@media (min-width:48rem){
+  .menu-toggle{display:none}
+  .site-nav{display:block;width:auto}
+  .site-nav ul{flex-direction:row;flex-wrap:wrap;gap:var(--s-3)}
+}
+
+/* hero split */
+.g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-block-size:80svh;align-items:stretch}
+.g>*{min-inline-size:0}
+.hero-text{display:flex;flex-direction:column;justify-content:center;gap:var(--s-5);padding-block:clamp(3rem,6vw,6rem);padding-inline-end:clamp(1rem,3vw,3rem)}
+.hero-text .lede{font-size:var(--step-1);color:var(--muted);max-width:65ch}
+.hero-art{position:relative;margin:0;block-size:100%;min-block-size:24rem;overflow:hidden;background:var(--surface)}
+.hero-art img{position:absolute;inset:0;inline-size:100%;block-size:100%;object-fit:cover}
+.hero-art figcaption{position:absolute;inset-inline:0;bottom:0;padding:var(--s-3) var(--s-4);background:var(--bg);color:var(--muted)}
+.hero-art figcaption a{color:var(--link)}
+@media (max-width:48rem){
+  .g{grid-template-columns:minmax(0,1fr)}
+  .hero-text{padding-inline-end:0;padding-block:var(--s-7)}
+  .hero-art{min-block-size:22rem}
+}
+
+/* sections */
+.rule{border-top:1px solid var(--line)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s-7);align-items:center}
+.split figure{margin:0}
+.split figure img{inline-size:100%;block-size:auto;aspect-ratio:3/2;object-fit:cover}
+@media (max-width:48rem){.split{grid-template-columns:minmax(0,1fr);gap:var(--s-6)}}
+.commitments{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:var(--s-6);margin:0;padding:0;list-style:none}
+.commitments li{border-top:1px solid var(--line);padding-top:var(--s-5)}
+.services ul{list-style:none;margin:0;padding:0}
+.services li{border-top:1px solid var(--line);padding-block:var(--s-4)}
+.services li:last-child{border-bottom:1px solid var(--line)}
+.services h3{margin:0 0 var(--s-2)}
+.services p{margin:0;color:var(--muted)}
+
+/* enquiry form */
+.enquire{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:var(--s-7);align-items:start}
+@media (max-width:48rem){.enquire{grid-template-columns:minmax(0,1fr)}}
+.enquire form{display:grid;gap:var(--s-5);background:var(--surface);padding:clamp(1.25rem,3vw,2.5rem);border:1px solid var(--line)}
+.field{display:grid;gap:var(--s-2)}
+.field label{font-weight:600}
+.field input,.field textarea{inline-size:100%;min-block-size:44px;padding:.6em .8em;background:var(--bg);color:var(--ink);border:1px solid var(--muted);border-radius:0;font:var(--step-0)/1.4 var(--font-body)}
+.field textarea{min-block-size:8rem;line-height:1.5;resize:vertical}
+.field .hint{font-size:var(--step-n1);color:var(--muted)}
+.form-status{margin:0;color:var(--ink)}
+
+/* footer */
+.site-footer{border-top:1px solid var(--line);padding-block:var(--s-7)}
+.site-footer ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:var(--s-3) var(--s-5)}
+.site-footer a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink)}
+.site-footer p{color:var(--muted);margin:var(--s-5) 0 0}
+
+@media (prefers-reduced-motion:reduce){.btn{transition:none}}
+@media (prefers-contrast:more){:root{--muted:var(--ink);--line:currentColor}}
+@media (forced-colors:active){.btn{border:1px solid}}
+</style>
+<style>
+@media (prefers-reduced-motion:no-preference){.rv{animation:rise var(--d-slow) var(--e-out) both;animation-delay:calc(var(--i,0)*70ms)}@keyframes rise{from{opacity:0;transform:translate3d(0,1rem,0)}}}
+@media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){main section>*{animation:reveal linear forwards;animation-timeline:view();animation-range:entry 0% entry 40%}@keyframes reveal{from{transform:translate3d(0,1.5rem,0)}}}}
+</style>
+<style>
+body{font-size:clamp(1rem,.95rem + .25vw,1.125rem)}
+a.btn,nav a{display:inline-flex;align-items:center}
+a.btn,button,nav a,[class*=btn]{min-height:44px}
+p,li{max-width:65ch}
+section#top{padding-block:clamp(3rem,6vw,6rem) clamp(4rem,7vw,8rem)}
+.skip{min-height:44px;display:inline-flex;align-items:center}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <a class="brand" href="#top">Glasshouse Florist</a>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+  <nav class="site-nav" id="site-nav" aria-label="Main">
+    <ul>
+      <li><a href="#approach">Approach</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#sourcing">Sourcing</a></li>
+      <li><a href="#enquire">Enquire</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="g">
+      <div class="hero-text">
+        <h1 class="rv" style="--i:0">Bridal flowers, arranged as carefully as the vows.</h1>
+        <p class="lede rv" style="--i:1">Glasshouse Florist designs bespoke wedding flowers for couples and planners who want every stem considered, from the first consultation to the last petal.</p>
+        <p class="rv" style="--i:2"><a class="btn" href="#enquire">Book a consultation</a></p>
+      </div>
+      <figure class="hero-art rv" style="--i:1">
+        <img src="https://cdn.stocksnap.io/img-thumbs/960w/I5U0KA81R5.jpg" width="960" height="640" alt="A hand-tied bridal bouquet of mixed flowers" loading="eager" fetchpriority="high">
+        <figcaption>Photo: Paulina Lohunko, CC0, via Openverse</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="approach" class="rule" aria-labelledby="approach-title">
+    <h2 id="approach-title">Our approach</h2>
+    <ul class="commitments">
+      <li>
+        <h3>Designed around you</h3>
+        <p>Every commission begins with a conversation about the venue, the palette, the season and the people who will carry or stand beside the flowers.</p>
+      </li>
+      <li>
+        <h3>Flowers in season</h3>
+        <p>We build arrangements around what is at its best that month, so colour and scent feel natural rather than imported for the occasion.</p>
+      </li>
+      <li>
+        <h3>Made to last the whole day</h3>
+        <p>Pieces are finished to last through the ceremony, the reception and the hours after, with clear care notes for keeping them fresh.</p>
+      </li>
+    </ul>
+  </section>
+
+  <section id="services" class="rule services" aria-labelledby="services-title">
+    <div class="split">
+      <div>
+        <h2 id="services-title">Services</h2>
+        <ul>
+          <li>
+            <h3>Bridal and bridesmaid bouquets</h3>
+            <p>Hand-tied and sculpted designs, matched to the dress and the day.</p>
+          </li>
+          <li>
+            <h3>Ceremony installations</h3>
+            <p>Arches, aisle markers and altar pieces, planned with your venue team.</p>
+          </li>
+          <li>
+            <h3>Reception tables and centrepieces</h3>
+            <p>Low, height-considered arrangements that keep guests talking across the table.</p>
+          </li>
+        </ul>
+      </div>
+      <figure>
+        <img src="https://cdn.stocksnap.io/img-thumbs/960w/YJHZWANTEG.jpg" width="960" height="640" alt="A couple at their wedding, photographed outdoors" loading="lazy">
+        <figcaption>Photo: <a href="https://stocksnap.io/photo/wedding-couple-YJHZWANTEG" rel="noopener">Jeremy Wong</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license noopener">CC0</a>, via Openverse</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="sourcing" class="rule" aria-labelledby="sourcing-title">
+    <div class="split">
+      <figure>
+        <img src="https://cdn.stocksnap.io/img-thumbs/960w/MLZEIPZX1P.jpg" width="960" height="640" alt="A bride holding flowers on her wedding day" loading="lazy">
+        <figcaption>Photo: <a href="https://stocksnap.io/photo/bride-wedding-MLZEIPZX1P" rel="noopener">Candace McDaniel</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license noopener">CC0</a>, via Openverse</figcaption>
+      </figure>
+      <div>
+        <h2 id="sourcing-title">Sourcing with intent</h2>
+        <p>We choose flowers by season and by character, working with growers whose stems hold their shape and colour from the studio to the aisle.</p>
+        <p>Where a palette calls for something rare, we say so early, so there are no surprises on the day.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="enquire" class="rule" aria-labelledby="enquire-title">
+    <div class="enquire">
+      <div>
+        <h2 id="enquire-title">Begin a consultation</h2>
+        <p>Tell us a little about your wedding. We will reply to arrange a conversation about flowers, colour and timing.</p>
+      </div>
+      <form id="enquiry-form" novalidate>
+        <div class="field">
+          <label for="f-name">Your name</label>
+          <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-err">
+          <small id="f-name-err" role="alert"></small>
+        </div>
+        <div class="field">
+          <label for="f-email">Email address</label>
+          <input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="f-email-err">
+          <small id="f-email-err" role="alert"></small>
+        </div>
+        <div class="field">
+          <label for="f-date">Wedding date <span class="hint">(optional)</span></label>
+          <input id="f-date" name="date" type="date" aria-describedby="f-date-hint">
+          <span id="f-date-hint" class="hint">If you have a date in mind, or a rough season.</span>
+        </div>
+        <div class="field">
+          <label for="f-message">Tell us about your day</label>
+          <textarea id="f-message" name="message" rows="5" aria-describedby="f-message-hint"></textarea>
+          <span id="f-message-hint" class="hint">Venue, colours, and anything you already love.</span>
+        </div>
+        <button class="btn" type="submit">Send enquiry</button>
+        <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <ul>
+      <li><a href="#approach">Approach</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#sourcing">Sourcing</a></li>
+      <li><a href="#enquire">Enquire</a></li>
+    </ul>
+    <p>&copy; Glasshouse Florist. Wedding flowers, bespoke and seasonal.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var toggle = document.querySelector('.menu-toggle');
+  var nav = document.getElementById('site-nav');
+  toggle.addEventListener('click', function () {
+    var open = nav.getAttribute('data-open') === 'true';
+    nav.setAttribute('data-open', open ? 'false' : 'true');
+    toggle.setAttribute('aria-expanded', open ? 'false' : 'true');
+  });
+
+  var form = document.getElementById('enquiry-form');
+  var status = document.getElementById('form-status');
+  var name = document.getElementById('f-name');
+  var email = document.getElementById('f-email');
+  var nameErr = document.getElementById('f-name-err');
+  var emailErr = document.getElementById('f-email-err');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var ok = true;
+    nameErr.textContent = '';
+    emailErr.textContent = '';
+    name.removeAttribute('aria-invalid');
+    email.removeAttribute('aria-invalid');
+    if (!name.value.trim()) {
+      nameErr.textContent = 'Please enter your name.';
+      name.setAttribute('aria-invalid', 'true');
+      ok = false;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) {
+      emailErr.textContent = 'Please enter a valid email address.';
+      email.setAttribute('aria-invalid', 'true');
+      ok = false;
+    }
+    status.textContent = ok
+      ? 'Thank you. This page cannot yet deliver enquiries; please contact the studio directly until the enquiry link is connected.'
+      : 'Please correct the highlighted fields.';
+    if (!ok) {
+      (name.getAttribute('aria-invalid') ? name : email).focus();
+    }
+  });
+})();
+</script>
+</body>
+</html>

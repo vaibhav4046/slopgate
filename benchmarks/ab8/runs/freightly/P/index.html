@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Freightly Freight Tracking</title>
+<meta name="description" content="Freightly tracks every shipment across carriers on one live board and raises exceptions before they become delays.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Hanken+Grotesk:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0e0c08;--surface:#1a1612;--ink:#f9f0e4;--muted:#c3bdb3;--heading:#f9f0e4;--link:#d69f7f;--accent:#d69f7f;--fill:#d69f7f;--fill-hover:#eab292;--on-fill:#190f09;--accent2:#c79071;--line:#363029;--font-display:"Cormorant Garamond",Georgia,serif;--font-body:"Hanken Grotesk",sans-serif;--font-mono:"Red Hat Mono",monospace;--w-display:700;--step-n1:clamp(0.875rem,0.8679rem + 0.0357vw,0.9rem);--step-0:clamp(1rem,0.9643rem + 0.1786vw,1.125rem);--step-1:clamp(1.229rem,0.8779rem + 1.7557vw,2.458rem);--step-2:clamp(1.536rem,1.0971rem + 2.1943vw,3.072rem);--step-3:clamp(1.92rem,1.3714rem + 2.7429vw,3.84rem);--step-4:clamp(2.4rem,1.7143rem + 3.4286vw,4.8rem);--step-5:clamp(3rem,2.1429rem + 4.2857vw,6rem);--lh-display:0.95;--track-display:-0.025em;--lh-body:1.5;--s-2:0.5rem;--s-3:0.75rem;--s-4:1rem;--s-5:1.5rem;--s-6:2rem;--s-7:3rem;--s-8:4rem;--section-pad:clamp(4rem,3rem + 4vw,7rem);--hero-min:70svh;--measure:66ch;--gap:var(--s-6);--r-card:0;--shadow:none;--d-fast:180ms;--d-base:280ms;--d-slow:500ms;--e-out:cubic-bezier(.22,1,.36,1);--e-inout:cubic-bezier(.65,0,.35,1)}
+*{box-sizing:border-box}body{margin:0;background-color:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:var(--step-0);line-height:var(--lh-body);text-wrap:pretty}h1,h2,h3{font-family:var(--font-display);font-weight:var(--w-display);line-height:var(--lh-display);letter-spacing:var(--track-display);color:var(--heading);margin:0 0 var(--s-5);text-wrap:balance}h1{font-size:var(--step-5)}h2{font-size:var(--step-3)}h3{font-size:var(--step-1)}section{padding-block:var(--section-pad)}.hero{min-block-size:var(--hero-min);padding-block:clamp(3rem,6vw,6rem) clamp(4rem,7vw,8rem)}p,li{max-width:66ch}nav a{display:inline-flex;align-items:center;min-height:44px;padding-inline:.5rem}@media (min-width:48rem){.menu-btn{display:none!important}}body{overflow-x:clip}.g>*{min-inline-size:0}small,figcaption{font-size:var(--step-n1);color:var(--muted)}a{color:var(--link);text-underline-offset:.2em}a:hover{color:var(--ink)}:focus-visible{outline:3px solid var(--accent);outline-offset:3px}.btn{display:inline-flex;align-items:center;min-height:44px;padding:.75em 1.4em;border:0;background:var(--fill);color:var(--on-fill);font:600 var(--step-0)/1 var(--font-body);text-decoration:none;cursor:pointer;transition:transform var(--d-fast) var(--e-out),background-color var(--d-fast)}.btn:hover{background:var(--fill-hover);color:var(--on-fill)}.btn:active{transform:translate3d(0,1px,0)}.btn{border-radius:0;border:2px solid var(--ink);background:var(--fill);color:var(--on-fill)}.btn:hover{background:var(--ink);color:var(--bg)}pre{white-space:pre-wrap;overflow-wrap:anywhere;max-inline-size:100%}header nav{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-3)}.menu-toggle{display:none}@media (max-width:48rem){.menu-toggle{display:inline-flex}}.skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem}img,svg{display:block;max-inline-size:100%;block-size:auto}@media (prefers-reduced-motion:reduce){.btn{transition:none}}@media (prefers-contrast:more){:root{--muted:var(--ink);--line:currentColor}}@media (forced-colors:active){.btn{border:1px solid}}
+.g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--s-5);row-gap:var(--s-6)}.g>:first-child{grid-column:1/span 9}.g>:nth-child(2){grid-column:4/-1}.g>:nth-child(n+3){grid-column:span 4}@media (max-width:48rem){.g{display:grid;grid-template-columns:minmax(0,1fr);column-width:auto}.g>*{grid-column:1/-1;grid-row:auto;grid-area:auto;rotate:none}}
+
+/* Layout and components */
+.wrap{max-inline-size:1200px;margin-inline:auto;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
+.skip:focus{z-index:10;background:var(--fill);color:var(--on-fill);padding:.5rem 1rem}
+.site-header{border-block-end:1px solid var(--line);padding-block:var(--s-4)}
+.site-header .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s-3)}
+.brand{font-family:var(--font-display);font-weight:700;font-size:var(--step-2);line-height:1;color:var(--heading);text-decoration:none}
+.brand:hover{color:var(--ink)}
+.site-nav ul{display:flex;flex-wrap:wrap;gap:var(--s-2);list-style:none;margin:0;padding:0}
+.menu-toggle{min-height:44px;padding:.5em 1em;background:transparent;color:var(--ink);border:2px solid var(--ink);border-radius:0;font:600 var(--step-0)/1 var(--font-body);cursor:pointer}
+@media (max-width:48rem){.site-nav:not([data-open]){display:none}.site-nav[data-open]{flex-basis:100%}.site-nav[data-open] ul{flex-direction:column;align-items:stretch}}
+.lede{font-size:var(--step-1);margin-block-end:var(--s-6)}
+.board{margin:0;background:var(--surface);border:1px solid var(--line);padding:var(--s-5)}
+.board .note{color:var(--muted);margin-block-end:var(--s-4)}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.scroll table{inline-size:100%;min-inline-size:34rem;border-collapse:collapse;font-size:var(--step-0)}
+caption{text-align:start;font-weight:600;color:var(--heading);padding-block-end:var(--s-3)}
+th,td{text-align:start;padding:var(--s-3) var(--s-4);border-block-end:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--heading)}
+thead th{font-weight:600}
+.facts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:var(--s-6)}
+.facts li{border-block-start:1px solid var(--line);padding-block-start:var(--s-4);max-width:none}
+.facts h3{margin-block-end:var(--s-3)}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:var(--s-5)}
+.steps li{border-inline-start:1px solid var(--accent);padding-inline-start:var(--s-5);max-width:none}
+.steps h3{font-size:var(--step-2)}
+.steps p{margin:0}
+.art{inline-size:100%;block-size:auto;align-self:start}
+.form{max-inline-size:36rem;display:grid;gap:var(--s-5)}
+.field{display:grid;gap:var(--s-2)}
+.field label{font-weight:600;color:var(--heading)}
+.field input{font:inherit;font-size:var(--step-0);min-block-size:44px;padding:.6em .8em;background:var(--surface);color:var(--ink);border:1px solid var(--muted);border-radius:0;inline-size:100%}
+.form-status{min-block-size:1.5em;margin:0;color:var(--ink)}
+footer{border-block-start:1px solid var(--line);padding-block:var(--s-6)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:var(--s-4);justify-content:space-between;align-items:center}
+footer ul{display:flex;flex-wrap:wrap;gap:var(--s-2);list-style:none;margin:0;padding:0}
+footer p{margin:0;color:var(--muted)}
+
+/* Motion: reduced-motion safe */
+@media (prefers-reduced-motion:no-preference){.rv{animation:rise var(--d-slow) var(--e-out) both;animation-delay:calc(var(--i,0)*70ms)}@keyframes rise{from{opacity:0;transform:translate3d(0,1rem,0)}}}
+@media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){main section>*{animation:reveal linear forwards;animation-timeline:view();animation-range:entry 0% entry 40%}@keyframes reveal{from{transform:translate3d(0,1.5rem,0)}}}}
+
+/* Surgical delta from check_site passes 1 and 2 */
+p,li{max-width:65ch}
+:root{--step-0:1rem;--step-1:1.25rem;--step-2:1.563rem;--step-3:1.953rem;--step-4:2.441rem;--step-5:3.052rem;}
+body{font-size:1rem}
+h1{font-size:clamp(2.75rem,1rem + 6vw,6rem);line-height:1.05}
+a.btn,nav a{display:inline-flex;align-items:center}a.btn,button,nav a,[class*=btn]{min-height:44px}
+.hero-art{inline-size:100%;block-size:clamp(10rem,22vw,16rem);margin-block-start:var(--s-6)}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#top">Freightly</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="site-nav" id="site-nav" aria-label="Primary">
+      <ul>
+        <li><a href="#product">Product</a></li>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#specifics">Specifics</a></li>
+        <li><a href="#request">Request a demo</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="wrap g">
+      <div class="hero-copy">
+        <h1 id="hero-title" class="rv" style="--i:0">Every shipment, live on one board.</h1>
+        <p class="lede rv" style="--i:1">Freightly brings carrier status, appointments and exceptions into one record per load, so your team sees a delay before your customer does.</p>
+        <a class="btn rv" style="--i:2" href="#request">Request a demo</a>
+        <svg class="art hero-art" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect width="1200" height="640" fill="#0e0c08"/><g fill="none" stroke="#d69f7f" stroke-width="1.2"><path d="M567 650L189 650" pathLength="1" style="--k:0"/><path d="M567 642L33 582" pathLength="1" style="--k:1"/><path d="M569 634L200 550" pathLength="1" style="--k:2"/><path d="M571 627L63 449" pathLength="1" style="--k:3"/><path d="M574 620L233 456" pathLength="1" style="--k:4"/><path d="M578 613L122 327" pathLength="1" style="--k:5"/><path d="M582 606L287 371" pathLength="1" style="--k:6"/><path d="M587 601L207 220" pathLength="1" style="--k:7"/><path d="M593 595L358 300" pathLength="1" style="--k:8"/><path d="M600 591L313 135" pathLength="1" style="--k:9"/><path d="M607 587L443 246" pathLength="1" style="--k:10"/><path d="M614 584L436 76" pathLength="1" style="--k:11"/><path d="M621 582L537 213" pathLength="1" style="--k:12"/><path d="M629 580L569 46" pathLength="1" style="--k:13"/><path d="M637 580L637 202" pathLength="1" style="--k:14"/><path d="M645 580L705 46" pathLength="1" style="--k:15"/><path d="M652 582L737 213" pathLength="1" style="--k:16"/><path d="M660 584L838 76" pathLength="1" style="--k:17"/><path d="M667 587L831 246" pathLength="1" style="--k:18"/><path d="M674 591L960 135" pathLength="1" style="--k:19"/><path d="M681 595L916 300" pathLength="1" style="--k:20"/><path d="M686 601L1067 220" pathLength="1" style="--k:21"/><path d="M692 606L987 371" pathLength="1" style="--k:22"/><path d="M696 613L1152 327" pathLength="1" style="--k:23"/><path d="M700 620L1041 456" pathLength="1" style="--k:24"/><path d="M703 627L1211 449" pathLength="1" style="--k:25"/><path d="M705 634L1074 550" pathLength="1" style="--k:26"/><path d="M706 642L1241 582" pathLength="1" style="--k:27"/><path d="M707 650L1085 650" pathLength="1" style="--k:28"/><path d="M458 650A179 179 0 0 1 816 650" pathLength="1" style="--k:28"/><path d="M349 650A288 288 0 0 1 925 650" pathLength="1" style="--k:29"/><path d="M240 650A397 397 0 0 1 1034 650" pathLength="1" style="--k:30"/><rect x="22" y="22" width="1156" height="596" pathLength="1" style="--k:32"/><rect x="34" y="34" width="1132" height="572" pathLength="1" style="--k:33"/></g><polygon points="437,650 437,610 497,610 497,570 567,570 567,530 707,530 707,570 777,570 777,610 837,610 837,650" fill="#1a1612" stroke="#d69f7f" stroke-width="1.2"/></svg>
+      </div>
+      <div class="board rv" style="--i:3">
+        <p class="note">Sample board with illustrative data, not a customer record.</p>
+        <div class="scroll" role="region" tabindex="0" aria-label="Sample shipment board, scrollable">
+          <table>
+            <caption>Sample shipment board</caption>
+            <thead>
+              <tr>
+                <th scope="col">Shipment</th>
+                <th scope="col">Lane</th>
+                <th scope="col">Carrier</th>
+                <th scope="col">Status</th>
+                <th scope="col">Next event</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">FR-20417</th>
+                <td>Chicago, IL to Memphis, TN</td>
+                <td>Truckload carrier A</td>
+                <td>In transit</td>
+                <td>Delivery ETA 14:20 Thu</td>
+              </tr>
+              <tr>
+                <th scope="row">FR-20422</th>
+                <td>Laredo, TX to Dallas, TX</td>
+                <td>Truckload carrier B</td>
+                <td>At pickup</td>
+                <td>Appointment 09:00 Thu</td>
+              </tr>
+              <tr>
+                <th scope="row">FR-20431</th>
+                <td>Newark, NJ to Atlanta, GA</td>
+                <td>LTL carrier C</td>
+                <td><strong>Exception: late appointment</strong></td>
+                <td>Dispatch alerted</td>
+              </tr>
+              <tr>
+                <th scope="row">FR-20398</th>
+                <td>Reno, NV to Boise, ID</td>
+                <td>Truckload carrier A</td>
+                <td>Delivered</td>
+                <td>Proof of delivery filed 11:42 Wed</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="product" aria-labelledby="product-title">
+    <div class="wrap">
+      <h2 id="product-title">One record for every load, whoever moves it.</h2>
+      <ul class="facts">
+        <li>
+          <h3>Carrier status in one feed</h3>
+          <p>Pickups, scans and delivery events from your carriers land on the same shipment record.</p>
+        </li>
+        <li>
+          <h3>Exceptions before delays</h3>
+          <p>Late appointments and missed scans raise an alert to the person who owns the load.</p>
+        </li>
+        <li>
+          <h3>Customer updates from the same data</h3>
+          <p>Dispatch and customer service read one timeline, so nobody quotes a different ETA.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="how" aria-labelledby="how-title">
+    <div class="wrap">
+      <h2 id="how-title">How a load moves through Freightly.</h2>
+      <ul class="steps">
+        <li>
+          <h3>Connect your carriers and TMS</h3>
+          <p>Freightly reads the feeds you already have. Nothing is re-keyed by hand.</p>
+        </li>
+        <li>
+          <h3>Match each shipment to one record</h3>
+          <p>Loads from every carrier and mode are keyed to a single shipment ID.</p>
+        </li>
+        <li>
+          <h3>Act on exceptions as they happen</h3>
+          <p>Alerts reach the owner of the load with the event that caused them.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="specifics" aria-labelledby="specifics-title">
+    <div class="wrap">
+      <h2 id="specifics-title">What the board records.</h2>
+      <div class="scroll" role="region" tabindex="0" aria-label="Shipment events and what Freightly does with each, scrollable">
+        <table>
+          <caption>Shipment events Freightly records</caption>
+          <thead>
+            <tr>
+              <th scope="col">Event</th>
+              <th scope="col">What Freightly does</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Pickup confirmed</th>
+              <td>Starts the transit clock and updates the shipment record.</td>
+            </tr>
+            <tr>
+              <th scope="row">Appointment changed</th>
+              <td>Re-times the delivery window and notifies the load owner.</td>
+            </tr>
+            <tr>
+              <th scope="row">Missed scan</th>
+              <td>Raises an exception when no event arrives within the agreed window.</td>
+            </tr>
+            <tr>
+              <th scope="row">Proof of delivery filed</th>
+              <td>Closes the load and attaches the document to the record.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="request" aria-labelledby="request-title">
+    <div class="wrap">
+      <h2 id="request-title">Put every load on one board.</h2>
+      <p>Tell us how you move freight and we will show the board with your lanes.</p>
+      <form class="form" id="demo-form">
+        <div class="field">
+          <label for="f-name">Full name (required)</label>
+          <input id="f-name" name="name" type="text" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="f-email">Work email (required)</label>
+          <input id="f-email" name="email" type="email" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label for="f-company">Company</label>
+          <input id="f-company" name="company" type="text" autocomplete="organization">
+        </div>
+        <button class="btn" type="submit">Request a demo</button>
+        <p class="form-status" id="form-status" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#top">Freightly</a>
+    <ul>
+      <li><a href="#product">Product</a></li>
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#specifics">Specifics</a></li>
+      <li><a href="#request">Request a demo</a></li>
+    </ul>
+    <p>&copy; 2026 Freightly</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var toggle = document.querySelector('.menu-toggle');
+  var nav = document.getElementById('site-nav');
+  toggle.addEventListener('click', function () {
+    var open = nav.toggleAttribute('data-open');
+    toggle.setAttribute('aria-expanded', String(open));
+  });
+
+  var form = document.getElementById('demo-form');
+  var status = document.getElementById('form-status');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      status.textContent = 'Check the highlighted fields.';
+      return;
+    }
+    status.textContent = 'This page does not send requests yet. Connect the form to your CRM before launch.';
+  });
+})();
+</script>
+</body>
+</html>

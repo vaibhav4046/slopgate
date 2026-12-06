@@ -1,0 +1,677 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heartline: Telehealth for chronic conditions</title>
+<meta name="description" content="Heartline pairs you with licensed clinicians, simple at-home monitoring and a care plan you can follow, for hypertension, diabetes, asthma, heart failure and more.">
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #F7F3EC;
+    --surface: #FFFDF9;
+    --ink: #1B2A26;
+    --muted: #4F5C58;
+    --teal: #0F5E55;
+    --teal-ink: #0B4A43;
+    --coral: #A93F2B;
+    --error: #9B2D1F;
+    --line: #E2D9CA;
+    --field-border: #6E7B77;
+    --dark: #10231F;
+    --dark-2: #183530;
+    --cream: #F4EEE3;
+    --dark-muted: #BFCDC8;
+    --mint: #9FE0CF;
+    --focus: #0F5E55;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 400 1.0625rem/1.6 var(--sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  img, svg { max-width: 100%; }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 500; letter-spacing: -0.01em; margin: 0; }
+  p { margin: 0; }
+  a { color: inherit; text-underline-offset: 3px; }
+  section[id], main[id], footer[id], [id] { scroll-margin-top: 24px; }
+  [hidden] { display: none !important; }
+
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
+  .dark { --focus: var(--mint); }
+  .intake :focus-visible, input:focus-visible, select:focus-visible { outline-offset: 2px; }
+
+  .visually-hidden {
+    position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+
+  .skip-link {
+    position: absolute; left: 12px; top: -120px; z-index: 100;
+    background: var(--ink); color: var(--bg); padding: 12px 18px; border-radius: 10px;
+    font-weight: 600; text-decoration: none;
+  }
+  .skip-link:focus { top: 12px; }
+
+  .wrap { max-width: 1160px; margin: 0 auto; padding-inline: 20px; }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 48px; padding: 12px 24px; border-radius: 999px; border: 2px solid transparent;
+    font: 600 1rem/1.2 var(--sans); text-decoration: none; cursor: pointer;
+    transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+  }
+  .btn-primary { background: var(--teal); color: #fff; }
+  .btn-primary:hover { background: var(--teal-ink); }
+  .btn-ghost { border-color: var(--ink); color: var(--ink); background: transparent; }
+  .btn-ghost:hover { background: var(--ink); color: var(--bg); }
+  .btn-small { min-height: 44px; padding: 8px 18px; }
+
+  /* Header */
+  .site-header { border-bottom: 1px solid var(--line); }
+  .nav-row {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 14px 24px; padding-block: 16px;
+  }
+  .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-family: var(--serif); font-size: 1.375rem; font-weight: 600; }
+  .brand svg { width: 34px; height: 34px; flex: none; }
+  .nav-links { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 22px; margin: 0; padding: 0; }
+  .nav-links a { text-decoration: none; font-size: .95rem; padding: 8px 0; color: var(--ink); }
+  .nav-links a:hover { text-decoration: underline; }
+
+  /* Hero */
+  .hero { padding-block: 64px 80px; }
+  .hero-grid { display: grid; gap: 52px; align-items: center; }
+  @media (min-width: 900px) { .hero-grid { grid-template-columns: 1.1fr .9fr; } }
+  .eyebrow {
+    font-size: .8125rem; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--teal); font-weight: 700; margin-bottom: 18px;
+  }
+  .hero h1 {
+    font-size: clamp(2.375rem, 1.4rem + 3.6vw, 4.5rem);
+    line-height: 1.04; letter-spacing: -0.02em;
+  }
+  .lede { font-size: 1.1875rem; color: var(--muted); margin-top: 24px; max-width: 34em; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+  .fine { font-size: .875rem; color: var(--muted); margin-top: 28px; max-width: 36em; }
+
+  .hero-visual {
+    margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 28px;
+    padding: 28px; box-shadow: 0 30px 60px -32px rgba(16, 35, 31, .35);
+  }
+  .ecg { display: block; width: 100%; height: auto; }
+  .ecg .grid-line { stroke: var(--line); stroke-width: 1; }
+  .ecg path.trace {
+    fill: none; stroke: var(--coral); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round;
+    stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 2.4s cubic-bezier(.4,0,.2,1) forwards;
+  }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  .mock-label { font-size: .8125rem; color: var(--muted); margin-top: 24px; letter-spacing: .02em; }
+  .mock-title { font-family: var(--serif); font-size: 1.375rem; margin-top: 6px; }
+  .mock-list { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 10px; }
+  .mock-list li {
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    padding: 14px 16px; border-radius: 14px; background: var(--bg); border: 1px solid var(--line); font-size: .95rem;
+  }
+  .mock-list .meta { display: block; font-size: .85rem; color: var(--muted); }
+  .mock-status { font-weight: 700; color: var(--teal); white-space: nowrap; }
+
+  /* Conditions strip */
+  .strip { border-block: 1px solid var(--line); padding-block: 26px; }
+  .strip .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; }
+  .strip-label { font-size: .9rem; color: var(--muted); font-weight: 700; }
+  .chips { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; }
+  .chips li {
+    padding: 8px 16px; border-radius: 999px; background: var(--surface);
+    border: 1px solid var(--line); font-size: .95rem;
+  }
+
+  /* Sections */
+  .section { padding-block: 96px; }
+  .section h2 {
+    font-size: clamp(2rem, 1.3rem + 2.4vw, 3.25rem); line-height: 1.08;
+    max-width: 16em; letter-spacing: -0.015em;
+  }
+  .section-lede { color: var(--muted); font-size: 1.125rem; margin-top: 20px; max-width: 36em; }
+
+  .steps {
+    list-style: none; padding: 0; margin: 56px 0 0; display: grid; gap: 22px;
+  }
+  @media (min-width: 820px) { .steps { grid-template-columns: repeat(3, 1fr); } }
+  .step {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 24px; padding: 32px;
+  }
+  .step-num { font-family: var(--serif); font-size: 2.75rem; color: var(--coral); line-height: 1; display: block; }
+  .step h3 { font-size: 1.4rem; margin: 22px 0 10px; line-height: 1.2; }
+  .step p { color: var(--muted); }
+
+  /* Dark care section */
+  .dark { background: var(--dark); color: var(--cream); }
+  .dark .eyebrow { color: var(--mint); }
+  .dark .section-lede { color: var(--dark-muted); }
+  .cards {
+    list-style: none; padding: 0; margin: 56px 0 0; display: grid; gap: 20px;
+  }
+  @media (min-width: 720px) { .cards { grid-template-columns: repeat(2, 1fr); } }
+  .card {
+    background: var(--dark-2); border: 1px solid rgba(244, 238, 227, .14);
+    border-radius: 22px; padding: 32px;
+  }
+  .card h3 { font-size: 1.5rem; line-height: 1.2; color: var(--cream); }
+  .card p { color: var(--dark-muted); margin-top: 12px; }
+
+  /* Trust */
+  .split { display: grid; gap: 48px; align-items: start; }
+  @media (min-width: 900px) { .split { grid-template-columns: .9fr 1.1fr; } }
+  .checks { list-style: none; padding: 0; margin: 0; display: grid; gap: 0; }
+  .checks li {
+    display: grid; grid-template-columns: 28px 1fr; gap: 14px;
+    padding: 22px 0; border-bottom: 1px solid var(--line);
+  }
+  .checks li:first-child { border-top: 1px solid var(--line); }
+  .checks svg { width: 24px; height: 24px; margin-top: 2px; color: var(--teal); }
+  .checks strong { display: block; font-weight: 700; margin-bottom: 4px; }
+  .checks span { color: var(--muted); }
+
+  /* FAQ */
+  .faq { max-width: 820px; }
+  .faq details { border-bottom: 1px solid var(--line); }
+  .faq details:first-of-type { border-top: 1px solid var(--line); }
+  .faq summary {
+    display: flex; justify-content: space-between; align-items: center; gap: 16px;
+    min-height: 56px; padding-block: 16px; cursor: pointer; list-style: none;
+    font-weight: 700; font-size: 1.125rem;
+  }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after {
+    content: "+"; flex: none; width: 36px; height: 36px; border-radius: 50%;
+    display: grid; place-items: center; border: 1.5px solid var(--teal); color: var(--teal);
+    font-size: 1.25rem; line-height: 1; font-weight: 500;
+  }
+  .faq details[open] summary::after { content: "\2013"; }
+  .faq details p { padding: 0 0 22px; color: var(--muted); max-width: 40em; }
+
+  /* Intake */
+  .intake { background: var(--surface); border-block: 1px solid var(--line); }
+  .intake-grid { display: grid; gap: 48px; }
+  @media (min-width: 900px) { .intake-grid { grid-template-columns: .8fr 1.2fr; gap: 64px; } }
+  .intake-copy .section-lede { margin-top: 18px; }
+  .intake-copy ul { padding-left: 20px; color: var(--muted); margin: 24px 0 0; }
+  .intake-copy li + li { margin-top: 8px; }
+
+  form { display: grid; gap: 0; }
+  .field { display: grid; gap: 6px; margin-bottom: 22px; }
+  .field > label, legend { font-weight: 700; font-size: .975rem; }
+  .req-note { font-weight: 400; color: var(--muted); font-size: .875rem; }
+  .help { font-size: .875rem; color: var(--muted); }
+  .error { font-size: .9rem; font-weight: 600; color: var(--error); }
+  input[type="text"], input[type="email"], select {
+    font: inherit; font-size: 1rem; width: 100%; min-height: 48px; padding: 10px 14px;
+    border: 1.5px solid var(--field-border); border-radius: 12px; background: #fff; color: var(--ink);
+  }
+  input[aria-invalid="true"], select[aria-invalid="true"] { border: 2px solid var(--error); }
+  fieldset { border: 0; padding: 0; margin: 0 0 22px; min-width: 0; }
+  legend { padding: 0; margin-bottom: 8px; }
+  .choices { display: flex; flex-wrap: wrap; gap: 10px 22px; }
+  .choice { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; }
+  .choice input, .consent input {
+    width: 22px; height: 22px; margin: 0; accent-color: var(--teal); flex: none; cursor: pointer;
+  }
+  .consent { display: grid; grid-template-columns: 22px 1fr; gap: 12px; align-items: start; margin-bottom: 8px; }
+  .consent label { cursor: pointer; }
+  .consent .error { grid-column: 2; }
+  .form-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: 20px; }
+  .form-foot .btn { min-width: 220px; }
+  .form-status { font-weight: 600; color: var(--teal); }
+
+  .error-summary {
+    border: 2px solid var(--error); background: #FBEDEA; border-radius: 16px;
+    padding: 18px 22px; margin-bottom: 26px;
+  }
+  .error-summary:focus { outline-color: var(--error); }
+  .error-summary h3 { font-family: var(--sans); font-size: 1.05rem; font-weight: 700; color: var(--ink); }
+  .error-summary ul { margin: 10px 0 0; padding-left: 20px; }
+  .error-summary a { color: var(--error); font-weight: 600; }
+
+  /* Footer */
+  .site-footer { background: var(--ink); color: var(--cream); padding-block: 64px 40px; }
+  .footer-grid { display: grid; gap: 36px; }
+  @media (min-width: 800px) { .footer-grid { grid-template-columns: 1.4fr 1fr 1fr; } }
+  .site-footer .brand { color: var(--cream); }
+  .site-footer p { color: #D6DDD9; margin-top: 14px; max-width: 30em; }
+  .site-footer h2 { font-family: var(--sans); font-size: .85rem; letter-spacing: .12em; text-transform: uppercase; color: var(--mint); margin-bottom: 14px; }
+  .site-footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .site-footer a { color: var(--cream); }
+  .site-footer a:hover { color: var(--mint); }
+  .legal {
+    margin-top: 48px; padding-top: 24px; border-top: 1px solid rgba(244, 238, 227, .2);
+    font-size: .875rem; color: #D6DDD9;
+  }
+  .site-footer :focus-visible { outline-color: var(--mint); }
+
+  @media (max-width: 520px) {
+    .hero-visual { padding: 20px; border-radius: 22px; }
+    .section { padding-block: 72px; }
+    .step, .card { padding: 24px; }
+    .btn { width: 100%; }
+    .cta-row .btn { width: auto; flex: 1 1 200px; }
+    .form-foot .btn { width: 100%; min-width: 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: .01ms !important; animation-iteration-count: 1 !important;
+      transition-duration: .01ms !important; scroll-behavior: auto !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <div class="wrap nav-row">
+    <a class="brand" href="#top">
+      <svg viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+        <rect width="40" height="40" rx="12" fill="#0F5E55"/>
+        <path d="M6 21 H14 L17 14 L22 28 L25 18 L27 21 H34" fill="none" stroke="#F7F3EC" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>Heartline</span>
+    </a>
+    <nav aria-label="Primary">
+      <ul class="nav-links">
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#care">Care model</a></li>
+        <li><a href="#faq">Questions</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-primary btn-small" href="#intake">Start intake</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Telehealth for chronic conditions</p>
+        <h1 id="hero-title">Steady care for the long haul, from your own kitchen table.</h1>
+        <p class="lede">Heartline pairs you with a licensed clinician, simple at-home monitoring and a care plan you can actually follow, for hypertension, diabetes, asthma, heart failure and more.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#intake">Start your intake</a>
+          <a class="btn btn-ghost" href="#how">See how it works</a>
+        </div>
+        <p class="fine">Heartline is not for emergencies. If you think you are having one, call 911 or your local emergency number now.</p>
+      </div>
+
+      <figure class="hero-visual">
+        <svg class="ecg" viewBox="0 0 560 160" role="img" aria-label="A heartbeat trace drawn in coral across a light grid">
+          <g class="grid-line">
+            <line x1="0" y1="32" x2="560" y2="32"/>
+            <line x1="0" y1="64" x2="560" y2="64"/>
+            <line x1="0" y1="96" x2="560" y2="96"/>
+            <line x1="0" y1="128" x2="560" y2="128"/>
+            <line x1="112" y1="0" x2="112" y2="160"/>
+            <line x1="224" y1="0" x2="224" y2="160"/>
+            <line x1="336" y1="0" x2="336" y2="160"/>
+            <line x1="448" y1="0" x2="448" y2="160"/>
+          </g>
+          <path class="trace" pathLength="1" d="M0 96 H120 L140 96 L156 52 L178 128 L200 30 L222 110 L240 96 H330 L346 84 L360 96 H560"/>
+        </svg>
+        <p class="mock-label">Illustrative example</p>
+        <p class="mock-title">Today at home</p>
+        <ul class="mock-list">
+          <li>
+            <span>Blood pressure reading <span class="meta">Logged at 7:12 am</span></span>
+            <span class="mock-status">Logged</span>
+          </li>
+          <li>
+            <span>Medication reminder <span class="meta">Evening dose</span></span>
+            <span class="mock-status">Done</span>
+          </li>
+          <li>
+            <span>Message from your care team <span class="meta">Dr. review of your week</span></span>
+            <span class="mock-status">1 new</span>
+          </li>
+        </ul>
+      </figure>
+    </div>
+  </section>
+
+  <section class="strip" aria-labelledby="strip-label">
+    <div class="wrap">
+      <p class="strip-label" id="strip-label">Programs for</p>
+      <ul class="chips">
+        <li>Hypertension</li>
+        <li>Type 2 diabetes</li>
+        <li>Asthma</li>
+        <li>Heart failure</li>
+        <li>COPD</li>
+        <li>Chronic kidney disease</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="how" aria-labelledby="how-title">
+    <div class="wrap">
+      <p class="eyebrow">How it works</p>
+      <h2 id="how-title">Three steps, then a routine that holds.</h2>
+      <ol class="steps">
+        <li class="step">
+          <span class="step-num" aria-hidden="true">01</span>
+          <h3>Tell us about your condition</h3>
+          <p>A short intake covers your diagnosis, medications and what has been hard to manage. Takes about ten minutes.</p>
+        </li>
+        <li class="step">
+          <span class="step-num" aria-hidden="true">02</span>
+          <h3>Meet your clinician by video</h3>
+          <p>Talk with a licensed clinician who reviews your history and builds a plan with you, in plain language.</p>
+        </li>
+        <li class="step">
+          <span class="step-num" aria-hidden="true">03</span>
+          <h3>Track at home, adjust together</h3>
+          <p>Log readings and symptoms from your phone. Your care team checks in on a schedule you agree to and changes the plan when needed.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section dark" id="care" aria-labelledby="care-title">
+    <div class="wrap">
+      <p class="eyebrow">The care model</p>
+      <h2 id="care-title">Care that happens between visits, not just during them.</h2>
+      <p class="section-lede">Chronic conditions are mostly managed on ordinary days. Heartline is built around those days.</p>
+      <ul class="cards">
+        <li class="card">
+          <h3>Monitoring that fits your routine</h3>
+          <p>Connect the devices you already own, or log by hand. We only ask for the numbers your clinician needs.</p>
+        </li>
+        <li class="card">
+          <h3>A care team, not a call center</h3>
+          <p>You are assigned a clinician and a care coordinator who know your history and reply to your messages.</p>
+        </li>
+        <li class="card">
+          <h3>Medication support</h3>
+          <p>Refills, dosing questions and side-effect check-ins happen in the same place as your visits.</p>
+        </li>
+        <li class="card">
+          <h3>Plans that change with you</h3>
+          <p>When numbers drift or life gets busy, your plan is updated and you see exactly what changed and why.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="trust-title">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">Trust</p>
+        <h2 id="trust-title">Clinicians you can name, a plan you can read.</h2>
+        <p class="section-lede">Every part of your care is written down, explained and yours to keep.</p>
+      </div>
+      <ul class="checks">
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg>
+          <div>
+            <strong>Licensed clinicians in your state</strong>
+            <span>Credentials are shown on every clinician profile before you book.</span>
+          </div>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg>
+          <div>
+            <strong>A written plan in plain language</strong>
+            <span>You receive your care plan before your first follow-up, with targets and the reasons behind them.</span>
+          </div>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg>
+          <div>
+            <strong>Your health information stays yours</strong>
+            <span>We use your information to provide your care and we do not sell it.</span>
+          </div>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg>
+          <div>
+            <strong>A person answers your message</strong>
+            <span>Care coordinators reply during clinic hours, and urgent concerns are routed to a clinician the same day.</span>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0" id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <p class="eyebrow">Questions</p>
+      <h2 id="faq-title">Answers before you start.</h2>
+      <div class="faq" style="margin-top:40px">
+        <details>
+          <summary>Is Heartline right for my condition?</summary>
+          <p>Heartline focuses on long-term conditions such as hypertension, type 2 diabetes, asthma, heart failure, COPD and chronic kidney disease. Your intake tells us what you are managing, and a clinician confirms whether telehealth fits your needs.</p>
+        </details>
+        <details>
+          <summary>Do I need special equipment?</summary>
+          <p>Not necessarily. You need a phone or computer with a camera and a microphone. Some programs also use a home blood pressure cuff, glucose meter or pulse oximeter, which we will tell you about during intake.</p>
+        </details>
+        <details>
+          <summary>Does Heartline replace my primary care doctor?</summary>
+          <p>No. Heartline works alongside your existing doctors. We share updates with them with your permission so everyone works from the same plan.</p>
+        </details>
+        <details>
+          <summary>What if I have a medical emergency?</summary>
+          <p>Heartline is not an emergency service. If you have chest pain, trouble breathing, signs of stroke or any other emergency, call 911 or your local emergency number right away.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section intake" id="intake" aria-labelledby="intake-title">
+    <div class="wrap intake-grid">
+      <div class="intake-copy">
+        <p class="eyebrow">Start here</p>
+        <h2 id="intake-title">Begin your intake.</h2>
+        <p class="section-lede">Tell us a little about you. A care coordinator will contact you within one business day to confirm the next step.</p>
+        <ul>
+          <li>Takes about ten minutes</li>
+          <li>No payment is taken at this step</li>
+          <li>You can change or withdraw your answers at any time</li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="error-summary" id="form-errors" tabindex="-1" hidden>
+          <h3>Please fix the following before you continue</h3>
+          <ul id="error-list"></ul>
+        </div>
+
+        <form id="intake-form" novalidate aria-describedby="form-note">
+          <p class="req-note" id="form-note" style="margin-bottom:22px">Fields marked required must be completed.</p>
+
+          <div class="field">
+            <label for="f-name">Full name <span class="req-note">(required)</span></label>
+            <input type="text" id="f-name" name="name" autocomplete="name" required aria-describedby="e-name">
+            <span class="error" id="e-name" hidden></span>
+          </div>
+
+          <div class="field">
+            <label for="f-email">Email address <span class="req-note">(required)</span></label>
+            <input type="email" id="f-email" name="email" autocomplete="email" required aria-describedby="h-email e-email">
+            <span class="help" id="h-email">We will use this to send your appointment details.</span>
+            <span class="error" id="e-email" hidden></span>
+          </div>
+
+          <div class="field">
+            <label for="f-state">State where you live <span class="req-note">(required)</span></label>
+            <select id="f-state" name="state" required aria-describedby="e-state">
+              <option value="">Choose a state</option>
+              <option>California</option>
+              <option>Colorado</option>
+              <option>Florida</option>
+              <option>Illinois</option>
+              <option>New York</option>
+              <option>Texas</option>
+              <option>Washington</option>
+              <option value="other">Another state</option>
+            </select>
+            <span class="error" id="e-state" hidden></span>
+          </div>
+
+          <div class="field">
+            <label for="f-condition">Main condition you want help with <span class="req-note">(required)</span></label>
+            <select id="f-condition" name="condition" required aria-describedby="e-condition">
+              <option value="">Choose a condition</option>
+              <option>Hypertension</option>
+              <option>Type 2 diabetes</option>
+              <option>Asthma</option>
+              <option>Heart failure</option>
+              <option>COPD</option>
+              <option>Chronic kidney disease</option>
+              <option>Something else</option>
+            </select>
+            <span class="error" id="e-condition" hidden></span>
+          </div>
+
+          <fieldset>
+            <legend>Have you seen a clinician about this condition in the past year? <span class="req-note">(optional)</span></legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="prior" value="yes"> Yes</label>
+              <label class="choice"><input type="radio" name="prior" value="no"> No</label>
+              <label class="choice"><input type="radio" name="prior" value="unsure"> Not sure</label>
+            </div>
+          </fieldset>
+
+          <div class="consent">
+            <input type="checkbox" id="f-consent" name="consent" required aria-describedby="e-consent">
+            <label for="f-consent">I agree to Heartline's telehealth consent and privacy notice. <span class="req-note">(required)</span></label>
+            <span class="error" id="e-consent" hidden></span>
+          </div>
+
+          <div class="form-foot">
+            <button class="btn btn-primary" type="submit">Submit intake</button>
+            <p class="form-status" id="form-status" role="status"></p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer" id="contact">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="#top">
+          <svg viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+            <rect width="40" height="40" rx="12" fill="#9FE0CF"/>
+            <path d="M6 21 H14 L17 14 L22 28 L25 18 L27 21 H34" fill="none" stroke="#10231F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Heartline</span>
+        </a>
+        <p>Telehealth for people living with chronic conditions. Steady care, planned around your life.</p>
+      </div>
+      <nav aria-labelledby="footer-nav-title">
+        <h2 id="footer-nav-title">Explore</h2>
+        <ul>
+          <li><a href="#how">How it works</a></li>
+          <li><a href="#care">Care model</a></li>
+          <li><a href="#faq">Questions</a></li>
+          <li><a href="#intake">Start intake</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2>Contact</h2>
+        <ul>
+          <li><a href="mailto:care@heartline.example">care@heartline.example</a></li>
+          <li><a href="tel:+18005550100">(800) 555-0100</a></li>
+          <li>Clinic hours: Mon to Fri, 8 am to 8 pm ET</li>
+        </ul>
+      </div>
+    </div>
+    <p class="legal">Heartline provides telehealth services and does not replace emergency care. Information on this page is general and is not medical advice. &copy; Heartline.</p>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var form = document.getElementById('intake-form');
+    var summary = document.getElementById('form-errors');
+    var list = document.getElementById('error-list');
+    var status = document.getElementById('form-status');
+
+    var rules = [
+      { id: 'f-name', msg: 'Enter your full name.',
+        test: function (el) { return el.value.trim().length > 1; } },
+      { id: 'f-email', msg: 'Enter an email address in the form name@example.com.',
+        test: function (el) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim()); } },
+      { id: 'f-state', msg: 'Choose the state where you live.',
+        test: function (el) { return el.value !== ''; } },
+      { id: 'f-condition', msg: 'Choose the condition you want help with.',
+        test: function (el) { return el.value !== ''; } },
+      { id: 'f-consent', msg: 'Agree to the consent and privacy notice to continue.',
+        test: function (el) { return el.checked; } }
+    ];
+
+    function setError(field, message) {
+      var err = document.getElementById(field.id.replace('f-', 'e-'));
+      var help = document.getElementById('h-' + field.id.replace('f-', ''));
+      err.textContent = message || '';
+      err.hidden = !message;
+      field.setAttribute('aria-invalid', message ? 'true' : 'false');
+      var ids = [];
+      if (help) ids.push(help.id);
+      if (message) ids.push(err.id);
+      if (ids.length) field.setAttribute('aria-describedby', ids.join(' '));
+    }
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      var problems = [];
+
+      rules.forEach(function (rule) {
+        var el = document.getElementById(rule.id);
+        var ok = rule.test(el);
+        setError(el, ok ? '' : rule.msg);
+        if (!ok) problems.push({ id: rule.id, msg: rule.msg });
+      });
+
+      list.innerHTML = '';
+      if (problems.length) {
+        status.textContent = '';
+        problems.forEach(function (p) {
+          var li = document.createElement('li');
+          var a = document.createElement('a');
+          a.href = '#' + p.id;
+          a.textContent = p.msg;
+          a.addEventListener('click', function (e) {
+            e.preventDefault();
+            document.getElementById(p.id).focus();
+          });
+          li.appendChild(a);
+          list.appendChild(li);
+        });
+        summary.hidden = false;
+        summary.focus();
+        return;
+      }
+
+      summary.hidden = true;
+      status.textContent = 'Thanks, we have your intake. A care coordinator will contact you within one business day.';
+    });
+  })();
+</script>
+</body>
+</html>
