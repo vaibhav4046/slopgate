@@ -487,7 +487,7 @@ FIXES = {
     "img-alt": '<img src="..." alt="a short phrase saying what the picture shows"> (use alt="" only for pure decoration; never a file name).',
     "img-dimensions": '<img src="..." width="1200" height="800"> with the real pixel size, and img{max-width:100%;height:auto}.',
     "link-purpose": '<a href="/docs/setup">Read the setup guide</a>: name the destination or action; delete "click here" and "read more".',
-    "real-links": '<a href="https://real.example/path">Label</a> with the real URL, or <button type="button">Label</button> for an action; delete href="#".',
+    "real-links": '<a href="https://real.example/path">Label</a> with the real URL, or <button type="button">Label</button> for an action; delete href="#". For an in-page link, add the id it points to (id="pricing" on the section).',
     "form-labels": '<label for="email">Email</label><input id="email" name="email" type="email"> and <button type="submit">Send</button>.',
     "contrast-aa": "Set the failing text to a colour with at least 4.5:1 against its background, for example color:#1f2937 on a white background, or color:#ffffff on background:#1f2937.",
     "ai-palette": "Delete the violet/purple linear-gradient and use one solid accent: background:#b3261e; (one hue, no gradient stops in violet).",
