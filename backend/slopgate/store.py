@@ -208,6 +208,19 @@ class FeedbackStore:
             except Exception:
                 _log.exception("feedback write failed; kept in memory only")
 
+    def add_many(self, created_at: str, build_id: str, rows: list[tuple[str, int]]) -> None:
+        """Several (direction, rating) rows in one connection; the taste ledger writes ~40 per event."""
+        self._mem.extend((created_at, d, r) for d, r in rows)
+        del self._mem[:-MAX_FEEDBACK]
+        if self._url and rows:
+            try:
+                import psycopg
+                with psycopg.connect(self._url, connect_timeout=5, autocommit=True) as conn, conn.cursor() as cur:
+                    cur.executemany("INSERT INTO feedback (created_at, build_id, direction, rating) VALUES (%s, %s, %s, %s)",
+                                    [(created_at, build_id, d, r) for d, r in rows])
+            except Exception:
+                _log.exception("feedback write failed; kept in memory only")
+
     def stats(self) -> dict[str, dict]:
         if self._url:
             try:
@@ -238,3 +251,51 @@ def make_build_store() -> BuildStore:
 
 def make_feedback_store() -> FeedbackStore:
     return FeedbackStore(env("DATABASE_URL"))
+
+
+class TasteFileStore:
+    """Local taste-ledger persistence: aggregated {key: [n, sum]} in one JSON file, rewritten atomically.
+    Same add/add_many/stats contract as FeedbackStore; build ids and timestamps are not kept."""
+    backend = "file"
+
+    def __init__(self, path: str):
+        import json
+        self._path = path
+        try:
+            with open(path, encoding="utf-8") as fh:
+                data = json.load(fh)
+            self._agg = {k: [int(v[0]), float(v[1])] for k, v in data.items()
+                         if isinstance(k, str) and isinstance(v, list) and len(v) == 2}
+        except (OSError, ValueError, TypeError, IndexError):
+            self._agg = {}
+
+    def add(self, created_at: str, build_id: str, direction: str, rating: int) -> None:
+        self.add_many(created_at, build_id, [(direction, rating)])
+
+    def add_many(self, created_at: str, build_id: str, rows: list[tuple[str, int]]) -> None:
+        import json
+        import os
+        for key, rating in rows:
+            slot = self._agg.setdefault(key, [0, 0.0])
+            slot[0] += 1
+            slot[1] += rating
+        try:
+            tmp = f"{self._path}.tmp"
+            with open(tmp, "w", encoding="utf-8") as fh:
+                json.dump(self._agg, fh, separators=(",", ":"))
+            os.replace(tmp, self._path)
+        except OSError:
+            _log.exception("taste ledger file write failed; kept in memory only")
+
+    def stats(self) -> dict[str, dict]:
+        return {k: {"n": n, "sum": s, "liked": 0} for k, (n, s) in self._agg.items()}
+
+
+def make_taste_store():
+    """Where the taste ledger persists: the feedback table when DATABASE_URL is set, a JSON file when
+    TASTE_LEDGER_PATH is set, otherwise nowhere (process memory only)."""
+    url = env("DATABASE_URL")
+    if url:
+        return FeedbackStore(url)
+    path = env("TASTE_LEDGER_PATH")
+    return TasteFileStore(path) if path else None

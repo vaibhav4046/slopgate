@@ -1,10 +1,14 @@
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import BeforeAfterSlider from "@/components/BeforeAfterSlider";
+import ProofStats from "@/components/ProofStats";
 
 interface Entry {
   id: string;
   title: string;
+  prompt: string;
+  beforeLabel: string;
+  afterLabel: string;
   madeWith: string;
   beforeImg: string;
   afterImg: string;
@@ -27,13 +31,15 @@ function fileExists(rel: string): boolean {
   return existsSync(path.join(PUBLIC_DIR, rel));
 }
 
-function readEntries(): Entry[] {
-  let raw: unknown;
+function readManifest(): unknown {
   try {
-    raw = JSON.parse(readFileSync(MANIFEST, "utf8"));
+    return JSON.parse(readFileSync(MANIFEST, "utf8"));
   } catch {
-    return [];
+    return null;
   }
+}
+
+function readEntries(raw: unknown): Entry[] {
   const list = Array.isArray(raw) ? raw : raw && typeof raw === "object" && Array.isArray((raw as { entries?: unknown }).entries) ? (raw as { entries: unknown[] }).entries : [];
   const isProduction = process.env.NODE_ENV === "production";
   const entries: Entry[] = [];
@@ -44,6 +50,9 @@ function readEntries(): Entry[] {
     const entry: Entry = {
       id: str(o.id),
       title: str(o.title),
+      prompt: str(o.prompt),
+      beforeLabel: str(o.before_label) || "Before",
+      afterLabel: str(o.after_label) || "After",
       madeWith: str(o.made_with),
       beforeImg: str(o.before_img),
       afterImg: str(o.after_img),
@@ -91,16 +100,17 @@ function Card({ entry }: { entry: Entry }) {
           <source src={entry.video} />
         </video>
       ) : (
-        <BeforeAfterSlider title={entry.title} before={entry.beforeImg} after={entry.afterImg} />
+        <BeforeAfterSlider title={entry.title} before={entry.beforeImg} after={entry.afterImg} beforeLabel={entry.beforeLabel} afterLabel={entry.afterLabel} />
       )}
       <h3 className="mt-4 font-display text-[20px] font-semibold tracking-tight text-cream">{entry.title}</h3>
+      {entry.prompt && <p className="mt-1 text-pretty font-mono text-[12px] leading-relaxed text-muted">&ldquo;{entry.prompt}&rdquo;</p>}
       <p className="mt-1 text-[14px] text-ink-soft">
         {entry.madeWith && <>Made with {entry.madeWith}. </>}
         {entry.date && <>{formatDate(entry.date)}.</>}
       </p>
       {scores && (
         <p className="mt-1 text-[14px] text-ink-soft">
-          Design score: {entry.designBefore ?? "n/a"} before, {entry.designAfter ?? "n/a"} after.
+          Design score: {entry.designBefore ?? "n/a"} → {entry.designAfter ?? "n/a"}.
         </p>
       )}
       {link && (
@@ -112,17 +122,21 @@ function Card({ entry }: { entry: Entry }) {
   );
 }
 
-/** Before and after examples. Everything shown comes from public/gallery/manifest.json; no entries, no section. */
+/** Proof: same model, same request, without and with Polira. Everything shown comes from public/gallery/manifest.json; no entries, no section. */
 export default function Gallery() {
-  const entries = readEntries();
+  const raw = readManifest();
+  const entries = readEntries(raw);
   if (entries.length === 0) return null;
   return (
-    <section aria-labelledby="gallery-title" className="relative mx-auto mt-16 max-w-5xl border-t border-gate/20 pt-12 text-center">
-      <h2 id="gallery-title" className="font-display text-[28px] font-bold tracking-tight text-cream sm:text-[34px]">
-        Before and after
+    <section id="proof" aria-labelledby="gallery-title" className="relative mx-auto max-w-6xl scroll-mt-24 px-5 pb-24">
+      <h2 id="gallery-title" className="display-wide max-w-3xl font-display text-[34px] font-extrabold leading-[1] tracking-[-0.04em] text-cream sm:text-[52px]">
+        Same model. Same request. <span className="text-gate">Different result.</span>
       </h2>
-      <p className="mx-auto mt-2 max-w-lg text-[16px] text-ink-soft">Drag the line to compare. Each card says what it was made with.</p>
-      <ul className="mt-8 grid gap-5 sm:grid-cols-2">
+      <p className="mt-4 max-w-[62ch] text-pretty text-[17px] leading-relaxed text-ink-soft">
+        Claude Haiku built each page on its own, then redesigned the same page with Polira. Drag the line to compare. The method and every number are in docs/AB-RESULTS.md.
+      </p>
+      <ProofStats />
+      <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {entries.map((e) => (
           <Card key={e.id} entry={e} />
         ))}

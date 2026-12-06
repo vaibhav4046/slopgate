@@ -1,4 +1,34 @@
-# Polira internal API contract (Day 1, 2 Dec 2026)
+# Polira API
+
+Polira was formerly SlopGate; the package and hosts keep the old name. The design-harness routes come first. The rest of this file is the contract from earlier versions (bug-report verifier, page fixing), which is still served.
+
+## Design harness routes (`backend/app.py`)
+
+| Route | Body or query | Returns |
+|---|---|---|
+| `POST /api/v1/brief` | `product` (2-300 chars, required), `style` (up to 80), `page` (`landing`, `app`, `dashboard`, `portfolio`, `store`, `docs`; default `landing`), `audience` (up to 200), `genome_id` (to get an earlier brief again) | The brief: `genome_id`, `text` (the brief an agent reads, at most 12,000 characters) and its parts as fields (`palette`, `contrast`, `fonts`, `tokens_css`, `base_css`, `grid_css`, `motion`, `svg`, `photos`, `banned`, `canon` and more). 400 on a bad `genome_id`. |
+| `GET /api/v1/images` | `query` (2-100 chars), `count` (1-8, default 4) | `{query, photos, text}`: CC0 and public-domain photos from Openverse, each with url, width, height, licence and `credit_html`. |
+| `POST /api/v1/images` | `{query, count}` as above | Same. |
+| `POST /api/v1/rate` | `genome_id`, `stars` (whole number 1-5), optional `note` (up to 280 chars, validated and not stored) | 201 `{stored, genome_id, stars, note_stored: false, weight}`. 400 if this server never issued the genome. |
+| `GET /api/v1/learning` | none | `{directions, total, algorithm, taste}`. Taste-ledger keys (they contain `:`) are left out of `directions` and `total` and summarised under `taste`. |
+
+`check_site` with a `genome_id` (the inner loop: pass number, findings, surgical delta) is MCP only.
+
+Rate limits apply on the public host only (`SLOPGATE_PUBLIC=1`), per client IP per hour: briefs and image searches share `SLOPGATE_LIGHT_RATE_LIMIT_PER_HOUR` (default 120); ratings use `SLOPGATE_RATING_LIMIT_PER_HOUR` (default 20); `check_site` and the older costly routes share `SLOPGATE_RATE_LIMIT_PER_HOUR` (default 30).
+
+### MCP tools at `POST /mcp`
+
+| Tool | Arguments | REST twin |
+|---|---|---|
+| `design_brief` | `product`, `style`, `page`, `audience`, `genome_id` | `POST /api/v1/brief` |
+| `find_images` | `query`, `count` | `/api/v1/images` |
+| `check_site` | `html` or `url`, optional `genome_id` | none |
+| `rate_design` | `genome_id`, `stars`, `note` | `POST /api/v1/rate` |
+| `fix_site` | `url` or `html`, `variation`, `style`, `mode` | `POST /api/v1/fix` |
+| `fix_writing` | `text` | `POST /api/v1/humanize` |
+| `verify_report` | `report_text`, `repo_url`, `commit` | `POST /api/v1/reports` |
+
+## Earlier contract (2 Dec 2026)
 
 All core code written fresh during the 1-7 Dec 2026 Zyrelyx sprint. No Yuzu/Koda code copied.
 
@@ -156,7 +186,7 @@ One call rebuilds a page and hosts the result at an unguessable link. Code: `bac
 
 ## Remote MCP endpoint: POST /mcp (broker)
 - Stateless Streamable HTTP, one JSON-RPC 2.0 request per POST, no sign-in. Code: `backend/slopgate/mcp_http.py`, tests: `backend/tests/test_mcp_http.py`.
-- Four tools, written for an agent deciding when to call them. They call the same guarded code as the REST routes (SSRF guard, size limits, rate limit); results are capped at 24,000 characters.
+- The harness tools are listed at the top of this file. The four older tools below were written for an agent deciding when to call them. They call the same guarded code as the REST routes (SSRF guard, size limits, rate limit); results are capped at 24,000 characters.
   - `fix_site` `{url | html, variation?, style?}`: use when the user shares a website address or pasted page and wants it fixed, redesigned or made production quality. Returns short text: the name, the chosen direction, design and slop score before and after, `preview_url`, what was removed and why (at most 8 lines), the questions only the user can answer (from `needs_human`), and `before_url` when the original was kept, the line "Reuse style=XXXXXXXX on your next site to keep this look.", and one closing instruction: give the user the link, ask the questions, re-run with `variation=N` for a different direction. It stores the build, so it is not marked read-only. The page HTML is never in the result.
   - `check_site` `{url | html}`: use on a page the agent just wrote or changed. Returns the content problems and the failed design checks, each with its fix, so the agent can edit its own code and call it again. Read-only; nothing is stored. The design checks come from `slopgate.design.lint.lint_html(html)` when the engine has it, otherwise from the `before` half of a full `rebuild_html` (same checks, one extra render).
   - `fix_writing` `{text}`: use when the user wants text rewritten so people can read it: plainer words, shorter sentences, no buzzwords; it never adds facts. Calls the same `slopgate.humanize` module as the REST route (a missing module is a tool error, not a crash). Returns the readability line first, then the rewritten text, then a numbered change list (at most 20, then a count of the rest). Read-only.

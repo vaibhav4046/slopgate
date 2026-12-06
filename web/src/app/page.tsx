@@ -1,52 +1,129 @@
 import ConnectAgent, { Logo } from "@/components/ConnectAgent";
-import FixSite from "@/components/FixSite";
 import Gallery from "@/components/Gallery";
+import TryBrief from "@/components/TryBrief";
 
 const AGENTS = [
-  ["claude", "Claude"],
-  ["chatgpt", "ChatGPT"],
   ["claude-code", "Claude Code"],
+  ["claude", "Claude"],
   ["cursor", "Cursor"],
   ["vscode", "VS Code"],
+  ["chatgpt", "ChatGPT"],
   ["hermes", "Hermes"],
   ["openclaw", "OpenClaw"],
   ["antigravity", "Antigravity"],
 ];
 
-/** Home: one input, one button. The result appears below on the same page. */
+/** Steps of the loop, as docs/HARNESS.md describes them. */
+const LOOP: [string, string, string][] = [
+  ["design_brief", "Brief", "A design genome on 8 axes, sampled away from recent ones: palette, fonts, CSS, layout, SVG art and up to two real CC0 or public-domain photos."],
+  ["your agent", "Build", "The agent's own model writes the page from the brief. Polira does not write the page."],
+  ["check_site", "Check and fix", "Findings come back as exact fixes against the genome, including empty frames and art behind text. At most 3 passes."],
+  ["rate_design", "Rate", "Your stars update the taste ledger, so later briefs lean toward what worked."],
+];
+
+function LoopDiagram() {
+  const box = "fill-[#111] stroke-[#ffd60a]";
+  return (
+    <svg viewBox="0 0 760 250" role="img" aria-labelledby="loop-svg-title" className="h-auto w-full">
+      <title id="loop-svg-title">
+        Your agent asks Polira for a brief, builds the page, sends it to check_site and applies the fixes up to 3 times, then sends your rating to the taste ledger, which shapes the next brief.
+      </title>
+      <defs>
+        <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+          <path d="M0 0L10 5L0 10z" fill="#ffd60a" />
+        </marker>
+      </defs>
+      <g fontFamily="var(--font-archivo), sans-serif" fontSize="15" textAnchor="middle">
+        <rect x="10" y="30" width="150" height="64" rx="12" className={box} strokeWidth="1.5" />
+        <text x="85" y="58" fill="#f4f0e4" fontWeight="700">design_brief</text>
+        <text x="85" y="79" fill="#a29c8a" fontSize="13">genome + assets</text>
+
+        <rect x="210" y="30" width="150" height="64" rx="12" className={box} strokeWidth="1.5" />
+        <text x="285" y="58" fill="#f4f0e4" fontWeight="700">Your agent</text>
+        <text x="285" y="79" fill="#a29c8a" fontSize="13">builds the page</text>
+
+        <rect x="410" y="30" width="150" height="64" rx="12" className={box} strokeWidth="1.5" />
+        <text x="485" y="58" fill="#f4f0e4" fontWeight="700">check_site</text>
+        <text x="485" y="79" fill="#a29c8a" fontSize="13">exact fixes</text>
+
+        <rect x="610" y="30" width="140" height="64" rx="12" className={box} strokeWidth="1.5" />
+        <text x="680" y="58" fill="#f4f0e4" fontWeight="700">rate_design</text>
+        <text x="680" y="79" fill="#a29c8a" fontSize="13">1 to 5 stars</text>
+
+        <rect x="290" y="170" width="200" height="64" rx="12" fill="#ffd60a" />
+        <text x="390" y="198" fill="#000" fontWeight="700">Taste ledger</text>
+        <text x="390" y="219" fill="#000" fontSize="13">Beta posteriors per axis</text>
+
+        <path d="M160 62H204" stroke="#ffd60a" strokeWidth="2" markerEnd="url(#arrow)" fill="none" />
+        <path d="M360 62H404" stroke="#ffd60a" strokeWidth="2" markerEnd="url(#arrow)" fill="none" />
+        <path d="M560 62H604" stroke="#ffd60a" strokeWidth="2" markerEnd="url(#arrow)" fill="none" />
+        <path d="M470 94C450 130 320 130 300 100" stroke="#ffd60a" strokeWidth="2" strokeDasharray="5 5" markerEnd="url(#arrow)" fill="none" />
+        <text x="385" y="142" fill="#d3cdbc" fontSize="13">fix and check again, max 3 passes</text>
+        <path d="M680 94V202H496" stroke="#ffd60a" strokeWidth="2" markerEnd="url(#arrow)" fill="none" />
+        <path d="M290 202H85V100" stroke="#ffd60a" strokeWidth="2" markerEnd="url(#arrow)" fill="none" />
+        <text x="190" y="194" fill="#d3cdbc" fontSize="13">shapes the next brief</text>
+      </g>
+    </svg>
+  );
+}
+
 export default function Home() {
   return (
-    <section className="relative isolate overflow-hidden px-5 pb-24 pt-14 text-center sm:pt-20">
-      <p className="relative font-mono text-[12px] uppercase tracking-[0.2em] text-gate [text-shadow:0_0_10px_rgb(0_0_0/0.95)]">No sign-in. No developer needed.</p>
-      <h1 className="relative mx-auto mt-5 max-w-4xl font-display text-[42px] font-bold leading-[1] tracking-[-0.045em] text-balance sm:text-[76px]">
-        Give us your site.
-        <br />
-        <span className="text-gate">Get back one that works.</span>
-      </h1>
-      <p className="relative mx-auto mt-6 max-w-xl text-[18px] leading-relaxed text-ink-soft sm:text-[20px]">
-        Polira reads your page, fixes what is broken, removes claims it cannot back up, and gives you a cleaner design to download.
-      </p>
-
-      <div className="relative mt-10">
-        <FixSite />
-      </div>
-
-      <div className="relative mx-auto mt-14 flex max-w-2xl flex-col items-center gap-4 border-t border-gate/20 pt-10">
-        <h2 className="font-display text-[22px] font-semibold tracking-tight text-cream">Prefer to ask your agent?</h2>
-        <p className="max-w-md text-[15px] leading-relaxed text-ink-soft">
-          Connect Polira once. Then tell Claude, ChatGPT or Cursor to fix your site.
+    <>
+      <section className="mx-auto max-w-6xl px-5 pb-20 pt-14 sm:pt-20">
+        <h1 className="display-wide max-w-4xl font-display text-[42px] font-extrabold leading-[0.95] tracking-[-0.045em] text-balance sm:text-[60px] lg:text-[72px]">
+          A design harness for <span className="text-gate">AI coding agents.</span>
+        </h1>
+        <p className="mt-7 max-w-2xl text-[18px] leading-relaxed text-ink-soft sm:text-[20px]">
+          Polira connects to your agent over MCP. Your agent&apos;s own model builds the page; Polira gives it a direction, real assets, guardrails and a check loop, so
+          even a small model like Claude Haiku builds pages that do not look like every other AI landing page.
         </p>
-        <ConnectAgent />
-        <ul className="mt-1 flex flex-wrap items-center justify-center gap-x-4 gap-y-3 sm:gap-x-5" aria-label="Works with Claude, ChatGPT, Claude Code, Cursor, VS Code, Hermes, OpenClaw and Antigravity">
+        <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4">
+          <a
+            href="#try"
+            className="inline-flex items-center rounded-full bg-gate px-8 py-4 text-[18px] font-bold tracking-tight text-black transition-colors hover:bg-cream"
+          >
+            Try a brief
+          </a>
+          <ConnectAgent />
+        </div>
+        <p className="mt-10 text-[14px] text-muted">Works with Claude Code, Cursor and any client that speaks MCP.</p>
+        <ul className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-3" aria-label="Works with Claude Code, Claude, Cursor, VS Code, ChatGPT, Hermes, OpenClaw and Antigravity">
           {AGENTS.map(([id, label]) => (
             <li key={id} title={label}>
-              <Logo name={id} size={28} />
+              <Logo name={id} size={26} />
             </li>
           ))}
         </ul>
-      </div>
+      </section>
+
+      <TryBrief />
+
+      <section aria-labelledby="loop-title" className="mx-auto max-w-6xl px-5 pb-24">
+        <h2 id="loop-title" className="display-wide max-w-2xl font-display text-[34px] font-extrabold leading-[1] tracking-[-0.04em] text-cream sm:text-[52px]">
+          How it <span className="text-gate">works</span>
+        </h2>
+        <p className="mt-4 max-w-[62ch] text-[17px] leading-relaxed text-ink-soft">
+          There are 28,094,155 distinct design genomes. The sampler keeps the last 24, rejects any new one within 2 axes of them, and still explores at random 20% of the
+          time, so briefs do not collapse onto one look.
+        </p>
+        <div className="glass mt-10 hidden rounded-3xl p-8 sm:block">
+          <LoopDiagram />
+        </div>
+        <ol className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {LOOP.map(([tool, title, body], i) => (
+            <li key={tool}>
+              <p className="font-mono text-[13px] text-gate">
+                {i + 1}. {tool}
+              </p>
+              <h3 className="mt-2 font-display text-[20px] font-semibold tracking-tight text-cream">{title}</h3>
+              <p className="mt-2 text-pretty text-[15px] leading-relaxed text-ink-soft">{body}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
 
       <Gallery />
-    </section>
+    </>
   );
 }

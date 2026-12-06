@@ -1,40 +1,13 @@
-/** Client for the Polira broker: POST /api/v1/fix and POST /api/v1/feedback. */
+/** Client for the Polira broker: POST /api/v1/brief. */
 
-export const API_BASE = (process.env.NEXT_PUBLIC_SLOPGATE_API_URL || "https://slopgate-api.vercel.app").replace(/\/$/, "");
+export const API_BASE = (
+  process.env.NEXT_PUBLIC_POLIRA_API ||
+  process.env.NEXT_PUBLIC_SLOPGATE_API_URL ||
+  "https://slopgate-api.vercel.app"
+).replace(/\/$/, "");
 
-/** Longest we wait for a rebuild before telling the person it timed out. */
-const FIX_TIMEOUT_MS = 150_000;
-const FEEDBACK_TIMEOUT_MS = 20_000;
-
-export type FixInput = { url: string; html?: never } | { html: string; url?: never };
-
-/** Where the page came from, so the result can offer a fair before view. */
-export type Source = { kind: "url"; address: string } | { kind: "html" };
-
-export interface RemovedItem {
-  text: string;
-  reason: string;
-}
-
-export interface FixResult {
-  id: string;
-  previewUrl: string;
-  downloadUrl: string;
-  /** The original page as the broker stored it. Used when the person pasted the page. */
-  beforeUrl: string;
-  name: string;
-  direction: { key: string; label: string; mood: string };
-  before: { slopScore: number | null; designScore: number | null };
-  after: { slopScore: number | null; designScore: number | null };
-  removed: RemovedItem[];
-  needsHuman: string[];
-  fixed: string[];
-  variation: number;
-  /** keep = same layout, restyled; new = rebuilt from the page's own words. */
-  mode: "keep" | "new";
-  /** Short code that carries this look to the next site. Empty when the broker sends none. */
-  style: string;
-}
+/** A brief is built on the server in a second or two; photo search can add a few more. */
+const BRIEF_TIMEOUT_MS = 45_000;
 
 /** A failure the UI can show as is: the message is always safe to display. */
 export class ApiError extends Error {
@@ -43,56 +16,83 @@ export class ApiError extends Error {
   }
 }
 
-const str = (v: unknown, fallback = ""): string => (typeof v === "string" ? v : fallback);
-const num = (v: unknown): number | null => (typeof v === "number" && Number.isFinite(v) ? v : null);
-const strList = (v: unknown): string[] => (Array.isArray(v) ? v.filter((x): x is string => typeof x === "string" && x.trim() !== "") : []);
+const str = (v: unknown): string => (typeof v === "string" ? v : "");
+const num = (v: unknown): number => (typeof v === "number" && Number.isFinite(v) ? v : 0);
 const obj = (v: unknown): Record<string, unknown> => (v && typeof v === "object" && !Array.isArray(v) ? (v as Record<string, unknown>) : {});
 
-function removedItem(raw: unknown): RemovedItem | null {
-  if (typeof raw === "string") return raw.trim() ? { text: raw, reason: "" } : null;
-  const o = obj(raw);
-  const text = str(o.text) || str(o.claim) || str(o.line) || str(o.message);
-  return text ? { text, reason: str(o.reason) || str(o.why) } : null;
+export interface Photo {
+  url: string;
+  width: number;
+  height: number;
+  /** Plain-text credit line, tags removed. */
+  credit: string;
+  /** The photo's source page, when the credit names one. */
+  source: string;
 }
 
-/** Only http(s) addresses may reach an iframe or a link. */
-function safeHttpUrl(raw: string): URL | null {
+export interface Brief {
+  genomeId: string;
+  direction: string;
+  concept: string;
+  axes: [string, string][];
+  palette: [string, string][];
+  dark: boolean;
+  fonts: { display: string; body: string; url: string; weight: string };
+  photos: Photo[];
+  /** Inline SVG art from the brief, shown only through an <img> data URL so it cannot run script. */
+  svg: string;
+  notes: string[];
+  raw: unknown;
+}
+
+const HEX = /^#[0-9a-f]{3,8}$/i;
+
+function httpsUrl(raw: string): string {
   try {
     const u = new URL(raw);
-    return u.protocol === "https:" || u.protocol === "http:" ? u : null;
+    return u.protocol === "https:" ? u.href : "";
   } catch {
-    return null;
+    return "";
   }
 }
 
-export function normalizeFix(raw: unknown): FixResult {
+function photo(raw: unknown): Photo | null {
   const o = obj(raw);
-  const preview = safeHttpUrl(str(o.preview_url));
-  const id = str(o.id);
-  if (!preview || !id) throw new ApiError("The reply from Polira was incomplete. Please try again.", "reply");
-  const sibling = (suffix: string): string => {
-    const u = new URL(preview.href);
-    u.pathname = `${u.pathname.replace(/\/$/, "")}/${suffix}`;
-    return u.href;
-  };
-  const dir = obj(o.direction);
-  const before = obj(o.before);
-  const after = obj(o.after);
+  const url = httpsUrl(str(o.url));
+  if (!url) return null;
+  const html = str(o.credit_html);
   return {
-    id,
-    previewUrl: preview.href,
-    downloadUrl: sibling("download"),
-    beforeUrl: sibling("before"),
-    name: str(o.name, "Your page"),
-    direction: { key: str(dir.key), label: str(dir.label), mood: str(dir.mood) },
-    before: { slopScore: num(before.slop_score), designScore: num(before.design_score) },
-    after: { slopScore: num(after.slop_score), designScore: num(after.design_score) },
-    removed: (Array.isArray(o.removed) ? o.removed : []).map(removedItem).filter((x): x is RemovedItem => x !== null),
-    needsHuman: strList(o.needs_human),
-    fixed: strList(o.fixed),
-    variation: Math.max(0, Math.trunc(num(o.variation) ?? 0)),
-    mode: o.mode === "keep" ? "keep" : "new",
-    style: str(o.style),
+    url,
+    width: num(o.width),
+    height: num(o.height),
+    credit: html.replace(/<[^>]*>/g, "").replace(/&amp;/g, "&").trim(),
+    source: httpsUrl(/href="([^"]+)"/.exec(html)?.[1] ?? ""),
+  };
+}
+
+export function normalizeBrief(raw: unknown): Brief {
+  const o = obj(raw);
+  const genomeId = str(o.genome_id);
+  if (!genomeId) throw new ApiError("The reply from Polira was incomplete. Please try again.", "reply");
+  const fonts = obj(o.fonts);
+  const fontUrl = str(fonts.url);
+  return {
+    genomeId,
+    direction: str(o.direction),
+    concept: str(o.concept),
+    axes: Object.entries(obj(o.axes)).map(([k, v]) => [k, str(v)] as [string, string]).filter(([, v]) => v),
+    palette: Object.entries(obj(o.palette)).map(([k, v]) => [k, str(v)] as [string, string]).filter(([, v]) => HEX.test(v)),
+    dark: o.dark === true,
+    fonts: {
+      display: str(fonts.display),
+      body: str(fonts.body),
+      url: fontUrl.startsWith("https://fonts.googleapis.com/") ? fontUrl : "",
+      weight: str(fonts.display_weight) || "700",
+    },
+    photos: (Array.isArray(obj(o.photos).found) ? (obj(o.photos).found as unknown[]) : []).map(photo).filter((p): p is Photo => p !== null),
+    svg: str(o.svg).trim().startsWith("<svg") ? str(o.svg) : "",
+    notes: Array.isArray(o.notes) ? o.notes.filter((n): n is string => typeof n === "string") : [],
+    raw,
   };
 }
 
@@ -131,16 +131,16 @@ async function post(path: string, body: unknown, timeoutMs: number): Promise<Res
 async function failure(res: Response): Promise<ApiError> {
   const detail = await detailOf(res);
   if (res.status === 429) {
-    return new ApiError(detail || "Too many requests right now. Wait a minute and try again.", "busy");
+    return new ApiError("You have asked for a lot of briefs this hour. Wait a while and try again.", "busy");
   }
   if (res.status >= 400 && res.status < 500) {
-    return new ApiError(detail || "We could not use that. Check the address and try again.", "input");
+    return new ApiError(detail || "Polira could not use that. Describe the page in 2 to 300 characters.", "input");
   }
-  return new ApiError("Something went wrong on our side. Nothing was lost. Please try again in a moment.", "server");
+  return new ApiError("Something went wrong on our side. Please try again in a moment.", "server");
 }
 
-export async function requestFix(input: FixInput, variation = 0, style = ""): Promise<FixResult> {
-  const res = await post("/api/v1/fix", { ...input, variation, ...(style ? { style } : {}) }, FIX_TIMEOUT_MS);
+export async function requestBrief(product: string, style: string): Promise<Brief> {
+  const res = await post("/api/v1/brief", { product, ...(style ? { style } : {}) }, BRIEF_TIMEOUT_MS);
   if (!res.ok) throw await failure(res);
   let json: unknown;
   try {
@@ -148,80 +148,5 @@ export async function requestFix(input: FixInput, variation = 0, style = ""): Pr
   } catch {
     throw new ApiError("The reply from Polira was incomplete. Please try again.", "reply");
   }
-  return normalizeFix(json);
-}
-
-export async function sendRating(buildId: string, rating: number): Promise<void> {
-  const res = await post("/api/v1/feedback", { build_id: buildId, rating }, FEEDBACK_TIMEOUT_MS);
-  if (!res.ok) throw await failure(res);
-}
-
-export interface HumanizeChange {
-  before: string;
-  after: string;
-  reason: string;
-}
-
-export interface HumanizeFlag {
-  text: string;
-  note: string;
-}
-
-export interface Humanized {
-  text: string;
-  changes: HumanizeChange[];
-  flags: HumanizeFlag[];
-  readability: { before: number | null; after: number | null };
-}
-
-/** A reading score arrives as a number or as {flesch, ...}; show the Flesch reading ease. */
-function readingScore(v: unknown): number | null {
-  return typeof v === "number" ? num(v) : num(obj(v).flesch);
-}
-
-function normalizeHumanized(raw: unknown): Humanized {
-  const o = obj(raw);
-  const read = obj(o.readability);
-  const changes = (Array.isArray(o.changes) ? o.changes : [])
-    .map((c) => {
-      const x = obj(c);
-      return { before: str(x.before), after: str(x.after), reason: str(x.reason) };
-    })
-    .filter((c) => c.before || c.after);
-  const flags = (Array.isArray(o.flags) ? o.flags : [])
-    .map((f) => {
-      const x = obj(f);
-      return { text: str(x.text), note: str(x.note) };
-    })
-    .filter((f) => f.text);
-  return {
-    text: str(o.text),
-    changes,
-    flags,
-    readability: { before: readingScore(read.before), after: readingScore(read.after) },
-  };
-}
-
-let humanizeProbe: Promise<boolean> | null = null;
-
-/** The writing tool is optional. It is shown only when the endpoint answers 200 to a tiny test sentence. */
-export function humanizeAvailable(): Promise<boolean> {
-  humanizeProbe ??= post("/api/v1/humanize", { text: "Check." }, 10_000).then(
-    (res) => res.ok,
-    () => {
-      humanizeProbe = null; // a network blip should not hide the feature for the whole visit
-      return false;
-    },
-  );
-  return humanizeProbe;
-}
-
-export async function humanizeText(text: string): Promise<Humanized> {
-  const res = await post("/api/v1/humanize", { text }, FIX_TIMEOUT_MS);
-  if (!res.ok) throw await failure(res);
-  try {
-    return normalizeHumanized(await res.json());
-  } catch {
-    throw new ApiError("The reply from Polira was incomplete. Please try again.", "reply");
-  }
+  return normalizeBrief(json);
 }

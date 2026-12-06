@@ -4,7 +4,7 @@ import type { NextConfig } from "next";
 // public deployment; NEXT_PUBLIC_SLOPGATE_API_URL points a build at another broker.
 const apiOrigin = (() => {
   try {
-    return new URL(process.env.NEXT_PUBLIC_SLOPGATE_API_URL || "https://slopgate-api.vercel.app").origin;
+    return new URL(process.env.NEXT_PUBLIC_POLIRA_API || process.env.NEXT_PUBLIC_SLOPGATE_API_URL || "https://slopgate-api.vercel.app").origin;
   } catch {
     return "https://slopgate-api.vercel.app";
   }
@@ -20,9 +20,9 @@ function csp(): string {
   return [
     "default-src 'self'",
     `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
-    "style-src 'self' 'unsafe-inline'",
-    "img-src 'self' data: blob:",
-    "font-src 'self' data:",
+    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+    "img-src 'self' data: blob: https:",
+    "font-src 'self' data: https://fonts.gstatic.com",
     `connect-src ${connectSrc}${isDev ? " ws: http://localhost:*" : ""}`,
     // The result page shows the rebuilt page, served by the broker, in a sandboxed iframe.
     `frame-src ${apiOrigins}`,

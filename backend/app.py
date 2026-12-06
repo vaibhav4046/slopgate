@@ -17,6 +17,10 @@ Endpoints (docs/API.md):
 - GET  /p/{id}/before -> the pasted original, defanged (404 + {"open": url} for a url input)
 - POST /api/v1/feedback {build_id, rating}, GET /api/v1/learning -> ratings per direction
 - POST /api/v1/humanize {text} -> plainer text (404 when slopgate.humanize is not installed)
+- POST /api/v1/brief {product, style?, page?, audience?, genome_id?} -> art direction built on a taste genome
+- GET|POST /api/v1/images {query, count?} -> CC0 / public-domain photos (Openverse) with credit lines
+- POST /api/v1/rate {genome_id, stars, note?} -> a 1-5 rating for a design_brief genome (note is not stored)
+- GET  /api/v1/learning also returns "taste": the genome ledger summary (design/learn.py)
 
 CORS open for the dashboard. In-memory report store for the demo;
 Postgres+pgvector via docker-compose.yml for the real run. The dedup
@@ -64,11 +68,17 @@ from slopgate.eval_report import build_eval_report
 from slopgate.judge import JudgeAgent, verify_receipt
 from slopgate.pipeline import run_pipeline, verdict_from_cache
 from slopgate.store import (MAX_BUILD_HTML_CHARS, build_fits, make_build_store,
-                            make_feedback_store, make_store)
+                            make_feedback_store, make_store, make_taste_store)
 from slopgate import builds
 from slopgate.mcp_http import Tool, ToolFailure, handle_message
 from slopgate.rebuild import rebuild_html
 from slopgate.design.restyle import restyle_html
+from slopgate.design import brief as design_brief_mod
+from slopgate.design import delta as design_delta
+from slopgate.design.house import house_tells
+from slopgate.design.frames import frame_failed
+from slopgate.design.learn import STAR_WEIGHT, TasteLedger
+from slopgate.design.recipes import PAGES as BRIEF_PAGES
 from slopgate.slop import (diagnose_html, load_labeled_corpus,
                             load_patterns, remediate_html)
 
@@ -86,6 +96,10 @@ _log = logging.getLogger("slopgate.broker")
 # Costly endpoints (clone + sandboxed PoC run, URL fetch) per client IP
 # per hour, on a public host only.
 _limiter = RateLimiter(int(env("RATE_LIMIT_PER_HOUR") or 30))
+# Cheap endpoints (brief, image search) and ratings get their own buckets, so a builder agent's
+# brief/check loop does not eat the costly-endpoint allowance, and ratings cannot be sprayed.
+_light_limiter = RateLimiter(int(env("LIGHT_RATE_LIMIT_PER_HOUR") or 120))
+_rating_limiter = RateLimiter(int(env("RATING_LIMIT_PER_HOUR") or 20))
 
 
 @app.exception_handler(RequestValidationError)
@@ -140,6 +154,12 @@ def _rate_limit(request: Request) -> None:
             f"rate limit: {_limiter.limit} verifications per hour per client "
             "on this public demo; run Polira locally (MCP/plugin) for more"))
 
+def _bucket_limit(request: Request, limiter: RateLimiter, what: str) -> None:
+    if public_mode() and not limiter.allow(_client_ip(request)):
+        raise HTTPException(status_code=429, detail=(
+            f"rate limit: {limiter.limit} {what} per hour per client on this public host; run Polira locally for more"))
+
+
 _STARTED = time.monotonic()
 _cache = Cache()
 _dedup = DedupAgent()
@@ -159,6 +179,10 @@ _judge = JudgeAgent()
 _store = make_store()  # Postgres when SLOPGATE_DATABASE_URL is set, else memory
 _builds = make_build_store()
 _feedback = make_feedback_store()
+# The taste ledger (design_brief genomes): the feedback table when DATABASE_URL is set, a JSON file when
+# SLOPGATE_TASTE_LEDGER_PATH is set, else process memory. Its own store instance, so the rebuild
+# feedback list in memory is never crowded out by ledger rows.
+_ledger = TasteLedger(make_taste_store())
 
 
 class ReportIn(BaseModel):
@@ -508,6 +532,25 @@ class FeedbackIn(BaseModel):
     rating: int = Field(strict=True, ge=1, le=5)  # strict: no true/false, no "4", no 4.5
 
 
+class BriefIn(BaseModel):
+    product: str = Field(min_length=2, max_length=300)
+    style: str | None = Field(default=None, max_length=80)
+    page: Literal[BRIEF_PAGES] = "landing"  # type: ignore[valid-type]
+    audience: str | None = Field(default=None, max_length=200)
+    genome_id: str | None = Field(default=None, max_length=24, pattern=r"^[0-9a-z]+-[0-9a-z]{3}$")
+
+
+class ImagesIn(BaseModel):
+    query: str = Field(min_length=2, max_length=100)
+    count: int = Field(default=4, strict=True, ge=1, le=8)
+
+
+class RateIn(BaseModel):
+    genome_id: str = Field(min_length=5, max_length=24, pattern=r"^[0-9a-z]+-[0-9a-z]{3}$")
+    stars: int = Field(strict=True, ge=1, le=5)  # strict: no true/false, no "4", no 4.5
+    note: str | None = Field(default=None, max_length=280)  # validated, never stored
+
+
 class HumanizeIn(BaseModel):
     text: str = Field(min_length=1, max_length=20_000)
 
@@ -703,11 +746,70 @@ def humanize_text(body: HumanizeIn, request: Request):
 
 @app.get("/api/v1/learning")
 def get_learning():
-    stats = _feedback.stats()
+    # Taste-ledger rows share the feedback table; their keys all contain ":" and are summarised under "taste".
+    stats = {k: v for k, v in _feedback.stats().items() if ":" not in k}
     return {"directions": {k: {"n": v["n"], "mean": round(v["sum"] / v["n"], 2)}
                            for k, v in sorted(stats.items()) if v["n"]},
             "total": sum(v["n"] for v in stats.values()),
-            "algorithm": builds.LEARNING_STATEMENT}
+            "algorithm": builds.LEARNING_STATEMENT,
+            "taste": _ledger.summary()}
+
+
+def _photo_search(query: str, count: int) -> list[dict]:
+    """Real photo URLs for the brief (looked up at call time so tests can stub photos.search_photos)."""
+    return design_brief_mod.photos.search_photos(query, count=count)
+
+
+def _run_brief(body: BriefIn, request: Request) -> dict:
+    _bucket_limit(request, _light_limiter, "briefs and image searches")
+    try:
+        return design_brief_mod.design_brief(body.product, body.style, body.page, body.audience,
+                                             genome_id=body.genome_id, ledger=_ledger, photo_search=_photo_search)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc))
+
+
+def _run_images(body: ImagesIn, request: Request) -> dict:
+    _bucket_limit(request, _light_limiter, "briefs and image searches")
+    try:
+        return design_brief_mod.find_images(body.query, body.count)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc))
+
+
+def _run_rate(body: RateIn, request: Request) -> dict:
+    gid = str(body.genome_id).strip().lower()
+    try:
+        genome = design_brief_mod.decode(gid)[0]
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc))
+    if gid not in _ledger.emitted:
+        raise HTTPException(status_code=400, detail="genome_id: this server never issued that brief; rate a page built from a design_brief it returned")
+    _bucket_limit(request, _rating_limiter, "ratings")
+    _ledger.rate(gid, genome, body.stars)
+    return {"stored": True, "genome_id": gid, "stars": body.stars, "note_stored": False,
+            "weight": f"counts {STAR_WEIGHT}x a check_site score"}
+
+
+@app.post("/api/v1/brief")
+def post_brief(body: BriefIn, request: Request):
+    """Art direction for a new page: genome id, palette, fonts, CSS, motion, SVG art, guardrails, loop."""
+    return _run_brief(body, request)
+
+
+@app.get("/api/v1/images")
+def get_images(request: Request, query: str = Query(min_length=2, max_length=100), count: int = Query(4, ge=1, le=8)):
+    return _run_images(ImagesIn(query=query, count=count), request)
+
+
+@app.post("/api/v1/images")
+def post_images(body: ImagesIn, request: Request):
+    return _run_images(body, request)
+
+
+@app.post("/api/v1/rate", status_code=201)
+def post_rate(body: RateIn, request: Request):
+    return _run_rate(body, request)
 
 
 # ---------------------------------------------------------------------------
@@ -718,6 +820,16 @@ MAX_MCP_BODY_BYTES = 2_500_000
 _URL_OR_HTML = {"type": "object", "properties": {
     "url": {"type": "string", "description": "Public http(s) address of the page."},
     "html": {"type": "string", "description": "The page's HTML, pasted, instead of an address."}}}
+_CHECK_SCHEMA = {"type": "object", "properties": {
+    **_URL_OR_HTML["properties"],
+    "genome_id": {"type": "string", "description": "The genome_id from design_brief, when the page was built from "
+                                                   "one: returns the pass number and a surgical delta in its tokens."}}}
+_BRIEF_SCHEMA = {"type": "object", "required": ["product"], "properties": {
+    "product": {"type": "string", "description": "What the page is for, in a few words (2-300 characters)."},
+    "style": {"type": "string", "description": "Optional style words, e.g. 'pixel', 'neon y2k', 'retro cassette'."},
+    "page": {"type": "string", "enum": list(BRIEF_PAGES), "default": "landing"},
+    "audience": {"type": "string", "description": "Optional: who it is for."},
+    "genome_id": {"type": "string", "description": "Optional: an earlier brief's genome_id, to get that exact brief again."}}}
 _FIX_SCHEMA = {"type": "object", "properties": {
     **_URL_OR_HTML["properties"],
     "variation": {"type": "integer", "minimum": 0, "maximum": 50, "default": 0,
@@ -728,15 +840,27 @@ _FIX_SCHEMA = {"type": "object", "properties": {
                             "auto = keep when the page has its own styling."}}}
 
 
-def _check_site(body: DiagnoseIn, request: Request) -> str:
-    """Content problems plus failed design checks, each with its fix, as text."""
+def _check_site(body: DiagnoseIn, request: Request, genome_id: str | None = None) -> str:
+    """Content problems, failed design checks and AI house-style tells, each with its fix, as text.
+    With a design_brief genome_id: the inner loop (pass number, finding count, surgical delta)."""
     if not body.url and not body.html:
         raise HTTPException(status_code=400, detail="supply url or html")
+    if genome_id is not None:
+        try:
+            design_brief_mod.decode(genome_id)
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc))
     _check_html_size(body.html)
     _rate_limit(request)
     html, target = _fetch(body.url) if body.url else (body.html, None)
     slop = diagnose_html(html, url=target or None, patterns=load_patterns())
-    return builds.check_text(slop, _design_before(html, target), builds.taste_of(html))
+    if genome_id is not None:
+        content = [{"rule": f"content:{f.get('name')}", "where": str((f.get("evidence") or [""])[0])[:100],
+                    "do": str(f.get("fix") or ""), "css": None} for f in (slop.get("findings") or [])[:8]]
+        return design_delta.check_text(design_delta.check_genome(html, genome_id, _ledger, extra=content))
+    design = _design_before(html, target)
+    design = {**design, "failed": [*(design.get("failed") or []), *frame_failed(html)]}
+    return builds.check_text(slop, design, builds.taste_of(html), house_tells(html))
 
 
 def _design_before(html: str, source_url: str | None) -> dict:
@@ -773,6 +897,25 @@ def _mcp_tools(request: Request) -> dict[str, Tool]:
     def fix_writing(a: dict) -> str:
         return builds.writing_text(_run_humanize(HumanizeIn(text=a.get("text") or ""), request))
 
+    def check_site(a: dict) -> str:
+        gid = a.get("genome_id")
+        if gid is not None and not isinstance(gid, str):
+            raise ToolFailure("invalid arguments: genome_id must be a string")
+        return _check_site(DiagnoseIn(url=a.get("url"), html=a.get("html")), request, gid or None)
+
+    def brief(a: dict) -> str:
+        return _run_brief(BriefIn(product=a.get("product") or "", style=a.get("style") or None,
+                                  page=a.get("page") or "landing", audience=a.get("audience") or None,
+                                  genome_id=a.get("genome_id") or None), request)["text"]
+
+    def images(a: dict) -> str:
+        return _run_images(ImagesIn(query=a.get("query") or "", count=a.get("count", 4)), request)["text"]
+
+    def rate(a: dict) -> str:
+        out = _run_rate(RateIn(genome_id=a.get("genome_id") or "", stars=a.get("stars"), note=a.get("note")), request)
+        return (f"Stored {out['stars']} stars for genome {out['genome_id']} ({out['weight']}). "
+                "The note was read for validation only and not stored.")
+
     tools = [
         Tool("fix_site", "Fix and redesign a website",
              "Use when the user shares a website address or pasted page and wants it fixed, redesigned "
@@ -784,8 +927,7 @@ def _mcp_tools(request: Request) -> dict[str, Tool]:
              "Use when you have just written or changed a web page and want to know if it is good "
              "enough to show, or when the user wants a list of what is wrong with a page. Lists each "
              "problem with how to fix it so you can change your own code and check again. Changes nothing.",
-             _URL_OR_HTML,
-             guarded(lambda a: _check_site(DiagnoseIn(url=a.get("url"), html=a.get("html")), request))),
+             _CHECK_SCHEMA, guarded(check_site)),
         Tool("fix_writing", "Rewrite text so people can read it",
              "Use when the user wants text rewritten so people can read it: plainer words, shorter "
              "sentences, no buzzwords. It never adds facts. Returns the new text, a numbered list of "
@@ -793,6 +935,29 @@ def _mcp_tools(request: Request) -> dict[str, Tool]:
              {"type": "object", "required": ["text"], "properties": {
                  "text": {"type": "string", "description": "The text to rewrite (up to 20,000 characters)."}}},
              guarded(fix_writing)),
+        Tool("design_brief", "Get an art direction before building a page",
+             "Call FIRST when you are about to build or redesign a web page. Returns one fresh art direction: "
+             "a genome_id, palette (AA-checked hex), Google fonts link, CSS tokens, base and grid CSS, a layout "
+             "plan, reduced-motion-safe motion code, finished inline SVG art, photo search queries, banned "
+             "patterns and the loop. Build from it, then call check_site with the same genome_id.",
+             _BRIEF_SCHEMA, guarded(brief), read_only=False),
+        Tool("find_images", "Find free photos for a page",
+             "Search CC0 and public-domain photos (Openverse). Put the subject noun first ('bread loaf', not "
+             "'fresh bread'). Returns url, size, licence and a credit_html line for each photo; says plainly "
+             "when nothing was found. Changes nothing.",
+             {"type": "object", "required": ["query"], "properties": {
+                 "query": {"type": "string", "description": "What is in the picture, subject noun first."},
+                 "count": {"type": "integer", "minimum": 1, "maximum": 8, "default": 4}}},
+             guarded(images)),
+        Tool("rate_design", "Send the user's rating of a design",
+             "After the user has seen a page built from a design_brief, send their 1-5 stars with the "
+             "genome_id. Ratings count three times a check_site score in what future briefs favour. The "
+             "optional note (280 characters) is validated and NOT stored.",
+             {"type": "object", "required": ["genome_id", "stars"], "properties": {
+                 "genome_id": {"type": "string", "description": "The genome_id from design_brief."},
+                 "stars": {"type": "integer", "minimum": 1, "maximum": 5},
+                 "note": {"type": "string", "maxLength": 280, "description": "Optional; not stored."}}},
+             guarded(rate), read_only=False),
         Tool("verify_report", "Verify a bug report",
              "Checks an AI-written bug or vulnerability report against the repo at the cited commit "
              "and returns a signed verdict: CONFIRMED, UNCONFIRMED, HALLUCINATED or DUPLICATE, with the "
@@ -815,7 +980,7 @@ def mcp_get():
     # Stateless server: no event stream to open. Spec-compliant answer for GET.
     return JSONResponse(status_code=405, headers={"Allow": "POST"}, content={
         "detail": "Polira MCP endpoint: POST JSON-RPC 2.0 here (MCP Streamable HTTP, stateless).",
-        "tools": ["fix_site", "check_site", "fix_writing", "verify_report"]})
+        "tools": ["fix_site", "check_site", "fix_writing", "design_brief", "find_images", "rate_design", "verify_report"]})
 
 
 @app.post("/mcp")

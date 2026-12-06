@@ -1,0 +1,12 @@
+{
+  "_note": "Round 2 numbers from docs/AB-RESULTS.md (24 requests, Claude Haiku alone vs with Polira). Edit here to update the home page.",
+  "source": "docs/AB-RESULTS.md, round 2",
+  "stats": [
+    { "label": "Impeccable findings per page (lower is better)", "alone": "19.92", "polira": "9.04" },
+    { "label": "Headlines in a default font", "alone": "7", "polira": "0" },
+    { "label": "Different headline fonts across 24 pages", "alone": "13", "polira": "24" },
+    { "label": "Blind comparisons won by Polira", "alone": "", "polira": "26 of 48" },
+    { "label": "Cost per page, USD", "alone": "0.0123", "polira": "0.1796" }
+  ],
+  "limits": "Judged by two language models (Claude Opus and Sonnet), not people. 24 requests is a small sample. Polira costs about 15 times more per page and takes 3 to 4 times longer. 26 of 48 is a small edge, not a clear win."
+}

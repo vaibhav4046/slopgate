@@ -50,7 +50,7 @@ The rebuild takes a slop page and returns a cleaner page built only from what th
 
 `python scripts/rebuild_bench.py 3`: 122 pages (12 fictional, 110 real), all 122 rebuilt and gated, 0 run errors.
 The earlier run under stricter v1 rules (52 -> 107 PASS of 108, errors 79 -> 1) is kept as
-`docs/REBUILD-RESULTS.v1-prior-rules.json`; the gate rules were relaxed since (see `docs/REAL-VS-SLOP.md`), so the two are not comparable.
+`docs/archive/REBUILD-RESULTS.v1-prior-rules.json`; the gate rules were relaxed since (see `docs/archive/REAL-VS-SLOP.md`), so the two are not comparable.
 
 | | pages | gate PASS before -> after | gate errors before -> after | gate warnings before -> after |
 |---|---|---|---|---|

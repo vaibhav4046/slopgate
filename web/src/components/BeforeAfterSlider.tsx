@@ -6,7 +6,9 @@ import Image from "next/image";
 const KEY_STEP = 5;
 
 /** Draggable divider over two images. The divider is a slider: arrow keys, Home and End move it. */
-export default function BeforeAfterSlider({ title, before, after }: { title: string; before: string; after: string }) {
+type Props = { title: string; before: string; after: string; beforeLabel?: string; afterLabel?: string };
+
+export default function BeforeAfterSlider({ title, before, after, beforeLabel = "Before", afterLabel = "After" }: Props) {
   const [pos, setPos] = useState(50);
   const box = useRef<HTMLDivElement>(null);
 
@@ -28,17 +30,17 @@ export default function BeforeAfterSlider({ title, before, after }: { title: str
         if (e.currentTarget.hasPointerCapture(e.pointerId)) move(e.clientX);
       }}
     >
-      <Image src={after} alt={`After: ${title}`} fill unoptimized sizes="(min-width: 1024px) 480px, 100vw" className="object-cover object-top" draggable={false} />
+      <Image src={after} alt={`${afterLabel}: ${title}`} fill unoptimized sizes="(min-width: 1024px) 480px, 100vw" className="object-cover object-top" draggable={false} />
       <div className="absolute inset-0" style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}>
-        <Image src={before} alt={`Before: ${title}`} fill unoptimized sizes="(min-width: 1024px) 480px, 100vw" className="object-cover object-top" draggable={false} />
+        <Image src={before} alt={`${beforeLabel}: ${title}`} fill unoptimized sizes="(min-width: 1024px) 480px, 100vw" className="object-cover object-top" draggable={false} />
       </div>
-      <span className="pointer-events-none absolute left-2 top-2 rounded-full bg-black/70 px-2.5 py-1 text-[12px] font-semibold text-cream">Before</span>
-      <span className="pointer-events-none absolute right-2 top-2 rounded-full bg-gate px-2.5 py-1 text-[12px] font-semibold text-black">After</span>
+      <span className="pointer-events-none absolute left-2 top-2 rounded-full bg-black/70 px-2.5 py-1 text-[12px] font-semibold text-cream">{beforeLabel}</span>
+      <span className="pointer-events-none absolute right-2 top-2 rounded-full bg-gate px-2.5 py-1 text-[12px] font-semibold text-black">{afterLabel}</span>
       <div className="pointer-events-none absolute inset-y-0 w-0.5 bg-gate" style={{ left: `${pos}%` }} />
       <div
         role="slider"
         tabIndex={0}
-        aria-label={`Compare before and after: ${title}`}
+        aria-label={`Compare ${beforeLabel} and ${afterLabel}: ${title}`}
         aria-orientation="horizontal"
         aria-valuemin={0}
         aria-valuemax={100}

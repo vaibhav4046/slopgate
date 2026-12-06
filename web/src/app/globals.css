@@ -20,8 +20,8 @@
 }
 
 @theme {
-  --font-display: var(--font-inter-tight), system-ui, sans-serif;
-  --font-sans: var(--font-inter-tight), system-ui, sans-serif;
+  --font-display: var(--font-archivo), system-ui, sans-serif;
+  --font-sans: var(--font-archivo), system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", monospace;
 
   /* Black + tiger yellow. Token names kept so every page flips at once. */
@@ -41,15 +41,11 @@
   --color-verdict-duplicate: #b7a8ff;
 }
 
-/* The gradient sits on <html>, so the gold wave canvas (fixed, z-index -10) paints above it and below the
-   page. Without WebGL the canvas stays empty and this gradient is what shows. */
+/* The ground colour sits on <html>, so the gold wave canvas (fixed, z-index -10) paints above it and below
+   the page. Without WebGL the canvas stays empty and this solid ground is what shows. */
 html {
   scroll-behavior: smooth;
-  background:
-    radial-gradient(900px 520px at 78% -8%, rgba(255, 214, 10, 0.16), transparent 62%),
-    radial-gradient(700px 480px at -6% 38%, rgba(255, 214, 10, 0.07), transparent 60%),
-    #070707;
-  background-attachment: fixed;
+  background: #070707;
 }
 
 body {
@@ -181,4 +177,24 @@ summary {
 /* programmatic focus targets (result heading) do not need a ring */
 [tabindex="-1"]:focus-visible {
   outline: none;
+}
+
+/* Home: the session replay types itself in, one line after another. Still for reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .session-line {
+    opacity: 0;
+    transform: translateY(6px);
+    animation: session-in 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+}
+@keyframes session-in {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Big headings use Archivo's wide cut: a voice of its own, not the usual landing-page face. */
+.display-wide {
+  font-stretch: 118%;
 }

@@ -23,7 +23,7 @@ so.
 | Labeled corpus | **47 items: 31 slop / 16 real** | `backend/data/slop-corpus-labeled.json`; `docs/CORPUS-LABELED-REPORT.md` | `len(json.load(...)['items'])` → 47; 31/16 by label |
 | Candidates examined / excluded (labeled) | 70 / 23 | same file, `metadata.counts` | `metadata.counts` |
 | Labeled confidence | 36 high / 10 medium / 1 low | same file | count by `confidence` |
-| **Do NOT add 47 to 146** | — | `docs/CORPUS-LABELED-INTEGRATION.md` | The labeled items re-examine sources that overlap the v1/v2 samples by design. |
+| **Do NOT add 47 to 146** | — | `docs/archive/CORPUS-LABELED-INTEGRATION.md` | The labeled items re-examine sources that overlap the v1/v2 samples by design. |
 
 Two dated findings that shape every corpus claim:
 
@@ -110,7 +110,7 @@ treat the figure as indicative.
 
 ## 4. End-to-end autonomous run — proved, not asserted
 
-Source: `scripts/e2e-autonomous.py`, `docs/E2E-AUTONOMOUS.md`,
+Source: `scripts/e2e-autonomous.py`, `docs/archive/E2E-AUTONOMOUS.md`,
 `docs/e2e-run-2026-12-02.json` (2 Dec 2026).
 
 - **15/15** cases correct, 0 mismatches, **15 receipts verified
@@ -214,11 +214,11 @@ invented to replace what was removed.
 
 ## 7b. Claude Code workflow and control experiment
 
-- Session audit of this project's own build transcript (8 UNSUPPORTED test-total claims disclosed, not hidden): `docs/AGENT-SESSION-WORKFLOW.md`, `docs/SESSION-AUDIT-BUILD.json`.
-- Control experiment, 30 respected sites vs the slop sample: the gate does not separate them (17% vs 16% FAIL), the marker engine separates weakly (median 10 vs 15): `docs/REAL-VS-SLOP.md`, `docs/CONTROL-RESULTS.json`, `docs/CONTROL-MARKER-SCORES.json`.
+- Session audit of this project's own build transcript (8 UNSUPPORTED test-total claims disclosed, not hidden): `docs/archive/AGENT-SESSION-WORKFLOW.md`, `docs/archive/SESSION-AUDIT-BUILD.json`.
+- Control experiment, 30 respected sites vs the slop sample: the gate does not separate them (17% vs 16% FAIL), the marker engine separates weakly (median 10 vs 15): `docs/archive/REAL-VS-SLOP.md`, `docs/CONTROL-RESULTS.json`, `docs/CONTROL-MARKER-SCORES.json`.
 - Claim-vs-reality audit run on the synthetic fixture `backend/tests/fixtures/audit/liar.html` (5 Dec 2026; 5 errors, 1 warning; command and verbatim output): `docs/evidence/audit-liar-fixture.md`. This is the card on the landing page.
 - Slop-in / premium-out pairs re-gated under the final rules on 5 Dec 2026 (0/12 slop pages PASS, 12/12 rebuilt pages PASS with 0 errors and 0 warnings): `docs/SLOP-TO-PREMIUM.json`. The screenshots in `examples/slop-to-premium/shots/` were not regenerated for this re-run.
-- Measured throughput (one core): `docs/THROUGHPUT.json`. Sources for the size of the problem: `docs/RESEARCH-REAL-VS-SLOP.md`.
+- Measured throughput (one core): `docs/THROUGHPUT.json`. Sources for the size of the problem: `docs/archive/RESEARCH-REAL-VS-SLOP.md`.
 
 ## 8. What is NOT claimed
 

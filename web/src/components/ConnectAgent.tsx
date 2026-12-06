@@ -176,7 +176,7 @@ export default function ConnectAgent() {
 
             <div className="mt-5">
               <CopyRow label="MCP link" value={MCP_URL} />
-              <p className="mt-2 text-[13px] text-muted">Then ask your agent to fix your site, and give it the address.</p>
+              <p className="mt-2 text-[13px] text-muted">Then ask your agent to build a page and to use Polira&apos;s design_brief and check_site tools.</p>
             </div>
 
             <ul className="mt-5">
@@ -242,7 +242,7 @@ export default function ConnectAgent() {
             </ul>
 
             <p className="mt-4 border-t border-gate/15 pt-4 text-[12px] leading-relaxed text-muted">
-              Pages you send are stored, and anyone with the preview link can read them, so send nothing private. You
+              check_site does not keep your page; it stores pass counts and scores for the brief. The older fix_site tool on the same link stores the pages it rebuilds where anyone with the preview link can read them, so send nothing private there. You
               can also run Polira on your own machine (see the repo). Logos belong to their owners and only show which tools this works with.
             </p>
           </div>

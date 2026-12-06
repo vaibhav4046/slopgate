@@ -1,12 +1,25 @@
 {
   "name": "slopgate-remote",
-  "description": "Polira over remote MCP: fix_site, check_site, fix_writing, verify_report. Nothing to install locally. verify_report stores reports on a public host, so send nothing private.",
-  "version": "0.3.0",
-  "author": { "name": "Vaibhav Lalwani", "url": "https://github.com/vaibhav4046" },
+  "description": "Polira design harness over remote MCP: design_brief, find_images, check_site and rate_design give your agent a design direction, CC0 photos, guardrails and a check loop while it builds a page. Nothing to install locally. Polira was formerly SlopGate; ids keep the old name.",
+  "version": "0.4.0",
+  "author": {
+    "name": "Vaibhav Lalwani",
+    "url": "https://github.com/vaibhav4046"
+  },
   "repository": "https://github.com/vaibhav4046/slopgate",
   "license": "MIT",
-  "keywords": ["verification", "bug-reports", "ai-slop", "mcp", "remote"],
+  "keywords": [
+    "design",
+    "web-design",
+    "frontend",
+    "mcp",
+    "remote",
+    "anti-slop"
+  ],
   "mcpServers": {
-    "polira": { "type": "http", "url": "https://slopgate-api.vercel.app/mcp" }
+    "polira": {
+      "type": "http",
+      "url": "https://slopgate-api.vercel.app/mcp"
+    }
   }
 }

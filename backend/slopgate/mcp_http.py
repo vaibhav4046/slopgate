@@ -18,8 +18,13 @@ LATEST_PROTOCOL = "2025-06-18"
 SUPPORTED_PROTOCOLS = ("2025-06-18", "2025-03-26", "2024-11-05")
 SERVER_INFO = {"name": "polira", "title": "Polira", "version": "0.1.0"}
 INSTRUCTIONS = (
-    "Polira fixes web pages and checks bug reports. "
-    "Use fix_site when the user shares a website address or pasted page and wants it fixed, "
+    "Polira is a design harness: it gives you art direction, real photos and a check loop so the "
+    "pages you build look made for their product, not like a template. "
+    "Before building or redesigning a page, call design_brief: it returns one art direction with a genome_id. "
+    "Build from it, use find_images for its photo queries, then call check_site with the html and the "
+    "genome_id; apply exactly the surgical delta it returns and check again, stopping when clean or "
+    "after 3 passes. Show the user the page, ask for 1-5 stars and send them with rate_design. "
+    "Other tools: use fix_site when the user shares a website address or pasted page and wants it fixed, "
     "redesigned or made production quality: it returns a link to the rebuilt page. Give the user "
     "that link and ask them the questions it lists; only they can supply those answers, so never "
     "make them up. Call it again with variation=1, 2, 3 for a different design, or pass the "

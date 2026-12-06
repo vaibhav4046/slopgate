@@ -149,10 +149,12 @@ def fix_text(s: dict) -> str:
     return "\n".join(lines)
 
 
-def check_text(slop: dict, design: dict, taste: dict | None = None) -> str:
-    """Compact text for an agent after check_site: findings and failed design checks, each with its fix."""
+def check_text(slop: dict, design: dict, taste: dict | None = None, tells: list[dict] | None = None) -> str:
+    """Compact text for an agent after check_site: findings, failed design checks and AI house-style tells
+    (design/house.py), each with its fix."""
     findings = slop.get("findings") or []
     failed = _failed(design.get("failed"))
+    tells = tells or []
     lines = [f'Slop score: {slop.get("slop_score")} ({slop.get("band")}), lower is better.',
              f'Design score: {design.get("score")} out of 100, higher is better.']
     if taste and taste["in_domain"]:
@@ -170,7 +172,9 @@ def check_text(slop: dict, design: dict, taste: dict | None = None) -> str:
         lines += [f'- {_clip(f["message"], 160)} -> fix: {_clip(f["fix"], 200)}' for f in failed[:MAX_CHECK_DESIGN]]
         if len(failed) > MAX_CHECK_DESIGN:
             lines.append(f"- ...and {len(failed) - MAX_CHECK_DESIGN} more")
-    if not findings and not failed:
+    lines.append(f"AI house style: house-style tells: {len(tells)} (the look most model-built pages share).")
+    lines += [f'- {t["message"]} ({_clip("; ".join(t["evidence"]), 80)}) -> fix: {_clip(t["fix"], 200)}' for t in tells]
+    if not findings and not failed and not tells:
         lines.append("Nothing to fix.")
     else:
         lines.append(CHECK_NEXT)

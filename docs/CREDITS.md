@@ -82,7 +82,7 @@ These rule lists were fetched live on 2 Dec 2026 and mapped onto
 Polira's 32 mined markers — 17 corroborated, 6 adjacent, 9 mined
 only. They contributed no code and no patterns to the corpus (a
 pattern enters only with K≥2 mined examples). Full mapping in
-`docs/SAVED-POSTS-INTEGRATION.md`.
+`docs/archive/SAVED-POSTS-INTEGRATION.md`.
 
 - **antislop** (`miqdadbadjuber/anti-slop`) — 40 rules R-01–R-40,
   `skills/antislop/SKILL.md`.
