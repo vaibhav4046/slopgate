@@ -163,3 +163,15 @@ def test_edits_skip_tags_that_cannot_be_located():
     assert a11y_edits(Doc('<html><body><div style="overflow:auto">x</div></body></html>'), "scrollable-focusable") == [
         ['<div style="overflow:auto">', '<div style="overflow:auto" tabindex="0" role="region" aria-label="Scrollable content">']]
     assert a11y_edits(d, "contrast-aa") == []
+
+
+# ---- real-links: in-page anchors
+
+def test_real_links_flags_anchor_with_no_target():
+    ev = run("real-links", '<a href="#pricing">Pricing</a><section id="plans"></section>')
+    assert ev and "#pricing" in ev[0]
+
+
+def test_real_links_accepts_existing_id_name_and_top():
+    body = '<a href="#plans">Plans</a><a href="#old">Old</a><a href="#top">Top</a><section id="plans"></section><a name="old"></a>'
+    assert not run("real-links", body)

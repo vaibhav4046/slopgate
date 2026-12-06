@@ -14,12 +14,12 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://slopgate-ten.vercel.app"),
-  title: "Polira: pages your AI agent builds that everyone can use",
+  title: "Polira: an accessibility harness for AI coding agents",
   description:
     "Polira is an MCP harness for AI coding agents. Your agent builds the page; Polira checks it against WCAG 2.2 AA, hands back exact fixes, and lets you hear it the way a blind visitor does.",
   openGraph: {
     title: "Polira",
-    description: "Your agent builds the page. Polira makes sure everyone can use it.",
+    description: "Your agent builds the page. Polira checks it for accessibility barriers and tells it what to fix.",
     type: "website",
     images: [{ url: "/og.png", width: 1200, height: 630, alt: "Polira" }],
   },

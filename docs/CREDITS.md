@@ -42,6 +42,15 @@ Polira is not a fork of any of them.
 | puppeteer-core | ^26.0.0 | Screenshots + demo-video frame capture (dev) | Apache 2.0 |
 | eslint / eslint-config-next | ^9.39.5 / ^16.4.6 | Lint (dev) | MIT |
 
+## Measurement tools (benchmarks only, not part of Polira)
+
+| Tool | Used for |
+|---|---|
+| axe-core 4.14.1 (Deque, MPL-2.0) | Accessibility measurement of every benchmark page, and the checker in the round-7 axe-loop arm |
+| pa11y 8 with HTML_CodeSniffer (Squiz, BSD-3) | Independent second engine in round 7 (`benchmarks/ab7/htmlcs_run.mjs`); not pinned in the repo, run with `npm i pa11y@8` |
+| Playwright (Microsoft, Apache-2.0) | Page loading, screenshots and the keyboard check |
+| Impeccable 4.13.2 (pbakaus/impeccable, Apache-2.0) | Outside design detector |
+
 ## Design inputs (not dependencies — nothing installed)
 
 These shaped the landing page, dashboard and Slop Diagnosis

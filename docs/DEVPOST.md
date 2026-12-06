@@ -8,7 +8,7 @@ Every number here comes from `docs/AB-RESULTS.md` or `docs/HARNESS.md`. Polira w
 
 ## Tagline
 
-Your agent builds the page. Polira makes sure everyone can use it, and lets you hear it the way a blind visitor does.
+Your agent builds the page. Polira checks it for accessibility barriers, returns exact fixes, and lets you hear it the way a blind visitor does.
 
 ## Inspiration
 
@@ -62,7 +62,7 @@ Round 6 (the version we ship), 24 requests, Claude Haiku 5.5, accessibility meas
 - Pages with no serious or critical WCAG violations: **4 of 24** for Haiku alone, **16 of 24** when Haiku is asked for WCAG AA, **23 of 24** with Polira under the same ask.
 - Failing elements per page: 5.25 alone, 0.33 asked, 0.04 with Polira.
 - Design held up: the outside detector Impeccable found 8 problems per page with Polira against 16.91 for the WCAG-asked page; 0 headlines in a default font; real photos on 12 pages. Blind judges preferred the Polira page in 26 of 48 comparisons, about even.
-- Cost: $0.24 a page with Polira against $0.033 for asking, about 7 times as much, and about 2.3 times the time.
+- Cost: in round 6, $0.24 a page with Polira against $0.033 for asking (about 7 times as much, about 2.3 times the time). In round 7 (new requests, built from scratch) Polira cost 2.8 times asking and 2.2 times an axe-core loop. The two rounds are different tasks, so use the ratio within a round, not the dollar figures across rounds.
 <!-- RESULTS:END -->
 
 - We published every round, including the one we lost and the one where our own fix broke pages.

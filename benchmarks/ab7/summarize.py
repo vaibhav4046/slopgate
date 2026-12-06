@@ -79,3 +79,14 @@ for s in ARMS:
             counts.append(len(j) if isinstance(j, list) else len(j.get("findings") or j.get("issues") or []))
     if counts:
         print(f"{s} Impeccable findings per page: {sum(counts) / len(counts):.2f} ({sum(1 for c in counts if c)} of {len(counts)} pages with any)")
+
+
+# Second engine (HTML_CodeSniffer via pa11y, htmlcs_run.mjs): pages with zero errors, and clean on both engines.
+print()
+hc = {s: {i: json.loads((D / "runs" / i / s / "htmlcs.json").read_text(encoding="utf8"))["errors"]
+          for i in usable if (D / "runs" / i / s / "htmlcs.json").exists()} for s in ARMS}
+for s in ARMS:
+    if len(hc[s]) == len(usable):
+        both = sum(1 for i in usable if hc[s][i] == 0 and not res[s][i])
+        print(f"{s} HTML_CodeSniffer: {sum(1 for i in usable if hc[s][i] == 0)} of {len(usable)} pages with no errors; "
+              f"{both} clean on axe and HTML_CodeSniffer")

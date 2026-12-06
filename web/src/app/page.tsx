@@ -97,7 +97,7 @@ export default function Home() {
     <>
       <section className="mx-auto max-w-6xl px-5 pb-20 pt-14 sm:pt-20">
         <h1 className="display-wide max-w-4xl font-display text-[40px] font-extrabold leading-[0.98] tracking-[-0.045em] text-balance sm:text-[58px] lg:text-[68px]">
-          Your agent builds the page. <span className="text-gate">Polira makes sure everyone can use it.</span>
+          Your agent builds the page. <span className="text-gate">Polira checks it and tells it what to fix.</span>
         </h1>
         <div className="mt-10 grid items-start gap-12 lg:grid-cols-[1fr_minmax(0,30rem)] lg:gap-16">
           <div>

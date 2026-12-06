@@ -113,7 +113,7 @@ Solo, with AI assistance: Claude Code wrote most of the code under the author's 
 - **The judges are language models** (Claude Opus and Claude Sonnet), not people.
 - **24 pages** is a small sample. A swing of 2 or 3 pages moves the result.
 - **First screen only.** The judges saw the first screen at desktop size.
-- **Cost and time.** In round 6 a Polira run costs about 7 times as much as asking Haiku for WCAG AA ($0.24 against $0.033 a page) and takes about 2.3 times as long, because the model reads a brief and checks its work. Against Haiku with no accessibility ask it is about 20 times ($0.012 a page).
+- **Cost and time.** In round 6 a Polira run costs about 7 times as much as asking Haiku for WCAG AA ($0.24 against $0.033 a page) and takes about 2.3 times as long, because the model reads a brief and checks its work. Against Haiku with no accessibility ask it is about 20 times ($0.012 a page). In round 7 (new requests, built from scratch) it was 2.8 times asking and 2.2 times an axe-core loop; the dollar figures are not comparable across rounds, only the ratios within one.
 - **The check is static.** `check_site` reads HTML and CSS; it is not a browser. A clean result means the rules pass, not that the design is good. The stars are the only taste signal.
 - **The canon is hand-written,** our reading of each style, not learned.
 - **Shared, in-memory state.** The recent-genome history and rate limits live in process memory and reset on restart. Ratings are not authenticated; a per-IP rate limit is the only guard.

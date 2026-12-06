@@ -704,14 +704,23 @@ def _purpose(d: Doc):
     return bad[:8]
 
 
-@rule("real-links", 4, "Links that go nowhere (href=\"#\", empty or javascript:).",
-      "Link to a real URL, or use a <button> for an action.", "Polira gate stub-link")
+@rule("real-links", 4, "Links that go nowhere (href=\"#\", empty, javascript: or an in-page #id that does not exist).",
+      "Link to a real URL, use a <button> for an action, or add the id the link points to.", "Polira gate stub-link")
 def _real(d: Doc):
     links = [n for n in d.find("a") if "href" in n.attrs and not d.hidden(n)]
     if not links:
         return None
+    ids = {n.attrs[k] for n in d.nodes for k in ("id", "name") if n.attrs.get(k)}
+
+    def dead(href: str) -> bool:
+        href = href.strip()
+        if re.fullmatch(r"#|\s*|javascript:.*", href, re.I):
+            return True
+        frag = href[1:] if href.startswith("#") else ""
+        return bool(frag) and frag.lower() != "top" and frag not in ids  # "#top" scrolls to the top by the HTML spec
+
     return [f"{_short(_acc_name(d, n) or '(empty)', 24)} -> {n.attrs['href'] or '(empty)'}" for n in links
-            if re.fullmatch(r"#|\s*|javascript:.*", n.attrs["href"].strip(), re.I)][:8]
+            if dead(n.attrs["href"])][:8]
 
 
 @rule("form-labels", 3, "Form controls or buttons without an accessible name.",
