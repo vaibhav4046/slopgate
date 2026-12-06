@@ -2,7 +2,7 @@
 
 **An accessibility and design harness for AI coding agents. The agent's model builds the page; Polira checks it against WCAG 2.2 AA, hands back exact fixes, lets you hear it the way a screen-reader user does, and gives it a real design direction, over MCP.**
 
-Claude Haiku alone built 24 pages: 20 had serious or critical WCAG failures (axe-core). Asked to meet WCAG AA, 8 still did. With Polira, 1 did. That was on the requests Polira was tuned on. On 24 new requests (round 7), asking left 9 of 24 pages failing, and a plain axe-core loop and Polira each got to 0 to 2: **Polira matches an axe-core loop on accessibility, it does not beat it, and it costs about 2 to 3 times as much** (`docs/AB-RESULTS.md`). What it adds is one hosted URL any MCP client can use with nothing to install, a screen-reader readout of the page, and a design direction whose benefit we have not shown in blind judging.
+Claude Haiku alone built 24 pages: 20 had serious or critical WCAG failures (axe-core). Asked to meet WCAG AA, 8 still did. With Polira, 1 did. That was on the requests Polira was tuned on. On 24 new requests (round 7), asking left 9 of 24 pages failing, and a plain axe-core loop and Polira each got to 0 to 2: **an axe-core loop did as well or slightly better on accessibility, at about half the cost** (`docs/AB-RESULTS.md`). What it adds is one hosted URL any MCP client can use with nothing to install, a screen-reader readout of the page, and a design direction whose benefit we have not shown in blind judging.
 
 Polira was formerly SlopGate. The repo, package, URLs and env vars still use the old name (`vaibhav4046/slopgate`, `slopgate-ten.vercel.app`, `slopgate-api.vercel.app`, the Python package `slopgate`, `SLOPGATE_*`).
 

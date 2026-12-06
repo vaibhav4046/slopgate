@@ -30,7 +30,7 @@ const STEPS: [string, string, string][] = [
 ];
 
 const WILL_NOT = [
-  "It does not write your words or invent reviews, prices or figures. The check flags claims nothing on the page backs up.",
+  "It does not write your words or invent reviews, prices or figures. The older content check flags some unsupported claims, such as bare statistics, but not all of them.",
   "It does not read your files or run code. Your agent sends only what it chooses: what you are building, a style, and the page when it checks it.",
   "It has no model of its own. Your agent does the writing; Polira gives it direction, assets and checks.",
   "It does not make a page fully WCAG conformant. Automated checks catch only part of WCAG; test with real people and assistive technology too.",

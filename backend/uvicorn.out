@@ -1,41 +1,411 @@
-INFO:     127.0.0.1:57359 - "GET /api/v1/health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:54799 - "GET /health HTTP/1.1" 404 Not Found
-INFO:     127.0.0.1:54801 - "POST /mcp HTTP/1.1" 200 OK
-INFO:     127.0.0.1:54801 - "POST /mcp HTTP/1.1" 200 OK
-INFO:     127.0.0.1:54801 - "POST /mcp HTTP/1.1" 202 Accepted
-INFO:     127.0.0.1:54801 - "GET /mcp HTTP/1.1" 405 Method Not Allowed
-INFO:     127.0.0.1:54804 - "POST /mcp HTTP/1.1" 200 OK
-INFO:     127.0.0.1:54801 - "POST /mcp HTTP/1.1" 200 OK
-INFO:     127.0.0.1:63503 - "GET /health HTTP/1.1" 404 Not Found
-INFO:     127.0.0.1:54333 - "GET /health HTTP/1.1" 404 Not Found
-INFO:     127.0.0.1:50760 - "POST /mcp HTTP/1.1" 200 OK
-INFO:     127.0.0.1:64454 - "GET /health HTTP/1.1" 404 Not Found
-INFO:     127.0.0.1:57999 - "GET /health HTTP/1.1" 404 Not Found
-INFO:     127.0.0.1:52969 - "POST /mcp HTTP/1.1" 200 OK
-INFO:     127.0.0.1:63566 - "GET /health HTTP/1.1" 404 Not Found
-INFO:     127.0.0.1:58318 - "POST /mcp HTTP/1.1" 200 OK
-INFO:     127.0.0.1:50100 - "GET /health HTTP/1.1" 404 Not Found
-INFO:     127.0.0.1:50130 - "POST /mcp HTTP/1.1" 200 OK
-INFO:     127.0.0.1:56484 - "GET /health HTTP/1.1" 404 Not Found
-INFO:     127.0.0.1:56506 - "POST /mcp HTTP/1.1" 200 OK
-INFO:     127.0.0.1:56506 - "POST /mcp HTTP/1.1" 200 OK
-INFO:     127.0.0.1:56506 - "POST /mcp HTTP/1.1" 202 Accepted
-INFO:     127.0.0.1:56506 - "GET /mcp HTTP/1.1" 405 Method Not Allowed
-INFO:     127.0.0.1:56511 - "POST /mcp HTTP/1.1" 200 OK
-INFO:     127.0.0.1:56513 - "POST /mcp HTTP/1.1" 200 OK
-INFO:     127.0.0.1:56513 - "POST /mcp HTTP/1.1" 200 OK
-INFO:     127.0.0.1:56513 - "POST /mcp HTTP/1.1" 202 Accepted
-INFO:     127.0.0.1:56513 - "GET /mcp HTTP/1.1" 405 Method Not Allowed
-INFO:     127.0.0.1:56516 - "POST /mcp HTTP/1.1" 200 OK
-INFO:     127.0.0.1:56506 - "POST /mcp HTTP/1.1" 200 OK
-INFO:     127.0.0.1:56506 - "POST /mcp HTTP/1.1" 200 OK
-INFO:     127.0.0.1:56513 - "POST /mcp HTTP/1.1" 200 OK
-INFO:     127.0.0.1:56506 - "POST /mcp HTTP/1.1" 200 OK
-INFO:     127.0.0.1:56513 - "POST /mcp HTTP/1.1" 200 OK
-INFO:     127.0.0.1:49775 - "GET /health HTTP/1.1" 404 Not Found
-INFO:     127.0.0.1:60024 - "GET /health HTTP/1.1" 404 Not Found
-INFO:     127.0.0.1:49330 - "POST /mcp HTTP/1.1" 200 OK
-INFO:     127.0.0.1:59051 - "GET /health HTTP/1.1" 404 Not Found
-INFO:     127.0.0.1:59764 - "POST /mcp HTTP/1.1" 200 OK
-INFO:     127.0.0.1:54333 - "GET /health HTTP/1.1" 404 Not Found
-INFO:     127.0.0.1:54334 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51560 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:55338 - "GET /api/v1/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58752 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58753 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58753 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58753 - "POST /mcp HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:58752 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58752 - "POST /mcp HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:58752 - "GET /mcp HTTP/1.1" 405 Method Not Allowed
+INFO:     127.0.0.1:58753 - "GET /mcp HTTP/1.1" 405 Method Not Allowed
+INFO:     127.0.0.1:58752 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58753 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58753 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58752 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58753 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58752 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63452 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:56531 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:51998 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52563 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:61167 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55766 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:63425 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63426 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62080 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62080 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62080 - "POST /mcp HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:62080 - "GET /mcp HTTP/1.1" 405 Method Not Allowed
+INFO:     127.0.0.1:62080 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62084 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62080 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57557 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:63792 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:55791 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56827 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:49904 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49567 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60549 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60549 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60549 - "POST /mcp HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:60549 - "GET /mcp HTTP/1.1" 405 Method Not Allowed
+INFO:     127.0.0.1:60549 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53350 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:60549 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59057 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56236 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:51655 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60591 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:54513 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62515 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50065 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50065 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50065 - "POST /mcp HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:50065 - "GET /mcp HTTP/1.1" 405 Method Not Allowed
+INFO:     127.0.0.1:50065 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50065 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50065 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50070 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:50065 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59202 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53814 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:59608 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:59609 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55897 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64515 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50065 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:56316 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56317 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60977 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60977 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60977 - "POST /mcp HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:60977 - "GET /mcp HTTP/1.1" 405 Method Not Allowed
+INFO:     127.0.0.1:60977 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60977 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60977 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58051 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58051 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58051 - "POST /mcp HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:58051 - "GET /mcp HTTP/1.1" 405 Method Not Allowed
+INFO:     127.0.0.1:58051 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58051 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58051 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65009 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60982 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:51497 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:65104 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:54259 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54260 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54260 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58943 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60156 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:61893 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49789 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58560 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63697 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:55399 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55399 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55399 - "POST /mcp HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:55399 - "GET /mcp HTTP/1.1" 405 Method Not Allowed
+INFO:     127.0.0.1:55399 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55399 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55399 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61505 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59965 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:63156 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63157 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:50078 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50078 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50078 - "POST /mcp HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:50078 - "GET /mcp HTTP/1.1" 405 Method Not Allowed
+INFO:     127.0.0.1:50078 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50078 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50078 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50078 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61961 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60227 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:53623 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:55630 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55145 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55146 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:61108 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61111 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53254 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53255 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:58683 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58683 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58683 - "POST /mcp HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:58683 - "GET /mcp HTTP/1.1" 405 Method Not Allowed
+INFO:     127.0.0.1:58683 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58683 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61657 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59022 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:56045 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54198 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:54484 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56952 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59137 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59139 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:60455 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60455 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60455 - "POST /mcp HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:60455 - "GET /mcp HTTP/1.1" 405 Method Not Allowed
+INFO:     127.0.0.1:60455 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60455 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54429 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54430 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:58330 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59701 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:63147 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63147 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63147 - "POST /mcp HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:63147 - "GET /mcp HTTP/1.1" 405 Method Not Allowed
+INFO:     127.0.0.1:63147 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63147 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53072 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:57279 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63880 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58960 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:51755 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:63440 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60789 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:60790 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63390 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59574 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50687 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:49400 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52399 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64991 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64992 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60197 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:60202 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60202 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60202 - "POST /mcp HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:60202 - "GET /mcp HTTP/1.1" 405 Method Not Allowed
+INFO:     127.0.0.1:60202 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60202 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60202 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56668 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49552 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49552 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49552 - "POST /mcp HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:49552 - "GET /mcp HTTP/1.1" 405 Method Not Allowed
+INFO:     127.0.0.1:49552 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49552 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55081 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:54532 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:54278 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:65254 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64717 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62664 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62665 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54963 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:52219 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61493 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61493 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61493 - "POST /mcp HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:61493 - "GET /mcp HTTP/1.1" 405 Method Not Allowed
+INFO:     127.0.0.1:61493 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61493 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57947 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:61493 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51066 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52223 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59331 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:59336 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59336 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59336 - "POST /mcp HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:59336 - "GET /mcp HTTP/1.1" 405 Method Not Allowed
+INFO:     127.0.0.1:59336 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59336 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59336 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53089 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57490 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:64181 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55935 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61853 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:56741 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58634 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:49371 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56949 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55387 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:60811 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49751 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49752 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50761 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50761 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50761 - "POST /mcp HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:50761 - "GET /mcp HTTP/1.1" 405 Method Not Allowed
+INFO:     127.0.0.1:50761 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50761 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57562 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:58604 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49246 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49246 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49246 - "POST /mcp HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:49246 - "GET /mcp HTTP/1.1" 405 Method Not Allowed
+INFO:     127.0.0.1:49246 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49246 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49246 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55453 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:50301 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:57988 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57989 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60829 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60833 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60833 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53133 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:49241 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49251 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55331 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55331 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55331 - "POST /mcp HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:55331 - "GET /mcp HTTP/1.1" 405 Method Not Allowed
+INFO:     127.0.0.1:55331 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55339 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55339 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55339 - "POST /mcp HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:55339 - "GET /mcp HTTP/1.1" 405 Method Not Allowed
+INFO:     127.0.0.1:55339 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55331 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55339 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58424 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:59436 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:59770 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:59967 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59967 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55024 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60889 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60890 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60891 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53769 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53769 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53769 - "POST /mcp HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:53769 - "GET /mcp HTTP/1.1" 405 Method Not Allowed
+INFO:     127.0.0.1:53769 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53769 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53769 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53776 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49620 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59040 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59041 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61169 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61174 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61174 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61174 - "POST /mcp HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:61174 - "GET /mcp HTTP/1.1" 405 Method Not Allowed
+INFO:     127.0.0.1:61174 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61174 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58427 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58427 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61575 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61575 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61575 - "POST /mcp HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:61575 - "GET /mcp HTTP/1.1" 405 Method Not Allowed
+INFO:     127.0.0.1:61575 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61575 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58368 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59614 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54789 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56634 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61937 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52097 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52097 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52097 - "POST /mcp HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:52097 - "GET /mcp HTTP/1.1" 405 Method Not Allowed
+INFO:     127.0.0.1:52097 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52097 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52097 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56434 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63360 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49488 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52751 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49918 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62423 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58259 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51429 - "POST /api/v1/hear HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51430 - "POST /api/v1/hear HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51431 - "POST /api/v1/hear HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51432 - "POST /api/v1/hear HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51434 - "POST /api/v1/hear HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51435 - "POST /api/v1/hear HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51436 - "POST /api/v1/hear HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51437 - "POST /api/v1/hear HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51438 - "POST /api/v1/hear HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51439 - "POST /api/v1/hear HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51440 - "POST /api/v1/hear HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51441 - "POST /api/v1/hear HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51442 - "POST /api/v1/hear HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51443 - "POST /api/v1/hear HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51444 - "POST /api/v1/hear HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51445 - "POST /api/v1/hear HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51446 - "POST /api/v1/hear HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51447 - "POST /api/v1/hear HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51448 - "POST /api/v1/hear HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51449 - "POST /api/v1/hear HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51450 - "POST /api/v1/hear HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51451 - "POST /api/v1/hear HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51452 - "POST /api/v1/hear HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51453 - "POST /api/v1/hear HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51454 - "POST /api/v1/hear HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51455 - "POST /api/v1/hear HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51456 - "POST /api/v1/hear HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51457 - "POST /api/v1/hear HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51458 - "POST /api/v1/hear HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51459 - "POST /api/v1/hear HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51460 - "POST /api/v1/hear HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51461 - "POST /api/v1/hear HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51462 - "POST /api/v1/hear HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51463 - "POST /api/v1/hear HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51464 - "POST /api/v1/hear HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51465 - "POST /api/v1/hear HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51466 - "POST /api/v1/hear HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51467 - "POST /api/v1/hear HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51468 - "POST /api/v1/hear HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51469 - "POST /api/v1/hear HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51470 - "POST /api/v1/hear HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51471 - "POST /api/v1/hear HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51472 - "POST /api/v1/hear HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51473 - "POST /api/v1/hear HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51474 - "POST /api/v1/hear HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51475 - "POST /api/v1/hear HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51476 - "POST /api/v1/hear HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51477 - "POST /api/v1/hear HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51478 - "POST /api/v1/hear HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51479 - "POST /api/v1/hear HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51480 - "POST /api/v1/hear HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51481 - "POST /api/v1/hear HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51482 - "POST /api/v1/hear HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51483 - "POST /api/v1/hear HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51484 - "POST /api/v1/hear HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51485 - "POST /api/v1/hear HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51486 - "POST /api/v1/hear HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51487 - "POST /api/v1/hear HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51488 - "POST /api/v1/hear HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51489 - "POST /api/v1/hear HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51490 - "POST /api/v1/hear HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51491 - "POST /api/v1/hear HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51492 - "POST /api/v1/hear HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51493 - "POST /api/v1/hear HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51494 - "POST /api/v1/hear HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51495 - "POST /api/v1/hear HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51496 - "POST /api/v1/hear HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51497 - "POST /api/v1/hear HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51498 - "POST /api/v1/hear HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51499 - "POST /api/v1/hear HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51500 - "POST /api/v1/hear HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51501 - "POST /api/v1/hear HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51502 - "POST /api/v1/hear HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51503 - "POST /api/v1/hear HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51504 - "POST /api/v1/hear HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51505 - "POST /api/v1/hear HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51506 - "POST /api/v1/hear HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51507 - "POST /api/v1/hear HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51508 - "POST /api/v1/hear HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51509 - "POST /api/v1/hear HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51510 - "POST /api/v1/hear HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51511 - "POST /api/v1/hear HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51512 - "POST /api/v1/hear HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51513 - "POST /api/v1/hear HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51514 - "POST /api/v1/hear HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51515 - "POST /api/v1/hear HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51516 - "POST /api/v1/hear HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51517 - "POST /api/v1/hear HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51518 - "POST /api/v1/hear HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51519 - "POST /api/v1/hear HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51520 - "POST /api/v1/hear HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51521 - "POST /api/v1/hear HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51522 - "POST /api/v1/hear HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55268 - "POST /api/v1/hear HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55269 - "POST /api/v1/hear HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55270 - "POST /api/v1/hear HTTP/1.1" 200 OK
