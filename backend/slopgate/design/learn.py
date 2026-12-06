@@ -148,9 +148,10 @@ class TasteLedger:
                     self._load(key, int(s["n"]), float(s["sum"]))
             except Exception:  # noqa: BLE001 - a broken store means "start empty", never a crash
                 pass
-        # The seed is a prior for an empty ledger only: once real rewards exist they alone drive the sampler,
-        # so seed rows are never mixed with, double-counted into, or written to the store.
-        if seed and not any(k.partition(":")[0] in _REWARD_KINDS for k in self.agg):
+        # The seed is a low-weight prior held in memory only: it is added on top of the stored rewards at start
+        # and never written to the store, so it cannot be double-counted across restarts. Real rewards keep
+        # accumulating on top of it (a verdict weighs a third of a star rating).
+        if seed:
             self.seed = self._load_seed(seed)
 
     def _load_seed(self, path) -> dict | None:

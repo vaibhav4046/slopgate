@@ -77,16 +77,17 @@ def test_seed_loads_as_a_prior_into_an_empty_ledger(tmp_path):
     assert ledger.judged == {"blind-llm-judge": 2} and ledger.rated == {}
 
 
-def test_seed_is_ignored_once_the_store_has_real_rewards_and_never_written_to_it(tmp_path):
+def test_seed_is_a_prior_on_top_of_real_rewards_and_never_written_to_the_store(tmp_path):
+    g = _genome()
     src = L.TasteLedger()
-    src.record_judged(_genome(), None, True)
+    src.record_judged(g, None, True)
     path = _seed_file(tmp_path, src)
-    store = RowStore({"g:grid=swiss-12": {"n": 3, "sum": 15.0}})
+    key = f"g:lineage={g['lineage']}"
+    store = RowStore({key: {"n": 3, "sum": 15.0}})
     ledger = L.TasteLedger(store, seed=path)
-    assert ledger.seed is None and ledger.judged == {}
-    empty = RowStore({"gemit:abc-000": {"n": 1, "sum": 1.0}})  # issued briefs only: still empty of rewards
-    seeded = L.TasteLedger(empty, seed=path)
-    assert seeded.seed is not None and empty.rows == []
+    assert ledger.seed is not None and ledger.judged == {"blind-llm-judge": 1}
+    assert ledger.stat(key) == {"n": 4, "sum": 20.0}  # 3 real observations + 1 seed verdict
+    assert store.rows == []  # nothing from the seed reaches the store
 
 
 def test_missing_or_broken_seed_falls_back_to_an_empty_ledger(tmp_path):
