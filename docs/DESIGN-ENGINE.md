@@ -231,7 +231,7 @@ sources start at the `before` score.
 | zenflow | 48 | 100 (stack) | 100 (poster) | 100 (split) | 100 (stack) | 100 (tile) | 100 (split) | 100 (poster) |
 
 Screenshots (Chromium, 1440 and 390 wide, plus animated captures at two scroll positions and a reduced-motion static
-check) are written by the proof run to `C:\Users\lalwa\AppData\Local\Temp\claude\s\697344727174\scratchpad\proof`.
+check) are written by the proof run to a scratch folder (`proof/`) outside the repo.
 
 ## Taste scores
 
