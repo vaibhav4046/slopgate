@@ -1,0 +1,554 @@
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Loopback Coding Bootcamp</title>
+<script>document.documentElement.lang = 'en';</script>
+<style>
+  :root {
+    --paper: #F5F0E6;
+    --paper-deep: #EDE6D6;
+    --card: #FFFDF8;
+    --ink: #1A1714;
+    --ink-2: #4A433B;
+    --accent: #0E5C4F;
+    --accent-hover: #0A4A3F;
+    --accent-soft: #D7EBE3;
+    --panel: #1B2A26;
+    --panel-ink: #F5F0E6;
+    --panel-muted: #B9C9C2;
+    --panel-accent: #9FE0C9;
+    --amber: #E8A33D;
+    --line: #D9CFBD;
+    --field-border: #7A6F63;
+    --error: #9B1C1C;
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 400 1rem/1.6 "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    overflow-x: hidden;
+  }
+  img, svg { max-width: 100%; }
+  a { color: var(--accent); text-underline-offset: 0.2em; }
+  a:hover { color: var(--accent-hover); }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+  .on-dark :focus-visible { outline-color: var(--panel-accent); }
+
+  .serif { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif; }
+  .wrap { max-width: 1120px; margin: 0 auto; }
+  .eyebrow {
+    font-size: 0.8rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--accent); margin: 0 0 1rem;
+  }
+  h1, h2, h3 { line-height: 1.12; margin: 0; font-weight: 400; }
+  h1 { font-size: clamp(2.5rem, 6.2vw, 5rem); letter-spacing: -0.02em; }
+  h2 { font-size: clamp(2rem, 4.2vw, 3.1rem); letter-spacing: -0.015em; }
+  h3 { font-size: 1.35rem; font-weight: 600; font-family: inherit; letter-spacing: -0.01em; }
+  em { font-style: italic; color: var(--accent); }
+  .lead { font-size: clamp(1.08rem, 2vw, 1.25rem); color: var(--ink-2); max-width: 36rem; }
+
+  /* Buttons and links styled as buttons */
+  .btn {
+    display: inline-flex; align-items: center; gap: 0.5rem; min-height: 48px;
+    padding: 0.7rem 1.35rem; border-radius: 999px; border: 2px solid var(--ink);
+    font-family: inherit; font-size: 1rem; font-weight: 600; line-height: 1.2; text-decoration: none; cursor: pointer;
+    background: transparent; color: var(--ink);
+  }
+  .btn:hover { background: var(--ink); color: var(--paper); }
+  .btn-primary { background: var(--accent); border-color: var(--accent); color: #FFFFFF; }
+  .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: #FFFFFF; }
+  .btn-primary:focus-visible { outline-color: var(--accent); }
+
+  /* Header */
+  .skip {
+    position: absolute; left: 16px; top: -100px; z-index: 20; background: var(--ink); color: var(--paper);
+    padding: 0.6rem 1rem; border-radius: 6px; text-decoration: none; font-weight: 600;
+  }
+  .skip:focus { top: 12px; }
+  .site-header { padding-block: 1.1rem; border-bottom: 1px solid var(--line); }
+  .site-header .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1.5rem; }
+  .brand { display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none; color: var(--ink); font-weight: 700; font-size: 1.2rem; }
+  .brand-mark { width: 32px; height: 32px; border-radius: 9px; background: var(--accent); display: grid; place-items: center; }
+  .site-nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin: 0; padding: 0; align-items: center; }
+  .site-nav a { color: var(--ink); text-decoration: none; font-weight: 500; padding: 0.4rem 0; display: inline-block; }
+  .site-nav a:hover { color: var(--accent); text-decoration: underline; }
+  .site-nav .btn { min-height: 44px; padding: 0.5rem 1.1rem; font-size: 0.95rem; }
+  .site-nav a.btn-primary { color: #FFFFFF; }
+  .site-nav a.btn-primary:hover { color: #FFFFFF; text-decoration: none; }
+
+  /* Hero */
+  .hero { padding-block: clamp(3rem, 8vw, 6.5rem) clamp(3rem, 7vw, 5rem); }
+  .hero-grid { display: grid; gap: 3rem; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+  .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin: 3rem 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+  .facts li { padding: 1.1rem 1rem 0 0; }
+  .facts .num { font-family: "Iowan Old Style", Palatino, Georgia, serif; font-size: 2.2rem; line-height: 1; color: var(--ink); }
+  .facts .label { color: var(--ink-2); font-size: 0.92rem; margin-top: 0.35rem; }
+
+  .console {
+    background: var(--panel); color: var(--panel-ink); border-radius: 18px; padding: 1.4rem;
+    box-shadow: 0 30px 60px -30px rgba(27, 42, 38, 0.55);
+  }
+  .console-top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #33463F; font-size: 0.85rem; color: var(--panel-muted); }
+  .console-top strong { color: var(--panel-ink); font-weight: 600; }
+  .console pre {
+    margin: 1rem 0; padding: 0; background: var(--panel); font: 0.92rem/1.6 Consolas, "Cascadia Mono", "Courier New", monospace; color: var(--panel-ink);
+    white-space: pre; overflow-x: auto; max-width: 100%;
+  }
+  .console .k { color: var(--panel-accent); }
+  .console .c { color: var(--panel-muted); }
+  .console-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
+  .console-list li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.7rem 0.9rem; background: #223430; border-radius: 10px; font-size: 0.95rem; }
+  .console-list .done { color: var(--panel-accent); font-weight: 600; }
+  .console-list .now { background: var(--amber); color: var(--ink); font-weight: 600; }
+  .console-list .now .done { color: var(--ink); }
+
+  /* Sections */
+  section { padding-block: clamp(3.5rem, 8vw, 6rem); border-top: 1px solid var(--line); }
+  .section-head { display: grid; gap: 1rem; margin-bottom: clamp(2rem, 4vw, 3.25rem); max-width: 46rem; }
+
+  /* Curriculum */
+  .phases { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+  .phase { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 1.75rem; display: flex; flex-direction: column; gap: 0.9rem; min-width: 0; }
+  .phase-top { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+  .phase-num { font-family: "Iowan Old Style", Palatino, Georgia, serif; font-size: 3.2rem; line-height: 1; color: var(--accent); }
+  .phase-weeks { font-size: 0.85rem; font-weight: 600; background: var(--accent-soft); color: var(--accent-hover); padding: 0.25rem 0.7rem; border-radius: 999px; white-space: nowrap; }
+  .phase p { margin: 0; color: var(--ink-2); }
+  .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; list-style: none; padding: 0; margin: 0; }
+  .tags li { font-size: 0.85rem; border: 1px solid var(--field-border); border-radius: 999px; padding: 0.15rem 0.65rem; color: var(--ink); background: var(--paper); }
+
+  /* Outcomes */
+  .pillars { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem; margin: 0; padding: 0; list-style: none; }
+  .pillars h3 { margin-bottom: 0.6rem; }
+  .pillars p { margin: 0; color: var(--ink-2); }
+  .pillar-rule { height: 4px; width: 56px; background: var(--amber); border-radius: 2px; margin-bottom: 1.1rem; }
+
+  /* Dark band */
+  .band { background: var(--panel); color: var(--panel-ink); border-top: none; }
+  .band h2 em { color: var(--panel-accent); }
+  .band .eyebrow { color: var(--panel-accent); }
+  .band p, .band li { color: var(--panel-muted); }
+  .band .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; counter-reset: step; }
+  .band .step { border-top: 2px solid var(--panel-accent); padding-top: 1.2rem; min-width: 0; }
+  .band .step h3 { color: var(--panel-ink); margin-bottom: 0.5rem; }
+  .band .step p { margin: 0; }
+  .band .step .s-num { display: block; font-family: "Iowan Old Style", Palatino, Georgia, serif; font-size: 2rem; color: var(--panel-accent); line-height: 1; margin-bottom: 0.6rem; }
+
+  /* Schedule table */
+  .schedule-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 16px; background: var(--card); max-width: 100%; }
+  table { width: 100%; border-collapse: collapse; min-width: 34rem; }
+  caption { text-align: left; padding: 1rem 1.25rem; font-weight: 600; color: var(--ink); border-bottom: 1px solid var(--line); }
+  th, td { text-align: left; padding: 0.9rem 1.25rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  thead th { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-2); background: var(--paper-deep); }
+  tbody tr:last-child th, tbody tr:last-child td { border-bottom: none; }
+  tbody th { font-weight: 600; white-space: nowrap; }
+  td { color: var(--ink-2); }
+
+  /* FAQ */
+  .faq { display: grid; gap: 0.75rem; max-width: 52rem; }
+  .faq details { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 0; }
+  .faq summary {
+    cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+    padding: 1.1rem 1.3rem; font-weight: 600; min-height: 48px;
+  }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; font-size: 1.5rem; line-height: 1; color: var(--accent); flex: none; }
+  .faq details[open] summary::after { content: "\2212"; }
+  .faq details p { margin: 0; padding: 0 1.3rem 1.2rem; color: var(--ink-2); }
+  .faq details[open] summary { border-bottom: 1px solid var(--line); }
+
+  /* Apply form */
+  .apply { background: var(--paper-deep); }
+  .apply-grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(2rem, 5vw, 4rem); align-items: start; }
+  .apply-grid > * { min-width: 0; }
+  form { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: clamp(1.25rem, 3vw, 2rem); display: grid; gap: 1.25rem; }
+  .field { display: grid; gap: 0.4rem; }
+  label, .legend { font-weight: 600; color: var(--ink); }
+  .hint { font-size: 0.9rem; color: var(--ink-2); }
+  input[type="text"], input[type="email"], select {
+    width: 100%; min-height: 48px; padding: 0.65rem 0.9rem; font: inherit; color: var(--ink);
+    background: #FFFFFF; border: 1.5px solid var(--field-border); border-radius: 10px;
+  }
+  input:focus-visible, select:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-color: var(--accent); }
+  input[aria-invalid="true"] { border-color: var(--error); box-shadow: inset 0 0 0 1px var(--error); }
+  .error { color: var(--error); font-weight: 600; font-size: 0.92rem; min-height: 0; }
+  .error:empty { display: none; }
+  .check { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 0.7rem; align-items: start; font-weight: 400; color: var(--ink-2); }
+  .check input { width: 24px; height: 24px; margin: 0.1rem 0 0; accent-color: var(--accent); }
+  .form-status { font-weight: 600; color: var(--accent-hover); margin: 0; }
+  .form-status:empty { display: none; }
+  .error-summary { border: 2px solid var(--error); border-radius: 12px; padding: 1rem 1.2rem; background: #FFFFFF; color: var(--ink); }
+  .error-summary h3 { font-size: 1.05rem; color: var(--error); margin-bottom: 0.4rem; }
+  .error-summary ul { margin: 0; padding-left: 1.2rem; }
+  .error-summary:not([hidden]) { display: block; }
+
+  /* Footer */
+  .site-footer { border-top: 1px solid var(--line); padding-block: 2.5rem 3rem; }
+  .site-footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1.5rem 2rem; }
+  .site-footer ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; margin: 0; padding: 0; }
+  .site-footer a { color: var(--ink); }
+  .site-footer p { margin: 0; color: var(--ink-2); font-size: 0.92rem; }
+
+  /* Responsive */
+  @media (max-width: 920px) {
+    .hero-grid, .apply-grid { grid-template-columns: minmax(0, 1fr); }
+    .pillars { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
+    .band .steps { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 680px) {
+    .phases { grid-template-columns: minmax(0, 1fr); }
+    .facts { grid-template-columns: minmax(0, 1fr); }
+    .facts li { padding: 1rem 0; border-bottom: 1px solid var(--line); }
+    .hero-actions .btn { width: 100%; justify-content: center; }
+    .phase-num { font-size: 2.6rem; }
+  }
+</style>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Loopback home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F5F0E6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h7a5 5 0 0 1 0 10H9"/><path d="M9 14l-3 3 3 3"/></svg>
+      </span>
+      Loopback
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="#curriculum">Curriculum</a></li>
+        <li><a href="#outcomes">Outcomes</a></li>
+        <li><a href="#schedule">Schedule</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a class="btn btn-primary" href="#apply">Apply</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <div class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">For career changers · January 2027 cohort</p>
+        <h1 class="serif">Leave the old career. <em>Ship real software</em> in sixteen weeks.</h1>
+        <p class="lead">Loopback is a part-time coding bootcamp for people who already have a job, a family, and a reason to change. You learn by building the things working developers build, with mentors who review every pull request and a job-search team that stays with you for six months after graduation.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#apply">Apply for the January cohort</a>
+          <a class="btn" href="#curriculum">See the curriculum</a>
+        </div>
+        <ul class="facts" aria-label="Programme at a glance">
+          <li><div class="num">16</div><div class="label">weeks, start to finish</div></li>
+          <li><div class="num">18</div><div class="label">hours a week, evenings and weekends</div></li>
+          <li><div class="num">6</div><div class="label">months of job-search support after graduation</div></li>
+        </ul>
+      </div>
+
+      <div class="console" aria-hidden="true">
+        <div class="console-top"><span>cohort / jan-2027 / week 9</span><strong>habit-tracker-api</strong></div>
+        <pre><span class="c"># week 9: wire the API to a database</span>
+<span class="k">$</span> npm test
+  <span class="k">ok</span> creates a habit
+  <span class="k">ok</span> rejects a duplicate name
+  <span class="k">ok</span> lists habits for a user
+<span class="k">$</span> git push origin feature/persistence</pre>
+        <ul class="console-list">
+          <li><span>Foundations: HTML, CSS, JavaScript</span><span class="done">Done</span></li>
+          <li><span>Systems: Node, databases, APIs</span><span class="done">Week 9</span></li>
+          <li class="now"><span>Product: React, auth, deploy</span><span class="done">Next</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <section id="curriculum" aria-labelledby="curriculum-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">The curriculum</p>
+        <h2 id="curriculum-title" class="serif">Four phases. Each ends with something you can <em>show</em>.</h2>
+        <p class="lead">Every phase finishes with a shipped project and a code review. You will not be asked to memorise syntax you will never use.</p>
+      </div>
+      <ol class="phases">
+        <li class="phase">
+          <div class="phase-top"><span class="phase-num" aria-hidden="true">01</span><span class="phase-weeks">Weeks 1–4</span></div>
+          <h3>Foundations</h3>
+          <p>Build and publish a static site from scratch. Learn how the web works, how to structure a page, and how to make it look and behave the way you intend.</p>
+          <ul class="tags" aria-label="Topics"><li>HTML</li><li>CSS layout</li><li>JavaScript</li><li>Git</li></ul>
+        </li>
+        <li class="phase">
+          <div class="phase-top"><span class="phase-num" aria-hidden="true">02</span><span class="phase-weeks">Weeks 5–8</span></div>
+          <h3>Systems</h3>
+          <p>Move from the browser to the server. Design an API, store data in a real database, and test the code so you can change it without fear.</p>
+          <ul class="tags" aria-label="Topics"><li>Node.js</li><li>SQL</li><li>REST APIs</li><li>Automated testing</li></ul>
+        </li>
+        <li class="phase">
+          <div class="phase-top"><span class="phase-num" aria-hidden="true">03</span><span class="phase-weeks">Weeks 9–12</span></div>
+          <h3>Product</h3>
+          <p>Build a full application in a two-person team, working from a real backlog. Add accounts, deploy to the internet, and handle the failures real users cause.</p>
+          <ul class="tags" aria-label="Topics"><li>React</li><li>Authentication</li><li>Deployment</li><li>Team workflow</li></ul>
+        </li>
+        <li class="phase">
+          <div class="phase-top"><span class="phase-num" aria-hidden="true">04</span><span class="phase-weeks">Weeks 13–16</span></div>
+          <h3>Career</h3>
+          <p>Turn your projects into a portfolio, rehearse technical interviews with working engineers, and run a structured search for your first role.</p>
+          <ul class="tags" aria-label="Topics"><li>Portfolio</li><li>Interview practice</li><li>Résumé review</li><li>Search strategy</li></ul>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="outcomes" aria-labelledby="outcomes-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Who it is for</p>
+        <h2 id="outcomes-title" class="serif">Built for people who <em>already have a life</em>.</h2>
+      </div>
+      <ul class="pillars">
+        <li>
+          <div class="pillar-rule" aria-hidden="true"></div>
+          <h3>You have a day job</h3>
+          <p>Eighteen hours a week is the plan, not a suggestion. Sessions are recorded, deadlines are set around working hours, and nothing assumes you can quit first.</p>
+        </li>
+        <li>
+          <div class="pillar-rule" aria-hidden="true"></div>
+          <h3>You bring a past career</h3>
+          <p>Teaching, nursing, retail, accounting. Your experience with people, process and deadlines is treated as an asset in the search, not a gap to hide.</p>
+        </li>
+        <li>
+          <div class="pillar-rule" aria-hidden="true"></div>
+          <h3>You want proof, not promises</h3>
+          <p>Every week ends in code you wrote, reviewed by a working engineer. You leave with a repository history that a hiring manager can read.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band" id="how" aria-labelledby="how-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">How you get in</p>
+        <h2 id="how-title" class="serif">Three steps. <em>No coding test</em> to apply.</h2>
+        <p class="lead">We are looking for motivation and time, not prior experience.</p>
+      </div>
+      <ol class="steps">
+        <li class="step">
+          <span class="s-num" aria-hidden="true">1</span>
+          <h3>Apply</h3>
+          <p>Tell us about your background and why you want to change careers. The form takes about five minutes.</p>
+        </li>
+        <li class="step">
+          <span class="s-num" aria-hidden="true">2</span>
+          <h3>Talk to us</h3>
+          <p>A thirty-minute conversation with an admissions advisor to check fit, time commitment and funding options.</p>
+        </li>
+        <li class="step">
+          <span class="s-num" aria-hidden="true">3</span>
+          <h3>Start</h3>
+          <p>Accepted students join the next cohort and get pre-course reading, a laptop checklist, and an introduction call with their mentor.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="schedule" aria-labelledby="schedule-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">A typical week</p>
+        <h2 id="schedule-title" class="serif">Structured enough to <em>keep going</em>.</h2>
+        <p class="lead">Times are in your local timezone. Every live session is recorded.</p>
+      </div>
+      <div class="schedule-wrap" role="region" aria-labelledby="schedule-caption" tabindex="0">
+        <table aria-labelledby="schedule-caption">
+          <caption id="schedule-caption">Weekly schedule during the programme</caption>
+          <thead>
+            <tr><th scope="col">When</th><th scope="col">What happens</th><th scope="col">Format</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Tuesday, 7:00 pm</th><td>New concept walkthrough with an instructor</td><td>Live, 90 minutes</td></tr>
+            <tr><th scope="row">Wednesday, 7:00 pm</th><td>Pair programming on the week's project</td><td>Live, 2 hours</td></tr>
+            <tr><th scope="row">Thursday, any time</th><td>Code review on your pull requests from a mentor</td><td>Asynchronous</td></tr>
+            <tr><th scope="row">Saturday, 10:00 am</th><td>Team stand-up and sprint planning</td><td>Live, 45 minutes</td></tr>
+            <tr><th scope="row">Sunday, self-paced</th><td>Project work, reading and practice</td><td>Independent</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Questions</p>
+        <h2 id="faq-title" class="serif">Answers before you <em>ask</em>.</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>Do I need any programming experience?</summary>
+          <p>No. The first phase assumes you have never written code. Most of our students have only used spreadsheets or tools built by someone else before they start.</p>
+        </details>
+        <details>
+          <summary>Can I keep my current job?</summary>
+          <p>Yes. The programme is designed for eighteen hours a week alongside full-time work. Sessions are recorded, and mentors review code on your schedule.</p>
+        </details>
+        <details>
+          <summary>How is the programme paid for?</summary>
+          <p>There is a fixed-price plan with instalments and an income-share option. Both are described in full during the admissions conversation, so you can compare before you commit.</p>
+        </details>
+        <details>
+          <summary>What happens after I graduate?</summary>
+          <p>You get six months of job-search support: résumé and portfolio review, interview rehearsal with working engineers, and introductions to hiring partners.</p>
+        </details>
+        <details>
+          <summary>Is the site and course accessible?</summary>
+          <p>Yes. Course materials are provided with captions, transcripts and keyboard-operable tools. If you need a specific adjustment, tell us when you apply and we will plan it with you.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="apply" id="apply" aria-labelledby="apply-title">
+    <div class="wrap apply-grid">
+      <div>
+        <p class="eyebrow">Apply</p>
+        <h2 id="apply-title" class="serif">Start the January cohort.</h2>
+        <p class="lead">Applications for January 2027 close on 15 December 2026. Places are limited to twenty-four students per cohort so mentors can review every project.</p>
+      </div>
+
+      <div>
+        <div class="error-summary" id="error-summary" tabindex="-1" hidden>
+          <h3>Please fix the following</h3>
+          <ul id="error-list"></ul>
+        </div>
+
+        <form id="apply-form" novalidate>
+          <div class="field">
+            <label for="full-name">Full name</label>
+            <input type="text" id="full-name" name="name" autocomplete="name" required aria-describedby="name-error">
+            <span class="error" id="name-error"></span>
+          </div>
+
+          <div class="field">
+            <label for="email">Email address</label>
+            <span class="hint" id="email-hint">We will only use this to contact you about your application.</span>
+            <input type="email" id="email" name="email" autocomplete="email" required aria-describedby="email-hint email-error">
+            <span class="error" id="email-error"></span>
+          </div>
+
+          <div class="field">
+            <label for="background">Your current work</label>
+            <select id="background" name="background" autocomplete="organization-title">
+              <option value="">Choose one</option>
+              <option>Teaching or education</option>
+              <option>Healthcare</option>
+              <option>Sales, retail or hospitality</option>
+              <option>Admin, finance or operations</option>
+              <option>Creative or design</option>
+              <option>Something else</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <span class="legend" id="time-legend">Can you commit eighteen hours a week for sixteen weeks?</span>
+            <div role="radiogroup" aria-labelledby="time-legend" style="display:grid;gap:0.6rem;">
+              <label class="check"><input type="radio" name="time" value="yes"> <span>Yes, I can</span></label>
+              <label class="check"><input type="radio" name="time" value="partly"> <span>Partly, I would need to plan around it</span></label>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="check" for="consent">
+              <input type="checkbox" id="consent" name="consent" required aria-describedby="consent-error">
+              <span>I agree that Loopback may contact me about my application.</span>
+            </label>
+            <span class="error" id="consent-error"></span>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="justify-self:start;">Submit application</button>
+          <p class="form-status" id="form-status" role="status"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <p><strong>Loopback</strong> · Part-time coding bootcamp for career changers</p>
+      <p>Questions about your application? Reply to your confirmation message. Full terms are provided before you pay.</p>
+    </div>
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="#curriculum">Curriculum</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#apply">Apply</a></li>
+        <li><a href="#top">Back to top</a></li>
+      </ul>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var form = document.getElementById('apply-form');
+  var summary = document.getElementById('error-summary');
+  var list = document.getElementById('error-list');
+  var status = document.getElementById('form-status');
+  var EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+  function setError(input, errorId, message) {
+    var err = document.getElementById(errorId);
+    err.textContent = message || '';
+    if (message) { input.setAttribute('aria-invalid', 'true'); }
+    else { input.removeAttribute('aria-invalid'); }
+  }
+
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    var name = document.getElementById('full-name');
+    var email = document.getElementById('email');
+    var consent = document.getElementById('consent');
+    var problems = [];
+
+    var nameMsg = name.value.trim() ? '' : 'Enter your full name.';
+    var emailMsg = !email.value.trim() ? 'Enter your email address.' : (EMAIL.test(email.value.trim()) ? '' : 'Enter an email address in the form name@example.com.');
+    var consentMsg = consent.checked ? '' : 'Tick the box to agree to be contacted.';
+
+    setError(name, 'name-error', nameMsg);
+    setError(email, 'email-error', emailMsg);
+    setError(consent, 'consent-error', consentMsg);
+
+    if (nameMsg) problems.push({ id: 'full-name', text: nameMsg });
+    if (emailMsg) problems.push({ id: 'email', text: emailMsg });
+    if (consentMsg) problems.push({ id: 'consent', text: consentMsg });
+
+    status.textContent = '';
+    if (problems.length) {
+      list.innerHTML = '';
+      problems.forEach(function (p) {
+        var li = document.createElement('li');
+        var a = document.createElement('a');
+        a.href = '#' + p.id;
+        a.textContent = p.text;
+        li.appendChild(a);
+        list.appendChild(li);
+      });
+      summary.hidden = false;
+      summary.focus();
+      return;
+    }
+
+    summary.hidden = true;
+    // Front-end only: connect this handler to your admissions endpoint before launch.
+    status.textContent = 'Thanks, ' + name.value.trim().split(' ')[0] + '. Your application is in. We will reply within two working days.';
+    form.reset();
+  });
+})();
+</script>

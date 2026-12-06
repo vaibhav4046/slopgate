@@ -1,0 +1,773 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Yoga Loft</title>
+<meta name="description" content="Yoga Loft: drop-in yoga classes every week, and a 200-hour teacher training course.">
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+:root {
+  color-scheme: light;
+  --paper: #f6f1e7;
+  --paper-2: #ebe3d3;
+  --white: #ffffff;
+  --ink: #17201b;
+  --ink-2: #3f4a43;
+  --forest: #1d3a2f;
+  --forest-2: #274a3c;
+  --on-forest-2: #cfdacb;
+  --clay: #9c4a2c;
+  --clay-text: #7f3720;
+  --clay-hover: #6d2f18;
+  --gold: #e0b56a;
+  --rule: #cbbd9f;
+  --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 24px; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 17px/1.6 var(--sans);
+}
+img, svg { max-width: 100%; height: auto; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 1.12; margin: 0; letter-spacing: -0.01em; }
+h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); }
+h2 { font-size: clamp(2rem, 4.2vw, 3rem); }
+h3 { font-size: 1.4rem; }
+p { margin: 0 0 1em; }
+a { color: var(--clay-text); text-underline-offset: 3px; }
+a:not(.btn):hover { color: var(--ink); }
+ul, ol, dl, dd { margin: 0; padding: 0; }
+:focus-visible { outline: 3px solid var(--clay-text); outline-offset: 3px; }
+::selection { background: var(--gold); color: var(--ink); }
+
+/* Layout: each full-width band has an inner .wrap that carries the side gutter. */
+.wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.section { padding-block: clamp(56px, 9vw, 112px); }
+.band-dark { background: var(--forest); color: var(--paper); }
+.band-dark :focus-visible { outline-color: var(--gold); }
+.band-dark a:not(.btn) { color: var(--gold); }
+.band-dark a:not(.btn):hover { color: var(--paper); }
+.band-paper2 { background: var(--paper-2); }
+.eyebrow {
+  font: 600 13px/1.2 var(--sans);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--clay-text);
+  margin: 0 0 14px;
+}
+.band-dark .eyebrow { color: var(--gold); }
+.lead { font-size: 1.15rem; color: var(--ink-2); max-width: 60ch; }
+.band-dark .lead { color: var(--on-forest-2); }
+.section-head { max-width: 680px; margin-bottom: clamp(32px, 5vw, 56px); }
+.section-head h2 + p { margin-top: 18px; }
+
+.skip-link {
+  position: absolute;
+  left: max(16px, env(safe-area-inset-left, 0px));
+  top: -100px;
+  z-index: 20;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 10px 16px;
+  border-radius: 4px;
+  text-decoration: none;
+  font-weight: 600;
+}
+.skip-link:focus { top: 12px; }
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 24px;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  font: 600 16px/1.2 var(--sans);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+.btn-primary { background: var(--clay); color: var(--white); }
+.btn-primary:hover { background: var(--clay-hover); color: var(--white); }
+.btn-gold { background: var(--gold); color: var(--ink); }
+.btn-gold:hover { background: var(--paper); color: var(--ink); }
+.btn-ghost { border-color: var(--paper); color: var(--paper); background: transparent; }
+.btn-ghost:hover { background: var(--paper); color: var(--ink); }
+.band-dark .btn-primary:focus-visible, .band-dark .btn-ghost:focus-visible { outline-color: var(--gold); }
+
+/* Header */
+.site-header { background: var(--paper); border-bottom: 1px solid var(--rule); }
+.site-header .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding-block: 16px;
+}
+.brand { font-family: var(--serif); font-size: 1.6rem; color: var(--ink); text-decoration: none; letter-spacing: 0.01em; }
+.brand:hover { color: var(--clay-text); }
+.site-nav ul { display: flex; flex-wrap: wrap; gap: 4px 20px; list-style: none; align-items: center; }
+.site-nav a:not(.btn) { color: var(--ink); text-decoration: none; font-size: 15px; padding: 6px 0; }
+.site-nav a:not(.btn):hover { color: var(--clay-text); text-decoration: underline; }
+.site-nav .btn { min-height: 40px; padding: 8px 18px; font-size: 15px; }
+.site-nav .btn-primary:hover { color: var(--white); }
+
+/* Hero */
+.hero .wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+  gap: 48px;
+  align-items: center;
+  padding-block: clamp(64px, 10vw, 128px);
+}
+.hero h1 { margin-bottom: 24px; }
+.hero h1 em { font-style: italic; color: var(--gold); }
+.hero .lead { margin-bottom: 36px; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 14px; }
+.hero-art { width: 100%; max-width: 340px; justify-self: center; }
+@media (max-width: 820px) {
+  .hero .wrap { grid-template-columns: minmax(0, 1fr); }
+  .hero-art { display: none; }
+}
+
+/* Facts strip */
+.facts ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 0;
+  list-style: none;
+}
+.facts li {
+  padding: 26px 0;
+  border-top: 1px solid var(--rule);
+}
+.facts li + li { padding-left: 0; }
+.facts strong { display: block; font-family: var(--serif); font-size: 1.5rem; font-weight: 400; color: var(--ink); }
+.facts span { color: var(--ink-2); font-size: 15px; }
+
+/* Class cards */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 20px;
+}
+.card {
+  background: var(--paper-2);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.card p { color: var(--ink-2); margin: 0; }
+.card .meta { font-size: 14px; color: var(--ink-2); margin-top: auto; padding-top: 12px; border-top: 1px solid var(--rule); }
+.card .meta strong { color: var(--ink); }
+.card.feature { background: var(--paper); }
+
+/* Timetable */
+.table-wrap { overflow-x: auto; border-radius: 6px; border: 1px solid var(--rule); }
+.timetable { width: 100%; border-collapse: collapse; background: var(--paper-2); font-size: 15px; }
+.timetable caption {
+  caption-side: top;
+  text-align: left;
+  font-family: var(--serif);
+  font-size: 1.35rem;
+  padding: 18px 18px 12px;
+  color: var(--ink);
+  background: var(--paper-2);
+}
+.timetable th, .timetable td { text-align: left; padding: 13px 16px; vertical-align: top; border-bottom: 1px solid var(--rule); }
+.timetable thead th { background: var(--forest); color: var(--paper); font-weight: 600; }
+.timetable tbody th { font-weight: 600; color: var(--ink); white-space: nowrap; }
+.timetable tbody tr:last-child th, .timetable tbody tr:last-child td { border-bottom: 0; }
+.schedule-note { margin-top: 16px; font-size: 15px; color: var(--ink-2); }
+
+/* Teacher training */
+.training { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 48px; align-items: start; }
+.training h2 { margin-bottom: 18px; }
+.modules { list-style: none; counter-reset: mod; margin-top: 36px; border-top: 1px solid rgba(246, 241, 231, 0.25); }
+.modules li {
+  counter-increment: mod;
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  gap: 8px 12px;
+  padding: 22px 0;
+  border-bottom: 1px solid rgba(246, 241, 231, 0.25);
+}
+.modules li::before {
+  content: counter(mod, decimal-leading-zero);
+  font-family: var(--serif);
+  font-size: 1.6rem;
+  color: var(--gold);
+  line-height: 1.1;
+}
+.modules p { margin: 0; color: var(--on-forest-2); grid-column: 2; }
+.modules h3 { grid-column: 2; font-size: 1.3rem; }
+.fact-card {
+  background: var(--forest-2);
+  border-radius: 6px;
+  padding: 32px;
+  color: var(--paper);
+}
+.fact-card h3 { margin-bottom: 18px; }
+.fact-card dl { display: grid; gap: 16px; }
+.fact-card dt { font: 600 13px/1.3 var(--sans); letter-spacing: 0.1em; text-transform: uppercase; color: var(--on-forest-2); }
+.fact-card dd { margin: 2px 0 0; font-size: 1.05rem; }
+.fact-card ul { list-style: disc; padding-left: 20px; margin-top: 4px; }
+.fact-card li + li { margin-top: 4px; }
+.fact-card .btn { margin-top: 24px; width: 100%; }
+
+/* Pricing */
+.prices { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 20px; }
+.price-card {
+  background: var(--paper-2);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.price-card.featured { background: var(--forest); color: var(--paper); border-color: var(--forest); }
+.price-card.featured p { color: var(--on-forest-2); }
+.price-card.featured :focus-visible { outline-color: var(--gold); }
+.price-card .amount { font-family: var(--serif); font-size: 2.8rem; line-height: 1; margin: 8px 0 4px; }
+.price-card p { color: var(--ink-2); margin: 0; }
+.price-card .btn { margin-top: auto; align-self: flex-start; }
+.price-card.featured .btn-primary { background: var(--gold); color: var(--ink); }
+.price-card.featured .btn-primary:hover { background: var(--paper); color: var(--ink); }
+.price-tag { font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600; color: var(--clay-text); }
+.price-card.featured .price-tag { color: var(--gold); }
+.note { margin-top: 24px; color: var(--ink-2); font-size: 15px; }
+
+/* Teachers */
+.teachers { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 24px; }
+.teacher { display: flex; gap: 20px; align-items: flex-start; }
+.avatar {
+  flex: 0 0 76px;
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background: var(--forest);
+  color: var(--paper);
+  display: grid;
+  place-items: center;
+  font-family: var(--serif);
+  font-size: 1.6rem;
+}
+.teacher h3 { margin-bottom: 4px; }
+.teacher .role { font-size: 14px; color: var(--clay-text); font-weight: 600; margin-bottom: 8px; }
+.teacher p { color: var(--ink-2); margin: 0; }
+
+/* Visit */
+.visit { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 48px; }
+.visit dl { display: grid; gap: 22px; }
+.visit dt { font: 600 13px/1.3 var(--sans); letter-spacing: 0.1em; text-transform: uppercase; color: var(--clay-text); }
+.visit dd { margin: 4px 0 0; font-size: 1.05rem; }
+.hours { width: 100%; border-collapse: collapse; }
+.hours th, .hours td { text-align: left; padding: 8px 0; border-bottom: 1px solid var(--rule); font-weight: 400; }
+.hours th { padding-right: 24px; font-weight: 600; }
+
+/* FAQ */
+.faq { max-width: 820px; }
+.faq details { border-bottom: 1px solid var(--rule); }
+.faq details:first-child { border-top: 1px solid var(--rule); }
+.faq summary {
+  list-style: none;
+  cursor: pointer;
+  position: relative;
+  padding: 22px 48px 22px 0;
+  font-family: var(--serif);
+  font-size: 1.3rem;
+  line-height: 1.3;
+  color: var(--ink);
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after {
+  content: "+";
+  position: absolute;
+  right: 4px;
+  top: 14px;
+  font-family: var(--sans);
+  font-size: 1.8rem;
+  color: var(--clay-text);
+}
+.faq details[open] summary::after { content: "\2212"; }
+.faq details p { padding-bottom: 22px; color: var(--ink-2); max-width: 65ch; }
+
+/* Enquiry form */
+.enquiry-card {
+  background: var(--paper-2);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: clamp(24px, 4vw, 44px);
+}
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.field { display: grid; gap: 6px; }
+.field.full { grid-column: 1 / -1; }
+.field label { font-weight: 600; color: var(--ink); }
+.field .hint { font-size: 14px; color: var(--ink-2); }
+.field input, .field select, .field textarea {
+  font: inherit;
+  color: var(--ink);
+  background: var(--white);
+  border: 1.5px solid var(--ink-2);
+  border-radius: 4px;
+  padding: 11px 14px;
+  min-height: 46px;
+  width: 100%;
+}
+.field textarea { min-height: 120px; resize: vertical; }
+.field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible { outline: 3px solid var(--clay-text); outline-offset: 1px; }
+.form-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin-top: 8px; }
+.form-status { font-weight: 600; color: var(--clay-text); min-height: 1.6em; margin: 0; }
+@media (max-width: 640px) { .form-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* Footer */
+.site-footer .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px 40px;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding-block: 56px;
+}
+.site-footer .brand { color: var(--paper); font-size: 1.8rem; }
+.site-footer .brand:hover { color: var(--gold); }
+.site-footer nav ul { display: flex; flex-wrap: wrap; gap: 8px 22px; list-style: none; }
+.site-footer nav a { color: var(--paper); text-decoration: none; }
+.site-footer nav a:hover { color: var(--gold); text-decoration: underline; }
+.site-footer small { display: block; color: var(--on-forest-2); font-size: 14px; margin-top: 10px; }
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#top" id="top">Yoga Loft</a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="#classes">Classes</a></li>
+        <li><a href="#schedule">Timetable</a></li>
+        <li><a href="#training">Teacher training</a></li>
+        <li><a href="#pricing">Prices</a></li>
+        <li><a href="#teachers">Teachers</a></li>
+        <li><a href="#visit">Visit</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a class="btn btn-primary" href="#book">Book a drop-in</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero band-dark" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Drop-in yoga &middot; Teacher training</p>
+        <h1 id="hero-title">Come as you are. <em>Leave a little lighter.</em></h1>
+        <p class="lead">Light-filled studio classes for every level, from first breath to your first flow. Drop in when you need to, or train to teach the practice yourself.</p>
+        <div class="hero-actions">
+          <a class="btn btn-gold" href="#book">Book a drop-in</a>
+          <a class="btn btn-ghost" href="#training">Explore teacher training</a>
+        </div>
+      </div>
+      <svg class="hero-art" viewBox="0 0 320 320" aria-hidden="true" focusable="false">
+        <circle cx="160" cy="160" r="150" fill="none" stroke="#e0b56a" stroke-width="1.5"/>
+        <circle cx="160" cy="160" r="112" fill="none" stroke="#cfdacb" stroke-opacity="0.45"/>
+        <circle cx="160" cy="160" r="74" fill="#e0b56a" fill-opacity="0.9"/>
+        <path d="M20 218 Q160 118 300 218" fill="none" stroke="#f6f1e7" stroke-width="1.5" stroke-opacity="0.7"/>
+        <path d="M44 246 Q160 166 276 246" fill="none" stroke="#f6f1e7" stroke-width="1" stroke-opacity="0.4"/>
+      </svg>
+    </div>
+  </section>
+
+  <section class="facts band-paper2" aria-label="At a glance">
+    <div class="wrap">
+      <ul>
+        <li><strong>From &pound;16</strong><span>per drop-in class, no contract</span></li>
+        <li><strong>All levels</strong><span>beginners welcome in every class</span></li>
+        <li><strong>Kit included</strong><span>mats, blocks, straps and blankets</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="classes" aria-labelledby="classes-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">The classes</p>
+        <h2 id="classes-title">Six ways onto the mat</h2>
+        <p class="lead">Each class has a clear purpose and a steady pace. Pick the one that fits your day.</p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <h3>Vinyasa Flow</h3>
+          <p>Breath-led sequences that build heat and rhythm. Steady and never rushed.</p>
+          <p class="meta"><strong>All levels</strong> &middot; 60 min</p>
+        </article>
+        <article class="card">
+          <h3>Gentle Beginners</h3>
+          <p>Slow, precise alignment for first-timers and anyone easing back in after a break.</p>
+          <p class="meta"><strong>Beginner</strong> &middot; 50 min</p>
+        </article>
+        <article class="card">
+          <h3>Yin &amp; Restore</h3>
+          <p>Long, supported holds that release deep tissue and quieten the nervous system.</p>
+          <p class="meta"><strong>All levels</strong> &middot; 75 min</p>
+        </article>
+        <article class="card">
+          <h3>Hatha Foundations</h3>
+          <p>Core postures and the cues that make every other class easier to follow.</p>
+          <p class="meta"><strong>Beginner to intermediate</strong> &middot; 60 min</p>
+        </article>
+        <article class="card">
+          <h3>Sunrise Breath</h3>
+          <p>Pranayama and a short flow before the day starts, in a quiet room with the lights low.</p>
+          <p class="meta"><strong>All levels</strong> &middot; 45 min</p>
+        </article>
+        <article class="card">
+          <h3>Power Hour</h3>
+          <p>A strength-focused flow at a lunchtime pace. Expect to sweat, and to leave steadier.</p>
+          <p class="meta"><strong>Intermediate</strong> &middot; 60 min</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section band-paper2" id="schedule" aria-labelledby="schedule-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Timetable</p>
+        <h2 id="schedule-title">The week at Yoga Loft</h2>
+        <p class="lead">Classes repeat weekly. Times are local, and places are limited, so book ahead where you can.</p>
+      </div>
+      <div class="table-wrap" tabindex="0" role="region" aria-labelledby="timetable-caption">
+        <table class="timetable">
+          <caption id="timetable-caption">Weekly class timetable</caption>
+          <thead>
+            <tr>
+              <th scope="col">Day</th>
+              <th scope="col">Time</th>
+              <th scope="col">Class</th>
+              <th scope="col">Level</th>
+              <th scope="col">Teacher</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Monday</th><td>06:30</td><td>Sunrise Breath</td><td>All levels</td><td>Maya Okafor</td></tr>
+            <tr><th scope="row">Monday</th><td>12:15</td><td>Power Hour</td><td>Intermediate</td><td>Ren Sato</td></tr>
+            <tr><th scope="row">Monday</th><td>18:30</td><td>Vinyasa Flow</td><td>All levels</td><td>Priya Nair</td></tr>
+            <tr><th scope="row">Wednesday</th><td>07:00</td><td>Gentle Beginners</td><td>Beginner</td><td>Maya Okafor</td></tr>
+            <tr><th scope="row">Wednesday</th><td>18:30</td><td>Yin &amp; Restore</td><td>All levels</td><td>Ren Sato</td></tr>
+            <tr><th scope="row">Friday</th><td>12:15</td><td>Hatha Foundations</td><td>Beginner to intermediate</td><td>Priya Nair</td></tr>
+            <tr><th scope="row">Saturday</th><td>09:00</td><td>Vinyasa Flow</td><td>All levels</td><td>Maya Okafor</td></tr>
+            <tr><th scope="row">Sunday</th><td>10:00</td><td>Yin &amp; Restore</td><td>All levels</td><td>Ren Sato</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="schedule-note">Running late? Arrive within 10 minutes of the start and we will still welcome you in.</p>
+    </div>
+  </section>
+
+  <section class="section band-dark" id="training" aria-labelledby="training-title">
+    <div class="wrap training">
+      <div>
+        <p class="eyebrow">Teacher training</p>
+        <h2 id="training-title">Train to teach, in a room that feels like home</h2>
+        <p class="lead">Our 200-hour course is for people who already practise and want to share it well. You will study the body, the breath and the art of sequencing, then teach real students under supervision.</p>
+        <ol class="modules">
+          <li>
+            <h3>Foundations of asana</h3>
+            <p>Alignment, anatomy for teachers, and how to adapt postures for different bodies.</p>
+          </li>
+          <li>
+            <h3>Breath and philosophy</h3>
+            <p>Pranayama, meditation, the history of the practice and the core yoga texts.</p>
+          </li>
+          <li>
+            <h3>Sequencing and teaching</h3>
+            <p>Class design, clear cueing, your teaching voice, and hands-on assists with consent.</p>
+          </li>
+          <li>
+            <h3>Practicum and career</h3>
+            <p>Observed teaching practice, feedback sessions, and the practical side of running classes.</p>
+          </li>
+        </ol>
+      </div>
+      <aside class="fact-card" aria-labelledby="course-facts">
+        <h3 id="course-facts">The course at a glance</h3>
+        <dl>
+          <div>
+            <dt>Dates</dt>
+            <dd>January to June 2027</dd>
+          </div>
+          <div>
+            <dt>Format</dt>
+            <dd>Weekends and Wednesday evenings, with home practice between sessions</dd>
+          </div>
+          <div>
+            <dt>Hours</dt>
+            <dd>200 contact hours</dd>
+          </div>
+          <div>
+            <dt>Investment</dt>
+            <dd>&pound;2,450, with payment plans available</dd>
+          </div>
+          <div>
+            <dt>Included</dt>
+            <dd>
+              <ul>
+                <li>Course manual</li>
+                <li>Mentor check-ins</li>
+                <li>A year of unlimited studio classes</li>
+                <li>Certificate of completion</li>
+              </ul>
+            </dd>
+          </div>
+        </dl>
+        <a class="btn btn-gold" href="#book">Ask about the next intake</a>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section" id="pricing" aria-labelledby="pricing-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Prices</p>
+        <h2 id="pricing-title">Simple ways to practise</h2>
+        <p class="lead">Start with one class and see how it feels. Commit to more when you are ready.</p>
+      </div>
+      <div class="prices">
+        <article class="price-card">
+          <p class="price-tag">Drop-in</p>
+          <p class="amount">&pound;16</p>
+          <h3>Single class</h3>
+          <p>Book any class on the timetable. No contract, no commitment.</p>
+          <a class="btn btn-primary" href="#book">Book a drop-in<span class="sr-only"> class</span></a>
+        </article>
+        <article class="price-card featured">
+          <p class="price-tag">Most popular</p>
+          <p class="amount">&pound;70</p>
+          <h3>Five-class pass</h3>
+          <p>Five classes of your choice, valid for three months from first use.</p>
+          <a class="btn btn-primary" href="#book">Choose the pass</a>
+        </article>
+        <article class="price-card">
+          <p class="price-tag">Unlimited</p>
+          <p class="amount">&pound;110</p>
+          <h3>Monthly membership</h3>
+          <p>Every class, every week. Cancel with 30 days&rsquo; notice.</p>
+          <a class="btn btn-primary" href="#book">Choose membership</a>
+        </article>
+      </div>
+      <p class="note">Concession rates are available for students and those on low incomes. Ask when you book.</p>
+    </div>
+  </section>
+
+  <section class="section band-paper2" id="teachers" aria-labelledby="teachers-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Your teachers</p>
+        <h2 id="teachers-title">Guided by experienced hands</h2>
+      </div>
+      <div class="teachers">
+        <article class="teacher">
+          <span class="avatar" aria-hidden="true">MO</span>
+          <div>
+            <h3>Maya Okafor</h3>
+            <p class="role">Founder and lead trainer</p>
+            <p>Fifteen years of practice, with training in Vinyasa and Sunrise Breath. Leads the teacher training course.</p>
+          </div>
+        </article>
+        <article class="teacher">
+          <span class="avatar" aria-hidden="true">RS</span>
+          <div>
+            <h3>Ren Sato</h3>
+            <p class="role">Senior teacher</p>
+            <p>Specialist in restorative and strength work, bringing calm structure to Yin and Power Hour.</p>
+          </div>
+        </article>
+        <article class="teacher">
+          <span class="avatar" aria-hidden="true">PN</span>
+          <div>
+            <h3>Priya Nair</h3>
+            <p class="role">Teacher and mentor</p>
+            <p>Hatha specialist who makes foundational postures approachable for beginners and seasoned students alike.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="visit" aria-labelledby="visit-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Visit us</p>
+        <h2 id="visit-title">Find the studio</h2>
+      </div>
+      <div class="visit">
+        <dl>
+          <div>
+            <dt>Address</dt>
+            <dd>Unit 4, Glasshouse Yard<br>Riverside Quarter</dd>
+          </div>
+          <div>
+            <dt>Phone</dt>
+            <dd><a href="tel:+442079460000">+44 20 7946 0000</a></dd>
+          </div>
+          <div>
+            <dt>Email</dt>
+            <dd><a href="mailto:hello@yogaloft.example">hello@yogaloft.example</a></dd>
+          </div>
+        </dl>
+        <div>
+          <h3>Studio hours</h3>
+          <table class="hours">
+            <caption class="sr-only">Opening hours by day</caption>
+            <tbody>
+              <tr><th scope="row">Monday to Friday</th><td>06:00 to 21:00</td></tr>
+              <tr><th scope="row">Saturday</th><td>08:00 to 18:00</td></tr>
+              <tr><th scope="row">Sunday</th><td>09:00 to 17:00</td></tr>
+            </tbody>
+          </table>
+          <p style="margin-top:20px;color:var(--ink-2)">The studio is step-free, with a changing room and lockers. Arrive ten minutes early for your first class.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section band-paper2" id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Questions</p>
+        <h2 id="faq-title">Before you come</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>Do I need any experience?</summary>
+          <p>No. Gentle Beginners and Hatha Foundations are built for first-timers, and every teacher will offer simpler options during any class.</p>
+        </details>
+        <details>
+          <summary>What should I bring?</summary>
+          <p>Comfortable clothes and a water bottle. We provide mats, blocks, straps and blankets, so you do not need your own kit.</p>
+        </details>
+        <details>
+          <summary>Can I book a drop-in on the day?</summary>
+          <p>Sometimes, if there is space. Book online to guarantee your place, and it is free to cancel up to two hours before the class starts.</p>
+        </details>
+        <details>
+          <summary>Who is teacher training for?</summary>
+          <p>Anyone with a regular practice of at least six months who wants to teach. You do not need prior teaching experience.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="book" aria-labelledby="book-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Book or enquire</p>
+        <h2 id="book-title">Reserve your place</h2>
+        <p class="lead">Tell us a little about yourself and what you are interested in. We will confirm your booking or reply to your enquiry.</p>
+      </div>
+      <div class="enquiry-card">
+        <form id="enquiry" novalidate>
+          <div class="form-grid">
+            <div class="field">
+              <label for="name">Full name</label>
+              <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-hint">
+              <span class="hint" id="name-hint">As you would like us to address you.</span>
+            </div>
+            <div class="field">
+              <label for="email">Email address</label>
+              <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-hint">
+              <span class="hint" id="email-hint">We will only use this to reply to you.</span>
+            </div>
+            <div class="field">
+              <label for="interest">I am interested in</label>
+              <select id="interest" name="interest" required>
+                <option value="">Choose one</option>
+                <option>Drop-in class</option>
+                <option>Five-class pass</option>
+                <option>Monthly membership</option>
+                <option>Teacher training</option>
+                <option>Something else</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="date">Preferred date</label>
+              <input id="date" name="date" type="date">
+            </div>
+            <div class="field full">
+              <label for="message">Message <span class="hint">(optional)</span></label>
+              <textarea id="message" name="message" rows="4"></textarea>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button class="btn btn-primary" type="submit">Send request</button>
+            <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer band-dark">
+  <div class="wrap">
+    <div>
+      <a class="brand" href="#top">Yoga Loft</a>
+      <small>Unit 4, Glasshouse Yard, Riverside Quarter</small>
+      <small>&copy; 2026 Yoga Loft. All rights reserved.</small>
+    </div>
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="#classes">Classes</a></li>
+        <li><a href="#schedule">Timetable</a></li>
+        <li><a href="#training">Teacher training</a></li>
+        <li><a href="#pricing">Prices</a></li>
+        <li><a href="#visit">Visit</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#book">Book</a></li>
+      </ul>
+    </nav>
+  </div>
+</footer>
+
+<style>
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+</style>
+<script>
+(function () {
+  var form = document.getElementById('enquiry');
+  var status = document.getElementById('form-status');
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    if (!form.reportValidity()) { status.textContent = ''; return; }
+    var name = form.elements.name.value.trim();
+    var interest = form.elements.interest.value;
+    // Front-end only: connect this handler to your booking system to send the request.
+    status.textContent = 'Thanks, ' + name + '. Your request for ' + interest.toLowerCase() + ' is noted.';
+  });
+})();
+</script>
+</body>
+</html>

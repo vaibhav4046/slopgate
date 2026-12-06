@@ -1,0 +1,604 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ridgeline Outfitters: Hiking and Climbing Gear</title>
+<meta name="description" content="Ridgeline Outfitters sells hiking and climbing gear, repaired for life and fitted by people who use it.">
+<style>
+  :root {
+    color-scheme: dark;
+    --forest-950: #0a1410;
+    --forest-900: #0e1915;
+    --forest-800: #15241e;
+    --forest-700: #1f3329;
+    --bone: #eee9dd;
+    --bone-muted: #c9d1c8;
+    --ember: #e38b5b;
+    --ember-soft: #f6c48f;
+    --paper: #efeade;
+    --paper-card: #fffcf5;
+    --ink: #15201b;
+    --ink-muted: #47524c;
+    --ink-accent: #8a3d1b;
+    --line-dark: #3a4f44;
+    --line-light: #c9c2b0;
+    --focus: #f6c48f;
+    --focus-ink: #15201b;
+    --radius: 14px;
+    --max: 1180px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--forest-900);
+    color: var(--bone);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 1rem;
+    line-height: 1.6;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    overflow-x: hidden;
+  }
+  img, svg { max-width: 100%; display: block; }
+  a { color: inherit; }
+  h1, h2, h3, p { margin: 0; }
+  h1, h2, h3 { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif; font-weight: 500; line-height: 1.12; letter-spacing: -0.01em; }
+  .wrap { max-width: var(--max); margin-inline: auto; }
+  .eyebrow {
+    font-size: 0.8rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ember);
+  }
+  .on-paper .eyebrow { color: var(--ink-accent); }
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden;
+    clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+  }
+  .skip {
+    position: absolute; left: 16px; top: 12px; z-index: 100; transform: translateY(-200%);
+    background: var(--ember-soft); color: var(--focus-ink); padding: 12px 18px; border-radius: 10px; font-weight: 700; text-decoration: none;
+  }
+  .skip:focus { transform: translateY(0); }
+
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
+  .on-paper :focus-visible { outline-color: var(--ink); }
+
+  /* Header */
+  .site-header { background: var(--forest-900); border-bottom: 1px solid var(--line-dark); position: sticky; top: 0; z-index: 50; }
+  .site-header .wrap {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding-block: 14px;
+  }
+  .brand { display: inline-flex; flex-direction: column; text-decoration: none; line-height: 1.1; }
+  .brand-name { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; font-size: 1.45rem; letter-spacing: 0.14em; font-weight: 600; }
+  .brand-sub { font-size: 0.72rem; letter-spacing: 0.32em; text-transform: uppercase; color: var(--bone-muted); }
+  .nav { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
+  .nav a {
+    display: inline-flex; align-items: center; min-height: 44px; padding: 8px 12px; border-radius: 999px; text-decoration: none; color: var(--bone);
+  }
+  .nav a:hover { background: var(--forest-700); }
+  .bag {
+    display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 16px; border-radius: 999px;
+    background: var(--bone); color: var(--forest-900); font-weight: 700; text-decoration: none; border: 0;
+  }
+  .bag:hover { background: #fff; }
+  .bag-count { display: inline-grid; place-items: center; min-width: 26px; height: 26px; padding: 0 6px; border-radius: 999px; background: var(--forest-900); color: var(--bone); font-size: 0.85rem; }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 12px 22px;
+    border-radius: 999px; border: 2px solid transparent; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer;
+  }
+  .btn-primary { background: var(--ember); color: var(--forest-900); }
+  .btn-primary:hover { background: var(--ember-soft); }
+  .btn-ghost { background: transparent; color: var(--bone); border-color: var(--bone-muted); }
+  .btn-ghost:hover { background: var(--forest-700); }
+  .btn-dark { background: var(--ink); color: var(--paper); }
+  .btn-dark:hover { background: #26352e; }
+  .btn-outline-dark { background: transparent; color: var(--ink); border-color: var(--ink); }
+  .btn-outline-dark:hover { background: var(--paper-card); }
+
+  /* Hero */
+  .hero { padding-block: clamp(48px, 9vw, 110px); background: var(--forest-900); }
+  .hero .wrap { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: clamp(32px, 5vw, 64px); align-items: center; }
+  .hero h1 { font-size: clamp(2.3rem, 5.4vw, 4.1rem); margin-top: 14px; }
+  .hero h1 em { font-style: italic; color: var(--ember-soft); }
+  .lede { margin-top: 22px; font-size: 1.125rem; color: var(--bone-muted); max-width: 36em; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+  .hero-facts { display: flex; flex-wrap: wrap; gap: 10px 28px; margin-top: 34px; padding: 0; list-style: none; color: var(--bone-muted); font-size: 0.95rem; }
+  .hero-facts li::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--ember); margin-right: 10px; vertical-align: middle; }
+  .hero-panel { background: var(--forest-800); border: 1px solid var(--line-dark); border-radius: 24px; padding: 18px; }
+  .hero-panel svg { width: 100%; height: auto; border-radius: 14px; background: var(--forest-950); }
+  .hero-caption { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 14px; padding: 0 6px 6px; color: var(--bone-muted); font-size: 0.9rem; }
+
+  /* Trust strip */
+  .trust { background: var(--ember-soft); color: var(--forest-900); }
+  .trust ul { list-style: none; margin: 0; padding: 22px 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px 24px; }
+  .trust li { display: flex; gap: 12px; align-items: flex-start; font-weight: 600; }
+  .trust li span.small { display: block; font-weight: 400; font-size: 0.92rem; color: #3b2a1f; }
+
+  /* Sections */
+  section.block { padding-block: clamp(64px, 9vw, 112px); }
+  .section-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px 32px; margin-bottom: 40px; }
+  .section-head h2 { font-size: clamp(1.9rem, 3.8vw, 2.8rem); margin-top: 10px; max-width: 16em; }
+  .section-head p { max-width: 30em; color: var(--bone-muted); }
+
+  /* Categories */
+  .cats { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; }
+  .cat {
+    display: flex; flex-direction: column; justify-content: space-between; min-height: 260px; padding: 26px; border-radius: var(--radius);
+    background: var(--forest-800); border: 1px solid var(--line-dark); text-decoration: none; color: var(--bone); transition: border-color .2s, background .2s;
+  }
+  .cat:hover { border-color: var(--ember); background: var(--forest-700); }
+  .cat-num { font-size: 0.85rem; letter-spacing: 0.12em; color: var(--bone-muted); }
+  .cat h3 { font-size: 1.7rem; margin-top: 28px; }
+  .cat p { margin-top: 10px; color: var(--bone-muted); font-size: 0.98rem; }
+  .cat .go { margin-top: 22px; font-weight: 700; color: var(--ember-soft); }
+
+  /* Products (paper section) */
+  .on-paper { background: var(--paper); color: var(--ink); }
+  .on-paper .section-head p { color: var(--ink-muted); }
+  .products { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; list-style: none; padding: 0; margin: 0; }
+  .product { background: var(--paper-card); border: 1px solid var(--line-light); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; }
+  .product-art { aspect-ratio: 4 / 3; display: grid; place-items: center; }
+  .product-art svg { width: 62%; height: auto; }
+  .product-body { padding: 22px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+  .product-meta { display: flex; justify-content: space-between; gap: 12px; font-size: 0.85rem; color: var(--ink-muted); letter-spacing: 0.04em; text-transform: uppercase; }
+  .product h3 { font-size: 1.45rem; }
+  .product p { color: var(--ink-muted); font-size: 0.98rem; }
+  .product-foot { margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding-top: 14px; }
+  .price { font-size: 1.25rem; font-weight: 700; }
+  .add { min-height: 44px; padding: 10px 18px; border-radius: 999px; border: 2px solid var(--ink); background: var(--ink); color: var(--paper); font: inherit; font-weight: 700; cursor: pointer; }
+  .add:hover { background: #26352e; }
+  .add[aria-pressed="true"] { background: var(--paper-card); color: var(--ink); }
+  .add:focus-visible { outline-color: var(--ink); }
+
+  /* Repair story */
+  .story { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 80px); align-items: center; }
+  .story h2 { font-size: clamp(2rem, 4.2vw, 3.1rem); margin-top: 12px; }
+  .story p + p { margin-top: 18px; }
+  .story .body { color: var(--bone-muted); font-size: 1.05rem; }
+  .steps { list-style: none; margin: 0; padding: 0; counter-reset: step; display: grid; gap: 14px; }
+  .steps li { counter-increment: step; display: grid; grid-template-columns: 52px 1fr; gap: 16px; align-items: start; background: var(--forest-800); border: 1px solid var(--line-dark); border-radius: var(--radius); padding: 20px; }
+  .steps li::before {
+    content: counter(step, decimal-leading-zero); display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%;
+    background: var(--ember); color: var(--forest-900); font-weight: 700; font-family: Georgia, serif;
+  }
+  .steps h3 { font-size: 1.25rem; }
+  .steps p { color: var(--bone-muted); margin-top: 4px; font-size: 0.97rem; }
+
+  /* Fit / quote */
+  .quote { background: var(--forest-800); border-top: 1px solid var(--line-dark); border-bottom: 1px solid var(--line-dark); }
+  .quote blockquote { margin: 0; max-width: 46em; }
+  .quote blockquote p { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; font-size: clamp(1.5rem, 3.4vw, 2.3rem); line-height: 1.3; }
+  .quote cite { display: block; margin-top: 20px; font-style: normal; color: var(--bone-muted); font-size: 0.98rem; }
+
+  /* Newsletter */
+  .news { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 60px); align-items: center; }
+  .news h2 { font-size: clamp(1.9rem, 3.6vw, 2.7rem); margin-top: 10px; }
+  .news p { color: var(--bone-muted); margin-top: 14px; }
+  form.subscribe { background: var(--forest-800); border: 1px solid var(--line-dark); border-radius: 20px; padding: clamp(22px, 3vw, 32px); }
+  .field-label { display: block; font-weight: 700; margin-bottom: 8px; }
+  .field-row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .field-row input {
+    flex: 1 1 220px; min-height: 48px; padding: 12px 16px; border-radius: 999px; border: 2px solid var(--bone-muted);
+    background: var(--forest-950); color: var(--bone); font: inherit;
+  }
+  .field-row input::placeholder { color: var(--bone-muted); opacity: 1; }
+  .field-row input:focus { outline: 3px solid var(--focus); outline-offset: 2px; border-color: var(--focus); }
+  .hint { margin-top: 12px; font-size: 0.92rem; color: var(--bone-muted); }
+  .form-status { margin-top: 12px; font-weight: 700; min-height: 1.5em; }
+  .form-status.error { color: var(--ember-soft); }
+  .form-status.ok { color: var(--bone); }
+
+  /* Visit */
+  .visit { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+  .visit-card { background: var(--paper-card); color: var(--ink); border: 1px solid var(--line-light); border-radius: var(--radius); padding: 26px; }
+  .visit-card h3 { font-size: 1.4rem; }
+  .visit-card p { margin-top: 10px; color: var(--ink-muted); }
+  .visit-card dl { margin: 12px 0 0; }
+  .visit-card dt { font-weight: 700; margin-top: 10px; }
+  .visit-card dd { margin: 2px 0 0; color: var(--ink-muted); }
+  .visit-card a { color: var(--ink-accent); font-weight: 700; }
+
+  /* Footer */
+  .site-footer { background: var(--forest-950); border-top: 1px solid var(--line-dark); padding-block: 48px 32px; }
+  .footer-grid { display: grid; grid-template-columns: 1.4fr repeat(3, 1fr); gap: 28px; }
+  .footer-grid h2 { font-family: system-ui, sans-serif; font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--bone-muted); font-weight: 700; }
+  .footer-grid ul { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 6px; }
+  .footer-grid a { text-decoration: none; color: var(--bone); display: inline-flex; min-height: 32px; align-items: center; }
+  .footer-grid a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .footer-brand p { color: var(--bone-muted); margin-top: 12px; max-width: 26em; }
+  .legal { margin-top: 40px; padding-top: 22px; border-top: 1px solid var(--line-dark); color: var(--bone-muted); font-size: 0.9rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+
+  @media (max-width: 900px) {
+    .hero .wrap, .story, .news { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 520px) {
+    .footer-grid { grid-template-columns: 1fr; }
+    .site-header .wrap { justify-content: center; text-align: center; }
+    .nav { justify-content: center; }
+    .cta-row .btn { width: 100%; }
+    .steps li { grid-template-columns: 1fr; }
+    .steps li::before { width: 44px; height: 44px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Ridgeline Outfitters, home">
+      <span class="brand-name">RIDGELINE</span>
+      <span class="brand-sub">Outfitters</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#climbing">Climbing</a>
+      <a href="#hiking">Hiking</a>
+      <a href="#products">Shop</a>
+      <a href="#repair">Repair</a>
+      <a href="#visit">Visit</a>
+    </nav>
+    <a class="bag" href="#products">
+      Bag <span class="bag-count" id="bag-count">0</span><span class="sr-only">items</span>
+    </a>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- Hero -->
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Hiking and climbing gear since 1998</p>
+        <h1 id="hero-title">Built for the ridge, the rock, and the <em>long way back.</em></h1>
+        <p class="lede">Ridgeline is a small shop with a big workshop. We fit every pack, rope bag and harness by hand, test what we sell on real routes, and fix what you bring back.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#products">Shop the new season</a>
+          <a class="btn btn-ghost" href="#visit">Book a fitting</a>
+        </div>
+        <ul class="hero-facts">
+          <li>Free returns for 60 days</li>
+          <li>Lifetime repairs</li>
+          <li>Staff who climb and hike</li>
+        </ul>
+      </div>
+
+      <figure class="hero-panel" style="margin:0">
+        <svg viewBox="0 0 600 420" role="img" aria-labelledby="hero-art-title">
+          <title id="hero-art-title">An illustrated mountain ridgeline at dusk</title>
+          <rect width="600" height="420" fill="#0a1410"/>
+          <g fill="none" stroke="#3a4f44" stroke-width="1.5">
+            <path d="M0 300 C 80 260, 120 280, 180 240 S 300 200, 360 230 S 480 170, 600 210"/>
+            <path d="M0 330 C 90 300, 150 320, 220 290 S 340 260, 420 280 S 530 240, 600 260"/>
+            <path d="M0 360 C 100 340, 170 360, 250 330 S 380 310, 460 330 S 560 300, 600 310"/>
+          </g>
+          <path d="M0 420 L0 290 L70 230 L130 262 L205 178 L262 236 L330 150 L392 220 L450 186 L520 250 L600 214 L600 420 Z" fill="#15241e"/>
+          <path d="M330 150 L312 176 L330 170 L346 180 Z" fill="#eee9dd"/>
+          <path d="M205 178 L190 200 L205 194 L220 202 Z" fill="#eee9dd"/>
+          <circle cx="470" cy="92" r="34" fill="#e38b5b"/>
+          <path d="M0 420 L0 350 L120 318 L260 340 L380 306 L520 336 L600 322 L600 420 Z" fill="#1f3329"/>
+        </svg>
+        <figcaption class="hero-caption">
+          <span>Route 14, Eastern Cascades</span>
+          <span>Dusk, 6,200 ft</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Trust strip -->
+  <div class="trust">
+    <div class="wrap">
+      <ul>
+        <li><div>Free shipping over $99<span class="small">Ground service in the lower 48 states</span></div></li>
+        <li><div>60-day returns<span class="small">Unworn or used on a trip, no fuss</span></div></li>
+        <li><div>Repaired for life<span class="small">Zips, shell seams, rope ends and more</span></div></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Categories -->
+  <section class="block" id="climbing" aria-labelledby="cats-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Shop by discipline</p>
+          <h2 id="cats-title">Gear for the vertical and the trail</h2>
+        </div>
+        <p>Whether you are racking up for a multi-pitch or planning a three-day loop, start with the activity and we will help you narrow it down.</p>
+      </div>
+      <div class="cats">
+        <a class="cat" href="#products" id="climbing-card">
+          <div>
+            <span class="cat-num">01</span>
+            <h3>Climbing</h3>
+            <p>Harnesses, ropes, belay devices, shoes and chalk bags tested on sandstone and granite.</p>
+          </div>
+          <span class="go">Browse climbing</span>
+        </a>
+        <a class="cat" href="#hiking" id="hiking">
+          <div>
+            <span class="cat-num">02</span>
+            <h3>Hiking</h3>
+            <p>Trail packs, boots, trekking poles and water systems fitted to your torso and gait.</p>
+          </div>
+          <span class="go">Browse hiking</span>
+        </a>
+        <a class="cat" href="#products">
+          <div>
+            <span class="cat-num">03</span>
+            <h3>Shelter and sleep</h3>
+            <p>Tents, quilts and sleeping pads that pack small and hold up in the wet.</p>
+          </div>
+          <span class="go">Browse shelter</span>
+        </a>
+        <a class="cat" href="#products">
+          <div>
+            <span class="cat-num">04</span>
+            <h3>Layers</h3>
+            <p>Insulation and shells for the first cold morning and the last windy summit.</p>
+          </div>
+          <span class="go">Browse layers</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Products -->
+  <section class="block on-paper" id="products" aria-labelledby="products-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">This season</p>
+          <h2 id="products-title">Staff picks, tested on the route</h2>
+        </div>
+        <p>Each item below has been on a multi-day trip with one of our buyers. Prices in US dollars.</p>
+      </div>
+
+      <ul class="products">
+        <li class="product">
+          <div class="product-art" style="background:#2e4a3d" aria-hidden="true">
+            <svg viewBox="0 0 120 120"><path d="M40 20h40l10 30v50H30V50z" fill="#efeade"/><path d="M50 20v-8h20v8" fill="none" stroke="#efeade" stroke-width="6"/><rect x="46" y="60" width="28" height="22" rx="4" fill="#e38b5b"/></svg>
+          </div>
+          <div class="product-body">
+            <div class="product-meta"><span>Hiking</span><span>Pack</span></div>
+            <h3>Cairn 38 Trail Pack</h3>
+            <p>A 38-litre pack with a ventilated back panel and a hip belt that stays put on steep descents.</p>
+            <div class="product-foot">
+              <span class="price">$219</span>
+              <button class="add" type="button" data-name="Cairn 38 Trail Pack" data-price="219" aria-pressed="false">Add to bag<span class="sr-only"> Cairn 38 Trail Pack</span></button>
+            </div>
+          </div>
+        </li>
+
+        <li class="product">
+          <div class="product-art" style="background:#d9a46f" aria-hidden="true">
+            <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="34" fill="none" stroke="#15201b" stroke-width="9"/><circle cx="60" cy="60" r="12" fill="#15201b"/></svg>
+          </div>
+          <div class="product-body">
+            <div class="product-meta"><span>Climbing</span><span>Rope</span></div>
+            <h3>Ardent 9.4 Dry Rope</h3>
+            <p>A 70-metre single rope with a dry-treated sheath, a supple hand and a clear rope-end marker.</p>
+            <div class="product-foot">
+              <span class="price">$189</span>
+              <button class="add" type="button" data-name="Ardent 9.4 Dry Rope" data-price="189" aria-pressed="false">Add to bag<span class="sr-only"> Ardent 9.4 Dry Rope</span></button>
+            </div>
+          </div>
+        </li>
+
+        <li class="product">
+          <div class="product-art" style="background:#8fa89a" aria-hidden="true">
+            <svg viewBox="0 0 120 120"><path d="M20 90 L60 28 L100 90 Z" fill="#15201b"/><path d="M60 28 L78 58 L60 52 L42 58 Z" fill="#efeade"/></svg>
+          </div>
+          <div class="product-body">
+            <div class="product-meta"><span>Shelter</span><span>Tent</span></div>
+            <h3>Saddle Two Tent</h3>
+            <p>Two-person freestanding shelter, under 2 kg, with a full-coverage fly and two vestibules.</p>
+            <div class="product-foot">
+              <span class="price">$349</span>
+              <button class="add" type="button" data-name="Saddle Two Tent" data-price="349" aria-pressed="false">Add to bag<span class="sr-only"> Saddle Two Tent</span></button>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Repair story -->
+  <section class="block" id="repair" aria-labelledby="repair-title">
+    <div class="wrap story">
+      <div>
+        <p class="eyebrow">Our workshop</p>
+        <h2 id="repair-title">Repair it, don't replace it.</h2>
+        <p class="body">Every item we sell can come back to the workshop for life. Our two repair technicians have sewn, reproofed and re-webbed gear for more than two decades, and most repairs are back in your hands within a week.</p>
+      </div>
+      <ol class="steps">
+        <li>
+          <div>
+            <h3>Send it in or drop it off</h3>
+            <p>Use the repair form or bring the item to any Ridgeline shop. We will tell you what it needs before we start.</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h3>We fix the part that failed</h3>
+            <p>Zips, seams, buckles, rope ends and foam pads are replaced with matching materials, not patched over.</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h3>Back on the trail</h3>
+            <p>Repairs are tested, labelled with the date, and returned with a note on what we did.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Quote -->
+  <section class="quote" aria-label="Customer quote">
+    <div class="wrap block" style="padding-block: clamp(56px, 8vw, 96px);">
+      <blockquote>
+        <p>“They fitted my pack in the shop, walked me up the store ramp with it on, and then told me to bring it back if I didn't love it. I've taken it on four trips since.”</p>
+        <cite>Maya R., Cascade Crest Loop, 2026</cite>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section class="block" aria-labelledby="news-title">
+    <div class="wrap news">
+      <div>
+        <p class="eyebrow">Ridgeline Notes</p>
+        <h2 id="news-title">A short letter, twice a month.</h2>
+        <p>Route notes from our staff, restock dates and early access to repair-season workshops. No more than two emails a month, and you can leave at any time.</p>
+      </div>
+      <form class="subscribe" id="subscribe-form" novalidate>
+        <label class="field-label" for="email">Email address</label>
+        <div class="field-row">
+          <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-hint email-status" placeholder="you@example.com">
+          <button class="btn btn-primary" type="submit">Subscribe</button>
+        </div>
+        <p class="hint" id="email-hint">We will only use your address to send Ridgeline Notes.</p>
+        <p class="form-status" id="email-status" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Visit -->
+  <section class="block on-paper" id="visit" aria-labelledby="visit-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Find us</p>
+          <h2 id="visit-title">Two shops, one workshop</h2>
+        </div>
+        <p>Fitting appointments take about 45 minutes. Walk in on weekdays or book a time for a weekend slot.</p>
+      </div>
+      <div class="visit">
+        <article class="visit-card">
+          <h3>Bend Flagship</h3>
+          <p>Fitting room, climbing wall and the repair workshop, all under one roof.</p>
+          <dl>
+            <dt>Address</dt>
+            <dd>418 Alder Street, Bend</dd>
+            <dt>Hours</dt>
+            <dd>Mon to Sat 9 to 7, Sun 10 to 5</dd>
+            <dt>Phone</dt>
+            <dd><a href="tel:+15415550142">(541) 555-0142</a></dd>
+          </dl>
+        </article>
+        <article class="visit-card">
+          <h3>Hood River Outpost</h3>
+          <p>A smaller shop focused on paddling, layering and trip planning.</p>
+          <dl>
+            <dt>Address</dt>
+            <dd>22 Waterfront Lane, Hood River</dd>
+            <dt>Hours</dt>
+            <dd>Tue to Sun 10 to 6</dd>
+            <dt>Phone</dt>
+            <dd><a href="tel:+15415550187">(541) 555-0187</a></dd>
+          </dl>
+        </article>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="brand-name">RIDGELINE</span>
+        <p>Hiking and climbing gear, fitted by hand and repaired for life.</p>
+      </div>
+      <nav aria-labelledby="f-shop">
+        <h2 id="f-shop">Shop</h2>
+        <ul>
+          <li><a href="#climbing">Climbing</a></li>
+          <li><a href="#hiking">Hiking</a></li>
+          <li><a href="#products">New arrivals</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="f-help">
+        <h2 id="f-help">Help</h2>
+        <ul>
+          <li><a href="#repair">Repairs</a></li>
+          <li><a href="#visit">Fitting appointments</a></li>
+          <li><a href="#visit">Returns</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="f-about">
+        <h2 id="f-about">Company</h2>
+        <ul>
+          <li><a href="#top">About Ridgeline</a></li>
+          <li><a href="#visit">Contact</a></li>
+          <li><a href="#top">Careers</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="legal">
+      <span>© 2026 Ridgeline Outfitters</span>
+      <span>Prices in US dollars. Sizes fitted in store.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var count = 0;
+    var badge = document.getElementById('bag-count');
+    var announcer = document.createElement('p');
+    announcer.className = 'sr-only';
+    announcer.setAttribute('role', 'status');
+    document.body.appendChild(announcer);
+
+    function updateBag(n) {
+      badge.textContent = String(n);
+    }
+
+    document.querySelectorAll('.add').forEach(function (btn) {
+      var inBag = false;
+      btn.addEventListener('click', function () {
+        inBag = !inBag;
+        count += inBag ? 1 : -1;
+        btn.setAttribute('aria-pressed', String(inBag));
+        btn.firstChild.nodeValue = inBag ? 'In bag' : 'Add to bag';
+        updateBag(count);
+        announcer.textContent = (inBag ? 'Added ' : 'Removed ') + btn.getAttribute('data-name') + (inBag ? ' to bag. ' : ' from bag. ') + 'Bag has ' + count + (count === 1 ? ' item.' : ' items.');
+      });
+    });
+
+    var form = document.getElementById('subscribe-form');
+    var email = document.getElementById('email');
+    var status = document.getElementById('email-status');
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var value = email.value.trim();
+      var ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+      status.classList.remove('error', 'ok');
+      if (!ok) {
+        email.setAttribute('aria-invalid', 'true');
+        status.classList.add('error');
+        status.textContent = 'Please enter an email address in the form name@example.com.';
+        email.focus();
+        return;
+      }
+      email.removeAttribute('aria-invalid');
+      status.classList.add('ok');
+      status.textContent = 'Thanks. Your first Ridgeline Note is on its way.';
+      form.reset();
+    });
+  })();
+</script>
+</body>
+</html>

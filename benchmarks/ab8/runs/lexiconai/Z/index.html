@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lexicon — AI writing assistant for legal teams</title>
+<meta name="description" content="Lexicon is an AI writing assistant built for legal teams: clause-aware drafting, playbook checks and matter-aware redlines.">
+<style>
+  :root {
+    color-scheme: light;
+    --paper: #f5f0e6;
+    --paper-2: #ebe4d4;
+    --ink: #1a1d24;
+    --ink-2: #3f4450;
+    --brass: #6b4a12;
+    --brass-soft: #e7d8b4;
+    --night: #14171f;
+    --night-2: #1d2230;
+    --on-night: #f5f0e6;
+    --on-night-2: #c9cdd8;
+    --gold-on-night: #e0b96a;
+    --red-ink: #8a2a2a;
+    --green-ink: #2d5a2f;
+    --line: #cfc5b0;
+    --focus: #6b4a12;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Times New Roman", serif;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { color-scheme: dark; }
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 1rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  img, svg { max-width: 100%; }
+  a { color: var(--brass); text-underline-offset: 3px; }
+  a:hover { color: var(--ink); }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 2px; }
+  .night :focus-visible { outline-color: var(--gold-on-night); }
+
+  .wrap {
+    width: 100%;
+    max-width: 1120px;
+    margin-inline: auto;
+    padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px));
+  }
+  .wrap-inner { padding-inline: clamp(0px, 3vw, 32px); }
+
+  .skip {
+    position: absolute; left: 16px; top: -100px; z-index: 100;
+    background: var(--ink); color: var(--paper);
+    padding: 12px 18px; border-radius: 4px; font-weight: 600; text-decoration: none;
+  }
+  .skip:focus { top: 16px; }
+
+  /* Header */
+  .site-header { padding-block: 20px; }
+  .site-header .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; }
+  .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-family: var(--serif); font-size: 1.5rem; font-weight: 600; letter-spacing: -0.01em; }
+  .brand:hover { color: var(--brass); }
+  .brand svg { flex: none; }
+  .nav { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; }
+  .nav a:not(.btn) { color: var(--ink-2); text-decoration: none; font-size: 0.95rem; padding: 10px 2px; min-height: 44px; display: inline-flex; align-items: center; }
+  .nav a:not(.btn):hover { color: var(--ink); text-decoration: underline; }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 48px; padding: 12px 22px; border-radius: 999px;
+    font: inherit; font-weight: 600; font-size: 0.98rem; text-decoration: none; cursor: pointer;
+    border: 1px solid var(--ink); background: var(--ink); color: var(--paper);
+    transition: background-color .2s ease, color .2s ease, transform .2s ease;
+  }
+  .btn:hover { background: var(--brass); border-color: var(--brass); color: var(--paper); }
+  .btn-ghost { background: transparent; color: var(--ink); border-color: var(--ink); }
+  .btn-ghost:hover { background: var(--ink); color: var(--paper); }
+  .btn-sm { min-height: 44px; padding: 10px 18px; font-size: 0.92rem; }
+
+  .eyebrow {
+    display: inline-block; margin: 0 0 18px;
+    font-size: 0.78rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--brass);
+  }
+
+  /* Hero */
+  .hero { padding-block: clamp(48px, 9vw, 110px) clamp(56px, 8vw, 96px); }
+  .hero .wrap-inner { display: grid; gap: 56px; grid-template-columns: 1.15fr 0.85fr; align-items: center; }
+  h1 {
+    margin: 0 0 24px;
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: clamp(2.4rem, 6vw, 4.4rem);
+    line-height: 1.04;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  h1 em { font-style: italic; color: var(--brass); }
+  .lede { margin: 0 0 32px; font-size: clamp(1.05rem, 2vw, 1.22rem); color: var(--ink-2); max-width: 36em; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+  .fine { margin: 20px 0 0; font-size: 0.9rem; color: var(--ink-2); }
+
+  .doc {
+    position: relative;
+    background: #fffdf8;
+    border: 1px solid var(--line);
+    box-shadow: 0 1px 0 rgba(26,29,36,.06), 0 24px 48px -24px rgba(26,29,36,.28);
+    padding: clamp(22px, 4vw, 34px);
+    border-radius: 3px;
+    font-family: var(--serif);
+    font-size: 1rem;
+    color: var(--ink);
+  }
+  .doc-head { display: flex; justify-content: space-between; gap: 12px; font-family: var(--sans); font-size: 0.78rem; color: var(--ink-2); text-transform: uppercase; letter-spacing: 0.1em; padding-bottom: 14px; border-bottom: 1px solid var(--line); margin-bottom: 18px; }
+  .doc h2 { font-size: 1.1rem; margin: 0 0 10px; font-weight: 600; font-family: var(--serif); }
+  .doc p { margin: 0 0 14px; }
+  .doc del { color: var(--red-ink); text-decoration: line-through; text-decoration-thickness: 1.5px; }
+  .doc ins { color: var(--green-ink); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+  .doc .note {
+    font-family: var(--sans); font-size: 0.85rem; line-height: 1.5;
+    background: var(--paper-2); color: var(--ink); border-left: 3px solid var(--brass);
+    padding: 10px 12px; margin: 16px 0 0;
+  }
+
+  /* Sections */
+  section.block { padding-block: clamp(64px, 9vw, 112px); border-top: 1px solid var(--line); }
+  .section-head { max-width: 40em; margin-bottom: 48px; }
+  h2.title { margin: 0 0 16px; font-family: var(--serif); font-weight: 500; font-size: clamp(1.9rem, 4vw, 2.8rem); line-height: 1.12; letter-spacing: -0.015em; text-wrap: balance; }
+  .section-head p { margin: 0; color: var(--ink-2); font-size: 1.05rem; }
+
+  .grid-3 { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+  .card {
+    background: var(--paper-2); border: 1px solid var(--line); border-radius: 4px;
+    padding: 28px 26px; display: flex; flex-direction: column; gap: 12px; min-width: 0;
+  }
+  .card .num { font-family: var(--serif); font-size: 0.95rem; color: var(--brass); font-style: italic; }
+  .card h3 { margin: 0; font-family: var(--serif); font-weight: 600; font-size: 1.4rem; line-height: 1.2; }
+  .card p { margin: 0; color: var(--ink-2); }
+
+  /* Workflow */
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; counter-reset: step; border-top: 1px solid var(--ink); }
+  .steps li { display: grid; grid-template-columns: minmax(56px, 88px) 1fr; gap: 16px; padding: 26px 0; border-bottom: 1px solid var(--line); }
+  .steps .n { font-family: var(--serif); font-size: 2.2rem; color: var(--brass); line-height: 1; }
+  .steps h3 { margin: 0 0 6px; font-family: var(--serif); font-size: 1.35rem; font-weight: 600; }
+  .steps p { margin: 0; color: var(--ink-2); }
+
+  /* Night band */
+  .night { background: var(--night); color: var(--on-night); }
+  .night .eyebrow { color: var(--gold-on-night); }
+  .night h2.title { color: var(--on-night); }
+  .night .section-head p, .night p { color: var(--on-night-2); }
+  .night a { color: var(--gold-on-night); }
+  .night a:hover { color: var(--on-night); }
+  .night .card { background: var(--night-2); border-color: #2d3446; }
+  .night .card h3 { color: var(--on-night); }
+  .night .card p { color: var(--on-night-2); }
+  .night .card .num { color: var(--gold-on-night); }
+  .night .btn { background: var(--gold-on-night); border-color: var(--gold-on-night); color: var(--night); }
+  .night .btn:hover { background: var(--on-night); border-color: var(--on-night); color: var(--night); }
+
+  .checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+  .checks li { position: relative; padding-left: 30px; color: var(--on-night-2); }
+  .checks li::before {
+    content: ""; position: absolute; left: 0; top: 0.45em; width: 14px; height: 8px;
+    border-left: 2px solid var(--gold-on-night); border-bottom: 2px solid var(--gold-on-night); transform: rotate(-45deg);
+  }
+  .checks strong { color: var(--on-night); font-weight: 600; }
+  .split { display: grid; gap: 48px; grid-template-columns: 1fr 1fr; align-items: start; }
+
+  /* Access form */
+  .access { display: grid; gap: 48px; grid-template-columns: 1fr 1.1fr; align-items: start; }
+  form.access-form { display: grid; gap: 20px; background: #fffdf8; border: 1px solid var(--line); padding: clamp(22px, 4vw, 36px); border-radius: 4px; }
+  .field { display: grid; gap: 6px; }
+  .field label, .field legend { font-weight: 600; font-size: 0.95rem; color: var(--ink); }
+  .field .hint { font-size: 0.88rem; color: var(--ink-2); margin: 0; }
+  input[type="text"], input[type="email"], select {
+    font: inherit; font-size: 1rem; color: var(--ink); background: #fff;
+    border: 1.5px solid #8c8473; border-radius: 4px; min-height: 48px; padding: 10px 12px; width: 100%;
+  }
+  input:focus-visible, select:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-color: var(--ink); }
+  .check { display: flex; gap: 12px; align-items: flex-start; font-size: 0.95rem; color: var(--ink-2); }
+  .check input { width: 22px; height: 22px; margin: 2px 0 0; flex: none; accent-color: var(--brass); }
+  fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+  .form-status { margin: 0; min-height: 1.5em; font-weight: 600; color: var(--ink); }
+  .form-status.error { color: var(--red-ink); }
+  .form-status.ok { color: var(--green-ink); }
+
+  .site-footer { background: var(--ink); color: var(--on-night-2); padding-block: 40px; font-size: 0.92rem; }
+  .site-footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 24px; align-items: center; }
+  .site-footer a { color: var(--on-night); }
+  .site-footer a:hover { color: var(--gold-on-night); }
+  .site-footer nav { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+  .site-footer nav a { display: inline-flex; align-items: center; min-height: 44px; }
+
+  @media (max-width: 900px) {
+    .hero .wrap-inner, .split, .access { grid-template-columns: 1fr; }
+    .hero .wrap-inner { gap: 40px; }
+  }
+  @media (max-width: 560px) {
+    .steps li { grid-template-columns: 1fr; gap: 6px; }
+    .cta-row .btn { width: 100%; }
+    .nav a { font-size: 0.9rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Lexicon home">
+      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true" focusable="false">
+        <rect x="1" y="1" width="26" height="26" rx="3" fill="#1a1d24"/>
+        <path d="M9 7v14h10" fill="none" stroke="#e0b96a" stroke-width="2.2" stroke-linecap="square"/>
+      </svg>
+      Lexicon
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#redline">Redlines</a>
+      <a href="#features">Features</a>
+      <a href="#workflow">Workflow</a>
+      <a href="#security">Security</a>
+      <a class="btn btn-sm" href="#access">Request access</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div class="wrap-inner">
+        <div>
+          <p class="eyebrow">AI writing assistant for legal teams</p>
+          <h1 id="hero-title">Draft with the precision of a <em>senior associate.</em></h1>
+          <p class="lede">Lexicon drafts, reviews and redlines contracts against your firm's own clause library and playbook, so every first draft starts closer to final and every change is explained.</p>
+          <div class="cta-row">
+            <a class="btn" href="#access">Request early access</a>
+            <a class="btn btn-ghost" href="#redline">See a redline</a>
+          </div>
+          <p class="fine">Built for in-house counsel and law firm teams. Your documents are not used to train models.</p>
+        </div>
+
+        <figure class="doc" aria-label="Example redline produced by Lexicon">
+          <div class="doc-head"><span>Services Agreement §7.2</span><span>Lexicon suggestion</span></div>
+          <h2>Limitation of liability</h2>
+          <p>Neither party's aggregate liability shall exceed <del>the fees paid in the twelve (12) months</del> <ins>two times (2×) the fees paid or payable in the twelve (12) months</ins> preceding the claim.</p>
+          <p>Liability for breach of confidentiality, data protection obligations and <ins>wilful misconduct</ins> is excluded from this limit.</p>
+          <p class="note"><strong>Why:</strong> Playbook position for this counterparty tier is a 2× cap with a carve-out for data protection. Matches the three prior accepted agreements.</p>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="redline" aria-labelledby="redline-title">
+    <div class="wrap">
+      <div class="wrap-inner split">
+        <div>
+          <p class="eyebrow">Redlines you can defend</p>
+          <h2 class="title" id="redline-title">Every change points to a reason.</h2>
+          <p class="section-head" style="margin:0">Each suggestion is tied to a playbook position, a precedent from your own matters, or a risk rule you set. Reviewers accept, reject or edit inline, and the reasoning travels with the document.</p>
+        </div>
+        <ul class="steps" style="border-top-color: var(--line)">
+          <li>
+            <span class="n" aria-hidden="true">a</span>
+            <div>
+              <h3>Playbook-aware</h3>
+              <p>Flags clauses that fall outside the positions your team has approved, with the fallback language ready.</p>
+            </div>
+          </li>
+          <li>
+            <span class="n" aria-hidden="true">b</span>
+            <div>
+              <h3>Precedent-backed</h3>
+              <p>Pulls wording from prior agreements you have signed, so drafts reflect the terms you actually accepted.</p>
+            </div>
+          </li>
+          <li>
+            <span class="n" aria-hidden="true">c</span>
+            <div>
+              <h3>Reviewer in control</h3>
+              <p>Nothing changes until a lawyer accepts it. Every edit is logged against the matter and the person who approved it.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="features" aria-labelledby="features-title">
+    <div class="wrap">
+      <div class="wrap-inner">
+        <div class="section-head">
+          <p class="eyebrow">Features</p>
+          <h2 class="title" id="features-title">Built around how legal work actually moves.</h2>
+          <p>Three capabilities that sit inside the tools your team already uses, with nothing to re-learn.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <span class="num" aria-hidden="true">I.</span>
+            <h3>Clause library</h3>
+            <p>Store approved clauses once, tag them by jurisdiction, deal type and risk level, and insert them with the right defined terms already in place.</p>
+          </article>
+          <article class="card">
+            <span class="num" aria-hidden="true">II.</span>
+            <h3>Playbook checks</h3>
+            <p>Run any draft against your negotiation playbook before it leaves the team. Deviations are listed by clause with a recommended fallback.</p>
+          </article>
+          <article class="card">
+            <span class="num" aria-hidden="true">III.</span>
+            <h3>Matter memory</h3>
+            <p>Lexicon keeps context within each matter, so a letter, a schedule and a side agreement stay consistent without copying terms by hand.</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block night" id="workflow" aria-labelledby="workflow-title">
+    <div class="wrap">
+      <div class="wrap-inner split">
+        <div>
+          <p class="eyebrow">Workflow</p>
+          <h2 class="title" id="workflow-title">From instruction to signature-ready in four steps.</h2>
+          <p>Lexicon fits the order your team already works in. Each step can be reviewed before the next begins.</p>
+        </div>
+        <ol class="steps" style="border-top-color: var(--gold-on-night)">
+          <li style="border-bottom-color:#2d3446">
+            <span class="n" style="color:var(--gold-on-night)" aria-hidden="true">1</span>
+            <div><h3 style="color:var(--on-night)">Brief</h3><p>Describe the deal, the parties and the positions you need. Attach the term sheet if you have one.</p></div>
+          </li>
+          <li style="border-bottom-color:#2d3446">
+            <span class="n" style="color:var(--gold-on-night)" aria-hidden="true">2</span>
+            <div><h3 style="color:var(--on-night)">Draft</h3><p>Lexicon assembles the first draft from your clause library and the matter's precedent.</p></div>
+          </li>
+          <li style="border-bottom-color:#2d3446">
+            <span class="n" style="color:var(--gold-on-night)" aria-hidden="true">3</span>
+            <div><h3 style="color:var(--on-night)">Check</h3><p>The playbook review runs automatically and lists every deviation with its fallback.</p></div>
+          </li>
+          <li style="border-bottom-color:#2d3446">
+            <span class="n" style="color:var(--gold-on-night)" aria-hidden="true">4</span>
+            <div><h3 style="color:var(--on-night)">Approve</h3><p>A supervising lawyer signs off on the redline. The approved version and its history are exported together.</p></div>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="block night" id="security" aria-labelledby="security-title" style="border-top-color:#2d3446">
+    <div class="wrap">
+      <div class="wrap-inner split">
+        <div>
+          <p class="eyebrow">Security and privacy</p>
+          <h2 class="title" id="security-title">Confidential work deserves a confidential tool.</h2>
+          <p>Lexicon is designed around the obligations legal teams already carry: privilege, client confidentiality and matter-level access.</p>
+        </div>
+        <ul class="checks">
+          <li><strong>No training on your documents.</strong> Client files are never used to improve shared models.</li>
+          <li><strong>Matter-level permissions.</strong> Access follows your existing ethical walls and matter teams.</li>
+          <li><strong>Data residency options.</strong> Choose where documents are stored and processed.</li>
+          <li><strong>Full audit trail.</strong> Every AI suggestion, edit and approval is recorded against the matter.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="access" aria-labelledby="access-title">
+    <div class="wrap">
+      <div class="wrap-inner access">
+        <div>
+          <p class="eyebrow">Early access</p>
+          <h2 class="title" id="access-title">Bring Lexicon to your next matter.</h2>
+          <p>We are onboarding a small number of legal teams this quarter. Tell us a little about your practice and we will be in touch to arrange a walkthrough.</p>
+        </div>
+
+        <form class="access-form" id="access-form" novalidate>
+          <div class="field">
+            <label for="name">Full name</label>
+            <input type="text" id="name" name="name" autocomplete="name" required aria-describedby="name-err">
+            <p class="hint" id="name-err" hidden>Enter your full name.</p>
+          </div>
+
+          <div class="field">
+            <label for="email">Work email</label>
+            <input type="email" id="email" name="email" autocomplete="email" required aria-describedby="email-hint email-err">
+            <p class="hint" id="email-hint">We will only use this to contact you about early access.</p>
+            <p class="hint" id="email-err" hidden>Enter a valid work email address.</p>
+          </div>
+
+          <div class="field">
+            <label for="team">Team size</label>
+            <select id="team" name="team" autocomplete="off">
+              <option value="">Select a range</option>
+              <option>1–10 lawyers</option>
+              <option>11–50 lawyers</option>
+              <option>51–250 lawyers</option>
+              <option>250+ lawyers</option>
+            </select>
+          </div>
+
+          <div class="check">
+            <input type="checkbox" id="consent" name="consent" required aria-describedby="consent-err">
+            <label for="consent" style="font-weight:400">I agree to be contacted about Lexicon early access.</label>
+          </div>
+          <p class="hint" id="consent-err" hidden style="color:var(--red-ink);font-weight:600">Tick the box to continue.</p>
+
+          <div>
+            <button class="btn" type="submit">Request early access</button>
+          </div>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span class="brand" style="color:var(--on-night);font-size:1.2rem">Lexicon</span>
+    <nav aria-label="Footer">
+      <a href="#features">Features</a>
+      <a href="#security">Security</a>
+      <a href="#access">Request access</a>
+      <a href="mailto:hello@lexicon.example">hello@lexicon.example</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var form = document.getElementById('access-form');
+    var status = document.getElementById('form-status');
+    var fields = {
+      name: { el: document.getElementById('name'), err: document.getElementById('name-err'), ok: function (v) { return v.trim().length > 1; } },
+      email: { el: document.getElementById('email'), err: document.getElementById('email-err'), ok: function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()); } },
+      consent: { el: document.getElementById('consent'), err: document.getElementById('consent-err'), ok: function (el) { return el.checked; } }
+    };
+
+    function check(key) {
+      var f = fields[key];
+      var valid = key === 'consent' ? f.ok(f.el) : f.ok(f.el.value);
+      f.el.setAttribute('aria-invalid', valid ? 'false' : 'true');
+      f.err.hidden = valid;
+      return valid;
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var firstBad = null;
+      Object.keys(fields).forEach(function (key) {
+        if (!check(key) && !firstBad) firstBad = fields[key].el;
+      });
+      if (firstBad) {
+        status.className = 'form-status error';
+        status.textContent = 'Please fix the highlighted fields.';
+        firstBad.focus();
+        return;
+      }
+      status.className = 'form-status ok';
+      status.textContent = 'Thank you. We have your request and will be in touch shortly.';
+      form.reset();
+      Object.keys(fields).forEach(function (key) {
+        fields[key].el.removeAttribute('aria-invalid');
+        fields[key].err.hidden = true;
+      });
+    });
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,724 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>Moon Roast — Small-batch coffee roasters</title>
+<meta name="description" content="Moon Roast roasts small batches of specialty coffee slowly, by hand, and ships them within days of roasting.">
+<style>
+  :root {
+    --bg: #15100d;
+    --surface: #1f1713;
+    --surface-2: #2a1f19;
+    --fg: #f4ead9;
+    --muted: #cdbba6;
+    --accent: #e09650;
+    --accent-ink: #15100d;
+    --line: #4a3a2e;
+    --input-line: #a8937c;
+    --focus: #ffc27a;
+    --light-bg: #f4ead9;
+    --light-card: #fbf6ee;
+    --light-fg: #2a1d15;
+    --light-muted: #5b4636;
+    --light-accent: #8a4a1c;
+    --light-line: #7a6553;
+    --light-focus: #6b3510;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme="dark"]) { color-scheme: dark; }
+  }
+  :root[data-theme="light"] { color-scheme: light; }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 16px; -webkit-text-size-adjust: 100%; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+  }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--sans);
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+  img, svg { max-width: 100%; }
+  a { color: var(--accent); text-underline-offset: 0.2em; }
+  a:hover { color: var(--fg); }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 2px; }
+
+  .wrap {
+    width: 100%;
+    max-width: 1120px;
+    margin-inline: auto;
+    padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px));
+  }
+  section { padding-block: clamp(56px, 9vw, 112px); }
+  .eyebrow {
+    font-family: var(--sans);
+    font-size: 0.8125rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 12px;
+    font-weight: 600;
+  }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 500; line-height: 1.1; margin: 0; letter-spacing: -0.01em; }
+  h1 { font-size: clamp(2.5rem, 7vw, 5rem); }
+  h2 { font-size: clamp(2rem, 4.5vw, 3rem); margin-bottom: 16px; }
+  h3 { font-size: 1.5rem; }
+  p { margin: 0 0 1em; }
+  .lede { font-size: clamp(1.0625rem, 2vw, 1.25rem); color: var(--muted); max-width: 40ch; }
+
+  /* Skip link */
+  .skip {
+    position: absolute;
+    left: 16px;
+    top: -100px;
+    background: var(--focus);
+    color: var(--accent-ink);
+    padding: 12px 18px;
+    border-radius: 4px;
+    font-weight: 600;
+    z-index: 100;
+    text-decoration: none;
+  }
+  .skip:focus { top: 12px; }
+
+  /* Buttons and links styled as buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 12px 22px;
+    border: 1px solid var(--accent);
+    border-radius: 999px;
+    background: var(--accent);
+    color: var(--accent-ink);
+    font: inherit;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .btn:hover { color: var(--accent-ink); filter: brightness(1.08); }
+  .btn-ghost { background: transparent; color: var(--fg); border-color: var(--input-line); }
+  .btn-ghost:hover { color: var(--fg); background: var(--surface-2); filter: none; }
+  .btn-small { min-height: 44px; padding: 8px 16px; font-size: 0.9375rem; }
+  .btn:disabled { opacity: 1; background: var(--surface-2); color: var(--muted); border-color: var(--input-line); cursor: not-allowed; }
+
+  /* Header */
+  .site-header {
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+  }
+  .site-header .wrap {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 24px;
+    padding-block: 16px;
+  }
+  .brand {
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    color: var(--fg);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+  }
+  .brand:hover { color: var(--accent); }
+  .site-nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 20px;
+    align-items: center;
+  }
+  .site-nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--fg);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+  }
+  .site-nav a:hover { border-bottom-color: var(--accent); color: var(--fg); }
+  .bag-link {
+    border: 1px solid var(--input-line);
+    border-radius: 999px;
+    padding: 6px 14px;
+  }
+
+  /* Hero */
+  .hero { padding-block: clamp(64px, 11vw, 136px); }
+  .hero .wrap {
+    display: grid;
+    gap: 48px;
+    align-items: center;
+  }
+  @media (min-width: 880px) {
+    .hero .wrap { grid-template-columns: 1.2fr 1fr; }
+  }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+  .hero-art { width: 100%; height: auto; display: block; }
+  .facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 32px;
+    margin: 40px 0 0;
+    padding: 0;
+    list-style: none;
+    color: var(--muted);
+    font-size: 0.9375rem;
+  }
+  .facts li::before { content: "— "; color: var(--accent); }
+
+  /* Product cards */
+  .section-head { display: grid; gap: 12px; margin-bottom: 40px; }
+  .cards {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 20px;
+  }
+  @media (min-width: 640px) { .cards { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 960px) { .cards { grid-template-columns: repeat(3, 1fr); } }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-width: 0;
+  }
+  .card-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .card .origin { color: var(--muted); font-size: 0.9375rem; margin: 0; }
+  .card .notes { color: var(--fg); margin: 0; }
+  .roast-meta { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 0.9375rem; color: var(--muted); margin: 0; padding: 0; list-style: none; }
+  .roast-curve { width: 100%; height: 64px; display: block; }
+  .card-foot { margin-top: auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-top: 8px; }
+  .price { font-family: var(--serif); font-size: 1.5rem; color: var(--fg); }
+  .price small { font-family: var(--sans); font-size: 0.875rem; color: var(--muted); }
+
+  /* Bag */
+  .bag-panel {
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 28px;
+    margin-top: 40px;
+  }
+  .bag-list { list-style: none; margin: 0 0 16px; padding: 0; }
+  .bag-list li {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px 16px;
+    padding-block: 12px;
+    border-bottom: 1px solid var(--line);
+  }
+  .bag-total { font-family: var(--serif); font-size: 1.5rem; margin: 16px 0; display: flex; justify-content: space-between; gap: 16px; }
+  .bag-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .status { min-height: 1.6em; color: var(--muted); margin: 12px 0 0; }
+
+  /* Process: light section */
+  .light {
+    background: var(--light-bg);
+    color: var(--light-fg);
+  }
+  .light .eyebrow { color: var(--light-accent); }
+  .light .lede, .light .muted { color: var(--light-muted); }
+  .light a { color: var(--light-accent); }
+  .light a:hover { color: var(--light-fg); }
+  .light :focus-visible { outline-color: var(--light-focus); }
+  .steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0;
+    counter-reset: step;
+    border-top: 1px solid var(--light-line);
+  }
+  .steps li {
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    gap: 16px;
+    padding-block: 24px;
+    border-bottom: 1px solid var(--light-line);
+  }
+  .step-no {
+    font-family: var(--serif);
+    font-size: 2rem;
+    color: var(--light-accent);
+    line-height: 1;
+  }
+  .steps h3 { font-size: 1.375rem; margin-bottom: 6px; }
+  .steps p { margin: 0; color: var(--light-muted); }
+  .process-grid { display: grid; gap: 48px; }
+  @media (min-width: 880px) { .process-grid { grid-template-columns: 1fr 1.1fr; align-items: start; } }
+
+  /* Subscribe */
+  .subscribe-grid { display: grid; gap: 40px; }
+  @media (min-width: 880px) { .subscribe-grid { grid-template-columns: 1fr 1fr; align-items: start; } }
+  form.panel {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 28px;
+    display: grid;
+    gap: 20px;
+  }
+  fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+  legend { font-weight: 600; padding: 0; margin-bottom: 10px; }
+  .radio-row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .radio-row label {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 8px 14px;
+    border: 1px solid var(--input-line);
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .radio-row input { width: 20px; height: 20px; margin: 0; accent-color: var(--accent); }
+  .field label, .field-label { display: block; font-weight: 600; margin-bottom: 6px; }
+  .field .hint { display: block; color: var(--muted); font-size: 0.875rem; margin-top: 4px; }
+  input[type="email"], input[type="text"], textarea {
+    display: block;
+    width: 100%;
+    min-height: 48px;
+    padding: 10px 14px;
+    font: inherit;
+    color: var(--fg);
+    background: var(--bg);
+    border: 1px solid var(--input-line);
+    border-radius: 4px;
+  }
+  textarea { min-height: 120px; resize: vertical; }
+  input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
+  .form-status { min-height: 1.6em; margin: 0; }
+  .form-status[data-kind="error"] { color: var(--fg); font-weight: 600; }
+  .form-status[data-kind="ok"] { color: var(--accent); font-weight: 600; }
+
+  /* Visit: light section */
+  .visit-grid { display: grid; gap: 40px; }
+  @media (min-width: 880px) { .visit-grid { grid-template-columns: 1fr 1fr; align-items: start; } }
+  table.hours {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 1rem;
+  }
+  table.hours caption { text-align: left; font-weight: 600; margin-bottom: 8px; color: var(--light-fg); }
+  table.hours th, table.hours td {
+    text-align: left;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--light-line);
+    vertical-align: top;
+  }
+  table.hours th { font-weight: 500; color: var(--light-fg); padding-right: 16px; width: 45%; }
+  table.hours td { color: var(--light-muted); }
+  address { font-style: normal; color: var(--light-fg); line-height: 1.7; margin-bottom: 24px; }
+
+  /* Footer */
+  .site-footer {
+    background: var(--surface);
+    border-top: 1px solid var(--line);
+    padding-block: 40px;
+    color: var(--muted);
+    font-size: 0.9375rem;
+  }
+  .site-footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 32px; }
+  .site-footer p { margin: 0; }
+  .site-footer a { color: var(--fg); }
+  .site-footer nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 20px; }
+  .site-footer nav a { display: inline-flex; align-items: center; min-height: 44px; }
+
+  .visually-hidden {
+    position: absolute !important;
+    width: 1px; height: 1px;
+    padding: 0; margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  img, svg.decor { display: block; }
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Moon Roast, home">
+      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true" focusable="false">
+        <circle cx="14" cy="14" r="12.5" fill="none" stroke="#e09650" stroke-width="1.5"/>
+        <path d="M14 1.5 A12.5 12.5 0 0 0 14 26.5 A9 12.5 0 0 1 14 1.5 Z" fill="#e09650"/>
+      </svg>
+      Moon Roast
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="#coffees">Coffees</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#subscribe">Roast club</a></li>
+        <li><a href="#visit">Visit</a></li>
+        <li><a class="bag-link" href="#bag"><span id="bag-count-text">Bag, 0 items</span></a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- Hero -->
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Small-batch coffee roasters</p>
+        <h1 id="hero-title">Roasted slowly, in small batches, under the moon.</h1>
+        <p class="lede">We roast fewer than forty kilos a week, one batch at a time, and we ship each coffee within three days of the roast so it arrives at its best.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#coffees">See this week's roasts</a>
+          <a class="btn btn-ghost" href="#process">How we roast</a>
+        </div>
+        <ul class="facts">
+          <li>Roasted to order</li>
+          <li>Shipped within 3 days</li>
+          <li>Traceable to the farm</li>
+        </ul>
+      </div>
+      <svg class="hero-art" viewBox="0 0 480 480" role="img" aria-label="Illustration of a coffee bean beside a crescent moon, on a dark background">
+        <rect width="480" height="480" rx="8" fill="#1f1713"/>
+        <circle cx="330" cy="150" r="92" fill="#e09650"/>
+        <circle cx="372" cy="122" r="86" fill="#1f1713"/>
+        <g transform="translate(190 300) rotate(-24)">
+          <ellipse cx="0" cy="0" rx="84" ry="112" fill="#8a4a1c"/>
+          <path d="M0 -112 C 34 -56, 34 56, 0 112" fill="none" stroke="#15100d" stroke-width="14" stroke-linecap="round"/>
+          <ellipse cx="-26" cy="-40" rx="14" ry="8" fill="#e0a66b" opacity="0.5" transform="rotate(-30 -26 -40)"/>
+        </g>
+        <path d="M40 430 Q 140 390 240 420 T 440 410" fill="none" stroke="#4a3a2e" stroke-width="2"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- Coffees -->
+  <section id="coffees" aria-labelledby="coffees-title" style="background: var(--surface);">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">This week's roasts</p>
+        <h2 id="coffees-title">Three coffees, roasted to order</h2>
+        <p class="lede">Each bag is roasted the week it ships. The curve under each coffee shows how it was roasted: a steeper climb means a faster roast.</p>
+      </div>
+
+      <ul class="cards">
+        <li class="card">
+          <div class="card-top">
+            <h3>Lunar Ethiopia</h3>
+          </div>
+          <p class="origin">Yirgacheffe, Ethiopia · Natural process</p>
+          <p class="notes">Blueberry, jasmine and dark cherry, with a clean tea-like finish.</p>
+          <ul class="roast-meta">
+            <li>Roast: Light</li>
+            <li>Bag: 250 g</li>
+          </ul>
+          <svg class="roast-curve" viewBox="0 0 240 64" aria-hidden="true" focusable="false">
+            <path d="M0 60 C 40 58, 60 40, 110 26 S 200 12, 240 8" fill="none" stroke="#e09650" stroke-width="2.5"/>
+          </svg>
+          <div class="card-foot">
+            <p class="price"><span class="visually-hidden">Price: </span>$22 <small>/ 250 g</small></p>
+            <button class="btn btn-small" type="button" data-product="lunar-ethiopia" data-name="Lunar Ethiopia" data-price="22">Add Lunar Ethiopia to bag</button>
+          </div>
+        </li>
+
+        <li class="card">
+          <div class="card-top">
+            <h3>Eclipse Colombia</h3>
+          </div>
+          <p class="origin">Huila, Colombia · Washed process</p>
+          <p class="notes">Caramel, red apple and cocoa nib. Sweet, balanced, and easy to drink black.</p>
+          <ul class="roast-meta">
+            <li>Roast: Medium</li>
+            <li>Bag: 250 g</li>
+          </ul>
+          <svg class="roast-curve" viewBox="0 0 240 64" aria-hidden="true" focusable="false">
+            <path d="M0 60 C 50 56, 80 34, 130 24 S 200 20, 240 16" fill="none" stroke="#e09650" stroke-width="2.5"/>
+          </svg>
+          <div class="card-foot">
+            <p class="price"><span class="visually-hidden">Price: </span>$19 <small>/ 250 g</small></p>
+            <button class="btn btn-small" type="button" data-product="eclipse-colombia" data-name="Eclipse Colombia" data-price="19">Add Eclipse Colombia to bag</button>
+          </div>
+        </li>
+
+        <li class="card">
+          <div class="card-top">
+            <h3>Umbra Espresso</h3>
+          </div>
+          <p class="origin">Brazil and Guatemala · Blend</p>
+          <p class="notes">Dark chocolate, toasted hazelnut and a touch of orange peel. Built for milk.</p>
+          <ul class="roast-meta">
+            <li>Roast: Dark-medium</li>
+            <li>Bag: 250 g</li>
+          </ul>
+          <svg class="roast-curve" viewBox="0 0 240 64" aria-hidden="true" focusable="false">
+            <path d="M0 60 C 30 56, 70 46, 120 40 S 190 30, 240 24" fill="none" stroke="#e09650" stroke-width="2.5"/>
+          </svg>
+          <div class="card-foot">
+            <p class="price"><span class="visually-hidden">Price: </span>$18 <small>/ 250 g</small></p>
+            <button class="btn btn-small" type="button" data-product="umbra-espresso" data-name="Umbra Espresso" data-price="18">Add Umbra Espresso to bag</button>
+          </div>
+        </li>
+      </ul>
+
+      <div class="bag-panel" id="bag" aria-labelledby="bag-title">
+        <h3 id="bag-title">Your bag</h3>
+        <p id="bag-empty" class="muted" style="color: var(--muted); margin-top: 12px;">Your bag is empty. Add a coffee above to get started.</p>
+        <ul class="bag-list" id="bag-list" aria-label="Items in your bag"></ul>
+        <div class="bag-total" id="bag-total-wrap" hidden>
+          <span>Total</span>
+          <span id="bag-total">$0</span>
+        </div>
+        <div class="bag-actions">
+          <button class="btn" type="button" id="checkout" disabled>Checkout</button>
+          <span id="checkout-note" style="color: var(--muted);">Add a coffee to enable checkout.</span>
+        </div>
+        <p class="status" id="bag-status" role="status"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section id="process" class="light" aria-labelledby="process-title">
+    <div class="wrap process-grid">
+      <div>
+        <p class="eyebrow">Our process</p>
+        <h2 id="process-title">Slow roasts, checked by hand</h2>
+        <p class="lede">We use a small drum roaster that holds about 5 kilos. Every batch follows a written profile, and we taste every roast before it is bagged.</p>
+      </div>
+      <ol class="steps">
+        <li>
+          <span class="step-no" aria-hidden="true">1</span>
+          <div>
+            <h3>Source</h3>
+            <p>We buy directly from farms and co-operatives, and pay a price agreed before harvest.</p>
+          </div>
+        </li>
+        <li>
+          <span class="step-no" aria-hidden="true">2</span>
+          <div>
+            <h3>Roast</h3>
+            <p>Each batch is roasted to a profile we log in full, so a repeat order tastes the same as the last.</p>
+          </div>
+        </li>
+        <li>
+          <span class="step-no" aria-hidden="true">3</span>
+          <div>
+            <h3>Cup</h3>
+            <p>We cup every roast the day after it comes out of the drum and adjust the profile if the sweetness is off.</p>
+          </div>
+        </li>
+        <li>
+          <span class="step-no" aria-hidden="true">4</span>
+          <div>
+            <h3>Ship</h3>
+            <p>Bags are sealed with a one-way valve and posted within three days of roasting.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Roast club -->
+  <section id="subscribe" aria-labelledby="subscribe-title">
+    <div class="wrap subscribe-grid">
+      <div>
+        <p class="eyebrow">Roast club</p>
+        <h2 id="subscribe-title">A fresh bag on your schedule</h2>
+        <p class="lede">Choose how often you want coffee and we will roast it for you. Pause or cancel any time, with one email.</p>
+      </div>
+
+      <form class="panel" id="club-form" novalidate>
+        <fieldset>
+          <legend>How often should we send coffee?</legend>
+          <div class="radio-row">
+            <label><input type="radio" name="frequency" value="2" checked> Every 2 weeks</label>
+            <label><input type="radio" name="frequency" value="4"> Every 4 weeks</label>
+            <label><input type="radio" name="frequency" value="0"> One time only</label>
+          </div>
+        </fieldset>
+
+        <div class="field">
+          <label for="club-email">Email address</label>
+          <input id="club-email" name="email" type="email" autocomplete="email" required aria-describedby="club-email-hint" placeholder="you@example.com">
+          <span class="hint" id="club-email-hint">We will only use this to send your roasts and schedule emails.</span>
+        </div>
+
+        <div class="field">
+          <label for="club-name">Name for the delivery label <span style="font-weight: 400; color: var(--muted);">(optional)</span></label>
+          <input id="club-name" name="name" type="text" autocomplete="name">
+        </div>
+
+        <button class="btn" type="submit">Join the roast club</button>
+        <p class="form-status" id="club-status" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Visit -->
+  <section id="visit" class="light" aria-labelledby="visit-title">
+    <div class="wrap visit-grid">
+      <div>
+        <p class="eyebrow">Visit the roastery</p>
+        <h2 id="visit-title">Come and smell the roast</h2>
+        <address>
+          Moon Roast Roastery<br>
+          14 Kiln Row<br>
+          Millbrook
+        </address>
+        <p class="muted">Tastings run on Saturdays by appointment. Write to us with your preferred time and we will confirm by email.</p>
+        <p><a href="mailto:hello@moonroast.example">hello@moonroast.example</a></p>
+      </div>
+
+      <table class="hours">
+        <caption>Opening hours</caption>
+        <tbody>
+          <tr><th scope="row">Monday to Friday</th><td>8 am to 4 pm, roasting days only</td></tr>
+          <tr><th scope="row">Saturday</th><td>9 am to 1 pm, tastings by appointment</td></tr>
+          <tr><th scope="row">Sunday</th><td>Closed</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>© 2026 Moon Roast. Roasted in Millbrook.</p>
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="#coffees">Coffees</a></li>
+        <li><a href="#subscribe">Roast club</a></li>
+        <li><a href="#visit">Visit</a></li>
+      </ul>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var bag = [];
+  var list = document.getElementById('bag-list');
+  var empty = document.getElementById('bag-empty');
+  var totalWrap = document.getElementById('bag-total-wrap');
+  var totalEl = document.getElementById('bag-total');
+  var countText = document.getElementById('bag-count-text');
+  var status = document.getElementById('bag-status');
+  var checkout = document.getElementById('checkout');
+  var checkoutNote = document.getElementById('checkout-note');
+
+  function money(n) { return '$' + n.toFixed(0); }
+
+  function render() {
+    list.innerHTML = '';
+    var count = 0, total = 0;
+    bag.forEach(function (item) {
+      count += item.qty;
+      total += item.qty * item.price;
+      var li = document.createElement('li');
+      var label = document.createElement('span');
+      label.textContent = item.name + ' × ' + item.qty + ' (' + money(item.qty * item.price) + ')';
+      var remove = document.createElement('button');
+      remove.type = 'button';
+      remove.className = 'btn btn-ghost btn-small';
+      remove.textContent = 'Remove';
+      remove.setAttribute('aria-label', 'Remove one ' + item.name + ' from bag');
+      remove.addEventListener('click', function () { removeOne(item.id); });
+      li.appendChild(label);
+      li.appendChild(remove);
+      list.appendChild(li);
+    });
+    empty.hidden = bag.length > 0;
+    list.hidden = bag.length === 0;
+    totalWrap.hidden = bag.length === 0;
+    totalEl.textContent = money(total);
+    countText.textContent = 'Bag, ' + count + (count === 1 ? ' item' : ' items');
+    checkout.disabled = bag.length === 0;
+    checkoutNote.textContent = bag.length === 0 ? 'Add a coffee to enable checkout.' : 'Checkout is not connected in this preview.';
+  }
+
+  function add(id, name, price) {
+    var found = bag.filter(function (i) { return i.id === id; })[0];
+    if (found) { found.qty += 1; } else { bag.push({ id: id, name: name, price: price, qty: 1 }); }
+    render();
+    status.textContent = 'Added ' + name + '. ' + countText.textContent + '.';
+  }
+
+  function removeOne(id) {
+    var item = bag.filter(function (i) { return i.id === id; })[0];
+    if (!item) return;
+    item.qty -= 1;
+    if (item.qty <= 0) { bag = bag.filter(function (i) { return i.id !== id; }); }
+    render();
+    status.textContent = 'Removed one ' + item.name + '. ' + countText.textContent + '.';
+  }
+
+  document.querySelectorAll('button[data-product]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      add(btn.getAttribute('data-product'), btn.getAttribute('data-name'), Number(btn.getAttribute('data-price')));
+    });
+  });
+
+  checkout.addEventListener('click', function () {
+    status.textContent = 'Checkout is not connected in this preview. Your bag has been kept.';
+  });
+
+  render();
+
+  var form = document.getElementById('club-form');
+  var email = document.getElementById('club-email');
+  var clubStatus = document.getElementById('club-status');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var value = email.value.trim();
+    if (!value) {
+      clubStatus.setAttribute('data-kind', 'error');
+      clubStatus.textContent = 'Error: enter your email address.';
+      email.setAttribute('aria-invalid', 'true');
+      email.focus();
+      return;
+    }
+    if (!email.checkValidity()) {
+      clubStatus.setAttribute('data-kind', 'error');
+      clubStatus.textContent = 'Error: that email address does not look right. Check it and try again.';
+      email.setAttribute('aria-invalid', 'true');
+      email.focus();
+      return;
+    }
+    email.removeAttribute('aria-invalid');
+    clubStatus.setAttribute('data-kind', 'ok');
+    clubStatus.textContent = 'Thank you. Sign-up is not connected in this preview, so nothing was sent.';
+    form.reset();
+  });
+})();
+</script>
+</body>
+</html>

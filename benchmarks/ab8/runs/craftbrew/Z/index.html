@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ironbridge Brewing Co. | Craft Brewery &amp; Taproom</title>
+<meta name="description" content="Ironbridge Brewing Co. is a craft brewery and taproom. Small-batch ales and lagers, poured fresh.">
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #15110d;        /* dark roast, page ground */
+    --surface: #1f1914;   /* raised cards */
+    --surface-2: #2a221b; /* inputs, table stripes */
+    --line: #4a3d2f;      /* borders */
+    --fg: #f4ecdf;        /* primary text, 15.6:1 on bg */
+    --muted: #cbbfae;     /* secondary text, 10.5:1 on bg */
+    --accent: #e7a95c;    /* copper, 8.6:1 on bg */
+    --accent-ink: #15110d;/* text on copper buttons */
+    --focus: #ffd98a;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font: 1rem/1.6 var(--sans);
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  img, svg { max-width: 100%; }
+  a { color: var(--accent); text-underline-offset: 0.2em; }
+  a:hover { color: var(--fg); }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 2px; }
+  .wrap { max-width: 1120px; margin: 0 auto; }
+  .skip {
+    position: absolute; left: 16px; top: -100px; z-index: 100;
+    background: var(--accent); color: var(--accent-ink); padding: 10px 16px; font-weight: 700;
+    text-decoration: none; border-radius: 4px;
+  }
+  .skip:focus { top: 12px; }
+  .eyebrow {
+    font: 600 0.8rem/1.2 var(--sans); letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--accent); margin: 0 0 12px;
+  }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.1; margin: 0; }
+  h1 { font-size: clamp(2.4rem, 7vw, 4.6rem); letter-spacing: -0.01em; }
+  h2 { font-size: clamp(1.9rem, 4.5vw, 2.8rem); margin-bottom: 16px; }
+  h3 { font-size: 1.4rem; }
+  p { margin: 0 0 16px; }
+  .lede { font-size: 1.15rem; color: var(--muted); max-width: 40em; }
+
+  /* header */
+  header.site {
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+    position: sticky; top: 0; z-index: 10;
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+  header.site .wrap {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 12px 24px; padding-block: 14px;
+  }
+  .brand { font: 600 1.35rem/1 var(--serif); color: var(--fg); text-decoration: none; letter-spacing: 0.01em; }
+  .brand span { color: var(--accent); }
+  nav.primary ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 20px; }
+  nav.primary a { color: var(--fg); text-decoration: none; padding: 6px 2px; display: inline-block; border-bottom: 2px solid transparent; }
+  nav.primary a:hover, nav.primary a[aria-current="true"] { border-bottom-color: var(--accent); color: var(--accent); }
+
+  /* buttons */
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px; min-height: 44px;
+    padding: 10px 22px; border-radius: 999px; font: 700 0.95rem/1 var(--sans);
+    text-decoration: none; border: 2px solid var(--accent); cursor: pointer;
+    background: var(--accent); color: var(--accent-ink);
+  }
+  .btn:hover { background: var(--fg); border-color: var(--fg); color: var(--accent-ink); }
+  .btn.ghost { background: transparent; color: var(--fg); border-color: var(--fg); }
+  .btn.ghost:hover { background: var(--fg); color: var(--bg); }
+
+  /* hero */
+  .hero { padding-block: clamp(56px, 10vw, 120px) clamp(48px, 8vw, 96px); border-bottom: 1px solid var(--line); }
+  .hero .wrap { display: grid; gap: 40px; grid-template-columns: 1.3fr 1fr; align-items: end; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+  .est-card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 28px;
+  }
+  .est-card dl { margin: 0; display: grid; gap: 14px; }
+  .est-card dt { font: 600 0.78rem/1.2 var(--sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
+  .est-card dd { margin: 2px 0 0; font: 600 1.3rem/1.3 var(--serif); }
+
+  /* sections */
+  section.block { padding-block: clamp(56px, 8vw, 96px); border-bottom: 1px solid var(--line); }
+  section.block.alt { background: var(--surface); }
+  .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px; margin-bottom: 40px; }
+  .head p { color: var(--muted); max-width: 30em; margin: 0; }
+
+  /* beers */
+  .beers { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .beer { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 26px; display: flex; flex-direction: column; gap: 10px; }
+  .beer .style { font: 600 0.78rem/1.2 var(--sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
+  .beer p { color: var(--muted); margin: 0; font-size: 0.97rem; }
+  .beer .meta { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; color: var(--muted); font-size: 0.92rem; }
+
+  /* visit */
+  .visit { display: grid; gap: 48px; grid-template-columns: 1fr 1fr; }
+  table { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--line); }
+  caption { text-align: left; font: 600 1.1rem/1.3 var(--serif); padding: 16px 16px 12px; background: var(--surface); color: var(--fg); }
+  th, td { text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-weight: 600; color: var(--fg); }
+  td { color: var(--muted); }
+  tbody tr:nth-child(even) { background: var(--surface-2); }
+  .addr { font-style: normal; color: var(--muted); }
+  .addr strong { color: var(--fg); }
+
+  /* form */
+  form.visit-form { display: grid; gap: 18px; }
+  .field { display: grid; gap: 6px; }
+  .field label, .fieldset-legend { font-weight: 600; color: var(--fg); }
+  .hint { font-size: 0.9rem; color: var(--muted); }
+  input, select, textarea {
+    font: 1rem/1.4 var(--sans); color: var(--fg); background: var(--surface-2);
+    border: 1px solid #7a6a57; border-radius: 4px; padding: 11px 12px; min-height: 44px; width: 100%;
+  }
+  input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid var(--focus); outline-offset: 0; border-color: var(--focus); }
+  fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .radio-row { display: flex; flex-wrap: wrap; gap: 10px 20px; }
+  .radio-row label { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--fg); }
+  input[type="radio"], input[type="checkbox"] { width: 20px; height: 20px; min-height: 0; accent-color: var(--accent); }
+  .error { color: #ffb4a2; font-size: 0.92rem; min-height: 1.4em; margin: 0; }
+  .status { color: var(--accent); font-weight: 600; min-height: 1.4em; margin: 0; }
+
+  /* events */
+  .events { display: grid; gap: 0; border-top: 1px solid var(--line); }
+  .event { display: grid; grid-template-columns: 110px 1fr; gap: 8px 28px; padding-block: 22px; border-bottom: 1px solid var(--line); }
+  .event time { font: 600 1.4rem/1.1 var(--serif); color: var(--accent); }
+  .event p { margin: 0; color: var(--muted); }
+  .event h3 { margin-bottom: 4px; }
+
+  footer.site { padding-block: 48px 40px; color: var(--muted); font-size: 0.92rem; }
+  footer.site .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 32px; }
+  footer.site nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 20px; }
+  footer.site a { color: var(--fg); }
+
+  @media (max-width: 860px) {
+    .hero .wrap, .visit { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 520px) {
+    .event { grid-template-columns: 1fr; }
+    header.site .wrap { justify-content: center; text-align: center; }
+    nav.primary ul { justify-content: center; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="#top">Ironbridge <span>Brewing Co.</span></a>
+    <nav class="primary" aria-label="Main">
+      <ul>
+        <li><a href="#beers">Beers</a></li>
+        <li><a href="#visit">Taproom</a></li>
+        <li><a href="#events">Events</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Small-batch craft brewery &amp; taproom</p>
+        <h1 id="hero-title">Brewed slow, poured fresh, served by the people who made it.</h1>
+        <p class="lede">Ironbridge brews a rotating set of ales and lagers in small batches, using local malt and whole-cone hops. Come in, pull up a stool, and taste what we are working on this week.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#beers">See what is on tap</a>
+          <a class="btn ghost" href="#visit">Plan a visit</a>
+        </div>
+      </div>
+      <aside class="est-card" aria-label="Brewery facts">
+        <dl>
+          <div><dt>Established</dt><dd>2014</dd></div>
+          <div><dt>Taps pouring</dt><dd>12 beers, changing weekly</dd></div>
+          <div><dt>Kitchen</dt><dd>Wood-fired pizza until 9 pm</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <section class="block" id="beers" aria-labelledby="beers-title">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <p class="eyebrow">On tap now</p>
+          <h2 id="beers-title">The lineup</h2>
+        </div>
+        <p>Recipes change with the seasons. These are the beers pouring this week; ask about the cask at the bar.</p>
+      </div>
+      <ul class="beers">
+        <li class="beer">
+          <span class="style">West Coast IPA</span>
+          <h3>Foundry Light</h3>
+          <p>Bright, resinous and dry, with grapefruit and pine from late-addition Cascade hops.</p>
+          <div class="meta"><span>6.8% ABV</span><span>IBU 62</span></div>
+        </li>
+        <li class="beer">
+          <span class="style">Czech-style Pilsner</span>
+          <h3>Lamplighter Pils</h3>
+          <p>Soft bread crust, floral Saaz aroma and a clean, crisp finish. Lagered for six weeks.</p>
+          <div class="meta"><span>4.9% ABV</span><span>IBU 36</span></div>
+        </li>
+        <li class="beer">
+          <span class="style">Oatmeal Stout</span>
+          <h3>Night Shift</h3>
+          <p>Dark chocolate and roasted coffee over a silky body. Brewed in the cold months only.</p>
+          <div class="meta"><span>5.6% ABV</span><span>IBU 30</span></div>
+        </li>
+        <li class="beer">
+          <span class="style">Saison</span>
+          <h3>Millrace</h3>
+          <p>Peppery and dry, fermented warm with a farmhouse yeast. Light, lively and endlessly drinkable.</p>
+          <div class="meta"><span>6.2% ABV</span><span>IBU 24</span></div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block alt" id="visit" aria-labelledby="visit-title">
+    <div class="wrap visit">
+      <div>
+        <p class="eyebrow">Taproom</p>
+        <h2 id="visit-title">Come and sit with us</h2>
+        <address class="addr">
+          <strong>Ironbridge Brewing Co.</strong><br>
+          14 Foundry Lane, Riverside<br>
+          Phone: <a href="tel:+15550142014">(555) 014-2014</a>
+        </address>
+        <p class="hint" style="margin-top:16px">Step-free entrance at the side door. Dogs welcome on the patio. Growlers and crowlers to take home.</p>
+      </div>
+      <div>
+        <table>
+          <caption>Taproom hours</caption>
+          <thead>
+            <tr><th scope="col">Day</th><th scope="col">Hours</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Monday to Thursday</th><td>3 pm to 10 pm</td></tr>
+            <tr><th scope="row">Friday</th><td>3 pm to 11 pm</td></tr>
+            <tr><th scope="row">Saturday</th><td>12 pm to 11 pm</td></tr>
+            <tr><th scope="row">Sunday</th><td>12 pm to 8 pm</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="events" aria-labelledby="events-title">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <p class="eyebrow">What is happening</p>
+          <h2 id="events-title">Taproom events</h2>
+        </div>
+        <p>Trivia, live music and brewer tours. Free entry unless noted.</p>
+      </div>
+      <ol class="events" style="list-style:none;margin:0;padding:0">
+        <li class="event">
+          <time datetime="2026-12-12">Sat 12 Dec</time>
+          <div><h3>Winter Lager Tasting</h3><p>Four cold-conditioned lagers, paired with a board of smoked cheese. Tickets at the bar.</p></div>
+        </li>
+        <li class="event">
+          <time datetime="2026-12-17">Thu 17 Dec</time>
+          <div><h3>Quiz Night</h3><p>Teams of up to six. Winner takes a free case of Night Shift.</p></div>
+        </li>
+        <li class="event">
+          <time datetime="2026-12-26">Sat 26 Dec</time>
+          <div><h3>Brewer Tour and Mash-In</h3><p>See the brewhouse up close and help run the mash. Limited to 12 guests, $25 per person.</p></div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="block alt" id="contact" aria-labelledby="contact-title">
+    <div class="wrap visit">
+      <div>
+        <p class="eyebrow">Get in touch</p>
+        <h2 id="contact-title">Private events and questions</h2>
+        <p class="lede" style="font-size:1rem">Planning a party, a tasting or a group visit? Send us a note and a member of the team will reply within two working days.</p>
+      </div>
+      <form class="visit-form" id="contact-form" novalidate>
+        <div class="field">
+          <label for="name">Full name <span class="hint">(required)</span></label>
+          <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-err">
+          <p class="error" id="name-err" role="alert"></p>
+        </div>
+        <div class="field">
+          <label for="email">Email address <span class="hint">(required)</span></label>
+          <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-hint email-err">
+          <span class="hint" id="email-hint">We will only use this to reply to you.</span>
+          <p class="error" id="email-err" role="alert"></p>
+        </div>
+        <fieldset>
+          <legend class="fieldset-legend">What is this about?</legend>
+          <div class="radio-row">
+            <label><input type="radio" name="topic" value="private" checked> Private event</label>
+            <label><input type="radio" name="topic" value="group"> Group visit</label>
+            <label><input type="radio" name="topic" value="other"> Something else</label>
+          </div>
+        </fieldset>
+        <div class="field">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="5" aria-describedby="message-hint"></textarea>
+          <span class="hint" id="message-hint">Tell us the date, the rough group size and anything we should know.</span>
+        </div>
+        <div>
+          <button class="btn" type="submit">Send message</button>
+        </div>
+        <p class="status" id="form-status" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p style="margin:0">&copy; 2026 Ironbridge Brewing Co. Please drink responsibly.</p>
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="#beers">Beers</a></li>
+        <li><a href="#visit">Hours</a></li>
+        <li><a href="#events">Events</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var form = document.getElementById('contact-form');
+    var name = document.getElementById('name');
+    var email = document.getElementById('email');
+    var nameErr = document.getElementById('name-err');
+    var emailErr = document.getElementById('email-err');
+    var status = document.getElementById('form-status');
+
+    function check(input, errEl, message, valid) {
+      if (valid) {
+        errEl.textContent = '';
+        input.removeAttribute('aria-invalid');
+        return true;
+      }
+      errEl.textContent = message;
+      input.setAttribute('aria-invalid', 'true');
+      return false;
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      status.textContent = '';
+      var okName = check(name, nameErr, 'Please enter your name.', name.value.trim().length > 0);
+      var okEmail = check(email, emailErr, 'Please enter an email address in the form name@example.com.', /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim()));
+      if (!okName) { name.focus(); return; }
+      if (!okEmail) { email.focus(); return; }
+      form.reset();
+      status.textContent = 'Thanks. This page cannot send messages yet, so please call (555) 014-2014 and we will reply.';
+    });
+  })();
+</script>
+</body>
+</html>

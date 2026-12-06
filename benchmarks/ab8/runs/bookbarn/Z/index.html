@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Book Barn, Hay-on-Wye</title>
+<meta name="description" content="The Book Barn, a second-hand and antiquarian bookshop in Hay-on-Wye, on the Welsh Borders.">
+<style>
+  :root {
+    --paper: #F5EFE3;
+    --card: #FBF8F2;
+    --ink: #1C1A17;
+    --muted: #4A4438;
+    --line: #D8CFBD;
+    --green: #1F3A2E;
+    --oxblood: #7A2E24;
+    --gold: #C9A24A;
+    --field-border: #6B6456;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color-scheme: light;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+
+  img, svg { max-width: 100%; }
+  a { color: var(--green); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  a:hover { color: var(--oxblood); }
+
+  :focus-visible { outline: 3px solid var(--oxblood); outline-offset: 3px; }
+  .on-dark :focus-visible { outline-color: var(--gold); }
+
+  .skip-link {
+    position: absolute;
+    left: 16px;
+    top: -100px;
+    background: var(--ink);
+    color: var(--paper);
+    padding: 12px 18px;
+    z-index: 100;
+    font-weight: 600;
+  }
+  .skip-link:focus { top: 12px; }
+
+  .wrap { max-width: 1120px; margin: 0 auto; }
+
+  /* Header */
+  .site-header {
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+    padding-block: 18px;
+  }
+  .site-header .wrap {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 24px;
+  }
+  .brand { text-decoration: none; color: var(--ink); min-width: 0; }
+  .brand:hover { color: var(--ink); }
+  .brand-name {
+    display: block;
+    font-family: var(--serif);
+    font-size: 1.6rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    line-height: 1.1;
+  }
+  .brand-sub {
+    display: block;
+    font-size: 0.8rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+  .site-nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 22px;
+  }
+  .site-nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 500;
+    color: var(--green);
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+  }
+  .site-nav a:hover, .site-nav a[aria-current="true"] { color: var(--oxblood); border-bottom-color: var(--oxblood); }
+
+  /* Shared type */
+  .eyebrow {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--oxblood);
+    margin: 0 0 12px;
+  }
+  h1, h2, h3 { font-family: var(--serif); line-height: 1.15; margin: 0; }
+  h2 { font-size: clamp(1.9rem, 4vw, 2.6rem); font-weight: 700; }
+  h3 { font-size: 1.3rem; font-weight: 700; margin-bottom: 8px; }
+  .lede { font-size: 1.15rem; color: var(--muted); max-width: 60ch; }
+
+  .section { padding-block: clamp(56px, 9vw, 104px); }
+  .section-head { max-width: 680px; margin-bottom: 40px; }
+  .section-head p { margin: 14px 0 0; color: var(--muted); }
+
+  /* Hero */
+  .hero {
+    background: var(--green);
+    color: var(--paper);
+    padding-block: clamp(72px, 12vw, 136px);
+  }
+  .hero .eyebrow { color: var(--gold); }
+  .hero h1 {
+    font-size: clamp(2.6rem, 7.5vw, 5rem);
+    font-weight: 700;
+    max-width: 14ch;
+    letter-spacing: -0.01em;
+  }
+  .hero .lede { color: var(--paper); margin-top: 24px; max-width: 52ch; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 36px; }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 12px 24px;
+    font: inherit;
+    font-weight: 700;
+    text-decoration: none;
+    border: 2px solid var(--gold);
+    background: var(--gold);
+    color: var(--ink);
+    border-radius: 2px;
+    cursor: pointer;
+  }
+  .btn:hover { background: var(--paper); border-color: var(--paper); color: var(--ink); }
+  .btn-ghost {
+    background: transparent;
+    color: var(--paper);
+    border-color: var(--paper);
+  }
+  .btn-ghost:hover { background: var(--paper); color: var(--green); border-color: var(--paper); }
+
+  .hero-facts {
+    list-style: none;
+    margin: 56px 0 0;
+    padding: 24px 0 0;
+    border-top: 1px solid rgba(245, 239, 227, 0.0);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px 32px;
+  }
+  .hero-facts li {
+    border-top: 1px solid var(--gold);
+    padding-top: 14px;
+    color: var(--paper);
+  }
+  .hero-facts strong { display: block; font-family: var(--serif); font-size: 1.2rem; }
+
+  /* Collection */
+  .shelves {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .shelf {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--green);
+    padding: 28px 26px;
+  }
+  .shelf p { margin: 0; color: var(--muted); }
+  .shelf .count { font-size: 0.85rem; color: var(--oxblood); font-weight: 700; letter-spacing: 0.04em; margin-top: 14px; display: block; }
+
+  /* Process */
+  .section-alt { background: #EDE5D3; }
+  .steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 32px;
+    counter-reset: step;
+  }
+  .steps li { position: relative; padding-top: 16px; border-top: 2px solid var(--ink); }
+  .steps .num {
+    display: block;
+    font-family: var(--serif);
+    font-size: 2.4rem;
+    font-weight: 700;
+    color: var(--oxblood);
+    line-height: 1;
+    margin-bottom: 12px;
+  }
+  .steps p { margin: 0; color: var(--muted); }
+
+  /* Visit */
+  .visit-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 48px;
+    align-items: start;
+  }
+  .hours { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line); }
+  .hours caption { text-align: left; font-family: var(--serif); font-size: 1.3rem; font-weight: 700; padding-bottom: 12px; }
+  .hours th, .hours td { text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+  .hours th { font-weight: 600; }
+  .hours td { text-align: right; font-variant-numeric: tabular-nums; }
+  .address { font-style: normal; font-size: 1.1rem; }
+  .address p { margin: 0 0 14px; }
+  .note { color: var(--muted); font-size: 0.95rem; }
+
+  /* Newsletter */
+  .letters {
+    background: var(--card);
+    border: 1px solid var(--line);
+    padding: clamp(28px, 5vw, 48px);
+    display: grid;
+    gap: 20px;
+  }
+  .letters form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: flex-end;
+  }
+  .field { display: grid; gap: 6px; flex: 1 1 260px; min-width: 0; }
+  .field label { font-weight: 600; }
+  .field input {
+    font: inherit;
+    min-height: 48px;
+    padding: 10px 14px;
+    background: #FFFFFF;
+    color: var(--ink);
+    border: 2px solid var(--field-border);
+    border-radius: 2px;
+    width: 100%;
+  }
+  .letters .btn { background: var(--green); border-color: var(--green); color: var(--paper); }
+  .letters .btn:hover { background: var(--oxblood); border-color: var(--oxblood); color: var(--paper); }
+  .form-status { min-height: 1.6em; margin: 0; font-weight: 600; color: var(--green); }
+  .form-status.error { color: var(--oxblood); }
+
+  /* Footer */
+  .site-footer {
+    background: var(--green);
+    color: var(--paper);
+    padding-block: 56px 32px;
+  }
+  .site-footer a { color: var(--paper); }
+  .site-footer a:hover { color: var(--gold); }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 32px;
+  }
+  .footer-grid h2 { font-size: 1.2rem; color: var(--gold); margin-bottom: 12px; }
+  .footer-grid ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+  .footer-grid li { min-height: 28px; }
+  .legal {
+    margin-top: 44px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(245, 239, 227, 0.35);
+    font-size: 0.9rem;
+    color: var(--paper);
+  }
+
+  @media (max-width: 600px) {
+    .hero-actions .btn { width: 100%; }
+    .letters form .btn { width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <span class="brand-name">The Book Barn</span>
+      <span class="brand-sub">Second-hand &amp; antiquarian · Hay-on-Wye</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="#shelves">The shelves</a></li>
+        <li><a href="#buying">Buying &amp; selling</a></li>
+        <li><a href="#visit">Visit</a></li>
+        <li><a href="#letters">Newsletter</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero on-dark" id="top" aria-labelledby="hero-title">
+    <div class="wrap">
+      <p class="eyebrow">Hay-on-Wye, Wales · Est. in the book town</p>
+      <h1 id="hero-title">Books that have already been loved.</h1>
+      <p class="lede">A second-hand and antiquarian bookshop in the town that calls itself the world's first book town. Walk the stacks, follow a half-remembered title, and leave with something that has a past.</p>
+      <div class="hero-actions">
+        <a class="btn" href="#shelves">Browse the shelves</a>
+        <a class="btn btn-ghost" href="#visit">Plan your visit</a>
+      </div>
+      <ul class="hero-facts">
+        <li><strong>Used &amp; rare</strong>Paperbacks, first editions and everything between.</li>
+        <li><strong>Walk-in welcome</strong>No appointment, no pressure, no hurry.</li>
+        <li><strong>Bought &amp; valued</strong>Bring us your collection and we will give you an honest view.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="shelves" aria-labelledby="shelves-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Inside the barn</p>
+        <h2 id="shelves-title">The shelves</h2>
+        <p>The stock is arranged by subject across the rooms, with the rarer material kept behind the counter. Ask a member of staff if you cannot find what you want.</p>
+      </div>
+      <ul class="shelves">
+        <li class="shelf">
+          <h3>Fiction &amp; poetry</h3>
+          <p>Modern and classic novels, story collections, and verse from the 19th century to the present day.</p>
+        </li>
+        <li class="shelf">
+          <h3>Welsh &amp; Border history</h3>
+          <p>Local histories, castles, drovers' roads, and the landscapes of the Wye Valley and beyond.</p>
+        </li>
+        <li class="shelf">
+          <h3>Travel &amp; topography</h3>
+          <p>Guidebooks, travel narratives and old maps for the armchair explorer and the real thing alike.</p>
+        </li>
+        <li class="shelf">
+          <h3>Natural history</h3>
+          <p>Birds, plants, geology and the countryside, from field guides to illustrated folios.</p>
+        </li>
+        <li class="shelf">
+          <h3>Art, design &amp; photography</h3>
+          <p>Monographs, exhibition catalogues and picture books, many with the plates still bright.</p>
+        </li>
+        <li class="shelf">
+          <h3>Children's books</h3>
+          <p>Picture books and early readers that are easy to pass on, and a few that are not.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="buying" aria-labelledby="buying-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Buying &amp; selling</p>
+        <h2 id="buying-title">How it works</h2>
+        <p>We buy single volumes and whole libraries. Every book is checked for condition and described honestly before it reaches the shelves.</p>
+      </div>
+      <ol class="steps">
+        <li>
+          <span class="num" aria-hidden="true">01</span>
+          <h3>Bring it in</h3>
+          <p>Visit during opening hours with your books. Single volumes are welcome, and so are boxes.</p>
+        </li>
+        <li>
+          <span class="num" aria-hidden="true">02</span>
+          <h3>Get an honest view</h3>
+          <p>We look at condition, edition and demand, then tell you what we can offer and why.</p>
+        </li>
+        <li>
+          <span class="num" aria-hidden="true">03</span>
+          <h3>Find a new reader</h3>
+          <p>Each book is catalogued, shelved or set aside for collectors, and given a fair price.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="visit" aria-labelledby="visit-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Visit</p>
+        <h2 id="visit-title">Come and find us</h2>
+        <p>We are a short walk from the town centre. Parking is available nearby, and the lanes around the town are best explored on foot.</p>
+      </div>
+      <div class="visit-grid">
+        <div>
+          <address class="address">
+            <p><strong>The Book Barn</strong><br>Hay-on-Wye, Powys, HR3, Wales</p>
+            <p>Telephone: <a href="tel:+441497000000">01497 000 000</a></p>
+            <p>Email: <a href="mailto:hello@thebookbarn.example">hello@thebookbarn.example</a></p>
+          </address>
+          <p class="note">Opening hours can change in winter and around book festivals. Please check before a long journey.</p>
+        </div>
+        <table class="hours">
+          <caption>Opening hours</caption>
+          <thead>
+            <tr><th scope="col">Day</th><th scope="col">Hours</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Monday to Friday</th><td>10:00 to 17:30</td></tr>
+            <tr><th scope="row">Saturday</th><td>09:30 to 17:30</td></tr>
+            <tr><th scope="row">Sunday</th><td>11:00 to 16:30</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="letters" aria-labelledby="letters-title">
+    <div class="wrap">
+      <div class="letters">
+        <div>
+          <p class="eyebrow">Newsletter</p>
+          <h2 id="letters-title">New arrivals, once a month</h2>
+          <p class="lede" style="margin-top:12px">A short letter listing the best new arrivals, upcoming events and anything rare we have just found. No more than one email a month.</p>
+        </div>
+        <form id="signup" novalidate>
+          <div class="field">
+            <label for="email">Email address</label>
+            <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-help email-error">
+            <span id="email-help" class="note">We will only use this to send the newsletter.</span>
+            <span id="email-error" class="note" style="color:var(--oxblood);font-weight:600" hidden>Please enter an email address in the form name@example.com.</span>
+          </div>
+          <button class="btn" type="submit">Subscribe</button>
+        </form>
+        <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer on-dark">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h2>The Book Barn</h2>
+        <p>Second-hand and antiquarian books in Hay-on-Wye, on the Welsh Borders.</p>
+      </div>
+      <nav aria-label="Footer">
+        <h2>Explore</h2>
+        <ul>
+          <li><a href="#shelves">The shelves</a></li>
+          <li><a href="#buying">Buying &amp; selling</a></li>
+          <li><a href="#visit">Visit</a></li>
+          <li><a href="#letters">Newsletter</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2>Contact</h2>
+        <ul>
+          <li><a href="tel:+441497000000">01497 000 000</a></li>
+          <li><a href="mailto:hello@thebookbarn.example">hello@thebookbarn.example</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="legal">© The Book Barn. Second-hand books, shelved with care.</p>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var form = document.getElementById('signup');
+    var input = document.getElementById('email');
+    var error = document.getElementById('email-error');
+    var status = document.getElementById('form-status');
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      var value = input.value.trim();
+      var valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+      if (!valid) {
+        error.hidden = false;
+        input.setAttribute('aria-invalid', 'true');
+        status.className = 'form-status error';
+        status.textContent = 'Your email address needs correcting before you can subscribe.';
+        input.focus();
+        return;
+      }
+      error.hidden = true;
+      input.removeAttribute('aria-invalid');
+      status.className = 'form-status';
+      status.textContent = 'Thank you. Your subscription request has been noted.';
+      form.reset();
+    });
+  })();
+</script>
+
+</body>
+</html>

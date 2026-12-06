@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Trailmap is an offline hiking maps app. Download regions once, then navigate, record routes and read elevation with no signal.">
+<title>Trailmap: Offline Hiking Maps</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #0E1712;
+    --surface: #15211A;
+    --surface-2: #1D2D24;
+    --fg: #F2EDE2;
+    --muted: #B5C2B8;
+    --accent: #E9B872;
+    --accent-ink: #0E1712;
+    --edge: #3A5144;
+    --field-edge: #7F9587;
+    --focus: #F2EDE2;
+    --serif: ui-serif, Georgia, "Times New Roman", serif;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; background: var(--bg); }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font: 400 1rem/1.6 var(--sans);
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    overflow-x: hidden;
+  }
+  img, svg { max-width: 100%; }
+  a { color: var(--accent); text-underline-offset: 0.2em; }
+  a:hover { text-decoration-thickness: 2px; }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
+
+  .skip {
+    position: absolute; left: 16px; top: 8px; z-index: 100;
+    background: var(--accent); color: var(--accent-ink);
+    padding: 10px 16px; border-radius: 8px; font-weight: 600;
+    transform: translateY(-200%);
+  }
+  .skip:focus { transform: translateY(0); }
+
+  .wrap { width: min(1120px, 100%); margin-inline: auto; }
+  section { padding-block: clamp(56px, 9vw, 112px); border-top: 1px solid var(--edge); }
+  .eyebrow {
+    font-size: 0.8125rem; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--accent); margin: 0 0 16px; font-weight: 600;
+  }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 500; line-height: 1.1; margin: 0; letter-spacing: -0.01em; }
+  h1 { font-size: clamp(2.6rem, 7vw, 5rem); }
+  h2 { font-size: clamp(2rem, 4.5vw, 3.1rem); max-width: 18ch; }
+  h3 { font-size: 1.3rem; margin-bottom: 8px; }
+  .lede { color: var(--muted); font-size: 1.125rem; max-width: 52ch; }
+
+  /* header */
+  .site-header { padding-block: 22px; background: var(--bg); }
+  .site-header .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; }
+  .brand { font-family: var(--serif); font-size: 1.5rem; color: var(--fg); text-decoration: none; display: inline-flex; align-items: center; gap: 10px; }
+  .brand svg { flex: none; }
+  .primary-nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 22px; margin: 0; padding: 0; }
+  .primary-nav a { color: var(--muted); text-decoration: none; padding: 6px 0; display: inline-block; }
+  .primary-nav a:hover { color: var(--fg); text-decoration: underline; }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 48px; padding: 12px 22px; border-radius: 999px;
+    font: 600 1rem/1 var(--sans); text-decoration: none; cursor: pointer;
+    border: 1px solid transparent; transition: background-color .2s, color .2s, border-color .2s;
+  }
+  .btn-primary { background: var(--accent); color: var(--accent-ink); }
+  .btn-primary:hover { background: #F3CB8D; }
+  .btn-ghost { background: transparent; color: var(--fg); border-color: var(--field-edge); }
+  .btn-ghost:hover { border-color: var(--fg); }
+  .btn-small { min-height: 44px; padding: 10px 18px; }
+
+  /* hero */
+  .hero { border-top: 0; padding-block: clamp(40px, 7vw, 88px) clamp(56px, 8vw, 104px); }
+  .hero-grid { display: grid; gap: 48px; align-items: center; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); }
+  .hero h1 { margin-bottom: 24px; }
+  .hero h1 em { color: var(--accent); font-style: italic; }
+  .hero .lede { margin-bottom: 32px; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+  .fineprint { color: var(--muted); font-size: 0.9375rem; margin-top: 20px; }
+  .map-card {
+    background: var(--surface); border: 1px solid var(--edge); border-radius: 24px;
+    padding: 20px; margin: 0;
+  }
+  .map-card svg { display: block; width: 100%; height: auto; border-radius: 14px; background: var(--surface-2); }
+  .map-card figcaption { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 16px; font-size: 0.9375rem; color: var(--muted); }
+  .map-card figcaption strong { color: var(--fg); font-weight: 600; }
+  .pill { display: inline-block; padding: 4px 12px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font-weight: 600; font-size: 0.8125rem; }
+
+  /* features */
+  .section-head { display: grid; gap: 16px; margin-bottom: 48px; }
+  .cards { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); list-style: none; padding: 0; margin: 0; }
+  .card { background: var(--surface); border: 1px solid var(--edge); border-radius: 20px; padding: 28px; height: 100%; }
+  .card p { margin: 0; color: var(--muted); }
+  .icon { width: 44px; height: 44px; border-radius: 12px; background: var(--surface-2); display: grid; place-items: center; margin-bottom: 20px; }
+
+  /* steps */
+  .steps { list-style: none; counter-reset: step; padding: 0; margin: 0; display: grid; gap: 0; border-top: 1px solid var(--edge); }
+  .steps li { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 16px; padding-block: 28px; border-bottom: 1px solid var(--edge); }
+  .steps .num { font-family: var(--serif); font-size: 2.5rem; color: var(--accent); line-height: 1; }
+  .steps p { margin: 0; color: var(--muted); }
+
+  /* offline */
+  .split { display: grid; gap: 48px; align-items: center; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .checklist { list-style: none; padding: 0; margin: 28px 0 0; display: grid; gap: 14px; }
+  .checklist li { display: flex; gap: 12px; color: var(--muted); }
+  .checklist li::before { content: ""; flex: none; width: 10px; height: 10px; margin-top: 9px; border-radius: 50%; background: var(--accent); }
+  .download-panel { background: var(--surface); border: 1px solid var(--edge); border-radius: 24px; padding: 28px; }
+  .download-row { padding-block: 18px; border-bottom: 1px solid var(--edge); }
+  .download-row:first-child { padding-top: 0; }
+  .download-row:last-child { border-bottom: 0; padding-bottom: 0; }
+  .download-row header { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+  .download-row header span { color: var(--muted); font-size: 0.9375rem; }
+  progress {
+    width: 100%; height: 10px; appearance: none; -webkit-appearance: none; border: 0; border-radius: 999px;
+    background: var(--surface-2); overflow: hidden; display: block;
+  }
+  progress::-webkit-progress-bar { background: var(--surface-2); border-radius: 999px; }
+  progress::-webkit-progress-value { background: var(--accent); border-radius: 999px; }
+  progress::-moz-progress-bar { background: var(--accent); border-radius: 999px; }
+
+  /* signup */
+  .signup { background: var(--surface); border: 1px solid var(--edge); border-radius: 28px; padding: clamp(28px, 5vw, 56px); display: grid; gap: 28px; }
+  .signup-form { display: grid; gap: 12px; max-width: 560px; }
+  .field-label { font-weight: 600; }
+  .field-row { display: flex; flex-wrap: wrap; gap: 12px; }
+  input[type="email"] {
+    flex: 1 1 260px; min-height: 52px; padding: 12px 18px; border-radius: 999px;
+    background: var(--bg); color: var(--fg); border: 1px solid var(--field-edge);
+    font: 400 1rem var(--sans);
+  }
+  input[type="email"]::placeholder { color: var(--muted); opacity: 1; }
+  input[type="email"]:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-color: var(--fg); }
+  .form-status { min-height: 1.6em; margin: 0; color: var(--accent); }
+  .store-links { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; color: var(--muted); }
+
+  /* faq */
+  .faq { border-top: 1px solid var(--edge); }
+  .faq details { border-bottom: 1px solid var(--edge); }
+  .faq summary {
+    cursor: pointer; list-style: none; padding: 22px 40px 22px 0; position: relative;
+    font-family: var(--serif); font-size: 1.3rem; color: var(--fg);
+  }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after {
+    content: "+"; position: absolute; right: 4px; top: 50%; transform: translateY(-50%);
+    font: 400 1.75rem/1 var(--sans); color: var(--accent);
+  }
+  .faq details[open] summary::after { content: "–"; }
+  .faq summary:hover { color: var(--accent); }
+  .faq details p { margin: 0 0 24px; color: var(--muted); max-width: 66ch; }
+
+  /* footer */
+  .site-footer { border-top: 1px solid var(--edge); padding-block: 40px 48px; background: var(--bg); }
+  .site-footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px 40px; align-items: flex-start; }
+  .site-footer p { margin: 0; color: var(--muted); font-size: 0.9375rem; }
+  .site-footer ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px 22px; }
+  .site-footer a { color: var(--fg); text-decoration: none; }
+  .site-footer a:hover { text-decoration: underline; }
+
+  @media (max-width: 860px) {
+    .hero-grid, .split { grid-template-columns: minmax(0, 1fr); }
+    .hero-grid .map-card { order: 2; }
+  }
+  @media (max-width: 520px) {
+    .steps li { grid-template-columns: 48px minmax(0, 1fr); gap: 12px; }
+    .steps .num { font-size: 2rem; }
+    .btn { width: 100%; }
+    .cta-row .btn { flex: 1 1 100%; }
+    .field-row .btn { width: 100%; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Trailmap home">
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true" focusable="false">
+        <rect width="30" height="30" rx="9" fill="#E9B872"/>
+        <path d="M6 22 C 10 14, 13 24, 17 16 S 23 9, 25 10" fill="none" stroke="#0E1712" stroke-width="2.6" stroke-linecap="round"/>
+        <circle cx="25" cy="10" r="2.4" fill="#0E1712"/>
+      </svg>
+      Trailmap
+    </a>
+    <nav class="primary-nav" aria-label="Main">
+      <ul>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#offline">Offline</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-primary btn-small" href="#download">Get the app</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Offline trail maps</p>
+        <h1 id="hero-title">Every trail, <em>even where the signal ends.</em></h1>
+        <p class="lede">Trailmap stores the maps you need before you leave. Navigate, record your route and read the elevation ahead, with no connection once you are on the trail.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#download">Download for iOS and Android</a>
+          <a class="btn btn-ghost" href="#how">See how it works</a>
+        </div>
+        <p class="fineprint">Free for 30 days. No account needed to start.</p>
+      </div>
+
+      <figure class="map-card">
+        <svg viewBox="0 0 480 340" aria-hidden="true" focusable="false">
+          <rect width="480" height="340" fill="#1D2D24"/>
+          <g fill="none" stroke="#3A5144" stroke-width="1.5">
+            <path d="M0 60 C 80 30, 140 90, 220 60 S 360 20, 480 50"/>
+            <path d="M0 120 C 90 90, 150 150, 240 120 S 380 90, 480 130"/>
+            <path d="M0 190 C 70 160, 160 220, 250 190 S 390 160, 480 200"/>
+            <path d="M0 260 C 90 230, 170 290, 260 262 S 400 236, 480 270"/>
+            <path d="M0 320 C 100 300, 180 336, 280 316 S 410 300, 480 322"/>
+          </g>
+          <path d="M40 270 C 90 230, 120 250, 160 200 S 230 150, 270 170 S 360 110, 430 80" fill="none" stroke="#E9B872" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="40" cy="270" r="9" fill="#F2EDE2"/>
+          <circle cx="430" cy="80" r="11" fill="#E9B872" stroke="#0E1712" stroke-width="4"/>
+          <rect x="300" y="236" width="128" height="40" rx="10" fill="#15211A"/>
+          <path d="M318 262 l12 -16 l10 10 l8 -6 l16 12 z" fill="#B5C2B8"/>
+        </svg>
+        <figcaption>
+          <span><strong>Alpine Loop, 14.2 km</strong></span>
+          <span class="pill">Saved offline</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="features" aria-labelledby="features-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Features</p>
+        <h2 id="features-title">Built for the places without bars.</h2>
+      </div>
+      <ul class="cards">
+        <li class="card">
+          <div class="icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E9B872" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg>
+          </div>
+          <h3>Offline maps</h3>
+          <p>Download whole regions in one tap. Topographic detail, trail names and water sources stay on your phone.</p>
+        </li>
+        <li class="card">
+          <div class="icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E9B872" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          </div>
+          <h3>Route recording</h3>
+          <p>Record your track with GPS and no network. It syncs the next time you have a connection, not before.</p>
+        </li>
+        <li class="card">
+          <div class="icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E9B872" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19l6-9 4 5 3-4 5 8z"/></svg>
+          </div>
+          <h3>Elevation profiles</h3>
+          <p>See climbs, descents and the steepest sections of any route before you set off, with grade shown per segment.</p>
+        </li>
+        <li class="card">
+          <div class="icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E9B872" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          </div>
+          <h3>Waypoints</h3>
+          <p>Mark campsites, junctions and water with notes. Every waypoint is saved with your offline region.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="how" aria-labelledby="how-title">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">How it works</p>
+        <h2 id="how-title">Three steps from couch to trailhead.</h2>
+      </div>
+      <ol class="steps">
+        <li>
+          <span class="num" aria-hidden="true">1</span>
+          <div>
+            <h3>Pick your region</h3>
+            <p>Search by trail name or drag a box over the area you will walk. Trailmap estimates the storage before you download.</p>
+          </div>
+        </li>
+        <li>
+          <span class="num" aria-hidden="true">2</span>
+          <div>
+            <h3>Download while you have signal</h3>
+            <p>Use Wi-Fi at home or at the trailhead car park. Downloads resume automatically if the connection drops.</p>
+          </div>
+        </li>
+        <li>
+          <span class="num" aria-hidden="true">3</span>
+          <div>
+            <h3>Walk without a connection</h3>
+            <p>Your position, route and waypoints keep working in airplane mode. Nothing is sent anywhere while you hike.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="offline" aria-labelledby="offline-title">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">Offline by design</p>
+        <h2 id="offline-title">Download once. Navigate for days.</h2>
+        <p class="lede">Each region stores its own tiles, routes and waypoints on the device. Remove a region when you are done and the space comes back at once.</p>
+        <ul class="checklist">
+          <li>Works in airplane mode and in deep valleys</li>
+          <li>Storage shown for every region before you download</li>
+          <li>Updates only the tiles that changed since last time</li>
+        </ul>
+      </div>
+      <div class="download-panel">
+        <div class="download-row">
+          <header>
+            <h3 id="dl-1">Alpine Loop</h3>
+            <span>64% stored, 212 MB</span>
+          </header>
+          <progress value="64" max="100" aria-labelledby="dl-1" aria-describedby="dl-1-note"></progress>
+          <p id="dl-1-note" style="margin:10px 0 0;color:var(--muted);font-size:.9375rem">Downloading. Resumes on Wi-Fi.</p>
+        </div>
+        <div class="download-row">
+          <header>
+            <h3 id="dl-2">Coastal Path</h3>
+            <span>Stored, 88 MB</span>
+          </header>
+          <progress value="100" max="100" aria-labelledby="dl-2"></progress>
+        </div>
+        <div class="download-row">
+          <header>
+            <h3 id="dl-3">Desert Canyons</h3>
+            <span>Not downloaded</span>
+          </header>
+          <progress value="0" max="100" aria-labelledby="dl-3"></progress>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="download" aria-labelledby="download-title">
+    <div class="wrap">
+      <div class="signup">
+        <div>
+          <p class="eyebrow">Get Trailmap</p>
+          <h2 id="download-title">Carry the map before your next trip.</h2>
+          <p class="lede" style="margin-top:16px">Get the download link by email, or install the app straight from your store.</p>
+        </div>
+        <form class="signup-form" id="signup" novalidate>
+          <label class="field-label" for="email">Email address</label>
+          <div class="field-row">
+            <input type="email" id="email" name="email" autocomplete="email" placeholder="you@example.com" required aria-describedby="email-hint form-status">
+            <button class="btn btn-primary" type="submit">Send me the link</button>
+          </div>
+          <p class="fineprint" id="email-hint" style="margin:0">We only use your address to send this link. Unsubscribe in one click.</p>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        </form>
+        <div class="store-links">
+          <span>Also available on</span>
+          <a href="#download">the App Store</a>
+          <span aria-hidden="true">and</span>
+          <a href="#download">Google Play</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Questions</p>
+        <h2 id="faq-title">Good to know.</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>Does Trailmap need a connection on the trail?</summary>
+          <p>No. Once a region is downloaded, maps, routing, GPS position and recording all work without signal. Recorded tracks sync when you are back online.</p>
+        </details>
+        <details>
+          <summary>How much storage does a region use?</summary>
+          <p>It depends on the area and zoom level. Trailmap shows the size of each region before you download it, so you can decide what fits.</p>
+        </details>
+        <details>
+          <summary>Can I share a route with someone else?</summary>
+          <p>Yes. Export a route as a GPX file and send it to anyone. They can open it in Trailmap or another GPX-compatible app.</p>
+        </details>
+        <details>
+          <summary>Is my location shared?</summary>
+          <p>Your location stays on your device. Trailmap sends nothing while you navigate offline, and you can turn off account sync in settings.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <p><strong style="font-family:var(--serif);font-weight:500;color:var(--fg);font-size:1.25rem">Trailmap</strong></p>
+      <p>&copy; 2026 Trailmap. Made for people who walk further than the signal goes.</p>
+    </div>
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#top">Back to top</a></li>
+      </ul>
+    </nav>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var form = document.getElementById('signup');
+    var input = document.getElementById('email');
+    var status = document.getElementById('form-status');
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      var value = input.value.trim();
+      if (!value || input.validity.typeMismatch || !input.checkValidity()) {
+        status.textContent = 'Enter a valid email address, for example name@example.com.';
+        input.setAttribute('aria-invalid', 'true');
+        input.focus();
+        return;
+      }
+      input.removeAttribute('aria-invalid');
+      status.textContent = 'Thanks. Email signup is not connected on this page yet, so no link was sent.';
+      form.reset();
+    });
+  })();
+</script>
+</body>
+</html>

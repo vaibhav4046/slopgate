@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cashwise: budgeting built for student money</title>
+<meta name="description" content="Cashwise is a budgeting app for students. Track term-time money, split rent and groceries, and see what is safe to spend this week.">
+<style>
+  :root {
+    --bg: #F6F1E7;
+    --surface: #FFFDF8;
+    --ink: #1A1712;
+    --muted: #544D42;
+    --line: #DDD4C2;
+    --accent: #1E4D3B;
+    --accent-ink: #FFFFFF;
+    --gold: #E9B44C;
+    --night: #14231C;
+    --night-2: #1D3229;
+    --night-ink: #F4EEE2;
+    --night-muted: #CFC8B7;
+    --focus: #1E4D3B;
+    --focus-night: #E9B44C;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #14231C;
+      --surface: #1D3229;
+      --ink: #F4EEE2;
+      --muted: #CFC8B7;
+      --line: #3A4F44;
+      --accent: #E9B44C;
+      --accent-ink: #1A1712;
+      --focus: #E9B44C;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #14231C;
+    --surface: #1D3229;
+    --ink: #F4EEE2;
+    --muted: #CFC8B7;
+    --line: #3A4F44;
+    --accent: #E9B44C;
+    --accent-ink: #1A1712;
+    --focus: #E9B44C;
+    color-scheme: dark;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 1rem;
+    line-height: 1.6;
+    padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px));
+    overflow-x: hidden;
+  }
+  img, svg { max-width: 100%; display: block; }
+  a { color: inherit; }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.12; margin: 0 0 0.5em; letter-spacing: -0.01em; }
+  h1 { font-size: clamp(2.2rem, 1.4rem + 3.6vw, 4rem); }
+  h2 { font-size: clamp(1.8rem, 1.2rem + 2.2vw, 2.7rem); }
+  h3 { font-size: 1.25rem; }
+  p { margin: 0 0 1em; }
+  .wrap { max-width: 1120px; margin-inline: auto; }
+  section { padding-block: clamp(56px, 8vw, 104px); }
+  .eyebrow {
+    font-size: 0.8rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--accent); margin: 0 0 14px;
+  }
+  .lede { font-size: 1.15rem; color: var(--muted); max-width: 60ch; }
+
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
+
+  .skip {
+    position: absolute; left: 16px; top: -100px; z-index: 100;
+    background: var(--ink); color: var(--bg); padding: 10px 16px; border-radius: 8px; text-decoration: none; font-weight: 600;
+  }
+  .skip:focus { top: 12px; }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 48px; padding: 12px 22px; border-radius: 999px;
+    font: 600 1rem/1 var(--sans); text-decoration: none; border: 2px solid var(--accent);
+    background: var(--accent); color: var(--accent-ink); cursor: pointer; transition: background-color .2s, color .2s;
+  }
+  .btn:hover { filter: brightness(0.94); }
+  .btn-ghost { background: transparent; color: var(--ink); border-color: var(--ink); }
+  .btn-ghost:hover { filter: none; background: var(--ink); color: var(--bg); }
+
+  /* Header */
+  header.site {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px;
+    padding-block: 18px; border-bottom: 1px solid var(--line);
+  }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font: 600 1.35rem var(--serif); }
+  .brand-mark {
+    width: 34px; height: 34px; border-radius: 10px; background: var(--accent); color: var(--accent-ink);
+    display: grid; place-items: center; font: 700 1rem var(--sans);
+  }
+  nav.main ul { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 0; padding: 0; }
+  nav.main a { text-decoration: none; font-weight: 500; padding: 6px 0; border-bottom: 2px solid transparent; }
+  nav.main a:hover { border-bottom-color: var(--accent); }
+
+  /* Hero */
+  .hero { display: grid; gap: 48px; align-items: center; grid-template-columns: 1.1fr 0.9fr; padding-top: clamp(40px, 6vw, 80px); }
+  .hero .lede { margin-bottom: 28px; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+  .hero-note { font-size: 0.92rem; color: var(--muted); margin-top: 16px; }
+
+  .phone {
+    background: var(--night); color: var(--night-ink); border-radius: 28px; padding: 22px;
+    box-shadow: 0 30px 60px -30px rgba(20, 35, 28, 0.55); max-width: 380px; width: 100%; justify-self: center;
+  }
+  .phone h2 { font-size: 1.05rem; font-family: var(--sans); font-weight: 600; margin: 0; color: var(--night-muted); }
+  .phone .amount { font: 600 2.6rem/1.1 var(--serif); margin: 6px 0 4px; color: var(--night-ink); }
+  .phone .sub { color: var(--night-muted); font-size: 0.92rem; margin: 0 0 18px; }
+  .bar-row { margin-block: 14px; }
+  .bar-label { display: flex; justify-content: space-between; font-size: 0.94rem; margin-bottom: 6px; color: var(--night-ink); }
+  .bar-label span:last-child { color: var(--night-muted); }
+  .bar-track { height: 10px; border-radius: 999px; background: var(--night-2); overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 999px; background: var(--gold); }
+  .bar-fill.calm { background: #8FC7AE; }
+  .safe {
+    margin-top: 18px; padding: 14px 16px; border-radius: 16px; background: var(--gold); color: #1A1712;
+    font-weight: 600;
+  }
+  .safe small { display: block; font-weight: 500; color: #1A1712; margin-top: 2px; }
+
+  /* Trust strip */
+  .strip { border-block: 1px solid var(--line); padding-block: 22px; }
+  .strip ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 28px; justify-content: space-between; font-weight: 600; color: var(--muted); }
+
+  /* Features */
+  .grid-3 { display: grid; gap: 20px; grid-template-columns: repeat(3, 1fr); margin-top: 40px; }
+  .card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 28px;
+  }
+  .card .icon {
+    width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center;
+    background: var(--gold); color: #1A1712; font: 700 1.1rem var(--sans); margin-bottom: 18px;
+  }
+  .card p { color: var(--muted); margin: 0; }
+
+  /* How it works */
+  .how { background: var(--surface); border-block: 1px solid var(--line); }
+  .steps { list-style: none; padding: 0; margin: 40px 0 0; display: grid; gap: 28px; grid-template-columns: repeat(3, 1fr); counter-reset: step; }
+  .steps li { border-top: 2px solid var(--ink); padding-top: 18px; }
+  .steps .num { font: 600 2.4rem/1 var(--serif); color: var(--accent); display: block; margin-bottom: 10px; }
+  .steps p { color: var(--muted); margin: 0; }
+
+  /* Dark band */
+  .night { background: var(--night); color: var(--night-ink); }
+  .night .eyebrow { color: var(--gold); }
+  .night .lede, .night p { color: var(--night-muted); }
+  .night h2 { color: var(--night-ink); }
+  .split { display: grid; gap: 48px; grid-template-columns: 1fr 1fr; align-items: center; }
+  .checks { list-style: none; padding: 0; margin: 24px 0 0; display: grid; gap: 14px; }
+  .checks li { padding-left: 34px; position: relative; color: var(--night-ink); }
+  .checks li::before {
+    content: ""; position: absolute; left: 0; top: 4px; width: 22px; height: 22px; border-radius: 50%;
+    background: var(--gold);
+    box-shadow: inset 0 0 0 5px var(--night);
+  }
+  .ledger { background: var(--night-2); border-radius: 22px; padding: 26px; }
+  .ledger table { width: 100%; border-collapse: collapse; font-size: 0.97rem; }
+  .ledger caption { text-align: left; font-family: var(--serif); font-size: 1.25rem; font-weight: 600; margin-bottom: 14px; color: var(--night-ink); }
+  .ledger th, .ledger td { text-align: left; padding: 12px 6px; border-bottom: 1px solid #3A4F44; color: var(--night-ink); }
+  .ledger th { font-weight: 600; color: var(--night-muted); }
+  .ledger td:last-child, .ledger th:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+  .ledger tfoot td { font-weight: 700; border-bottom: 0; }
+
+  .night :focus-visible { outline-color: var(--focus-night); }
+  .night .btn { background: var(--gold); border-color: var(--gold); color: #1A1712; }
+  .night .btn-ghost { background: transparent; color: var(--night-ink); border-color: var(--night-ink); }
+  .night .btn-ghost:hover { background: var(--night-ink); color: var(--night); }
+
+  /* Pricing */
+  .price-card { display: grid; gap: 24px; grid-template-columns: 1.2fr 1fr; align-items: start; }
+  .price { font: 600 3.4rem/1 var(--serif); margin: 8px 0 4px; }
+  .price small { font: 500 1rem var(--sans); color: var(--muted); }
+  .price-card ul { padding-left: 1.2em; margin: 16px 0 0; color: var(--muted); }
+  .price-card li { margin-bottom: 6px; }
+
+  /* FAQ */
+  details { border-bottom: 1px solid var(--line); padding-block: 18px; }
+  details:first-of-type { border-top: 1px solid var(--line); }
+  summary { cursor: pointer; font-weight: 600; font-size: 1.08rem; list-style: none; display: flex; justify-content: space-between; gap: 16px; align-items: center; min-height: 44px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; font: 400 1.6rem/1 var(--sans); color: var(--accent); flex: none; }
+  details[open] summary::after { content: "\2212"; }
+  details p { color: var(--muted); margin: 10px 0 0; max-width: 70ch; }
+  .faq { max-width: 820px; margin-top: 32px; }
+
+  /* Signup */
+  .signup { text-align: center; }
+  .signup .lede { margin-inline: auto; }
+  form.join { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin: 28px auto 0; max-width: 560px; text-align: left; }
+  .field { flex: 1 1 280px; display: flex; flex-direction: column; gap: 6px; }
+  .field label { font-weight: 600; }
+  .field input {
+    font: 1rem var(--sans); min-height: 48px; padding: 10px 14px; border-radius: 12px;
+    border: 2px solid var(--ink); background: var(--surface); color: var(--ink); width: 100%;
+  }
+  .field input[aria-invalid="true"] { border-color: #A3261A; }
+  .hint, .error { font-size: 0.92rem; margin: 0; }
+  .hint { color: var(--muted); }
+  .error { color: #8A1C12; font-weight: 600; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .error { color: #FFB4A8; } :root:not([data-theme="light"]) .field input[aria-invalid="true"] { border-color: #FFB4A8; } }
+  :root[data-theme="dark"] .error { color: #FFB4A8; }
+  :root[data-theme="dark"] .field input[aria-invalid="true"] { border-color: #FFB4A8; }
+  .form-status { margin-top: 14px; font-weight: 600; min-height: 1.6em; }
+
+  footer.site {
+    background: var(--night); color: var(--night-ink); padding-block: 40px; margin-top: 0;
+  }
+  footer.site .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; align-items: center; }
+  footer.site a { color: var(--night-ink); }
+  footer.site nav ul { display: flex; flex-wrap: wrap; gap: 8px 22px; list-style: none; padding: 0; margin: 0; }
+  footer.site p { margin: 0; color: var(--night-muted); font-size: 0.92rem; }
+  footer.site :focus-visible { outline-color: var(--focus-night); }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .hero, .split, .price-card { grid-template-columns: 1fr; }
+    .grid-3, .steps { grid-template-columns: 1fr; }
+    .strip ul { justify-content: flex-start; }
+  }
+  @media (max-width: 520px) {
+    header.site { flex-direction: column; align-items: flex-start; }
+    .cta-row .btn { width: 100%; }
+    .phone { padding: 18px; }
+    .card { padding: 22px; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn { transition: none; } }
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="wrap">
+  <header class="site">
+    <a class="brand" href="#top">
+      <span class="brand-mark" aria-hidden="true">C</span>
+      <span>Cashwise</span>
+    </a>
+    <nav class="main" aria-label="Primary">
+      <ul>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </nav>
+  </header>
+</div>
+
+<main id="main">
+
+  <section class="hero-section" id="top" style="padding-bottom:0">
+    <div class="wrap hero">
+      <div>
+        <p class="eyebrow">Budgeting for student life</p>
+        <h1>Know what you can safely spend this week.</h1>
+        <p class="lede">Cashwise turns loans, part-time pay and a dwindling bank balance into one calm plan. Split rent, plan groceries, and see your real daily allowance before the month gets away from you.</p>
+        <div class="cta-row">
+          <a class="btn" href="#join">Start free</a>
+          <a class="btn btn-ghost" href="#how">See how it works</a>
+        </div>
+        <p class="hero-note">Free for students. No bank login needed to try it.</p>
+      </div>
+
+      <div class="phone" role="region" aria-labelledby="phone-title">
+        <h2 id="phone-title">This week</h2>
+        <p class="amount">£84.20</p>
+        <p class="sub">Safe to spend until Sunday, after rent and bills are set aside.</p>
+
+        <div class="bar-row">
+          <div class="bar-label"><span>Groceries</span><span>£41 of £60</span></div>
+          <div class="bar-track" aria-hidden="true"><div class="bar-fill calm" style="width:68%"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label"><span>Going out</span><span>£38 of £40</span></div>
+          <div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:95%"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label"><span>Books and print</span><span>£12 of £35</span></div>
+          <div class="bar-track" aria-hidden="true"><div class="bar-fill calm" style="width:34%"></div></div>
+        </div>
+
+        <div class="safe">Going out is nearly full<small>Keep Friday to one night and you finish the term in the black.</small></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="strip">
+    <div class="wrap">
+      <ul>
+        <li>Student loan aware</li>
+        <li>Term and holiday cycles</li>
+        <li>Split rent with housemates</li>
+        <li>Works offline</li>
+      </ul>
+    </div>
+  </div>
+
+  <section id="features">
+    <div class="wrap">
+      <p class="eyebrow">Features</p>
+      <h2>Built around the way student money actually arrives.</h2>
+      <p class="lede">Irregular income, a loan that lands once a term, and a budget that has to stretch to the next payday. Cashwise is designed for that rhythm.</p>
+
+      <div class="grid-3">
+        <article class="card">
+          <div class="icon" aria-hidden="true">1</div>
+          <h3>Term-aware budgets</h3>
+          <p>Set one plan for the term and it adjusts for holidays, placement weeks and the gap before the next loan payment.</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">2</div>
+          <h3>Shared bills, simple splits</h3>
+          <p>Log rent or bills once and see who owes what. Settle up in a tap, with a clear record for everyone in the house.</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">3</div>
+          <h3>A daily safe-to-spend number</h3>
+          <p>One figure that already accounts for what is committed, so you can say yes to a night out without guessing.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="how" id="how">
+    <div class="wrap">
+      <p class="eyebrow">How it works</p>
+      <h2>Three steps, about five minutes.</h2>
+      <ol class="steps">
+        <li>
+          <span class="num" aria-hidden="true">01</span>
+          <h3>Add what comes in</h3>
+          <p>Enter your loan, bursary, part-time pay and any family support, with the date each one lands.</p>
+        </li>
+        <li>
+          <span class="num" aria-hidden="true">02</span>
+          <h3>Set what goes out</h3>
+          <p>Rent, bills, travel and subscriptions. Cashwise sets them aside before it calculates anything else.</p>
+        </li>
+        <li>
+          <span class="num" aria-hidden="true">03</span>
+          <h3>Spend with a plan</h3>
+          <p>Check your safe-to-spend figure before you buy. It updates each time you log a purchase.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="night" aria-labelledby="ledger-title">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">Made for the term</p>
+        <h2>Less guilt about spending. More clarity about it.</h2>
+        <p class="lede">Cashwise shows the trade-offs in plain numbers, so you can decide what matters this month without a lecture from a spreadsheet.</p>
+        <ul class="checks">
+          <li>Works without a bank connection</li>
+          <li>Export your data to a file at any time</li>
+          <li>Reminders before a bill is due, not after</li>
+        </ul>
+        <div class="cta-row" style="margin-top:28px">
+          <a class="btn" href="#join">Create my budget</a>
+        </div>
+      </div>
+
+      <div class="ledger">
+        <table>
+          <caption id="ledger-title">Sample term plan</caption>
+          <thead>
+            <tr><th scope="col">Item</th><th scope="col">Amount</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Maintenance loan</th><td>£1,450</td></tr>
+            <tr><th scope="row">Part-time work</th><td>£620</td></tr>
+            <tr><th scope="row">Rent (your share)</th><td>−£540</td></tr>
+            <tr><th scope="row">Bills and phone</th><td>−£180</td></tr>
+            <tr><th scope="row">Groceries (weekly)</th><td>−£420</td></tr>
+          </tbody>
+          <tfoot>
+            <tr><th scope="row">Left for the term</th><td>£930</td></tr>
+          </tfoot>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="wrap">
+      <p class="eyebrow">Pricing</p>
+      <h2>Free while you study.</h2>
+      <div class="card price-card">
+        <div>
+          <h3>Student plan</h3>
+          <p class="price">£0 <small>a month</small></p>
+          <p>Everything you need to budget a term, with student verification.</p>
+          <a class="btn" href="#join">Get the student plan</a>
+        </div>
+        <div>
+          <h3>What is included</h3>
+          <ul>
+            <li>Unlimited budgets and categories</li>
+            <li>Shared bills with housemates</li>
+            <li>Daily safe-to-spend figure</li>
+            <li>Bill reminders and data export</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <p class="eyebrow">Questions</p>
+      <h2>Frequently asked</h2>
+      <div class="faq">
+        <details>
+          <summary>Do I need to connect my bank?</summary>
+          <p>No. You can enter transactions by hand or import a statement file. Connecting a bank is optional and can be switched off at any time.</p>
+        </details>
+        <details>
+          <summary>How do you work out the safe-to-spend number?</summary>
+          <p>It takes your current balance, subtracts bills and commitments due before your next expected income, and divides what is left across the days remaining.</p>
+        </details>
+        <details>
+          <summary>Can I use it with housemates?</summary>
+          <p>Yes. Invite people to a shared flat budget and log rent or bills once. Each person sees only their share unless you choose otherwise.</p>
+        </details>
+        <details>
+          <summary>What happens to my data?</summary>
+          <p>Your data stays on your device unless you turn on sync. You can export or delete everything from the settings page.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="signup" id="join" aria-labelledby="join-title">
+    <div class="wrap">
+      <p class="eyebrow">Get started</p>
+      <h2 id="join-title">Plan your next term in five minutes.</h2>
+      <p class="lede">Leave your email and we will send the setup guide. No card needed.</p>
+
+      <form class="join" id="join-form" novalidate>
+        <div class="field">
+          <label for="email">Student email address</label>
+          <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-hint email-error">
+          <p class="hint" id="email-hint">Use your university address if you have one.</p>
+          <p class="error" id="email-error" hidden>Enter an email address in the format name@example.ac.uk.</p>
+        </div>
+        <button class="btn" type="submit">Send me the guide</button>
+      </form>
+      <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div>
+      <p class="brand" style="color:var(--night-ink); font: 600 1.25rem var(--serif); margin-bottom:6px">Cashwise</p>
+      <p>Budgeting that fits student life.</p>
+    </div>
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#join">Get started</a></li>
+      </ul>
+    </nav>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var form = document.getElementById('join-form');
+    var email = document.getElementById('email');
+    var err = document.getElementById('email-error');
+    var status = document.getElementById('form-status');
+    var pattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      var value = email.value.trim();
+      if (!pattern.test(value)) {
+        err.hidden = false;
+        email.setAttribute('aria-invalid', 'true');
+        status.textContent = '';
+        email.focus();
+        return;
+      }
+      err.hidden = true;
+      email.removeAttribute('aria-invalid');
+      status.textContent = 'Thanks. We have noted ' + value + ' for the setup guide.';
+      form.reset();
+    });
+
+    email.addEventListener('input', function () {
+      if (email.getAttribute('aria-invalid') === 'true' && pattern.test(email.value.trim())) {
+        err.hidden = true;
+        email.removeAttribute('aria-invalid');
+      }
+    });
+  })();
+</script>
+</body>
+</html>

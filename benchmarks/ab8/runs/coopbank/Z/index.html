@@ -1,0 +1,610 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Halden Credit Union: Member-owned savings and loans</title>
+<meta name="description" content="Halden Credit Union is a member-owned savings and loans cooperative. Higher savings rates, fairer loans, and every dollar of surplus returned to members.">
+<meta name="color-scheme" content="light">
+<style>
+  :root {
+    --paper: #F6F1E7;
+    --paper-2: #EDE5D4;
+    --ink: #1B2A24;
+    --muted: #4A5A53;
+    --forest: #0E2A23;
+    --forest-2: #16382F;
+    --teal: #0F5A4A;
+    --brass: #E2B66B;
+    --brass-hi: #F0CD8C;
+    --brass-ink: #6B4308;
+    --cream-on-dark: #F6F1E7;
+    --muted-on-dark: #C9D3CC;
+    --line: #CFC4AE;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --gutter: max(16px, env(safe-area-inset-left, 0px));
+    --radius: 14px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 400 1rem/1.6 var(--sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  img, svg { max-width: 100%; }
+  a { color: var(--teal); text-underline-offset: 3px; }
+  a:hover { color: var(--ink); }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 500; line-height: 1.12; margin: 0; letter-spacing: -0.01em; }
+  p { margin: 0; }
+  :focus-visible { outline: 3px solid var(--brass-ink); outline-offset: 3px; border-radius: 4px; }
+  .on-dark :focus-visible { outline-color: var(--brass); }
+
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  .skip {
+    position: absolute; left: 16px; top: -100px; z-index: 100;
+    background: var(--brass); color: var(--forest); padding: 10px 16px; border-radius: 8px;
+    font-weight: 700; text-decoration: none;
+  }
+  .skip:focus { top: 12px; }
+
+  .wrap { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  .inner { max-width: 1140px; margin: 0 auto; }
+  section { padding-block: clamp(56px, 9vw, 104px); }
+  .eyebrow {
+    font: 700 0.78rem/1.2 var(--sans); letter-spacing: 0.16em; text-transform: uppercase; margin-bottom: 14px;
+    color: var(--brass-ink);
+  }
+  .on-dark .eyebrow { color: var(--brass); }
+  .lead { font-size: clamp(1.05rem, 1.6vw, 1.2rem); color: var(--muted); max-width: 60ch; margin-top: 18px; }
+  .on-dark .lead { color: var(--muted-on-dark); }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 12px 22px;
+    border-radius: 999px; font: 700 1rem/1 var(--sans); text-decoration: none; border: 2px solid transparent;
+    cursor: pointer; transition: background-color .2s, color .2s, border-color .2s;
+  }
+  .btn-primary { background: var(--brass); color: var(--forest); }
+  .btn-primary:hover { background: var(--brass-hi); color: var(--forest); }
+  .btn-ghost { background: transparent; color: var(--cream-on-dark); border-color: var(--cream-on-dark); }
+  .btn-ghost:hover { background: var(--cream-on-dark); color: var(--forest); }
+  .btn-outline { background: transparent; color: var(--teal); border-color: var(--teal); }
+  .btn-outline:hover { background: var(--teal); color: var(--paper); }
+
+  /* Header */
+  .site-header { background: var(--forest); color: var(--cream-on-dark); position: relative; z-index: 50; }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding-block: 16px; }
+  .brand { display: flex; align-items: center; gap: 12px; color: var(--cream-on-dark); text-decoration: none; min-width: 0; }
+  .brand:hover { color: var(--brass-hi); }
+  .brand-name { font-family: var(--serif); font-size: 1.25rem; line-height: 1.1; }
+  .brand-name small { display: block; font: 600 0.7rem/1.2 var(--sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted-on-dark); margin-top: 3px; }
+  .nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 6px; margin: 0; padding: 0; }
+  .nav a {
+    display: inline-block; padding: 10px 12px; min-height: 44px; line-height: 24px; color: var(--cream-on-dark);
+    text-decoration: none; border-radius: 8px; font-weight: 500;
+  }
+  .nav a:hover { background: var(--forest-2); color: var(--brass-hi); }
+
+  /* Hero */
+  .hero { background: var(--forest); color: var(--cream-on-dark); position: relative; overflow: hidden; padding-top: clamp(48px, 8vw, 96px); }
+  .hero-rings { position: absolute; right: -180px; top: -140px; width: 620px; max-width: none; opacity: .55; pointer-events: none; }
+  .hero h1 { font-size: clamp(2.5rem, 6.2vw, 4.6rem); max-width: 14ch; position: relative; }
+  .hero h1 em { font-style: italic; color: var(--brass); }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; position: relative; }
+  .hero-note { margin-top: 22px; font-size: .92rem; color: var(--muted-on-dark); position: relative; }
+
+  .stats {
+    margin-top: clamp(48px, 7vw, 80px); background: var(--forest-2); color: var(--cream-on-dark);
+    border-top: 1px solid #2D5246; position: relative;
+  }
+  .stats dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); margin: 0; }
+  .stat { padding: 28px 22px; border-left: 1px solid #2D5246; }
+  .stat:first-child { border-left: 0; }
+  .stat dt { font: 600 .85rem/1.35 var(--sans); color: var(--muted-on-dark); letter-spacing: .02em; order: 2; margin-top: 6px; }
+  .stat dd { margin: 0; font-family: var(--serif); font-size: clamp(1.9rem, 3.4vw, 2.5rem); line-height: 1; color: var(--brass-hi); }
+  .stat { display: flex; flex-direction: column; }
+
+  /* Products */
+  .products { background: var(--paper); }
+  .section-head { display: grid; gap: 14px; max-width: 760px; margin-bottom: 44px; }
+  .section-head h2 { font-size: clamp(2rem, 4vw, 3rem); }
+  .cards { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); list-style: none; padding: 0; margin: 0; }
+  .card {
+    background: #FFFDF8; border: 1px solid var(--line); border-radius: var(--radius); padding: 30px 28px 28px;
+    display: flex; flex-direction: column; gap: 14px; height: 100%;
+  }
+  .card-icon { width: 52px; height: 52px; border-radius: 14px; background: var(--forest); display: grid; place-items: center; }
+  .card h3 { font-size: 1.6rem; }
+  .card p { color: var(--muted); }
+  .card ul { margin: 0; padding-left: 20px; color: var(--ink); }
+  .card li { margin-bottom: 4px; }
+  .card .btn { margin-top: auto; align-self: flex-start; }
+  .card-link { font-weight: 700; color: var(--teal); text-decoration: none; margin-top: auto; align-self: flex-start; padding-block: 6px; min-height: 44px; display: inline-flex; align-items: center; }
+  .card-link:hover { color: var(--ink); text-decoration: underline; }
+
+  /* Ownership */
+  .owned { background: var(--paper-2); }
+  .owned-grid { display: grid; gap: clamp(32px, 6vw, 80px); grid-template-columns: 1fr; align-items: start; }
+  @media (min-width: 900px) { .owned-grid { grid-template-columns: 1fr 1.1fr; } }
+  .owned h2 { font-size: clamp(2rem, 4vw, 3.1rem); }
+  .principles { list-style: none; padding: 0; margin: 0; display: grid; gap: 0; }
+  .principles li { display: grid; grid-template-columns: 56px 1fr; gap: 6px 18px; padding: 24px 0; border-top: 1px solid var(--line); }
+  .principles li:last-child { border-bottom: 1px solid var(--line); }
+  .num { font-family: var(--serif); font-size: 2rem; line-height: 1; color: var(--teal); }
+  .principles h3 { font-size: 1.35rem; grid-column: 2; }
+  .principles p { grid-column: 2; color: var(--muted); }
+
+  /* Rates */
+  .rates { background: var(--paper); }
+  .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: #FFFDF8; }
+  table { width: 100%; border-collapse: collapse; min-width: 480px; }
+  caption { text-align: left; padding: 22px 24px 8px; font-family: var(--serif); font-size: 1.4rem; color: var(--ink); caption-side: top; }
+  th, td { text-align: left; padding: 16px 24px; border-top: 1px solid var(--line); }
+  thead th { font: 700 .78rem/1.3 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); border-top: 0; }
+  td.rate { font-family: var(--serif); font-size: 1.35rem; color: var(--teal); white-space: nowrap; }
+  .fine { font-size: .88rem; color: var(--muted); margin-top: 18px; }
+
+  /* Steps */
+  .steps { background: var(--forest); color: var(--cream-on-dark); }
+  .steps ol { list-style: none; padding: 0; margin: 48px 0 0; display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); counter-reset: step; }
+  .steps li { border-top: 2px solid var(--brass); padding-top: 22px; }
+  .steps h3 { font-size: 1.45rem; color: var(--cream-on-dark); margin-bottom: 10px; }
+  .steps p { color: var(--muted-on-dark); }
+  .step-no { display: block; font: 700 .8rem/1 var(--sans); letter-spacing: .14em; color: var(--brass); text-transform: uppercase; margin-bottom: 12px; }
+
+  /* FAQ */
+  .faq { background: var(--paper); }
+  .faq-grid { display: grid; gap: 40px; grid-template-columns: 1fr; }
+  @media (min-width: 900px) { .faq-grid { grid-template-columns: .8fr 1.2fr; } }
+  .faq h2 { font-size: clamp(2rem, 4vw, 3rem); }
+  details { border-bottom: 1px solid var(--line); }
+  details:first-child { border-top: 1px solid var(--line); }
+  summary {
+    list-style: none; cursor: pointer; padding: 20px 40px 20px 0; position: relative; min-height: 44px;
+    font-family: var(--serif); font-size: 1.3rem; color: var(--ink);
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after {
+    content: "+"; position: absolute; right: 4px; top: 50%; transform: translateY(-50%);
+    font: 400 1.8rem/1 var(--sans); color: var(--teal);
+  }
+  details[open] summary::after { content: "\2212"; }
+  details p { padding: 0 40px 22px 0; color: var(--muted); }
+
+  /* Contact */
+  .contact { background: var(--paper-2); }
+  .contact-grid { display: grid; gap: clamp(32px, 6vw, 72px); grid-template-columns: 1fr; }
+  @media (min-width: 900px) { .contact-grid { grid-template-columns: .9fr 1.1fr; } }
+  .contact h2 { font-size: clamp(2rem, 4vw, 3rem); }
+  .contact-facts { margin-top: 28px; display: grid; gap: 18px; }
+  .contact-facts div { display: grid; gap: 2px; }
+  .contact-facts dt { font: 700 .78rem/1.3 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .contact-facts dd { margin: 0; font-size: 1.05rem; }
+  .contact-facts a { font-weight: 600; }
+
+  form {
+    background: #FFFDF8; border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(22px, 4vw, 36px);
+    display: grid; gap: 18px; grid-template-columns: 1fr;
+  }
+  @media (min-width: 620px) { form { grid-template-columns: 1fr 1fr; } form .full { grid-column: 1 / -1; } }
+  .field { display: grid; gap: 8px; min-width: 0; }
+  label, .legend { font-weight: 600; color: var(--ink); font-size: .95rem; }
+  .req-note { font-size: .88rem; color: var(--muted); }
+  input, select, textarea {
+    width: 100%; min-height: 48px; padding: 12px 14px; font: 400 1rem/1.4 var(--sans); color: var(--ink);
+    background: var(--paper); border: 1.5px solid #8C8068; border-radius: 10px;
+  }
+  textarea { min-height: 120px; resize: vertical; }
+  input:focus, select:focus, textarea:focus { border-color: var(--teal); outline: 3px solid var(--brass-ink); outline-offset: 2px; }
+  input[aria-invalid="true"], textarea[aria-invalid="true"], select[aria-invalid="true"] { border-color: #8A1C1C; }
+  .error { color: #8A1C1C; font-size: .9rem; font-weight: 600; min-height: 0; }
+  .error:empty { display: none; }
+  form .btn { justify-self: start; }
+  .form-status { font-weight: 600; color: var(--teal); min-height: 1.5em; grid-column: 1 / -1; }
+  .form-status:empty { display: none; }
+
+  /* Footer */
+  .site-footer { background: var(--forest); color: var(--muted-on-dark); padding-block: 56px 36px; }
+  .foot-grid { display: grid; gap: 32px; grid-template-columns: 1fr; }
+  @media (min-width: 760px) { .foot-grid { grid-template-columns: 2fr 1fr 1fr; } }
+  .site-footer h2 { font: 700 .78rem/1.3 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--brass); margin-bottom: 12px; }
+  .site-footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 4px; }
+  .site-footer a { color: var(--cream-on-dark); text-decoration: none; display: inline-block; padding-block: 6px; min-height: 36px; }
+  .site-footer a:hover { color: var(--brass-hi); text-decoration: underline; }
+  .legal { margin-top: 44px; padding-top: 22px; border-top: 1px solid #2D5246; font-size: .85rem; line-height: 1.6; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition: none !important; }
+  }
+  @media (max-width: 520px) {
+    .hero-rings { width: 420px; right: -220px; top: -120px; }
+    .btn { width: 100%; justify-content: center; }
+    .hero-actions .btn { width: 100%; }
+    th, td { padding: 14px 16px; }
+    table { min-width: 440px; }
+  }
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to main content</a>
+
+<header class="site-header on-dark">
+  <div class="wrap">
+    <div class="inner bar">
+      <a class="brand" href="#top">
+        <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+          <rect width="40" height="40" rx="10" fill="#E2B66B"/>
+          <path d="M11 29V11h4.2v7.4h9.6V11H29v18h-4.2v-6.6h-9.6V29z" fill="#0E2A23"/>
+        </svg>
+        <span class="brand-name">Halden Credit Union<small>Member-owned since 1931</small></span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <ul>
+          <li><a href="#products">Products</a></li>
+          <li><a href="#ownership">Why a co-op</a></li>
+          <li><a href="#rates">Rates</a></li>
+          <li><a href="#faq">Questions</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- Hero -->
+  <div class="hero on-dark" id="top">
+    <svg class="hero-rings" viewBox="0 0 600 600" aria-hidden="true" focusable="false">
+      <g fill="none" stroke="#2D5246" stroke-width="1.5">
+        <circle cx="300" cy="300" r="120"/>
+        <circle cx="300" cy="300" r="180"/>
+        <circle cx="300" cy="300" r="240"/>
+        <circle cx="300" cy="300" r="290"/>
+      </g>
+      <circle cx="300" cy="300" r="6" fill="#E2B66B"/>
+    </svg>
+    <div class="wrap">
+      <div class="inner">
+        <p class="eyebrow">Halden Credit Union</p>
+        <h1>Your money, owned by the people who <em>bank</em> with it.</h1>
+        <p class="lead">We are a member-owned cooperative. Our savings pay more, our loans cost less, and every dollar of surplus goes back to the members who earned it, not to outside shareholders.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#products">Open a savings account</a>
+          <a class="btn btn-ghost" href="#contact">Talk to a loan officer</a>
+        </div>
+        <p class="hero-note">Membership is open to anyone who lives, works, worships or studies in Halden County. A $5 share deposit makes you an owner.</p>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="wrap">
+        <div class="inner">
+          <dl>
+            <div class="stat"><dd>41,800+</dd><dt>member-owners</dt></div>
+            <div class="stat"><dd>$612M</dd><dt>held in member savings</dt></div>
+            <div class="stat"><dd>4.10%</dd><dt>APY on high-yield savings</dt></div>
+            <div class="stat"><dd>$0</dd><dt>monthly maintenance fees on checking</dt></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Products -->
+  <section class="products" id="products" aria-labelledby="products-title">
+    <div class="wrap">
+      <div class="inner">
+        <div class="section-head">
+          <p class="eyebrow">What we offer</p>
+          <h2 id="products-title">Everything a bank does, with the margins returned to you.</h2>
+        </div>
+        <ul class="cards">
+          <li class="card">
+            <span class="card-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#E2B66B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 10h16M6 10V18M10 10V18M14 10V18M18 10V18M3 20h18M12 4l9 4H3z"/></svg>
+            </span>
+            <h3>Savings and certificates</h3>
+            <p>Grow your money in accounts that pay more than the national average, with no minimum balance to earn the top rate.</p>
+            <ul>
+              <li>High-yield savings from 4.10% APY</li>
+              <li>Certificates from 3 to 60 months</li>
+              <li>Youth and holiday club accounts</li>
+            </ul>
+            <a class="card-link" href="#rates">See current rates<span class="sr-only"> for savings and certificates</span></a>
+          </li>
+          <li class="card">
+            <span class="card-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#E2B66B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg>
+            </span>
+            <h3>Checking that costs nothing</h3>
+            <p>No monthly fee, no minimum balance, and free access to more than 60,000 surcharge-free ATMs nationwide.</p>
+            <ul>
+              <li>Free debit card and mobile wallet</li>
+              <li>Overdraft grace on every item</li>
+              <li>Instant card lock from the app</li>
+            </ul>
+            <a class="card-link" href="#contact">Open checking<span class="sr-only"> with Halden</span></a>
+          </li>
+          <li class="card">
+            <span class="card-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#E2B66B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3 21h18M5 21V10l7-6 7 6v11M9 21v-6h6v6"/></svg>
+            </span>
+            <h3>Loans with a human on the other end</h3>
+            <p>Auto, personal, home and small-business loans, underwritten by people who live in your community.</p>
+            <ul>
+              <li>Auto loans from 6.49% APR</li>
+              <li>Home loans with local closing support</li>
+              <li>Decision on most personal loans within one business day</li>
+            </ul>
+            <a class="card-link" href="#contact">Start an application<span class="sr-only"> for a loan</span></a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ownership -->
+  <section class="owned" id="ownership" aria-labelledby="ownership-title">
+    <div class="wrap">
+      <div class="inner owned-grid">
+        <div>
+          <p class="eyebrow">Why a cooperative</p>
+          <h2 id="ownership-title">Banks answer to shareholders. We answer to you.</h2>
+          <p class="lead">A credit union has no outside investors to pay. That is why our savings earn more and our loans cost less. Every member has one vote, whatever the size of their balance.</p>
+        </div>
+        <ol class="principles">
+          <li>
+            <span class="num" aria-hidden="true">01</span>
+            <h3>One member, one vote</h3>
+            <p>Elect the volunteer board that sets our rates and fees at the annual meeting.</p>
+          </li>
+          <li>
+            <span class="num" aria-hidden="true">02</span>
+            <h3>Surplus goes back to members</h3>
+            <p>Last year we returned $9.4 million in dividends and rate bonuses instead of paying outside shareholders.</p>
+          </li>
+          <li>
+            <span class="num" aria-hidden="true">03</span>
+            <h3>Insured to the federal limit</h3>
+            <p>Member deposits are insured up to $250,000 by the National Credit Union Administration, a U.S. government agency.</p>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- Rates -->
+  <section class="rates" id="rates" aria-labelledby="rates-title">
+    <div class="wrap">
+      <div class="inner">
+        <div class="section-head">
+          <p class="eyebrow">Current rates</p>
+          <h2 id="rates-title">Rates that reward patience and keep borrowing fair.</h2>
+          <p class="lead">Compare our savings yields and loan rates below. Rates change with the market, and the figures shown are the best-available tier for a qualified member.</p>
+        </div>
+        <div class="table-wrap" role="region" aria-labelledby="rates-caption" tabindex="0">
+          <table>
+            <caption id="rates-caption">Savings and loan rates, effective 6 December 2026</caption>
+            <thead>
+              <tr>
+                <th scope="col">Product</th>
+                <th scope="col">Term</th>
+                <th scope="col">Rate</th>
+                <th scope="col">Type</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">High-yield savings</th><td>No term</td><td class="rate">4.10% APY</td><td>Earnings</td></tr>
+              <tr><th scope="row">Share certificate</th><td>12 months</td><td class="rate">4.35% APY</td><td>Earnings</td></tr>
+              <tr><th scope="row">Share certificate</th><td>36 months</td><td class="rate">4.00% APY</td><td>Earnings</td></tr>
+              <tr><th scope="row">New auto loan</th><td>60 months</td><td class="rate">6.49% APR</td><td>Borrowing, from</td></tr>
+              <tr><th scope="row">Personal loan</th><td>36 months</td><td class="rate">9.25% APR</td><td>Borrowing, from</td></tr>
+              <tr><th scope="row">Fixed-rate mortgage</th><td>30 years</td><td class="rate">6.10% APR</td><td>Borrowing, from</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="fine">APY means annual percentage yield. APR means annual percentage rate. Loan rates depend on credit, term and collateral. Rates are not guaranteed and may change without notice.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Steps -->
+  <section class="steps on-dark" aria-labelledby="steps-title">
+    <div class="wrap">
+      <div class="inner">
+        <p class="eyebrow">Getting started</p>
+        <h2 id="steps-title" style="font-size: clamp(2rem, 4vw, 3rem);">Become a member in about ten minutes.</h2>
+        <ol>
+          <li>
+            <span class="step-no">Step 1</span>
+            <h3>Check eligibility</h3>
+            <p>Live, work, worship or study in Halden County, or join through an employer or family group.</p>
+          </li>
+          <li>
+            <span class="step-no">Step 2</span>
+            <h3>Open your share account</h3>
+            <p>Deposit $5 into a share account. That single share makes you a member-owner with a vote.</p>
+          </li>
+          <li>
+            <span class="step-no">Step 3</span>
+            <h3>Choose your products</h3>
+            <p>Add savings, checking or a loan. A loan officer will walk you through each one.</p>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq" id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="inner faq-grid">
+        <div>
+          <p class="eyebrow">Questions</p>
+          <h2 id="faq-title">Straight answers to fair questions.</h2>
+          <p class="lead">Can't find what you need? Call us or send a message and a real person will reply within one business day.</p>
+        </div>
+        <div>
+          <details>
+            <summary>Who can become a member?</summary>
+            <p>Anyone who lives, works, worships or studies in Halden County, or is a family member of an existing member. Employees of partner employers can also join.</p>
+          </details>
+          <details>
+            <summary>Is my money safe with a credit union?</summary>
+            <p>Yes. Member deposits are insured up to $250,000 per depositor by the National Credit Union Administration, a federal agency backed by the full faith and credit of the United States.</p>
+          </details>
+          <details>
+            <summary>How do you set rates?</summary>
+            <p>Our board of volunteer members sets savings and loan rates based on cost of funds and our operating budget. We do not have to raise rates to satisfy outside investors.</p>
+          </details>
+          <details>
+            <summary>Can I bank entirely online?</summary>
+            <p>You can open accounts, move money, deposit checks with your phone, and apply for loans online. Our branches in Halden and Marrow Falls are open for in-person help when you want it.</p>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="contact" id="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <div class="inner contact-grid">
+        <div>
+          <p class="eyebrow">Contact us</p>
+          <h2 id="contact-title">Talk to a member services specialist.</h2>
+          <p class="lead">Tell us a little about what you need. We will call you back at a time that suits you, usually within one business day.</p>
+          <dl class="contact-facts">
+            <div>
+              <dt>Phone</dt>
+              <dd><a href="tel:+18005550142">(800) 555-0142</a></dd>
+            </div>
+            <div>
+              <dt>Main branch</dt>
+              <dd>418 Market Street, Halden</dd>
+            </div>
+            <div>
+              <dt>Hours</dt>
+              <dd>Monday to Friday, 9 am to 5 pm. Saturday, 9 am to 1 pm.</dd>
+            </div>
+          </dl>
+        </div>
+
+        <form id="contact-form" novalidate>
+          <div class="field">
+            <label for="f-name">Full name</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-err">
+            <p class="error" id="f-name-err"></p>
+          </div>
+          <div class="field">
+            <label for="f-email">Email address</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="f-email-err">
+            <p class="error" id="f-email-err"></p>
+          </div>
+          <div class="field">
+            <label for="f-phone">Phone <span class="req-note">(optional)</span></label>
+            <input id="f-phone" name="phone" type="tel" autocomplete="tel" aria-describedby="f-phone-hint">
+            <p class="req-note" id="f-phone-hint">We only call during branch hours.</p>
+          </div>
+          <div class="field">
+            <label for="f-topic">What can we help with?</label>
+            <select id="f-topic" name="topic">
+              <option value="">Choose a topic</option>
+              <option>Open a savings account</option>
+              <option>Open checking</option>
+              <option>Auto loan</option>
+              <option>Personal loan</option>
+              <option>Home loan</option>
+              <option>Something else</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label for="f-message">Message <span class="req-note">(optional)</span></label>
+            <textarea id="f-message" name="message" rows="4"></textarea>
+          </div>
+          <div class="field full">
+            <button class="btn btn-outline" type="submit" style="justify-self:start">Request a callback</button>
+          </div>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer on-dark">
+  <div class="wrap">
+    <div class="inner">
+      <div class="foot-grid">
+        <div>
+          <p class="brand-name" style="font-family:var(--serif);font-size:1.4rem;color:var(--cream-on-dark);">Halden Credit Union</p>
+          <p style="margin-top:10px;max-width:42ch;">A member-owned savings and loans cooperative serving Halden County since 1931.</p>
+        </div>
+        <nav aria-labelledby="foot-nav-1">
+          <h2 id="foot-nav-1">Banking</h2>
+          <ul>
+            <li><a href="#products">Savings</a></li>
+            <li><a href="#products">Checking</a></li>
+            <li><a href="#products">Loans</a></li>
+            <li><a href="#rates">Rates</a></li>
+          </ul>
+        </nav>
+        <nav aria-labelledby="foot-nav-2">
+          <h2 id="foot-nav-2">Help</h2>
+          <ul>
+            <li><a href="#faq">Questions</a></li>
+            <li><a href="#contact">Contact us</a></li>
+            <li><a href="#ownership">About the co-op</a></li>
+          </ul>
+        </nav>
+      </div>
+      <p class="legal">Halden Credit Union is federally insured by the National Credit Union Administration. Equal Housing Lender. Membership eligibility applies. Rates and terms are examples, are subject to change and may require qualification.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var form = document.getElementById('contact-form');
+  var status = document.getElementById('form-status');
+  var name = document.getElementById('f-name');
+  var email = document.getElementById('f-email');
+
+  function setError(input, errEl, msg) {
+    errEl.textContent = msg;
+    if (msg) { input.setAttribute('aria-invalid', 'true'); } else { input.removeAttribute('aria-invalid'); }
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    status.textContent = '';
+    setError(name, document.getElementById('f-name-err'), name.value.trim() ? '' : 'Enter your full name.');
+    var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim());
+    setError(email, document.getElementById('f-email-err'), emailOk ? '' : 'Enter an email address in the form name@example.com.');
+
+    var firstBad = form.querySelector('[aria-invalid="true"]');
+    if (firstBad) { firstBad.focus(); return; }
+    status.textContent = 'Thank you. A member services specialist will call you within one business day.';
+    form.reset();
+  });
+
+  [name, email].forEach(function (input) {
+    input.addEventListener('input', function () {
+      if (input.getAttribute('aria-invalid') === 'true') {
+        setError(input, document.getElementById(input.id + '-err'), '');
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>

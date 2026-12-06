@@ -1,0 +1,781 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tabletalk: Bookings for independent restaurants</title>
+<meta name="description" content="Tabletalk is the booking app for independent restaurants: your own booking page, an honest floor plan and reminders that get guests in.">
+<meta name="theme-color" content="#1B1714">
+<style>
+  :root {
+    --cream: #FBF7F1;
+    --paper: #FFFFFF;
+    --cream-2: #F3EBDD;
+    --ink: #1D1A16;
+    --muted: #5B5249;
+    --oxblood: #7A2E1F;
+    --oxblood-d: #5E2216;
+    --line: #E6DCCD;
+    --line-strong: #8A8077;
+    --gold: #B8893A;
+    --err: #9B1C1C;
+    --dark: #1B1714;
+    --dark-2: #26201B;
+    --dark-ink: #F5EFE6;
+    --dark-muted: #BFB4A6;
+    --dark-gold: #D9B26F;
+    --focus: #1D1A16;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color-scheme: light;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; animation: none !important; } }
+  body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--ink);
+    font: 400 1rem/1.6 var(--sans);
+  }
+  img, svg { max-width: 100%; }
+  a { color: var(--oxblood); text-underline-offset: 3px; }
+  a:hover { color: var(--oxblood-d); }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
+  .dark :focus-visible { outline-color: var(--dark-ink); }
+
+  .wrap {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px));
+  }
+  .wrap-narrow { max-width: 760px; }
+  section { padding-block: clamp(56px, 9vw, 112px); }
+
+  .skip {
+    position: absolute;
+    left: 16px;
+    top: -100px;
+    z-index: 50;
+    background: var(--ink);
+    color: var(--cream);
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .skip:focus { top: 16px; }
+
+  /* Buttons and links */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 0 22px;
+    border-radius: 999px;
+    border: 1.5px solid transparent;
+    font: 600 1rem/1 var(--sans);
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+  }
+  .btn-primary { background: var(--oxblood); color: #FFFFFF; }
+  .btn-primary:hover { background: var(--oxblood-d); color: #FFFFFF; }
+  .btn-ghost { background: transparent; color: var(--ink); border-color: var(--ink); }
+  .btn-ghost:hover { background: var(--ink); color: var(--cream); }
+  .btn-light { background: var(--dark-ink); color: var(--dark); }
+  .btn-light:hover { background: #FFFFFF; color: var(--dark); }
+  .btn-sm { min-height: 44px; padding: 0 18px; font-size: .95rem; }
+
+  /* Header */
+  .site-header { background: var(--cream); border-bottom: 1px solid var(--line); }
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 24px;
+    min-height: 76px;
+    padding-block: 12px;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font: 600 1.35rem/1 var(--serif);
+    color: var(--ink);
+    text-decoration: none;
+    letter-spacing: .01em;
+  }
+  .brand:hover { color: var(--ink); }
+  .brand-mark { width: 26px; height: 26px; flex: none; }
+  .nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 22px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .nav-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .nav-links a:hover { color: var(--oxblood); text-decoration: underline; }
+
+  /* Hero */
+  .hero { padding-block: clamp(44px, 8vw, 96px); }
+  .hero-grid {
+    display: grid;
+    gap: 48px;
+    align-items: center;
+  }
+  @media (min-width: 920px) {
+    .hero-grid { grid-template-columns: 1.05fr .95fr; gap: 64px; }
+  }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 18px;
+    color: var(--oxblood);
+    font-size: .8rem;
+    font-weight: 700;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+  }
+  .eyebrow::before {
+    content: "";
+    width: 28px;
+    height: 2px;
+    background: var(--gold);
+    flex: none;
+  }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 500; line-height: 1.12; margin: 0; letter-spacing: -.01em; }
+  h1 { font-size: clamp(2.5rem, 6.2vw, 4.4rem); }
+  h2 { font-size: clamp(2rem, 4.2vw, 2.9rem); }
+  h3 { font-size: 1.5rem; line-height: 1.2; }
+  .lede {
+    margin: 22px 0 0;
+    max-width: 36em;
+    font-size: clamp(1.05rem, 1.6vw, 1.2rem);
+    color: var(--muted);
+  }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+  .fine { margin: 18px 0 0; font-size: .9rem; color: var(--muted); }
+
+  /* Booking widget (hero) */
+  .widget {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    box-shadow: 0 30px 60px -30px rgba(29, 26, 22, .35);
+    padding: clamp(20px, 3vw, 32px);
+  }
+  .widget-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .widget-head h2 { font-size: 1.7rem; }
+  .widget-tag {
+    background: var(--cream-2);
+    color: var(--ink);
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: .85rem;
+    font-weight: 600;
+  }
+  .widget fieldset { border: 0; margin: 22px 0 0; padding: 0; min-width: 0; }
+  .widget legend {
+    padding: 0;
+    margin-bottom: 10px;
+    font-weight: 600;
+    font-size: .95rem;
+  }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 999px;
+    border: 1.5px solid var(--line-strong);
+    background: var(--paper);
+    color: var(--ink);
+    font: 500 .95rem/1 var(--sans);
+    cursor: pointer;
+    transition: background-color .15s ease;
+  }
+  .chip:hover { background: var(--cream-2); }
+  .chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--cream); }
+  .widget-row { display: grid; gap: 8px; margin-top: 22px; }
+  .widget-row label { font-weight: 600; font-size: .95rem; }
+  select, input, textarea {
+    width: 100%;
+    min-height: 48px;
+    padding: 10px 14px;
+    border: 1.5px solid var(--line-strong);
+    border-radius: 12px;
+    background: var(--paper);
+    color: var(--ink);
+    font: 400 1rem/1.4 var(--sans);
+  }
+  textarea { min-height: 110px; resize: vertical; }
+  select:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .summary {
+    margin: 22px 0 0;
+    padding: 16px 18px;
+    background: var(--cream);
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    font-weight: 600;
+  }
+  .widget-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 18px; }
+  .widget-actions p { margin: 0; color: var(--muted); font-size: .92rem; }
+
+  /* Sections */
+  .section-head { max-width: 40em; margin-bottom: clamp(32px, 5vw, 56px); }
+  .section-head p { margin: 16px 0 0; color: var(--muted); font-size: 1.08rem; }
+  .cards { display: grid; gap: 20px; list-style: none; margin: 0; padding: 0; }
+  @media (min-width: 760px) { .cards { grid-template-columns: repeat(3, 1fr); } }
+  .card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 28px;
+  }
+  .card-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--cream-2);
+    display: grid;
+    place-items: center;
+    color: var(--oxblood);
+    margin-bottom: 20px;
+  }
+  .card-icon svg { width: 22px; height: 22px; }
+  .card p { margin: 12px 0 0; color: var(--muted); }
+
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; counter-reset: none; }
+  .steps li {
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    gap: 18px;
+    padding-block: 26px;
+    border-top: 1px solid var(--line);
+  }
+  .steps li:last-child { border-bottom: 1px solid var(--line); }
+  .step-no {
+    font-family: var(--serif);
+    font-size: 2.2rem;
+    line-height: 1;
+    color: var(--oxblood);
+  }
+  .steps p { margin: 8px 0 0; color: var(--muted); }
+  .how-grid { display: grid; gap: 40px; }
+  @media (min-width: 920px) { .how-grid { grid-template-columns: .85fr 1.15fr; gap: 72px; align-items: start; } }
+
+  /* Dark band */
+  .dark { background: var(--dark); color: var(--dark-ink); }
+  .dark h2 { color: var(--dark-ink); }
+  .dark .eyebrow { color: var(--dark-gold); }
+  .dark .section-head p { color: var(--dark-muted); }
+  .points { display: grid; gap: 20px; list-style: none; margin: 0; padding: 0; }
+  @media (min-width: 760px) { .points { grid-template-columns: repeat(2, 1fr); } }
+  .points li {
+    background: var(--dark-2);
+    border: 1px solid #3A322B;
+    border-radius: 18px;
+    padding: 26px;
+  }
+  .points h3 { color: var(--dark-ink); font-size: 1.3rem; }
+  .points p { margin: 10px 0 0; color: var(--dark-muted); }
+  .dark a { color: var(--dark-ink); }
+  .dark a:hover { color: var(--dark-gold); }
+
+  /* FAQ */
+  .faq { max-width: 820px; }
+  .faq details { border-top: 1px solid var(--line); }
+  .faq details:last-child { border-bottom: 1px solid var(--line); }
+  .faq summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    min-height: 60px;
+    padding-block: 16px;
+    cursor: pointer;
+    font: 500 1.2rem/1.3 var(--serif);
+    list-style: none;
+  }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after {
+    content: "+";
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1.5px solid var(--ink);
+    display: grid;
+    place-items: center;
+    font: 400 1.3rem/1 var(--sans);
+  }
+  .faq details[open] summary::after { content: "\2212"; }
+  .faq details p { margin: 0 0 22px; color: var(--muted); max-width: 40em; }
+
+  /* Demo form */
+  .demo-grid { display: grid; gap: 48px; }
+  @media (min-width: 920px) { .demo-grid { grid-template-columns: .9fr 1.1fr; gap: 72px; align-items: start; } }
+  .demo-copy ul { margin: 24px 0 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+  .demo-copy li { display: flex; gap: 12px; color: var(--muted); }
+  .demo-copy li::before { content: ""; flex: none; width: 10px; height: 10px; margin-top: .55em; border-radius: 50%; background: var(--gold); }
+  .form-card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    padding: clamp(22px, 3.5vw, 36px);
+  }
+  .form-grid { display: grid; gap: 20px; }
+  @media (min-width: 620px) { .form-grid.two { grid-template-columns: 1fr 1fr; } }
+  .field { display: grid; gap: 8px; }
+  .field label { font-weight: 600; }
+  .hint { font-size: .9rem; color: var(--muted); }
+  .field-error { font-size: .92rem; font-weight: 600; color: var(--err); min-height: 0; margin: 0; }
+  .field-error:empty { display: none; }
+  input[aria-invalid="true"], select[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: var(--err); border-width: 2px; }
+  .error-summary {
+    border: 2px solid var(--err);
+    background: #FFFFFF;
+    color: var(--ink);
+    border-radius: 14px;
+    padding: 16px 18px;
+    margin-bottom: 22px;
+  }
+  .error-summary h3 { font: 600 1.05rem/1.3 var(--sans); color: var(--err); margin: 0 0 8px; }
+  .error-summary ul { margin: 0; padding-left: 20px; }
+  .error-summary a { color: var(--ink); font-weight: 600; }
+  .form-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 24px; }
+  .form-foot p { margin: 0; color: var(--muted); font-size: .92rem; }
+  .form-status {
+    margin-top: 20px;
+    padding: 14px 18px;
+    border-radius: 14px;
+    background: var(--cream-2);
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  /* Footer */
+  .site-footer { padding-block: 56px 40px; }
+  .footer-grid { display: grid; gap: 32px; }
+  @media (min-width: 760px) { .footer-grid { grid-template-columns: 1.4fr 1fr 1fr; } }
+  .footer-grid h2 { font: 600 .8rem/1.4 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--dark-muted); margin: 0 0 12px; }
+  .footer-grid ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+  .footer-grid a { display: inline-flex; min-height: 36px; align-items: center; text-decoration: underline; text-underline-offset: 3px; }
+  .footer-brand { font: 600 1.5rem/1 var(--serif); color: var(--dark-ink); }
+  .footer-brand + p { margin: 12px 0 0; color: var(--dark-muted); max-width: 28em; }
+  .legal { margin-top: 40px; padding-top: 24px; border-top: 1px solid #3A322B; color: var(--dark-muted); font-size: .9rem; }
+
+  @media (min-width: 0px) and (max-width: 420px) {
+    .cta-row .btn { width: 100%; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="#top">
+      <svg class="brand-mark" viewBox="0 0 26 26" aria-hidden="true" focusable="false">
+        <circle cx="13" cy="13" r="12" fill="#7A2E1F"/>
+        <path d="M7 13.5h12M13 7v13" stroke="#FBF7F1" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      Tabletalk
+    </a>
+    <nav aria-label="Main">
+      <ul class="nav-links">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#floor">Your data</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-primary btn-sm" href="#demo">Request a demo</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Reservations for independent restaurants</p>
+        <h1 id="hero-title">Every table, booked on your terms.</h1>
+        <p class="lede">Tabletalk gives independent restaurants a booking page in their own name, a floor plan that stays honest, and reminders that get guests through the door.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#demo">Request a demo</a>
+          <a class="btn btn-ghost" href="#how">See how it works</a>
+        </div>
+        <p class="fine">No marketplace listings and no commission on covers.</p>
+      </div>
+
+      <div class="widget" aria-labelledby="widget-title">
+        <div class="widget-head">
+          <h2 id="widget-title">Book a table</h2>
+          <span class="widget-tag">Preview</span>
+        </div>
+
+        <fieldset>
+          <legend>Date</legend>
+          <div class="chips" id="w-dates"></div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Time</legend>
+          <div class="chips" id="w-times">
+            <button type="button" class="chip" data-value="17:30" aria-pressed="false">17:30</button>
+            <button type="button" class="chip" data-value="18:00" aria-pressed="false">18:00</button>
+            <button type="button" class="chip" data-value="18:30" aria-pressed="false">18:30</button>
+            <button type="button" class="chip" data-value="19:00" aria-pressed="true">19:00</button>
+            <button type="button" class="chip" data-value="19:30" aria-pressed="false">19:30</button>
+            <button type="button" class="chip" data-value="20:30" aria-pressed="false">20:30</button>
+            <button type="button" class="chip" data-value="21:00" aria-pressed="false">21:00</button>
+          </div>
+        </fieldset>
+
+        <div class="widget-row">
+          <label for="w-covers">Guests</label>
+          <select id="w-covers">
+            <option value="1">1 guest</option>
+            <option value="2" selected>2 guests</option>
+            <option value="3">3 guests</option>
+            <option value="4">4 guests</option>
+            <option value="5">5 guests</option>
+            <option value="6">6 guests</option>
+            <option value="7">7 or more (call the restaurant)</option>
+          </select>
+        </div>
+
+        <p class="summary" id="w-summary" aria-live="polite"></p>
+
+        <div class="widget-actions">
+          <button type="button" class="btn btn-primary btn-sm" id="w-hold">Hold this table</button>
+          <p id="w-hold-status" role="status"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="features" aria-labelledby="features-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Features</p>
+        <h2 id="features-title">Built for the room, not for a marketplace.</h2>
+        <p>Everything sits on your own page and in your own service. Guests book with you, not with a list of competitors.</p>
+      </div>
+      <ul class="cards">
+        <li class="card">
+          <div class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>
+          </div>
+          <h3>A booking page that is yours</h3>
+          <p>Guests book from your own link or a widget on your site, in your name, your colours and your opening hours.</p>
+        </li>
+        <li class="card">
+          <div class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/></svg>
+          </div>
+          <h3>A floor plan that stays honest</h3>
+          <p>Tables, turn times and covers sit in one view, so the host never double-books the corner booth.</p>
+        </li>
+        <li class="card">
+          <div class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 14 6 8z"/><path d="M10 19a2 2 0 0 0 4 0"/></svg>
+          </div>
+          <h3>Reminders that get people in</h3>
+          <p>Confirmations and a timed reminder go out automatically, with a one-tap change or cancel link for every guest.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="how" aria-labelledby="how-title" style="padding-top:0">
+    <div class="wrap how-grid">
+      <div>
+        <p class="eyebrow">How it works</p>
+        <h2 id="how-title">Live in three steps.</h2>
+        <p class="lede">Set your service once. Share the link everywhere. Bookings arrive on the floor plan the moment they are made.</p>
+      </div>
+      <ol class="steps">
+        <li>
+          <span class="step-no" aria-hidden="true">01</span>
+          <div>
+            <h3>Set your service</h3>
+            <p>Choose opening hours, turn times and how many covers each slot can take.</p>
+          </div>
+        </li>
+        <li>
+          <span class="step-no" aria-hidden="true">02</span>
+          <div>
+            <h3>Share your link</h3>
+            <p>Put the booking page on your website, your social profiles and your map listing.</p>
+          </div>
+        </li>
+        <li>
+          <span class="step-no" aria-hidden="true">03</span>
+          <div>
+            <h3>Seat with confidence</h3>
+            <p>Every booking lands on the floor plan straight away, and changes update the room in real time.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="dark" id="floor" aria-labelledby="floor-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Your data</p>
+        <h2 id="floor-title">Your guests' details stay yours.</h2>
+        <p>A restaurant's guest list is part of its business. Tabletalk treats it that way.</p>
+      </div>
+      <ul class="points">
+        <li>
+          <h3>Export at any time</h3>
+          <p>Download your guest list and booking history as a plain file whenever you want it.</p>
+        </li>
+        <li>
+          <h3>Never sold on</h3>
+          <p>Guest details are not sold to third parties or used to advertise other restaurants to your diners.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">FAQ</p>
+        <h2 id="faq-title">Questions, answered.</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>Do you take a commission on covers?</summary>
+          <p>No. Tabletalk is a flat monthly subscription. Your booking page and your guests stay with you.</p>
+        </details>
+        <details>
+          <summary>Can I keep my existing website?</summary>
+          <p>Yes. Add the booking widget to your site, or simply link to your Tabletalk booking page.</p>
+        </details>
+        <details>
+          <summary>Does it suit a single dining room?</summary>
+          <p>Yes. Tabletalk works for one room with a handful of tables, and for groups running several rooms.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="demo" aria-labelledby="demo-title" style="padding-top:0">
+    <div class="wrap demo-grid">
+      <div class="demo-copy">
+        <p class="eyebrow">Request a demo</p>
+        <h2 id="demo-title">See the floor plan with your own tables.</h2>
+        <p class="lede">Tell us a little about your restaurant. We will set up a short walkthrough that fits your service.</p>
+        <ul>
+          <li>A 20-minute call, on your schedule</li>
+          <li>Your opening hours and tables loaded for you</li>
+          <li>No obligation to switch</li>
+        </ul>
+      </div>
+
+      <div class="form-card">
+        <div class="error-summary" id="form-errors" role="alert" tabindex="-1" hidden>
+          <h3>Please fix the following:</h3>
+          <ul id="form-errors-list"></ul>
+        </div>
+
+        <form id="demo-form" novalidate>
+          <div class="form-grid two">
+            <div class="field">
+              <label for="f-name">Your name</label>
+              <input id="f-name" name="name" type="text" autocomplete="name" required data-required="Enter your name." aria-describedby="f-name-error">
+              <p class="field-error" id="f-name-error"></p>
+            </div>
+            <div class="field">
+              <label for="f-email">Work email</label>
+              <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required data-required="Enter your work email address." aria-describedby="f-email-error">
+              <p class="field-error" id="f-email-error"></p>
+            </div>
+          </div>
+
+          <div class="form-grid two" style="margin-top:20px">
+            <div class="field">
+              <label for="f-restaurant">Restaurant name</label>
+              <input id="f-restaurant" name="restaurant" type="text" autocomplete="organization" required data-required="Enter your restaurant name." aria-describedby="f-restaurant-error">
+              <p class="field-error" id="f-restaurant-error"></p>
+            </div>
+            <div class="field">
+              <label for="f-covers">Covers per week</label>
+              <select id="f-covers" name="covers" required data-required="Choose a range for covers per week." aria-describedby="f-covers-error">
+                <option value="">Choose a range</option>
+                <option value="under-200">Under 200</option>
+                <option value="200-500">200 to 500</option>
+                <option value="500-plus">500 or more</option>
+              </select>
+              <p class="field-error" id="f-covers-error"></p>
+            </div>
+          </div>
+
+          <div class="field" style="margin-top:20px">
+            <label for="f-notes">Anything else? <span class="hint">(optional)</span></label>
+            <textarea id="f-notes" name="notes" aria-describedby="f-notes-hint"></textarea>
+            <p class="hint" id="f-notes-hint">For example, how many rooms you run or which booking tool you use today.</p>
+          </div>
+
+          <div class="form-foot">
+            <button type="submit" class="btn btn-primary">Request my demo</button>
+            <p>We use your details only to arrange the demo.</p>
+          </div>
+          <p class="form-status" id="form-status" role="status" hidden></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer dark">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <p class="footer-brand">Tabletalk</p>
+        <p>Bookings for independent restaurants, built around the room.</p>
+      </div>
+      <nav aria-label="Footer, product">
+        <h2>Product</h2>
+        <ul>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#how">How it works</a></li>
+          <li><a href="#floor">Your data</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Footer, help">
+        <h2>Help</h2>
+        <ul>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#demo">Request a demo</a></li>
+        </ul>
+      </nav>
+    </div>
+    <p class="legal">&copy; 2026 Tabletalk. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // Booking preview widget
+  var dateGroup = document.getElementById('w-dates');
+  var timeGroup = document.getElementById('w-times');
+  var covers = document.getElementById('w-covers');
+  var summary = document.getElementById('w-summary');
+  var holdStatus = document.getElementById('w-hold-status');
+  var fmt = new Intl.DateTimeFormat('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+  var today = new Date();
+  var days = [];
+  var state = { date: 0, time: '19:00' };
+
+  for (var i = 0; i < 7; i++) {
+    days.push(new Date(today.getFullYear(), today.getMonth(), today.getDate() + i));
+  }
+  days.forEach(function (d, idx) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'chip';
+    b.setAttribute('data-value', String(idx));
+    b.setAttribute('aria-pressed', String(idx === state.date));
+    b.textContent = fmt.format(d);
+    dateGroup.appendChild(b);
+  });
+
+  function sync() {
+    Array.prototype.forEach.call(dateGroup.querySelectorAll('button'), function (b) {
+      b.setAttribute('aria-pressed', String(Number(b.getAttribute('data-value')) === state.date));
+    });
+    Array.prototype.forEach.call(timeGroup.querySelectorAll('button'), function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-value') === state.time));
+    });
+    var n = covers.options[covers.selectedIndex].text;
+    summary.textContent = 'Table for ' + covers.value + ' on ' + fmt.format(days[state.date]) + ' at ' + state.time + ' (' + n + ')';
+    holdStatus.textContent = '';
+  }
+
+  dateGroup.addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (!b) return;
+    state.date = Number(b.getAttribute('data-value'));
+    sync();
+  });
+  timeGroup.addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (!b) return;
+    state.time = b.getAttribute('data-value');
+    sync();
+  });
+  covers.addEventListener('change', sync);
+  document.getElementById('w-hold').addEventListener('click', function () {
+    holdStatus.textContent = 'Preview only. Nothing has been booked.';
+  });
+  sync();
+
+  // Demo request form
+  var form = document.getElementById('demo-form');
+  var errBox = document.getElementById('form-errors');
+  var errList = document.getElementById('form-errors-list');
+  var status = document.getElementById('form-status');
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var problems = [];
+    Array.prototype.forEach.call(form.querySelectorAll('[data-required]'), function (f) {
+      var v = f.value.trim();
+      var msg = '';
+      if (!v) {
+        msg = f.getAttribute('data-required');
+      } else if (f.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) {
+        msg = 'Enter an email address such as name@restaurant.com.';
+      }
+      document.getElementById(f.id + '-error').textContent = msg;
+      f.setAttribute('aria-invalid', msg ? 'true' : 'false');
+      if (msg) problems.push({ el: f, msg: msg });
+    });
+
+    status.hidden = true;
+    if (problems.length) {
+      errList.innerHTML = '';
+      problems.forEach(function (p) {
+        var li = document.createElement('li');
+        var a = document.createElement('a');
+        a.href = '#' + p.el.id;
+        a.textContent = p.msg;
+        li.appendChild(a);
+        errList.appendChild(li);
+      });
+      errBox.hidden = false;
+      errBox.focus();
+      return;
+    }
+
+    errBox.hidden = true;
+    var first = form.elements.name.value.trim().split(' ')[0];
+    status.textContent = 'Thanks, ' + first + '. We have your request.';
+    status.hidden = false;
+    form.reset();
+  });
+})();
+</script>
+</body>
+</html>

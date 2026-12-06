@@ -1,0 +1,716 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aurora Dental | Cosmetic Dentistry</title>
+<meta name="description" content="Aurora Dental is a cosmetic and restorative dental practice. Veneers, smile design, whitening, implants and clear aligners, planned digitally before treatment begins.">
+<style>
+  :root {
+    --ivory: #F6F1E7;
+    --paper: #FFFCF6;
+    --ink: #17171A;
+    --muted: #4F4A42;
+    --bronze: #7A5A2B;
+    --line: #D9CFBD;
+    --field-border: #8A8170;
+    --night: #0F1B22;
+    --night-2: #16262F;
+    --champagne: #E8D9B5;
+    --night-muted: #B9C2C4;
+    --danger: #9A2B1F;
+    --focus: #7A5A2B;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0;
+    background: var(--ivory);
+    color: var(--ink);
+    font: 400 16px/1.6 var(--sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  img, svg { max-width: 100%; }
+  a { color: var(--bronze); text-underline-offset: 3px; }
+  a:hover { color: var(--ink); }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 2px; }
+  .dark :focus-visible, .dark a:focus-visible { outline-color: var(--champagne); }
+
+  .skip {
+    position: absolute; left: 16px; top: -120px; z-index: 100;
+    background: var(--ink); color: var(--ivory); padding: 12px 18px; border-radius: 4px;
+    text-decoration: none; font-weight: 600;
+  }
+  .skip:focus { top: 16px; }
+
+  .wrap {
+    width: 100%;
+    max-width: 1180px;
+    margin-inline: auto;
+    padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px));
+  }
+  .wrap-inner { padding-inline: clamp(0px, 3vw, 24px); }
+  section { padding-block: clamp(64px, 9vw, 120px); }
+
+  .eyebrow {
+    font: 600 12px/1.4 var(--sans);
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--bronze);
+    margin: 0 0 18px;
+  }
+  .dark .eyebrow { color: var(--champagne); }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 1.12; margin: 0; letter-spacing: -0.01em; }
+  h1 { font-size: clamp(2.5rem, 6vw, 4.6rem); }
+  h2 { font-size: clamp(2rem, 4vw, 3.1rem); max-width: 20ch; }
+  h3 { font-size: 1.45rem; margin-bottom: 10px; }
+  .lede { font-size: clamp(1.05rem, 1.6vw, 1.2rem); color: var(--muted); max-width: 52ch; margin: 22px 0 0; }
+  .rule { height: 1px; background: var(--line); border: 0; margin: 0; }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    min-height: 48px; padding: 12px 24px; border-radius: 999px;
+    font: 600 15px/1.2 var(--sans); text-decoration: none; cursor: pointer;
+    border: 1.5px solid var(--ink); transition: background-color .2s, color .2s, border-color .2s;
+  }
+  .btn-primary { background: var(--ink); color: var(--ivory); }
+  .btn-primary:hover { background: var(--bronze); border-color: var(--bronze); color: var(--paper); }
+  .btn-ghost { background: transparent; color: var(--ink); }
+  .btn-ghost:hover { background: var(--ink); color: var(--ivory); }
+  .btn-light { background: var(--champagne); color: var(--night); border-color: var(--champagne); }
+  .btn-light:hover { background: var(--paper); border-color: var(--paper); color: var(--night); }
+
+  /* Header */
+  .site-header {
+    position: sticky; top: 0; z-index: 50;
+    background: var(--ivory);
+    border-bottom: 1px solid var(--line);
+  }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 76px; }
+  .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); min-width: 0; }
+  .brand-mark { width: 34px; height: 34px; flex: none; }
+  .brand-name { font: 400 1.35rem/1 var(--serif); letter-spacing: 0.02em; }
+  .brand-name span { font-family: var(--sans); font-size: 0.62rem; letter-spacing: 0.3em; text-transform: uppercase; display: block; margin-top: 4px; color: var(--bronze); }
+  .nav-toggle {
+    display: none; min-height: 44px; padding: 8px 14px; background: transparent;
+    border: 1.5px solid var(--ink); border-radius: 999px; font: 600 14px var(--sans); color: var(--ink); cursor: pointer;
+  }
+  .nav-list { display: flex; align-items: center; gap: clamp(16px, 2.6vw, 34px); list-style: none; margin: 0; padding: 0; }
+  .nav-list a { color: var(--ink); text-decoration: none; font-size: 15px; font-weight: 500; padding-block: 6px; background: none; }
+  .nav-list a:not(.btn):hover { color: var(--bronze); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 6px; }
+  .nav-cta { min-height: 44px; padding: 10px 18px; font-size: 14px; }
+
+  @media (max-width: 920px) {
+    .nav-toggle { display: inline-flex; align-items: center; }
+    .nav-list {
+      display: none; position: absolute; left: 0; right: 0; top: 100%;
+      flex-direction: column; align-items: stretch; gap: 0;
+      background: var(--ivory); border-bottom: 1px solid var(--line);
+      padding: 8px max(16px, env(safe-area-inset-left, 0px)) 20px;
+    }
+    .site-header.open .nav-list { display: flex; }
+    .nav-list li { border-bottom: 1px solid var(--line); }
+    .nav-list a { display: block; padding: 14px 0; font-size: 16px; }
+    .nav-list .nav-cta-item { border-bottom: 0; padding-top: 14px; }
+    .nav-list .nav-cta { width: 100%; }
+  }
+  @media (min-width: 921px) { .nav-list .nav-cta-item { display: block; } }
+
+  /* Hero */
+  .hero { padding-block: clamp(48px, 7vw, 96px) clamp(64px, 8vw, 110px); }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
+  .hero-art { min-width: 0; }
+  .hero-art svg { width: 100%; height: auto; display: block; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
+  .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 48px 0 0; padding: 28px 0 0; border-top: 1px solid var(--line); }
+  .facts div { min-width: 0; }
+  .facts dt { font: 600 11px/1.4 var(--sans); letter-spacing: 0.16em; text-transform: uppercase; color: var(--bronze); }
+  .facts dd { margin: 8px 0 0; font: 400 1.05rem/1.4 var(--serif); color: var(--ink); }
+  @media (max-width: 900px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero-art { order: -1; max-width: 420px; margin-inline: auto; width: 100%; }
+  }
+  @media (max-width: 560px) {
+    .facts { grid-template-columns: 1fr; gap: 18px; }
+    .actions .btn { width: 100%; }
+  }
+
+  /* Treatments */
+  .section-head { display: flex; flex-direction: column; gap: 18px; margin-bottom: clamp(40px, 6vw, 64px); }
+  .section-head p { color: var(--muted); max-width: 60ch; margin: 0; }
+  .treatments { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--ink); }
+  .treatments li { padding: 32px 28px 36px 0; border-bottom: 1px solid var(--line); min-width: 0; }
+  .treatments li:nth-child(3n+2), .treatments li:nth-child(3n) { padding-left: 28px; border-left: 1px solid var(--line); }
+  .num { font: 400 0.95rem var(--serif); color: var(--bronze); letter-spacing: 0.08em; display: block; margin-bottom: 22px; }
+  .treatments p { margin: 0; color: var(--muted); font-size: 15px; }
+  .treatments .tag { display: inline-block; margin-top: 18px; font: 600 12px var(--sans); letter-spacing: 0.06em; color: var(--ink); border: 1px solid var(--ink); padding: 4px 10px; border-radius: 999px; }
+  @media (max-width: 900px) {
+    .treatments { grid-template-columns: 1fr 1fr; }
+    .treatments li:nth-child(3n+2), .treatments li:nth-child(3n) { padding-left: 0; border-left: 0; }
+    .treatments li:nth-child(2n) { padding-left: 24px; border-left: 1px solid var(--line); }
+  }
+  @media (max-width: 600px) {
+    .treatments { grid-template-columns: 1fr; }
+    .treatments li, .treatments li:nth-child(2n) { padding-left: 0; border-left: 0; padding-right: 0; }
+  }
+
+  /* Dark process section */
+  .dark { background: var(--night); color: var(--champagne); }
+  .dark h2 { color: var(--paper); }
+  .dark p { color: var(--night-muted); }
+  .process-grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(40px, 6vw, 88px); align-items: start; }
+  .steps { list-style: none; margin: 0; padding: 0; counter-reset: none; }
+  .steps li { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 20px; padding: 28px 0; border-top: 1px solid rgba(232, 217, 181, 0.28); }
+  .steps li:last-child { border-bottom: 1px solid rgba(232, 217, 181, 0.28); }
+  .steps .step-no { font: 400 2rem/1 var(--serif); color: var(--champagne); }
+  .steps h3 { color: var(--paper); font-size: 1.35rem; }
+  .steps p { margin: 0; font-size: 15px; }
+  @media (max-width: 900px) { .process-grid { grid-template-columns: 1fr; } }
+
+  /* Team */
+  .team { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(24px, 4vw, 48px); margin: 0; padding: 0; list-style: none; }
+  .team article { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 24px; align-items: start; background: var(--paper); border: 1px solid var(--line); padding: clamp(20px, 3vw, 32px); border-radius: 4px; }
+  .monogram { width: 120px; aspect-ratio: 1; border-radius: 50%; background: var(--night); color: var(--champagne); display: grid; place-items: center; font: 400 2.2rem var(--serif); letter-spacing: 0.04em; }
+  .team .role { font: 600 12px var(--sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--bronze); margin: 6px 0 14px; }
+  .team p { margin: 0; color: var(--muted); font-size: 15px; }
+  @media (max-width: 760px) { .team { grid-template-columns: 1fr; } }
+  @media (max-width: 460px) { .team article { grid-template-columns: 1fr; } .monogram { width: 96px; font-size: 1.9rem; } }
+
+  /* Booking + visit */
+  .book-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); gap: clamp(40px, 6vw, 80px); align-items: start; }
+  @media (max-width: 900px) { .book-grid { grid-template-columns: 1fr; } }
+  form { display: grid; gap: 22px; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  @media (max-width: 600px) { .row { grid-template-columns: 1fr; } }
+  .field { display: grid; gap: 8px; min-width: 0; }
+  label, legend { font-weight: 600; font-size: 15px; }
+  .hint { font-size: 13px; color: var(--muted); font-weight: 400; }
+  input, select, textarea {
+    width: 100%; min-height: 48px; padding: 12px 14px;
+    font: 400 16px var(--sans); color: var(--ink);
+    background: var(--paper); border: 1.5px solid var(--field-border); border-radius: 4px;
+  }
+  textarea { min-height: 120px; resize: vertical; }
+  input:focus, select:focus, textarea:focus { border-color: var(--ink); outline: 3px solid var(--focus); outline-offset: 1px; }
+  input[aria-invalid="true"], select[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: var(--danger); border-width: 2px; }
+  .error { color: var(--danger); font-size: 14px; font-weight: 600; margin: 0; }
+  fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+  .choices { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+  .choices label { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 8px 16px; border: 1.5px solid var(--field-border); border-radius: 999px; background: var(--paper); font-weight: 500; cursor: pointer; }
+  .choices input { width: 18px; height: 18px; min-height: 0; margin: 0; accent-color: var(--ink); }
+  .consent { display: flex; gap: 12px; align-items: flex-start; font-size: 14px; color: var(--muted); }
+  .consent input { width: 20px; height: 20px; min-height: 0; margin-top: 3px; flex: none; accent-color: var(--ink); }
+  .consent label { font-weight: 400; font-size: 14px; color: var(--muted); }
+  .summary { border: 1.5px solid var(--danger); background: var(--paper); padding: 16px 20px; border-radius: 4px; }
+  .summary h3 { font: 600 16px var(--sans); color: var(--danger); margin: 0 0 8px; }
+  .summary ul { margin: 0; padding-left: 20px; }
+  .summary a { color: var(--danger); }
+  .success { border: 1.5px solid var(--bronze); background: var(--paper); padding: 20px 22px; border-radius: 4px; }
+  .success h3 { font: 400 1.4rem var(--serif); margin: 0 0 6px; }
+  .success p { margin: 0; color: var(--muted); }
+  form .btn { justify-self: start; }
+
+  .visit { background: var(--paper); border: 1px solid var(--line); border-radius: 4px; padding: clamp(24px, 3vw, 36px); }
+  .visit h3 { font-size: 1.6rem; margin-bottom: 18px; }
+  .visit address { font-style: normal; color: var(--muted); }
+  .visit .contact { margin: 22px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+  .visit .contact a { font-weight: 600; font-size: 1.05rem; text-decoration-thickness: 1px; }
+  .visit .label { display: block; font: 600 11px var(--sans); letter-spacing: 0.16em; text-transform: uppercase; color: var(--bronze); margin-bottom: 4px; }
+  table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 15px; }
+  caption { text-align: left; font: 600 11px var(--sans); letter-spacing: 0.16em; text-transform: uppercase; color: var(--bronze); padding-bottom: 10px; caption-side: top; }
+  th, td { text-align: left; padding: 10px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-weight: 600; color: var(--ink); padding-right: 16px; width: 46%; }
+  td { color: var(--muted); }
+
+  /* Footer */
+  footer { background: var(--night); color: var(--night-muted); padding-block: 56px 36px; font-size: 14px; }
+  .foot-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 32px; }
+  footer .brand { color: var(--champagne); }
+  footer .brand-name span { color: var(--champagne); }
+  footer nav ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  footer nav a, footer .foot-links a { color: var(--champagne); text-decoration: none; }
+  footer nav a:hover, footer .foot-links a:hover { text-decoration: underline; }
+  footer h2 { font: 600 11px var(--sans); letter-spacing: 0.16em; text-transform: uppercase; color: var(--champagne); max-width: none; margin-bottom: 14px; }
+  .legal { margin-top: 48px; padding-top: 22px; border-top: 1px solid rgba(232, 217, 181, 0.22); }
+  @media (max-width: 760px) { .foot-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header" id="site-header">
+  <div class="wrap">
+    <div class="bar">
+      <a class="brand" href="#top">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="brandGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#E8D9B5"/>
+              <stop offset="1" stop-color="#7A5A2B"/>
+            </linearGradient>
+          </defs>
+          <circle cx="20" cy="20" r="18" fill="none" stroke="url(#brandGrad)" stroke-width="1.6"/>
+          <path d="M12 26 C15 14, 25 14, 28 26" fill="none" stroke="#17171A" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-name">Aurora <span>Dental</span></span>
+      </a>
+
+      <button class="nav-toggle" type="button" id="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+
+      <nav id="site-nav" class="site-nav" aria-label="Primary">
+        <ul class="nav-list">
+          <li><a href="#treatments">Treatments</a></li>
+          <li><a href="#process">Your visit</a></li>
+          <li><a href="#team">Doctors</a></li>
+          <li><a href="#visit">Location</a></li>
+          <li class="nav-cta-item"><a class="btn btn-primary nav-cta" href="#book">Book a consultation</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <p class="eyebrow">Cosmetic &amp; restorative dentistry</p>
+          <h1 id="hero-title">A smile that looks like you, only refined.</h1>
+          <p class="lede">At Aurora Dental we plan every change digitally before we make it. You see the result on your own face first, then we shape it with patience, precision and materials chosen for natural light.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#book">Book a consultation</a>
+            <a class="btn btn-ghost" href="#treatments">Explore treatments</a>
+          </div>
+          <dl class="facts">
+            <div>
+              <dt>Approach</dt>
+              <dd>Digital smile design before treatment</dd>
+            </div>
+            <div>
+              <dt>Comfort</dt>
+              <dd>Sedation options for anxious patients</dd>
+            </div>
+            <div>
+              <dt>Materials</dt>
+              <dd>Porcelain and composite matched to your shade</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="hero-art">
+          <svg viewBox="0 0 480 540" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="aurora" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#E8D9B5"/>
+                <stop offset="0.55" stop-color="#B98E55"/>
+                <stop offset="1" stop-color="#0F1B22"/>
+              </linearGradient>
+              <linearGradient id="arc" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#FFFCF6"/>
+                <stop offset="1" stop-color="#D9CFBD"/>
+              </linearGradient>
+            </defs>
+            <rect x="0" y="0" width="480" height="540" fill="#0F1B22"/>
+            <circle cx="240" cy="250" r="190" fill="url(#aurora)"/>
+            <circle cx="240" cy="250" r="232" fill="none" stroke="#E8D9B5" stroke-width="1" stroke-dasharray="2 8"/>
+            <path d="M92 318 C120 170, 360 170, 388 318 C372 350, 340 352, 320 326 C300 300, 180 300, 160 326 C140 352, 108 350, 92 318 Z" fill="url(#arc)"/>
+            <path d="M176 262 L176 300 M212 252 L212 300 M248 250 L248 300 M284 252 L284 300 M320 262 L320 300" stroke="#D9CFBD" stroke-width="2" stroke-linecap="round" opacity="0.9"/>
+            <line x1="60" y1="470" x2="420" y2="470" stroke="#E8D9B5" stroke-width="1"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule">
+
+  <!-- Treatments -->
+  <section id="treatments" aria-labelledby="treatments-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Treatments</p>
+        <h2 id="treatments-title">Considered work, from a single veneer to a complete smile.</h2>
+        <p>Every treatment begins with the same question: what will suit your face, your bite and the way you live? Our doctors will tell you honestly when less is more.</p>
+      </div>
+
+      <ul class="treatments">
+        <li>
+          <span class="num" aria-hidden="true">01</span>
+          <h3>Porcelain veneers</h3>
+          <p>Thin, hand-layered ceramic shells that correct shape, colour and spacing while keeping as much of your natural tooth as possible.</p>
+          <span class="tag">Minimal preparation</span>
+        </li>
+        <li>
+          <span class="num" aria-hidden="true">02</span>
+          <h3>Smile design</h3>
+          <p>A digital mock-up of your proposed result, shown on your own photographs, so you approve the proportions before anything is changed.</p>
+          <span class="tag">Preview first</span>
+        </li>
+        <li>
+          <span class="num" aria-hidden="true">03</span>
+          <h3>Professional whitening</h3>
+          <p>Supervised, custom-fitted whitening that lightens enamel evenly and keeps results consistent with your restorations.</p>
+          <span class="tag">In-chair or at home</span>
+        </li>
+        <li>
+          <span class="num" aria-hidden="true">04</span>
+          <h3>Dental bonding</h3>
+          <p>Tooth-coloured composite resin for chips, gaps and discoloration, often completed in a single visit with no anaesthetic needed.</p>
+          <span class="tag">Single visit</span>
+        </li>
+        <li>
+          <span class="num" aria-hidden="true">05</span>
+          <h3>Clear aligners</h3>
+          <p>Discreet, removable trays that move teeth gradually, planned with a 3D scan and reviewed at each stage of treatment.</p>
+          <span class="tag">Discreet</span>
+        </li>
+        <li>
+          <span class="num" aria-hidden="true">06</span>
+          <h3>Dental implants</h3>
+          <p>Titanium implants with ceramic crowns to replace missing teeth, restoring chewing function and the look of a natural tooth.</p>
+          <span class="tag">Permanent replacement</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Process (dark) -->
+  <section id="process" class="dark" aria-labelledby="process-title">
+    <div class="wrap">
+      <div class="process-grid">
+        <div>
+          <p class="eyebrow">Your visit</p>
+          <h2 id="process-title">Four steps, no surprises.</h2>
+          <p style="margin-top:22px; max-width:44ch">Most patients leave their first appointment knowing exactly what happens next, what it will cost and how long it will take.</p>
+        </div>
+        <ol class="steps">
+          <li>
+            <span class="step-no" aria-hidden="true">1</span>
+            <div>
+              <h3>Consultation</h3>
+              <p>A relaxed conversation and a full examination. We photograph and scan your smile and listen to what you would like to change.</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-no" aria-hidden="true">2</span>
+            <div>
+              <h3>Smile design</h3>
+              <p>We prepare a digital preview of your options. You review them with us and choose the direction, at your own pace.</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-no" aria-hidden="true">3</span>
+            <div>
+              <h3>Treatment</h3>
+              <p>Your plan is carried out in clearly scheduled stages. Comfort measures, including sedation where suitable, are discussed beforehand.</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-no" aria-hidden="true">4</span>
+            <div>
+              <h3>Review and care</h3>
+              <p>We check the result together and set up a maintenance plan, so the work stays as beautiful in ten years as it is today.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team -->
+  <section id="team" aria-labelledby="team-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Doctors</p>
+        <h2 id="team-title">Two clinicians, one standard of care.</h2>
+      </div>
+      <ul class="team">
+        <li>
+          <article>
+            <div class="monogram" aria-hidden="true">EM</div>
+            <div>
+              <h3>Dr. Elena Marsh</h3>
+              <p class="role">Founder &middot; Cosmetic dentist</p>
+              <p>Dr. Marsh leads smile design and veneer work. She trained in restorative dentistry and focuses on proportion, shade and the small details that make a result look natural.</p>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article>
+            <div class="monogram" aria-hidden="true">SO</div>
+            <div>
+              <h3>Dr. Samuel Okafor</h3>
+              <p class="role">Implantology &amp; restorative care</p>
+              <p>Dr. Okafor oversees implants, bite analysis and complex rehabilitation. He is known for calm, unhurried consultations and clear explanations of every option.</p>
+            </div>
+          </article>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <hr class="rule">
+
+  <!-- Booking + visit -->
+  <section id="book" aria-labelledby="book-title">
+    <div class="wrap">
+      <div class="book-grid">
+        <div>
+          <p class="eyebrow">Book</p>
+          <h2 id="book-title">Request your consultation.</h2>
+          <p class="lede" style="margin-bottom:36px">Tell us a little about yourself and what you would like to change. We will confirm a time by email or phone within one working day.</p>
+
+          <div id="form-summary" class="summary" tabindex="-1" hidden>
+            <h3>Please check the following</h3>
+            <ul id="form-summary-list"></ul>
+          </div>
+          <div id="form-success" class="success" role="status" hidden>
+            <h3>Thank you, your request is in.</h3>
+            <p>Our reception team will be in touch to confirm your appointment.</p>
+          </div>
+
+          <form id="booking" novalidate>
+            <div class="row">
+              <div class="field">
+                <label for="name">Full name <span class="hint">(required)</span></label>
+                <input id="name" name="name" type="text" autocomplete="name" required aria-required="true">
+                <p class="error" id="name-error" hidden></p>
+              </div>
+              <div class="field">
+                <label for="email">Email address <span class="hint">(required)</span></label>
+                <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required aria-required="true" aria-describedby="email-hint">
+                <span class="hint" id="email-hint">We will only use this to confirm your appointment.</span>
+                <p class="error" id="email-error" hidden></p>
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="field">
+                <label for="phone">Phone number <span class="hint">(optional)</span></label>
+                <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" aria-describedby="phone-error">
+                <p class="error" id="phone-error" hidden></p>
+              </div>
+              <div class="field">
+                <label for="treatment">Treatment of interest <span class="hint">(required)</span></label>
+                <select id="treatment" name="treatment" required aria-required="true">
+                  <option value="">Choose one</option>
+                  <option>Porcelain veneers</option>
+                  <option>Smile design</option>
+                  <option>Professional whitening</option>
+                  <option>Dental bonding</option>
+                  <option>Clear aligners</option>
+                  <option>Dental implants</option>
+                  <option>Not sure yet</option>
+                </select>
+                <p class="error" id="treatment-error" hidden></p>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="preferred">Preferred date <span class="hint">(optional)</span></label>
+              <input id="preferred" name="preferred" type="date" aria-describedby="preferred-hint">
+              <span class="hint" id="preferred-hint">We will suggest the nearest available time if this day is full.</span>
+            </div>
+
+            <fieldset aria-describedby="contact-error">
+              <legend>How should we contact you?</legend>
+              <div class="choices">
+                <label><input type="radio" name="contact" value="email" checked> Email</label>
+                <label><input type="radio" name="contact" value="phone"> Phone</label>
+                <label><input type="radio" name="contact" value="text"> Text message</label>
+              </div>
+            </fieldset>
+
+            <div class="field">
+              <label for="message">Anything we should know? <span class="hint">(optional)</span></label>
+              <textarea id="message" name="message" rows="4"></textarea>
+            </div>
+
+            <div>
+              <div class="consent">
+                <input id="consent" name="consent" type="checkbox" required aria-required="true" aria-describedby="consent-error">
+                <label for="consent">I agree that Aurora Dental may contact me about this request. (required)</label>
+              </div>
+              <p class="error" id="consent-error" hidden></p>
+            </div>
+
+            <button class="btn btn-primary" type="submit">Send request</button>
+          </form>
+        </div>
+
+        <aside class="visit" id="visit" aria-labelledby="visit-title">
+          <h3 id="visit-title">Visit the practice</h3>
+          <address>
+            14 Hanover Terrace<br>
+            Second floor, Suite 2<br>
+            Riverside, Westbrook 04102
+          </address>
+          <ul class="contact">
+            <li><span class="label">Telephone</span><a href="tel:+15550142290">(555) 014-2290</a></li>
+            <li><span class="label">Email</span><a href="mailto:hello@auroradental.example">hello@auroradental.example</a></li>
+          </ul>
+          <table style="margin-top:28px">
+            <caption>Opening hours</caption>
+            <tbody>
+              <tr><th scope="row">Monday to Thursday</th><td>8:00 to 18:00</td></tr>
+              <tr><th scope="row">Friday</th><td>8:00 to 16:00</td></tr>
+              <tr><th scope="row">Saturday</th><td>9:00 to 13:00</td></tr>
+              <tr><th scope="row">Sunday</th><td>Closed</td></tr>
+            </tbody>
+          </table>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="#top">
+          <span class="brand-name">Aurora <span>Dental</span></span>
+        </a>
+        <p style="margin-top:18px; max-width:36ch">Cosmetic and restorative dentistry, planned with care and finished with precision.</p>
+      </div>
+      <nav aria-labelledby="foot-nav-title">
+        <h2 id="foot-nav-title">Practice</h2>
+        <ul>
+          <li><a href="#treatments">Treatments</a></li>
+          <li><a href="#process">Your visit</a></li>
+          <li><a href="#team">Doctors</a></li>
+          <li><a href="#book">Book a consultation</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2 id="foot-contact-title">Contact</h2>
+        <ul class="foot-links" style="list-style:none; margin:0; padding:0; display:grid; gap:10px">
+          <li><a href="tel:+15550142290">(555) 014-2290</a></li>
+          <li><a href="#visit">14 Hanover Terrace, Westbrook</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="legal">&copy; 2026 Aurora Dental. All rights reserved. Clinical outcomes vary by patient; your doctor will discuss what is realistic for you.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var header = document.getElementById('site-header');
+  var toggle = document.getElementById('nav-toggle');
+
+  toggle.addEventListener('click', function () {
+    var open = header.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    toggle.textContent = open ? 'Close' : 'Menu';
+  });
+
+  document.querySelectorAll('#site-nav a').forEach(function (a) {
+    a.addEventListener('click', function () {
+      header.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.textContent = 'Menu';
+    });
+  });
+
+  var form = document.getElementById('booking');
+  var summary = document.getElementById('form-summary');
+  var summaryList = document.getElementById('form-summary-list');
+  var success = document.getElementById('form-success');
+
+  var rules = {
+    name: {
+      el: 'name',
+      check: function (v) { return v.trim().length >= 2 ? '' : 'Please enter your full name.'; }
+    },
+    email: {
+      el: 'email',
+      check: function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? '' : 'Please enter an email address such as name@example.com.'; }
+    },
+    phone: {
+      el: 'phone',
+      check: function (v) {
+        if (!v.trim()) return '';
+        return /^[+()\d\s-]{7,}$/.test(v.trim()) ? '' : 'Please check the phone number, or leave it blank.';
+      }
+    },
+    treatment: {
+      el: 'treatment',
+      check: function (v) { return v ? '' : 'Please choose a treatment, or select "Not sure yet".'; }
+    },
+    consent: {
+      el: 'consent',
+      check: function (v, input) { return input.checked ? '' : 'Please agree to be contacted so we can respond to your request.'; }
+    }
+  };
+
+  function setError(key, message) {
+    var rule = rules[key];
+    var input = document.getElementById(rule.el);
+    var errorEl = document.getElementById(key + '-error');
+    if (message) {
+      errorEl.textContent = message;
+      errorEl.hidden = false;
+      input.setAttribute('aria-invalid', 'true');
+    } else {
+      errorEl.textContent = '';
+      errorEl.hidden = true;
+      input.removeAttribute('aria-invalid');
+    }
+  }
+
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    success.hidden = true;
+    var problems = [];
+
+    Object.keys(rules).forEach(function (key) {
+      var input = document.getElementById(rules[key].el);
+      var message = rules[key].check(input.type === 'checkbox' ? '' : input.value, input);
+      setError(key, message);
+      if (message) problems.push({ id: rules[key].el, message: message });
+    });
+
+    if (problems.length) {
+      summaryList.innerHTML = '';
+      problems.forEach(function (p) {
+        var li = document.createElement('li');
+        var a = document.createElement('a');
+        a.href = '#' + p.id;
+        a.textContent = p.message;
+        li.appendChild(a);
+        summaryList.appendChild(li);
+      });
+      summary.hidden = false;
+      summary.focus();
+    } else {
+      summary.hidden = true;
+      success.hidden = false;
+      success.setAttribute('tabindex', '-1');
+      form.reset();
+    }
+  });
+
+  Object.keys(rules).forEach(function (key) {
+    var input = document.getElementById(rules[key].el);
+    input.addEventListener('blur', function () {
+      if (input.getAttribute('aria-invalid') === 'true' || input.value) {
+        setError(key, rules[key].check(input.type === 'checkbox' ? '' : input.value, input));
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>

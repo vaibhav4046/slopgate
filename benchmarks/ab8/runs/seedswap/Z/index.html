@@ -1,0 +1,829 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seed Swap: Community Garden and Seed Library</title>
+<meta name="description" content="Seed Swap is a community garden and seed library. Borrow a packet, grow it out, and return seed for the next gardener.">
+<style>
+  :root {
+    --paper: #f5f0e6;
+    --paper-2: #ebe3d1;
+    --card: #fbf8f1;
+    --ink: #1c2619;
+    --ink-soft: #4a5543;
+    --forest: #2b4f34;
+    --forest-hover: #203f29;
+    --forest-deep: #1f3a27;
+    --clay: #9a4a2c;
+    --ochre: #d9a441;
+    --rule: #cfc4ab;
+    --tag: #e4dbc7;
+    --mist: #e6dfcf;
+    --err: #8a1f1f;
+    --err-bg: #fbe9e6;
+    --serif: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color-scheme: light;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 400 1.0625rem/1.65 var(--sans);
+    overflow-x: hidden;
+  }
+
+  img, svg { max-width: 100%; }
+  a { color: var(--clay); text-underline-offset: 3px; }
+  a:hover { color: var(--ink); }
+  p { margin: 0 0 1em; }
+
+  h1, h2, h3 {
+    font-family: var(--serif);
+    font-weight: 400;
+    line-height: 1.12;
+    letter-spacing: -0.01em;
+    margin: 0 0 .5em;
+    color: inherit;
+    overflow-wrap: anywhere;
+  }
+  h1 { font-size: clamp(2.5rem, 6.2vw, 4.6rem); }
+  h2 { font-size: clamp(2rem, 4vw, 2.9rem); }
+  h3 { font-size: 1.35rem; }
+  em { font-style: italic; }
+
+  .wrap {
+    max-width: 1140px;
+    margin-inline: auto;
+    padding-left: max(20px, env(safe-area-inset-left, 0px));
+    padding-right: max(20px, env(safe-area-inset-right, 0px));
+  }
+  .band { padding-block: clamp(56px, 8vw, 104px); }
+  .band-alt { background: var(--paper-2); }
+  .band-dark { background: var(--forest-deep); color: var(--mist); }
+  .band-dark h1, .band-dark h2, .band-dark h3 { color: var(--paper); }
+
+  .eyebrow {
+    display: inline-block;
+    font: 700 .78rem/1.4 var(--sans);
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--clay);
+    margin-bottom: 1rem;
+  }
+  .dark .eyebrow { color: var(--ochre); }
+  .lead { font-size: clamp(1.1rem, 2vw, 1.25rem); max-width: 36em; }
+  .muted { color: var(--ink-soft); }
+
+  /* Focus: a thick dark ring with a paper gap, so it reads on every solid background */
+  :focus { outline: none; }
+  :focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  .dark :focus-visible, .site-footer :focus-visible { outline-color: var(--ochre); }
+
+  .skip {
+    position: absolute;
+    left: 16px;
+    top: -100px;
+    z-index: 20;
+    padding: .75rem 1.1rem;
+    background: var(--ink);
+    color: var(--paper);
+    border-radius: 8px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .skip:focus { top: 12px; }
+
+  /* Header */
+  .site-header {
+    background: var(--paper);
+    border-bottom: 1px solid var(--rule);
+  }
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px 24px;
+    padding-block: 12px;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: .6rem;
+    min-height: 44px;
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .brand svg { width: 28px; height: 28px; color: var(--forest); flex: none; }
+  .nav { display: flex; flex-wrap: wrap; gap: 2px 20px; list-style: none; margin: 0; padding: 0; }
+  .nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--ink);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+  /* Buttons */
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 1.75rem; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    min-height: 48px;
+    padding: .7rem 1.4rem;
+    border: 2px solid transparent;
+    border-radius: 999px;
+    font: 700 1rem/1.2 var(--sans);
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .btn-primary { background: var(--forest); color: var(--paper); }
+  .btn-primary:hover { background: var(--forest-hover); color: var(--paper); }
+  .btn-light { background: var(--paper); color: var(--forest-deep); }
+  .btn-light:hover { background: var(--card); color: var(--forest-deep); }
+  .btn-ghost { background: transparent; border-color: var(--paper); color: var(--paper); }
+  .btn-ghost:hover { background: var(--forest-deep); color: var(--paper); }
+
+  /* Hero */
+  .hero-grid { display: grid; gap: 48px; align-items: center; }
+  .hero-art { display: flex; justify-content: center; }
+  .hero-art svg { width: min(100%, 400px); height: auto; }
+  @media (min-width: 860px) { .hero-grid { grid-template-columns: 1.1fr .9fr; } }
+  .hero { background: var(--forest-deep); color: var(--mist); padding-block: clamp(64px, 10vw, 120px); }
+  .hero .lead { color: var(--mist); }
+
+  /* Stats */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 0;
+    margin: 0;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+  .stats > div { padding: 28px 8px; border-left: 1px solid var(--rule); }
+  .stats > div:first-child { border-left: 0; }
+  .stats dt { font-size: .95rem; color: var(--ink-soft); margin-bottom: .25rem; }
+  .stats dd { margin: 0; font-family: var(--serif); font-size: clamp(2rem, 4vw, 2.8rem); line-height: 1.1; color: var(--forest-deep); }
+
+  /* About and steps */
+  .split { display: grid; gap: 48px; }
+  @media (min-width: 860px) { .split { grid-template-columns: 1fr 1fr; gap: 72px; align-items: start; } }
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+  .steps li {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr);
+    gap: 18px;
+    align-items: start;
+    padding: 22px;
+    background: var(--card);
+    border: 1px solid var(--rule);
+    border-radius: 14px;
+  }
+  .steps .num {
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--forest);
+    color: var(--paper);
+    font-family: var(--serif);
+    font-size: 1.3rem;
+  }
+  .steps h3 { margin-bottom: .2rem; background: var(--card); position: relative; }
+  .steps p { margin: 0; color: var(--ink-soft); background: var(--card); position: relative; }
+
+  /* Chips and search */
+  .toolbar { display: grid; gap: 18px; margin-bottom: 28px; }
+  .search-label { display: block; font-weight: 700; margin-bottom: .4rem; }
+  .field-input, .field-select, .field-textarea {
+    width: 100%;
+    min-height: 48px;
+    padding: .7rem .9rem;
+    font: inherit;
+    color: var(--ink);
+    background: #ffffff;
+    border: 2px solid var(--ink-soft);
+    border-radius: 10px;
+  }
+  .field-textarea { min-height: 120px; resize: vertical; }
+  .search-wrap { max-width: 520px; }
+  fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+  legend { font-weight: 700; margin-bottom: .6rem; padding: 0; }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; }
+  .chip { position: relative; }
+  .chip input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .chip label {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: .45rem 1.1rem;
+    background: var(--card);
+    color: var(--ink);
+    border: 2px solid var(--ink-soft);
+    border-radius: 999px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .chip input:checked + label { background: var(--forest); border-color: var(--forest); color: var(--paper); }
+  .chip input:focus-visible + label { outline: 3px solid var(--ink); outline-offset: 3px; }
+  .count { font-weight: 600; color: var(--ink-soft); margin: 0; }
+
+  /* Seed cards */
+  .seeds { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; grid-template-columns: 1fr; }
+  @media (min-width: 560px) { .seeds { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 900px) { .seeds { grid-template-columns: 1fr 1fr 1fr; } }
+  .packet {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background: var(--card);
+    border: 1px solid var(--rule);
+    border-top: 8px solid var(--forest);
+    border-radius: 6px 6px 14px 14px;
+    padding: 22px 22px 20px;
+    min-width: 0;
+  }
+  .packet:nth-child(3n+2) { border-top-color: var(--clay); }
+  .packet:nth-child(3n+3) { border-top-color: var(--ochre); }
+  .packet h3 { margin-bottom: .1rem; }
+  .latin { font-style: italic; color: var(--ink-soft); margin-bottom: .9rem; font-size: .95rem; }
+  .packet .note { margin-bottom: 1rem; }
+  .meta { margin-top: auto; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    min-height: 28px;
+    padding: .2rem .7rem;
+    background: var(--tag);
+    color: var(--ink);
+    border-radius: 999px;
+    font-size: .88rem;
+    font-weight: 600;
+  }
+  .stock { font-size: .9rem; color: var(--ink-soft); width: 100%; margin: 6px 0 0; }
+  .empty { padding: 24px; background: var(--card); border: 1px dashed var(--ink-soft); border-radius: 12px; }
+
+  /* Events */
+  .events { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; }
+  .event {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 20px;
+    align-items: start;
+    background: var(--card);
+    border: 1px solid var(--rule);
+    border-radius: 14px;
+    padding: 20px;
+  }
+  .event .date {
+    min-width: 92px;
+    padding: 12px 10px;
+    text-align: center;
+    background: var(--forest-deep);
+    color: var(--paper);
+    border-radius: 10px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  .event .date span { display: block; font-family: var(--serif); font-size: 2rem; font-weight: 400; }
+  .event h3 { margin-bottom: .25rem; }
+  .event p { margin: 0; color: var(--ink-soft); }
+  @media (max-width: 380px) { .event { grid-template-columns: 1fr; } }
+
+  /* Form */
+  .form-card {
+    background: var(--card);
+    border: 1px solid var(--rule);
+    border-radius: 18px;
+    padding: clamp(22px, 4vw, 40px);
+  }
+  .form-grid { display: grid; gap: 22px; }
+  @media (min-width: 720px) { .form-grid.two { grid-template-columns: 1fr 1fr; } }
+  .field { min-width: 0; }
+  .field > label, .field > .label-text { display: block; font-weight: 700; margin-bottom: .35rem; }
+  .hint { display: block; color: var(--ink-soft); font-size: .93rem; margin-bottom: .45rem; }
+  .error { display: block; color: var(--err); font-weight: 700; margin-top: .4rem; }
+  .field-input[aria-invalid="true"], .field-textarea[aria-invalid="true"] { border-color: var(--err); box-shadow: 0 0 0 1px var(--err); }
+  .check { display: flex; align-items: flex-start; gap: 12px; }
+  .check input { width: 24px; height: 24px; margin: 2px 0 0; flex: none; accent-color: var(--forest); }
+  .check label { font-weight: 400; }
+  .summary {
+    padding: 16px 20px;
+    background: var(--err-bg);
+    border: 2px solid var(--err);
+    border-radius: 12px;
+    color: var(--ink);
+    margin-bottom: 22px;
+  }
+  .summary p { margin: 0 0 .4rem; font-weight: 700; }
+  .summary ul { margin: 0; padding-left: 1.2rem; }
+  .summary a { color: var(--err); font-weight: 600; }
+  .status { margin-top: 18px; font-weight: 700; color: var(--forest-deep); }
+  .form-card .btn { margin-top: 8px; }
+
+  /* FAQ */
+  .faq { display: grid; gap: 12px; max-width: 820px; }
+  .faq details {
+    background: var(--card);
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+    padding: 0 20px;
+  }
+  .faq summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 56px;
+    cursor: pointer;
+    list-style: none;
+    font-family: var(--serif);
+    font-size: 1.2rem;
+    color: var(--ink);
+  }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after {
+    content: "+";
+    flex: none;
+    width: 32px;
+    height: 32px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--tag);
+    color: var(--ink);
+    font: 700 1.2rem/1 var(--sans);
+  }
+  .faq details[open] summary::after { content: "\2212"; }
+  .faq details > div { padding: 0 0 20px; color: var(--ink-soft); }
+  .faq details > div p:last-child { margin-bottom: 0; }
+
+  /* Footer */
+  .site-footer { background: var(--ink); color: var(--mist); padding-block: 56px 28px; }
+  .site-footer h2 { font-family: var(--sans); font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--ochre); margin-bottom: .6rem; }
+  .site-footer p { margin: 0; }
+  .site-footer a { color: var(--ochre); }
+  .site-footer a:hover { color: var(--paper); }
+  .foot-grid { display: grid; gap: 32px; }
+  @media (min-width: 720px) { .foot-grid { grid-template-columns: 2fr 1fr 1fr; } }
+  .foot-base {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid #3b4a36;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: .92rem;
+  }
+  .brand-light { color: var(--paper); }
+  .brand-light svg { color: var(--ochre); }
+
+  /* Decorative packets (no text, aria-hidden) */
+  .packets-art { display: block; }
+</style>
+</head>
+<body id="top">
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="#top" aria-label="Seed Swap, back to top">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2c4 3.6 6.2 7.3 6.2 11.2a6.2 6.2 0 0 1-12.4 0C5.8 9.3 8 5.6 12 2z"/></svg>
+      <span>Seed Swap</span>
+    </a>
+    <nav aria-label="Primary">
+      <ul class="nav">
+        <li><a href="#about">About</a></li>
+        <li><a href="#catalogue">Seed library</a></li>
+        <li><a href="#events">Events</a></li>
+        <li><a href="#join">Join or offer seed</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero dark" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Riverside Community Garden · Since 2014</p>
+        <h1 id="hero-title">Borrow a packet. Grow it out. <em>Give seed back.</em></h1>
+        <p class="lead">Seed Swap is a community garden and seed library. Take home seed for a variety you have never tried, grow it on your plot, and return the best seed from your harvest so the next gardener starts further along.</p>
+        <div class="actions">
+          <a class="btn btn-light" href="#catalogue">Browse the seed library</a>
+          <a class="btn btn-ghost" href="#join">Join the garden</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <svg class="packets-art" viewBox="0 0 400 360" focusable="false">
+          <g transform="rotate(-8 130 190)">
+            <rect x="60" y="100" width="140" height="190" rx="8" fill="#2b4f34"/>
+            <rect x="60" y="100" width="140" height="34" rx="8" fill="#d9a441"/>
+            <circle cx="130" cy="210" r="30" fill="#f5f0e6"/>
+            <path d="M130 186c10 8 14 18 14 26a14 14 0 0 1-28 0c0-8 4-18 14-26z" fill="#2b4f34"/>
+          </g>
+          <g transform="rotate(6 270 180)">
+            <rect x="200" y="80" width="140" height="190" rx="8" fill="#9a4a2c"/>
+            <rect x="200" y="80" width="140" height="34" rx="8" fill="#f5f0e6"/>
+            <circle cx="270" cy="190" r="30" fill="#d9a441"/>
+            <path d="M270 166c10 8 14 18 14 26a14 14 0 0 1-28 0c0-8 4-18 14-26z" fill="#1f3a27"/>
+          </g>
+          <g transform="rotate(-2 200 300)">
+            <rect x="130" y="240" width="140" height="100" rx="8" fill="#ebe3d1" stroke="#d9a441" stroke-width="4" stroke-dasharray="10 8"/>
+            <circle cx="200" cy="290" r="18" fill="#2b4f34"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats-band" aria-label="Garden in numbers">
+    <div class="wrap">
+      <dl class="stats" style="background: var(--paper);">
+        <div><dt>Packets lent in 2025</dt><dd>1,240</dd></div>
+        <div><dt>Varieties saved by members</dt><dd>38</dd></div>
+        <div><dt>Active plot holders</dt><dd>64</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="about" class="band" aria-labelledby="about-title">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">About the garden</p>
+        <h2 id="about-title">A library you can plant.</h2>
+        <p class="lead">Seed Swap began with a shoebox of tomato seed on a community bench. Today it is a working seed library, six shared plots and a monthly seed-saving clinic, run entirely by volunteers.</p>
+        <p>Our seed is open-pollinated and saved by members. We keep records of where each variety came from, how it performed and who grew it, so that the collection gets more adapted to our soil and climate every year.</p>
+      </div>
+      <div>
+        <p class="eyebrow">How a swap works</p>
+        <ol class="steps">
+          <li>
+            <span class="num" aria-hidden="true">1</span>
+            <div>
+              <h3>Borrow</h3>
+              <p>Choose a packet from the seed library. Each member can borrow up to three varieties per season.</p>
+            </div>
+          </li>
+          <li>
+            <span class="num" aria-hidden="true">2</span>
+            <div>
+              <h3>Grow</h3>
+              <p>Sow it on your plot or in a container. Keep a note of germination, timing and yield on the card in the packet.</p>
+            </div>
+          </li>
+          <li>
+            <span class="num" aria-hidden="true">3</span>
+            <div>
+              <h3>Return</h3>
+              <p>Save seed from your best plants and bring some back. Returned seed keeps the library going for the next person.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="catalogue" class="band band-alt" aria-labelledby="catalogue-title">
+    <div class="wrap">
+      <p class="eyebrow">Seed library</p>
+      <h2 id="catalogue-title">Varieties on the shelf</h2>
+      <p class="lead muted" style="max-width: 40em;">Search by name, type or growing note, or filter by type. Counts show how many packets are on the shelf this week.</p>
+
+      <div class="toolbar">
+        <form class="search-wrap" role="search" aria-label="Search seed varieties" onsubmit="return false;">
+          <label class="search-label" for="seed-search">Search varieties</label>
+          <input class="field-input" id="seed-search" type="search" autocomplete="off" placeholder="For example: basil, tomato, pollinators">
+        </form>
+        <fieldset>
+          <legend>Filter by type</legend>
+          <div class="chips">
+            <div class="chip"><input type="radio" name="cat" id="cat-all" value="All" checked><label for="cat-all">All</label></div>
+            <div class="chip"><input type="radio" name="cat" id="cat-vegetables" value="Vegetables"><label for="cat-vegetables">Vegetables</label></div>
+            <div class="chip"><input type="radio" name="cat" id="cat-herbs" value="Herbs"><label for="cat-herbs">Herbs</label></div>
+            <div class="chip"><input type="radio" name="cat" id="cat-flowers" value="Flowers"><label for="cat-flowers">Flowers</label></div>
+            <div class="chip"><input type="radio" name="cat" id="cat-grains" value="Grains"><label for="cat-grains">Grains</label></div>
+          </div>
+        </fieldset>
+        <p class="count" id="count" role="status" aria-live="polite">Showing 9 of 9 varieties</p>
+      </div>
+
+      <noscript><p class="empty">The seed list needs JavaScript to filter. Email <a href="mailto:library@seedswap.example">library@seedswap.example</a> for the current shelf list.</p></noscript>
+
+      <ul class="seeds" id="seed-list"></ul>
+      <p class="empty" id="empty" hidden>No varieties match that search. Try a shorter word, or choose All.</p>
+    </div>
+  </section>
+
+  <section id="events" class="band" aria-labelledby="events-title">
+    <div class="wrap">
+      <p class="eyebrow">Coming up</p>
+      <h2 id="events-title">Workshops and swap days</h2>
+      <p class="lead muted" style="max-width: 40em;">Everything is free and open to members and visitors. Bring a friend and a pair of gloves.</p>
+      <ul class="events">
+        <li class="event">
+          <div class="date"><time datetime="2027-01-16">Sat<span>16</span>Jan</time></div>
+          <div>
+            <h3>Seed saving 101</h3>
+            <p>How to pick the best plants, dry and store seed, and avoid crossing your squash. Led by our seed keepers, 10:00 to 12:00, Potting Shed.</p>
+          </div>
+        </li>
+        <li class="event">
+          <div class="date"><time datetime="2027-03-13">Sat<span>13</span>Mar</time></div>
+          <div>
+            <h3>Spring swap day</h3>
+            <p>Trade packets and seedlings with other gardeners, then start the season together. Seed library desk opens at 09:00, Main Lawn.</p>
+          </div>
+        </li>
+        <li class="event">
+          <div class="date"><time datetime="2027-04-10">Sat<span>10</span>Apr</time></div>
+          <div>
+            <h3>Compost and soil workshop</h3>
+            <p>Read your soil, build a three-bin compost system and learn when to mulch. 13:00 to 15:00, Compost Corner.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="join" class="band band-alt" aria-labelledby="join-title">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">Join or offer seed</p>
+        <h2 id="join-title">Become a member</h2>
+        <p class="lead">Plot holders get a bed, a locker and first pick of the library. Visitors are welcome to borrow up to two packets a season without a plot.</p>
+        <p>Tell us a little about yourself and any seed you would like to offer. A volunteer will reply within a week.</p>
+      </div>
+      <div>
+        <div class="form-card">
+          <form id="join-form" novalidate>
+            <div class="summary" id="errors" tabindex="-1" role="alert" hidden>
+              <p>Please fix these to send your request:</p>
+              <ul id="error-list"></ul>
+            </div>
+
+            <div class="form-grid">
+              <div class="field">
+                <label for="name">Full name</label>
+                <span class="hint" id="name-hint">As you would like volunteers to address you.</span>
+                <input class="field-input" id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-hint">
+                <span class="error" id="name-error" hidden></span>
+              </div>
+
+              <div class="field">
+                <label for="email">Email address</label>
+                <span class="hint" id="email-hint">We only use this to reply to your request.</span>
+                <input class="field-input" id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-hint">
+                <span class="error" id="email-error" hidden></span>
+              </div>
+
+              <div class="field">
+                <label for="role">I am a</label>
+                <select class="field-select field-input" id="role" name="role">
+                  <option>Visitor</option>
+                  <option>Plot holder</option>
+                  <option>Volunteer</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="offer">Seed you would like to offer <span class="muted">(optional)</span></label>
+                <span class="hint" id="offer-hint">Name the varieties and roughly how many packets you can bring.</span>
+                <textarea class="field-textarea" id="offer" name="offer" rows="4" aria-describedby="offer-hint"></textarea>
+              </div>
+
+              <div class="field">
+                <div class="check">
+                  <input type="checkbox" id="consent" name="consent" required aria-describedby="consent-error">
+                  <label for="consent">I agree to the library's seed-sharing guidelines, including returning seed from healthy plants.</label>
+                </div>
+                <span class="error" id="consent-error" hidden>Tick the box to agree to the seed-sharing guidelines.</span>
+              </div>
+            </div>
+
+            <button class="btn btn-primary" type="submit">Send my request</button>
+            <p class="status" id="form-status" role="status"></p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="band" aria-labelledby="faq-title">
+    <div class="wrap">
+      <p class="eyebrow">Questions</p>
+      <h2 id="faq-title">Frequently asked</h2>
+      <div class="faq">
+        <details>
+          <summary>Do I need a plot to borrow seed?</summary>
+          <div><p>No. Visitors can borrow up to two packets per season. Plot holders can borrow up to three and get first pick of new arrivals.</p></div>
+        </details>
+        <details>
+          <summary>What if my seed does not come up?</summary>
+          <div><p>Tell a seed keeper at the desk or note it on the packet card. Failed varieties are useful information too, and you will not be asked to return seed from a crop that failed.</p></div>
+        </details>
+        <details>
+          <summary>How do I keep varieties from crossing?</summary>
+          <div><p>Some crops, such as squash and corn, cross easily. Our seed keepers will show you isolation distances and hand-pollination at the seed-saving workshops.</p></div>
+        </details>
+        <details>
+          <summary>Can I donate seed I already have?</summary>
+          <div><p>Yes, please. Label it with the variety name, the year you saved it and the plant it came from. Unlabelled seed cannot go on the shelf.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer dark">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <p class="brand-light" style="font-family: var(--serif); font-size: 1.6rem; margin-bottom: .5rem;">Seed Swap</p>
+        <p>A volunteer-run community garden and seed library. Free to visit, open to everyone.</p>
+      </div>
+      <div>
+        <h2>Visit</h2>
+        <p>Riverside Community Garden<br>Mill Lane, Plot Row C</p>
+        <p>Seed desk: Saturdays, 09:00 to 13:00</p>
+      </div>
+      <div>
+        <h2>Contact</h2>
+        <p><a href="mailto:hello@seedswap.example">hello@seedswap.example</a></p>
+        <p><a href="#faq">Read the FAQ</a></p>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>&copy; 2026 Seed Swap</span>
+      <a href="#top">Back to top</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var SEEDS = [
+    { name: "Scarlet Runner Bean", latin: "Phaseolus coccineus", type: "Vegetables", sun: "Full sun", stock: 14,
+      note: "A climbing bean with red flowers that draw hummingbirds. Pick the pods young." },
+    { name: "Black Krim Tomato", latin: "Solanum lycopersicum", type: "Vegetables", sun: "Full sun", stock: 9,
+      note: "Dusky, smoky-flavoured fruit from a Crimean heirloom. Copes well with cooler summers." },
+    { name: "Lacinato Kale", latin: "Brassica oleracea", type: "Vegetables", sun: "Part shade", stock: 22,
+      note: "Dark, puckered leaves that overwinter well. Sow in late summer for an autumn crop." },
+    { name: "Painted Mountain Corn", latin: "Zea mays", type: "Grains", sun: "Full sun", stock: 6,
+      note: "Flint corn with mottled kernels for grinding and popping. Plant in blocks so it pollinates." },
+    { name: "Genovese Basil", latin: "Ocimum basilicum", type: "Herbs", sun: "Full sun", stock: 18,
+      note: "The classic pesto basil. Pinch the tips to keep the plant bushy and productive." },
+    { name: "German Chamomile", latin: "Matricaria chamomilla", type: "Herbs", sun: "Full sun", stock: 12,
+      note: "Daisy-like flowers for tea. Self-seeds readily, so one packet can last for years." },
+    { name: "Marigold 'Durango Red'", latin: "Tagetes", type: "Flowers", sun: "Full sun", stock: 25,
+      note: "Dense, dependable blooms that attract beneficial insects to the plot." },
+    { name: "Cosmos 'Sensation'", latin: "Cosmos bipinnatus", type: "Flowers", sun: "Full sun", stock: 17,
+      note: "Tall, airy flowers in pink and white. Deadhead for a longer show." },
+    { name: "Calendula 'Pacific Beauty'", latin: "Calendula officinalis", type: "Flowers", sun: "Full sun", stock: 20,
+      note: "Cheerful orange and gold petals that are edible and useful in home salves." }
+  ];
+
+  var list = document.getElementById("seed-list");
+  var search = document.getElementById("seed-search");
+  var count = document.getElementById("count");
+  var empty = document.getElementById("empty");
+  var radios = document.querySelectorAll('input[name="cat"]');
+  var items = [];
+
+  function el(tag, cls, text) {
+    var node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text != null) node.textContent = text;
+    return node;
+  }
+
+  SEEDS.forEach(function (s) {
+    var li = el("li");
+    var card = el("article", "packet");
+    card.appendChild(el("h3", null, s.name));
+    card.appendChild(el("p", "latin", s.latin));
+    card.appendChild(el("p", "note", s.note));
+    var meta = el("div", "meta");
+    meta.appendChild(el("span", "tag", s.type));
+    meta.appendChild(el("span", "tag", s.sun));
+    meta.appendChild(el("p", "stock", s.stock + " packets on the shelf"));
+    card.appendChild(meta);
+    li.appendChild(card);
+    list.appendChild(li);
+    items.push({ li: li, s: s, text: (s.name + " " + s.latin + " " + s.type + " " + s.sun + " " + s.note).toLowerCase() });
+  });
+
+  function selectedType() {
+    for (var i = 0; i < radios.length; i++) if (radios[i].checked) return radios[i].value;
+    return "All";
+  }
+
+  function applyFilters() {
+    var q = search.value.trim().toLowerCase();
+    var type = selectedType();
+    var shown = 0;
+    items.forEach(function (it) {
+      var ok = (type === "All" || it.s.type === type) && (q === "" || it.text.indexOf(q) !== -1);
+      it.li.hidden = !ok;
+      if (ok) shown++;
+    });
+    count.textContent = "Showing " + shown + " of " + SEEDS.length + " varieties";
+    empty.hidden = shown > 0;
+  }
+
+  search.addEventListener("input", applyFilters);
+  for (var r = 0; r < radios.length; r++) radios[r].addEventListener("change", applyFilters);
+  applyFilters();
+
+  // Join form: validate in script, show errors in a summary and beside each field.
+  var form = document.getElementById("join-form");
+  var errBox = document.getElementById("errors");
+  var errList = document.getElementById("error-list");
+  var status = document.getElementById("form-status");
+
+  var fields = [
+    { id: "name", hint: "name-hint", err: "name-error", msg: "Enter your full name.",
+      ok: function (f) { return f.value.trim().length > 0; } },
+    { id: "email", hint: "email-hint", err: "email-error", msg: "Enter an email address such as name@example.com.",
+      ok: function (f) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.value.trim()); } },
+    { id: "consent", hint: null, err: "consent-error", msg: "Tick the box to agree to the seed-sharing guidelines.",
+      ok: function (f) { return f.checked; } }
+  ];
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var problems = [];
+
+    fields.forEach(function (d) {
+      var input = document.getElementById(d.id);
+      var errEl = document.getElementById(d.err);
+      var valid = d.ok(input);
+      errEl.hidden = valid;
+      if (!valid) errEl.textContent = d.msg;
+      input.setAttribute("aria-invalid", valid ? "false" : "true");
+      input.setAttribute("aria-describedby", [d.hint, valid ? null : d.err].filter(Boolean).join(" "));
+      if (!valid) problems.push({ id: d.id, msg: d.msg });
+    });
+
+    if (problems.length) {
+      errList.replaceChildren();
+      problems.forEach(function (p) {
+        var li = el("li");
+        var a = el("a", null, p.msg);
+        a.href = "#" + p.id;
+        li.appendChild(a);
+        errList.appendChild(li);
+      });
+      errBox.hidden = false;
+      status.textContent = "";
+      errBox.focus();
+      return;
+    }
+
+    errBox.hidden = true;
+    var name = document.getElementById("name").value.trim();
+    var email = document.getElementById("email").value.trim();
+    form.reset();
+    status.textContent = "Thank you, " + name + ". Your request is in. A volunteer will reply to " + email + " within a week.";
+  });
+})();
+</script>
+</body>
+</html>

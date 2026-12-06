@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FixItNow</title>
+<meta name="description" content="Book a licensed plumber or electrician on demand. Upfront pricing, vetted professionals, and arrival windows you can see.">
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #F6F1E8;
+    --surface: #FFFDF9;
+    --ink: #13203A;
+    --muted: #4D5566;
+    --accent: #9A4A12;
+    --line: #E2D8C8;
+    --btn-bg: #9A4A12;
+    --btn-fg: #FFFFFF;
+    --btn-hover: #7E3A0C;
+    --focus: #1D4ED8;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 400 1rem/1.6 var(--sans);
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    overflow-x: hidden;
+  }
+  img, svg { max-width: 100%; }
+  h1, h2, h3 { line-height: 1.12; margin: 0 0 0.5em; font-weight: 600; }
+  h1 { font-family: var(--serif); font-size: clamp(2.2rem, 5.2vw, 4rem); letter-spacing: -0.02em; }
+  h2 { font-family: var(--serif); font-size: clamp(1.8rem, 3.6vw, 2.75rem); letter-spacing: -0.015em; }
+  h3 { font-size: 1.2rem; }
+  p { margin: 0 0 1em; }
+  a { color: var(--accent); text-underline-offset: 0.2em; }
+  a:hover { text-decoration-thickness: 2px; }
+
+  .skip {
+    position: absolute; left: 16px; top: -100px; z-index: 100;
+    background: var(--ink); color: #FFFFFF; padding: 10px 16px; border-radius: 8px;
+    font-weight: 600; text-decoration: none;
+  }
+  .skip:focus { top: 12px; }
+
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
+
+  .wrap { max-width: 1160px; margin: 0 auto; }
+  .eyebrow {
+    font-size: 0.8rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--accent); margin: 0 0 14px;
+  }
+  .lede { font-size: clamp(1.05rem, 1.6vw, 1.2rem); color: var(--muted); max-width: 40rem; }
+
+  /* Header */
+  .site-header {
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+    position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20;
+  }
+  .site-header .wrap {
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+    gap: 12px 24px; padding-block: 14px;
+  }
+  .logo { font-family: var(--serif); font-size: 1.6rem; font-weight: 600; color: var(--ink); text-decoration: none; letter-spacing: -0.02em; }
+  .logo span { color: var(--accent); }
+  .nav-links { display: flex; flex-wrap: wrap; gap: 6px 22px; list-style: none; margin: 0; padding: 0; }
+  .nav-links a { color: var(--ink); text-decoration: none; font-weight: 500; padding: 4px 0; }
+  .nav-links a:hover { text-decoration: underline; text-underline-offset: 0.25em; }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 48px; padding: 12px 22px; border-radius: 999px; border: 0;
+    background: var(--btn-bg); color: var(--btn-fg);
+    font: 600 1rem/1 var(--sans); text-decoration: none; cursor: pointer;
+    transition: background-color 160ms ease, transform 160ms ease;
+  }
+  .btn:hover { background: var(--btn-hover); }
+  .btn:active { transform: translateY(1px); }
+  .btn-ghost {
+    background: transparent; color: var(--ink);
+    box-shadow: inset 0 0 0 1.5px var(--ink);
+  }
+  .btn-ghost:hover { background: var(--ink); color: var(--bg); }
+
+  /* Hero */
+  .hero { padding-block: clamp(40px, 7vw, 88px); }
+  .hero-grid {
+    display: grid; gap: 48px; align-items: center;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  }
+  .hero h1 em { font-style: italic; color: var(--accent); }
+  .book {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 20px;
+    padding: clamp(20px, 3vw, 32px); box-shadow: 0 24px 60px -30px rgba(19, 32, 58, 0.35);
+  }
+  .book h2 { font-size: 1.5rem; font-family: var(--sans); font-weight: 650; letter-spacing: 0; }
+  .field { display: grid; gap: 6px; margin-bottom: 16px; }
+  .field label { font-weight: 600; font-size: 0.95rem; }
+  .field input, .field select {
+    font: 400 1rem/1.4 var(--sans); color: var(--ink); background: #FFFFFF;
+    border: 1.5px solid #8A8170; border-radius: 10px; padding: 12px 14px; min-height: 48px; width: 100%;
+  }
+  .field input:focus, .field select:focus { border-color: var(--focus); outline: 3px solid var(--focus); outline-offset: 2px; }
+  .hint { font-size: 0.875rem; color: var(--muted); margin: 0; }
+  .book .btn { width: 100%; margin-top: 4px; }
+  .status { min-height: 1.5em; margin: 14px 0 0; font-weight: 600; color: var(--ink); }
+
+  .live-card {
+    margin-top: 28px; background: var(--ink); color: #F3EEE4; border-radius: 16px; padding: 18px 20px;
+    display: flex; gap: 14px; align-items: center;
+  }
+  .avatar {
+    flex: none; width: 44px; height: 44px; border-radius: 50%; background: #F2B878; color: #0E1A2B;
+    display: grid; place-items: center; font-weight: 700;
+  }
+  .live-card strong { display: block; }
+  .live-card span { color: #C3CAD6; font-size: 0.92rem; }
+  .eta { margin-left: auto; text-align: right; flex: none; }
+  .eta b { display: block; font-family: var(--serif); font-size: 1.6rem; color: #F2B878; font-weight: 600; }
+
+  .stats {
+    display: flex; flex-wrap: wrap; gap: 14px 36px; list-style: none; padding: 0; margin: 40px 0 0;
+    border-top: 1px solid var(--line); padding-top: 24px;
+  }
+  .stats li { min-width: 0; }
+  .stats b { display: block; font-family: var(--serif); font-size: 2rem; font-weight: 600; }
+  .stats span { color: var(--muted); font-size: 0.92rem; }
+
+  /* Sections */
+  section.band { padding-block: clamp(64px, 9vw, 112px); }
+  .band-alt { background: var(--surface); border-block: 1px solid var(--line); }
+  .section-head { display: grid; gap: 12px; margin-bottom: 48px; max-width: 46rem; }
+
+  .cards { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); list-style: none; padding: 0; margin: 0; }
+  .card {
+    background: var(--bg); border: 1px solid var(--line); border-radius: 18px; padding: 28px;
+    display: flex; flex-direction: column; min-width: 0; height: 100%;
+  }
+  .card .tag { font-size: 0.85rem; font-weight: 700; color: var(--accent); margin-bottom: 14px; }
+  .card p { color: var(--muted); }
+  .card .price { margin-top: auto; padding-top: 16px; border-top: 1px solid var(--line); font-weight: 600; }
+
+  .steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 28px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+  .steps li { min-width: 0; }
+  .num {
+    display: inline-grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; margin-bottom: 18px;
+    background: var(--ink); color: #FFFFFF; font-family: var(--serif); font-size: 1.1rem; font-weight: 600;
+  }
+  .steps p { color: var(--muted); margin: 0; }
+
+  /* Dark band (pros + footer) */
+  .band-dark {
+    --bg: #0E1A2B; --surface: #16243A; --ink: #F3EEE4; --muted: #C3CAD6; --accent: #F2B878;
+    --btn-bg: #F2B878; --btn-fg: #0E1A2B; --btn-hover: #FFD9A6; --focus: #F2B878; --line: #2A3B57;
+    background: var(--bg); color: var(--ink);
+  }
+  .band-dark .btn-ghost { box-shadow: inset 0 0 0 1.5px #F3EEE4; color: #F3EEE4; }
+  .band-dark .btn-ghost:hover { background: #F3EEE4; color: #0E1A2B; }
+  .split { display: grid; gap: 48px; align-items: center; grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr); }
+  .checks { list-style: none; padding: 0; margin: 0 0 28px; display: grid; gap: 14px; }
+  .checks li { padding-left: 34px; position: relative; color: var(--muted); }
+  .checks li::before {
+    content: ""; position: absolute; left: 0; top: 0.35em; width: 20px; height: 20px; border-radius: 50%;
+    background: var(--accent);
+    -webkit-mask: radial-gradient(circle, transparent 0 4px, #000 4.5px);
+            mask: radial-gradient(circle, transparent 0 4px, #000 4.5px);
+  }
+  .checks li strong { color: var(--ink); }
+  .earn {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 32px;
+  }
+  .earn dl { margin: 0; display: grid; gap: 18px; }
+  .earn dt { color: var(--muted); font-size: 0.92rem; }
+  .earn dd { margin: 0; font-family: var(--serif); font-size: 2.4rem; font-weight: 600; color: var(--accent); }
+
+  /* Pricing */
+  .plans { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); list-style: none; padding: 0; margin: 0; }
+  .plan { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 32px; display: flex; flex-direction: column; min-width: 0; }
+  .plan.featured { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .plan.featured p, .plan.featured li { color: #D8D2C6; }
+  .plan.featured .btn { background: #F2B878; color: #13203A; }
+  .plan.featured .btn:hover { background: #FFD9A6; }
+  .plan .amount { font-family: var(--serif); font-size: 2.8rem; font-weight: 600; margin: 8px 0 4px; }
+  .plan .amount small { font-family: var(--sans); font-size: 0.95rem; font-weight: 500; }
+  .plan ul { list-style: none; padding: 0; margin: 20px 0 28px; display: grid; gap: 10px; }
+  .plan li { color: var(--muted); padding-left: 24px; position: relative; }
+  .plan li::before { content: "+"; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
+  .plan.featured li::before { color: #F2B878; }
+  .plan .btn { margin-top: auto; }
+
+  /* Testimonials */
+  .quotes { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); margin: 0; padding: 0; list-style: none; }
+  .quotes blockquote { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 28px; height: 100%; }
+  .quotes p { font-family: var(--serif); font-size: 1.2rem; line-height: 1.4; color: var(--ink); }
+  .quotes footer { color: var(--muted); font-size: 0.92rem; }
+
+  /* FAQ */
+  .faq { max-width: 52rem; }
+  .faq details { border-bottom: 1px solid var(--line); padding-block: 4px; }
+  .faq details:first-child { border-top: 1px solid var(--line); }
+  .faq summary {
+    cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 16px;
+    align-items: center; min-height: 56px; font-weight: 600; font-size: 1.05rem;
+  }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after {
+    content: "+"; flex: none; width: 36px; height: 36px; border-radius: 50%;
+    display: grid; place-items: center; background: var(--ink); color: var(--bg); font-weight: 500; font-size: 1.2rem;
+  }
+  .faq details[open] summary::after { content: "–"; }
+  .faq details p { color: var(--muted); padding-bottom: 16px; margin: 0; }
+
+  /* Final CTA */
+  .closer {
+    background: var(--accent); color: #FFFFFF; border-radius: 28px; padding: clamp(32px, 6vw, 64px);
+    display: grid; gap: 24px; align-items: center; grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .closer h2 { color: #FFFFFF; margin: 0; }
+  .closer p { color: #FBEBDD; margin: 8px 0 0; }
+  .closer .btn { background: #FFFFFF; color: #7E3A0C; }
+  .closer .btn:hover { background: #F6F1E8; }
+  .closer :focus-visible { outline-color: #FFFFFF; }
+
+  /* Footer */
+  .site-footer { padding-block: 56px 32px; }
+  .foot-grid { display: grid; gap: 32px; grid-template-columns: 2fr repeat(2, minmax(0, 1fr)); }
+  .foot-grid h2 { font-family: var(--sans); font-size: 0.85rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+  .foot-grid ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .foot-grid a { color: var(--ink); text-decoration: none; }
+  .foot-grid a:hover { text-decoration: underline; }
+  .foot-base { margin-top: 48px; padding-top: 20px; border-top: 1px solid #2A3B57; color: #C3CAD6; font-size: 0.9rem; }
+
+  /* Layout breakpoints */
+  @media (max-width: 860px) {
+    .hero-grid, .split, .closer { grid-template-columns: minmax(0, 1fr); }
+    .foot-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .foot-grid > :first-child { grid-column: 1 / -1; }
+  }
+  @media (max-width: 480px) {
+    .foot-grid { grid-template-columns: minmax(0, 1fr); }
+    .eta { display: none; }
+    .btn { white-space: normal; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="FixItNow home">Fix<span>It</span>Now</a>
+    <nav aria-label="Primary">
+      <ul class="nav-links">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#pros">Become a pro</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Plumbing and electrical, on demand</p>
+        <h1 id="hero-title">A licensed pro at your door, <em>today.</em></h1>
+        <p class="lede">Leaks, dead outlets, tripped breakers, and water heaters, handled by vetted plumbers and electricians. You see the price before you book and the arrival window before they leave the van.</p>
+        <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:8px;">
+          <a class="btn" href="#book">Book a pro now</a>
+          <a class="btn btn-ghost" href="#pricing">See pricing</a>
+        </div>
+
+        <ul class="stats" aria-label="Key figures">
+          <li><b>2 hr</b><span>median arrival window</span></li>
+          <li><b>4.9/5</b><span>average customer rating</span></li>
+          <li><b>100%</b><span>licensed and insured pros</span></li>
+        </ul>
+      </div>
+
+      <div>
+        <form class="book" id="book" aria-labelledby="book-title" novalidate>
+          <h2 id="book-title">Get a price in 30 seconds</h2>
+          <div class="field">
+            <label for="service">What do you need?</label>
+            <select id="service" name="service" required>
+              <option value="">Choose a service</option>
+              <option>Leak or blocked drain</option>
+              <option>Water heater repair</option>
+              <option>Outlet, switch or breaker</option>
+              <option>EV charger install</option>
+              <option>Not sure yet</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="zip">Postcode or ZIP</label>
+            <input id="zip" name="zip" type="text" inputmode="text" autocomplete="postal-code" aria-describedby="zip-hint" required>
+            <p class="hint" id="zip-hint">We use this to find pros who can reach you within the window.</p>
+          </div>
+          <button class="btn" type="submit">Find my pro</button>
+          <p class="status" id="form-status" role="status"></p>
+        </form>
+
+        <div class="live-card" aria-label="Example booking">
+          <div class="avatar" aria-hidden="true">JE</div>
+          <div>
+            <strong>Electrician assigned</strong>
+            <span>Licensed, insured, 412 jobs this year</span>
+          </div>
+          <div class="eta">
+            <span>Arriving in</span>
+            <b>18 min</b>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band-alt" id="services" aria-labelledby="services-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Services</p>
+        <h2 id="services-title">Everything in the house that carries water or current.</h2>
+        <p class="lede">Every job starts with a fixed call-out fee that you approve in the app before a pro is dispatched.</p>
+      </div>
+      <ul class="cards">
+        <li class="card">
+          <p class="tag">Plumbing</p>
+          <h3>Leaks and blockages</h3>
+          <p>Burst pipes, running toilets, slow drains and hidden leaks, located and repaired on the same visit.</p>
+          <p class="price">From $89 call-out</p>
+        </li>
+        <li class="card">
+          <p class="tag">Plumbing</p>
+          <h3>Water heaters</h3>
+          <p>Diagnosis, repair and same-day replacement for tank and tankless units, with haul-away included.</p>
+          <p class="price">From $129 call-out</p>
+        </li>
+        <li class="card">
+          <p class="tag">Electrical</p>
+          <h3>Outlets and breakers</h3>
+          <p>Dead outlets, flickering lights, tripped breakers and safety upgrades such as GFCI and AFCI protection.</p>
+          <p class="price">From $95 call-out</p>
+        </li>
+        <li class="card">
+          <p class="tag">Electrical</p>
+          <h3>EV chargers</h3>
+          <p>Level 2 charger installs with permit handling, load assessment and a clean, labelled panel afterwards.</p>
+          <p class="price">Quoted on site</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band" id="how" aria-labelledby="how-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">How it works</p>
+        <h2 id="how-title">Three steps from problem to fixed.</h2>
+      </div>
+      <ol class="steps">
+        <li>
+          <span class="num" aria-hidden="true">01</span>
+          <h3>Describe the problem</h3>
+          <p>Pick a service, add a photo if you have one, and see a fixed call-out price before you commit.</p>
+        </li>
+        <li>
+          <span class="num" aria-hidden="true">02</span>
+          <h3>Watch your pro arrive</h3>
+          <p>You get a two-hour arrival window and live tracking. Your pro's licence and insurance are shown on the booking.</p>
+        </li>
+        <li>
+          <span class="num" aria-hidden="true">03</span>
+          <h3>Pay only when it's done</h3>
+          <p>Approve the final quote on site. Everything is itemised, with a written guarantee on parts and labour.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band band-dark" id="pros" aria-labelledby="pros-title">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">For professionals</p>
+        <h2 id="pros-title">Keep your calendar full and your invoices fast.</h2>
+        <p class="lede" style="color:#C3CAD6;">FixItNow brings you pre-qualified jobs in your postcode, handles scheduling and payments, and pays out weekly.</p>
+        <ul class="checks">
+          <li><strong>Qualified leads only.</strong> Every job is pre-screened and priced before it reaches you.</li>
+          <li><strong>Paid weekly.</strong> Payouts land every Friday, with no chasing of invoices.</li>
+          <li><strong>You set the hours.</strong> Accept the jobs that fit your van and your week.</li>
+        </ul>
+        <a class="btn" href="#apply">Apply as a pro</a>
+      </div>
+      <aside class="earn" aria-labelledby="earn-title">
+        <h3 id="earn-title" style="font-family:var(--sans); font-size:1rem; color:#C3CAD6; font-weight:600; margin-bottom:20px;">Average pro earnings, last 90 days</h3>
+        <dl>
+          <div><dt>Per completed job</dt><dd>$212</dd></div>
+          <div><dt>Weekly payout</dt><dd>$1,840</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <section class="band" id="pricing" aria-labelledby="pricing-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Pricing</p>
+        <h2 id="pricing-title">No surprise bills. Pick the plan that fits.</h2>
+        <p class="lede">Pay per job, or join a membership for priority dispatch and reduced call-out fees.</p>
+      </div>
+      <ul class="plans">
+        <li class="plan">
+          <h3>Pay as you go</h3>
+          <p>For the occasional emergency.</p>
+          <div class="amount">$89<small> call-out</small></div>
+          <ul>
+            <li>Licensed pro within 2 hours</li>
+            <li>Itemised quote before work starts</li>
+            <li>30-day workmanship guarantee</li>
+          </ul>
+          <a class="btn btn-ghost" href="#book">Book a pro</a>
+        </li>
+        <li class="plan featured">
+          <h3>Home Plan</h3>
+          <p>For homeowners who want it sorted.</p>
+          <div class="amount">$29<small> / month</small></div>
+          <ul>
+            <li>Call-out fee waived on every visit</li>
+            <li>Priority dispatch, same-day slots</li>
+            <li>Annual safety check of panel and water heater</li>
+          </ul>
+          <a class="btn" href="#book">Start free trial</a>
+        </li>
+        <li class="plan">
+          <h3>Landlord Plan</h3>
+          <p>For portfolios of two or more properties.</p>
+          <div class="amount">$79<small> / month</small></div>
+          <ul>
+            <li>Up to 5 properties on one account</li>
+            <li>Dedicated coordinator for tenant calls</li>
+            <li>Consolidated monthly invoice</li>
+          </ul>
+          <a class="btn btn-ghost" href="#book">Talk to sales</a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band band-alt" aria-labelledby="quotes-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Customer stories</p>
+        <h2 id="quotes-title">Fixed the same day, and nobody argued about the bill.</h2>
+      </div>
+      <ul class="quotes">
+        <li>
+          <blockquote>
+            <p>“The electrician arrived inside the window, showed me the fault on his tablet, and quoted before touching anything.”</p>
+            <footer>Homeowner, Columbus</footer>
+          </blockquote>
+        </li>
+        <li>
+          <blockquote>
+            <p>“Our water heater died on a Sunday. A plumber was in the house within the hour and the replacement was done by dinner.”</p>
+            <footer>Landlord, Portland</footer>
+          </blockquote>
+        </li>
+        <li>
+          <blockquote>
+            <p>“I liked that the price was fixed in the app. No hourly meter running while they looked for the problem.”</p>
+            <footer>Renter, Austin</footer>
+          </blockquote>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band" id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">FAQ</p>
+        <h2 id="faq-title">Questions, answered.</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>Are the pros licensed and insured?</summary>
+          <p>Yes. Every pro uploads a current licence and proof of liability insurance, and we check both before their first job. The licence number appears on your booking.</p>
+        </details>
+        <details>
+          <summary>What does the call-out fee cover?</summary>
+          <p>The call-out covers travel and diagnosis. If you approve the repair, that fee is credited against the final bill. You always see the total before work begins.</p>
+        </details>
+        <details>
+          <summary>Do you work outside of business hours?</summary>
+          <p>Yes. Emergency dispatch runs around the clock for leaks, no-power situations and gas-adjacent electrical faults. Emergency call-outs carry a published surcharge.</p>
+        </details>
+        <details>
+          <summary>Can I cancel a booking?</summary>
+          <p>Cancel free of charge up to one hour before the arrival window. Later cancellations carry the call-out fee.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="final-title" style="padding-top:0;">
+    <div class="wrap">
+      <div class="closer">
+        <div>
+          <h2 id="final-title">Something is leaking or sparking?</h2>
+          <p>Get a licensed pro on the way with a price you approved first.</p>
+        </div>
+        <a class="btn" href="#book">Book a pro now</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="band-dark site-footer" id="apply">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <p class="logo" style="color:#F3EEE4;">Fix<span style="color:#F2B878;">It</span>Now</p>
+        <p style="color:#C3CAD6; max-width:24rem;">On-demand plumbing and electrical work, with fixed prices and licensed professionals.</p>
+      </div>
+      <nav aria-labelledby="foot-services">
+        <h2 id="foot-services">Services</h2>
+        <ul>
+          <li><a href="#services">Plumbing</a></li>
+          <li><a href="#services">Electrical</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="foot-company">
+        <h2 id="foot-company">Company</h2>
+        <ul>
+          <li><a href="#pros">Become a pro</a></li>
+          <li><a href="#faq">Help centre</a></li>
+          <li><a href="#top">Back to top</a></li>
+        </ul>
+      </nav>
+    </div>
+    <p class="foot-base">© 2026 FixItNow. Licensed and insured professionals in participating areas.</p>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var form = document.getElementById('book');
+    var status = document.getElementById('form-status');
+    var service = document.getElementById('service');
+    var zip = document.getElementById('zip');
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      status.textContent = '';
+      if (!service.value) {
+        service.setAttribute('aria-invalid', 'true');
+        service.focus();
+        status.textContent = 'Choose the service you need.';
+        return;
+      }
+      service.removeAttribute('aria-invalid');
+      if (!zip.value.trim()) {
+        zip.setAttribute('aria-invalid', 'true');
+        zip.focus();
+        status.textContent = 'Enter a postcode or ZIP code.';
+        return;
+      }
+      zip.removeAttribute('aria-invalid');
+      status.textContent = 'Thanks. We are matching a pro near ' + zip.value.trim() + '.';
+    });
+  })();
+</script>
+</body>
+</html>

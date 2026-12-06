@@ -45,8 +45,8 @@ function readA11y() {
   const cost = obj(raw.cost_per_page);
   const h = obj(raw.heldout);
   const r8 = obj(raw.round8);
-  const round8 = ["requests", "axe_clean_loop", "axe_clean_polira", "unverifiable_pages_loop", "unverifiable_pages_polira", "p"].every((k) => num(r8[k]) !== null)
-    ? { n: num(r8.requests)!, loopClean: num(r8.axe_clean_loop)!, polClean: num(r8.axe_clean_polira)!, loopUnv: num(r8.unverifiable_pages_loop)!, polUnv: num(r8.unverifiable_pages_polira)!, p: num(r8.p)! }
+  const round8 = ["requests", "axe_clean_loop", "axe_clean_polira", "unverifiable_pages_loop", "unverifiable_pages_polira", "unverifiable_pages_loop_shown", "p"].every((k) => num(r8[k]) !== null)
+    ? { n: num(r8.requests)!, loopClean: num(r8.axe_clean_loop)!, polClean: num(r8.axe_clean_polira)!, loopUnv: num(r8.unverifiable_pages_loop)!, polUnv: num(r8.unverifiable_pages_polira)!, shownUnv: num(r8.unverifiable_pages_loop_shown)!, p: num(r8.p)! }
     : null;
   const heldout = ["requests", "asked_clean", "axe_loop_clean", "polira_clean", "polira_fixed_clean", "cost_axe_loop", "cost_polira"].every((k) => num(h[k]) !== null)
     ? { n: num(h.requests)!, asked: num(h.asked_clean)!, loop: num(h.axe_loop_clean)!, polira: num(h.polira_clean)!, fixed: num(h.polira_fixed_clean)!, costLoop: num(h.cost_axe_loop)!, costPolira: num(h.cost_polira)! }
@@ -147,7 +147,7 @@ export default function A11yProof() {
       )}
       {round8 && (
         <p className="mt-6 max-w-[70ch] text-pretty text-[15px] leading-relaxed text-ink-soft">
-          <strong className="font-semibold text-cream">One more test, plan fixed before the run.</strong> On {round8.n} fresh requests the axe-core loop and Polira both left {round8.loopClean === round8.polClean ? `all ${round8.loopClean}` : `${round8.loopClean} and ${round8.polClean}`} pages with no serious violation. Polira&rsquo;s pages left less contrast that axe-core could not check by itself ({round8.polUnv} of {round8.n} pages had some, against {round8.loopUnv} for the loop). That points the same way as the round before, but p = {round8.p.toFixed(3)} misses the 0.05 bar we set, so we call it suggestive, not shown. Details: docs/AB-RESULTS.md, round 8.
+          <strong className="font-semibold text-cream">One more test, plan fixed before the run.</strong> On {round8.n} fresh requests the axe-core loop and Polira both left {round8.loopClean === round8.polClean ? `all ${round8.loopClean}` : `${round8.loopClean} and ${round8.polClean}`} pages with no serious violation. Polira&rsquo;s pages left less contrast that axe-core could not check by itself ({round8.polUnv} of {round8.n} pages had some, against {round8.loopUnv} for the loop). p = {round8.p.toFixed(3)} misses the 0.05 bar we set, and when we showed the axe loop those items too, only {round8.shownUnv} of {round8.n} of its pages had any, at about a third of Polira&rsquo;s cost. So we claim no accuracy edge here. Details: docs/AB-RESULTS.md, round 8.
         </p>
       )}
       <p className="mt-6 max-w-[70ch] text-pretty text-[14px] leading-relaxed text-muted">

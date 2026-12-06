@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sunlit Solar</title>
+<meta name="description" content="Sunlit designs, installs and maintains rooftop solar for homeowners.">
+<style>
+:root {
+  --bg: #FBF7EF;
+  --surface: #F3EBDB;
+  --fg: #17150F;
+  --muted: #4E4A40;
+  --line: #D9CDB4;
+  --field-line: #6E6557;
+  --accent: #8A4B00;
+  --sun: #F5B82E;
+  --deep: #0F3D2E;
+  --deep-fg: #FBF7EF;
+  --deep-muted: #C4D3C2;
+  --focus: #17150F;
+  --focus-on-deep: #F5B82E;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 1rem/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  overflow-x: hidden;
+}
+img, svg { max-width: 100%; }
+h1, h2, h3 { font-family: Georgia, "Iowan Old Style", "Palatino Linotype", serif; font-weight: 500; line-height: 1.15; margin: 0 0 .5em; }
+h1 { font-size: clamp(2.5rem, 6.2vw, 4.6rem); letter-spacing: -.02em; }
+h2 { font-size: clamp(2rem, 4vw, 2.9rem); letter-spacing: -.01em; }
+h3 { font-size: 1.3rem; }
+p { margin: 0 0 1em; max-width: 62ch; }
+a { color: var(--accent); text-underline-offset: .2em; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
+.wrap { max-width: 1160px; margin-inline: auto; }
+.eyebrow { font-size: .8rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin: 0 0 1rem; }
+section { padding-block: clamp(4rem, 9vw, 7.5rem); }
+.lead { font-size: clamp(1.1rem, 1.8vw, 1.25rem); color: var(--muted); }
+
+/* skip link */
+.skip { position: absolute; left: 16px; top: -100px; background: var(--sun); color: var(--fg); padding: .6rem 1rem; border-radius: 999px; font-weight: 700; z-index: 50; text-decoration: none; }
+.skip:focus { top: 12px; }
+
+/* buttons */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 44px; padding: .7rem 1.3rem; border-radius: 999px; border: 2px solid transparent; font-family: inherit; font-size: 1rem; font-weight: 600; line-height: 1.2; text-decoration: none; cursor: pointer; transition: transform .2s ease; }
+.btn:hover { transform: translateY(-1px); }
+.btn-ink { background: var(--fg); color: var(--bg); }
+.btn-ink:hover { background: #2B281F; }
+.btn-sun { background: var(--sun); color: var(--fg); }
+.btn-sun:hover { background: #E9AA1C; }
+.btn-ghost { background: transparent; color: var(--fg); border-color: var(--fg); }
+
+/* header */
+.top { background: var(--bg); border-bottom: 1px solid var(--line); }
+.bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1.5rem; padding-block: 1rem; }
+.logo { display: inline-flex; align-items: center; gap: .6rem; font-family: Georgia, serif; font-size: 1.5rem; color: var(--fg); text-decoration: none; letter-spacing: -.01em; }
+.nav ul { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; list-style: none; margin: 0; padding: 0; }
+.nav a { display: inline-block; padding: .5rem 0; color: var(--fg); text-decoration: none; font-weight: 500; }
+.nav a:hover { text-decoration: underline; text-underline-offset: .25em; }
+
+/* hero */
+.hero { padding-block: clamp(3rem, 7vw, 6rem); }
+.hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+.hero-grid > * { min-width: 0; }
+.hero-copy .lead { margin-bottom: 2rem; }
+.hero-art { background: var(--deep); border-radius: 28px; aspect-ratio: 1 / 1.05; display: grid; place-items: center; overflow: hidden; }
+.hero-art svg { width: min(82%, 380px); height: auto; }
+
+.check { margin-top: 2.25rem; background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 1.5rem; max-width: 560px; }
+.check h2 { font-size: 1.4rem; margin-bottom: .25rem; }
+.check p { color: var(--muted); font-size: .95rem; }
+.field { display: grid; gap: .35rem; margin-bottom: 1rem; }
+.field label, .legend { font-weight: 600; font-size: .95rem; }
+.hint { font-size: .875rem; color: var(--muted); }
+input[type="text"], input[type="email"], input[type="tel"], input[type="number"] {
+  width: 100%; min-height: 48px; padding: .6rem .9rem; font: inherit; color: var(--fg);
+  background: var(--bg); border: 1.5px solid var(--field-line); border-radius: 12px;
+}
+input::placeholder { color: var(--muted); opacity: 1; }
+input[aria-invalid="true"] { border-color: #A1281F; border-width: 2px; }
+.error { color: #8C1D16; font-size: .9rem; font-weight: 600; min-height: 1.2em; margin: 0; }
+.row { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
+.row .btn { flex: 1 1 200px; }
+.status { font-weight: 600; margin: .75rem 0 0; min-height: 1.5em; }
+.check-box { display: flex; gap: .6rem; align-items: flex-start; margin: .5rem 0 1rem; }
+.check-box input { width: 22px; height: 22px; margin-top: .2rem; accent-color: var(--fg); flex: 0 0 auto; }
+fieldset { border: 0; padding: 0; margin: 0 0 1rem; }
+.legend { padding: 0; margin-bottom: .4rem; }
+.choice { display: flex; gap: .5rem; align-items: center; margin-bottom: .4rem; min-height: 44px; }
+.choice input { width: 22px; height: 22px; accent-color: var(--fg); }
+
+/* stats */
+.facts { background: var(--fg); color: var(--bg); padding-block: 2.5rem; }
+.facts ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 1.5rem; }
+.facts strong { display: block; font-family: Georgia, serif; font-size: 1.6rem; font-weight: 500; color: var(--sun); }
+.facts span { color: var(--bg); }
+
+/* process */
+.steps { list-style: none; margin: 3rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.25rem; counter-reset: step; }
+.steps li { background: var(--surface); border-radius: 22px; padding: 2rem 1.75rem; position: relative; }
+.steps li::before { counter-increment: step; content: counter(step, decimal-leading-zero); display: inline-grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--sun); color: var(--fg); font-family: Georgia, serif; font-size: 1.1rem; font-weight: 600; margin-bottom: 1.25rem; }
+.steps p { color: var(--muted); margin: 0; }
+
+/* estimate */
+.estimate { background: var(--surface); }
+.est-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 4rem); align-items: start; }
+.est-grid > * { min-width: 0; }
+.est-card { background: var(--bg); border: 1px solid var(--line); border-radius: 24px; padding: clamp(1.5rem, 3vw, 2.25rem); }
+.result { display: block; margin-top: 1.25rem; padding: 1.25rem; background: var(--fg); color: var(--bg); border-radius: 16px; }
+.result .amount { display: block; font-family: Georgia, serif; font-size: 2.4rem; color: var(--sun); }
+.result small { color: var(--bg); display: block; margin-top: .35rem; }
+.est-grid ul { padding-left: 1.2rem; color: var(--muted); }
+.est-grid li { margin-bottom: .6rem; }
+
+/* why, dark band */
+.why { background: var(--deep); color: var(--deep-fg); }
+.why h2 { color: var(--deep-fg); }
+.why .eyebrow { color: var(--sun); }
+.why .lead { color: var(--deep-muted); }
+.why :focus-visible { outline-color: var(--focus-on-deep); }
+.perks { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.25rem; margin-top: 3rem; list-style: none; padding: 0; }
+.perks li { border-top: 1px solid #2E5D4D; padding-top: 1.25rem; }
+.perks h3 { color: var(--deep-fg); font-size: 1.2rem; }
+.perks p { color: var(--deep-muted); margin: 0; }
+
+/* faq */
+.faq-wrap { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(2rem, 5vw, 4rem); }
+.faq-wrap > * { min-width: 0; }
+details { border-bottom: 1px solid var(--line); padding-block: 1.1rem; }
+details:first-of-type { border-top: 1px solid var(--line); }
+summary { cursor: pointer; font-weight: 600; font-size: 1.08rem; min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 1rem; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; font-size: 1.5rem; line-height: 1; flex: 0 0 auto; }
+details[open] summary::after { content: "−"; }
+details p { color: var(--muted); margin: .6rem 0 0; }
+
+/* contact */
+.contact { background: var(--bg); border-top: 1px solid var(--line); }
+.contact-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(2rem, 5vw, 4rem); }
+.contact-grid > * { min-width: 0; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; }
+.form-grid .full { grid-column: 1 / -1; }
+.contact-facts { list-style: none; padding: 0; margin: 2rem 0 0; color: var(--muted); }
+.contact-facts li { margin-bottom: .5rem; }
+.contact-facts a { color: var(--fg); }
+
+/* footer */
+footer { background: var(--surface); border-top: 1px solid var(--line); padding-block: 2rem; color: var(--muted); font-size: .92rem; }
+footer .bar { padding-block: 0; }
+footer ul { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; list-style: none; padding: 0; margin: 0; }
+footer a { color: var(--fg); }
+
+/* sun art motion */
+.rays { transform-origin: 50% 50%; }
+@media (prefers-reduced-motion: no-preference) {
+  .rays { animation: spin 60s linear infinite; }
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* responsive */
+@media (max-width: 860px) {
+  .hero-grid, .est-grid, .faq-wrap, .contact-grid { grid-template-columns: 1fr; }
+  .hero-art { order: -1; aspect-ratio: 4 / 3; }
+}
+@media (max-width: 480px) {
+  .form-grid { grid-template-columns: 1fr; }
+  .btn { width: 100%; }
+  .row .btn { flex-basis: 100%; }
+}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap bar">
+    <a class="logo" href="#top" aria-label="Sunlit Solar, home">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true" focusable="false">
+        <circle cx="17" cy="17" r="8" fill="#F5B82E"/>
+        <g stroke="#17150F" stroke-width="2.4" stroke-linecap="round">
+          <line x1="17" y1="2" x2="17" y2="5"/><line x1="17" y1="29" x2="17" y2="32"/>
+          <line x1="2" y1="17" x2="5" y2="17"/><line x1="29" y1="17" x2="32" y2="17"/>
+          <line x1="6.2" y1="6.2" x2="8.3" y2="8.3"/><line x1="25.7" y1="25.7" x2="27.8" y2="27.8"/>
+          <line x1="6.2" y1="27.8" x2="8.3" y2="25.7"/><line x1="25.7" y1="8.3" x2="27.8" y2="6.2"/>
+        </g>
+      </svg>
+      Sunlit
+    </a>
+    <nav class="nav" aria-label="Main">
+      <ul>
+        <li><a href="#process">How it works</a></li>
+        <li><a href="#estimate">Estimate</a></li>
+        <li><a href="#why">Why Sunlit</a></li>
+        <li><a href="#faq">Questions</a></li>
+        <li><a href="#quote">Get a quote</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" id="top" style="padding-top: clamp(3rem, 7vw, 6rem);">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Rooftop solar for homeowners</p>
+        <h1>Your roof, quietly paying you back.</h1>
+        <p class="lead">Sunlit designs, installs and maintains solar systems for homes. We handle the permits, the paperwork and the utility sign-off, so you get one team from first survey to first kilowatt-hour.</p>
+        <div class="row">
+          <a class="btn btn-ink" href="#quote">Get a free roof survey</a>
+          <a class="btn btn-ghost" href="#process">See how it works</a>
+        </div>
+
+        <form class="check" id="address-form" novalidate>
+          <h2>Check your roof's sun</h2>
+          <p>Enter your street address and we will look at how much sun your roof gets.</p>
+          <div class="field">
+            <label for="hero-address">Street address</label>
+            <input type="text" id="hero-address" name="address" autocomplete="street-address" aria-describedby="hero-address-error">
+            <p class="error" id="hero-address-error"></p>
+          </div>
+          <div class="row">
+            <button class="btn btn-sun" type="submit">Check my roof</button>
+          </div>
+          <p class="status" id="hero-status" role="status"></p>
+        </form>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 400 400" focusable="false">
+          <g class="rays">
+            <g stroke="#F5B82E" stroke-width="10" stroke-linecap="round">
+              <line x1="200" y1="20" x2="200" y2="60"/><line x1="200" y1="340" x2="200" y2="380"/>
+              <line x1="20" y1="200" x2="60" y2="200"/><line x1="340" y1="200" x2="380" y2="200"/>
+              <line x1="76" y1="76" x2="104" y2="104"/><line x1="296" y1="296" x2="324" y2="324"/>
+              <line x1="76" y1="324" x2="104" y2="296"/><line x1="296" y1="104" x2="324" y2="76"/>
+            </g>
+          </g>
+          <circle cx="200" cy="200" r="92" fill="#F5B82E"/>
+          <circle cx="200" cy="200" r="120" fill="none" stroke="#2E5D4D" stroke-width="2"/>
+          <g fill="#FBF7EF" opacity="1">
+            <rect x="130" y="236" width="140" height="6" rx="3"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="facts" aria-label="Sunlit at a glance">
+    <div class="wrap">
+      <ul>
+        <li><strong>1 team</strong><span>from survey to switch-on</span></li>
+        <li><strong>Permits</strong><span>filed and tracked by us</span></li>
+        <li><strong>Monitoring</strong><span>app view of every panel</span></li>
+        <li><strong>Maintenance</strong><span>yearly check-ups included</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="process" aria-labelledby="process-title">
+    <div class="wrap">
+      <p class="eyebrow">How it works</p>
+      <h2 id="process-title">Three steps, one point of contact.</h2>
+      <p class="lead">Most homeowners hear from us within a day. Here is what happens next.</p>
+      <ol class="steps">
+        <li>
+          <h3>Survey</h3>
+          <p>An engineer visits, checks your roof structure, shade and orientation, and sketches a layout you can read in plain language.</p>
+        </li>
+        <li>
+          <h3>Design and permits</h3>
+          <p>We size the system to your usage, prepare the drawings and file the permits and utility paperwork on your behalf.</p>
+        </li>
+        <li>
+          <h3>Install and switch on</h3>
+          <p>Our crew installs in a day or two, then we arrange the inspection and the utility connection, and show you the app.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="estimate" id="estimate" aria-labelledby="estimate-title">
+    <div class="wrap est-grid">
+      <div>
+        <p class="eyebrow">Rough estimate</p>
+        <h2 id="estimate-title">What could you save?</h2>
+        <p class="lead">Type in your average monthly electricity bill for a quick, illustrative figure. A survey gives you the real number.</p>
+        <ul>
+          <li>Assumes the system covers about 70% of your yearly usage.</li>
+          <li>Ignores tariff changes, roof tilt and shading.</li>
+        </ul>
+      </div>
+      <div class="est-card">
+        <div class="field">
+          <label for="bill">Average monthly bill (USD)</label>
+          <input type="number" id="bill" name="bill" min="0" step="1" inputmode="decimal" value="150" aria-describedby="bill-hint">
+          <p class="hint" id="bill-hint">Use the number from a typical month.</p>
+        </div>
+        <output class="result" for="bill" id="savings" aria-live="polite">
+          <span>Estimated savings per year</span>
+          <span class="amount" id="savings-amount">$1,260</span>
+          <small id="savings-note">Based on 70% of a $150 monthly bill.</small>
+        </output>
+      </div>
+    </div>
+  </section>
+
+  <section class="why" id="why" aria-labelledby="why-title">
+    <div class="wrap">
+      <p class="eyebrow">Why Sunlit</p>
+      <h2 id="why-title">Built around the house, not the sales pitch.</h2>
+      <p class="lead">We keep the scope small and the process clear, so you always know what is happening and why.</p>
+      <ul class="perks">
+        <li>
+          <h3>Fixed, written quotes</h3>
+          <p>The price in your proposal is the price on your invoice. Any change is agreed with you in writing first.</p>
+        </li>
+        <li>
+          <h3>Our own crews</h3>
+          <p>Installers are employees, not a rotating subcontractor list, so the person on your roof is the person we trained.</p>
+        </li>
+        <li>
+          <h3>Roof care included</h3>
+          <p>We check your system each year and handle warranty claims, so you never need to chase a manufacturer.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faq-title">
+    <div class="wrap faq-wrap">
+      <div>
+        <p class="eyebrow">Questions</p>
+        <h2 id="faq-title">Answers before you ask.</h2>
+        <p class="lead">Still curious? Send us a note in the form and we will reply within one business day.</p>
+      </div>
+      <div>
+        <details>
+          <summary>Will solar work on my roof?</summary>
+          <p>Most pitched and flat roofs with a few hours of direct sun can host panels. The survey confirms structure, shade and orientation before you commit to anything.</p>
+        </details>
+        <details>
+          <summary>Do I need to be home during installation?</summary>
+          <p>You do not need to be home for the install. We ask for one adult to be available at the start to walk the crew through access and any roof-specific notes.</p>
+        </details>
+        <details>
+          <summary>What happens during bad weather or at night?</summary>
+          <p>Panels produce less on cloudy days and nothing at night. Most homes stay connected to the grid, so power keeps flowing; excess daytime power is exported where your utility allows it.</p>
+        </details>
+        <details>
+          <summary>Who handles permits and the utility?</summary>
+          <p>Sunlit does. We prepare the applications, track them and arrange the inspection and interconnection, so you only sign where we need you to.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="quote" aria-labelledby="quote-title">
+    <div class="wrap contact-grid">
+      <div>
+        <p class="eyebrow">Get a quote</p>
+        <h2 id="quote-title">Book a free roof survey.</h2>
+        <p class="lead">Tell us a little about your home. We will confirm a visit time and send a written summary of what we found.</p>
+        <ul class="contact-facts">
+          <li>Phone: <a href="tel:+15550100123">+1 (555) 010-0123</a></li>
+          <li>Hours: Monday to Friday, 8am to 6pm</li>
+        </ul>
+      </div>
+
+      <form id="quote-form" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="q-name">Full name</label>
+            <input type="text" id="q-name" name="name" autocomplete="name" aria-describedby="q-name-error">
+            <p class="error" id="q-name-error"></p>
+          </div>
+          <div class="field">
+            <label for="q-email">Email</label>
+            <input type="email" id="q-email" name="email" autocomplete="email" aria-describedby="q-email-error">
+            <p class="error" id="q-email-error"></p>
+          </div>
+          <div class="field">
+            <label for="q-phone">Phone (optional)</label>
+            <input type="tel" id="q-phone" name="phone" autocomplete="tel">
+          </div>
+          <div class="field">
+            <label for="q-address">Home address</label>
+            <input type="text" id="q-address" name="address" autocomplete="street-address" aria-describedby="q-address-error">
+            <p class="error" id="q-address-error"></p>
+          </div>
+
+          <fieldset class="full">
+            <legend class="legend">Roof type</legend>
+            <label class="choice"><input type="radio" name="roof" value="pitched" checked> Pitched (sloped)</label>
+            <label class="choice"><input type="radio" name="roof" value="flat"> Flat</label>
+            <label class="choice"><input type="radio" name="roof" value="unsure"> Not sure</label>
+          </fieldset>
+
+          <div class="full check-box">
+            <input type="checkbox" id="q-consent" name="consent" aria-describedby="q-consent-error">
+            <label for="q-consent">I agree that Sunlit may contact me about my request.</label>
+          </div>
+          <p class="error full" id="q-consent-error"></p>
+
+          <div class="full">
+            <button class="btn btn-ink" type="submit">Request my survey</button>
+            <p class="status" id="quote-status" role="status"></p>
+          </div>
+        </div>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap bar">
+    <p style="margin:0">&copy; 2026 Sunlit Solar. Rooftop solar for homeowners.</p>
+    <ul>
+      <li><a href="#process">How it works</a></li>
+      <li><a href="#faq">Questions</a></li>
+      <li><a href="#quote">Contact</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+(function () {
+  function setError(input, message) {
+    var box = document.getElementById(input.id + '-error');
+    if (message) {
+      input.setAttribute('aria-invalid', 'true');
+      if (box) box.textContent = message;
+    } else {
+      input.removeAttribute('aria-invalid');
+      if (box) box.textContent = '';
+    }
+    return !message;
+  }
+
+  var heroForm = document.getElementById('address-form');
+  heroForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var addr = document.getElementById('hero-address');
+    var ok = setError(addr, addr.value.trim() ? '' : 'Enter your street address.');
+    document.getElementById('hero-status').textContent =
+      ok ? 'Thanks. Your address has been noted and we will be in touch.' : '';
+    if (ok) addr.focus();
+  });
+
+  var quoteForm = document.getElementById('quote-form');
+  quoteForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = document.getElementById('q-name');
+    var email = document.getElementById('q-email');
+    var address = document.getElementById('q-address');
+    var consent = document.getElementById('q-consent');
+    var first = null;
+    var results = [
+      setError(name, name.value.trim() ? '' : 'Enter your full name.'),
+      setError(email, /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim()) ? '' : 'Enter an email address like name@example.com.'),
+      setError(address, address.value.trim() ? '' : 'Enter your home address.')
+    ];
+    var consentOk = consent.checked;
+    document.getElementById('q-consent-error').textContent = consentOk ? '' : 'Tick the box so we can contact you.';
+    if (!consentOk) consent.setAttribute('aria-invalid', 'true'); else consent.removeAttribute('aria-invalid');
+    results.push(consentOk);
+    var all = results.every(Boolean);
+    if (!all) {
+      var firstBad = [name, email, address].filter(function (i) { return i.getAttribute('aria-invalid') === 'true'; })[0];
+      (firstBad || consent).focus();
+      document.getElementById('quote-status').textContent = 'Please fix the highlighted fields.';
+      return;
+    }
+    document.getElementById('quote-status').textContent = 'Thanks, ' + name.value.trim() + '. Your request has been noted.';
+    quoteForm.reset();
+  });
+
+  var bill = document.getElementById('bill');
+  function updateEstimate() {
+    var monthly = parseFloat(bill.value);
+    if (!isFinite(monthly) || monthly < 0) {
+      document.getElementById('savings-amount').textContent = '—';
+      document.getElementById('savings-note').textContent = 'Enter a bill of zero or more to see an estimate.';
+      return;
+    }
+    var yearly = Math.round(monthly * 12 * 0.7);
+    document.getElementById('savings-amount').textContent = '$' + yearly.toLocaleString('en-US');
+    document.getElementById('savings-note').textContent = 'Based on 70% of a $' + Math.round(monthly).toLocaleString('en-US') + ' monthly bill.';
+  }
+  bill.addEventListener('input', updateEstimate);
+  updateEstimate();
+})();
+</script>
+</body>
+</html>

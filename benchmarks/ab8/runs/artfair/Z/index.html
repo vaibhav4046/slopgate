@@ -1,0 +1,584 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Northern Art Fair</title>
+<meta name="description" content="Northern Art Fair: a three-day festival of contemporary art, March 12 to 14, 2027.">
+<style>
+  :root {
+    --paper: #F4F1EA;
+    --paper-2: #EAE5DA;
+    --ink: #1A1A17;
+    --muted: #55534C;
+    --oxblood: #7A2E24;
+    --rule: #C9C2B3;
+    --night: #14130F;
+    --night-2: #1F1E19;
+    --gold: #D2B27A;
+    --on-night: #F4F1EA;
+    --on-night-muted: #C9C3B5;
+    --focus: #1F4E8C;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #14130F;
+      --paper-2: #1F1E19;
+      --ink: #F4F1EA;
+      --muted: #C9C3B5;
+      --oxblood: #E0A08F;
+      --rule: #4A4740;
+      --night: #0B0A08;
+      --night-2: #171611;
+      --gold: #D2B27A;
+      --on-night: #F4F1EA;
+      --on-night-muted: #C9C3B5;
+      --focus: #9CC2F2;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #14130F;
+    --paper-2: #1F1E19;
+    --ink: #F4F1EA;
+    --muted: #C9C3B5;
+    --oxblood: #E0A08F;
+    --rule: #4A4740;
+    --night: #0B0A08;
+    --night-2: #171611;
+    --gold: #D2B27A;
+    --on-night: #F4F1EA;
+    --on-night-muted: #C9C3B5;
+    --focus: #9CC2F2;
+    color-scheme: dark;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    font-size: 1rem;
+    line-height: 1.6;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    overflow-x: hidden;
+  }
+  img, svg { max-width: 100%; display: block; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 2px; }
+
+  .skip-link {
+    position: absolute;
+    left: 16px;
+    top: -100px;
+    background: var(--ink);
+    color: var(--paper);
+    padding: 12px 18px;
+    z-index: 100;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .skip-link:focus { top: 12px; }
+
+  .wrap { max-width: 1120px; margin: 0 auto; }
+  .eyebrow {
+    font-size: 0.8125rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--oxblood);
+    margin: 0 0 14px;
+  }
+  h1, h2, h3 {
+    font-family: "Cormorant Garamond", "Iowan Old Style", Georgia, "Times New Roman", serif;
+    font-weight: 500;
+    line-height: 1.05;
+    margin: 0;
+    letter-spacing: -0.01em;
+  }
+  h1 { font-size: clamp(3rem, 9vw, 7.5rem); font-weight: 400; }
+  h2 { font-size: clamp(2.25rem, 5vw, 3.9rem); }
+  h3 { font-size: 1.6rem; }
+  p { margin: 0 0 1em; }
+
+  /* Header */
+  .site-header {
+    background: var(--paper);
+    border-bottom: 1px solid var(--rule);
+    padding-block: 16px;
+  }
+  .site-header .wrap {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 24px;
+  }
+  .brand {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    text-decoration: none;
+    letter-spacing: 0.01em;
+  }
+  .brand span { color: var(--oxblood); }
+  .nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 22px;
+  }
+  .nav a {
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9375rem;
+    padding: 6px 0;
+    display: inline-block;
+    border-bottom: 1px solid transparent;
+  }
+  .nav a:hover { border-bottom-color: currentColor; }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 12px 26px;
+    font: inherit;
+    font-weight: 700;
+    text-decoration: none;
+    border: 1.5px solid var(--ink);
+    background: var(--ink);
+    color: var(--paper);
+    cursor: pointer;
+    border-radius: 2px;
+    transition: background-color 0.2s, color 0.2s;
+  }
+  .btn:hover { background: var(--oxblood); border-color: var(--oxblood); color: #FFFFFF; }
+  .btn-ghost { background: transparent; color: var(--ink); }
+  .btn-ghost:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+  /* Hero */
+  .hero { padding-block: clamp(56px, 10vw, 120px) clamp(48px, 7vw, 88px); }
+  .hero .wrap { display: grid; gap: 40px; grid-template-columns: 1fr; }
+  .hero-lede { font-size: clamp(1.125rem, 2vw, 1.375rem); color: var(--muted); max-width: 40ch; margin-bottom: 28px; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .dates-card {
+    background: var(--paper-2);
+    border: 1px solid var(--rule);
+    padding: 28px;
+    align-self: end;
+  }
+  .dates-card dl { margin: 0; display: grid; gap: 18px; }
+  .dates-card dt {
+    font-size: 0.8125rem;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .dates-card dd { margin: 2px 0 0; font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.75rem; line-height: 1.2; }
+
+  /* Sections */
+  section.block { padding-block: clamp(64px, 9vw, 112px); }
+  .block-head { display: grid; gap: 16px; margin-bottom: 48px; }
+  .block-head p.lede { color: var(--muted); max-width: 60ch; margin: 0; }
+  .rule-top { border-top: 1px solid var(--rule); }
+
+  /* Days */
+  .days { display: grid; gap: 0; grid-template-columns: 1fr; border-top: 1px solid var(--ink); }
+  .day {
+    display: grid;
+    gap: 14px;
+    padding-block: 36px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .day-num {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 4.5rem;
+    line-height: 1;
+    color: var(--oxblood);
+  }
+  .day ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 14px; }
+  .day li { display: grid; gap: 2px; padding-left: 16px; border-left: 2px solid var(--rule); }
+  .day li .time { font-weight: 700; font-size: 0.9375rem; font-variant-numeric: tabular-nums; }
+  .day li .what { color: var(--muted); }
+
+  /* Exhibitors / features */
+  .features { display: grid; gap: 1px; background: var(--rule); border: 1px solid var(--rule); grid-template-columns: 1fr; }
+  .feature { background: var(--paper); padding: 32px 28px; display: grid; gap: 12px; align-content: start; }
+  .feature .idx { font-size: 0.875rem; font-weight: 700; color: var(--oxblood); letter-spacing: 0.1em; }
+  .feature p { color: var(--muted); margin: 0; }
+
+  /* Night band */
+  .night { background: var(--night); color: var(--on-night); }
+  .night .eyebrow { color: var(--gold); }
+  .night p.lede { color: var(--on-night-muted); }
+  .night .wrap { display: grid; gap: 48px; }
+  .night-list { display: grid; gap: 0; border-top: 1px solid #3A382F; margin: 0; padding: 0; list-style: none; }
+  .night-list li { padding-block: 22px; border-bottom: 1px solid #3A382F; display: grid; gap: 4px; }
+  .night-list strong { font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.6rem; font-weight: 500; }
+  .night-list span { color: var(--on-night-muted); }
+  .night .btn { background: var(--gold); border-color: var(--gold); color: #14130F; }
+  .night .btn:hover { background: var(--on-night); border-color: var(--on-night); color: #14130F; }
+  .night a.inline { color: var(--gold); }
+  .night :focus-visible { outline-color: var(--gold); }
+
+  /* Tickets */
+  .tickets { display: grid; gap: 20px; grid-template-columns: 1fr; }
+  .ticket {
+    border: 1px solid var(--ink);
+    padding: 32px 28px;
+    display: grid;
+    gap: 14px;
+    align-content: start;
+    background: var(--paper-2);
+  }
+  .ticket .price { font-family: "Cormorant Garamond", Georgia, serif; font-size: 2.75rem; line-height: 1; }
+  .ticket ul { margin: 0; padding-left: 1.2em; color: var(--muted); }
+  .ticket.featured { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .ticket.featured ul, .ticket.featured p { color: #D9D4C7; }
+  .ticket.featured .btn { background: var(--paper); color: var(--ink); border-color: var(--paper); }
+  .ticket.featured .btn:hover { background: var(--gold); border-color: var(--gold); color: #14130F; }
+  .ticket .btn { justify-self: start; }
+
+  /* Newsletter */
+  .signup { display: grid; gap: 20px; }
+  .signup form { display: grid; gap: 14px; }
+  .field { display: grid; gap: 6px; }
+  .field label { font-weight: 700; }
+  .field input {
+    font: inherit;
+    padding: 12px 14px;
+    min-height: 48px;
+    border: 1.5px solid var(--ink);
+    background: var(--paper);
+    color: var(--ink);
+    border-radius: 2px;
+    width: 100%;
+  }
+  .hint { font-size: 0.9375rem; color: var(--muted); }
+  .form-status { min-height: 1.6em; font-weight: 700; margin: 0; }
+  .form-status.error { color: var(--oxblood); }
+
+  /* Footer */
+  .site-footer { background: var(--night-2); color: var(--on-night-muted); padding-block: 48px; }
+  .site-footer .wrap { display: grid; gap: 28px; }
+  .site-footer a { color: var(--on-night); }
+  .site-footer .brand { color: var(--on-night); }
+  .site-footer ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 22px; }
+  .site-footer small { font-size: 0.875rem; }
+
+  /* Wider screens */
+  @media (min-width: 720px) {
+    .hero .wrap { grid-template-columns: 1.4fr 1fr; }
+    .block-head { grid-template-columns: 1fr 1fr; align-items: end; }
+    .days { grid-template-columns: repeat(3, 1fr); }
+    .day { padding: 40px 28px 40px 0; }
+    .day + .day { padding-left: 28px; border-left: 1px solid var(--rule); }
+    .features { grid-template-columns: repeat(3, 1fr); }
+    .tickets { grid-template-columns: repeat(3, 1fr); }
+    .night .wrap { grid-template-columns: 1fr 1fr; align-items: start; }
+    .signup { grid-template-columns: 1fr 1fr; align-items: start; }
+    .site-footer .wrap { grid-template-columns: 1fr auto; align-items: end; }
+  }
+  @media (max-width: 380px) {
+    .dates-card { padding: 22px; }
+    .dates-card dd { font-size: 1.5rem; }
+    .btn { width: 100%; }
+    .hero-actions .btn { width: 100%; }
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Northern Art Fair, back to top">Northern <span>Art</span> Fair</a>
+    <nav class="nav" aria-label="Main">
+      <ul>
+        <li><a href="#days">Programme</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#after-dark">After Dark</a></li>
+        <li><a href="#tickets">Tickets</a></li>
+        <li><a href="#visit">Visit</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Contemporary art · Three days · 2027</p>
+        <h1 id="hero-title">Northern Art Fair</h1>
+        <p class="hero-lede">Three days of new work from galleries, artists and independent curators, set in the old Harbour Halls. Come to look, stay to talk.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#tickets">Get tickets</a>
+          <a class="btn btn-ghost" href="#days">See the programme</a>
+        </div>
+      </div>
+      <aside class="dates-card" aria-label="Fair details">
+        <dl>
+          <div>
+            <dt>Dates</dt>
+            <dd>12 to 14 March 2027</dd>
+          </div>
+          <div>
+            <dt>Venue</dt>
+            <dd>Harbour Halls, Northern Quarter</dd>
+          </div>
+          <div>
+            <dt>Hours</dt>
+            <dd>11:00 to 19:00 daily</dd>
+          </div>
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <section class="block rule-top" id="about" aria-labelledby="about-title">
+    <div class="wrap">
+      <div class="block-head">
+        <div>
+          <p class="eyebrow">About the fair</p>
+          <h2 id="about-title">A fair built around looking</h2>
+        </div>
+        <p class="lede">Northern Art Fair brings together around eighty galleries and project spaces from across the North, with a focus on painting, sculpture, photography and moving image made in the last five years.</p>
+      </div>
+      <div class="features">
+        <article class="feature">
+          <span class="idx">01</span>
+          <h3>Galleries and project spaces</h3>
+          <p>Each booth is curated by its gallery, with work available to collectors and first-time buyers alike.</p>
+        </article>
+        <article class="feature">
+          <span class="idx">02</span>
+          <h3>Guided walks</h3>
+          <p>Free forty-minute tours each morning take in themes, materials and the stories behind the works on show.</p>
+        </article>
+        <article class="feature">
+          <span class="idx">03</span>
+          <h3>Talks and studio visits</h3>
+          <p>Artists and curators speak on stage each afternoon, and selected studios open their doors on the final day.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block rule-top" id="days" aria-labelledby="days-title">
+    <div class="wrap">
+      <div class="block-head">
+        <div>
+          <p class="eyebrow">Programme</p>
+          <h2 id="days-title">Three days, one hall</h2>
+        </div>
+        <p class="lede">Times are local and subject to change. Full talk schedules are published two weeks before the fair opens.</p>
+      </div>
+      <div class="days">
+        <article class="day">
+          <p class="day-num" aria-hidden="true">01</p>
+          <h3>Friday 12 March</h3>
+          <ul>
+            <li><span class="time">11:00</span><span class="what">Doors open, opening walk with the director</span></li>
+            <li><span class="time">14:00</span><span class="what">Panel: painting after the screen</span></li>
+            <li><span class="time">17:30</span><span class="what">Private view and early collector hour</span></li>
+          </ul>
+        </article>
+        <article class="day">
+          <p class="day-num" aria-hidden="true">02</p>
+          <h3>Saturday 13 March</h3>
+          <ul>
+            <li><span class="time">11:00</span><span class="what">Guided walk: materials and process</span></li>
+            <li><span class="time">14:00</span><span class="what">Artist talk in the Long Gallery</span></li>
+            <li><span class="time">18:00</span><span class="what">Live moving-image screening</span></li>
+          </ul>
+        </article>
+        <article class="day">
+          <p class="day-num" aria-hidden="true">03</p>
+          <h3>Sunday 14 March</h3>
+          <ul>
+            <li><span class="time">11:00</span><span class="what">Studio open day across the Northern Quarter</span></li>
+            <li><span class="time">15:00</span><span class="what">Closing conversation with curators</span></li>
+            <li><span class="time">19:00</span><span class="what">Fair closes, last call at the bar</span></li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="night block" id="after-dark" aria-labelledby="after-title">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">After dark</p>
+        <h2 id="after-title">Evenings at the Halls</h2>
+        <p class="lede">The fair stays open late on Friday and Saturday with music, performance and a bar run by a local distillery.</p>
+        <p><a class="inline" href="#tickets">Add an evening pass to your ticket</a></p>
+      </div>
+      <ul class="night-list">
+        <li>
+          <strong>Friday, 19:00 to 23:00</strong>
+          <span>Opening night live set, with the hall lit for after-hours viewing.</span>
+        </li>
+        <li>
+          <strong>Saturday, 19:00 to 23:30</strong>
+          <span>Performance series in the north gallery, with two new commissions.</span>
+        </li>
+        <li>
+          <strong>Sunday, closing at 19:00</strong>
+          <span>No late opening. The fair ends with a quiet last walk through the halls.</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block" id="tickets" aria-labelledby="tickets-title">
+    <div class="wrap">
+      <div class="block-head">
+        <div>
+          <p class="eyebrow">Tickets</p>
+          <h2 id="tickets-title">Choose how you visit</h2>
+        </div>
+        <p class="lede">Tickets are valid for one entry per day. Under-18s enter free when accompanied by an adult.</p>
+      </div>
+      <div class="tickets">
+        <article class="ticket">
+          <h3>Day pass</h3>
+          <p class="price"><span class="visually-hidden">Price: </span>£18</p>
+          <ul>
+            <li>Entry for one day</li>
+            <li>Access to all talks</li>
+          </ul>
+          <a class="btn btn-ghost" href="#tickets-note" aria-describedby="day-desc">Buy day pass</a>
+          <span id="day-desc" class="visually-hidden">Opens the ticket information below</span>
+        </article>
+        <article class="ticket featured">
+          <h3>Full weekend</h3>
+          <p class="price"><span class="visually-hidden">Price: </span>£38</p>
+          <ul>
+            <li>Entry on all three days</li>
+            <li>Guided walks included</li>
+            <li>Catalogue of the fair</li>
+          </ul>
+          <a class="btn" href="#tickets-note" aria-describedby="weekend-desc">Buy weekend pass</a>
+          <span id="weekend-desc" class="visually-hidden">Opens the ticket information below</span>
+        </article>
+        <article class="ticket">
+          <h3>Collector pass</h3>
+          <p class="price"><span class="visually-hidden">Price: </span>£120</p>
+          <ul>
+            <li>Early entry on Friday</li>
+            <li>Private viewing with galleries</li>
+            <li>Two evening passes</li>
+          </ul>
+          <a class="btn btn-ghost" href="#tickets-note" aria-describedby="collector-desc">Buy collector pass</a>
+          <span id="collector-desc" class="visually-hidden">Opens the ticket information below</span>
+        </article>
+      </div>
+      <div id="tickets-note" class="signup block-head" style="margin-top:56px">
+        <div>
+          <p class="eyebrow">Stay in touch</p>
+          <h3>Get programme news first</h3>
+          <p class="hint">Once a month, with the artists, talks and new galleries as they are confirmed.</p>
+        </div>
+        <form id="news-form" novalidate>
+          <div class="field">
+            <label for="email">Email address</label>
+            <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-hint" spellcheck="false">
+            <span id="email-hint" class="hint">Example: name@example.com</span>
+          </div>
+          <button class="btn" type="submit">Sign up for news</button>
+          <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="block rule-top" id="visit" aria-labelledby="visit-title">
+    <div class="wrap">
+      <div class="block-head">
+        <div>
+          <p class="eyebrow">Visit</p>
+          <h2 id="visit-title">Getting to the Halls</h2>
+        </div>
+        <p class="lede">Harbour Halls is a ten-minute walk from Northern Quarter station, with step-free access throughout and accessible toilets on every floor.</p>
+      </div>
+      <div class="features">
+        <article class="feature">
+          <h3>By train</h3>
+          <p>Northern Quarter station is served every fifteen minutes from the city centre. Exit towards the harbour.</p>
+        </article>
+        <article class="feature">
+          <h3>By bike</h3>
+          <p>Secure racks are on Quay Street. Step-free routes run along the waterfront from the main road.</p>
+        </article>
+        <article class="feature">
+          <h3>Access</h3>
+          <p>Wheelchairs, a quiet room and sign-language interpreting for the talks can be booked in advance by email.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <p class="brand">Northern Art Fair</p>
+      <p>Harbour Halls, Northern Quarter. 12 to 14 March 2027.</p>
+    </div>
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="#days">Programme</a></li>
+        <li><a href="#tickets">Tickets</a></li>
+        <li><a href="#visit">Visit</a></li>
+        <li><a href="#about">About</a></li>
+      </ul>
+    </nav>
+  </div>
+</footer>
+
+<style>
+  .visually-hidden {
+    position: absolute !important;
+    width: 1px; height: 1px;
+    padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0);
+    white-space: nowrap; border: 0;
+  }
+</style>
+<script>
+  (function () {
+    var form = document.getElementById('news-form');
+    var input = document.getElementById('email');
+    var status = document.getElementById('form-status');
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var value = input.value.trim();
+      var ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+      input.setAttribute('aria-invalid', ok ? 'false' : 'true');
+      status.classList.toggle('error', !ok);
+      status.textContent = ok
+        ? 'Thank you. You are signed up for programme news.'
+        : 'Please enter a valid email address, for example name@example.com.';
+      if (!ok) input.focus();
+    });
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glasshouse Florist | Luxury Wedding Flowers</title>
+<meta name="description" content="Glasshouse Florist designs bespoke wedding flowers: bridal bouquets, ceremony installations and reception florals, composed by hand for the day you say yes.">
+<style>
+:root{
+  --ivory:#F7F3EC;
+  --paper:#EFE8DC;
+  --ink:#1F2A24;
+  --muted:#5B5F57;
+  --green:#1E3A2F;
+  --green-deep:#163025;
+  --green-text:#C9D3CB;
+  --gold:#7A5C25;
+  --gold-hover:#5E4619;
+  --gold-light:#D9B98A;
+  --line:#D6CCBA;
+  --display:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  --text:"Avenir Next","Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif;
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ivory);color:var(--ink);font:400 1rem/1.6 var(--text);-webkit-font-smoothing:antialiased}
+img,svg{max-width:100%;display:block}
+a{color:var(--gold)}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.1;margin:0;color:inherit}
+p{margin:0 0 1em}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:2px}
+.on-dark :focus-visible{outline-color:var(--gold-light)}
+
+.visually-hidden{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip{position:absolute;left:16px;top:-100px;background:var(--ivory);color:var(--ink);padding:10px 16px;z-index:100;text-decoration:none;font-weight:600}
+.skip:focus{top:12px}
+
+.wrap{width:100%;max-width:1120px;margin-inline:auto;padding-inline:max(16px, env(safe-area-inset-left,0px)) max(16px, env(safe-area-inset-right,0px))}
+.wrap-inner{padding-inline:clamp(0px,2vw,8px)}
+
+.eyebrow{font:600 0.78rem/1.2 var(--text);letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:16px}
+.on-dark .eyebrow{color:var(--gold-light)}
+
+/* Header */
+.site-header{background:var(--ivory);border-bottom:1px solid var(--line)}
+.site-header .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding-block:18px}
+.brand{font-family:var(--display);font-size:1.5rem;color:var(--green);text-decoration:none;letter-spacing:.02em}
+.brand span{font-style:italic;color:var(--gold)}
+.primary-nav ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 22px}
+.primary-nav a{color:var(--ink);text-decoration:none;font-size:.95rem;padding:6px 0;border-bottom:1px solid transparent}
+.primary-nav a:hover{border-bottom-color:var(--gold)}
+
+/* Buttons */
+.btn{display:inline-block;padding:14px 26px;font:600 .95rem/1 var(--text);letter-spacing:.04em;text-decoration:none;border:1px solid transparent;cursor:pointer;background:var(--gold);color:var(--ivory);border-radius:2px;transition:background-color .2s}
+.btn:hover{background:var(--gold-hover)}
+.btn-light{background:var(--gold-light);color:var(--green-deep)}
+.btn-light:hover{background:#E8CFA6}
+.btn-ghost{background:transparent;color:var(--ivory);border-color:var(--gold-light)}
+.btn-ghost:hover{background:rgba(247,243,236,.08)}
+.btn-row{display:flex;flex-wrap:wrap;gap:14px}
+
+/* Hero */
+.hero{background:var(--green);color:var(--ivory);padding-block:clamp(56px,10vw,120px)}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(2.4rem,6vw,4.2rem);margin-bottom:24px;max-width:14ch}
+.hero h1 em{color:var(--gold-light)}
+.hero .lead{font-size:1.1rem;color:var(--green-text);max-width:44ch;margin-bottom:32px}
+.hero-art{background:var(--green-deep);border:1px solid rgba(217,185,138,.35);padding:28px;border-radius:2px}
+.hero-art svg{width:100%;height:auto}
+
+/* Sections */
+section{padding-block:clamp(56px,8vw,104px)}
+.section-head{max-width:640px;margin-bottom:48px}
+.section-head h2{font-size:clamp(2rem,4vw,2.8rem);margin-bottom:16px}
+.section-head p{color:var(--muted)}
+.on-dark .section-head p{color:var(--green-text)}
+
+.intro{background:var(--ivory)}
+.intro .statement{font-family:var(--display);font-size:clamp(1.6rem,3.4vw,2.4rem);line-height:1.3;max-width:34ch;color:var(--green)}
+.intro .statement em{color:var(--gold)}
+
+.services{background:var(--paper)}
+.card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+.card{background:var(--ivory);border:1px solid var(--line);padding:32px 28px}
+.card h3{font-size:1.6rem;margin-bottom:12px;color:var(--green)}
+.card p{color:var(--muted);margin-bottom:20px}
+.card .price{font:600 .85rem/1.4 var(--text);letter-spacing:.06em;color:var(--gold);text-transform:uppercase}
+
+.portfolio{background:var(--ivory)}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px;margin:0;padding:0;list-style:none}
+.gallery figure{margin:0}
+.gallery .frame{background:var(--green);padding:24px;border-radius:2px}
+.gallery .frame svg{width:100%;height:auto}
+.gallery figcaption{padding-top:16px;color:var(--muted);font-size:.95rem}
+.gallery figcaption strong{display:block;font-family:var(--display);font-weight:400;font-size:1.35rem;color:var(--ink);margin-bottom:2px}
+
+.process{background:var(--green);color:var(--ivory)}
+.process h2{color:var(--ivory)}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0;counter-reset:step;border-top:1px solid rgba(217,185,138,.4)}
+.steps li{padding:28px 24px 0 0;counter-increment:step}
+.steps li::before{content:counter(step,decimal-leading-zero);display:block;font-family:var(--display);font-size:2.2rem;color:var(--gold-light);margin-bottom:12px}
+.steps h3{font-size:1.4rem;margin-bottom:10px;color:var(--ivory)}
+.steps p{color:var(--green-text);font-size:.97rem}
+
+.voices{background:var(--paper)}
+.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px;margin:0;padding:0}
+.quotes blockquote{margin:0;padding:40px 32px;background:var(--ivory);border-left:3px solid var(--gold)}
+.quotes p{font-family:var(--display);font-size:1.35rem;line-height:1.45;color:var(--ink);margin-bottom:20px}
+.quotes cite{font:600 .85rem/1.4 var(--text);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-style:normal}
+
+.enquire{background:var(--ivory)}
+.enquire-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:start}
+.enquire-grid .section-head{margin-bottom:0}
+.form{background:var(--paper);padding:clamp(24px,4vw,44px);border:1px solid var(--line)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px 24px}
+.form .full{grid-column:1 / -1}
+.field label,.form legend{display:block;font:600 .9rem/1.3 var(--text);margin-bottom:8px;color:var(--ink)}
+.req{color:var(--gold);font-weight:600}
+.field input,.field select,.field textarea{width:100%;font:400 1rem/1.4 var(--text);color:var(--ink);background:var(--ivory);border:1px solid #8A8F85;border-radius:2px;padding:12px 14px;min-height:48px}
+.field textarea{min-height:120px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:3px solid var(--gold);outline-offset:1px;border-color:var(--gold)}
+.field [aria-invalid="true"]{border-color:#8A1F1F;border-width:2px}
+.hint{display:block;font-size:.85rem;color:var(--muted);margin-top:6px}
+.error{display:none;font-size:.9rem;color:#7A1B1B;margin-top:6px;font-weight:600}
+.error.show{display:block}
+fieldset{border:0;margin:0;padding:0}
+.checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px 18px}
+.checks label{display:flex;align-items:center;gap:10px;font-size:.97rem;cursor:pointer;min-height:44px}
+.checks input{width:20px;height:20px;accent-color:var(--green);margin:0}
+.form-actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:8px}
+.form-status{font-weight:600;color:var(--green)}
+.form-note{font-size:.88rem;color:var(--muted);margin-top:12px}
+
+/* Footer */
+.site-footer{background:var(--green-deep);color:var(--green-text);padding-block:56px 40px;font-size:.95rem}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
+.site-footer h2{font:600 .8rem/1.3 var(--text);letter-spacing:.16em;text-transform:uppercase;color:var(--gold-light);margin-bottom:14px}
+.site-footer .brand{color:var(--ivory);font-size:1.8rem;display:inline-block;margin-bottom:12px}
+.site-footer a{color:var(--ivory);text-decoration:underline;text-underline-offset:3px}
+.site-footer ul{list-style:none;margin:0;padding:0}
+.site-footer li{margin-bottom:8px}
+.copy{margin-top:40px;padding-top:24px;border-top:1px solid rgba(217,185,138,.3);font-size:.85rem}
+
+@media (max-width:860px){
+  .hero .wrap,.enquire-grid,.footer-grid{grid-template-columns:1fr}
+  .hero-art{max-width:520px}
+}
+@media (max-width:560px){
+  .form-grid{grid-template-columns:1fr}
+  .btn{width:100%;text-align:center}
+  .btn-row .btn{width:auto}
+  .btn-row{width:100%}
+  .btn-row .btn{flex:1 1 auto}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#top" id="top">Glasshouse <span>Florist</span></a>
+    <nav class="primary-nav" aria-label="Primary">
+      <ul>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#portfolio">Portfolio</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#enquire">Enquire</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero on-dark" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Luxury wedding florals</p>
+        <h1 id="hero-title">Flowers composed for the day you <em>say yes.</em></h1>
+        <p class="lead">Glasshouse designs bespoke bridal bouquets, ceremony installations and reception florals, each shaped by hand around your palette, your venue and the light of your day.</p>
+        <div class="btn-row">
+          <a class="btn btn-light" href="#enquire">Begin your consultation</a>
+          <a class="btn btn-ghost" href="#portfolio">View our work</a>
+        </div>
+      </div>
+      <div class="hero-art">
+        <svg viewBox="0 0 400 420" aria-hidden="true" focusable="false">
+          <rect x="0" y="0" width="400" height="420" fill="#163025"/>
+          <g stroke="#D9B98A" stroke-width="1.5" fill="none">
+            <path d="M200 380 C200 300 196 240 200 170"/>
+            <path d="M200 260 C160 240 140 200 150 150"/>
+            <path d="M200 240 C240 220 262 186 252 136"/>
+          </g>
+          <g fill="#F7F3EC">
+            <circle cx="200" cy="150" r="46"/>
+            <circle cx="150" cy="140" r="30"/>
+            <circle cx="252" cy="122" r="28"/>
+          </g>
+          <g fill="#D9B98A" opacity="1">
+            <circle cx="200" cy="150" r="14"/>
+            <circle cx="150" cy="140" r="8"/>
+            <circle cx="252" cy="122" r="7"/>
+          </g>
+          <g fill="#C9D3CB">
+            <ellipse cx="120" cy="230" rx="34" ry="12" transform="rotate(-30 120 230)"/>
+            <ellipse cx="290" cy="230" rx="34" ry="12" transform="rotate(30 290 230)"/>
+          </g>
+          <path d="M120 380 H280 L262 404 H138 Z" fill="#D9B98A"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="intro" aria-labelledby="intro-title">
+    <div class="wrap">
+      <h2 id="intro-title" class="visually-hidden">About Glasshouse</h2>
+      <p class="statement">We work slowly, with seasonal flowers and a single guiding rule: every stem should earn its place. <em>Nothing is filler.</em></p>
+    </div>
+  </section>
+
+  <section class="services" id="services" aria-labelledby="services-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Services</p>
+        <h2 id="services-title">Three ways we work with you</h2>
+        <p>Each commission begins with a conversation and ends with a set of flowers that look as though they grew exactly where they stand.</p>
+      </div>
+      <div class="card-grid">
+        <article class="card">
+          <h3>Bridal bouquets</h3>
+          <p>Hand-tied or cascading designs built around your dress, your grip and the photographs you imagine.</p>
+          <p class="price">From a bespoke quote</p>
+        </article>
+        <article class="card">
+          <h3>Ceremony &amp; altar</h3>
+          <p>Arches, aisle arrangements and altar pieces, sculpted to the architecture of your chosen space.</p>
+          <p class="price">From a bespoke quote</p>
+        </article>
+        <article class="card">
+          <h3>Reception installations</h3>
+          <p>Tablescapes, suspended canopies and lounge florals that carry the palette from the first toast to the last dance.</p>
+          <p class="price">From a bespoke quote</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="portfolio" id="portfolio" aria-labelledby="portfolio-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Portfolio</p>
+        <h2 id="portfolio-title">Recent commissions</h2>
+        <p>A selection of arrangements from recent weddings. Each one was designed for a single room, a single day and a single couple.</p>
+      </div>
+      <ul class="gallery">
+        <li>
+          <figure>
+            <div class="frame">
+              <svg viewBox="0 0 320 240" role="img" aria-label="Ivory peonies and sage eucalyptus in a low ceramic vessel">
+                <rect width="320" height="240" fill="#163025"/>
+                <path d="M160 200 C150 160 150 120 160 90" stroke="#D9B98A" stroke-width="2" fill="none"/>
+                <g fill="#EFE8DC"><circle cx="160" cy="84" r="34"/><circle cx="118" cy="104" r="26"/><circle cx="204" cy="100" r="26"/></g>
+                <g fill="#C9D3CB"><ellipse cx="82" cy="150" rx="30" ry="10" transform="rotate(-25 82 150)"/><ellipse cx="240" cy="150" rx="30" ry="10" transform="rotate(25 240 150)"/></g>
+                <path d="M120 200 H200 L192 224 H128 Z" fill="#D9B98A"/>
+              </svg>
+            </div>
+            <figcaption><strong>The Long Table</strong>Ivory peony and sage eucalyptus, estate garden reception</figcaption>
+          </figure>
+        </li>
+        <li>
+          <figure>
+            <div class="frame">
+              <svg viewBox="0 0 320 240" role="img" aria-label="Arched ceremony installation of blush roses and trailing jasmine">
+                <rect width="320" height="240" fill="#163025"/>
+                <path d="M70 220 V120 Q70 40 160 40 Q250 40 250 120 V220" stroke="#D9B98A" stroke-width="3" fill="none"/>
+                <g fill="#E9C9B8"><circle cx="90" cy="110" r="16"/><circle cx="130" cy="72" r="18"/><circle cx="190" cy="66" r="18"/><circle cx="232" cy="106" r="16"/></g>
+                <g fill="#F7F3EC"><circle cx="112" cy="144" r="8"/><circle cx="210" cy="150" r="8"/><circle cx="160" cy="54" r="7"/></g>
+              </svg>
+            </div>
+            <figcaption><strong>Arch at the Chapel Steps</strong>Blush rose and trailing jasmine, stone chapel ceremony</figcaption>
+          </figure>
+        </li>
+        <li>
+          <figure>
+            <div class="frame">
+              <svg viewBox="0 0 320 240" role="img" aria-label="Cascading bridal bouquet of white garden roses and ivy">
+                <rect width="320" height="240" fill="#163025"/>
+                <g stroke="#C9D3CB" stroke-width="2" fill="none"><path d="M160 60 C140 110 130 150 150 200"/><path d="M160 60 C180 110 190 150 170 200"/></g>
+                <g fill="#F7F3EC"><circle cx="160" cy="62" r="30"/><circle cx="136" cy="94" r="22"/><circle cx="186" cy="94" r="22"/><circle cx="150" cy="140" r="20"/><circle cx="174" cy="160" r="18"/></g>
+                <g fill="#D9B98A"><circle cx="160" cy="62" r="9"/><circle cx="150" cy="140" r="6"/></g>
+              </svg>
+            </div>
+            <figcaption><strong>The Cascade</strong>White garden rose and ivy, bridal bouquet with silk ribbon</figcaption>
+          </figure>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="process on-dark" id="process" aria-labelledby="process-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Process</p>
+        <h2 id="process-title">From first conversation to final petal</h2>
+      </div>
+      <ol class="steps">
+        <li>
+          <h3>Consultation</h3>
+          <p>We meet in person or by video to learn your date, venue, palette and the feeling you want the room to hold.</p>
+        </li>
+        <li>
+          <h3>Design</h3>
+          <p>You receive a written proposal with mood imagery, seasonal flower lists and a fixed, transparent quote.</p>
+        </li>
+        <li>
+          <h3>Preparation</h3>
+          <p>Flowers are sourced, conditioned and tested in our studio in the days before your wedding.</p>
+        </li>
+        <li>
+          <h3>On the day</h3>
+          <p>Our team installs, styles and refreshes each piece, then returns to collect every vessel afterwards.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="voices" aria-labelledby="voices-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Kind words</p>
+        <h2 id="voices-title">From the couples we have worked with</h2>
+      </div>
+      <div class="quotes">
+        <blockquote>
+          <p>&ldquo;They listened for an hour before they sketched anything. Every flower felt like it belonged to us.&rdquo;</p>
+          <cite>Amara &amp; Tom, spring estate wedding</cite>
+        </blockquote>
+        <blockquote>
+          <p>&ldquo;Our arch looked effortless in every photograph, and the team quietly handled a rainstorm without us noticing.&rdquo;</p>
+          <cite>Priya &amp; Daniel, chapel ceremony</cite>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section class="enquire" id="enquire" aria-labelledby="enquire-title">
+    <div class="wrap">
+      <div class="enquire-grid">
+        <div class="section-head">
+          <p class="eyebrow">Enquire</p>
+          <h2 id="enquire-title">Begin your consultation</h2>
+          <p>Tell us about your day. We reply personally within two working days to arrange a consultation.</p>
+        </div>
+
+        <form class="form" id="enquiry-form" novalidate>
+          <div class="form-grid">
+            <div class="field">
+              <label for="f-name">Full name <span class="req" aria-hidden="true">*</span><span class="visually-hidden"> (required)</span></label>
+              <input id="f-name" name="name" type="text" autocomplete="name" required aria-required="true" aria-describedby="f-name-err">
+              <p class="error" id="f-name-err">Please enter your name.</p>
+            </div>
+            <div class="field">
+              <label for="f-email">Email address <span class="req" aria-hidden="true">*</span><span class="visually-hidden"> (required)</span></label>
+              <input id="f-email" name="email" type="email" autocomplete="email" required aria-required="true" aria-describedby="f-email-err">
+              <p class="error" id="f-email-err">Please enter a valid email address, such as name@example.com.</p>
+            </div>
+            <div class="field">
+              <label for="f-phone">Phone <span class="hint" style="display:inline;margin:0">(optional)</span></label>
+              <input id="f-phone" name="phone" type="tel" autocomplete="tel">
+            </div>
+            <div class="field">
+              <label for="f-date">Wedding date <span class="req" aria-hidden="true">*</span><span class="visually-hidden"> (required)</span></label>
+              <input id="f-date" name="date" type="date" required aria-required="true" aria-describedby="f-date-err">
+              <p class="error" id="f-date-err">Please choose your wedding date, or select a provisional date.</p>
+            </div>
+            <div class="field full">
+              <label for="f-venue">Venue</label>
+              <input id="f-venue" name="venue" type="text" aria-describedby="f-venue-hint">
+              <span class="hint" id="f-venue-hint">The name and town of your venue, if chosen.</span>
+            </div>
+            <div class="field">
+              <label for="f-guests">Approximate guest count</label>
+              <select id="f-guests" name="guests">
+                <option value="">Choose one</option>
+                <option>Under 50</option>
+                <option>50 to 100</option>
+                <option>100 to 180</option>
+                <option>Over 180</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="f-budget">Floral budget range</label>
+              <select id="f-budget" name="budget">
+                <option value="">Choose one</option>
+                <option>Under $5,000</option>
+                <option>$5,000 to $12,000</option>
+                <option>$12,000 to $25,000</option>
+                <option>Over $25,000</option>
+              </select>
+            </div>
+            <fieldset class="full">
+              <legend>Flowers needed</legend>
+              <div class="checks">
+                <label><input type="checkbox" name="need" value="bouquet"> Bridal bouquet</label>
+                <label><input type="checkbox" name="need" value="ceremony"> Ceremony</label>
+                <label><input type="checkbox" name="need" value="reception"> Reception</label>
+                <label><input type="checkbox" name="need" value="tables"> Tablescapes</label>
+              </div>
+            </fieldset>
+            <div class="field full">
+              <label for="f-message">Tell us about your vision</label>
+              <textarea id="f-message" name="message" rows="5" aria-describedby="f-message-hint"></textarea>
+              <span class="hint" id="f-message-hint">Colours, flowers you love, the mood you imagine.</span>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button class="btn" type="submit">Send enquiry</button>
+            <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+          </div>
+          <p class="form-note">We use your details only to reply to your enquiry. Fields marked with an asterisk are required.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer on-dark">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <p class="brand">Glasshouse <span style="color:var(--gold-light);font-style:italic">Florist</span></p>
+        <p>Bespoke wedding flowers, designed and installed by hand.</p>
+      </div>
+      <nav aria-labelledby="foot-nav">
+        <h2 id="foot-nav">Explore</h2>
+        <ul>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#portfolio">Portfolio</a></li>
+          <li><a href="#process">Process</a></li>
+          <li><a href="#enquire">Enquire</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2>Studio</h2>
+        <ul>
+          <li>14 Orchard Lane, Studio 3</li>
+          <li>Tuesday to Saturday, 9am to 5pm</li>
+          <li><a href="mailto:studio@glasshouseflorist.example">studio@glasshouseflorist.example</a></li>
+          <li>(555) 014-2290</li>
+        </ul>
+      </div>
+    </div>
+    <p class="copy">&copy; <span id="year">2026</span> Glasshouse Florist. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var form = document.getElementById('enquiry-form');
+  var status = document.getElementById('form-status');
+  var year = document.getElementById('year');
+  if (year) year.textContent = new Date().getFullYear();
+
+  var fields = [
+    { id: 'f-name',  err: 'f-name-err',  check: function (el) { return el.value.trim().length > 0; } },
+    { id: 'f-email', err: 'f-email-err', check: function (el) { return el.value.trim().length > 0 && el.checkValidity(); } },
+    { id: 'f-date',  err: 'f-date-err',  check: function (el) { return el.value.length > 0; } }
+  ];
+
+  function setError(field, show) {
+    var el = document.getElementById(field.id);
+    var err = document.getElementById(field.err);
+    el.setAttribute('aria-invalid', show ? 'true' : 'false');
+    err.classList.toggle('show', show);
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var firstBad = null;
+    fields.forEach(function (f) {
+      var el = document.getElementById(f.id);
+      var ok = f.check(el);
+      setError(f, !ok);
+      if (!ok && !firstBad) firstBad = el;
+    });
+    if (firstBad) {
+      status.textContent = 'Please correct the highlighted fields.';
+      firstBad.focus();
+      return;
+    }
+    status.textContent = 'Thank you. Your enquiry has been noted and we will be in touch within two working days.';
+    form.reset();
+  });
+
+  fields.forEach(function (f) {
+    var el = document.getElementById(f.id);
+    el.addEventListener('input', function () {
+      if (el.getAttribute('aria-invalid') === 'true' && f.check(el)) setError(f, false);
+    });
+  });
+})();
+</script>
+</body>
+</html>
