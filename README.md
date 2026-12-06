@@ -6,7 +6,7 @@ Claude Haiku alone built 24 small-business pages: 20 had serious or critical WCA
 
 Polira was formerly SlopGate. The repo, package, URLs and env vars still use the old name (`vaibhav4046/slopgate`, `slopgate-ten.vercel.app`, `slopgate-api.vercel.app`, the Python package `slopgate`, `SLOPGATE_*`).
 
-Built for the Zyrelyx Global AI Hackathon (1-7 Dec 2026).
+Built for the Zyrelyx Global AI Hackathon, December 2026.
 
 ## Try it in 30 seconds
 
