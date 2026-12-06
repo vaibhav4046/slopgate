@@ -3,6 +3,9 @@ import path from "node:path";
 import BeforeAfterSlider from "@/components/BeforeAfterSlider";
 import ProofStats from "@/components/ProofStats";
 
+/** The home page leads with accessibility; the design pairs are condensed to a few. */
+const SHOWN = 6;
+
 interface Entry {
   id: string;
   title: string;
@@ -128,19 +131,28 @@ export default function Gallery() {
   const entries = readEntries(raw);
   if (entries.length === 0) return null;
   return (
-    <section id="proof" aria-labelledby="gallery-title" className="relative mx-auto max-w-6xl scroll-mt-24 px-5 pb-24">
-      <h2 id="gallery-title" className="display-wide max-w-3xl font-display text-[34px] font-extrabold leading-[1] tracking-[-0.04em] text-cream sm:text-[52px]">
-        Same model. Same request. <span className="text-gate">Different result.</span>
+    <section id="design-results" aria-labelledby="gallery-title" className="relative mx-auto max-w-6xl scroll-mt-24 px-5 pb-24">
+      <h2 id="gallery-title" className="display-wide max-w-3xl font-display text-[30px] font-extrabold leading-[1] tracking-[-0.04em] text-cream sm:text-[44px]">
+        It also stops them <span className="text-gate">looking the same.</span>
       </h2>
       <p className="mt-4 max-w-[62ch] text-pretty text-[17px] leading-relaxed text-ink-soft">
-        Claude Haiku built each page on its own, then redesigned the same page with Polira. Drag the line to compare. The method and every number are in docs/AB-RESULTS.md.
+        The design side, measured on the same 24 requests: Claude Haiku built each page on its own, then redesigned it with Polira. Drag the line to compare. The method and every number are in docs/AB-RESULTS.md.
       </p>
       <ProofStats />
       <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {entries.map((e) => (
+        {entries.slice(0, SHOWN).map((e) => (
           <Card key={e.id} entry={e} />
         ))}
       </ul>
+      {entries.length > SHOWN && (
+        <p className="mt-6 text-[14px] text-muted">
+          {SHOWN} of {entries.length} pairs shown here. The method and full results are in{" "}
+          <a className="link-quiet text-ink-soft" href="https://github.com/vaibhav4046/slopgate/blob/main/docs/AB-RESULTS.md" target="_blank" rel="noopener noreferrer">
+            docs/AB-RESULTS.md<span className="sr-only"> (opens in a new tab)</span>
+          </a>
+          .
+        </p>
+      )}
     </section>
   );
 }

@@ -728,6 +728,217 @@ def _forms(d: Doc):
     return bad[:6]
 
 
+# ---- ARIA naming (the failures axe-core still found on harness-built pages, round 5)
+# Each evidence line names the element and the exact edit, so a small model can apply it without judgement.
+
+_NAME_FROM_CONTENT = {"button", "checkbox", "gridcell", "link", "menuitem", "menuitemcheckbox", "menuitemradio", "option",
+                      "radio", "searchbox", "switch", "tab", "treeitem"}
+# Roles that forbid aria-label/aria-labelledby (ARIA 1.2), plus tags whose implicit role is generic or one of them.
+_NO_NAME_ROLES = {"caption", "code", "deletion", "emphasis", "generic", "insertion", "paragraph", "presentation", "none",
+                  "strong", "subscript", "superscript", "mark", "time"}
+_NO_NAME_TAGS = {"div", "span", "p", "b", "i", "u", "s", "em", "strong", "small", "code", "sub", "sup", "del", "ins",
+                 "mark", "pre", "bdi", "bdo", "data", "q", "samp", "kbd", "var", "time"}
+_KEEP_ROLE = {"ul", "ol", "dl", "menu", "table", "tbody", "nav", "main", "aside", "section", "form", "figure", "article"}
+_FOCUSABLE = {"a", "button", "input", "select", "textarea", "summary", "iframe", "audio", "video"}
+
+
+def _tag_src(d: Doc, n: Node) -> str:
+    """The element's opening tag as written in the source (first match), so a fix can be a literal replace."""
+    for keys in (("id", "class", "aria-label", "href", "style"), ("id", "class", "href"), ("id", "class")):
+        look = "".join(rf"(?=[^>]*\s{re.escape(k)}\s*=\s*[\"']?{re.escape(n.attrs[k])}[\"'\s/>])" for k in keys
+                       if n.attrs.get(k))
+        m = re.search(rf"<{n.tag}\b{look}[^>]*>", d.html, re.I)
+        if m:
+            return m.group(0)
+    return f"<{n.tag}>"
+
+
+def _role(n: Node) -> str:
+    return (n.attrs.get("role") or "").strip().lower().split(" ")[0]
+
+
+def _visible_text(d: Doc, n: Node) -> str:
+    """Text a sighted user sees inside n (aria-hidden text counts: it is on screen; display:none text does not)."""
+    out = [n.text]
+    for c in n.children:
+        if c.tag not in _SKIP_TEXT and not d.hidden(c):
+            out.append(_visible_text(d, c))
+    return re.sub(r"\s+", " ", " ".join(out)).strip()
+
+
+def _curate(s: str) -> str:
+    """axe-core's comparison form: lower case, punctuation, symbols and emoji dropped, whitespace collapsed."""
+    import unicodedata
+    s = "".join(ch if unicodedata.category(ch)[0] in "LN" or ch.isspace() else "" for ch in s.lower())
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def _label_text(d: Doc, n: Node) -> str:
+    if n.attrs.get("aria-labelledby"):
+        by_id = {x.attrs.get("id"): x for x in d.nodes if x.attrs.get("id")}
+        return " ".join(by_id[i].full_text() for i in n.attrs["aria-labelledby"].split() if i in by_id)
+    return n.attrs.get("aria-label", "")
+
+
+def _js_filled(d: Doc, n: Node) -> bool:
+    """An empty element a script looks up by id: its content (often buttons) only exists after render, so skip it."""
+    if n.children or n.text.strip() or not n.attrs.get("id"):
+        return False
+    if "scripts" not in d._memo:
+        d._memo["scripts"] = " ".join(re.findall(r"<script\b[^>]*>(.*?)</script>", d.html, re.S | re.I))
+    return bool(re.search(rf"[\"'#]{re.escape(n.attrs['id'])}[\"'\s]", d._memo["scripts"]))
+
+
+def _add_attrs(tag: str, attrs: dict) -> str:
+    """The opening tag with the attributes it does not already have appended."""
+    extra = "".join(f' {k}="{v}"' for k, v in attrs.items() if not re.search(rf"\s{k}\s*=", tag, re.I))
+    return tag[:-1].rstrip("/ ") + extra + ">"
+
+
+def _focusable(n: Node) -> bool:
+    ti = n.attrs.get("tabindex", "").strip()
+    if ti:
+        return not ti.startswith("-")
+    if "disabled" in n.attrs or (n.tag == "input" and n.attrs.get("type", "").lower() == "hidden"):
+        return False
+    if n.tag == "a":
+        return "href" in n.attrs
+    if n.tag in ("audio", "video"):
+        return "controls" in n.attrs
+    return n.tag in _FOCUSABLE or n.attrs.get("contenteditable", "").lower() in ("", "true") and "contenteditable" in n.attrs
+
+
+_SCROLLS = re.compile(r"\b(auto|scroll|overlay)\b", re.I)
+_OVERFLOW = ("overflow", "overflow-x", "overflow-y", "overflow-inline", "overflow-block")
+
+
+def _scroll_label(d: Doc, n: Node) -> str:
+    for c in _descendants(n):
+        if c.tag == "caption" and c.full_text():
+            return _short(c.full_text(), 40)
+    if n.tag in ("pre", "code") or any(c.tag in ("pre", "code") for c in _descendants(n)):
+        return "Code sample"
+    if n.tag in ("ul", "ol", "dl", "menu"):
+        return "Scrollable list"
+    return "Scrollable table" if n.tag == "table" or any(c.tag == "table" for c in _descendants(n)) else "Scrollable content"
+
+
+def _locatable(n: Node) -> bool:
+    """True when _tag_src can find this exact tag (a bare <div> would match the first div on the page)."""
+    return any(n.attrs.get(k) for k in ("id", "class", "aria-label", "href", "style"))
+
+
+def _drop_attr(tag: str, attr: str) -> str:
+    return re.sub(rf"\s{attr}\s*=\s*(\"[^\"]*\"|'[^']*'|[^\s>]+)", "", tag, count=1, flags=re.I)
+
+
+def _label_edits(d: Doc):
+    """None if no link/button carries aria-label(ledby); else [(old tag, new tag, evidence)] for each mismatch."""
+    cands = [n for n in d.nodes if (n.attrs.get("aria-label", "").strip() or n.attrs.get("aria-labelledby"))
+             and not d.hidden(n) and (_role(n) in _NAME_FROM_CONTENT if _role(n) else
+                                      n.tag in ("button", "summary") or (n.tag == "a" and "href" in n.attrs))]
+    if not cands:
+        return None
+    out = []
+    for n in cands:
+        seen, name = _curate(_visible_text(d, n)), _curate(_label_text(d, n))
+        # whole words, as axe 4.14 does: "REW" is not in "Rewind 10 seconds"; icon-only or one glyph is not judged
+        if len(seen) < 2 or not name or re.search(rf"(?<!\w){re.escape(seen)}(?!\w)", name):
+            continue
+        attr = "aria-labelledby" if n.attrs.get("aria-labelledby") else "aria-label"
+        old = _tag_src(d, n)
+        out.append((old, _drop_attr(old, attr) if _locatable(n) else None,
+                    f'{old} shows "{_short(_visible_text(d, n), 30)}" but {attr}="{_short(n.attrs[attr], 40)}": '
+                    f'delete {attr}="{n.attrs[attr]}" from this tag'))
+    return out
+
+
+def _scroll_edits(d: Doc):
+    # ponytail: no layout here, so any element that MAY scroll is checked (axe only flags boxes whose content really
+    # overflows). Media-query rules count too: axe runs at phone width, where table wrappers do scroll.
+    boxes = []
+    for r in d.rules:
+        if r.parsed and not r.state and not r.pseudo_el and any(_SCROLLS.search(r.decls.get(p, ("",))[0]) for p in _OVERFLOW):
+            boxes += [n for n in d.nodes if n not in boxes and _match(n, r.parsed)]
+    boxes += [n for n in d.nodes if n not in boxes and any(p in _OVERFLOW and _SCROLLS.search(v)
+                                                           for p, v, _i in _decl_list(n.attrs.get("style", "")))]
+    # a box a script fills is still checked: extra tabindex on a box that ends up holding buttons costs nothing
+    boxes = [n for n in boxes if n.tag not in ("html", "body") and not d.hidden(n)]
+    if not boxes:
+        return None
+    out = []
+    for n in boxes:
+        if _focusable(n) or any(_focusable(c) for c in _descendants(n)):
+            continue
+        old = _tag_src(d, n)
+        named = n.attrs.get("aria-label") or n.attrs.get("aria-labelledby")
+        role = {} if n.tag in _KEEP_ROLE else {"role": "region"}  # role=region on an <ol> breaks its list items
+        new = _add_attrs(old, {"tabindex": "0", **role, **({} if named else {"aria-label": _scroll_label(d, n)})})
+        out.append((old, new if _locatable(n) else None, f"{old} scrolls with nothing focusable: change it to {new}"))
+    return out
+
+
+def _aria_name_edits(d: Doc):
+    named = [n for n in d.nodes if (n.attrs.get("aria-label", "").strip() or n.attrs.get("aria-labelledby", "").strip())
+             and n.attrs.get("aria-hidden") != "true" and not d.hidden(n)]
+    if not named:
+        return None
+    out = []
+    for n in named:
+        role = _role(n)
+        if not (role in _NO_NAME_ROLES if role else n.tag in _NO_NAME_TAGS or (n.tag == "a" and "href" not in n.attrs)):
+            continue
+        if _visible_text(d, n) or _js_filled(d, n):  # text inside is still read out: axe says "needs review", not fail
+            continue
+        old, attr = _tag_src(d, n), "aria-label" if n.attrs.get("aria-label", "").strip() else "aria-labelledby"
+        new = _add_attrs(_drop_attr(old, "role"), {"role": "img"})
+        out.append((old, new if _locatable(n) else None, f"{old} has {attr} but no role that allows a name: change it to {new}"))
+    return out
+
+
+A11Y_EDITS = {"label-in-name": _label_edits, "scrollable-focusable": _scroll_edits, "aria-naming-prohibited": _aria_name_edits}
+
+
+def a11y_edits(d: Doc, rule_id: str) -> list[list[str]]:
+    """[old tag, new tag] pairs that fix rule_id on this page, for a literal find-and-replace (check_site's delta)."""
+    fn = A11Y_EDITS.get(rule_id)
+    seen, out = set(), []
+    for old, new, _ev in (fn(d) or []) if fn else []:
+        if new and old not in seen and old in d.html:
+            seen.add(old)
+            out.append([old, new])
+    return out
+
+
+def _evidence(edits) -> list[str] | None:
+    return None if edits is None else [e for _o, _n, e in edits][:8]
+
+
+@rule("label-in-name", 5, "A link or button has an aria-label that does not contain its visible text, so voice-control "
+      "users who say what they see cannot activate it.",
+      "Delete the aria-label so the visible text is the name: <a href=\"/\" aria-label=\"Acme home\">Acme</a> becomes "
+      "<a href=\"/\">Acme</a> (or start the aria-label with the exact visible text).",
+      "WCAG 2.5.3 Label in Name / axe label-content-name-mismatch")
+def _label_in_name(d: Doc):
+    return _evidence(_label_edits(d))
+
+
+@rule("scrollable-focusable", 4, "A scrolling box (overflow auto or scroll) holds nothing focusable, so keyboard users "
+      "cannot scroll it.", 'Add tabindex="0" role="region" aria-label="<what it holds>" to the scrolling element.',
+      "WCAG 2.1.1 Keyboard / axe scrollable-region-focusable")
+def _scrollable(d: Doc):
+    return _evidence(_scroll_edits(d))
+
+
+@rule("aria-naming-prohibited", 4, "aria-label or aria-labelledby on an element that cannot be named (a div, span or p "
+      "with no role), so screen readers ignore the label and announce nothing.",
+      '<div class="dots" aria-label="Roast: dark" role="img">: add role="img" (a picture of a value), or delete the '
+      'aria-label and put the words in visible text.',
+      "WCAG 4.1.2 Name, Role, Value / axe aria-prohibited-attr")
+def _aria_prohibited(d: Doc):
+    return _evidence(_aria_name_edits(d))
+
+
 # ---- colour and contrast
 
 def _bg_candidates(d: Doc, n: Node):
@@ -738,13 +949,26 @@ def _bg_candidates(d: Doc, n: Node):
             break
         st = d.declared(a)
         img = d.resolve(a, st.get("background-image", "")) if "background-image" in st else ""
-        if _GRAD.search(img):
+        col = parse_color(d.resolve(a, st["background-color"])) if st.get("background-color") else None
+        thin = re.search(r"(?:^|[/\s])0*[0-8](?:\.\d+)?px\b", (img.split("/", 1)[1] if "/" in img else "")
+                         + " " + st.get("background-size", ""))
+        if _GRAD.search(img) and not thin:  # a gradient sized a few px tall is an underline or rule, not a ground
             stops = [parse_color(c) for c in re.findall(r"#[0-9a-fA-F]{3,8}\b|(?:rgba?|hsla?|oklch)\([^)]*\)", img)]
             stops = [s for s in stops if s]
             if stops:
-                base = (255, 255, 255)
-                return [over(s, base) for s in stops]
-        col = parse_color(d.resolve(a, st["background-color"])) if st.get("background-color") else None
+                # the gradient paints over this element's own background-color, which paints over its parent
+                under = _bg_candidates(d, a.parent)[0] if a.parent is not None and a.parent.tag != "#root" else (255.0, 255.0, 255.0)
+                if col and col[3] > 0:
+                    under = over(col, under)
+                grounds = [over(s, under) for s in stops]
+                if "transparent" in img.lower() or any(s[3] < 0.99 for s in stops):
+                    grounds.append(under)  # a see-through stop (grid lines, fades) shows the ground itself
+                out = []
+                for g in grounds:
+                    for c in reversed(layers):
+                        g = over(c, g)
+                    out.append(g)
+                return out
         if col and col[3] > 0:
             layers.append(col)
             if col[3] >= 0.99:
@@ -778,7 +1002,11 @@ def _text_pairs(d: Doc):
         fg = parse_color(raw) if raw else (0, 0, 0, 1.0)
         if fg is None or fg[3] == 0:
             continue
+        if n.tag in ("option", "optgroup") or not re.search(r"[^\W_]", n.text):
+            continue  # OS-drawn list items; glyph-only text ("&", "|◀") that axe does not judge either
         op = _opacity(d, n)
+        if op < 0.1:  # a scroll-reveal start state (opacity:0 until JS adds a class): judge the revealed text
+            op = 1.0
         px_lo, px_hi = d.font_px(n)
         weight = d.get(n, "font-weight") or "400"
         bold = weight in ("bold", "bolder") or (weight.isdigit() and int(weight) >= 700)
@@ -792,15 +1020,39 @@ def _text_pairs(d: Doc):
 def _contrast(d: Doc):
     if not d.text_nodes():
         return None
-    bad, seen = [], set()
+    by_node: dict = {}
     for n, fg, bg, large in _text_pairs(d):
-        r = _ratio(tuple(round(c) for c in fg), tuple(round(c) for c in bg))
-        if r < (3.0 if large else 4.5):
-            k = (tuple(round(c) for c in fg), tuple(round(c) for c in bg))
-            if k not in seen:
-                seen.add(k)
-                bad.append(f"\"{_short(n.text, 24)}\" {r:.1f}:1")
+        fg, bg = tuple(round(c) for c in fg), tuple(round(c) for c in bg)
+        by_node.setdefault(n.idx, (n, large, []))[2].append((fg, bg, _ratio(fg, bg)))
+    bad, seen = [], set()
+    for n, large, pairs in by_node.values():
+        need = 3.0 if large else 4.5
+        # ponytail: over a gradient (several candidate grounds) fail only when every stop fails; axe calls a gradient
+        # "needs review", and one passing stop usually means the text sits on that end.
+        if all(r < need for _f, _b, r in pairs):
+            fg, bg, r = min(pairs, key=lambda p: p[2])
+            if (fg, bg) not in seen:
+                seen.add((fg, bg))
+                bad.append(f"\"{_short(n.text, 24)}\" {_hex(fg)} on {_hex(bg)} is {r:.1f}:1, needs {need:g}:1: "
+                           f"set color:{_passing(fg, bg, need)}")
     return bad[:8]
+
+
+def _hex(c) -> str:
+    return "#%02x%02x%02x" % tuple(int(x) for x in c[:3])
+
+
+def _passing(fg, bg, need: float) -> str:
+    """The closest colour to fg (mixed toward black or white) that reaches `need` on bg."""
+    best = None
+    for target in ((0, 0, 0), (255, 255, 255)):
+        for step in range(1, 21):
+            t = step / 20
+            c = tuple(round(f + (g - f) * t) for f, g in zip(fg[:3], target))
+            if _ratio(c, bg) >= need + 0.1:
+                best = min(best or (t, c), (t, c))
+                break
+    return _hex(best[1] if best else ((0, 0, 0) if _ratio((0, 0, 0), bg) > _ratio((255, 255, 255), bg) else (255, 255, 255)))
 
 
 @rule("ai-palette", 4, "Violet/purple gradient: the most recognisable generated-page palette.",

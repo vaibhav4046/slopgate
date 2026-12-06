@@ -76,6 +76,7 @@ Full detail, storage table and limits: [docs/HARNESS.md](docs/HARNESS.md). Modul
 | `design_brief` | One art direction for a page, with a `genome_id`. Call it first. |
 | `find_images` | CC0 and public-domain photos for a query, with size and credit. |
 | `check_site` | Design and honesty findings for `html` or `url`. With a `genome_id`: pass number and a surgical delta. |
+| `hear_page` | What a screen-reader user hears, line by line, for `html` or `url`; `!` marks a WCAG 2.2 problem. An approximation from static HTML, not a real screen reader. |
 | `rate_design` | Sends the user's 1-5 stars for a genome this server issued. |
 
 The same server also has older tools from earlier versions: `fix_site` (rebuild a page from its own words), `fix_writing` (plain-language rewrite) and `verify_report` (check an AI-written bug report against the code). REST routes are listed in [docs/API.md](docs/API.md).

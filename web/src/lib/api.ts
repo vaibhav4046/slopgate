@@ -1,4 +1,4 @@
-/** Client for the Polira broker: POST /api/v1/brief. */
+/** Client for the Polira broker: POST /api/v1/brief and POST /api/v1/hear. */
 
 export const API_BASE = (
   process.env.NEXT_PUBLIC_POLIRA_API ||
@@ -137,6 +137,69 @@ async function failure(res: Response): Promise<ApiError> {
     return new ApiError(detail || "Polira could not use that. Describe the page in 2 to 300 characters.", "input");
   }
   return new ApiError("Something went wrong on our side. Please try again in a moment.", "server");
+}
+
+/* ---- hear_page: POST /api/v1/hear returns what a screen reader would announce ---- */
+
+export const HEAR_KINDS = ["title", "landmark", "heading", "link", "button", "image", "field", "list", "text", "region"] as const;
+export type HearKind = (typeof HEAR_KINDS)[number];
+
+export interface HearLine {
+  kind: HearKind;
+  spoken: string;
+  issue: string | null;
+  wcag: string | null;
+}
+
+export interface Hearing {
+  lines: HearLine[];
+  issues: number;
+  summary: string;
+  spokenText: string;
+  lang: string | null;
+  title: string | null;
+}
+
+/** Reading a page can mean fetching it first, so allow longer than a brief. */
+const HEAR_TIMEOUT_MS = 60_000;
+const MAX_LINES = 400;
+const orNull = (v: unknown): string | null => (typeof v === "string" && v.trim() ? v : null);
+
+export function normalizeHearing(raw: unknown): Hearing {
+  const o = obj(raw);
+  if (!Array.isArray(o.lines)) throw new ApiError("The reply from Polira was incomplete. Please try again.", "reply");
+  const lines = (o.lines as unknown[]).slice(0, MAX_LINES).map((l): HearLine => {
+    const r = obj(l);
+    const kind = HEAR_KINDS.includes(r.kind as HearKind) ? (r.kind as HearKind) : "text";
+    return { kind, spoken: str(r.spoken), issue: orNull(r.issue), wcag: orNull(r.wcag) };
+  });
+  return {
+    lines,
+    issues: typeof o.issues === "number" && Number.isFinite(o.issues) ? o.issues : lines.filter((l) => l.issue).length,
+    summary: str(o.summary),
+    spokenText: str(o.spoken_text),
+    lang: orNull(o.lang),
+    title: orNull(o.title),
+  };
+}
+
+export async function requestHearing(input: { html: string } | { url: string }): Promise<Hearing> {
+  const res = await post("/api/v1/hear", input, HEAR_TIMEOUT_MS);
+  if (!res.ok) {
+    if (res.status === 404) throw new ApiError("The listening service is not live yet. Please try again later.", "server");
+    if (res.status === 429) throw new ApiError("Lots of pages have been read this hour. Wait a while and try again.", "busy");
+    if (res.status >= 400 && res.status < 500) {
+      throw new ApiError((await detailOf(res)) || "Polira could not read that page. Check the address and try again.", "input");
+    }
+    throw new ApiError("Something went wrong on our side. Please try again in a moment.", "server");
+  }
+  let json: unknown;
+  try {
+    json = await res.json();
+  } catch {
+    throw new ApiError("The reply from Polira was incomplete. Please try again.", "reply");
+  }
+  return normalizeHearing(json);
 }
 
 export async function requestBrief(product: string, style: string): Promise<Brief> {

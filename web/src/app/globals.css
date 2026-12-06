@@ -329,3 +329,21 @@ summary {
 .display-wide {
   font-stretch: 118%;
 }
+
+/* Hear your page: segmented radios show the focus ring on the visible pill, not the hidden input. */
+.peer:focus-visible + .seg-option {
+  outline: 3px solid var(--color-gate);
+  outline-offset: 2px;
+}
+/* Transcript lines arrive one after another, as if read aloud. Still for reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .hear-line {
+    opacity: 0;
+    animation: session-in 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+}
+
+/* Hero checklist: each check reads fails (amber), fixed (gold) or passes (muted). */
+.check-row[data-state="fail"] .check-status { color: var(--color-verdict-unconfirmed); }
+.check-row[data-state="fixed"] .check-status { color: var(--color-gate); }
+.check-row[data-state="pass"] .check-status { color: var(--color-muted); }

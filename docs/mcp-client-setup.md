@@ -2,7 +2,7 @@
 
 ## The design harness (remote, nothing to install)
 
-The design-harness tools (`design_brief`, `find_images`, `check_site`, `rate_design`) are served over remote MCP at `https://slopgate-api.vercel.app/mcp` (stateless Streamable HTTP, no sign-in).
+The design-harness tools (`design_brief`, `find_images`, `check_site`, `hear_page`, `rate_design`) are served over remote MCP at `https://slopgate-api.vercel.app/mcp` (stateless Streamable HTTP, no sign-in).
 
 - Claude Code: `claude mcp add --transport http polira https://slopgate-api.vercel.app/mcp`, or the plugin: `/plugin marketplace add vaibhav4046/slopgate`, then `/plugin install slopgate-remote@slopgate`.
 - Cursor: in `~/.cursor/mcp.json`, `{ "mcpServers": { "polira": { "url": "https://slopgate-api.vercel.app/mcp" } } }`.

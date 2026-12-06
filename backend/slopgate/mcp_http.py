@@ -19,7 +19,7 @@ SUPPORTED_PROTOCOLS = ("2025-06-18", "2025-03-26", "2024-11-05")
 SERVER_INFO = {"name": "polira", "title": "Polira", "version": "0.1.0"}
 INSTRUCTIONS = (
     "Polira is a design harness: it gives you art direction, real photos and a check loop so the "
-    "pages you build look made for their product, not like a template. "
+    "pages you build look made for their product, not like a template, and its checks target WCAG 2.2 AA. "
     "Before building or redesigning a page, call design_brief: it returns one art direction with a genome_id. "
     "Build from it, use find_images for its photo queries, then call check_site with the html and the "
     "genome_id; apply exactly the surgical delta it returns and check again, stopping when clean or "
@@ -33,6 +33,8 @@ INSTRUCTIONS = (
     "shorter sentences, no buzzwords; it never adds facts. "
     "Use check_site on a page you just wrote or changed: it lists what is wrong and how to fix "
     "each item; fix your own code and check again. "
+    "Then call hear_page to hear the page as a screen-reader user would (an approximation, not a real "
+    "screen reader) and fix every line it marks with '!'. "
     "Use verify_report when someone pastes a bug report and wants to know if it is real; report "
     "the verdict exactly as returned and never invent one. verify_report on this public host stores "
     "the report and verdict where anyone can read them, so do not send private reports."

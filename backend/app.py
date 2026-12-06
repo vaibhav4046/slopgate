@@ -20,6 +20,7 @@ Endpoints (docs/API.md):
 - POST /api/v1/brief {product, style?, page?, audience?, genome_id?} -> art direction built on a taste genome
 - GET|POST /api/v1/images {query, count?} -> CC0 / public-domain photos (Openverse) with credit lines
 - POST /api/v1/rate {genome_id, stars, note?} -> a 1-5 rating for a design_brief genome (note is not stored)
+- POST /api/v1/hear {url|html} -> what a screen-reader user hears (approximate spoken lines + WCAG issues)
 - GET  /api/v1/learning also returns "taste": the genome ledger summary (design/learn.py)
 
 CORS open for the dashboard. In-memory report store for the demo;
@@ -75,6 +76,7 @@ from slopgate.rebuild import rebuild_html
 from slopgate.design.restyle import restyle_html
 from slopgate.design import brief as design_brief_mod
 from slopgate.design import delta as design_delta
+from slopgate.design.hear import hear as hear_html, hear_text
 from slopgate.design.house import house_tells
 from slopgate.design.frames import frame_failed
 from slopgate.design.learn import STAR_WEIGHT, TasteLedger
@@ -813,6 +815,30 @@ def post_rate(body: RateIn, request: Request):
     return _run_rate(body, request)
 
 
+def _run_hear(body: DiagnoseIn, request: Request) -> dict:
+    """Approximate screen-reader transcript (slopgate/design/hear.py). A url costs a guarded fetch, so it
+    uses the costly bucket; pasted html is cheap static parsing and uses the light bucket."""
+    if not body.url and body.html is None:
+        raise HTTPException(status_code=400, detail="supply url or html")
+    _check_html_size(body.html)
+    if body.url:
+        _rate_limit(request)
+        html, _ = _fetch(body.url)
+    else:
+        _bucket_limit(request, _light_limiter, "briefs, image searches and hear_page calls")
+        html = body.html
+    try:
+        return hear_html(html or "")
+    except RecursionError:
+        raise HTTPException(status_code=422, detail="page is nested too deeply to read") from None
+
+
+@app.post("/api/v1/hear")
+def post_hear(body: DiagnoseIn, request: Request):
+    """What a screen-reader user hears moving through the page (an approximation, not NVDA itself)."""
+    return _run_hear(body, request)
+
+
 # ---------------------------------------------------------------------------
 # Remote MCP (POST /mcp): one URL that Claude, ChatGPT, Cursor, VS Code and any MCP-over-HTTP
 # client can add as a connector. Same guarded code as the REST routes above.
@@ -904,6 +930,9 @@ def _mcp_tools(request: Request) -> dict[str, Tool]:
             raise ToolFailure("invalid arguments: genome_id must be a string")
         return _check_site(DiagnoseIn(url=a.get("url"), html=a.get("html")), request, gid or None)
 
+    def hear_page(a: dict) -> str:
+        return hear_text(_run_hear(DiagnoseIn(url=a.get("url"), html=a.get("html")), request))
+
     def brief(a: dict) -> str:
         return _run_brief(BriefIn(product=a.get("product") or "", style=a.get("style") or None,
                                   page=a.get("page") or "landing", audience=a.get("audience") or None,
@@ -929,6 +958,14 @@ def _mcp_tools(request: Request) -> dict[str, Tool]:
              "enough to show, or when the user wants a list of what is wrong with a page. Lists each "
              "problem with how to fix it so you can change your own code and check again. Changes nothing.",
              _CHECK_SCHEMA, guarded(check_site)),
+        Tool("hear_page", "Hear a page as a screen-reader user",
+             "Call after check_site to hear the page the way a blind visitor using a screen reader would: "
+             "numbered spoken lines in reading order (title, landmarks, headings, links, buttons, images, "
+             "fields, lists, text). Lines marked '!' are problems with their WCAG 2.2 criterion (no alt text, "
+             "unnamed buttons, unlabelled fields, heading jumps, vague links, missing lang). Fix every '!' line "
+             "and call it again. An approximation of NVDA-style browse mode from static HTML, not a real "
+             "screen reader. Changes nothing.",
+             _URL_OR_HTML, guarded(hear_page)),
         Tool("fix_writing", "Rewrite text so people can read it",
              "Use when the user wants text rewritten so people can read it: plainer words, shorter "
              "sentences, no buzzwords. It never adds facts. Returns the new text, a numbered list of "
@@ -981,7 +1018,7 @@ def mcp_get():
     # Stateless server: no event stream to open. Spec-compliant answer for GET.
     return JSONResponse(status_code=405, headers={"Allow": "POST"}, content={
         "detail": "Polira MCP endpoint: POST JSON-RPC 2.0 here (MCP Streamable HTTP, stateless).",
-        "tools": ["fix_site", "check_site", "fix_writing", "design_brief", "find_images", "rate_design", "verify_report"]})
+        "tools": ["fix_site", "check_site", "hear_page", "fix_writing", "design_brief", "find_images", "rate_design", "verify_report"]})
 
 
 @app.post("/mcp")

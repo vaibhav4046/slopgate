@@ -6,7 +6,7 @@ import { Logo } from "@/components/ConnectAgent";
 
 export const metadata: Metadata = {
   title: "How Polira works",
-  description: "Polira is a design harness for AI coding agents: a brief, real photos, a check loop and ratings. What it stores, what it will not do, and the evidence.",
+  description: "Polira is an MCP harness for AI coding agents: a brief, a WCAG 2.2 AA check loop with exact fixes, and a screen-reader transcript. What it stores, what it will not do, and the evidence.",
 };
 
 const REPO_DOCS = "https://github.com/vaibhav4046/slopgate/blob/main/docs";
@@ -25,7 +25,7 @@ const AGENTS = [
 const STEPS: [string, string, string][] = [
   ["Connect once", "", "Press Connect and add the link to your agent. In Claude Code it is one command. No sign-in, no key."],
   ["Ask for what you want", "design_brief · find_images", "Say what you are building and, if you like, a style: pixel, neon, art deco, anything. Your agent asks Polira for a brief and gets a design genome on 8 axes that differs from recent ones, with a palette checked for contrast, fonts, layout, motion code and SVG art, plus up to two real CC0 or public-domain photos when there is something to photograph."],
-  ["It checks its own work", "check_site", "When the page is written, your agent sends it to Polira. Every problem comes back as an exact fix against the brief, and the agent repeats until the check is clean, at most 3 passes."],
+  ["It checks its own work", "check_site · hear_page", "When the page is written, your agent sends it to Polira. check_site runs WCAG 2.2 AA and design checks and returns every problem as an exact fix. hear_page returns what a screen reader would announce, with the places a blind visitor gets stuck. The agent fixes and repeats, at most 3 passes."],
   ["Tell it what you think", "rate_design", "Give the result one to five stars. The rating counts for the direction that produced it, so the next brief leans toward what people liked."],
 ];
 
@@ -33,6 +33,7 @@ const WILL_NOT = [
   "It does not write your words or invent reviews, prices or figures. The check flags claims nothing on the page backs up.",
   "It does not read your files or run code. Your agent sends only what it chooses: what you are building, a style, and the page when it checks it.",
   "It has no model of its own. Your agent does the writing; Polira gives it direction, assets and checks.",
+  "It does not make a page fully WCAG conformant. Automated checks catch only part of WCAG; test with real people and assistive technology too.",
   "It can still be wrong. Look at the page before you put it live.",
 ];
 
@@ -62,8 +63,9 @@ export default function About() {
         How it <span className="text-gate">works</span>
       </h1>
       <p className="mt-5 text-pretty text-[19px] leading-relaxed text-ink-soft">
-        Polira is a design harness your coding agent connects to over MCP. The agent&apos;s own model does the building. Polira brings the direction, real assets,
-        guardrails and a check loop that small models do not have on their own, so the pages it builds stop looking like every other page an agent has built.
+        Polira is a harness your coding agent connects to over MCP. The agent&apos;s own model does the building. Polira checks the page against WCAG 2.2 AA, hands
+        back exact fixes, and reads the page the way a screen reader does, so the pages an agent ships can be used by people who are blind, have low vision or use
+        only a keyboard. It also gives the agent a design direction and real assets, so the pages stop looking like every other page an agent has built.
       </p>
 
       <section aria-labelledby="steps" className="mt-14">

@@ -41,10 +41,10 @@ def test_notification_gets_202_and_no_body():
 
 def test_tools_list_names_and_schemas():
     tools = rpc("tools/list").json()["result"]["tools"]
-    assert [t["name"] for t in tools] == ["fix_site", "check_site", "fix_writing", "design_brief", "find_images",
-                                         "rate_design", "verify_report"]
+    assert [t["name"] for t in tools] == ["fix_site", "check_site", "hear_page", "fix_writing", "design_brief",
+                                         "find_images", "rate_design", "verify_report"]
     assert all(t["inputSchema"]["type"] == "object" for t in tools)
-    fix_t, check_t, write_t, brief_t, images_t, rate_t, verify = tools
+    fix_t, check_t, _hear_t, write_t, brief_t, images_t, rate_t, verify = tools
     assert brief_t["inputSchema"]["required"] == ["product"] and images_t["annotations"]["readOnlyHint"] is True
     assert rate_t["inputSchema"]["required"] == ["genome_id", "stars"] and rate_t["annotations"]["readOnlyHint"] is False
     assert check_t["inputSchema"]["properties"]["genome_id"]["type"] == "string"

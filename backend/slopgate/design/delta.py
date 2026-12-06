@@ -21,6 +21,11 @@ _OUTLINE_OFF = re.compile(r"outline\s*:\s*(?:none|0(?:px)?)\s*(?:!important)?\s*
 _GENERIC = {"serif", "sans-serif", "monospace", "cursive", "fantasy", "inherit", "initial", "unset"}
 REDUCE = ("@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;"
           "scroll-behavior:auto!important}}")
+A11Y_DO = {  # markup fixes: the replace pairs carry the exact tags, this line says what they do
+    "label-in-name": "delete the aria-label that hides the visible text (each replace below is one tag)",
+    "scrollable-focusable": 'make each scrolling box keyboard-reachable: tabindex="0" role="region" and an aria-label',
+    "aria-naming-prohibited": 'give each labelled div/span role="img" so its aria-label is read out',
+}
 
 
 def _rules(html: str):
@@ -84,6 +89,9 @@ def _hero_selector(html: str) -> str:
 
 def _fix(rule: str, t: dict, html: str) -> dict:
     """{do, css, replace, remove} for one failing rule, in this genome's exact tokens. Empty when only words can fix it."""
+    if rule in A11Y_DO:
+        from .lint import Doc, a11y_edits
+        return {"do": A11Y_DO[rule], "replace": a11y_edits(Doc(html or ""), rule)}
     p, f = t["palette"], t["fonts"]
     lh_d, _, lh_b = G.LAWS[f["law"]]
     fonts_do = f"use {f['display']} (headings) and {f['body']} (text); load them with: {f['link']}"

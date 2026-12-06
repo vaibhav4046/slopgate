@@ -63,8 +63,15 @@ MOTION_RULES = (
     "Move only transform, opacity, clip-path or filter. Never move text someone is reading.",
     "Everything inside prefers-reduced-motion: no-preference; at most one endless loop. Native CSS first; if a library, "
     "Motion (motion.dev) or AutoAnimate; GSAP only from its CDN; no Lottie or Rive.")
+# The WCAG failures axe-core still found on harness-built pages (round 5), as finished instructions.
+ARIA_RULES = ('ARIA: links/buttons with visible text get no aria-label (or one starting with that exact text); '
+              'a div/span with aria-label gets role="img"; every overflow:auto box gets tabindex="0" role="region" '
+              'aria-label="...".')
+ARIA_SHORT = ('ARIA: no aria-label on a link/button with text; labelled div/span: role="img"; overflow:auto box: '
+              'tabindex="0" role="region" aria-label="...".')
 OTHER_RULES = (
     "A11y: one h1; header/nav/main/footer; skip link; alt on every img; :focus-visible; 44px targets; body 16px+.",
+    ARIA_RULES,
     "Perf: two families, four weights max; width/height on img; hero img eager + fetchpriority=high, rest lazy; <30 KB own JS.",
     "Content: real facts only, no invented numbers, ratings, testimonials, logos or awards. Never copy from Mobbin, Refero, "
     "Awwwards, Dribbble, Aceternity or Animate UI; link, then make your own.")
@@ -570,8 +577,8 @@ def brief_text(b: dict, product: str, page: str, level=TRIM[0]) -> str:
     rules = (*MOTION_RULES, *OTHER_RULES) if full_rules else (
         *([] if lean else ["Motion (after Emil Kowalski): explain, do not decorate; 150-300 ms; ease-out; transform/opacity "
                            "only; reduced-motion safe."]),
-        "One h1, landmarks, alt text, focus ring, 44px targets; real facts only; never copy from Mobbin, Refero, Awwwards, "
-        "Dribbble, Aceternity or Animate UI.")
+        "One h1, landmarks, alt text, focus ring, 44px targets; real facts only"
+        + ("." if lean else "; never copy from Mobbin, Refero, Awwwards, Dribbble, Aceternity or Animate UI."), ARIA_SHORT)
     parts = [
         f"# Art direction: {b['direction']}",
         f"genome_id {gid} | page {page} | for: {_short(product)}",

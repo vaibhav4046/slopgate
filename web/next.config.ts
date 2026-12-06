@@ -24,8 +24,8 @@ function csp(): string {
     "img-src 'self' data: blob: https:",
     "font-src 'self' data: https://fonts.gstatic.com",
     `connect-src ${connectSrc}${isDev ? " ws: http://localhost:*" : ""}`,
-    // The result page shows the rebuilt page, served by the broker, in a sandboxed iframe.
-    `frame-src ${apiOrigins}`,
+    // The broker's rebuilt pages, and the static samples in "Hear your page" (same origin), show in sandboxed iframes.
+    `frame-src 'self' ${apiOrigins}`,
     "frame-ancestors 'none'",
     "base-uri 'self'",
     "object-src 'none'",
@@ -40,12 +40,30 @@ const baseHeaders = [
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
 ];
 
+// The sample pages in public/samples are framed by our own home page (sandbox="", no scripts). They may be
+// framed by this origin only, run no script, and load only their fonts and photos.
+const sampleCsp = [
+  "default-src 'none'",
+  "style-src 'unsafe-inline' https://fonts.googleapis.com",
+  "font-src https://fonts.gstatic.com data:",
+  "img-src 'self' data: https:",
+  "frame-ancestors 'self'",
+].join("; ");
+
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   output: "standalone",
   async headers() {
     return [
-      { source: "/:path*", headers: [...baseHeaders, { key: "Content-Security-Policy", value: csp() }] },
+      { source: "/((?!samples/).*)", headers: [...baseHeaders, { key: "Content-Security-Policy", value: csp() }] },
+      {
+        source: "/samples/:path*",
+        headers: [
+          ...baseHeaders.filter((h) => h.key !== "X-Frame-Options"),
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          { key: "Content-Security-Policy", value: sampleCsp },
+        ],
+      },
     ];
   },
 };

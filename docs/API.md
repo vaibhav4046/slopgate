@@ -9,12 +9,13 @@ Polira was formerly SlopGate; the package and hosts keep the old name. The desig
 | `POST /api/v1/brief` | `product` (2-300 chars, required), `style` (up to 80), `page` (`landing`, `app`, `dashboard`, `portfolio`, `store`, `docs`; default `landing`), `audience` (up to 200), `genome_id` (to get an earlier brief again) | The brief: `genome_id`, `text` (the brief an agent reads, at most 12,000 characters) and its parts as fields (`palette`, `contrast`, `fonts`, `tokens_css`, `base_css`, `grid_css`, `motion`, `svg`, `photos`, `banned`, `canon` and more). 400 on a bad `genome_id`. |
 | `GET /api/v1/images` | `query` (2-100 chars), `count` (1-8, default 4) | `{query, photos, text}`: CC0 and public-domain photos from Openverse, each with url, width, height, licence and `credit_html`. |
 | `POST /api/v1/images` | `{query, count}` as above | Same. |
+| `POST /api/v1/hear` | `html` (pasted page) or `url` (public address, fetched through the SSRF guard) | `{lines: [{kind, spoken, issue, wcag}], issues, summary, spoken_text, lang, title}`: what a screen-reader user hears, in reading order, with WCAG 2.2 problems marked. An approximation from static HTML, not output from NVDA or VoiceOver. 400 when neither is given. |
 | `POST /api/v1/rate` | `genome_id`, `stars` (whole number 1-5), optional `note` (up to 280 chars, validated and not stored) | 201 `{stored, genome_id, stars, note_stored: false, weight}`. 400 if this server never issued the genome. |
 | `GET /api/v1/learning` | none | `{directions, total, algorithm, taste}`. Taste-ledger keys (they contain `:`) are left out of `directions` and `total` and summarised under `taste`. |
 
 `check_site` with a `genome_id` (the inner loop: pass number, findings, surgical delta) is MCP only.
 
-Rate limits apply on the public host only (`SLOPGATE_PUBLIC=1`), per client IP per hour: briefs and image searches share `SLOPGATE_LIGHT_RATE_LIMIT_PER_HOUR` (default 120); ratings use `SLOPGATE_RATING_LIMIT_PER_HOUR` (default 20); `check_site` and the older costly routes share `SLOPGATE_RATE_LIMIT_PER_HOUR` (default 30).
+Rate limits apply on the public host only (`SLOPGATE_PUBLIC=1`), per client IP per hour: briefs, image searches and `hear` with pasted `html` share `SLOPGATE_LIGHT_RATE_LIMIT_PER_HOUR` (default 120); ratings use `SLOPGATE_RATING_LIMIT_PER_HOUR` (default 20); `check_site`, `hear` with a `url` and the older costly routes share `SLOPGATE_RATE_LIMIT_PER_HOUR` (default 30).
 
 ### MCP tools at `POST /mcp`
 
@@ -23,6 +24,7 @@ Rate limits apply on the public host only (`SLOPGATE_PUBLIC=1`), per client IP p
 | `design_brief` | `product`, `style`, `page`, `audience`, `genome_id` | `POST /api/v1/brief` |
 | `find_images` | `query`, `count` | `/api/v1/images` |
 | `check_site` | `html` or `url`, optional `genome_id` | none |
+| `hear_page` | `html` or `url` | `POST /api/v1/hear` |
 | `rate_design` | `genome_id`, `stars`, `note` | `POST /api/v1/rate` |
 | `fix_site` | `url` or `html`, `variation`, `style`, `mode` | `POST /api/v1/fix` |
 | `fix_writing` | `text` | `POST /api/v1/humanize` |
