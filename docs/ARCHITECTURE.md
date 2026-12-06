@@ -72,7 +72,7 @@ A real recorded session of this loop, with every call timed, is in `benchmarks/l
 | The photo search fails | The brief uses its SVG art instead; a brief never fails because of photos | `brief.py` `_found_photos` |
 | The brief would exceed 12,000 characters | Trimmed through fixed levels until it fits; a test covers every style and page type | `brief.py` `TRIM` |
 | The database is slow or down | Writes are logged and kept in memory; reads keep what the instance already knows | `store.py`, `learn.py` `sync` |
-| Another server instance issued a brief or logged a pass | The ledger re-reads the store (at most every 2 s), so ratings and pass numbers agree across instances | `learn.py` `sync` |
+| Another server instance issued a brief or logged a pass | The ledger re-reads the store (at most every 2 s), so ratings and pass numbers agree across instances once the store has synced. Known limit: the pass number is read then written, so two checks of one genome that hit different instances within the same 2 s can both get the same number (a lock covers one process only). The number is a display and delta aid, not a security or correctness control; an atomic store-side counter would close it | `learn.py` `sync` |
 | The page's own text tries to give the agent orders | It is read out between `--- page text ... ---` markers, and no page line can start with `!`, so it cannot pass as a finding | `hear.py` `hear_text` |
 
 ## Module map
