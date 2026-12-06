@@ -17,3 +17,13 @@ Pre-registered measures (all computed with tools the arms did not write, or that
 
 Whatever comes out is reported, including a null or a loss. A claim of an edge needs P better than Y on Primary B at p < 0.05
 with no worse result on Primary A.
+
+## Addendum, written before the Z runs (after reading the round-6 judges' objections to the first results)
+
+Round 8's first results (X, Y, P above) showed Polira ahead on the contrast-axe-can-verify measure in direction only
+(p = 0.077). Judges objected that (a) the axe-loop arm was never shown the "needs review" items, and (b) Polira's pages
+are about half the size, so fewer elements to be unverifiable. We add **arm Z**: the same axe-core loop as Y, but its
+tool also lists the colour-contrast elements axe marks "needs review" and the prompt tells it to fix those too by putting the
+text on a solid background (`axe_review.sh`, `axe_cli_review.py`). Same 24 requests, same model, 3 runs at most, run once.
+We will report Z against P on the same measure (pages with no unverifiable contrast; exact McNemar), and page size for
+all arms. If Z matches or beats P, Polira has no edge on this measure and the write-up says so.
