@@ -1,11 +1,11 @@
 # Credits
 
-Everything SlopGate is built from, and everything it learned from.
+Everything Polira is built from, and everything it learned from.
 All core code and prompts were developed during the Zyrelyx sprint,
 1–7 Dec 2026, by Vaibhav Lalwani with AI assistance (see the README
 disclosure). The items below are the libraries, tools and rulebooks
-that code stands on or learned from — none of them is SlopGate, and
-SlopGate is not a fork of any of them.
+that code stands on or learned from — none of them is Polira, and
+Polira is not a fork of any of them.
 
 ## Runtime dependencies
 
@@ -79,7 +79,7 @@ presentation. Full per-resource notes in `web/DESIGN-SYSTEM.md`.
 ## Anti-slop rulebooks (corroboration, not code)
 
 These rule lists were fetched live on 2 Dec 2026 and mapped onto
-SlopGate's 32 mined markers — 17 corroborated, 6 adjacent, 9 mined
+Polira's 32 mined markers — 17 corroborated, 6 adjacent, 9 mined
 only. They contributed no code and no patterns to the corpus (a
 pattern enters only with K≥2 mined examples). Full mapping in
 `docs/SAVED-POSTS-INTEGRATION.md`.
@@ -135,9 +135,9 @@ registry with attribution (impeccable, Apache-2.0: ids, names, descriptions only
 detector code is not copied, the measurable rules are re-implemented from the descriptions).
 `vercel-labs/agent-skills` has no LICENSE file, so nothing is copied from it; its guideline
 names (alt text, labels, lang) are referenced only. Where two libraries disagree the rule
-carries `conflicts_with`. SlopGate is not a fork of any of them.
+carries `conflicts_with`. Polira is not a fork of any of them.
 
-| Source id | Repo | Licence | Commit read | Rules in SlopGate |
+| Source id | Repo | Licence | Commit read | Rules in Polira |
 |---|---|---|---|---|
 | taste-skill | https://github.com/Leonxlnx/taste-skill | MIT | `952435f63a` | 34 |
 | uncodixfy | https://github.com/cyxzdev/Uncodixfy | MIT | `e0e028058b` | 17 |
@@ -157,3 +157,5 @@ motion-primitives, paper-design/shaders, animate-ui, 21st.dev, and the pick-ui-l
 ## Brand logos (web/public/logos)
 
 Claude, Claude Code, OpenAI (used for ChatGPT) and Cursor marks come from the `@lobehub/icons-static-svg` package (MIT); the VS Code mark comes from `devicon` (MIT). The marks themselves are trademarks of their owners and are shown only to say the MCP link works with those tools. Compatibility was tested with the official MCP Python client and `curl`; the Claude and ChatGPT connector screens and the Cursor and VS Code one-click links were not tested in those apps.
+
+Hermes Agent (Nous Research), OpenClaw and Antigravity marks in `web/public/logos/` also come from `@lobehub/icons-static-svg` (MIT); the Hermes mark is recoloured to the site's cream for contrast, the other two are unmodified. Setup steps come from each project's docs (hermes-agent.nousresearch.com/docs/user-guide/features/mcp, docs.openclaw.ai/tools/mcp, antigravity.google/docs/mcp) and, for Antigravity, from the schema bundled with the installed app. These three were not tested against the Polira endpoint.

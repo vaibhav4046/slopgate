@@ -1,11 +1,11 @@
 ---
 name: slopgate-gate
-description: Build and ship a web product that holds up under judges, interviews and real users. Use when starting any UI/landing/demo, before saying a page is done, before a hackathon/portfolio submission, or when asked to remove AI slop. Runs through the SlopGate MCP server (design_brief, gate_page, gate_repo).
+description: Build and ship a web product that holds up under judges, interviews and real users. Use when starting any UI/landing/demo, before saying a page is done, before a hackathon/portfolio submission, or when asked to remove AI slop. Runs through the Polira MCP server (design_brief, gate_page, gate_repo).
 ---
 
-# SlopGate gate: facts in, brief, build, measure, fix, repeat
+# Polira gate: facts in, brief, build, measure, fix, repeat
 
-SlopGate checks properties (does it work, is it consistent, is it true).
+Polira checks properties (does it work, is it consistent, is it true).
 It does not choose your taste. Taste comes from the brief, which is
 seeded from your real facts so two projects do not converge.
 No tool here can promise "zero bugs": the report lists what passed,

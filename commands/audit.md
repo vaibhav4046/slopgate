@@ -3,7 +3,7 @@ description: "Check a running site against its own promises (reload, send, click
 argument-hint: "<url> [--repo <folder>] [--read-only]"
 ---
 
-Run the SlopGate claim-vs-reality audit on: $ARGUMENTS
+Run the Polira claim-vs-reality audit on: $ARGUMENTS
 
 1. Split the arguments into URLs, an optional `--repo <folder>`, and an optional `--read-only` flag. If the site is not the user's own (a third-party or production site), use read-only even if the flag is missing, and say so.
 2. Call the `audit_site` tool of the slopgate MCP server with `urls` (comma separated), `repo` and `read_only`.

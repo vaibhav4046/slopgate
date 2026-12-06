@@ -1,15 +1,15 @@
-# Anti-slop tools vs SlopGate — different jobs
+# Anti-slop tools vs Polira — different jobs
 
-Short version: **the anti-slop tools are design inputs; SlopGate is
+Short version: **the anti-slop tools are design inputs; Polira is
 the checker.** One tells you how to make something that does not look
 like slop. The other proves whether something *is* slop — or whether
 an AI-written bug report is fake — with deterministic evidence and a
-signed receipt. SlopGate uses the anti-slop tools as inputs; it does
+signed receipt. Polira uses the anti-slop tools as inputs; it does
 not compete with them.
 
 ## The two jobs
 
-| | Anti-slop tools | SlopGate |
+| | Anti-slop tools | Polira |
 |---|---|---|
 | Question answered | "How do I make this not look generated?" | "Is this report real? Is this page slop?" |
 | Input | A blank page and a taste problem | A finished artifact: a bug report + a repo, or a live page |
@@ -18,9 +18,9 @@ not compete with them.
 | Failure mode if wrong | A page that still looks generated | A real vulnerability killed (guarded: ambiguous evidence stays UNCONFIRMED, never HALLUCINATED) or a fake accepted (guarded: deterministic disproof) |
 | Who decides | The designer, using the tool's taste | No one — the verdict is a pure function of the evidence; no LLM sets a verdict bit |
 
-## What SlopGate takes from the anti-slop tools
+## What Polira takes from the anti-slop tools
 
-Every resource in `web/DESIGN-SYSTEM.md` is an input to SlopGate's own
+Every resource in `web/DESIGN-SYSTEM.md` is an input to Polira's own
 presentation and to its Slop Diagnosis corpus — not a rival:
 
 - **Fontshare, Phosphor, realtimecolors, Grainient, HorizonX,
@@ -40,7 +40,7 @@ presentation and to its Slop Diagnosis corpus — not a rival:
   same way: look at real slop, find what recurs, distil it.
 
 So the relationship is a loop, not a rivalry: anti-slop taste says
-what slop looks like → SlopGate turns the recurring markers into
+what slop looks like → Polira turns the recurring markers into
 detectors and scores real pages against them → the score tells a
 builder, marker by marker, what to fix at the root → the anti-slop
 tools are how you fix it.
@@ -62,9 +62,9 @@ tools are how you fix it.
   cannot fool a judge that is a pure function of evidence. The
   injection case in the adversarial suite (1/1) is the proof.
 
-## What SlopGate cannot do
+## What Polira cannot do
 
-- **It cannot design.** SlopGate's own pages exist because the
+- **It cannot design.** Polira's own pages exist because the
   anti-slop tools were used to build them. A verifier with no taste
   inputs would ship a page that reads as slop while claiming to kill
   it — the product would contradict itself.
@@ -80,8 +80,8 @@ tools are how you fix it.
 
 ## The honest summary
 
-Use the anti-slop tools to build. Use SlopGate to check. The tools
-make the thing; SlopGate proves the thing — and proves the reports
+Use the anti-slop tools to build. Use Polira to check. The tools
+make the thing; Polira proves the thing — and proves the reports
 about the thing — against evidence, in the open, with a receipt.
-Neither replaces the other, and SlopGate's own design is the receipt
+Neither replaces the other, and Polira's own design is the receipt
 that the first half of that sentence was taken seriously.

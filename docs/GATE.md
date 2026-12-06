@@ -1,4 +1,4 @@
-# SlopGate Gate (v2)
+# Polira Gate (v2)
 
 One MCP server, one skill file (`claude-code/skills/slopgate-gate/SKILL.md`), works in any MCP client.
 

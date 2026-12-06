@@ -69,7 +69,7 @@ that "since spring 2026 the slop reports are practically gone" and the
 reports are "typically accurate and correct, even if much too wordy" —
 and that "ignoring real vulnerabilities because they were found by AI
 does not make users safe and secure" (HackerNoon, 6 Nov 2026, quoting
-Stenberg). **AI involvement is not a slop signal.** Any SlopGate demo,
+Stenberg). **AI involvement is not a slop signal.** Any Polira demo,
 training copy or submission text that presents the Jan 2026 flood as
 the current state is out of date. The README, the landing page and the
 demo narration all carry this correction with dates (see

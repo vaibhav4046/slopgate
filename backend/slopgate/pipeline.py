@@ -53,7 +53,7 @@ def _content_key(*parts: str) -> str:
 
 def _resolve_repo_path(repo_path: str | None) -> str | None:
     """Resolve a local repo path for the demo: relative paths are
-    relative to the SlopGate project root (the parent of backend/),
+    relative to the Polira project root (the parent of backend/),
     absolute paths are used as-is. Returns None when no path given."""
     if not repo_path:
         return None

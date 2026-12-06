@@ -77,7 +77,7 @@ FAILURE_TAXONOMY = [
         "id": "F8",
         "name": "wrong-commit report slips through as duplicate",
         "example": "report pins commit deadbeef… against the demo repos, "
-                   "which are plain trees inside the SlopGate repo, not "
+                   "which are plain trees inside the Polira repo, not "
                    "standalone git repos — repo_has_commit() returned "
                    "UNKNOWN and the report was treated as a duplicate",
         "caught_by": "Evidence Agent (git rev-parse --verify walks up to "

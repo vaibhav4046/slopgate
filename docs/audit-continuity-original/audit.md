@@ -1,4 +1,4 @@
-## SlopGate audit: FAIL
+## Polira audit: FAIL
 4 errors · 1 warnings · 0 advisories
 
 ### What the site promises, and what happened

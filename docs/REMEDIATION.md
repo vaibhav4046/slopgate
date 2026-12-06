@@ -18,7 +18,7 @@ page from slop to **clean**. Premium needs the human steps in the
 guidance column: real numbers with units and sources, real product
 imagery, a palette and typeface chosen from the product itself, and
 copy rewritten plainly by someone who knows what the product does.
-SlopGate never invents replacement copy, numbers or imagery — removal
+Polira never invents replacement copy, numbers or imagery — removal
 only. A page that still needs a human says so in the API response
 (`still_needs_human`), instead of pretending it is fixed.
 

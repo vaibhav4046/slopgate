@@ -1,4 +1,4 @@
-"""SlopGate FastAPI broker.
+"""Polira FastAPI broker.
 
 Fresh code written during the 1-7 Dec 2026 Zyrelyx sprint.
 
@@ -12,6 +12,11 @@ Endpoints (docs/API.md):
 - POST /api/v1/diagnose {url} or {html} -> slop diagnosis
 - GET  /api/v1/diagnose/patterns -> distilled signatures + corpus summary
 - POST /api/v1/rebuild {url} or {html} -> rebuilt page + SVG brand + before/after
+- POST /api/v1/fix {url|html, variation} -> hosted rebuild: id, preview_url, scores
+- GET  /p/{id} (+ /download), GET /api/v1/builds/{id} -> the stored page and summary
+- GET  /p/{id}/before -> the pasted original, defanged (404 + {"open": url} for a url input)
+- POST /api/v1/feedback {build_id, rating}, GET /api/v1/learning -> ratings per direction
+- POST /api/v1/humanize {text} -> plainer text (404 when slopgate.humanize is not installed)
 
 CORS open for the dashboard. In-memory report store for the demo;
 Postgres+pgvector via docker-compose.yml for the real run. The dedup
@@ -29,17 +34,21 @@ Degradation (by design, not accident):
 """
 from __future__ import annotations
 
+import html as htmlmod
 import json
 import logging
 import hashlib
+import inspect
 import os
 import time
 from pathlib import Path
+from typing import Literal
+from urllib.parse import urljoin, urlparse
 
 from fastapi.exceptions import RequestValidationError
 from pydantic import field_validator
 import re
-from fastapi import FastAPI, HTTPException, Request
+from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.responses import JSONResponse, Response
 from starlette.concurrency import run_in_threadpool
 from fastapi.middleware.cors import CORSMiddleware
@@ -54,13 +63,16 @@ from slopgate.parser import _extract_poc
 from slopgate.eval_report import build_eval_report
 from slopgate.judge import JudgeAgent, verify_receipt
 from slopgate.pipeline import run_pipeline, verdict_from_cache
-from slopgate.store import make_store
+from slopgate.store import (MAX_BUILD_HTML_CHARS, build_fits, make_build_store,
+                            make_feedback_store, make_store)
+from slopgate import builds
 from slopgate.mcp_http import Tool, ToolFailure, handle_message
 from slopgate.rebuild import rebuild_html
+from slopgate.design.restyle import restyle_html
 from slopgate.slop import (diagnose_html, load_labeled_corpus,
                             load_patterns, remediate_html)
 
-app = FastAPI(title="SlopGate broker", version="0.1.0")
+app = FastAPI(title="Polira broker", version="0.1.0")
 app.add_middleware(
     CORSMiddleware,
     # No cookies or auth headers are used, so credentials stay off and
@@ -116,7 +128,7 @@ def _check_html_size(html: str | None) -> None:
     if public_mode() and html is not None and len(html) > PUBLIC_HTML_MAX_CHARS:
         raise HTTPException(status_code=413, detail=(
             f"html is {len(html)} characters; this public host accepts at most "
-            f"{PUBLIC_HTML_MAX_CHARS}. Run SlopGate locally for larger pages."))
+            f"{PUBLIC_HTML_MAX_CHARS}. Run Polira locally for larger pages."))
 
 
 def _rate_limit(request: Request) -> None:
@@ -126,7 +138,7 @@ def _rate_limit(request: Request) -> None:
     if not _limiter.allow(ip):
         raise HTTPException(status_code=429, detail=(
             f"rate limit: {_limiter.limit} verifications per hour per client "
-            "on this public demo; run SlopGate locally (MCP/plugin) for more"))
+            "on this public demo; run Polira locally (MCP/plugin) for more"))
 
 _STARTED = time.monotonic()
 _cache = Cache()
@@ -145,6 +157,8 @@ _dedup = DedupAgent()
 _SEEDED_DEDUP_COUNT = seed_adversarial_reports(_dedup)
 _judge = JudgeAgent()
 _store = make_store()  # Postgres when SLOPGATE_DATABASE_URL is set, else memory
+_builds = make_build_store()
+_feedback = make_feedback_store()
 
 
 class ReportIn(BaseModel):
@@ -154,7 +168,7 @@ class ReportIn(BaseModel):
     # Optional local checkout to check against (e.g.
     # "demo-repos/py-buggy" for the seeded demo repos, which have no
     # public remote to clone). Relative paths resolve against the
-    # SlopGate project root. When omitted, repo_url is cloned.
+    # Polira project root. When omitted, repo_url is cloned.
     repo_path: str | None = Field(default=None, max_length=300)
 
     @field_validator("repo_url", "commit", "repo_path")
@@ -313,7 +327,7 @@ def create_report(body: ReportIn, request: Request):
 
 PUBLIC_DEMO_NOTICE = ("Public demo: the report text you submit, and the verdict, are stored and "
                       "readable by anyone through GET /api/v1/reports and /api/v1/reports/{id}. "
-                      "Do not submit anything private; run SlopGate locally for private reports.")
+                      "Do not submit anything private; run Polira locally for private reports.")
 
 
 @app.get("/api/v1/pubkey")
@@ -480,13 +494,259 @@ def rebuild(body: DiagnoseIn, request: Request):
 
 
 # ---------------------------------------------------------------------------
+# One-step "fix my site": rebuild, host the result at an unguessable URL, collect ratings.
+# ---------------------------------------------------------------------------
+class FixIn(DiagnoseIn):
+    variation: int = Field(default=0, ge=0, le=50)
+    style: str | None = Field(default=None, pattern=builds.STYLE_CODE)  # a code from an earlier build
+    # keep = restyle the page in place, new = rebuild it from its own words, auto = keep when it has its own CSS
+    mode: Literal["auto", "keep", "new"] = "auto"
+
+
+class FeedbackIn(BaseModel):
+    build_id: str = Field(min_length=1, max_length=64)
+    rating: int = Field(strict=True, ge=1, le=5)  # strict: no true/false, no "4", no 4.5
+
+
+class HumanizeIn(BaseModel):
+    text: str = Field(min_length=1, max_length=20_000)
+
+
+MIN_OWN_CSS = 1500        # characters of CSS that make a page "designed" rather than bare text
+MAX_CSS_FILES = 6         # linked stylesheets inlined per fetched page
+MAX_CSS_BYTES = 600_000   # all inlined stylesheets together
+CSS_FETCH_SECONDS = 12    # time budget for all of them
+_LINK_TAG = re.compile(r"<link\b[^>]*>", re.IGNORECASE)
+_CSS_URL = re.compile(r"""url\(\s*(['"]?)(?!data:|https?:|#|/\/)([^'")]+)\1\s*\)""", re.IGNORECASE)
+
+
+def _inline_css(html: str, page_url: str) -> str:
+    """A fetched page keeps its look: its linked stylesheets are fetched through the same guards and
+    inlined, with url() references made absolute. The preview's CSP blocks third-party stylesheets, and
+    restyle can only re-theme CSS it can read. A stylesheet that fails or is over budget stays a link."""
+    state = {"n": 0, "bytes": 0, "until": time.monotonic() + CSS_FETCH_SECONDS}
+
+    def swap(m: re.Match) -> str:
+        tag = m.group(0)
+        href = re.search(r"""href\s*=\s*["']([^"']+)["']""", tag, re.IGNORECASE)
+        if not re.search(r"""rel\s*=\s*["']?stylesheet""", tag, re.IGNORECASE) or not href:
+            return tag
+        css_url = urljoin(page_url, htmlmod.unescape(href.group(1)))
+        if urlparse(css_url).hostname == "fonts.googleapis.com" or state["n"] >= MAX_CSS_FILES \
+                or time.monotonic() > state["until"]:
+            return tag
+        try:
+            css, final = _fetch(css_url)
+        except HTTPException:
+            return tag
+        if state["bytes"] + len(css) > MAX_CSS_BYTES:
+            return tag
+        state["n"] += 1
+        state["bytes"] += len(css)
+        css = _CSS_URL.sub(lambda u: f"url({u.group(1)}{urljoin(final, u.group(2))}{u.group(1)})", css)
+        css = re.sub(r"</(style)", r"<\\/\1", css, flags=re.IGNORECASE)
+        return f'<style data-from="{htmlmod.escape(css_url, quote=True)}">{css}</style>'
+    return _LINK_TAG.sub(swap, html)
+
+
+def _pick_mode(html: str, asked: str) -> str:
+    """keep (restyle in place) for a page with its own styling, new (rebuild from its words) for bare HTML."""
+    if asked in ("keep", "new"):
+        return asked
+    own_css = sum(len(c) for c in re.findall(r"<style\b[^>]*>(.*?)</style\s*>", html, re.IGNORECASE | re.DOTALL))
+    return "keep" if own_css >= MIN_OWN_CSS else "new"
+
+
+def _engine_kwargs(body: FixIn, style: dict | None, engine=None) -> dict:
+    """Keyword arguments for the design engine. A style code pins the direction and variation it was made
+    with, and its engine parameters when this engine takes them (so an older engine still works)."""
+    kwargs = {"direction_key": None, "variation": body.variation, "weights": _feedback.weights() or None}
+    if style:
+        kwargs["direction_key"], kwargs["variation"] = style["direction_key"], style["variation"]
+        accepted = inspect.signature(engine or rebuild_html).parameters.values()
+        if style["style_params"] and any(
+                q.name == "style_params" or q.kind is q.VAR_KEYWORD for q in accepted):
+            kwargs["style_params"] = style["style_params"]
+    return kwargs
+
+
+def _run_fix(body: FixIn, request: Request) -> dict:
+    """Guards, style lookup, feedback weights, rebuild, store. Returns the summary plus the html under '_html'."""
+    if not body.url and not body.html:
+        raise HTTPException(status_code=400, detail="supply url or html")
+    _check_html_size(body.html)
+    _rate_limit(request)
+    style = None
+    if body.style:
+        style = _builds.style(body.style)
+        if style is None:
+            raise HTTPException(status_code=404, detail="unknown style code; leave style out to get a new one")
+    html, target = _fetch(body.url) if body.url else (body.html, None)
+    if target:
+        html = _inline_css(html, target)
+    mode = _pick_mode(html, (style or {}).get("mode") or body.mode)
+    engine = restyle_html if mode == "keep" else rebuild_html
+    result = engine(html, target or None, **_engine_kwargs(body, style, engine))
+    build_id = builds.new_build_id()
+    base = builds.public_base(str(request.base_url))
+    # The pasted original is kept (defanged) so the page can be compared; a fetched one is not.
+    before = None if body.url else builds.defang_html(html)
+    if before is not None and len(before) > MAX_BUILD_HTML_CHARS:
+        before = None
+    summary = builds.summarize(result, build_id, f"{base}/p/{build_id}", body.variation,
+                               style=body.style or builds.new_style_code(),
+                               before_url=f"{base}/p/{build_id}/before" if before is not None else None,
+                               source_url=body.url or None,
+                               taste=(builds.taste_of(html), builds.taste_of(result.get("html") or "")),
+                               mode=mode)
+    engine_style = result.get("style_params")
+    record = {"id": build_id, "created_at": builds.now_iso(), "name": result.get("name"),
+              "direction_key": summary["direction"]["key"], "variation": summary["variation"], "mode": mode,
+              "style": summary["style"], "style_params": engine_style if isinstance(engine_style, dict) else {},
+              "html": result.get("html") or "", "before_html": before,
+              "assets": result.get("assets") or {}, "summary": summary}
+    if not build_fits(record) or not _builds.put(record):
+        raise HTTPException(status_code=413, detail="the rebuilt page is too large for this host to keep")
+    return {**summary, "_html": record["html"]}
+
+
+@app.post("/api/v1/fix")
+def fix(body: FixIn, request: Request, include: str | None = Query(default=None, max_length=16)):
+    """Rebuild a page and host it. The html is only in the response with ?include=html."""
+    out = _run_fix(body, request)
+    html = out.pop("_html")
+    return {**out, "html": html} if include == "html" else out
+
+
+_CSP = ("default-src 'none'; style-src 'unsafe-inline' https://fonts.googleapis.com; "
+        "font-src https://fonts.gstatic.com; img-src https: data:; base-uri 'none'; "
+        "form-action 'none'; frame-ancestors *")
+_PAGE_HEADERS = {
+    "Content-Security-Policy": _CSP,
+    "X-Content-Type-Options": "nosniff",
+    "Referrer-Policy": "no-referrer",
+    "X-Robots-Tag": "noindex",
+    "Cache-Control": "public, max-age=300",
+}
+
+
+def _get_build(build_id: str) -> dict:
+    data = _builds.get(build_id) if builds.BUILD_ID.fullmatch(build_id) else None
+    if data is None:
+        raise HTTPException(status_code=404, detail="build not found")
+    return data
+
+
+@app.get("/p/{build_id}")
+def preview(build_id: str):
+    return Response(_get_build(build_id)["html"], media_type="text/html; charset=utf-8",
+                    headers=_PAGE_HEADERS)
+
+
+@app.get("/p/{build_id}/download")
+def preview_download(build_id: str):
+    data = _get_build(build_id)
+    return Response(data["html"], media_type="text/html; charset=utf-8", headers={
+        **_PAGE_HEADERS,
+        "Content-Disposition": f'attachment; filename="{builds.download_name(data.get("name"))}"'})
+
+
+@app.get("/p/{build_id}/before")
+def preview_before(build_id: str):
+    data = _get_build(build_id)
+    if data.get("before_html") is not None:
+        # The pasted original, already defanged; script-src 'none' is stated outright, not left to default-src.
+        return Response(data["before_html"], media_type="text/html; charset=utf-8", headers={
+            **_PAGE_HEADERS,
+            "Content-Security-Policy": _CSP.replace("default-src 'none'; ", "default-src 'none'; script-src 'none'; ")})
+    source = (data.get("summary") or {}).get("source_url")
+    if source:
+        return JSONResponse(status_code=404, content={
+            "detail": "the original page is not kept for a url input; open it at its own address",
+            "open": source})
+    raise HTTPException(status_code=404, detail="the original page was not kept for this build")
+
+
+@app.get("/api/v1/builds/{build_id}")
+def get_build(build_id: str):
+    return _get_build(build_id)["summary"]
+
+
+@app.post("/api/v1/feedback", status_code=201)
+def post_feedback(body: FeedbackIn, request: Request):
+    _rate_limit(request)
+    build = _get_build(body.build_id)
+    direction = build.get("direction_key") or "unknown"
+    _feedback.add(builds.now_iso(), body.build_id, direction, body.rating)
+    return {"stored": True, "build_id": body.build_id, "direction": direction, "rating": body.rating}
+
+
+def _run_humanize(body: HumanizeIn, request: Request) -> dict:
+    try:
+        from slopgate.humanize import humanize
+    except ModuleNotFoundError as exc:
+        if exc.name != "slopgate.humanize":
+            raise  # a missing dependency inside the module is a real fault, not "not offered"
+        raise HTTPException(status_code=404, detail="humanize is not available on this host")
+    if not body.text.strip():
+        raise HTTPException(status_code=400, detail="supply text")
+    _rate_limit(request)
+    out = humanize(body.text)
+    return out if isinstance(out, dict) else {"text": str(out)}
+
+
+@app.post("/api/v1/humanize")
+def humanize_text(body: HumanizeIn, request: Request):
+    """Rewrite text so people can read it: plainer words, shorter sentences, no buzzwords. Adds no facts."""
+    return _run_humanize(body, request)
+
+
+@app.get("/api/v1/learning")
+def get_learning():
+    stats = _feedback.stats()
+    return {"directions": {k: {"n": v["n"], "mean": round(v["sum"] / v["n"], 2)}
+                           for k, v in sorted(stats.items()) if v["n"]},
+            "total": sum(v["n"] for v in stats.values()),
+            "algorithm": builds.LEARNING_STATEMENT}
+
+
+# ---------------------------------------------------------------------------
 # Remote MCP (POST /mcp): one URL that Claude, ChatGPT, Cursor, VS Code and any MCP-over-HTTP
 # client can add as a connector. Same guarded code as the REST routes above.
 # ---------------------------------------------------------------------------
 MAX_MCP_BODY_BYTES = 2_500_000
 _URL_OR_HTML = {"type": "object", "properties": {
-    "url": {"type": "string", "description": "Public http(s) URL of the page."},
-    "html": {"type": "string", "description": "Raw HTML instead of a URL."}}}
+    "url": {"type": "string", "description": "Public http(s) address of the page."},
+    "html": {"type": "string", "description": "The page's HTML, pasted, instead of an address."}}}
+_FIX_SCHEMA = {"type": "object", "properties": {
+    **_URL_OR_HTML["properties"],
+    "variation": {"type": "integer", "minimum": 0, "maximum": 50, "default": 0,
+                  "description": "0 for the first design. Use 1, 2, 3 to get a different look."},
+    "style": {"type": "string", "description": "A style code from an earlier fix_site result, to keep the same look."},
+    "mode": {"type": "string", "enum": ["auto", "keep", "new"], "default": "auto",
+             "description": "keep = same layout, restyled; new = rebuilt from the page's own words; "
+                            "auto = keep when the page has its own styling."}}}
+
+
+def _check_site(body: DiagnoseIn, request: Request) -> str:
+    """Content problems plus failed design checks, each with its fix, as text."""
+    if not body.url and not body.html:
+        raise HTTPException(status_code=400, detail="supply url or html")
+    _check_html_size(body.html)
+    _rate_limit(request)
+    html, target = _fetch(body.url) if body.url else (body.html, None)
+    slop = diagnose_html(html, url=target or None, patterns=load_patterns())
+    return builds.check_text(slop, _design_before(html, target), builds.taste_of(html))
+
+
+def _design_before(html: str, source_url: str | None) -> dict:
+    """{score, failed: [{id, message, fix}]} for a page. The engine's lint entry point when it has
+    one; otherwise the 'before' half of a full rebuild (same checks, one wasted render)."""
+    try:
+        from slopgate.design.lint import lint_html
+    except ImportError:
+        return (rebuild_html(html, source_url or None).get("design") or {}).get("before") or {}
+    return lint_html(html)
 
 
 def _mcp_tools(request: Request) -> dict[str, Tool]:
@@ -504,7 +764,35 @@ def _mcp_tools(request: Request) -> dict[str, Tool]:
                 raise ToolFailure("internal error; the request was not processed")
         return run
 
+    def fix_site(a: dict) -> str:
+        out = _run_fix(FixIn(url=a.get("url"), html=a.get("html"), variation=a.get("variation") or 0,
+                             style=a.get("style") or None), request)
+        out.pop("_html")
+        return builds.fix_text(out)
+
+    def fix_writing(a: dict) -> str:
+        return builds.writing_text(_run_humanize(HumanizeIn(text=a.get("text") or ""), request))
+
     tools = [
+        Tool("fix_site", "Fix and redesign a website",
+             "Use when the user shares a website address or pasted page and wants it fixed, redesigned "
+             "or made production quality. Rebuilds the page from only the real text it already has "
+             "(no invented claims, quotes or numbers), hosts the result at a link, and says what was "
+             "removed and what only the user can fill in. Give the user the link.",
+             _FIX_SCHEMA, guarded(fix_site), read_only=False),
+        Tool("check_site", "Check a website for problems",
+             "Use when you have just written or changed a web page and want to know if it is good "
+             "enough to show, or when the user wants a list of what is wrong with a page. Lists each "
+             "problem with how to fix it so you can change your own code and check again. Changes nothing.",
+             _URL_OR_HTML,
+             guarded(lambda a: _check_site(DiagnoseIn(url=a.get("url"), html=a.get("html")), request))),
+        Tool("fix_writing", "Rewrite text so people can read it",
+             "Use when the user wants text rewritten so people can read it: plainer words, shorter "
+             "sentences, no buzzwords. It never adds facts. Returns the new text, a numbered list of "
+             "what changed, and how readable it was before and after.",
+             {"type": "object", "required": ["text"], "properties": {
+                 "text": {"type": "string", "description": "The text to rewrite (up to 20,000 characters)."}}},
+             guarded(fix_writing)),
         Tool("verify_report", "Verify a bug report",
              "Checks an AI-written bug or vulnerability report against the repo at the cited commit "
              "and returns a signed verdict: CONFIRMED, UNCONFIRMED, HALLUCINATED or DUPLICATE, with the "
@@ -518,17 +806,6 @@ def _mcp_tools(request: Request) -> dict[str, Tool]:
                  report_text=a.get("report_text", ""), repo_url=a.get("repo_url", ""),
                  commit=a.get("commit") or None), request)),
              read_only=False),
-        Tool("diagnose_slop", "Diagnose a web page for slop",
-             "Scores a page for checkable slop markers (fake testimonials, unsourced numbers, dead "
-             "links, chatbot leftovers) and lists each marker with evidence. A defect check, not a "
-             "quality score.", _URL_OR_HTML,
-             guarded(lambda a: diagnose(DiagnoseIn(url=a.get("url"), html=a.get("html")), request))),
-        Tool("rebuild_page", "Rebuild a slop page",
-             "Rebuilds a page from only the concrete text it already has: drops unsourced claims, fake "
-             "quotes and dead links, adds an original SVG mark and fixes the basics. Never writes new "
-             "copy. Returns the HTML plus what was removed and what a human must still supply.",
-             _URL_OR_HTML,
-             guarded(lambda a: rebuild(DiagnoseIn(url=a.get("url"), html=a.get("html")), request))),
     ]
     return {t.name: t for t in tools}
 
@@ -537,8 +814,8 @@ def _mcp_tools(request: Request) -> dict[str, Tool]:
 def mcp_get():
     # Stateless server: no event stream to open. Spec-compliant answer for GET.
     return JSONResponse(status_code=405, headers={"Allow": "POST"}, content={
-        "detail": "SlopGate MCP endpoint: POST JSON-RPC 2.0 here (MCP Streamable HTTP, stateless).",
-        "tools": ["verify_report", "diagnose_slop", "rebuild_page"]})
+        "detail": "Polira MCP endpoint: POST JSON-RPC 2.0 here (MCP Streamable HTTP, stateless).",
+        "tools": ["fix_site", "check_site", "fix_writing", "verify_report"]})
 
 
 @app.post("/mcp")
@@ -592,7 +869,7 @@ def get_labeled_corpus():
 
 @app.get("/")
 def root():
-    return {"service": "SlopGate broker",
+    return {"service": "Polira broker",
             "docs": "/docs",
             "health": "/api/v1/health",
             "live": "/health/live",

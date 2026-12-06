@@ -1,4 +1,4 @@
-# SlopGate — Evaluation
+# Polira — Evaluation
 
 Measured adversarial run, not a claim. The same numbers are served live at
 `GET /api/v1/eval`.

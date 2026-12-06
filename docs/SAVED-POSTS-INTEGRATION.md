@@ -1,9 +1,9 @@
-# Saved-posts integration — Threads + Instagram libraries in SlopGate
+# Saved-posts integration — Threads + Instagram libraries in Polira
 
 Source list: `docs/THREADS-INSTAGRAM-LIBRARIES.md` (109 entries collected
 2 Dec 2026 from Vaibhav's Instagram saved posts, 1,652 of 1,968 fetched, and
 44 Threads saved posts, all fetched). This file records exactly which of
-those entries were used in SlopGate, how, and which were not — and why.
+those entries were used in Polira, how, and which were not — and why.
 
 ## What was fetched live (2 Dec 2026)
 
@@ -25,9 +25,9 @@ Files were fetched live, not pinned to a commit — rule numbers above are as
 in the files on 2 Dec 2026. Re-fetch before quoting a rule number in a
 future corpus version.
 
-## Marker corroboration — the 32 SlopGate markers vs the fetched rule lists
+## Marker corroboration — the 32 Polira markers vs the fetched rule lists
 
-SlopGate's corpus is mined from real examples (v1: 117 analysed / 23
+Polira's corpus is mined from real examples (v1: 117 analysed / 23
 distilled; v2: 29 analysed / 9 distilled; two same-day samples, never
 blended — see `docs/CORPUS-EXPANSION-2026-12-02.md`). The rule lists below
 do **not** add patterns to the corpus: a pattern enters only with K≥2
@@ -37,7 +37,7 @@ which is evidence the corpus is measuring real slop, not one person's taste.
 
 **Corroborated — the same tell, named by a rule (17):**
 
-| SlopGate marker | Corroborated by |
+| Polira marker | Corroborated by |
 |---|---|
 | `purple-gradient` | antislop "Generic Blue-Purple Gradient"; Hallmark gate 2a (Floor); Impeccable README ("Purple-to-blue gradients") |
 | `gradient-blobs` | antislop "Excessive Glassmorphism" + "Glow Everywhere"; Hallmark gate 29 (glow/wash) |
@@ -59,7 +59,7 @@ which is evidence the corpus is measuring real slop, not one person's taste.
 
 **Partial / adjacent — a related tell, not the same one (6):**
 
-| SlopGate marker | Adjacent rule |
+| Polira marker | Adjacent rule |
 |---|---|
 | `ai-subtext-boxes` | antislop "Eyebrow Badge Above the Headline" / Hallmark gate 54 (eyebrow) — related (meaningless text above a heading) but subtext boxes are blocks, not eyebrow pills |
 | `emoji-opener`, `emoji-bullets` | Hallmark gate 30a (emoji standing in for an icon) — related, but the markers are about emoji as copy decoration, not icon replacement |
@@ -67,7 +67,7 @@ which is evidence the corpus is measuring real slop, not one person's taste.
 | `scarcity-framing` | Humanizer #16 "Sales language" — same family, not the same tell |
 | `triple-slogan-headings` | Humanizer #6 "Forced triads" — same family, not the same tell |
 
-**SlopGate-mined only — no named rule in the fetched lists (9):**
+**Polira-mined only — no named rule in the fetched lists (9):**
 `comment-bait-cta`, `link-listicle`, `listicle-hook`, `roadmap-no-tradeoff`,
 `day-serial`, `self-contradicting-copy`, `unresolved-sentence`,
 `catch-all-persona`, `seo-scaffolded-page`. These come from the mined
@@ -75,14 +75,14 @@ corpus (v1 shitfa.st exhibits, v2 first-hand fetches); no fetched rule list
 names them. That is a finding, not a defect: the corpus caught tells the
 rulebooks miss.
 
-## Gaps — named rules with NO SlopGate marker (v3 candidates, not added)
+## Gaps — named rules with NO Polira marker (v3 candidates, not added)
 
-These are real, checkable tells SlopGate does not yet detect. They are
+These are real, checkable tells Polira does not yet detect. They are
 **not** in the corpus: adding one needs K≥2 mined examples first, per the
 corpus method. Listed here so the next expansion knows where to look.
 
 - **Contrast below WCAG AA** — antislop R-25, Hallmark gate 40 (Floor),
-  Impeccable low-contrast rule. SlopGate has no contrast check. This one
+  Impeccable low-contrast rule. Polira has no contrast check. This one
   matters: the design system's own palette table had wrong ratios and two
   colours below AA for normal text; the table was corrected in
   `web/DESIGN-SYSTEM.md` this session (see the legit-audit note there).
@@ -153,7 +153,7 @@ corpus method. Listed here so the next expansion knows where to look.
   Not adopted: the existing video pipeline (Puppeteer + ffmpeg, see
   `video/`) already records the real running app deterministically, and
   switching pipelines the day before submission would risk the video.
-- **Awwwards MCP** (#13): reference-set idea noted — SlopGate's taste
+- **Awwwards MCP** (#13): reference-set idea noted — Polira's taste
   corpus should diff against real award-winning sites, not generic
   patterns. Not wired in (no MCP client in the product).
 

@@ -2,7 +2,7 @@
 
 Fresh code written during the 1-7 Dec 2026 Zyrelyx sprint.
 
-Two faces of SlopGate: the bug-report verifier, and this — a diagnosis
+Two faces of Polira: the bug-report verifier, and this — a diagnosis
 engine for the *look* of AI slop. The method is pattern-recurrence,
 not vibes:
 
@@ -484,7 +484,8 @@ def detect_markers(html: str) -> dict[str, list[str]]:
                                f"({ctas} generic CTA phrases found)"])
     testi = re.search(r"testimonial|what (our|customers|users) (say|love)",
                       low)
-    stars = len(re.findall(r"★★★★★|⭐{3,}|5\.0", html))
+    # "5.0" only in visible text: SVG path data is full of numbers like 55.06.
+    stars = len(re.findall(r"★★★★★|⭐{3,}", html)) + len(re.findall(r"(?<![\d.])5\.0(?![\d.])", text))
     if testi or stars >= 1:
         add("fake-testimonials", [f"testimonial section found"
                                   + (f"; {stars} star-rating block(s)" if stars else "")])
@@ -549,7 +550,10 @@ def detect_markers(html: str) -> dict[str, list[str]]:
         r"i spent the past year|\$\s?[\d,]+(\.\d+)?\s*(m|million|b|billion)?\s*"
         r"(in\s+contracted\s+arr|\barr\b)|past year learning",
         re.IGNORECASE), text))
-    links = len(re.findall(r"<a\s[^<>]{0,2000}?href=", html, re.IGNORECASE))
+    # Site chrome (nav, header, footer) is not a listicle: a landing page's menu and footer links
+    # alone reach 10.
+    body_html = re.sub(r"<(nav|header|footer)\b.*?</\1\s*>", " ", html, flags=re.IGNORECASE | re.DOTALL)
+    links = len(re.findall(r"<a\s[^<>]{0,2000}?href=", body_html, re.IGNORECASE))
     paras = [ln.strip() for ln in text.splitlines() if len(ln.strip()) > 20]
     if links >= 10 and paras and max(len(p) for p in paras) < 200:
         add("link-listicle", [f"{links} links, longest paragraph "

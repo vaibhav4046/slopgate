@@ -1,12 +1,12 @@
 {
   "name": "slopgate",
   "owner": { "name": "Vaibhav Lalwani", "url": "https://github.com/vaibhav4046" },
-  "metadata": { "description": "SlopGate: proof, not promises, for AI-built code and AI-written bug reports." },
+  "metadata": { "description": "Polira: proof, not promises, for AI-built code and AI-written bug reports." },
   "plugins": [
     { "name": "slopgate", "source": "./", "category": "development",
       "tags": ["verification", "bug-reports", "audit", "mcp"] },
     { "name": "slopgate-remote", "source": "./plugins/slopgate-remote", "category": "development",
-      "description": "Hosted SlopGate over remote MCP, no local install.",
+      "description": "Hosted Polira over remote MCP, no local install.",
       "tags": ["verification", "mcp", "remote"] }
   ]
 }

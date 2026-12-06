@@ -1,4 +1,4 @@
-"""Shared fixtures for the SlopGate backend tests.
+"""Shared fixtures for the Polira backend tests.
 
 No network, no API keys. Demo repos are the real seeded git repos in
 demo-repos/ (pinned commits recorded here).
@@ -19,7 +19,7 @@ TS_BUGGY = DEMO_ROOT / "ts-buggy"
 # trees tracked in THIS repo (not standalone git repos — that broke the
 # commit check when they were converted from empty gitlinks to real
 # files on 2 Dec 2026, and standalone nested repos would not survive a
-# fresh clone). The pinned commit is therefore the SlopGate commit that
+# fresh clone). The pinned commit is therefore the Polira commit that
 # introduced the demo trees, verified against the enclosing repo by
 # evidence.repo_has_commit. Both trees were added in the same commit.
 # Looked up from history, not hard-coded: a hard-coded SHA went stale when the

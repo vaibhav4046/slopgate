@@ -107,7 +107,7 @@ async def main() -> bool:
             bad = json.loads(await call(s, "backup_clone", {"path": "   "}))
             check("backup of an empty path is refused", bad["status"] == "error" and "empty" in bad["detail"], str(bad))
             bad = json.loads(await call(s, "apply_clone", {"session_dir": str(tmp)}))
-            check("apply on a non-session folder is refused", bad["status"] == "error" and "not a SlopGate session" in bad["detail"])
+            check("apply on a non-session folder is refused", bad["status"] == "error" and "not a Polira session" in bad["detail"])
             bad = json.loads(await call(s, "backup_clone", {"path": str(tmp.parent / "nope")}))
             check("backup of a missing folder is refused", bad["status"] == "error")
     print("ALL PASS" if ok else "SOME FAILED")

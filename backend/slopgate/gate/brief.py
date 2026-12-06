@@ -4,7 +4,7 @@ Inputs are the REAL facts (who, the one job, one sourced number, the demo path).
 Output: three genuinely different directions (layout archetype x font pair x
 palette), seeded from the intent so two projects never converge, with the
 default fingerprints rejected up front, plus one tokens.css to build on and the
-rule list the gate will enforce afterwards. SlopGate does not pick taste for
+rule list the gate will enforce afterwards. Polira does not pick taste for
 you; it removes the defaults and makes you choose among alternatives.
 """
 from __future__ import annotations

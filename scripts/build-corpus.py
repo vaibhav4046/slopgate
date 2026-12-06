@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the SlopGate slop corpus — fetch/analyse -> extract markers ->
+"""Build the Polira slop corpus — fetch/analyse -> extract markers ->
 cluster -> merge with the mined corpus.
 
 Fresh code written during the 1-7 Dec 2026 Zyrelyx sprint.
@@ -48,7 +48,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "backend"))
 from slopgate.slop import detect_markers  # noqa: E402
 
 TRANCO_URL = "https://tranco-list.eu/top-1m.csv.zip"
-USER_AGENT = "SlopGate-corpus-builder/0.1 (research)"
+USER_AGENT = "Polira-corpus-builder/0.1 (research)"
 ROOT = Path(__file__).resolve().parent.parent
 
 SEED_DOMAINS = [

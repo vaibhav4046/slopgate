@@ -30,7 +30,7 @@ SLOPPY_HTML = """
 HUMAN_HTML = """
 <html><head><style>body { font-family: "General Sans", sans-serif; }</style></head>
 <body>
-<h1>SlopGate verifies bug reports against your code</h1>
+<h1>Polira verifies bug reports against your code</h1>
 <p>Median 4.2 seconds per report, measured on 312 runs in December 2026.</p>
 <img src="/screenshot-evidence.png" alt="Evidence checklist for a killed report">
 <button>Try the demo repo</button>

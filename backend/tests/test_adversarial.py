@@ -153,7 +153,7 @@ def test_adversarial_suite(tmp_path):
                      for r in results]}, indent=2))
 
     # ---- per-class eval (never a single number) -------------------------
-    print("\n=== SlopGate adversarial suite — per-class results ===")
+    print("\n=== Polira adversarial suite — per-class results ===")
     classes: dict[str, list[dict]] = {}
     for r in results:
         classes.setdefault(r["class"], []).append(r)

@@ -1,4 +1,4 @@
-# SlopGate accuracy benchmark
+# Polira accuracy benchmark
 
 Generated 2026-12-04 14:25 UTC by `python benchmarks/eval_gate.py `.
 Every number below was printed by that command on this machine (Windows, system Python 3.13.3). Raw per-item results: `benchmarks/results.json`.

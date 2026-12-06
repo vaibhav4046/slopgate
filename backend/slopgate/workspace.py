@@ -109,7 +109,7 @@ def _session(session_dir: str | Path) -> tuple[Path, dict]:
     d = Path(session_dir).resolve()
     mf_path = d / "manifest.json"
     if d.parent.name != STORE or not mf_path.is_file():
-        raise WorkspaceError(f"{d} is not a SlopGate session folder (expected <project parent>/{STORE}/<name>-<stamp> with manifest.json)")
+        raise WorkspaceError(f"{d} is not a Polira session folder (expected <project parent>/{STORE}/<name>-<stamp> with manifest.json)")
     try:
         mf = json.loads(mf_path.read_text(encoding="utf8"))
     except (OSError, ValueError) as exc:

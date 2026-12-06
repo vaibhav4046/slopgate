@@ -1,4 +1,4 @@
-# SlopGate internal API contract (Day 1, 2 Dec 2026)
+# Polira internal API contract (Day 1, 2 Dec 2026)
 
 All core code written fresh during the 1-7 Dec 2026 Zyrelyx sprint. No Yuzu/Koda code copied.
 
@@ -25,9 +25,8 @@ All core code written fresh during the 1-7 Dec 2026 Zyrelyx sprint. No Yuzu/Koda
 
 The backend speaks **snake_case** on the wire, everywhere. The
 frontend's types are camelCase, and **all normalisation happens at the
-API boundary** — `web/src/lib/api.ts` (`normalizeReport`,
-`normalizeEval`) and `web/src/lib/diagnose.ts`
-(`normalizeDiagnose`). No component ever touches snake_case, and the
+API boundary** — `web/src/lib/api.ts` (`normalizeFix`,
+`normalizeHumanized`). No component ever touches snake_case, and the
 normalisers degrade a missing field to a safe default instead of
 crashing the page. (Found live 2 Dec 2026: the landing page crashed
 on `perClass.map` and the dashboard on `r.repo.split(...)` because
@@ -37,7 +36,7 @@ live data arrived in wire shape and nothing normalised it.)
   - Request: `{report_text, repo_url, commit?, repo_path?}`.
     `repo_url` is the display identifier. `repo_path` is an optional
     local checkout to check against (relative paths resolve against
-    the SlopGate project root, e.g. `demo-repos/py-buggy` for the
+    the Polira project root, e.g. `demo-repos/py-buggy` for the
     seeded demo repos, which have no public remote to clone); when
     given, evidence / reproducer / fixer use it instead of cloning
     `repo_url`. When omitted, `repo_url` is cloned.
@@ -139,13 +138,35 @@ live data arrived in wire shape and nothing normalised it.)
 ## MCP server: mcp-server/
 - Python MCP SDK (modelcontextprotocol/python-sdk), stdio transport. Tools: audit_report, verify_claims, reproduce_poc, propose_fix, list_verdicts. Imports the core package above (add backend/ to sys.path). Config snippet + setup docs in docs/mcp-client-setup.md.
 
+## Hosted fix flow (broker)
+
+One call rebuilds a page and hosts the result at an unguessable link. Code: `backend/slopgate/builds.py` (ids, summary, agent text), `backend/slopgate/store.py` (`BuildStore`, `FeedbackStore`), routes in `backend/app.py`, tests in `backend/tests/test_fix_api.py`.
+
+- `POST /api/v1/fix` `{url | html, variation?: int 0..50, style?: 8 hex chars}` -> `{id, preview_url, before_url, source_url, style, name, direction: {key, label, mood}, before: {slop_score, design_score, failed: [{id, message, fix}] (top 5)}, after: {slop_score, design_score}, removed, needs_human, fixed, variation}`. The page itself is not in the response unless `?include=html`. Same guards as `/api/v1/rebuild`: a url must pass the SSRF guard, html is size-limited on the public host, and the public-host rate limit applies (shared with the other costly routes). Before rebuilding it reads the stored ratings and passes them to `rebuild_html(html, source_url, direction_key=None, variation=N, weights={direction_key: {"n", "sum"}})`. Each rating of 4 or 5 adds 0.25 to that direction's `sum` in `weights` (a small push toward looks people liked; `n` is unchanged and `/api/v1/learning` still reports the raw mean).
+- Style memory: every response carries `style`, an 8-character unguessable code for the look of that build. The build record keeps the direction key, the variation and the engine's `style_params` (if the engine returns none, only direction key and variation are kept). Send `style` on a later `/fix` to give another page the same look: the stored direction key and variation are passed to `rebuild_html` (they win over `variation` in the request), and `style_params=` too when the engine's signature accepts it (checked with `inspect.signature`, so an older engine still works). The same code is returned. A malformed code is 422, an unknown one is 404, and neither reaches the engine.
+- `before_url` and `source_url`: for pasted html the original is kept and `before_url` points at it; for a url input `before_url` is null and `source_url` is the address that was given. `GET /p/{id}/before` serves the kept original after it has been rewritten without `<script>`, `<base>`, `<meta http-equiv=refresh>`, `on*` attributes, `javascript:` links, `srcdoc` and comments, with the same strict CSP as `/p/{id}` plus an explicit `script-src 'none'`. A paste over 400,000 characters is not kept. For a url input it answers 404 `{detail, open: <url>}`; for anything else not kept, 404 `{detail}`.
+- `preview_url` is built from `SLOPGATE_PUBLIC_URL` if set; otherwise the request's own base URL when the server runs locally; otherwise `https://slopgate-api.vercel.app` (the public host never trusts the Host header for links).
+- `GET /p/{id}` serves the stored page as `text/html` with `Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src https: data:; base-uri 'none'; form-action 'none'; frame-ancestors *`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`, `X-Robots-Tag: noindex`, `Cache-Control: public, max-age=300`. The page is not modified. `GET /p/{id}/download` is the same page with `Content-Disposition: attachment`. A malformed or unknown id is 404.
+- `GET /api/v1/builds/{id}` -> the summary above.
+- `POST /api/v1/feedback` `{build_id, rating}` -> 201 `{stored, build_id, direction, rating}`. `rating` must be a whole number 1 to 5 (no `true`, no `"4"`, no `4.5`). The direction comes from the stored build, never from the request. Unknown build is 404; rate-limited like `/fix`. One stored row per call.
+- `GET /api/v1/learning` -> `{directions: {<key>: {n, mean}}, total, algorithm}`; `algorithm` is a plain statement of how the ratings are used (counts and sums per direction passed to the design engine as weights; not a retrained model).
+- `POST /api/v1/humanize` `{text}` (1 to 20,000 characters) -> whatever `slopgate.humanize.humanize(text)` returns (a dict; a bare string is wrapped as `{text}`). The module is imported on demand: when it is not installed the route answers 404 `humanize is not available on this host`, so a web page can detect the feature. Whitespace-only text is 400; the public-host rate limit applies.
+- `POST /api/v1/rebuild` is unchanged.
+- Storage: Postgres when `SLOPGATE_DATABASE_URL` is set, else memory (per process, capped at 200 builds / 5000 ratings; a rebuilt page over 400,000 characters is refused with 413). Writes always also land in memory, and a database outage never raises to the caller. Tables, already created in the live database: `builds(id text primary key, created_at text, data jsonb)` and `feedback(id bigserial primary key, created_at text, build_id text, direction text, rating int)`. Build ids are 12 hex characters from `secrets.token_hex`.
+
 ## Remote MCP endpoint: POST /mcp (broker)
-- Stateless Streamable HTTP, one JSON-RPC 2.0 request per POST, no sign-in. Code: `backend/slopgate/mcp_http.py`, tests: `backend/tests/test_mcp_http.py` (17).
-- Three tools: `verify_report`, `diagnose_slop`, `rebuild_page`. They call the same guarded code as the REST routes (SSRF guard, size limits, rate limit); results are capped at 24,000 characters.
+- Stateless Streamable HTTP, one JSON-RPC 2.0 request per POST, no sign-in. Code: `backend/slopgate/mcp_http.py`, tests: `backend/tests/test_mcp_http.py`.
+- Four tools, written for an agent deciding when to call them. They call the same guarded code as the REST routes (SSRF guard, size limits, rate limit); results are capped at 24,000 characters.
+  - `fix_site` `{url | html, variation?, style?}`: use when the user shares a website address or pasted page and wants it fixed, redesigned or made production quality. Returns short text: the name, the chosen direction, design and slop score before and after, `preview_url`, what was removed and why (at most 8 lines), the questions only the user can answer (from `needs_human`), and `before_url` when the original was kept, the line "Reuse style=XXXXXXXX on your next site to keep this look.", and one closing instruction: give the user the link, ask the questions, re-run with `variation=N` for a different direction. It stores the build, so it is not marked read-only. The page HTML is never in the result.
+  - `check_site` `{url | html}`: use on a page the agent just wrote or changed. Returns the content problems and the failed design checks, each with its fix, so the agent can edit its own code and call it again. Read-only; nothing is stored. The design checks come from `slopgate.design.lint.lint_html(html)` when the engine has it, otherwise from the `before` half of a full `rebuild_html` (same checks, one extra render).
+  - `fix_writing` `{text}`: use when the user wants text rewritten so people can read it: plainer words, shorter sentences, no buzzwords; it never adds facts. Calls the same `slopgate.humanize` module as the REST route (a missing module is a tool error, not a crash). Returns the readability line first, then the rewritten text, then a numbered change list (at most 20, then a count of the rest). Read-only.
+  - `verify_report`: unchanged.
+- The earlier tools `diagnose_slop` and `rebuild_page` are gone from `/mcp`; the REST routes `/api/v1/diagnose` and `/api/v1/rebuild` remain.
 - `verify_report` stores the report in the public demo queue, readable by anyone; the tool description and the web dialog say so. Do not send private reports.
-- Tested against the live deployment on 5 Dec 2026:
+- Testing notes. The client tests below were run on 5 Dec 2026 against the earlier tool set (`verify_report`, `diagnose_slop`, `rebuild_page`); `fix_site`, `check_site` and `fix_writing` have so far been tested only with FastAPI `TestClient` and a stand-in for the design engine, not against the live deployment or a real client.
+- Earlier tool set, tested against the live deployment on 5 Dec 2026:
   - official MCP Python SDK client (initialize, tools/list, tool calls);
-  - Claude Code 2.1.319: `claude mcp add --transport http slopgate <url>` shows Connected, and a headless `claude -p` call of `diagnose_slop` returned score 7, "some slop markers";
+  - Claude Code 2.1.319: `claude mcp add --transport http slopgate <url>` (the old name) shows Connected, and a headless `claude -p` call of `diagnose_slop` returned score 7, "some slop markers";
   - Claude Code plugin `slopgate-remote` (one line each: `/plugin marketplace add vaibhav4046/slopgate`, then `/plugin install slopgate-remote@slopgate`): installed from the GitHub marketplace, showed Connected, and a headless `diagnose_slop` call returned score 7;
   - ChatGPT (free account, web): Plugins, Add, Add custom MCP server, No authentication, Connect; a chat then called `diagnose_slop` and returned the same score 7, "Some slop markers";
   - VS Code 1.138 and Cursor: the one-click links were checked against each app's own link handler code in the installed build (VS Code: JSON in the query, type http; Cursor: name plus base64 JSON config); the links were not clicked, so the install prompt was not seen;

@@ -1,4 +1,4 @@
-# SlopGate research: prevalence, what real sites do, slop tells, counter-evidence
+# Polira research: prevalence, what real sites do, slop tells, counter-evidence
 
 Researched 2026-12-04. Every figure below was read on the cited page unless marked UNVERIFIED or SECONDARY. Nothing here is invented.
 
@@ -79,4 +79,4 @@ Most sources are practitioner blogs. I found no systematic study measuring how c
   - The IMC '25 paper on LLM-dominant websites says state-of-the-art text detectors are unreliable on web content (arXiv:2507.13933, https://arxiv.org/abs/2507.13933). It reports 100% accuracy on small test sets (120 sites), which is too small to trust.
 - **Design-slop scorers admit false positives:** a SlopCop review says disciplined human designers using strict systems can score high (SECONDARY: https://aiindigo.com/blog/is-your-design-authentic-a-deep-dive-into-slopcop-in-2026). The Slopdar maker says it was never meant to answer "was AI used?" (https://www.indiehackers.com/product/slopdar). Text-detector witch-hunt coverage: https://404media.co/substackers-say-new-ai-detection-tool-is-a-witch-hunt.
 - **Google's stance:** AI use is not itself spam; the test is whether the primary purpose is ranking manipulation (https://developers.google.com/search/blog/2024/03/core-update-spam-policies). So "AI-made" is not the same as "bad", which supports scoring quality and proof, not authorship.
-- I did not find any peer-reviewed study validating design "tells" as a classifier. Frame SlopGate as a lint with explainable, fixable findings, not a verdict on whether AI made the site.
+- I did not find any peer-reviewed study validating design "tells" as a classifier. Frame Polira as a lint with explainable, fixable findings, not a verdict on whether AI made the site.

@@ -1,11 +1,11 @@
 ---
 name: slopgate-verify
-description: Verify AI-written code and pages before they ship, through the SlopGate MCP server. Use before any git commit or git push, when a page or landing has changed, when a bug report lands, or when asked to check whether something is slop or a real bug.
+description: Verify AI-written code and pages before they ship, through the Polira MCP server. Use before any git commit or git push, when a page or landing has changed, when a bug report lands, or when asked to check whether something is slop or a real bug.
 ---
 
-# SlopGate verify-before-ship
+# Polira verify-before-ship
 
-SlopGate is a deterministic checker, not a judge of taste. It proves
+Polira is a deterministic checker, not a judge of taste. It proves
 things with evidence: a bug report is CONFIRMED only when the PoC
 crashes in a sandbox with a causal link to the cited code; a page is
 slop only when distilled recurring patterns fire against it, with the

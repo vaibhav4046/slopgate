@@ -1,4 +1,4 @@
-"""SlopGate benchmark — measured, not claimed.
+"""Polira benchmark — measured, not claimed.
 
 Runs the 12 seeded adversarial fixtures + the 1 injection case through
 the real pipeline (fresh DedupAgent, pre-seeded exactly like the broker
@@ -15,7 +15,7 @@ The LLM-only baseline (ask an LLM to judge the report, no deterministic
 evidence) is NOT run here: it needs an OPENAI_API_KEY and none is
 configured in this environment. The Judge LLM path in the code is
 explanation-only by design and never sets a verdict, so there is no
-LLM-only configuration of SlopGate to benchmark. See docs/BENCHMARKS.md.
+LLM-only configuration of Polira to benchmark. See docs/BENCHMARKS.md.
 
 Usage: cd backend && .venv/bin/python ../scripts/benchmark.py
 """
@@ -122,7 +122,7 @@ def main() -> dict:
             "reason": ("no OPENAI_API_KEY configured in this environment; "
                        "the Judge LLM is explanation-only by design and "
                        "never sets a verdict, so no LLM-only configuration "
-                       "of SlopGate exists to benchmark"),
+                       "of Polira exists to benchmark"),
         },
     }
     for name, html in (("sloppy_fixture", SLOPPY_HTML),

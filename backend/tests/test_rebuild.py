@@ -106,8 +106,9 @@ def test_quote_heavy_input_stays_fast():
 
 
 def test_labelled_clause_keeps_its_subject():
+    # a plan limit is a fact the source states, so both plans survive, each with its own label
     kept, _ = clean_clauses("Free plan: limited to 3 projects. Pro plan: unlimited projects, but no API access.", _banned())
-    assert kept == ["Pro plan: unlimited projects, but no API access"]
+    assert kept == ["Free plan: limited to 3 projects", "Pro plan: unlimited projects, but no API access"]
 
 
 def test_rest_of_a_removed_sentence_is_dropped_not_orphaned():
@@ -170,6 +171,6 @@ def test_inline_tags_casing_lang_and_alt_are_not_altered():
 def test_sections_over_the_cap_are_reported_not_silently_lost():
     html = "<title>Acme</title><h1>Acme exports your files</h1>" + "".join(
         f"<h2>Part {w}</h2><p>The {w} module exports plain CSV files.</p>"
-        for w in ("alpha", "bravo", "charlie", "delta", "echo", "foxtrot", "golf", "hotel"))
+        for w in ("alpha", "bravo", "charlie", "delta", "echo", "foxtrot", "golf", "hotel", "india", "juliet"))
     removed = rebuild_html(html)["removed"]
     assert sum("section left out" in r["reason"] for r in removed) == 2

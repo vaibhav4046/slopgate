@@ -59,7 +59,7 @@ Scored on rendered HTML: control median **10** (range 3 to 35) against the human
 and the calibration file says its own holdout AUC of 0.94 is optimistic (labels are roast-list membership, not "AI-made",
 and some markers were mined from those same sites). `docs/CONTROL-MARKER-SCORES.json`.
 
-### What this means for how SlopGate is described
+### What this means for how Polira is described
 
 - Claimed, and measured: it finds specific, checkable defects with evidence (a dead link, an unsourced number, a test that asserts
   nothing, a report that cites a function that does not exist), and can rebuild a page without inventing claims.

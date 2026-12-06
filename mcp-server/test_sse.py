@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""SSE transport smoke test for the SlopGate MCP server.
+"""SSE transport smoke test for the Polira MCP server.
 
 Starts server.py with --transport sse on 127.0.0.1:8123, GETs /sse and
 checks it answers as an MCP SSE endpoint (HTTP 200, content-type

@@ -1,0 +1,3319 @@
+{
+ "version": 1,
+ "description": "Fixed substitution table for slopgate.humanize. Each entry replaces 'from' (matched as whole words, case-insensitive) with 'to'; an empty 'to' deletes the phrase. Nothing else may add words to a humanized text.",
+ "sources": {
+  "fplg-2011": "US Federal Plain Language Guidelines (rev. 1, May 2011), list 'Use simple words and phrases'. US government work, public domain. Formerly plainlanguage.gov/guidelines/words/use-simple-words-phrases/ (now redirects to digital.gov/guides/plain-language). The complex word is from that list; the plain word is one of the alternatives it offers. Inflected forms added by SlopGate.",
+  "govuk-words-to-avoid": "GOV.UK A to Z style guide, 'Words to avoid' (Open Government Licence v3.0), guidance.publishing.service.gov.uk/writing-to-gov-uk-standards/style-guides/a-to-z-style-guide/. The word to avoid is from that list; the replacement is SlopGate's choice, guided by the alternatives that list suggests.",
+  "slopgate-wordy": "SlopGate list of wordy phrases and redundant pairs, following the plain-language rule 'omit needless words' (FPLG 2011, 'Omit excess words'). The pairs themselves are SlopGate's.",
+  "slopgate-buzzword": "SlopGate list of marketing buzzwords seen in AI-written product copy (slopgate/slop.py _AI_PHRASES, data/slop-patterns.json). Mappings are SlopGate's editorial choice; empty 'to' deletes a word that makes no checkable claim."
+ },
+ "entries": [
+  {
+   "from": "additional",
+   "to": "extra",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "adjacent to",
+   "to": "next to",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "advantageous",
+   "to": "helpful",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "adversely impact",
+   "to": "hurt",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "adversely impacts",
+   "to": "hurts",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "adversely affect",
+   "to": "hurt",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "adversely affects",
+   "to": "hurts",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "anticipate",
+   "to": "expect",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "anticipates",
+   "to": "expects",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "anticipated",
+   "to": "expected",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "anticipating",
+   "to": "expecting",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "a number of",
+   "to": "some",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "approximately",
+   "to": "about",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "ascertain",
+   "to": "find out",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "ascertains",
+   "to": "finds out",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "ascertained",
+   "to": "found out",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "assist",
+   "to": "help",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "assists",
+   "to": "helps",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "assisted",
+   "to": "helped",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "assisting",
+   "to": "helping",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "assistance",
+   "to": "help",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "attain",
+   "to": "reach",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "attains",
+   "to": "reaches",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "attained",
+   "to": "reached",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "attempt",
+   "to": "try",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "attempts",
+   "to": "tries",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "attempted",
+   "to": "tried",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "attempting",
+   "to": "trying",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "at the present time",
+   "to": "now",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "at this point in time",
+   "to": "now",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "at present",
+   "to": "now",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "by means of",
+   "to": "by",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "capability",
+   "to": "ability",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "capabilities",
+   "to": "abilities",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "in close proximity to",
+   "to": "near",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "in close proximity",
+   "to": "near",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "commence",
+   "to": "start",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "commences",
+   "to": "starts",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "commenced",
+   "to": "started",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "commencing",
+   "to": "starting",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "comply with",
+   "to": "follow",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "complies with",
+   "to": "follows",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "complying with",
+   "to": "following",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "component",
+   "to": "part",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "components",
+   "to": "parts",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "comprised of",
+   "to": "made up of",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "consequently",
+   "to": "so",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "consolidate",
+   "to": "combine",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "consolidates",
+   "to": "combines",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "consolidated",
+   "to": "combined",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "consolidating",
+   "to": "combining",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "constitutes",
+   "to": "is",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "convene",
+   "to": "meet",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "deem",
+   "to": "consider",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "deems",
+   "to": "considers",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "deemed",
+   "to": "considered",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "demonstrate",
+   "to": "show",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "demonstrates",
+   "to": "shows",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "demonstrating",
+   "to": "showing",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "discontinue",
+   "to": "stop",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "discontinues",
+   "to": "stops",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "discontinued",
+   "to": "stopped",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "disseminate",
+   "to": "share",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "disseminates",
+   "to": "shares",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "disseminated",
+   "to": "shared",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "disseminating",
+   "to": "sharing",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "due to the fact that",
+   "to": "because",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "effect modifications",
+   "to": "make changes",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "eliminate",
+   "to": "end",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "eliminates",
+   "to": "ends",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "eliminating",
+   "to": "ending",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "encounter",
+   "to": "run into",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "encounters",
+   "to": "runs into",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "endeavor to",
+   "to": "try to",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "endeavour to",
+   "to": "try to",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "endeavors to",
+   "to": "tries to",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "endeavours to",
+   "to": "tries to",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "ensure that",
+   "to": "make sure",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "ensures that",
+   "to": "makes sure",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "ensuring that",
+   "to": "making sure",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "ensure you",
+   "to": "make sure you",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "equitable",
+   "to": "fair",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "evident",
+   "to": "clear",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "expedite",
+   "to": "speed up",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "expedites",
+   "to": "speeds up",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "expeditious",
+   "to": "quick",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "expeditiously",
+   "to": "quickly",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "expend",
+   "to": "spend",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "expends",
+   "to": "spends",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "expended",
+   "to": "spent",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "facilitate",
+   "to": "help",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "facilitates",
+   "to": "helps",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "facilitating",
+   "to": "helping",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "facilitated",
+   "to": "helped",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "finalize",
+   "to": "finish",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "finalizes",
+   "to": "finishes",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "finalized",
+   "to": "finished",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "finalizing",
+   "to": "finishing",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "finalise",
+   "to": "finish",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "finalises",
+   "to": "finishes",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "finalised",
+   "to": "finished",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "finalising",
+   "to": "finishing",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "for a period of",
+   "to": "for",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "frequently",
+   "to": "often",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "has a requirement for",
+   "to": "needs",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "have a requirement for",
+   "to": "need",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "heretofore",
+   "to": "until now",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "impacted",
+   "to": "affected",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "impacting",
+   "to": "affecting",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "in accordance with",
+   "to": "under",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "in an effort to",
+   "to": "to",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "inasmuch as",
+   "to": "since",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "in a timely manner",
+   "to": "on time",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "in a timely fashion",
+   "to": "on time",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "inception",
+   "to": "start",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "in lieu of",
+   "to": "instead of",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "in order that",
+   "to": "so",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "in order to",
+   "to": "to",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "in regard to",
+   "to": "about",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "with regard to",
+   "to": "about",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "in relation to",
+   "to": "about",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "initiate",
+   "to": "start",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "initiates",
+   "to": "starts",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "initiated",
+   "to": "started",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "initiating",
+   "to": "starting",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "in the amount of",
+   "to": "for",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "in the event that",
+   "to": "if",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "in the near future",
+   "to": "soon",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "is in the process of",
+   "to": "is",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "are in the process of",
+   "to": "are",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "was in the process of",
+   "to": "was",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "were in the process of",
+   "to": "were",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "in view of the fact that",
+   "to": "because",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "is applicable to",
+   "to": "applies to",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "are applicable to",
+   "to": "apply to",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "methodology",
+   "to": "method",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "methodologies",
+   "to": "methods",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "minimize",
+   "to": "reduce",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "minimizes",
+   "to": "reduces",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "minimizing",
+   "to": "reducing",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "minimise",
+   "to": "reduce",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "minimises",
+   "to": "reduces",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "minimising",
+   "to": "reducing",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "modify",
+   "to": "change",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "modifies",
+   "to": "changes",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "modified",
+   "to": "changed",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "modifying",
+   "to": "changing",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "modification",
+   "to": "change",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "modifications",
+   "to": "changes",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "necessitate",
+   "to": "need",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "necessitates",
+   "to": "needs",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "not later than",
+   "to": "by",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "notwithstanding",
+   "to": "despite",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "numerous",
+   "to": "many",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "objectives",
+   "to": "goals",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "optimum",
+   "to": "best",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "optimal",
+   "to": "best",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "participate in",
+   "to": "take part in",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "participates in",
+   "to": "takes part in",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "participating in",
+   "to": "taking part in",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "pertaining to",
+   "to": "about",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "portion",
+   "to": "part",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "portions",
+   "to": "parts",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "possess",
+   "to": "have",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "possesses",
+   "to": "has",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "practicable",
+   "to": "practical",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "preclude",
+   "to": "prevent",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "precludes",
+   "to": "prevents",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "prior to",
+   "to": "before",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "procure",
+   "to": "get",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "procures",
+   "to": "gets",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "proficiency",
+   "to": "skill",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "pursuant to",
+   "to": "under",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "regarding",
+   "to": "about",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "relocate",
+   "to": "move",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "relocates",
+   "to": "moves",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "relocated",
+   "to": "moved",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "remainder",
+   "to": "rest",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "remuneration",
+   "to": "pay",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "require",
+   "to": "need",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "requires",
+   "to": "needs",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "reside",
+   "to": "live",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "resides",
+   "to": "lives",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "retain",
+   "to": "keep",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "retains",
+   "to": "keeps",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "retained",
+   "to": "kept",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "retaining",
+   "to": "keeping",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "similar to",
+   "to": "like",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "solicit",
+   "to": "ask for",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "solicits",
+   "to": "asks for",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "subsequent to",
+   "to": "after",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "subsequent",
+   "to": "later",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "subsequently",
+   "to": "later",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "substantial",
+   "to": "large",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "successfully complete",
+   "to": "complete",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "successfully completed",
+   "to": "completed",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "sufficient",
+   "to": "enough",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "terminate",
+   "to": "end",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "terminates",
+   "to": "ends",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "terminated",
+   "to": "ended",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "transmit",
+   "to": "send",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "transmits",
+   "to": "sends",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "transmitted",
+   "to": "sent",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "transmitting",
+   "to": "sending",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "until such time as",
+   "to": "until",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "utilization",
+   "to": "use",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "utilisation",
+   "to": "use",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "utilize",
+   "to": "use",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "utilizes",
+   "to": "uses",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "utilized",
+   "to": "used",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "utilizing",
+   "to": "using",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "viable",
+   "to": "workable",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "with reference to",
+   "to": "about",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "with the exception of",
+   "to": "except",
+   "source": "fplg-2011"
+  },
+  {
+   "from": "collaborate with",
+   "to": "work with",
+   "source": "govuk-words-to-avoid"
+  },
+  {
+   "from": "collaborates with",
+   "to": "works with",
+   "source": "govuk-words-to-avoid"
+  },
+  {
+   "from": "collaborating with",
+   "to": "working with",
+   "source": "govuk-words-to-avoid"
+  },
+  {
+   "from": "disincentivise",
+   "to": "discourage",
+   "source": "govuk-words-to-avoid"
+  },
+  {
+   "from": "empower",
+   "to": "help",
+   "source": "govuk-words-to-avoid"
+  },
+  {
+   "from": "empowers",
+   "to": "helps",
+   "source": "govuk-words-to-avoid"
+  },
+  {
+   "from": "empowering",
+   "to": "helping",
+   "source": "govuk-words-to-avoid"
+  },
+  {
+   "from": "foster",
+   "to": "encourage",
+   "source": "govuk-words-to-avoid"
+  },
+  {
+   "from": "fosters",
+   "to": "encourages",
+   "source": "govuk-words-to-avoid"
+  },
+  {
+   "from": "fostering",
+   "to": "encouraging",
+   "source": "govuk-words-to-avoid"
+  },
+  {
+   "from": "incentivise",
+   "to": "encourage",
+   "source": "govuk-words-to-avoid"
+  },
+  {
+   "from": "incentivize",
+   "to": "encourage",
+   "source": "govuk-words-to-avoid"
+  },
+  {
+   "from": "leverage",
+   "to": "use",
+   "source": "govuk-words-to-avoid"
+  },
+  {
+   "from": "leverages",
+   "to": "uses",
+   "source": "govuk-words-to-avoid"
+  },
+  {
+   "from": "leveraged",
+   "to": "used",
+   "source": "govuk-words-to-avoid"
+  },
+  {
+   "from": "leveraging",
+   "to": "using",
+   "source": "govuk-words-to-avoid"
+  },
+  {
+   "from": "liaise with",
+   "to": "work with",
+   "source": "govuk-words-to-avoid"
+  },
+  {
+   "from": "overarching",
+   "to": "",
+   "source": "govuk-words-to-avoid"
+  },
+  {
+   "from": "streamline",
+   "to": "simplify",
+   "source": "govuk-words-to-avoid"
+  },
+  {
+   "from": "streamlines",
+   "to": "simplifies",
+   "source": "govuk-words-to-avoid"
+  },
+  {
+   "from": "streamlined",
+   "to": "simplified",
+   "source": "govuk-words-to-avoid"
+  },
+  {
+   "from": "streamlining",
+   "to": "simplifying",
+   "source": "govuk-words-to-avoid"
+  },
+  {
+   "from": "utilise",
+   "to": "use",
+   "source": "govuk-words-to-avoid"
+  },
+  {
+   "from": "utilises",
+   "to": "uses",
+   "source": "govuk-words-to-avoid"
+  },
+  {
+   "from": "utilised",
+   "to": "used",
+   "source": "govuk-words-to-avoid"
+  },
+  {
+   "from": "utilising",
+   "to": "using",
+   "source": "govuk-words-to-avoid"
+  },
+  {
+   "from": "one-stop shop",
+   "to": "service",
+   "source": "govuk-words-to-avoid"
+  },
+  {
+   "from": "going forward,",
+   "to": "from now on,",
+   "source": "govuk-words-to-avoid"
+  },
+  {
+   "from": "a majority of",
+   "to": "most",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "the majority of",
+   "to": "most",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "the vast majority of",
+   "to": "most",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a large number of",
+   "to": "many",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a significant number of",
+   "to": "many",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a great number of",
+   "to": "many",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a wide range of",
+   "to": "many",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a wide variety of",
+   "to": "many",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a broad range of",
+   "to": "many",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a plethora of",
+   "to": "many",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a myriad of",
+   "to": "many",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "myriad",
+   "to": "many",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a multitude of",
+   "to": "many",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "an abundance of",
+   "to": "a lot of",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a great deal of",
+   "to": "much",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a small number of",
+   "to": "a few",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a sufficient number of",
+   "to": "enough",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "an adequate number of",
+   "to": "enough",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "owing to the fact that",
+   "to": "because",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "in light of the fact that",
+   "to": "because",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "given the fact that",
+   "to": "because",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "on account of the fact that",
+   "to": "because",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "on the grounds that",
+   "to": "because",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "for the reason that",
+   "to": "because",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "despite the fact that",
+   "to": "although",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "in spite of the fact that",
+   "to": "although",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "regardless of the fact that",
+   "to": "although",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "is able to",
+   "to": "can",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "are able to",
+   "to": "can",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "has the ability to",
+   "to": "can",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "have the ability to",
+   "to": "can",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "has the capacity to",
+   "to": "can",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "have the capacity to",
+   "to": "can",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "so as to",
+   "to": "to",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "for the purpose of",
+   "to": "for",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "on a daily basis",
+   "to": "daily",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "on a weekly basis",
+   "to": "weekly",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "on a monthly basis",
+   "to": "monthly",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "on a yearly basis",
+   "to": "yearly",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "on a regular basis",
+   "to": "regularly",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "at all times",
+   "to": "always",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "in many cases",
+   "to": "often",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "in most cases",
+   "to": "usually",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "in some cases",
+   "to": "sometimes",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "in excess of",
+   "to": "more than",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "in the absence of",
+   "to": "without",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "with the result that",
+   "to": "so",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "has a tendency to",
+   "to": "tends to",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "have a tendency to",
+   "to": "tend to",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "make a decision",
+   "to": "decide",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "makes a decision",
+   "to": "decides",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "give consideration to",
+   "to": "consider",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "take into consideration",
+   "to": "consider",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "come to a conclusion",
+   "to": "conclude",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "is dependent on",
+   "to": "depends on",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "is dependent upon",
+   "to": "depends on",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "are dependent on",
+   "to": "depend on",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "are dependent upon",
+   "to": "depend on",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "is indicative of",
+   "to": "shows",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "are indicative of",
+   "to": "show",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "is in need of",
+   "to": "needs",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "are in need of",
+   "to": "need",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "provide assistance to",
+   "to": "help",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "provides assistance to",
+   "to": "helps",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "make use of",
+   "to": "use",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "makes use of",
+   "to": "uses",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "making use of",
+   "to": "using",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "put an end to",
+   "to": "end",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "at an early date",
+   "to": "soon",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "in the not-too-distant future",
+   "to": "soon",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "as to whether",
+   "to": "whether",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "whether or not",
+   "to": "whether",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "during the course of",
+   "to": "during",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "in the course of",
+   "to": "during",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "in the month of",
+   "to": "in",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "each and every",
+   "to": "every",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "first and foremost",
+   "to": "first",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "end result",
+   "to": "result",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "final outcome",
+   "to": "outcome",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "past history",
+   "to": "history",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "future plans",
+   "to": "plans",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "advance planning",
+   "to": "planning",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "basic fundamentals",
+   "to": "basics",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "free gift",
+   "to": "gift",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "added bonus",
+   "to": "bonus",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "unexpected surprise",
+   "to": "surprise",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "true facts",
+   "to": "facts",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "completely unique",
+   "to": "unique",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "very unique",
+   "to": "unique",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "truly unique",
+   "to": "unique",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "absolutely essential",
+   "to": "essential",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "absolutely critical",
+   "to": "critical",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "join together",
+   "to": "join",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "combine together",
+   "to": "combine",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "collaborate together",
+   "to": "collaborate",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "revert back",
+   "to": "revert",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "return back",
+   "to": "return",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "refer back",
+   "to": "refer",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "new innovation",
+   "to": "innovation",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "new innovations",
+   "to": "innovations",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "brand new",
+   "to": "new",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "past experience",
+   "to": "experience",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "still remains",
+   "to": "remains",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "sum total",
+   "to": "total",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "general consensus",
+   "to": "consensus",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "consensus of opinion",
+   "to": "consensus",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "more than just",
+   "to": "more than",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "individuals",
+   "to": "people",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "in addition,",
+   "to": "also,",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "it is important to note that",
+   "to": "",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "it's important to note that",
+   "to": "",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "it should be noted that",
+   "to": "",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "it is worth noting that",
+   "to": "",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "it's worth noting that",
+   "to": "",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "it is worth mentioning that",
+   "to": "",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "it's worth mentioning that",
+   "to": "",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "please note that",
+   "to": "",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "needless to say,",
+   "to": "",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "it goes without saying that",
+   "to": "",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "as a matter of fact,",
+   "to": "",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "the fact of the matter is that",
+   "to": "",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "at the end of the day,",
+   "to": "",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "when all is said and done,",
+   "to": "",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "for all intents and purposes,",
+   "to": "",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "the aforementioned",
+   "to": "the",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "aforementioned",
+   "to": "",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a majority of the",
+   "to": "most of the",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a majority of our",
+   "to": "most of our",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a majority of your",
+   "to": "most of your",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a majority of their",
+   "to": "most of their",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a majority of its",
+   "to": "most of its",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a majority of these",
+   "to": "most of these",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a majority of those",
+   "to": "most of those",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a majority of this",
+   "to": "most of this",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a majority of my",
+   "to": "most of my",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a majority of his",
+   "to": "most of his",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a majority of her",
+   "to": "most of her",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "the majority of the",
+   "to": "most of the",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "the majority of our",
+   "to": "most of our",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "the majority of your",
+   "to": "most of your",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "the majority of their",
+   "to": "most of their",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "the majority of its",
+   "to": "most of its",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "the majority of these",
+   "to": "most of these",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "the majority of those",
+   "to": "most of those",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "the majority of this",
+   "to": "most of this",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "the majority of my",
+   "to": "most of my",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "the majority of his",
+   "to": "most of his",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "the majority of her",
+   "to": "most of her",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "the vast majority of the",
+   "to": "most of the",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "the vast majority of our",
+   "to": "most of our",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "the vast majority of your",
+   "to": "most of your",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "the vast majority of their",
+   "to": "most of their",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "the vast majority of its",
+   "to": "most of its",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "the vast majority of these",
+   "to": "most of these",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "the vast majority of those",
+   "to": "most of those",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "the vast majority of this",
+   "to": "most of this",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "the vast majority of my",
+   "to": "most of my",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "the vast majority of his",
+   "to": "most of his",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "the vast majority of her",
+   "to": "most of her",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a large number of the",
+   "to": "many of the",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a large number of our",
+   "to": "many of our",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a large number of your",
+   "to": "many of your",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a large number of their",
+   "to": "many of their",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a large number of its",
+   "to": "many of its",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a large number of these",
+   "to": "many of these",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a large number of those",
+   "to": "many of those",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a large number of this",
+   "to": "many of this",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a large number of my",
+   "to": "many of my",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a large number of his",
+   "to": "many of his",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a large number of her",
+   "to": "many of her",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a significant number of the",
+   "to": "many of the",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a significant number of our",
+   "to": "many of our",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a significant number of your",
+   "to": "many of your",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a significant number of their",
+   "to": "many of their",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a significant number of its",
+   "to": "many of its",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a significant number of these",
+   "to": "many of these",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a significant number of those",
+   "to": "many of those",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a significant number of this",
+   "to": "many of this",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a significant number of my",
+   "to": "many of my",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a significant number of his",
+   "to": "many of his",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a significant number of her",
+   "to": "many of her",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a great number of the",
+   "to": "many of the",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a great number of our",
+   "to": "many of our",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a great number of your",
+   "to": "many of your",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a great number of their",
+   "to": "many of their",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a great number of its",
+   "to": "many of its",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a great number of these",
+   "to": "many of these",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a great number of those",
+   "to": "many of those",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a great number of this",
+   "to": "many of this",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a great number of my",
+   "to": "many of my",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a great number of his",
+   "to": "many of his",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a great number of her",
+   "to": "many of her",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a wide range of the",
+   "to": "many of the",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a wide range of our",
+   "to": "many of our",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a wide range of your",
+   "to": "many of your",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a wide range of their",
+   "to": "many of their",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a wide range of its",
+   "to": "many of its",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a wide range of these",
+   "to": "many of these",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a wide range of those",
+   "to": "many of those",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a wide range of this",
+   "to": "many of this",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a wide range of my",
+   "to": "many of my",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a wide range of his",
+   "to": "many of his",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a wide range of her",
+   "to": "many of her",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a wide variety of the",
+   "to": "many of the",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a wide variety of our",
+   "to": "many of our",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a wide variety of your",
+   "to": "many of your",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a wide variety of their",
+   "to": "many of their",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a wide variety of its",
+   "to": "many of its",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a wide variety of these",
+   "to": "many of these",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a wide variety of those",
+   "to": "many of those",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a wide variety of this",
+   "to": "many of this",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a wide variety of my",
+   "to": "many of my",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a wide variety of his",
+   "to": "many of his",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a wide variety of her",
+   "to": "many of her",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a broad range of the",
+   "to": "many of the",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a broad range of our",
+   "to": "many of our",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a broad range of your",
+   "to": "many of your",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a broad range of their",
+   "to": "many of their",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a broad range of its",
+   "to": "many of its",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a broad range of these",
+   "to": "many of these",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a broad range of those",
+   "to": "many of those",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a broad range of this",
+   "to": "many of this",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a broad range of my",
+   "to": "many of my",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a broad range of his",
+   "to": "many of his",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a broad range of her",
+   "to": "many of her",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a plethora of the",
+   "to": "many of the",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a plethora of our",
+   "to": "many of our",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a plethora of your",
+   "to": "many of your",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a plethora of their",
+   "to": "many of their",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a plethora of its",
+   "to": "many of its",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a plethora of these",
+   "to": "many of these",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a plethora of those",
+   "to": "many of those",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a plethora of this",
+   "to": "many of this",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a plethora of my",
+   "to": "many of my",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a plethora of his",
+   "to": "many of his",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a plethora of her",
+   "to": "many of her",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a myriad of the",
+   "to": "many of the",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a myriad of our",
+   "to": "many of our",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a myriad of your",
+   "to": "many of your",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a myriad of their",
+   "to": "many of their",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a myriad of its",
+   "to": "many of its",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a myriad of these",
+   "to": "many of these",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a myriad of those",
+   "to": "many of those",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a myriad of this",
+   "to": "many of this",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a myriad of my",
+   "to": "many of my",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a myriad of his",
+   "to": "many of his",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a myriad of her",
+   "to": "many of her",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a multitude of the",
+   "to": "many of the",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a multitude of our",
+   "to": "many of our",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a multitude of your",
+   "to": "many of your",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a multitude of their",
+   "to": "many of their",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a multitude of its",
+   "to": "many of its",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a multitude of these",
+   "to": "many of these",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a multitude of those",
+   "to": "many of those",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a multitude of this",
+   "to": "many of this",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a multitude of my",
+   "to": "many of my",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a multitude of his",
+   "to": "many of his",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a multitude of her",
+   "to": "many of her",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a great deal of the",
+   "to": "much of the",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a great deal of our",
+   "to": "much of our",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a great deal of your",
+   "to": "much of your",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a great deal of their",
+   "to": "much of their",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a great deal of its",
+   "to": "much of its",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a great deal of these",
+   "to": "much of these",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a great deal of those",
+   "to": "much of those",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a great deal of this",
+   "to": "much of this",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a great deal of my",
+   "to": "much of my",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a great deal of his",
+   "to": "much of his",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a great deal of her",
+   "to": "much of her",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a small number of the",
+   "to": "a few of the",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a small number of our",
+   "to": "a few of our",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a small number of your",
+   "to": "a few of your",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a small number of their",
+   "to": "a few of their",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a small number of its",
+   "to": "a few of its",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a small number of these",
+   "to": "a few of these",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a small number of those",
+   "to": "a few of those",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a small number of this",
+   "to": "a few of this",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a small number of my",
+   "to": "a few of my",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a small number of his",
+   "to": "a few of his",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "a small number of her",
+   "to": "a few of her",
+   "source": "slopgate-wordy"
+  },
+  {
+   "from": "unlock the power of",
+   "to": "use",
+   "source": "slopgate-buzzword"
+  },
+  {
+   "from": "unlock the full power of",
+   "to": "use",
+   "source": "slopgate-buzzword"
+  },
+  {
+   "from": "unlocks the power of",
+   "to": "uses",
+   "source": "slopgate-buzzword"
+  },
+  {
+   "from": "unlock the potential of",
+   "to": "use",
+   "source": "slopgate-buzzword"
+  },
+  {
+   "from": "unlock the full potential of",
+   "to": "use",
+   "source": "slopgate-buzzword"
+  },
+  {
+   "from": "harness the power of",
+   "to": "use",
+   "source": "slopgate-buzzword"
+  },
+  {
+   "from": "harnesses the power of",
+   "to": "uses",
+   "source": "slopgate-buzzword"
+  },
+  {
+   "from": "harnessing the power of",
+   "to": "using",
+   "source": "slopgate-buzzword"
+  },
+  {
+   "from": "delve into",
+   "to": "explore",
+   "source": "slopgate-buzzword"
+  },
+  {
+   "from": "delves into",
+   "to": "explores",
+   "source": "slopgate-buzzword"
+  },
+  {
+   "from": "delving into",
+   "to": "exploring",
+   "source": "slopgate-buzzword"
+  },
+  {
+   "from": "delved into",
+   "to": "explored",
+   "source": "slopgate-buzzword"
+  },
+  {
+   "from": "dive deep into",
+   "to": "explore",
+   "source": "slopgate-buzzword"
+  },
+  {
+   "from": "dive into",
+   "to": "explore",
+   "source": "slopgate-buzzword"
+  },
+  {
+   "from": "deep dive into",
+   "to": "look at",
+   "source": "slopgate-buzzword"
+  },
+  {
+   "from": "embark on a",
+   "to": "start a",
+   "source": "slopgate-buzzword"
+  },
+  {
+   "from": "embark on an",
+   "to": "start an",
+   "source": "slopgate-buzzword"
+  },
+  {
+   "from": "embark on your",
+   "to": "start your",
+   "source": "slopgate-buzzword"
+  },
+  {
+   "from": "embarking on a",
+   "to": "starting a",
+   "source": "slopgate-buzzword"
+  },
+  {
+   "from": "embarking on your",
+   "to": "starting your",
+   "source": "slopgate-buzzword"
+  },
+  {
+   "from": "elevate",
+   "to": "improve",
+   "source": "slopgate-buzzword"
+  },
+  {
+   "from": "elevates",
+   "to": "improves",
+   "source": "slopgate-buzzword"
+  },
+  {
+   "from": "elevating",
+   "to": "improving",
+   "source": "slopgate-buzzword"
+  },
+  {
+   "from": "supercharge",
+   "to": "improve",
+   "source": "slopgate-buzzword"
+  },
+  {
+   "from": "supercharges",
+   "to": "improves",
+   "source": "slopgate-buzzword"
+  },
+  {
+   "from": "supercharging",
+   "to": "improving",
+   "source": "slopgate-buzzword"
+  },
+  {
+   "from": "supercharged",
+   "to": "improved",
+   "source": "slopgate-buzzword"
+  },
+  {
+   "from": "revolutionize",
+   "to": "change",
+   "source": "slopgate-buzzword"
+  },
+  {
+   "from": "revolutionizes",
+   "to": "changes",
+   "source": "slopgate-buzzword"
+  },
+  {
+   "from": "revolutionizing",
+   "to": "changing",
+   "source": "slopgate-buzzword"
+  },
+  {
+   "from": "revolutionized",
+   "to": "changed",
+   "source": "slopgate-buzzword"
+  },
+  {
+   "from": "revolutionise",
+   "to": "change",
+   "source": "slopgate-buzzword"
+  },
+  {
+   "from": "revolutionises",
+   "to": "changes",
+   "source": "slopgate-buzzword"
+  },
+  {
+   "from": "revolutionising",
+   "to": "changing",
+   "source": "slopgate-buzzword"
+  },
+  {
+   "from": "revolutionised",
+   "to": "changed",
+   "source": "slopgate-buzzword"
+  },
+  {
+   "from": "reimagine",
+   "to": "rethink",
+   "source": "slopgate-buzzword"
+  },
+  {
+   "from": "reimagines",
+   "to": "rethinks",
+   "source": "slopgate-buzzword"
+  },
+  {
+   "from": "reimagined",
+   "to": "rethought",
+   "source": "slopgate-buzzword"
+  },
+  {
+   "from": "reimagining",
+   "to": "rethinking",
+   "source": "slopgate-buzzword"
+  },
+  {
+   "from": "spearhead",
+   "to": "lead",
+   "source": "slopgate-buzzword"
+  },
+  {
+   "from": "spearheads",
+   "to": "leads",
+   "source": "slopgate-buzzword"
+  },
+  {
+   "from": "spearheaded",
+   "to": "led",
+   "source": "slopgate-buzzword"
+  },
+  {
+   "from": "spearheading",
+   "to": "leading",
+   "source": "slopgate-buzzword"
+  },
+  {
+   "from": "bolster",
+   "to": "support",
+   "source": "slopgate-buzzword"
+  },
+  {
+   "from": "bolsters",
+   "to": "supports",
+   "source": "slopgate-buzzword"
+  },
+  {
+   "from": "showcases",
+   "to": "shows",
+   "source": "slopgate-buzzword"
+  },
+  {
+   "from": "showcasing",
+   "to": "showing",
+   "source": "slopgate-buzzword"
+  },
+  {
+   "from": "curated",
+   "to": "chosen",
+   "source": "slopgate-buzzword"
+  },
+  {
+   "from": "curate",
+   "to": "choose",
+   "source": "slopgate-buzzword"
+  },
+  {
+   "from": "curates",
+   "to": "chooses",
+   "source": "slopgate-buzzword"
+  },
+  {
+   "from": "enable you to",
+   "to": "let you",
+   "source": "slopgate-buzzword"
+  },
+  {
+   "from": "enables you to",
+   "to": "lets you",
+   "source": "slopgate-buzzword"
+  },
+  {
+   "from": "enabling you to",
+   "to": "letting you",
+   "source": "slopgate-buzzword"
+  },
+  {
+   "from": "enable us to",
+   "to": "let us",
+   "source": "slopgate-buzzword"
+  },
+  {
+   "from": "enables us to",
+   "to": "lets us",
+   "source": "slopgate-buzzword"
+  },
+  {
+   "from": "enable teams to",
+   "to": "let teams",
+   "source": "slopgate-buzzword"
+  },
+  {
+   "from": "enables teams to",
+   "to": "lets teams",
+   "source": "slopgate-buzzword"
+  },
+  {
+   "from": "allow you to",
+   "to": "let you",
+   "source": "slopgate-buzzword"
+  },
+  {
+   "from": "allows you to",
+   "to": "lets you",
+   "source": "slopgate-buzzword"
+  },
+  {
+   "from": "allowing you to",
+   "to": "letting you",
+   "source": "slopgate-buzzword"
+  },
+  {
+   "from": "seamlessly",
+   "to": "",
+   "source": "slopgate-buzzword"
+  },
+  {
+   "from": "seamless",
+   "to": "smooth",
+   "source": "slopgate-buzzword"
+  },
+  {
+   "from": "effortlessly",
+   "to": "",
+   "source": "slopgate-buzzword"
+  },
+  {
+   "from": "effortless",
+   "to": "easy",
+   "source": "slopgate-buzzword"
+  },
+  {
+   "from": "frictionless",
+   "to": "smooth",
+   "source": "slopgate-buzzword"
+  },
+  {
+   "from": "intuitive",
+   "to": "easy-to-use",
+   "source": "slopgate-buzzword"
+  },
+  {
+   "from": "intuitively",
+   "to": "easily",
+   "source": "slopgate-buzzword"
+  },
+  {
+   "from": "robust",
+   "to": "strong",
+   "source": "slopgate-buzzword"
+  },
+  {
+   "from": "holistic",
+   "to": "overall",
+   "source": "slopgate-buzzword"
+  },
+  {
+   "from": "a holistic",
+   "to": "an overall",
+   "source": "slopgate-buzzword"
+  },
+  {
+   "from": "innovative",
+   "to": "new",
+   "source": "slopgate-buzzword"
+  },
+  {
+   "from": "an innovative",
+   "to": "a new",
+   "source": "slopgate-buzzword"
+  },
+  {
+   "from": "cutting-edge",
+   "to": "new",
+   "source": "slopgate-buzzword"
+  },
+  {
+   "from": "bleeding-edge",
+   "to": "new",
+   "source": "slopgate-buzzword"
+  },
+  {
+   "from": "state-of-the-art",
+   "to": "modern",
+   "source": "slopgate-buzzword"
+  },
+  {
+   "from": "next-generation",
+   "to": "",
+   "source": "slopgate-buzzword"
+  },
+  {
+   "from": "next-gen",
+   "to": "",
+   "source": "slopgate-buzzword"
+  },
+  {
+   "from": "all-new",
+   "to": "new",
+   "source": "slopgate-buzzword"
+  },
+  {
+   "from": "groundbreaking",
+   "to": "new",
+   "source": "slopgate-buzzword"
+  },
+  {
+   "from": "ground-breaking",
+   "to": "new",
+   "source": "slopgate-buzzword"
+  },
+  {
+   "from": "revolutionary",
+   "to": "",
+   "source": "slopgate-buzzword"
+  },
+  {
+   "from": "game-changing",
+   "to": "",
+   "source": "slopgate-buzzword"
+  },
+  {
+   "from": "transformative",
+   "to": "",
+   "source": "slopgate-buzzword"
+  },
+  {
+   "from": "world-class",
+   "to": "",
+   "source": "slopgate-buzzword"
+  },
+  {
+   "from": "best-in-class",
+   "to": "",
+   "source": "slopgate-buzzword"
+  },
+  {
+   "from": "industry-leading",
+   "to": "",
+   "source": "slopgate-buzzword"
+  },
+  {
+   "from": "market-leading",
+   "to": "",
+   "source": "slopgate-buzzword"
+  },
+  {
+   "from": "unparalleled",
+   "to": "",
+   "source": "slopgate-buzzword"
+  },
+  {
+   "from": "unrivaled",
+   "to": "",
+   "source": "slopgate-buzzword"
+  },
+  {
+   "from": "unrivalled",
+   "to": "",
+   "source": "slopgate-buzzword"
+  },
+  {
+   "from": "all-in-one",
+   "to": "",
+   "source": "slopgate-buzzword"
+  },
+  {
+   "from": "one-stop",
+   "to": "",
+   "source": "slopgate-buzzword"
+  },
+  {
+   "from": "bespoke",
+   "to": "custom",
+   "source": "slopgate-buzzword"
+  },
+  {
+   "from": "tailor-made",
+   "to": "custom",
+   "source": "slopgate-buzzword"
+  },
+  {
+   "from": "mission-critical",
+   "to": "essential",
+   "source": "slopgate-buzzword"
+  },
+  {
+   "from": "meticulous",
+   "to": "careful",
+   "source": "slopgate-buzzword"
+  },
+  {
+   "from": "meticulously",
+   "to": "carefully",
+   "source": "slopgate-buzzword"
+  },
+  {
+   "from": "multifaceted",
+   "to": "complex",
+   "source": "slopgate-buzzword"
+  },
+  {
+   "from": "pivotal",
+   "to": "important",
+   "source": "slopgate-buzzword"
+  },
+  {
+   "from": "paramount",
+   "to": "most important",
+   "source": "slopgate-buzzword"
+  },
+  {
+   "from": "ever-evolving",
+   "to": "changing",
+   "source": "slopgate-buzzword"
+  },
+  {
+   "from": "ever-changing",
+   "to": "changing",
+   "source": "slopgate-buzzword"
+  },
+  {
+   "from": "in the realm of",
+   "to": "in",
+   "source": "slopgate-buzzword"
+  },
+  {
+   "from": "within the realm of",
+   "to": "in",
+   "source": "slopgate-buzzword"
+  },
+  {
+   "from": "is a testament to",
+   "to": "shows",
+   "source": "slopgate-buzzword"
+  },
+  {
+   "from": "are a testament to",
+   "to": "show",
+   "source": "slopgate-buzzword"
+  },
+  {
+   "from": "a rich tapestry of",
+   "to": "a mix of",
+   "source": "slopgate-buzzword"
+  },
+  {
+   "from": "a tapestry of",
+   "to": "a mix of",
+   "source": "slopgate-buzzword"
+  },
+  {
+   "from": "navigate the complexities of",
+   "to": "handle",
+   "source": "slopgate-buzzword"
+  },
+  {
+   "from": "actionable insights",
+   "to": "insights",
+   "source": "slopgate-buzzword"
+  },
+  {
+   "from": "just works",
+   "to": "works",
+   "source": "slopgate-buzzword"
+  }
+ ],
+ "intensifiers": [
+  "very",
+  "really",
+  "truly",
+  "incredibly",
+  "extremely",
+  "absolutely",
+  "totally",
+  "utterly",
+  "remarkably",
+  "exceptionally",
+  "insanely",
+  "ridiculously",
+  "unbelievably",
+  "amazingly",
+  "genuinely",
+  "literally",
+  "basically",
+  "simply",
+  "deeply",
+  "tremendously",
+  "massively",
+  "hugely",
+  "seriously",
+  "definitely"
+ ],
+ "empty_adjectives": [
+  "powerful",
+  "beautiful",
+  "stunning",
+  "seamless",
+  "robust",
+  "innovative",
+  "cutting-edge",
+  "revolutionary",
+  "intuitive",
+  "elegant",
+  "delightful",
+  "magical",
+  "game-changing",
+  "world-class",
+  "best-in-class",
+  "next-generation",
+  "next-gen",
+  "state-of-the-art",
+  "transformative",
+  "groundbreaking",
+  "unparalleled",
+  "incredible",
+  "amazing",
+  "awesome",
+  "remarkable",
+  "sleek",
+  "holistic",
+  "effortless",
+  "frictionless",
+  "beautifully",
+  "lightning-fast"
+ ],
+ "keep": [
+  "frequently asked questions",
+  "yours truly",
+  "highly available",
+  "very own",
+  "foster care",
+  "foster carer",
+  "foster carers",
+  "foster parent",
+  "foster parents",
+  "foster family",
+  "foster families",
+  "foster home",
+  "foster homes",
+  "foster child",
+  "foster children",
+  "foster kids",
+  "really simple syndication",
+  "elevate privileges",
+  "elevate permissions",
+  "elevating privileges",
+  "elevating permissions",
+  "elevate access",
+  "elevates privileges"
+ ],
+ "known_acronyms": [
+  "AI",
+  "API",
+  "APIs",
+  "URL",
+  "URLs",
+  "FAQ",
+  "FAQs",
+  "PDF",
+  "PDFs",
+  "CEO",
+  "CTO",
+  "CFO",
+  "USA",
+  "UK",
+  "US",
+  "EU",
+  "OK",
+  "ID",
+  "IDs",
+  "HTML",
+  "CSS",
+  "SQL",
+  "JSON",
+  "SMS",
+  "GPS",
+  "TV",
+  "PC",
+  "USB",
+  "CPU",
+  "GPU",
+  "RAM",
+  "IT",
+  "HR",
+  "VAT",
+  "NHS",
+  "UN",
+  "NASA",
+  "FBI",
+  "DIY",
+  "VR",
+  "AR",
+  "QR",
+  "LLM",
+  "LLMs",
+  "GPT",
+  "PIN",
+  "ATM",
+  "TL",
+  "DR",
+  "AM",
+  "PM",
+  "UTC",
+  "GMT",
+  "NYC",
+  "LA",
+  "SF"
+ ]
+}

@@ -1,4 +1,4 @@
-# Evidence — every number in SlopGate, with its source
+# Evidence — every number in Polira, with its source
 
 This is the index for the submission's claims. Every number below was
 measured by running the code in this repo, on 2 or 4 Dec 2026 as each
@@ -101,7 +101,7 @@ laptop, one run).
 | Diagnosis latency | sloppy fixture 0.0055s (53/100, 15/32 markers); human fixture 0.0024s (0/100, 0 markers) |
 | Baseline: always-CONFIRMED ("trust the report") | 4/13, accuracy 0.308 |
 | Baseline: always-UNCONFIRMED ("trust nothing") | 2/13, accuracy 0.154 |
-| LLM-only baseline | **NOT RUN** — no `OPENAI_API_KEY` in this environment; the Judge LLM is explanation-only by design and never sets a verdict, so no LLM-only configuration of SlopGate exists to benchmark. |
+| LLM-only baseline | **NOT RUN** — no `OPENAI_API_KEY` in this environment; the Judge LLM is explanation-only by design and never sets a verdict, so no LLM-only configuration of Polira exists to benchmark. |
 
 **Behaviour audit** (`benchmarks/REPORT.md` §2, 4 Dec 2026): 23 synthetic
 fixture pages, page-level precision 1.000, recall 1.000, FPR 0.000;
@@ -207,9 +207,8 @@ invented to replace what was removed.
 - Every CONFIRMED verdict carries an Ed25519-signed, hash-chained
   receipt (`signature_hex`, `public_key_hex`, `receipt_hash`,
   `prev_receipt_hash`). The E2E run verified 15/15 offline.
-- The frontend's receipt `signature` in `web/src/lib/mock.ts` is a
-  documented stand-in (`sig_ed25519_…`); the live API returns real
-  Ed25519 signatures. The mock file says so.
+- The website no longer shows receipts or seeded demo data; the live API
+  returns real Ed25519 signatures.
 - Tamper detection: a tampered receipt fails offline verification
   (`test_receipt_tamper_detected` in `backend/tests/test_judge.py`).
 
@@ -226,7 +225,7 @@ invented to replace what was removed.
 - **No billion.** No corpus count above 146 analysed examples / 32
   patterns / 47 labeled items is claimed anywhere. The rulebooks
   contributed no patterns (K≥2 rule).
-- **No LLM-only baseline.** Not run (see §3). No claim that SlopGate
+- **No LLM-only baseline.** Not run (see §3). No claim that Polira
   beats an LLM reviewer — only that it beats the two naive baselines
   that were actually run.
 - **Receipt log is per instance.** The hosted report queue is a shared

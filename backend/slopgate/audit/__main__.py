@@ -15,7 +15,7 @@ from . import audit_site
 
 
 def to_markdown(rep: dict) -> str:
-    lines = [f"## SlopGate audit: {rep['verdict']}", f"{rep['errors']} errors · {rep['warnings']} warnings · {rep['advisories']} advisories", "",
+    lines = [f"## Polira audit: {rep['verdict']}", f"{rep['errors']} errors · {rep['warnings']} warnings · {rep['advisories']} advisories", "",
              "### What the site promises, and what happened", "", "| Status | Kind | Claim | Page |", "|---|---|---|---|"]
     order = {"CONTRADICTED": 0, "UNBACKED": 1, "HELD": 2, "SOURCED": 3, "UNTESTED": 4}
     for c in sorted(rep["claims"], key=lambda c: order[c["status"]]):
@@ -57,7 +57,7 @@ def main(argv: list[str] | None = None) -> int:
         for f in rep["findings"]:
             by_url.setdefault(f["url"], []).append(f)
         sarif = to_sarif([{"target": u, "findings": fs} for u, fs in by_url.items()], anchor=a.anchor,
-                         version="audit-v1", tool="SlopGate audit")
+                         version="audit-v1", tool="Polira audit")
         Path(a.sarif).parent.mkdir(parents=True, exist_ok=True)
         Path(a.sarif).write_text(json.dumps(sarif, indent=1), encoding="utf8")
     print(f"{rep['verdict']}  errors={rep['errors']} warnings={rep['warnings']} advisories={rep['advisories']}")

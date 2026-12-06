@@ -97,7 +97,7 @@ def fetch_html(url: str, *, public_only: bool, client_kwargs: dict) -> tuple[str
 
     deadline = time.monotonic() + FETCH_DEADLINE_SECONDS
     with httpx.Client(timeout=15, follow_redirects=False, **client_kwargs,
-                      headers={"User-Agent": "SlopGate-diagnose/0.1"}) as client:
+                      headers={"User-Agent": "Polira-diagnose/0.1"}) as client:
         for _ in range(FETCH_MAX_REDIRECTS + 1):
             parsed = urlparse(url)
             if parsed.scheme not in ("http", "https") or not parsed.hostname:

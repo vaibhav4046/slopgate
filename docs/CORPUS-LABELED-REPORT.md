@@ -1,4 +1,4 @@
-# SlopGate labeled corpus — report
+# Polira labeled corpus — report
 
 **File:** `backend/data/slop-corpus-labeled.json` (v1, generated 2 Dec 2026 ~18:45 GMT)
 **Built by:** labeled-corpus build task, 2 Dec 2026. No Python code, tests, or other repo files were touched; the only writes are this report and the corpus file.
@@ -43,7 +43,7 @@ The slop side is the verification failure, not the AI involvement:
 
 The real side is the same channels' verified output: curl's 87 confirmed vulnerabilities ($100,000+ paid); MDASH's 55 of 99 fixed by 15 Nov, Caddy fixing all 22 in a week, an ImageMagick fix in 15 minutes; Anthropic's 516 patched / 584 advisories; HackerOne's 92,194 valid reports ($89.1M paid); a model-found high-severity curl flaw Stenberg fixed in Oct 2026.
 
-**The most important item is vuln-real-07.** Stenberg wrote on 20 Oct 2026 that "since spring 2026 the slop reports are practically gone" and the reports are "typically accurate and correct, even if much too wordy" — and that "ignoring real vulnerabilities because they were found by AI does not make users safe and secure." Any SlopGate demo or training copy that presents the Jan 2026 flood as the current state is out of date. AI-assisted is not slop; unverified is. This item exists to stop the corpus being used to teach the wrong lesson.
+**The most important item is vuln-real-07.** Stenberg wrote on 20 Oct 2026 that "since spring 2026 the slop reports are practically gone" and the reports are "typically accurate and correct, even if much too wordy" — and that "ignoring real vulnerabilities because they were found by AI does not make users safe and secure." Any Polira demo or training copy that presents the Jan 2026 flood as the current state is out of date. AI-assisted is not slop; unverified is. This item exists to stop the corpus being used to teach the wrong lesson.
 
 ### Web pages — 28 items (24 slop, 4 real)
 
@@ -66,11 +66,11 @@ Hallmark (65,031 stars, 349 commits), anti-slop (10,687 stars, 171 commits, 40 r
 
 - v1 (`slop-patterns.json`): 23 signatures distilled from 117 analysed examples. This corpus does not re-distill patterns; it labels pages.
 - v2 (`slop-patterns-v2.json`): 9 signatures from 29 analysed sites. This corpus re-uses the v2 exhibit evidence (cited, not copied as new work) and adds first-hand fetches for 3 of those sites (graph-maker.ai, rankspot.ai, yomio.app) plus 3 new real pages (stripe.com, linear.app, notion.com) and 5 repos.
-- The vuln-report domain is new: v1/v2 covered web/design slop only. The 14 vuln items are the first labeled items for SlopGate's core verifier use case (report in → verdict out).
+- The vuln-report domain is new: v1/v2 covered web/design slop only. The 14 vuln items are the first labeled items for Polira's core verifier use case (report in → verdict out).
 
 ## What remains
 
 1. **Wire-in (completion agent's job, not this task's):** the corpus file is written for Slop Diagnosis to consume — each item has `id`, `domain`, `label`, `signals`, `confidence`, and `evidence` with verbatim quotes. No code was changed here.
 2. **Re-check before demo:** yomio.app, backrun.co and rankspot.ai all changed between the v2 pass and this pass. Any demo that shows a labeled page should re-fetch it first; the corpus records the check date per item for exactly this.
 3. **Growth, honestly:** 47 labeled items is a seed, not a training set. The next honest step is more first-hand fetches (the remaining 17 v2 sites were not re-fetched; the 22 v1 pages need real evidence, not marker counts), plus real labeled vuln reports — the aggregate items here teach the shape of the problem, but individual report text (a hallucinated report vs a confirmed one, with the cited function/commit checked) is what the verifier trains on. Do not inflate the count by splitting aggregates into fake individual reports.
-4. **The Oct 2026 correction matters:** Stenberg's update (vuln-real-07) should be reflected in SlopGate's demo narrative and docs — the flood was a Jan–mid-2026 story; by Oct 2026 the intake was mostly accurate AI-assisted reports. A verifier that treats "AI involved" as slop will be wrong most of the time now.
+4. **The Oct 2026 correction matters:** Stenberg's update (vuln-real-07) should be reflected in Polira's demo narrative and docs — the flood was a Jan–mid-2026 story; by Oct 2026 the intake was mostly accurate AI-assisted reports. A verifier that treats "AI involved" as slop will be wrong most of the time now.

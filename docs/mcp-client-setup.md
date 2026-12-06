@@ -1,6 +1,6 @@
-# SlopGate MCP setup — Claude Desktop, Claude Code & Codex
+# Polira MCP setup — Claude Desktop, Claude Code & Codex
 
-SlopGate as an MCP server: connect it to your Claude subscription (or to
+Polira as an MCP server: connect it to your Claude subscription (or to
 Codex) and audit a bug report — or diagnose a slop-looking page — from
 inside the assistant, whenever you ship. The assistant calls the tools;
 the deterministic core does the proving.
@@ -98,12 +98,12 @@ Edit your Claude Desktop config file:
 - Linux: `~/.config/Claude/claude_desktop_config.json`
 - Windows: `%APPDATA%\Claude\claude_desktop_config.json`
 
-Add SlopGate under `mcpServers`, replacing `<path-to-slopgate>`:
+Add Polira under `mcpServers`, replacing `<path-to-slopgate>`:
 
 ```json
 {
   "mcpServers": {
-    "slopgate": {
+    "polira": {
       "command": "uv",
       "args": ["run", "--quiet",
                "--with-requirements", "<path-to-slopgate>/mcp-server/requirements.txt",
@@ -115,7 +115,7 @@ Add SlopGate under `mcpServers`, replacing `<path-to-slopgate>`:
 ```
 
 Then **fully quit and restart Claude Desktop** (not just close the
-window). Open a chat and ask "What tools does SlopGate have?". Claude
+window). Open a chat and ask "What tools does Polira have?". Claude
 should list the 18 tools below. If it does not, check the path and that
 `uv` is on PATH, then restart again; Claude logs MCP errors to its app
 logs.
@@ -125,7 +125,7 @@ logs.
 From a terminal:
 
 ```bash
-claude mcp add slopgate -- uv run --quiet --with-requirements <path-to-slopgate>/mcp-server/requirements.txt --with-requirements <path-to-slopgate>/backend/requirements.txt python <path-to-slopgate>/mcp-server/server.py
+claude mcp add polira -- uv run --quiet --with-requirements <path-to-slopgate>/mcp-server/requirements.txt --with-requirements <path-to-slopgate>/backend/requirements.txt python <path-to-slopgate>/mcp-server/server.py
 ```
 
 Or add it to the project's `.mcp.json` so the whole team gets it:
@@ -133,7 +133,7 @@ Or add it to the project's `.mcp.json` so the whole team gets it:
 ```json
 {
   "mcpServers": {
-    "slopgate": {
+    "polira": {
       "command": "uv",
       "args": ["run", "--quiet",
                "--with-requirements", "<path-to-slopgate>/mcp-server/requirements.txt",
@@ -153,7 +153,7 @@ Codex takes the same stdio server.
 **CLI:**
 
 ```bash
-codex mcp add slopgate -- uv run --quiet --with-requirements <path-to-slopgate>/mcp-server/requirements.txt --with-requirements <path-to-slopgate>/backend/requirements.txt python <path-to-slopgate>/mcp-server/server.py
+codex mcp add polira -- uv run --quiet --with-requirements <path-to-slopgate>/mcp-server/requirements.txt --with-requirements <path-to-slopgate>/backend/requirements.txt python <path-to-slopgate>/mcp-server/server.py
 ```
 
 **Config file**: `~/.codex/config.toml` (user scope) or

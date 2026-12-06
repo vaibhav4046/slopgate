@@ -16,12 +16,21 @@ from typing import Any, Callable
 
 LATEST_PROTOCOL = "2025-06-18"
 SUPPORTED_PROTOCOLS = ("2025-06-18", "2025-03-26", "2024-11-05")
-SERVER_INFO = {"name": "slopgate", "title": "SlopGate", "version": "0.1.0"}
+SERVER_INFO = {"name": "polira", "title": "Polira", "version": "0.1.0"}
 INSTRUCTIONS = (
-    "SlopGate checks AI-written bug reports against the real code and checks web pages for "
-    "defects. Use verify_report when someone pastes a bug report and wants to know if it is real. "
-    "Report the verdict exactly as returned; never invent one. verify_report on this public host "
-    "stores the report and verdict where anyone can read them, so do not send private reports."
+    "Polira fixes web pages and checks bug reports. "
+    "Use fix_site when the user shares a website address or pasted page and wants it fixed, "
+    "redesigned or made production quality: it returns a link to the rebuilt page. Give the user "
+    "that link and ask them the questions it lists; only they can supply those answers, so never "
+    "make them up. Call it again with variation=1, 2, 3 for a different design, or pass the "
+    "style code from an earlier result to give another site the same look. "
+    "Use fix_writing when the user wants text rewritten so people can read it: plainer words, "
+    "shorter sentences, no buzzwords; it never adds facts. "
+    "Use check_site on a page you just wrote or changed: it lists what is wrong and how to fix "
+    "each item; fix your own code and check again. "
+    "Use verify_report when someone pastes a bug report and wants to know if it is real; report "
+    "the verdict exactly as returned and never invent one. verify_report on this public host stores "
+    "the report and verdict where anyone can read them, so do not send private reports."
 )
 MAX_RESULT_CHARS = 24_000
 

@@ -1,5 +1,5 @@
 <!-- slopgate-pr -->
-## SlopGate: **blocking**
+## Polira: **blocking**
 Checked 1 page(s) in a real browser at 1440, 768 and 390 px. Merge is blocked on: errors or warnings.
 
 ### FAIL · http://localhost:5173/

@@ -162,7 +162,7 @@ without duplicating them: `unitless-stats` refines `vague-stats`
 testimonial` refines `fake-testimonials` (placeholder/test identities
 vs generic praise). `no-product-shown` is distinct from the Python
 detector `stock-hero` (absence of any product image vs a stock photo
-in the hero). The Python SlopGate for Zyrelyx (Sun 6 Dec) loads v1
+in the hero). The Python Polira for Zyrelyx (Sun 6 Dec) loads v1
 from `slop-patterns.json`; v2 is a separate file so the Day 1 build is
 not disturbed — merging v2 into the diagnosis path is a follow-up
 after Zyrelyx, not part of this expansion.

@@ -1,4 +1,4 @@
-"""SlopGate accuracy benchmark: one command, real numbers, writes benchmarks/REPORT.md.
+"""Polira accuracy benchmark: one command, real numbers, writes benchmarks/REPORT.md.
 
     python benchmarks/eval_gate.py                 # everything (~10-15 min: browser + verifier)
     python benchmarks/eval_gate.py --skip-browser  # pure parts only (slop detector, crawl holdout, selector stats)
@@ -250,7 +250,7 @@ def selector_eval(with_gate: bool) -> dict:
 # ---- report -----------------------------------------------------------------
 
 def report(r: dict, argv: list[str]) -> str:
-    L = [f"# SlopGate accuracy benchmark", "",
+    L = [f"# Polira accuracy benchmark", "",
          f"Generated {r['generated_at']} by `python benchmarks/eval_gate.py {' '.join(argv)}`".rstrip() + ".",
          "Every number below was printed by that command on this machine (Windows, system Python "
          f"{sys.version.split()[0]}). Raw per-item results: `benchmarks/results.json`.", ""]

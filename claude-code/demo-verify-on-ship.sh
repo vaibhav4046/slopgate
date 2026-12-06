@@ -1,5 +1,5 @@
 #!/bin/sh
-# Demo: the SlopGate verify-on-ship loop, end to end, against the real
+# Demo: the Polira verify-on-ship loop, end to end, against the real
 # MCP server. Two parts, both measured, nothing mocked:
 #
 #   A. The hook: a temp git repo with a slop-stuffed HTML page staged
@@ -22,7 +22,7 @@ mkdir -p "$DEMO_DIR"
 cd "$DEMO_DIR"
 git init -q
 git config user.email "demo@slopgate.local"
-git config user.name "SlopGate demo"
+git config user.name "Polira demo"
 
 cat > slop-page.html <<'EOF'
 <html><head><style>.hero{background:linear-gradient(135deg,#7c3aed,#a855f7);}</style></head><body>
@@ -41,8 +41,8 @@ printf '%s' '{"tool_name":"Bash","cwd":"'"$DEMO_DIR"'","tool_input":{"command":"
 echo "(hook exit: $? — advisory only, never blocks)"
 
 cat > clean-page.html <<'EOF'
-<html><head><title>SlopGate</title></head><body>
-<h1>SlopGate verifies bug reports.</h1>
+<html><head><title>Polira</title></head><body>
+<h1>Polira verifies bug reports.</h1>
 <p>Paste a report. The core checks the repo at the pinned commit, runs the proof of concept in a sandbox, and signs the verdict.</p>
 <img src="dashboard.png" alt="Dashboard showing a CONFIRMED verdict">
 </body></html>

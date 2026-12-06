@@ -11,7 +11,7 @@ Guidelines) — 111 dispositions in total. Nothing is skipped.
 | Value | Meaning |
 |---|---|
 | USED | In the product — code, assets, or a concrete design decision, with the location. |
-| RULES READ + MAPPED | Fetched live and read in full; its rules were mapped onto SlopGate's 32 markers in `docs/SAVED-POSTS-INTEGRATION.md`. Contributed **no code and no patterns** — a pattern enters the corpus only with K≥2 mined examples. |
+| RULES READ + MAPPED | Fetched live and read in full; its rules were mapped onto Polira's 32 markers in `docs/SAVED-POSTS-INTEGRATION.md`. Contributed **no code and no patterns** — a pattern enters the corpus only with K≥2 mined examples. |
 | REFERENCE | Read/fetched; its rules or patterns were applied as acceptance criteria or composition reference in `web/DESIGN-SYSTEM.md`. Not installed (agent skill or reference site, not a runtime dependency). |
 | NOTED (FOR v3) | Recorded for the next corpus expansion; not installed this sprint. |
 | CREDITED | Named tool for a job; the job was done a different way, and this doc says so. |
@@ -40,7 +40,7 @@ NOT VERIFIED 2 · GATED 9. Plus 2 named-list extras, both REFERENCE.
 | 10 | Dimensional Drawing | NOT VERIFIED | ⚠️ Commenter-listed in the "8 design skills" reply thread, not author-listed. Path not confirmed live. Not fetched, not installed. |
 | 11 | Oil UI | NOT VERIFIED | ⚠️ Same provenance as #10. Not fetched, not installed. |
 | 12 | design.how | NOT USED | Design-skills reference site. No section or rule taken from it; the design system was already fixed. |
-| 13 | Awwwards MCP | NOTED | Reference-set idea noted — SlopGate's taste corpus should diff against real award-winning sites, not generic patterns. Not wired in (no MCP client in the product). |
+| 13 | Awwwards MCP | NOTED | Reference-set idea noted — Polira's taste corpus should diff against real award-winning sites, not generic patterns. Not wired in (no MCP client in the product). |
 | 14 | Apple Look / Apple Motion | GATED | 🔒 Link gated behind commenting "DESIGN" on the reel. Only Vaibhav can recover it from his account. |
 | 15 | "30 vibe-code clichés" prompt | GATED | 🔒 Full list + prompt gated behind commenting "x". The 30-cliché list is a slop-marker list in itself and is worth recovering for v3 — Vaibhav's action, not the build's. |
 | 16 | ASD-STE100 prompting trick | NOT USED | Technique, no repo. The copy rules in the build come from the Humanizer/antislop mapping, not from STE100. |
@@ -57,10 +57,10 @@ NOT VERIFIED 2 · GATED 9. Plus 2 named-list extras, both REFERENCE.
 | 22 | Ponytail | NOT USED | Discipline reference ("laziest senior dev", shortest diff). No code taken; the verifier's own minimalism is its own. |
 | 23 | Headroom | NOT USED | Context-compression layer; token-cost relevance noted for the review model. Not installed — the verifier reads repos deterministically, no LLM call needs compressing. |
 | 24 | last30days | NOT USED | Research leg (fresh slop-pattern evidence, competitor checks). Not run this sprint; the corpus was built from the research-report sources and hand fetches. |
-| 25 | Claude Code Power Stack | NOT USED | Harness reference (100+ hook checks). SlopGate ships one PreToolUse hook (`claude-code/hooks/verify-on-ship.sh`), not 100+ checks. |
+| 25 | Claude Code Power Stack | NOT USED | Harness reference (100+ hook checks). Polira ships one PreToolUse hook (`claude-code/hooks/verify-on-ship.sh`), not 100+ checks. |
 | 26 | i-have-adhd · grokbot-webhook · brag · claude-watch | GATED | 🔒 Names only, no links in the post. `brag` (auto-video maker) was noted as interesting for the demo-video workflow but not recovered. |
 | 27 | Claude skills for designers (6) | GATED | 🔒 Names only, no links. The "front-end design" match to Anthropic's official `frontend-design` skill is by name only, unconfirmed. Not recovered. |
-| 28 | AIPRM | NOT USED | Prompt-library pattern only. SlopGate's prompts (judge personas, audit template) are its own. |
+| 28 | AIPRM | NOT USED | Prompt-library pattern only. Polira's prompts (judge personas, audit template) are its own. |
 | 29 | Figma MCP + Playwright | NOT USED | Browser testing in this build uses `puppeteer-core` (a web devDependency, `video/work/record.js`), not Playwright. No Figma MCP wired in. |
 | 30 | Skill directories | NOT USED | Discovery indexes (ClaudSkills, SkillsMP, Claudate, Agensi, Claude Marketplaces). The skills in this build were fetched directly from their repos, not via an index. |
 

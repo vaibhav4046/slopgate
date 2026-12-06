@@ -41,17 +41,19 @@
   --color-verdict-duplicate: #b7a8ff;
 }
 
+/* The gradient sits on <html>, so the gold wave canvas (fixed, z-index -10) paints above it and below the
+   page. Without WebGL the canvas stays empty and this gradient is what shows. */
 html {
   scroll-behavior: smooth;
-  background: #070707;
-}
-
-body {
   background:
     radial-gradient(900px 520px at 78% -8%, rgba(255, 214, 10, 0.16), transparent 62%),
     radial-gradient(700px 480px at -6% 38%, rgba(255, 214, 10, 0.07), transparent 60%),
     #070707;
   background-attachment: fixed;
+}
+
+body {
+  background: transparent;
   color: var(--color-ink);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
@@ -92,143 +94,13 @@ footer.glass-deep {
   backdrop-filter: blur(16px) saturate(160%);
 }
 
-/* ---- slanted track stripes (own motif: three slashes, tiger-yellow) ---- */
-.stripes {
-  background-image: repeating-linear-gradient(
-    -58deg,
-    transparent 0 46px,
-    rgba(255, 214, 10, 0.1) 46px 54px,
-    transparent 54px 70px,
-    rgba(255, 214, 10, 0.05) 70px 76px
-  );
-}
+/* ---- gold rule: a short bar of molten gold, the same colours as the background wave ---- */
 .stripe-bar {
-  height: 6px;
-  background: repeating-linear-gradient(-58deg, var(--color-gate) 0 14px, #000 14px 24px);
+  height: 4px;
+  background: linear-gradient(90deg, #7a4f05, var(--color-gate) 45%, #fff2b8 70%, var(--color-gate-deep));
 }
 
-/* ---- dot texture (hero), 1px dots on a 14px grid ---- */
-.dots {
-  background-image: radial-gradient(circle, rgba(255, 214, 10, 0.22) 1px, transparent 1.2px);
-  background-size: 14px 14px;
-}
-
-/* ---- hairline rules ---- */
-.rule {
-  border-top: 1px solid var(--color-line);
-}
-.rule-dark {
-  border-top: 1px solid var(--color-line-dark);
-}
-
-/* ---- verdict stamp (rubber-stamp treatment) ---- */
-.stamp {
-  font-family: var(--font-mono);
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
-  border: 2.5px solid currentColor;
-  border-radius: 4px;
-  padding: 0.35em 0.7em;
-  display: inline-block;
-  transform: rotate(-2.5deg);
-  box-shadow: inset 0 0 0 1px currentColor;
-  mask-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  mask-size: 140px;
-}
-
-/* ---- dotted leader for the evidence table ---- */
-.leader {
-  background-image: linear-gradient(to right, var(--color-muted) 22%, transparent 0%);
-  background-size: 5px 1px;
-  background-repeat: repeat-x;
-  background-position: bottom;
-}
-
-/* ---- code block ---- */
-.codeblock {
-  font-family: var(--font-mono);
-  font-size: 0.82rem;
-  line-height: 1.6;
-  tab-size: 2;
-}
-
-/* thin scrollbars for panels */
-.thin-scroll::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
-}
-.thin-scroll::-webkit-scrollbar-thumb {
-  background: rgba(255, 214, 10, 0.35);
-  border-radius: 3px;
-}
-
-/* marquee */
-@keyframes marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-.animate-marquee {
-  animation: marquee 36s linear infinite;
-}
-
-/* blinking caret for the live pipeline */
-@keyframes caret {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0; }
-}
-.animate-caret {
-  animation: caret 0.9s steps(1) infinite;
-}
-
-/* ---- home: animated slanted stripes (own motif, tiger-yellow on black) ---- */
-.stripe-field {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  overflow: hidden;
-  -webkit-mask-image: radial-gradient(ellipse 54% 50% at 50% 46%, transparent 0 58%, #000 100%);
-  mask-image: radial-gradient(ellipse 54% 50% at 50% 46%, transparent 0 58%, #000 100%);
-}
-.stripe-run {
-  position: absolute;
-  top: -10%;
-  bottom: -10%;
-  will-change: transform;
-}
-.stripe-run-a {
-  left: -248px;
-  width: calc(100% + 496px);
-  background: repeating-linear-gradient(
-    -58deg,
-    transparent 0 60px,
-    rgba(255, 214, 10, 0.9) 60px 84px,
-    transparent 84px 100px,
-    rgba(255, 214, 10, 0.9) 100px 110px,
-    transparent 110px 210px
-  );
-  animation: stripe-slide 7s linear infinite;
-}
-.stripe-run-b {
-  left: -166px;
-  width: calc(100% + 332px);
-  background: repeating-linear-gradient(
-    -58deg,
-    transparent 0 40px,
-    rgba(255, 214, 10, 0.28) 40px 52px,
-    transparent 52px 140px
-  );
-  animation: stripe-slide-back 11s linear infinite;
-}
-@keyframes stripe-slide {
-  from { transform: translate3d(0, 0, 0); }
-  to { transform: translate3d(248px, 0, 0); }
-}
-@keyframes stripe-slide-back {
-  from { transform: translate3d(0, 0, 0); }
-  to { transform: translate3d(-166px, 0, 0); }
-}
-
-/* connect button: a slanted sheen sweeps across, and the stripes speed up on hover */
+/* connect button: a slanted sheen sweeps across, faster on hover */
 .connect-btn::after {
   content: "";
   position: absolute;
@@ -252,8 +124,61 @@ footer.glass-deep {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .stripe-run,
   .connect-btn::after {
     animation: none;
   }
+}
+
+/* ---- shared: focus, skeleton, spinner, skip link ---- */
+:focus-visible {
+  outline: 3px solid var(--color-gate);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+input:focus-visible,
+textarea:focus-visible {
+  outline-offset: 1px;
+}
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: -64px;
+  z-index: 200;
+  background: var(--color-gate);
+  color: #000;
+  font-weight: 600;
+  padding: 10px 16px;
+  border-radius: 999px;
+}
+.skip-link:focus {
+  top: 12px;
+}
+.skeleton {
+  background: linear-gradient(100deg, rgba(255, 255, 255, 0.05) 30%, rgba(255, 214, 10, 0.14) 50%, rgba(255, 255, 255, 0.05) 70%);
+  background-size: 220% 100%;
+  animation: skeleton-shimmer 1.6s ease-in-out infinite;
+}
+@keyframes skeleton-shimmer {
+  from { background-position: 120% 0; }
+  to { background-position: -120% 0; }
+}
+.spin {
+  animation: spin 0.9s linear infinite;
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+summary {
+  list-style-position: outside;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .skeleton,
+  .spin {
+    animation: none;
+  }
+}
+/* programmatic focus targets (result heading) do not need a ring */
+[tabindex="-1"]:focus-visible {
+  outline: none;
 }

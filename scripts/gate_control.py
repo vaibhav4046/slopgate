@@ -1,6 +1,6 @@
 """CONTROL run: gate well-regarded real product sites with the same gate used on the slop set.
 
-A detector that flags everything is useless, so this measures what SlopGate says about sites a
+A detector that flags everything is useless, so this measures what Polira says about sites a
 reasonable person would call real products. One page load per site, read-only, homepage only.
 The list was chosen BEFORE running (no site was dropped after seeing its result) and is committed
 here; docs/CONTROL-RESULTS.json holds every result, including the ones that look bad for us.

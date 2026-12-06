@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""SlopGate MCP server — thin transport layer over the SlopGate core.
+"""Polira MCP server — thin transport layer over the Polira core.
 
-SlopGate verifies AI-generated vulnerability / bug reports against the actual
+Polira verifies AI-generated vulnerability / bug reports against the actual
 code before a human wastes time on them. This server exposes the core
 pipeline (backend/slopgate/) as MCP tools so Vaibhav can connect it to his
 Claude subscription (Claude Desktop / Claude Code) and audit a report
@@ -24,7 +24,7 @@ Run:
     .venv/bin/python server.py --transport sse --port 8001   # HTTP/SSE
     .venv/bin/python server.py --core-status   # print core availability, exit
 
-All SlopGate code was written fresh during the 1-7 Dec 2026 Zyrelyx sprint.
+All Polira code was written fresh during the 1-7 Dec 2026 Zyrelyx sprint.
 No Yuzu/Koda code was copied.
 """
 
@@ -258,7 +258,7 @@ def _core_unavailable(tool: str, need: str) -> str:
             "tool": tool,
             "needs": need,
             "detail": (
-                "The SlopGate core package (backend/slopgate/) is not available "
+                "The Polira core package (backend/slopgate/) is not available "
                 "in this checkout yet, so this tool cannot run the real "
                 "pipeline. No verdict has been produced and none was faked. "
                 "Once the core lands, restart this server and retry."
@@ -333,7 +333,7 @@ from pydantic import BaseModel, Field  # noqa: E402
 
 server = MCPServer(
     name="slopgate",
-    title="SlopGate",
+    title="Polira",
     description=(
         "Verifies AI-generated vulnerability/bug reports against the actual "
         "code: deterministic evidence checks, sandboxed PoC reproduction, "
@@ -432,7 +432,7 @@ def audit_report(
 ) -> str:
     """Audit a vulnerability/bug report end to end and return a verdict.
 
-    Runs the full SlopGate pipeline (parse -> deterministic evidence ->
+    Runs the full Polira pipeline (parse -> deterministic evidence ->
     reproduction -> dedup -> fixer -> judge) against the repo at the pinned
     commit. The report's PoC code is EXECUTED on this machine: sandboxed
     (no network, no writes outside a temp dir) only on Linux with
@@ -448,7 +448,7 @@ def audit_report(
     ``repo_path`` is an optional local checkout to check against instead
     of cloning ``repo_url`` — e.g. ``demo-repos/py-buggy`` for the seeded
     demo repos, which have no public remote to clone. Relative paths are
-    relative to the SlopGate project root.
+    relative to the Polira project root.
     """
     if run_pipeline is None:
         return _core_unavailable("audit_report", "slopgate.pipeline.run_pipeline")
@@ -832,7 +832,7 @@ def _fetch_url_html(url: str) -> tuple[str | None, str | None]:
                       "for a local file pass its contents as html")
     try:
         req = urllib.request.Request(
-            url, headers={"User-Agent": "SlopGate/0.1 (Slop Diagnosis)"}
+            url, headers={"User-Agent": "Polira/0.1 (Slop Diagnosis)"}
         )
         with urllib.request.urlopen(req, timeout=SLOP_FETCH_TIMEOUT_SECONDS) as resp:
             if urlparse(resp.geturl()).scheme not in ("http", "https"):
@@ -1542,7 +1542,7 @@ def list_rules(source: str = "", category: str = "", html: str = "", k: int = 0)
 
 @server.resource(
     "slopgate://verdicts",
-    description="All SlopGate verdicts produced through this server, newest last, as JSON lines with receipts.",
+    description="All Polira verdicts produced through this server, newest last, as JSON lines with receipts.",
     mime_type="application/json",
 )
 def verdicts_resource() -> str:
@@ -1556,14 +1556,14 @@ def audit_report_prompt(
     repo_url: str,
     commit: str = "HEAD",
 ) -> str:
-    """Template prompt: audit a pasted vulnerability/bug report with SlopGate.
+    """Template prompt: audit a pasted vulnerability/bug report with Polira.
 
     Fill in the report text, repo URL and pinned commit, then run it — the
     assistant calls audit_report and reports the verdict, the evidence and
     the fix (if the bug reproduced).
     """
     return (
-        "Audit this vulnerability/bug report with SlopGate. Use the "
+        "Audit this vulnerability/bug report with Polira. Use the "
         "audit_report tool with the report text, repo URL and pinned commit "
         "below, then tell me the verdict (CONFIRMED / UNCONFIRMED / "
         "HALLUCINATED / DUPLICATE), the evidence in plain language, and — "
@@ -1580,7 +1580,7 @@ def main() -> None:
     import argparse
 
     parser = argparse.ArgumentParser(
-        description="SlopGate MCP server (stdio by default; SSE for containers)."
+        description="Polira MCP server (stdio by default; SSE for containers)."
     )
     parser.add_argument(
         "--transport",
@@ -1599,7 +1599,7 @@ def main() -> None:
         print(json.dumps(CORE_STATUS, indent=2, default=str))
         return
     log.info(
-        "SlopGate MCP server starting (transport=%s). core_available=%s slop_available=%s",
+        "Polira MCP server starting (transport=%s). core_available=%s slop_available=%s",
         args.transport,
         CORE_STATUS["core_available"],
         CORE_STATUS["slop_available"],

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Scripted stdio smoke test for the SlopGate MCP server.
+"""Scripted stdio smoke test for the Polira MCP server.
 
 Spawns server.py, sends JSON-RPC: initialize -> notifications/initialized
 -> tools/list -> tools/call list_verdicts -> tools/call audit_report ->
@@ -343,7 +343,7 @@ def main() -> int:
         # 3. Seeded demo repo via the new repo_path param (judge C18):
         # audit the real py-buggy demo repo without cloning — repo_url is
         # only the display id, repo_path is the local checkout. The pinned
-        # commit is the SlopGate commit that introduced the demo trees.
+        # commit is the Polira commit that introduced the demo trees.
         audit_demo = send(
             proc,
             "tools/call",

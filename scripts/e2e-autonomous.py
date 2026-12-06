@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""End-to-end autonomous run — SlopGate with no human in the loop.
+"""End-to-end autonomous run — Polira with no human in the loop.
 
 Starts the real broker (uvicorn on port 8123), submits every frozen
 adversarial case through the public HTTP API in file order — report in,

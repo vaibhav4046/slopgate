@@ -6,6 +6,105 @@ but not deployed.
 
 ```mermaid
 flowchart TB
+    subgraph User["Who calls it"]
+        Browser["A person in a browser:<br/>pastes a site address"]
+        Agents["Claude Code, Claude, ChatGPT, Cursor, VS Code,<br/>Hermes, OpenClaw, Antigravity: remote MCP"]
+        Local["Claude Desktop / Claude Code:<br/>local stdio MCP (18 tools)"]
+    end
+
+    subgraph Web["Website: Next.js 16 on Vercel (slopgate-ten.vercel.app)"]
+        Home["web/src/app/page.tsx: one input, Fix my site"]
+        Result["FixResult: before/after switch, style code,<br/>scores, removed claims, questions, rating"]
+        Gallery["Gallery: real before/after cards<br/>(web/public/gallery/manifest.json)"]
+        Connect["ConnectAgent: one link, per-client steps"]
+    end
+
+    subgraph Broker["Broker: FastAPI as a Vercel Python Function (slopgate-api.vercel.app)"]
+        FixAPI["POST /api/v1/fix<br/>GET /p/{id} · /p/{id}/before · /p/{id}/download"]
+        Feedback["POST /api/v1/feedback · GET /api/v1/learning"]
+        Writing["POST /api/v1/humanize"]
+        MCPHTTP["POST /mcp: stateless Streamable HTTP<br/>fix_site · check_site · fix_writing · verify_report"]
+        Reports["POST /api/v1/reports (bug-report verifier)"]
+        Guard["guard.py: SSRF-safe fetch, size caps,<br/>per-IP rate limit on the public host"]
+    end
+
+    subgraph Engine["Design engine: backend/slopgate/design/"]
+        Learn["learn.py: Thompson-sampling bandit<br/>over 7 directions, fed by 1-5 star ratings"]
+        Directions["directions.py: 7 design systems<br/>(OKLCH palettes fitted to WCAG AA, type, motion)"]
+        Restyle["restyle.py: keep the page's layout,<br/>re-theme it, fix what lint flags"]
+        Rebuild["rebuild.py + render.py: re-render from the<br/>page's own words (for unstyled pages)"]
+        Lint["lint.py: 70 design rules, each with fix advice"]
+        Art["art.py, brands.py: generated SVG art,<br/>real brand marks for names on the page"]
+    end
+
+    subgraph Judges["Independent checks"]
+        Taste["taste/: logistic regression trained on<br/>196 labelled pages (held-out AUC 0.83)"]
+        Slop["slop.py: 32 content signatures<br/>(unsourced claims, template copy)"]
+        Humanize["humanize.py: plain-language rewriter,<br/>never adds facts"]
+    end
+
+    subgraph Stores["Neon Postgres (memory fallback)"]
+        Builds["builds: hosted pages + style codes"]
+        Ratings["feedback: rating per build and direction"]
+        RepStore["reports: verifier verdicts"]
+    end
+
+    Browser --> Home --> FixAPI
+    Result --> Feedback
+    Result --> Writing
+    Agents --> MCPHTTP
+    MCPHTTP --> FixAPI
+    MCPHTTP --> Writing
+    MCPHTTP --> Reports
+    FixAPI --> Guard
+    FixAPI --> Learn --> Directions
+    Directions --> Restyle
+    Directions --> Rebuild
+    Restyle --> Lint
+    Rebuild --> Lint
+    Rebuild --> Art
+    FixAPI --> Taste
+    FixAPI --> Slop
+    FixAPI --> Builds
+    Feedback --> Ratings
+    Ratings -. "weights for the next pick" .-> Learn
+    Writing --> Humanize
+    Reports --> RepStore
+    Local --> Slop
+```
+
+## Request flow: fix a site
+
+1. `POST /api/v1/fix {url}` (or `{html}`, or the MCP tool `fix_site`). A URL
+   is fetched as static HTML through the SSRF-safe fetcher; pasted HTML is
+   capped in size.
+2. Pick a look. `learn.pick_direction` draws one of 7 directions with
+   Thompson sampling over the stored ratings (`variation=N` asks for the
+   N-th alternative). A `style` code from an earlier result pins the same
+   direction and parameters, so one user's sites keep one look.
+3. Fix the page. A page with its own styling (at least 1,500 characters
+   of CSS, after a fetched page's linked stylesheets are inlined) is
+   restyled in place (`restyle.py`: same layout, sections, links and
+   forms, new type and palette, lint fixes). `mode=keep` or `mode=new`
+   forces one path, and a style code remembers it. A bare or broken page is re-rendered from its own
+   words (`rebuild.py`). Both remove claims the page cannot back up and
+   never write new copy; tests check every output word came from the
+   source.
+4. Score it three ways, before and after: design lint (70 rules), the
+   content signatures in `slop.py`, and the trained taste model, which was
+   fitted on outside pages and is not tuned to the engine's own output.
+5. Store and host it: `/p/{id}` (served with `default-src 'none'`, so no script runs),
+   `/p/{id}/before` for pasted pages, `/p/{id}/download`.
+6. Learn. A 1-5 star rating on the result is stored against the build's
+   direction; the next pick uses those counts. This is a weighting from
+   counted ratings, not model training.
+
+## The bug-report verifier
+
+The original pipeline, still live at `POST /api/v1/reports` and the MCP tool `verify_report`.
+
+```mermaid
+flowchart TB
     subgraph User["User / Claude / Codex"]
         Browser["Browser"]
         Claude["Claude Desktop / Claude Code / Codex<br/>via MCP stdio (or the Claude Code plugin)"]
@@ -162,10 +261,18 @@ Code plugin (`.claude-plugin/plugin.json`) starts this server with `uv`
 and adds the skills in `claude-code/skills/`. Setup:
 `docs/mcp-client-setup.md`.
 
+The hosted broker also serves a remote MCP endpoint, `POST /mcp`
+(stateless Streamable HTTP, `backend/slopgate/mcp_http.py`), with four
+tools: `fix_site`, `check_site`, `fix_writing` and `verify_report`. They
+call the same code as the REST routes. The `slopgate-remote` plugin in
+`plugins/` points Claude Code at it.
+
 ## Data stores
 
 | Store | Hosted broker (now) | When configured |
 |---|---|---|
+| Fixed pages and style codes | Neon Postgres `builds` table (`builds.py`) | In memory when `SLOPGATE_DATABASE_URL` is unset |
+| Ratings | Neon Postgres `feedback` table; `learn.py` reads the counts | In memory |
 | Report verdicts | Shared Postgres `reports` table (`SLOPGATE_DATABASE_URL`, `store.py`), same queue on every instance; written through to memory if the database is down | In-memory dict capped at 500 when the variable is unset |
 | Dedup | In-memory TF-IDF | pgvector when `DATABASE_URL` is set |
 | Cache | In-memory fallback with TTLs (`cache.py`) | Redis when `REDIS_URL` is set |
@@ -187,7 +294,8 @@ and adds the skills in `claude-code/skills/`. Setup:
 - **Docker Compose and Kubernetes** (`docker-compose.yml`, `k8s/`) are
   written but were not run end to end. `backend/Dockerfile` copies
   `demo-repos/`, so a Docker broker can serve the seeded presets.
-- **Postgres, pgvector and Redis** are not part of the hosted deploy.
+- **pgvector and Redis** are not part of the hosted deploy. Postgres is
+  (Neon), for builds, ratings and reports.
 - **No secrets** are in the repo; `k8s/secrets.yaml.example` is an
   example only.
 
@@ -197,6 +305,7 @@ and adds the skills in `claude-code/skills/`. Setup:
 |---|---|
 | Hosted broker entry | `api/index.py`, `vercel.json`, `requirements.txt`, `.vercelignore` |
 | Broker | `backend/app.py`, `backend/slopgate/guard.py`, `backend/slopgate/config.py`, `backend/Dockerfile` |
+| Site fixing | `backend/slopgate/design/` (directions, learn, restyle*, render, lint, art, brands, content), `backend/slopgate/{rebuild,builds,humanize}.py`, `backend/slopgate/taste/` |
 | Core | `backend/slopgate/{parser,evidence,reproducer,sandbox_vercel,dedup,fixer,judge,pipeline,slop,cache,eval_report,models}.py` |
 | Agent-side checks | `backend/slopgate/audit/`, `backend/slopgate/gate/`, `backend/slopgate/rules_select.py` |
 | Data | `backend/data/` (corpus, `repo_commits.txt`, rule catalogues) |
@@ -296,7 +405,7 @@ on the hosted broker.
 PoC reproduction runs in the sandbox for **Python and TypeScript/JavaScript**
 only (the reproducer detects those two languages; anything else reports
 "could not detect PoC language"). For **C/C++** (and any other language)
-SlopGate does the **evidence checks only** — file, function and commit
+Polira does the **evidence checks only** — file, function and commit
 existence via ripgrep/text search — and a report with a real symbol but no
 runnable PoC lands UNCONFIRMED, never CONFIRMED. That is exactly what the
 two real-repo curl cases measure (`real-curl-hallucinated` → HALLUCINATED,

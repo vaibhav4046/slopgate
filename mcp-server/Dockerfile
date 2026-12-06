@@ -1,4 +1,4 @@
-# SlopGate MCP server — Docker image (SSE transport).
+# Polira MCP server — Docker image (SSE transport).
 #
 # Build from the REPO ROOT, because this image needs backend/ (the core
 # package) as well as mcp-server/:

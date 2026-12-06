@@ -1,4 +1,4 @@
-# Slop markers mined from the author's saved posts — SlopGate diagnosis corpus (draft 1)
+# Slop markers mined from the author's saved posts — Polira diagnosis corpus (draft 1)
 
 **Purpose:** the pattern library behind Slop Diagnosis (POST /api/v1/diagnose).
 The backend agent builds the diagnosis corpus from this file. This is a first draft,
@@ -106,7 +106,7 @@ by at least one of the skill repos read for the design system (noted per marker)
 - **Where found:** named in @adrien.ninet (Threads, "f*ck SLOP landing heros — this free claude skill rebuilds it so it actually converts"), @marcelodesignxh ("5 libraries that kill AI slop"), @mazharadesign ("I build websites with AI. They just don't look like it"), @dannystuart ("Designers building hero sections, steal this list"); Taste Skill house rule: "never violet" (SKILL.md §6, Never)
 - **Recurrence:** named in 4 saved posts; the single most-cited visual tell in the sample
 - **Why it is slop:** it is the default gradient of every AI site generator. A reader who has seen fifty landing pages this year has seen this exact hero fifty times — the colour itself now signals "generated".
-- **Human alternative:** a palette with a reason — warm paper + one vermilion (SlopGate's own palette), a colour taken from the product's real material, or a photograph. Taste Skill: deal a palette for the trade, never violet.
+- **Human alternative:** a palette with a reason — warm paper + one vermilion (Polira's own palette), a colour taken from the product's real material, or a photograph. Taste Skill: deal a palette for the trade, never violet.
 
 ### B2. AI-slop subtext boxes — the grey rounded box under the hero with a soft sentence in it
 - **Where found:** named in @adrien.ninet (hero rebuild skill, "scores your hero on 10 research backed checks"); Stageshow SKILL.md: "Boxed. A whole window shrunk into a card with even margins: a screenshot pasted in, not a product shot"; Taste Skill: "no second section heading peeking in", one section per screen
@@ -118,13 +118,13 @@ by at least one of the skill repos read for the design system (noted per marker)
 - **Where found:** named in Stageshow SKILL.md (Faults: "Stock AI and made-up logos: sparkles, purple, a letter in a colored square"); @githubprojects (Threads, "A rulebook that stops AI coding agents shipping generic UI and filler copy", osp.fyi/anti-slop)
 - **Recurrence:** named in the Stageshow fault list; sparkle icons appear across the saved AI-tool posts
 - **Why it is slop:** the sparkle is the visual equivalent of saying "AI" — it describes the tool, not the product. A letter in a square is a logo a generator makes when it has no mark to draw.
-- **Human alternative:** a real wordmark in a characterful typeface (SlopGate: Clash Display wordmark + a gate motif drawn once, properly) or a mark that means something about the product.
+- **Human alternative:** a real wordmark in a characterful typeface (Polira: Clash Display wordmark + a gate motif drawn once, properly) or a mark that means something about the product.
 
 ### B4. Centred everything, one column, hero → three feature cards → testimonial → CTA
 - **Where found:** named in @adrien.ninet (hero scoring skill); Taste Skill §2–§3 (one section per screen, equal edges, dealt compositions, never two sections round one picture); @dannystuart (hero list: vanta.supply, godly.website, reactbits.dev, landing.love, tympanus.net/codrops)
 - **Recurrence:** the default layout of AI-generated landing pages; named in 2 saved posts
 - **Why it is slop:** it is a template wearing a product's name. Nothing on the page could only belong to this product — the same skeleton fits a SaaS, a bakery, and a crypto wallet.
-- **Human alternative:** an editorial layout with a reason: numbered sections, hairline rules, a dossier / case-file structure (SlopGate), asymmetry that follows the content.
+- **Human alternative:** an editorial layout with a reason: numbered sections, hairline rules, a dossier / case-file structure (Polira), asymmetry that follows the content.
 
 ### B5. Fake numbers and hype stats with no source — "10x faster", "trusted by 10,000+ teams", invented testimonials
 - **Where found:** named in @githubprojects (Threads, osp.fyi/anti-slop: "Filters out fake numbers and hype"); Taste Skill §5 checklist: "Invented reviews, quotes, customers or figures" under Never; Vercel Web Interface Guidelines: numerals for counts, one fact one wording
@@ -136,7 +136,7 @@ by at least one of the skill repos read for the design system (noted per marker)
 - **Where found:** named in Taste Skill `copy-tells.md` / `copy-voice.md` (slop words, stock phrases, copy-residue) and in @githubprojects (osp.fyi/anti-slop rulebook); zero occurrences of the exact filler phrases in the 95-post sample — the saved creators write in their own voice, which is itself the evidence
 - **Recurrence:** named in the skill references; 0 of 95 saved captions contain "delve / in today's fast-paced world" — the sample's own authors avoid them
 - **Why it is slop:** these words are the model's filler when it has nothing specific to say. A reader who has read AI copy recognises the register in the first sentence.
-- **Human alternative:** plain, specific, humanised English with the fact first. SlopGate's voice: short, direct, slightly imperfect, like a person writes.
+- **Human alternative:** plain, specific, humanised English with the fact first. Polira's voice: short, direct, slightly imperfect, like a person writes.
 
 ### B7. Emoji as UI icons, and emoji bullet lists in place of structure
 - **Where found:** @her_journal1427 roadmap uses "↓" and emoji bullets; @instagram reel DgXaJtzNp6m; Taste Skill: "Real full-colour icons (a known product's real icon, never a drawn one)"; Phosphor Icons named in @krishnadesign.ui ("Phosphor Icons → phosphoricons.com") and @mazharadesign ("phosphoricons.com — clean UI icons in 6 weights")
@@ -148,13 +148,13 @@ by at least one of the skill repos read for the design system (noted per marker)
 - **Where found:** named in @mazharadesign ("5 are worth bookmarking: prettysites.io, fontshare.com, phosphoricons.com…"), @dannystuart (reactbits.dev animated text effects); Stageshow: "Flat. Every object the same weight in the same bordered card"; Taste Skill: one effect only, on tech pages, and only where the trade has a technical subject
 - **Recurrence:** named in 3 saved posts
 - **Why it is slop:** gradient text and glass panels are the two most-copied "premium" effects of 2024–26. Used everywhere, they signal that no decision was made about the page's own material.
-- **Human alternative:** one material, used consistently — SlopGate: warm paper, ink, one vermilion, film grain. Effects only where they explain something (the verdict stamp, the pipeline animation).
+- **Human alternative:** one material, used consistently — Polira: warm paper, ink, one vermilion, film grain. Effects only where they explain something (the verdict stamp, the pipeline animation).
 
 ### B9. "AI-powered" as the headline, with the product unnamed
 - **Where found:** @githubprojects (osp.fyi/anti-slop); Taste Skill copy rules: "the h1 names the category and the buyer", "a noun in every heading", "buttons as a verb and an object"
 - **Recurrence:** named in 1 saved post; 0 of 95 saved captions lead with "AI-powered"
 - **Why it is slop:** "AI-powered" describes how it was built, not what it does or for whom. It is the headline a generator writes when it does not know the user.
-- **Human alternative:** name the user and the job. SlopGate's line: "AI writes the bug reports now. Somebody has to check them. This is the checker."
+- **Human alternative:** name the user and the job. Polira's line: "AI writes the bug reports now. Somebody has to check them. This is the checker."
 
 ### B10. Identical card grids with identical icons and identical copy rhythm
 - **Where found:** Stageshow ("Flat. Every object the same weight in the same bordered card. The eye has nowhere to land"); Taste Skill ("one card style, one radius scale"; "a different picture each section, never one view twice"); @krishnadesign.ui ("Fast building blocks for modern product UI")
@@ -169,7 +169,7 @@ by at least one of the skill repos read for the design system (noted per marker)
 Not slop markers, but the positive pattern library mined from the same saved posts.
 The frontend uses these; the diagnosis UI points at them as the fix.
 
-| Resource | What it is | Used for in SlopGate |
+| Resource | What it is | Used for in Polira |
 |---|---|---|
 | fontshare.com | Free fonts with character | Clash Display (display), Satoshi (body), JetBrains Mono (code) — self-hosted woff2 |
 | phosphoricons.com | Clean SVG icons in 6 weights | All UI icons via @phosphor-icons/react |

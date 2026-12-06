@@ -1,4 +1,4 @@
-# SlopGate — Benchmarks
+# Polira — Benchmarks
 
 Measured, not claimed. Reproduce with `cd backend && .venv/bin/python
 ../scripts/benchmark.py` (writes `docs/benchmark-results.json`).
@@ -65,26 +65,26 @@ Slop Diagnosis on the test fixtures (mean of 5 runs): sloppy fixture
 
 | Baseline | Correct | Accuracy | What it is |
 |---|---|---|---|
-| **SlopGate** | **13** | **1.000** | deterministic evidence + sandbox repro + dedup + judge |
+| **Polira** | **13** | **1.000** | deterministic evidence + sandbox repro + dedup + judge |
 | always-CONFIRMED ("trust the report") | 4 | 0.308 | what you get with no verification: every fake accepted |
 | always-UNCONFIRMED ("trust nothing") | 2 | 0.154 | what you get if you refuse to decide: every real bug missed |
 
 The always-CONFIRMED baseline is the honest stand-in for uncritical
 acceptance of AI-written reports: it gets the 4 real cases and every
 fake, duplicate and injected report wrong (HALLUCINATED precision 0,
-recall 0). SlopGate's edge over it is the whole product: 9 of 13
+recall 0). Polira's edge over it is the whole product: 9 of 13
 fixtures are cases where blind trust fails.
 
 ## LLM-only baseline — NOT run
 
 A naive LLM-only review baseline (ask an LLM to judge the report, no
 deterministic evidence) was **not run**: no `OPENAI_API_KEY` is
-configured in this environment, and SlopGate's Judge LLM is
+configured in this environment, and Polira's Judge LLM is
 explanation-only by design — it never sets a verdict — so there is no
-LLM-only configuration of SlopGate to benchmark. Running it would need
+LLM-only configuration of Polira to benchmark. Running it would need
 an API key and a separate harness that sends each fixture to a model
 with no evidence tools. It is listed here as not run rather than
-claimed; do not quote an LLM-baseline number for SlopGate anywhere.
+claimed; do not quote an LLM-baseline number for Polira anywhere.
 
 ## What these numbers do NOT prove
 

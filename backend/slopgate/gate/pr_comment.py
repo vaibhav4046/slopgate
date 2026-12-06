@@ -1,4 +1,4 @@
-"""Post or update the single SlopGate comment on a pull request.
+"""Post or update the single Polira comment on a pull request.
 
 One comment per PR, found by its hidden marker, so re-runs edit it instead of
 stacking new ones. Uses the GitHub REST API with GITHUB_TOKEN from the
@@ -40,7 +40,7 @@ def find_existing(client: httpx.Client, repo: str, pr: int) -> int | None:
 
 def upsert(client: httpx.Client, repo: str, pr: int, body: str) -> dict:
     if MARKER not in body:
-        raise ValueError("comment body is missing the SlopGate marker; refusing to post")
+        raise ValueError("comment body is missing the Polira marker; refusing to post")
     existing = find_existing(client, repo, pr)
     if existing:
         r = client.patch(f"/repos/{repo}/issues/comments/{existing}", json={"body": body})

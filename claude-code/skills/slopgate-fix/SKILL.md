@@ -1,6 +1,6 @@
 ---
 name: slopgate-fix
-description: De-slop a real project that a Claude Code session already worked on. Audits what the session claimed against its transcript, finds fake/placeholder/stub code with file:line, asks about a backup, fixes in a clone, proves each change with a before/after verify, and only then applies to the original. Use when asked to "clean up", "make it real", "audit what the AI did", or before shipping AI-built work. Runs through the SlopGate MCP server (session_audit, code_scan, backup_clone, verify_changes, apply_clone).
+description: De-slop a real project that a Claude Code session already worked on. Audits what the session claimed against its transcript, finds fake/placeholder/stub code with file:line, asks about a backup, fixes in a clone, proves each change with a before/after verify, and only then applies to the original. Use when asked to "clean up", "make it real", "audit what the AI did", or before shipping AI-built work. Runs through the Polira MCP server (session_audit, code_scan, backup_clone, verify_changes, apply_clone).
 ---
 
 # slopgate-fix: audit, back up, fix in a clone, verify, apply

@@ -170,5 +170,5 @@ def test_react_dev_double_fetch_on_next_app_router_is_not_flagged(reports):
 
 
 def test_clicking_the_already_selected_tab_or_filter_is_not_a_dead_click(reports):
-    # found on SlopGate's own live site: the active "URL" tab and the pressed "All" filter were reported as dead
+    # found on Polira's own live site: the active "URL" tab and the pressed "All" filter were reported as dead
     assert not any(f["rule"] == "dead-click" for f in reports["selected_tab"]["findings"])

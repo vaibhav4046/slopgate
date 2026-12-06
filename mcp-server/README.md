@@ -1,6 +1,6 @@
-# SlopGate MCP server
+# Polira MCP server
 
-Thin MCP transport layer over the SlopGate core (`backend/slopgate/`).
+Thin MCP transport layer over the Polira core (`backend/slopgate/`).
 Connect it to Claude Desktop or Claude Code and audit a vulnerability/bug
 report from inside Claude: paste the report, get a verdict
 (CONFIRMED / UNCONFIRMED / HALLUCINATED / DUPLICATE) with evidence and a
@@ -115,5 +115,5 @@ python test_sse.py     # SSE transport: GET /sse answers with the endpoint event
   (examples analysed, patterns distilled, per-pattern verification
   floor); when the corpus is empty it falls back to the engine's seed
   markers and says so.
-- All SlopGate code was written fresh during the 1–7 Dec 2026 Zyrelyx
+- All Polira code was written fresh during the 1–7 Dec 2026 Zyrelyx
   sprint. No Yuzu/Koda code was copied.

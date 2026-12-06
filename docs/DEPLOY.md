@@ -1,4 +1,4 @@
-# Deploying SlopGate
+# Deploying Polira
 
 Status: **deployed on Vercel** as two projects from this repo.
 

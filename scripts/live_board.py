@@ -11,7 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 LIVE = ROOT / "docs" / "SLOP60-LIVE.jsonl"
 
-PAGE = """<!doctype html><meta charset=utf-8><title>SlopGate live run</title>
+PAGE = """<!doctype html><meta charset=utf-8><title>Polira live run</title>
 <style>
 :root{--ink:#14171c;--mute:#6b7380;--line:#e3e6ea;--bg:#f7f6f2;--ok:#1a7f4b;--bad:#b3261e;--warn:#9a6700}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 "IBM Plex Sans",system-ui,sans-serif}
@@ -27,7 +27,7 @@ td{padding:7px 12px;border-bottom:1px solid var(--line);font-size:13.5px;white-s
 tr.new td{background:#fff7d6}.m{font-family:"IBM Plex Mono",monospace}.ok{color:var(--ok);font-weight:600}.bad{color:var(--bad);font-weight:600}.warn{color:var(--warn);font-weight:600}
 main{height:calc(100vh - 150px);overflow:hidden}
 </style>
-<header><h1>SlopGate &middot; live run</h1><span class=sub>gate &rarr; rebuild &rarr; gate again &middot; real time, nothing sped up</span><div class=clock id=clock>00:00</div></header>
+<header><h1>Polira &middot; live run</h1><span class=sub>gate &rarr; rebuild &rarr; gate again &middot; real time, nothing sped up</span><div class=clock id=clock>00:00</div></header>
 <div class=stats>
 <div class=stat><b id=done>0 / 60</b><span>sites finished</span></div>
 <div class=stat><b id=pb>0</b><span>passed before</span></div>

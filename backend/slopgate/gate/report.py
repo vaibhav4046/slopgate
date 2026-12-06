@@ -21,7 +21,7 @@ def _fingerprint(target: str, finding: dict) -> str:
     return hashlib.sha256(raw.encode("utf8")).hexdigest()[:32]
 
 
-def to_sarif(reports: list[dict], anchor: str | None = None, version: str = "gate-v2", tool: str = "SlopGate") -> dict:
+def to_sarif(reports: list[dict], anchor: str | None = None, version: str = "gate-v2", tool: str = "Polira") -> dict:
     """SARIF log. `anchor` is a repo-relative file (e.g. the page's source) that results attach to.
 
     GitHub code scanning only shows results whose location is a file in the repo,
@@ -100,7 +100,7 @@ def _page_section(rep: dict, before: dict | None) -> list[str]:
 def to_markdown(reports: list[dict], baseline: list[dict] | None = None, fail_on: str = "error") -> str:
     base = {b.get("target"): b for b in (baseline or [])}
     failing = [r for r in reports if _fails(r, fail_on)]
-    head = "SlopGate: **blocking**" if failing else "SlopGate: **clear**"
+    head = "Polira: **blocking**" if failing else "Polira: **clear**"
     lines = [MARKER, f"## {head}", f"Checked {len(reports)} page(s) in a real browser at 1440, 768 and 390 px. "
              f"Merge is blocked on: {_policy(fail_on)}.", ""]
     for rep in reports:

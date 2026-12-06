@@ -14,190 +14,9 @@ from __future__ import annotations
 
 import hashlib
 import html as htmlmod
-import re
-from html.parser import HTMLParser
-from urllib.parse import quote, urljoin, urlparse
 
-from .gate.brief import BANNED_FONTS, FONT_PAIRS, _tokens, palette
-from .gate.checks import BUZZ, CADENCE, NOT_X_ITS_Y, PLACEHOLDER, _dials
-from .gate.ledger import NUM as CLAIM_NUM, QUOTE as CLAIM_QUOTE, TRUST as CLAIM_TRUST
-
-# ---------------------------------------------------------------- extraction
-
-_SKIP = {"script", "style", "svg", "noscript", "template", "head"}
-_BLOCK = {"h1", "h2", "h3", "h4", "p", "li", "blockquote", "figcaption", "dd", "dt", "td", "div"}
-# Nav, buttons and forms are UI, not statements about the product.
-_SKIP_TEXT = {"nav", "button", "form", "select", "label"}
-
-
-class _Page(HTMLParser):
-    def __init__(self):
-        super().__init__(convert_charrefs=True)
-        self.meta: dict[str, str] = {}
-        self.title = ""
-        self.blocks: list[tuple[str, str]] = []  # (tag, text) in document order
-        self.links: list[tuple[str, str]] = []   # (href, text)
-        self.images: list[dict] = []
-        self._stack: list[str] = []
-        self._skip = 0
-        self._buf: list[str] | None = None
-        self._buf_tag = ""
-        self._link: list | None = None
-        self._in_title = False
-        self.lang = ""
-
-    def handle_starttag(self, tag, attrs):
-        a = {k: (v or "") for k, v in attrs}
-        if tag == "html" and not self.lang:
-            self.lang = a.get("lang", "").strip()
-        if tag == "br" and self._buf is not None:
-            self._buf.append(" ")
-        if (tag in _SKIP and tag != "head") or tag in _SKIP_TEXT:
-            self._skip += 1
-            return
-        if tag == "title" and self._skip == 0 and not self.title:  # not an <svg><title>, first one only
-            self._in_title = True
-        elif tag == "meta":
-            key = (a.get("property") or a.get("name") or "").lower()
-            if key:
-                self.meta[key] = a.get("content", "")
-        elif tag == "img":
-            self.images.append({"src": a.get("src", ""), "alt": a.get("alt", ""),
-                                "w": _int(a.get("width")), "h": _int(a.get("height"))})
-        elif tag == "a":
-            self._link = [a.get("href", ""), []]
-        if tag in _BLOCK and self._skip == 0:
-            self._flush()
-            self._buf, self._buf_tag = [], tag
-
-    def handle_endtag(self, tag):
-        if (tag in _SKIP and tag != "head") or tag in _SKIP_TEXT:
-            self._skip = max(0, self._skip - 1)
-            return
-        if tag == "title":
-            self._in_title = False
-        elif tag == "a" and self._link is not None:
-            self.links.append((self._link[0], _clean_ws("".join(self._link[1]))))
-            self._link = None
-        if tag == self._buf_tag:
-            self._flush()
-
-    def handle_data(self, data):
-        if self._in_title:
-            self.title += data
-            return
-        if self._link is not None:
-            self._link[1].append(data)
-        if self._skip:
-            return
-        if self._buf is not None:
-            self._buf.append(data)
-
-    def _flush(self):
-        if self._buf is not None:
-            text = _clean_ws("".join(self._buf))
-            if text:
-                self.blocks.append((self._buf_tag, text))
-        self._buf, self._buf_tag = None, ""
-
-
-def _int(v):
-    try:
-        return int(str(v).rstrip("px"))
-    except (TypeError, ValueError):
-        return 0
-
-
-def _clean_ws(s: str) -> str:
-    return re.sub(r"\s+", " ", s).strip()
-
-
-# ---------------------------------------------------------------- filtering
-
-_EMOJI = re.compile("[\U0001F000-\U0001FAFF☀-➿⭐✨️‍]+")
-_STAT = re.compile(r"\d[\d,.]*\s*(?:\+|%|k\b|m\b|x\b|★|stars?\b)|\b(?:users|customers|teams|companies|uptime|"
-                   r"rating|reviews|downloads|trusted by|loved by|join(?:ed)? (?:over|more than))\b", re.I)
-_QUOTE = re.compile(r"[“\"].{8,300}?[”\"]\s*[—–-]\s*\w")
-_SUPERLATIVE = re.compile(r"(?<!\w)(?:the (?:most|best|only|leading|ultimate|first)\b|#1\b|number one|world'?s|"
-                          r"industry[- ]leading|top[- ]rated|award[- ]winning|all[- ]in[- ]one|intuitive|effortless(?:ly)?|"
-                          r"powerful|magic(?:al)?|10x)", re.I)
-_FILLER_TAIL = re.compile(r"(?:,?\s*and (?:more|beyond|everything in between|so much more|much more)|"
-                          r"like never before)\s*[.!]*$", re.I)
-# A sentence ends at .!? unless the next word is lowercase ("the U.S. and Canada")
-# or the dot belongs to a title ("Dr. Smith").
-_CLAUSE_SPLIT = re.compile(r"\s+[—–]\s+|;\s+|(?<=[.!?])(?<!\bDr\.)(?<!\bMr\.)(?<!\bMs\.)(?<!\bSt\.)"
-                           r"(?<!\bMrs\.)(?<!\bvs\.)(?<!\bNo\.)(?<!\bInc\.)(?<!\bLtd\.)\s+(?![a-z])")
-_GENERIC = re.compile(r"^(?:get started|sign up|learn more|watch demo|book a demo|try (?:it )?free|"
-                      r"start (?:your )?free trial|contact us|all rights reserved|privacy|terms)\b", re.I)
-
-
-def _banned() -> list[re.Pattern]:
-    words = list(BUZZ) + [p for p in _dials().get("copy_banned_phrases", []) if len(p) > 3]
-    return [re.compile(r"\b" + w.lower() + r"\b") for w in words]
-
-
-# Cookie keys, tracker ids, template tokens, escaped markup, hashes: not copy.
-_MACHINE = re.compile(r"[<>{}]|#\w+#|\b\w*_\w*_\w*\b|\S{28,}|\b(?=\w*\d)(?=\w*[a-z])\w{20,}\b")
-
-
-def _why_dropped(clause: str, banned: list[re.Pattern], min_words: int = 3) -> str | None:
-    low = clause.lower()
-    if _MACHINE.search(clause):
-        return "machine text (code, ids, tokens), not copy"
-    if PLACEHOLDER.search(clause):
-        return "placeholder copy"
-    if _QUOTE.search(clause) or CLAIM_QUOTE.search(clause) or clause[:1] in "“\"" or "“" in clause or "”" in clause:
-        return "unattributed testimonial"
-    if _STAT.search(clause) or CLAIM_NUM.search(clause) or CLAIM_TRUST.search(clause):
-        return "unsourced stat or social proof"
-    if _SUPERLATIVE.search(clause):
-        return "unproven superlative"
-    for p in banned:
-        if p.search(low):
-            return f"generic marketing phrase ({p.pattern.strip(chr(92) + 'b')})"
-    if CADENCE.search(clause) or NOT_X_ITS_Y.search(clause):
-        return "AI punchline cadence"
-    if _GENERIC.match(clause):
-        return "generic call to action"
-    if _FILLER_TAIL.search(clause):
-        return "filler ending (\"and more\")"
-    words = re.findall(r"[^\W\d_]{2,}", clause)  # letters in any script
-    if len(words) >= 6 and len({w.lower() for w in words}) * 2 <= len(words):
-        return "repeated words, not a sentence"
-    # Scripts written without spaces (Japanese, Chinese) are one "word": count characters instead.
-    if len(words) < min_words and len(re.findall(r"[^\W\d_a-zA-Z]", clause)) < 6:
-        return "too short to say anything"
-    return None
-
-
-_MAX_SECTIONS = 6
-_MAX_CLAUSE = 400  # also bounds regex work per clause on 2 MB inputs
-
-
-def clean_clauses(text: str, banned: list[re.Pattern], min_words: int = 3) -> tuple[list[str], list[dict]]:
-    """Split text into clauses; keep the concrete ones verbatim (trimmed)."""
-    kept, dropped = [], []
-    prev_dropped = False
-    for raw in _CLAUSE_SPLIT.split(_EMOJI.sub("", text)):
-        clause = raw.strip(" ,.!—–-")
-        if not clause:
-            continue
-        if len(clause) > _MAX_CLAUSE:
-            why = "too long to be one checkable claim"
-        elif prev_dropped and clause[:1].islower():
-            why = "rest of a removed sentence"  # "Acme Inc. makes..." must not become "Makes..."
-        else:
-            why = _why_dropped(clause, banned, min_words)
-        prev_dropped = bool(why)
-        (dropped.append({"text": raw.strip(), "reason": why}) if why else kept.append(clause))
-    return kept, dropped
-
-
-def _sentence(c: str) -> str:
-    if c.split()[0].islower():  # not "iOS", "eBay", "npm-check" stays as written apart from the capital
-        c = c[0].upper() + c[1:]
-    return c if c[-1] in ".!?" else c + "."
-
+# The content model lives in design/content.py; these names stay importable from here (tests, scripts).
+from .design.content import NEEDS, _banned, _why_dropped, clean_clauses, extract, missing  # noqa: F401
 
 # ---------------------------------------------------------------- logo
 
@@ -264,232 +83,69 @@ def og_svg(name: str, headline: str, pal: dict, display_font: str) -> str:
             f'{htmlmod.escape(name)}</text></svg>')
 
 
-# ---------------------------------------------------------------- content model
-
-def _name(p: _Page, source_url: str | None) -> str:
-    host = urlparse(source_url or "").hostname or ""
-    label = host.removeprefix("www.").split(".")[0] if host else ""
-    segs = [_EMOJI.sub("", x).strip() for x in re.split(r"\s+[|–—:·-]\s+", p.title.strip())]
-    short = [x for x in segs if x and len(x.split()) <= 3 and len(x) <= 30]
-    for cand in [p.meta.get("og:site_name", "").strip()] + [x for x in short if label and label in x.lower()] + short[:1]:
-        if cand and len(cand.split()) <= 4 and len(cand) <= 40:
-            return cand
-    return label.capitalize() if label else "Untitled product"
-
-
-_MAX_BLOCKS = 3000
-
-
-def extract(html: str, source_url: str | None = None) -> dict:
-    p = _Page()
-    p.feed(html)
-    p.close()
-    # A real page has a few hundred text blocks; a tag-dense 300 KB input would
-    # otherwise run the clause cleaner tens of thousands of times (CPU DoS).
-    p.blocks = p.blocks[:_MAX_BLOCKS]
-    p.links = p.links[:_MAX_BLOCKS]
-    banned = _banned()
-    name = _name(p, source_url)
-    removed: list[dict] = []
-
-    def take(text, min_words=3):
-        kept, dropped = clean_clauses(text, banned, min_words)
-        removed.extend(dropped)
-        return kept
-
-    # headline: the h1, the meta description, then the first paragraph
-    headline = None
-    for src in [t for tag, t in p.blocks if tag == "h1"] + [p.meta.get("description", ""),
-                                                           p.meta.get("og:description", "")] + \
-               [t for tag, t in p.blocks if tag == "p"][:2]:
-        for c in take(src):
-            if 3 <= len(c.split()) <= 16 and c.lower() != name.lower():
-                headline = c
-                break
-        if headline:
-            break
-
-    # sections: an h2/h3 heading owns the paragraphs and list items after it
-    sections, cur = [], None
-    for tag, text in p.blocks:
-        if tag == "h1":
-            continue
-        if tag in ("h2", "h3", "h4"):
-            heads = take(text, min_words=1)  # "Pricing" is a fine heading
-            cur = {"title": heads[0] if heads else None, "items": []}
-            sections.append(cur)
-            continue
-        kept = [c for c in take(text) if c != headline]
-        if kept:
-            if cur is None:
-                cur = {"title": None, "items": []}
-                sections.append(cur)
-            cur["items"].append(" ".join(_sentence(c) for c in kept))
-    sections = [s for s in sections if s["items"]]
-    seen, dedup = set(), []
-    for s in sections:
-        s["items"] = [i for i in s["items"] if not (i.lower() in seen or seen.add(i.lower()))]
-        if s["items"]:
-            dedup.append(s)
-
-    links, dead = [], []
-    for href, text in p.links:
-        h = href.strip()
-        if not h or h.startswith(("#", "javascript:")) or h == "/":
-            dead.append({"text": text or h or "(empty)", "reason": "dead link (href goes nowhere)"})
-            continue
-        url = urljoin(source_url, h) if source_url else h
-        if urlparse(url).scheme not in ("http", "https", "mailto"):
-            continue
-        label = text if text and not _why_dropped(text, banned) or text.lower() in ("docs", "pricing", "github", "blog") \
-            else None
-        if label and all(u != url for _, u in links):
-            links.append((label, url))
-    removed.extend(dead)
-
-    visual = None
-    for im in p.images:
-        src = urljoin(source_url, im["src"]) if source_url else im["src"]
-        big = max(im["w"], im["h"]) >= 400 or (not im["w"] and "logo" not in src.lower() and "icon" not in src.lower())
-        if urlparse(src).scheme == "https" and big:
-            visual = {"src": src, "alt": im["alt"].strip() or name}
-            break
-
-    for s in dedup[_MAX_SECTIONS:]:
-        removed.append({"text": s["title"] or s["items"][0][:80],
-                        "reason": f"section left out: the rebuilt page holds {_MAX_SECTIONS} sections"})
-    return {"name": name, "headline": headline, "sections": dedup[:_MAX_SECTIONS], "links": links[:8], "visual": visual,
-            "og_image": p.meta.get("og:image") if urlparse(p.meta.get("og:image", "")).scheme == "https" else None,
-            "removed": removed, "lang": p.lang if re.fullmatch(r"[A-Za-z]{2,3}(?:-[A-Za-z0-9]{2,8})*", p.lang) else "en"}
-
-
-# ---------------------------------------------------------------- render
-
-def _direction(name: str) -> dict:
-    s = _seed(name)
-    pairs = [x for x in FONT_PAIRS if x[0].lower() not in BANNED_FONTS and x[1].lower() not in BANNED_FONTS]
-    pair = pairs[s % len(pairs)]
-    pal = palette((s >> 9) % 360, dark=bool((s >> 3) & 1))
-    return {"fonts": pair, "palette": pal, "tokens_css": _tokens(pair, pal)}
-
-
-_CSS = """*{box-sizing:border-box}h1,h2,h3,p,li,a{overflow-wrap:anywhere}html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:var(--step-0)/1.6 var(--font-body)}
-a{color:var(--accent);text-underline-offset:.2em}:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-.bar{display:flex;align-items:center;gap:.75rem;max-width:72rem;margin:0 auto;padding:1.25rem}
-.bar strong{font:600 var(--step-1)/1 var(--font-display)}
-.bar svg{width:2rem;height:2rem;flex:none}
-h1{font:600 var(--step-3)/1.08 var(--font-display);margin:0 0 var(--space-3);overflow-wrap:anywhere;max-width:22ch}
-h2{font:600 var(--step-1)/1.25 var(--font-display);margin:0 0 var(--space-2)}
-p{margin:0 0 var(--space-3);max-width:62ch}
-.meta{color:var(--muted);font-size:var(--step--1)}
-img{max-width:100%;height:auto;display:block;border-radius:6px}main>*{min-width:0}
-footer{max-width:72rem;margin:0 auto;padding:var(--space-4) 1.25rem;border-top:1px solid var(--muted)}
-footer ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:.5rem 1.5rem}
-"""
-
-_LAYOUT_CSS = {
-    # big statement left, ruled list of what it does right
-    "statement": """main{max-width:72rem;margin:0 auto;padding:var(--space-4) 1.25rem var(--space-5);display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-5)}
-@media(min-width:60rem){main{grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:var(--space-6);align-items:start}}
-section{border-top:2px solid var(--ink);padding-top:var(--space-3);margin-bottom:var(--space-4)}""",
-    # one readable column, section titles hang in the margin on wide screens
-    "document": """main{max-width:46rem;margin:0 auto;padding:var(--space-5) 1.25rem}
-section{margin-top:var(--space-5)}
-@media(min-width:70rem){section{display:grid;grid-template-columns:12rem minmax(0,1fr);gap:var(--space-4)}
-section h2{font-size:var(--step-0);color:var(--muted);text-transform:uppercase;letter-spacing:.06em}}""",
-    # the product picture leads, copy runs beside it
-    "product-first": """main{max-width:76rem;margin:0 auto;padding:var(--space-4) 1.25rem var(--space-5);display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-4)}
-@media(min-width:60rem){main{grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:start}}
-section{margin-bottom:var(--space-4)}""",
-}
-
-
-def _e(s: str) -> str:
-    return htmlmod.escape(s, quote=True)
-
-
-def render(content: dict, direction: dict) -> tuple[str, str]:
-    name, pal = content["name"], direction["palette"]
-    display, body = direction["fonts"]
-    layout = "product-first" if content["visual"] else ("statement", "document")[_seed(name) % 2]
-    mark = mark_svg(name, pal["accent"], pal["ink"], 32)
-    favicon = "data:image/svg+xml," + quote(mark_svg(name, pal["accent"], pal["ink"], 64))
-    headline = _sentence(content["headline"]) if content["headline"] else name
-    desc = headline if content["headline"] else f"{name}."
-    secs = "".join(
-        "<section>" + (f"<h2>{_e(_sentence(s['title']).rstrip('.'))}</h2>" if s["title"] else "")
-        + "<div>" + "".join(f"<p>{_e(i)}</p>" for i in s["items"]) + "</div></section>"
-        for s in content["sections"])
-    visual = (f'<figure style="margin:0"><img src="{_e(content["visual"]["src"])}" alt="{_e(content["visual"]["alt"])}" '
-              f'loading="eager"></figure>' if content["visual"] else "")
-    links = "".join(f'<li><a href="{_e(u)}"{" rel=noopener" if u.startswith("http") else ""}>{_e(t)}</a></li>'
-                    for t, u in content["links"])
-    fonts_q = "&".join("family=" + quote(f).replace("%20", "+") + ":wght@400;600" for f in (display, body))
-    byline = f"<p class=meta>{_e(name)}</p>" if content["headline"] else ""
-    intro = f"<div><h1>{_e(headline)}</h1>{byline}</div>"
-    main = (f"{visual}<div>{intro}{secs}</div>" if layout == "product-first"
-            else f"{intro}<div>{secs}</div>" if layout == "statement" else f"{intro}{secs}")
-    og = content["og_image"] or "og.png"
-    page = f"""<!doctype html>
-<html lang="{content['lang']}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{_e(name) + (": " + _e(headline.rstrip('.')) if content["headline"] else "")}</title>
-<meta name="description" content="{_e(desc)}">
-<meta property="og:title" content="{_e(name)}"><meta property="og:description" content="{_e(desc)}">
-<meta property="og:image" content="{_e(og)}"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/svg+xml" href="{favicon}">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?{fonts_q}&display=swap">
-<style>{direction['tokens_css']}
-{_CSS}{_LAYOUT_CSS[layout]}</style></head>
-<body><header class="bar">{mark}<strong>{_e(name)}</strong></header>
-<main>{main}</main>
-{f'<footer><ul>{links}</ul></footer>' if links else ''}
-</body></html>"""
-    return page, layout
-
-
 # ---------------------------------------------------------------- entry point
 
-def rebuild_html(html: str, source_url: str | None = None) -> dict:
-    """Return the rebuilt page, its brand assets, and an honest change log."""
+_FIXED = ["lang, viewport, title, meta description, og tags and favicon set",
+          "dead links (href=\"#\" / empty / javascript:) removed",
+          "one h1, no skipped heading levels, landmarks and a skip link",
+          "contrast checked to WCAG AA for every text/background pair of the palette",
+          "fluid type scale, 4px spacing scale, no fixed widths: no sideways scroll",
+          "visible focus, 44px tap targets, reduced-motion respected", "images get alt text and reserved space"]
+
+
+def rebuild_html(html: str, source_url: str | None = None, *, direction_key: str | None = None,
+                 variation: int = 0, weights: dict | None = None, style_params: dict | None = None) -> dict:
+    """Return the rebuilt page, its brand assets, a measured design score and an honest change log.
+
+    direction_key forces one design direction; otherwise design.learn.pick_direction chooses one from the
+    user feedback in `weights` ({key: {"n": ratings, "sum": total}}); `variation` re-rolls to another one.
+    `style_params` (the dict a previous build returned) re-applies that look to this page: direction, variation,
+    art seed, palette hue and type pair. An explicit direction_key / variation argument wins over it.
+    """
+    from .design import DIRECTIONS, build_palette, pick_direction
+    from .design.directions import resolve_style
+    from .design.lint import RULES, lint
+    from .design.render import render as render_page
     from .slop import diagnose_html
 
+    sp = style_params if isinstance(style_params, dict) else {}
     content = extract(html, source_url)
-    direction = _direction(content["name"])
-    page, layout = render(content, direction)
-    pal, display = direction["palette"], direction["fonts"][0]
-    needs = []
-    if content["name"] == "Untitled product":
-        needs.append("No product name found: \"Untitled product\" is a placeholder, replace it.")
-    if not content["headline"]:
-        needs.append("No concrete one-line description survived the cleanup: write what it does, for whom, in one sentence.")
-    if not content["sections"]:
-        needs.append("No concrete feature text survived: describe the 2-3 things it actually does.")
-    if not content["visual"]:
-        needs.append("No product screenshot or demo on the page: add one real screenshot.")
-    if not content["og_image"]:
-        needs.append("Share card: export og.svg (included) to og.png and host it next to the page.")
+    seed = _seed(content["name"] + html[:2000])
+    if variation == 0 and isinstance(sp.get("variation"), int) and 0 <= sp["variation"] < 1000:
+        variation = sp["variation"]
+    wanted = direction_key or sp.get("direction_key")
+    key = wanted if wanted in DIRECTIONS else pick_direction(content["name"], weights, variation, seed)
+    art_seed = sp["art_seed"] if isinstance(sp.get("art_seed"), int) and 0 <= sp["art_seed"] < 10**6 else seed % 997 + variation
+    style = resolve_style(key, art_seed, sp)
+    page, info = render_page(content, key, art_seed, style)
+    pal, d = build_palette(key, style["hue"]), DIRECTIONS[key]
+    display = style["fonts"]["display"][0]
+    needs = [NEEDS[k] for k in missing(content)]
 
     def summary(h):
-        d = diagnose_html(h)
-        return {"slop_score": d.get("slop_score"), "markers": sorted({f["marker_id"] for f in d.get("findings", [])})}
+        dg = diagnose_html(h)
+        return {"slop_score": dg.get("slop_score"), "markers": sorted({f["marker_id"] for f in dg.get("findings", [])})}
+
+    def design_side(h):
+        r = lint(h)
+        return {"score": r["score"], "failed": [{k: f[k] for k in ("id", "message", "fix")} for f in r["failed"]]}
 
     return {
-        "name": content["name"], "layout": layout,
-        "direction": {"fonts": {"display": display, "body": direction["fonts"][1]},
+        "name": content["name"], "layout": info["hero"], "sections": info["sections"], "variation": variation,
+        "direction": {"key": key, "label": d["label"], "mood": d["mood"],
+                      "fonts": {"display": display, "body": style["fonts"]["body"][0]},
                       "palette": {k: pal[k] for k in ("bg", "ink", "accent", "muted")}},
+        "design": {"before": design_side(html), "after": design_side(page), "rules_total": len(RULES)},
         "html": page,
         "assets": {"logo.svg": logo_svg(content["name"], pal["accent"], pal["ink"], display),
                    "mark.svg": mark_svg(content["name"], pal["accent"], pal["ink"], 64),
                    "og.svg": og_svg(content["name"], content["headline"] or content["name"], pal, display)},
         "kept": {"headline": content["headline"], "sections": content["sections"], "links": content["links"],
-                 "visual": content["visual"]},
+                 "visual": content["visual"], "audience": content["audience"], "rewritten": content["rewritten"]},
         "removed": content["removed"],
-        "fixed": ["lang, viewport, title, meta description, og tags and favicon set",
-                  "dead links (href=\"#\" / empty) removed", "one h1, no skipped heading levels",
-                  "contrast checked to WCAG AA (palette)", "no fixed widths: no sideways scroll",
-                  "images get alt text"],
+        "fixed": list(_FIXED),
         "needs_human": needs,
         "before": summary(html), "after": summary(page),
+        "style_params": {"direction_key": key, "variation": variation, "art_seed": art_seed, "hue": style["hue"],
+                         "type_pair": {"display": display, "body": style["fonts"]["body"][0]}},
     }

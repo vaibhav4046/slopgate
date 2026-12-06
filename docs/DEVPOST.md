@@ -5,16 +5,54 @@ no number here is unmeasured.
 
 ## Title
 
-**SlopGate: the checker for the AI slop flood**
+**Polira: give it your site, get back one that works**
 
 ## Tagline
 
-AI writes the bug reports now. Somebody has to check them.
+Paste an address. Get the same page back, fixed, with your words kept and the empty claims gone.
 
 ## Description
 
-Maintainers are being buried in AI-written bug reports that cite functions,
-files and commits that do not exist. SlopGate checks each report against
+AI tools now write a large share of small-business and side-project web
+pages, and they all come out looking alike: the same fonts, the same cream
+background, the same "trusted by 10,000+" row with nothing behind it.
+Polira takes one of those pages and returns a better version of the same
+page.
+
+You paste your site's address (or the page's HTML) and press one button.
+Polira:
+
+- **keeps your layout and your words.** A page with its own styling is
+  restyled in place: the same sections, links and forms, with new type,
+  a new palette and the defects fixed. A bare page is re-rendered from its
+  own sentences. Tests check that every word on the output was already on
+  the input; it never writes copy for you.
+- **removes what the page cannot back up:** unsourced numbers, five-star
+  rows with no reviews, hype words. Each removal is listed with its
+  reason, and the questions only you can answer are listed for you.
+- **scores the page three ways, before and after:** a 70-rule design
+  lint, 32 content signatures, and a small taste model trained on 196
+  labelled home pages.
+- **hosts the result** with a before/after switch, a download, a style
+  code that gives your next site the same look, and a plain-language
+  rewriter for your own text.
+- **learns from ratings.** A 1–5 star rating on a result feeds a
+  Thompson-sampling bandit that decides which of seven design directions
+  the next person gets.
+
+The same engine is a remote MCP server, so you can ask Claude, ChatGPT,
+Cursor or Claude Code to "fix my site" without leaving the chat:
+`https://slopgate-api.vercel.app/mcp`, tools `fix_site`, `check_site`,
+`fix_writing` and `verify_report`, no sign-in.
+
+It is live: https://slopgate-ten.vercel.app (site) and
+https://slopgate-api.vercel.app (API). The project started as SlopGate, a
+checker for AI-written bug reports; the code, URLs and plugin ids still
+use that name.
+
+**Second feature: the bug-report checker.** Maintainers are being buried
+in AI-written bug reports that cite functions,
+files and commits that do not exist. Polira checks each report against
 the real code at the commit it names; if the code is not there it kills the
 report in under a second on the demo repos (0.8 s measured on the hosted
 broker), and if it is, it runs the proof of concept in an isolated sandbox
@@ -49,7 +87,7 @@ page URLs that resolve to private, loopback or metadata addresses, and
 rate-limits each IP. Reports submitted to the public demo are visible to
 anyone; do not submit real undisclosed vulnerabilities.
 
-**Second headline feature: a Claude Code session audit.** SlopGate is also
+**Third feature: a Claude Code session audit.** Polira is also
 an MCP server with 18 tools, installable as a Claude Code plugin
 (`/plugin marketplace add vaibhav4046/slopgate`, then
 `/plugin install slopgate@slopgate`). `session_audit` checks what a Claude
@@ -63,6 +101,25 @@ transcript: 74 claims, 61 SUPPORTED, 8 UNSUPPORTED disclosed, 0
 CONTRADICTED).
 
 ## What it does (measured)
+
+Site fixing:
+
+Run on 6 Dec 2026 through `POST /api/v1/fix` with the real engines (in-process test client, the same code the host runs). Input: five landing pages Claude Haiku 5.5 wrote from one-line prompts. Every page was kept in place (its own colours, variation 0):
+
+| Page (what it is) | Design lint, before → after | Taste score, before → after (100 = like the product-company pages) | Words lost |
+|---|---|---|---|
+| Pawtrail (dog walks) | 67 → 100 | 5 → 10 | 0 |
+| Crumbly (sourdough bakery) | 70 → 100 | 7 → 16 | 0 |
+| TallyUp (split rent and bills) | 66 → 100 | 4 → 10 | 0 |
+| Streakly (habit streaks) | 65 → 98 | 10 → 16 | 0 |
+| QuoteForge (quotes to invoices) | 54 → 98 | 3 → 7 | 0 |
+
+- Each fix took 0.2–0.5 s. A separate count over the source and the output found the same words and the same number of links, buttons and form fields on every page.
+- Streakly and QuoteForge stop at 98 because they have `href="#"` links; only the owner knows where those should go, so Polira asks instead of guessing.
+- The taste scores stay low after the fix. The model reads copy and markup as well as styling, and Polira does not rewrite the copy, so a better look alone moves it only a little.
+- In Chromium at 1440 and 390 px, every restyled headline is at most 4 lines and the hero buttons sit above the fold at 1440×900 (5 pages × 3 looks; `docs/RESTYLE.md`).
+
+Bug-report checker:
 
 - Live end to end against the hosted broker (4 Dec 2026): the
   hallucinated preset returned HALLUCINATED (0.8 s); the real Python
@@ -82,7 +139,7 @@ CONTRADICTED).
   median 0.287 s, p95 8.856 s on a Windows laptop
   (`benchmarks/REPORT.md` §3). Naive baselines actually run:
   always-CONFIRMED 4/13, always-UNCONFIRMED 2/13. No LLM-only baseline
-  was run (no API key; no LLM-only configuration of SlopGate exists).
+  was run (no API key; no LLM-only configuration of Polira exists).
 - Behaviour audit: **23/23** synthetic fixture pages judged exactly, no
   false positives (`benchmarks/REPORT.md` §2). These pages were written
   by me, so the number is indicative, not a real-world rate.
@@ -121,12 +178,12 @@ in the README):
 
 | Project | What its page says | Difference |
 |---|---|---|
-| [SlopGuard](https://github.com/foudreeeee/SlopGuard) | Deterministic file, line and symbol existence at the claimed commit, GHSA/NVD dedup, CWE plausibility, reporter signals, optional LLM pass; no PoC sandbox, signed receipts, MCP or results in its README | SlopGate adds sandboxed PoC reproduction, receipts, MCP and eval numbers; SlopGuard has reputation and GHSA/NVD dedup that SlopGate lacks |
-| [HackerOne Hai Triage](https://www.hackerone.com/platform/triage) | AI agents filter duplicates, spam and informative findings; human analysts review and reproduce | A managed service inside the platform; SlopGate is a self-hostable verifier |
-| [Elastic AI triage agent](https://www.elastic.co/security-labs/ai-vulnerability-triage-bug-bounty-hackerone) | 8 stages plus adversarial review; 85% agreement on 764 known-outcome reports; reproduces in its own Elastic Stack | Much better validated; SlopGate's reproduction is limited to toy repos |
+| [SlopGuard](https://github.com/foudreeeee/SlopGuard) | Deterministic file, line and symbol existence at the claimed commit, GHSA/NVD dedup, CWE plausibility, reporter signals, optional LLM pass; no PoC sandbox, signed receipts, MCP or results in its README | Polira adds sandboxed PoC reproduction, receipts, MCP and eval numbers; SlopGuard has reputation and GHSA/NVD dedup that Polira lacks |
+| [HackerOne Hai Triage](https://www.hackerone.com/platform/triage) | AI agents filter duplicates, spam and informative findings; human analysts review and reproduce | A managed service inside the platform; Polira is a self-hostable verifier |
+| [Elastic AI triage agent](https://www.elastic.co/security-labs/ai-vulnerability-triage-bug-bounty-hackerone) | 8 stages plus adversarial review; 85% agreement on 764 known-outcome reports; reproduces in its own Elastic Stack | Much better validated; Polira's reproduction is limited to toy repos |
 | Claude Code Stop-hook verifiers ([groundtruth](https://github.com/vnmoorthy/groundtruth), [evidence-gate](https://github.com/Boyo404/evidence-gate), [proof](https://github.com/EricFinland/proof)) | Block or flag a "tests pass" claim with no evidence | `session_audit` is post-hoc and advisory, with no blocking hook |
 
-What SlopGate adds is the combination: a pinned-commit check, causally
+What Polira adds is the combination: a pinned-commit check, causally
 linked sandboxed PoC reproduction and signed receipts, plus
 `session_audit` and a published negative control experiment.
 
@@ -154,6 +211,14 @@ linked sandboxed PoC reproduction and signed receipts, plus
 
 ## How I built it
 
+- **Site engine (Python):** `backend/slopgate/design/`: seven design
+  directions with OKLCH palettes fitted to WCAG AA contrast, a restyler
+  that keeps the page's DOM and rewrites its CSS (`restyle*.py`), a
+  renderer for bare pages, a 70-rule design lint, generated SVG art, a
+  Thompson-sampling bandit over the directions, and the claim remover in
+  `slop.py`. `humanize.py` is the plain-language rewriter (a 633-row
+  phrase table; it never adds facts). `taste/` is an L2 logistic
+  regression in pure Python at runtime.
 - **Verifier core (Python):** FastAPI broker; Parser → deterministic
   Evidence (ripgrep + AST) → sandboxed Reproducer (Vercel Sandbox on the
   hosted broker, bubblewrap elsewhere) → TF-IDF Dedup (pgvector when
@@ -167,9 +232,11 @@ linked sandboxed PoC reproduction and signed receipts, plus
 - **MCP server (Python, FastMCP):** 18 tools, 1 resource, 1 prompt;
   stdio for Claude Desktop, Claude Code and Codex, SSE for containers.
   Packaged as a Claude Code plugin (`.claude-plugin/plugin.json`).
-- **Frontend (Next.js 16, TypeScript) on Vercel:** landing page, live
-  demo, dashboard queue, Slop Diagnosis page. Self-hosted Fontshare
-  fonts, Phosphor icons, a contrast-checked palette.
+- **Frontend (Next.js 16, TypeScript) on Vercel:** one input on the
+  home page, the result on the same page (before/after, style code,
+  rating, rewriter), a connect dialog per agent, and a WebGL background
+  of gold light that follows the cursor and stays still under reduced
+  motion.
 - **Infra:** Vercel for both halves. A Dockerfile, Docker Compose
   (Postgres + pgvector, Redis, broker) and Kubernetes manifests are in
   the repo but were not run end to end.
@@ -212,9 +279,9 @@ problem with dates and judges evidence, never authorship.
 
 ## Built with
 
-Python, FastAPI, TypeScript, Next.js, Vercel Functions, Vercel Sandbox,
-FastMCP, Ed25519, bubblewrap, PostgreSQL + pgvector (optional), Redis
-(optional).
+Python, FastAPI, TypeScript, Next.js, WebGL, Vercel Functions, Vercel
+Sandbox, Neon Postgres, MCP (Streamable HTTP and FastMCP), Ed25519,
+bubblewrap, pgvector (optional), Redis (optional).
 
 ## Links
 

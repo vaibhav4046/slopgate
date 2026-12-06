@@ -1,4 +1,4 @@
-// SlopGate gate: runs inside the page, returns measured facts. No judgement here.
+// Polira gate: runs inside the page, returns measured facts. No judgement here.
 // Colour/shadow/card heuristics are original implementations; the rule IDs they
 // feed are credited in data/rule-modules.json (see docs/CREDITS.md).
 (() => {

@@ -1,6 +1,6 @@
 # Audit of the synthetic fixture `liar.html`: real tool output
 
-This is the unedited output of SlopGate's own claim-vs-reality audit on a page that was written to lie
+This is the unedited output of Polira's own claim-vs-reality audit on a page that was written to lie
 (`backend/tests/fixtures/audit/liar.html`, a synthetic fixture committed in this repo; it is not anyone's real site).
 
 - Date: 2026-12-05 (UTC), 04:28
@@ -18,7 +18,7 @@ cd backend && uv run --with-requirements requirements.txt --with playwright pyth
 
 ---
 
-## SlopGate audit: FAIL
+## Polira audit: FAIL
 5 errors · 1 warnings · 0 advisories
 
 ### What the site promises, and what happened

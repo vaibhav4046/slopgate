@@ -3,6 +3,7 @@ import { Inter_Tight } from "next/font/google";
 import "./globals.css";
 import { Nav, Footer } from "@/components/chrome";
 import SmoothScroll from "@/components/SmoothScroll";
+import GoldWave from "@/components/GoldWave";
 
 const interTight = Inter_Tight({ subsets: ["latin"], variable: "--font-inter-tight", display: "swap" });
 
@@ -12,15 +13,14 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://slopgate-ten.vercel.app"),
-  title: "SlopGate — Does it do what it says?",
+  title: "Polira: send your site's address, get a cleaner version back",
   description:
-    "SlopGate checks each AI-written bug report against the real code and tells you whether its proof of concept actually crashes it, before a human wastes time on a fake. MCP first, SaaS second.",
+    "Polira reads your page, fixes what is broken, removes claims it cannot back up and gives you a cleaner design to download. You can also connect it to Claude, ChatGPT or Cursor.",
   openGraph: {
-    title: "SlopGate — the checker",
-    description:
-      "AI writes the bug reports now. Somebody has to check them. This is the checker.",
+    title: "Polira",
+    description: "Send your site's address. Get a cleaner version back.",
     type: "website",
-    images: [{ url: "/og.png", width: 1200, height: 630, alt: "SlopGate: verdict on an AI-written bug report" }],
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Polira" }],
   },
   twitter: { card: "summary_large_image", images: ["/og.png"] },
 };
@@ -29,9 +29,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={interTight.variable}>
       <body className="min-h-screen">
+        <a href="#main" className="skip-link">Skip to the content</a>
+        <GoldWave />
         <SmoothScroll />
         <Nav />
-        <main>{children}</main>
+        <main id="main">{children}</main>
         <Footer />
       </body>
     </html>

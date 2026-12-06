@@ -1,6 +1,6 @@
-# Vibe coding in Claude — SlopGate verify-on-ship
+# Vibe coding in Claude — Polira verify-on-ship
 
-AI-written code ships fast and unverified. SlopGate makes the Claude
+AI-written code ships fast and unverified. Polira makes the Claude
 loop better by putting a deterministic check between "Claude wrote it"
 and "it landed": every changed page is diagnosed for slop, every bug
 report is audited with a sandboxed reproduction, and nothing ships on
@@ -52,7 +52,7 @@ output:
 
 ```
 === A. Hook on 'git commit' with a slop page staged ===
-SlopGate verify-on-ship: slop-page.html — slop 34/100 (reads as slop),
+Polira verify-on-ship: slop-page.html — slop 34/100 (reads as slop),
 9 marker(s): comment-bait-cta, engagement-bait-closer, emoji-opener,
 hype-superlative, purple-gradient, delve-emdash-copy,
 chatbot-leftover, no-product-shown, placeholder-testimonial —
@@ -61,9 +61,9 @@ shipping.
 (hook exit: 0 — advisory only, never blocks)
 
 === A2. Hook on 'git commit' with a clean page staged too ===
-SlopGate verify-on-ship: clean-page.html — slop 0/100 (mostly human),
+Polira verify-on-ship: clean-page.html — slop 0/100 (mostly human),
 0 marker(s)
-SlopGate verify-on-ship: slop-page.html — slop 34/100 (reads as slop),
+Polira verify-on-ship: slop-page.html — slop 34/100 (reads as slop),
 9 marker(s): ... — reads as slop; run remediate_slop (or fix the
 human steps) before shipping.
 (hook exit: 0)

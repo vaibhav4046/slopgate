@@ -1,4 +1,4 @@
-"""SlopGate core data model.
+"""Polira core data model.
 
 Fresh code written during the 1-7 Dec 2026 Zyrelyx sprint.
 Dataclasses shared by every agent and by the FastAPI broker.

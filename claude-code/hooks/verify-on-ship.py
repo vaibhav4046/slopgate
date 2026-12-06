@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""SlopGate verify-on-ship hook (PreToolUse on Bash, advisory only).
+"""Polira verify-on-ship hook (PreToolUse on Bash, advisory only).
 
 Claude Code calls this hook before a Bash tool call, passing the hook
 payload as JSON on stdin. When the command is a `git commit` or
 `git push`, the hook finds the changed HTML files and diagnoses each
-one through the real SlopGate MCP server (stdio JSON-RPC), printing a
+one through the real Polira MCP server (stdio JSON-RPC), printing a
 short advisory to stderr. It NEVER blocks the command: every path
 exits 0, including when the server cannot start or the check times
 out. If there are no HTML files in the change, it stays silent.
@@ -170,7 +170,7 @@ def main() -> int:
                 result = client.diagnose(html)
                 if result.get("status") != "ok":
                     print(
-                        f"SlopGate verify-on-ship: {os.path.relpath(path, cwd)} — "
+                        f"Polira verify-on-ship: {os.path.relpath(path, cwd)} — "
                         f"diagnosis unavailable "
                         f"({result.get('detail', 'unknown error')})",
                         file=sys.stderr,
@@ -179,7 +179,7 @@ def main() -> int:
                 d = result["diagnosis"]
                 markers = [m["pattern_id"] for m in d.get("markers", [])]
                 line = (
-                    f"SlopGate verify-on-ship: {os.path.relpath(path, cwd)} — "
+                    f"Polira verify-on-ship: {os.path.relpath(path, cwd)} — "
                     f"slop {d.get('slop_score')}/100 "
                     f"({d.get('band')}), {len(markers)} marker(s)"
                 )
@@ -193,7 +193,7 @@ def main() -> int:
                 print(line, file=sys.stderr)
     except Exception as exc:  # never block the ship
         print(
-            f"SlopGate verify-on-ship: check skipped ({type(exc).__name__}: {exc})",
+            f"Polira verify-on-ship: check skipped ({type(exc).__name__}: {exc})",
             file=sys.stderr,
         )
     return 0
