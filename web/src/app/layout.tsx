@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://slopgate-ten.vercel.app"),
   title: "Polira: an accessibility harness for AI coding agents",
   description:
-    "Polira is an MCP harness for AI coding agents. Your agent builds the page; Polira checks it against WCAG 2.2 AA, hands back exact fixes, and lets you hear it the way a blind visitor does.",
+    "Polira is an MCP harness for AI coding agents. Your agent builds the page; Polira checks it against WCAG 2.2 AA, hands back exact fixes, and lets you hear it the way a screen reader reads it (an approximation, not a real screen reader).",
   openGraph: {
     title: "Polira",
     description: "Your agent builds the page. Polira checks it for accessibility barriers and tells it what to fix.",

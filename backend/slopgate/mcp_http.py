@@ -20,7 +20,7 @@ SUPPORTED_PROTOCOLS = ("2025-06-18", "2025-03-26", "2024-11-05")
 SERVER_INFO = {"name": "polira", "title": "Polira", "version": "0.1.0"}
 INSTRUCTIONS = (
     "Polira is the accessibility harness for AI coding agents: it gives you art direction, real photos and a check "
-    "loop so the pages you build look made for their product and pass WCAG 2.2 AA, then reads the page back as a "
+    "loop so the pages you build look made for their product and get checked against WCAG 2.2 AA, then reads the page back as a "
     "screen-reader user would hear it (hear_page, an approximation, not a real screen reader). "
     "Before building or redesigning a page, call design_brief: it returns one art direction with a genome_id. "
     "Build from it, use find_images for its photo queries, then call check_site with the html and the "

@@ -8,7 +8,7 @@ Every number here comes from `docs/AB-RESULTS.md` or `docs/HARNESS.md`. Polira w
 
 ## Tagline
 
-Your agent builds the page. Polira checks it for accessibility barriers, returns exact fixes, and lets you hear it the way a blind visitor does.
+Your agent builds the page. Polira checks it for accessibility barriers, returns exact fixes, and lets you hear it the way a screen reader reads it (an approximation, not a real screen reader).
 
 ## Inspiration
 

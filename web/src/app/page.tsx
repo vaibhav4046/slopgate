@@ -104,7 +104,7 @@ export default function Home() {
             <p className="max-w-2xl text-pretty text-[18px] leading-relaxed text-ink-soft sm:text-[20px]">
               AI coding agents ship pages that people with disabilities cannot use: text too faint to read, images with no description, buttons a screen reader cannot
               name. Polira is the harness your agent connects to over MCP. It checks the page against WCAG 2.2 AA, hands back exact fixes, and lets you hear the page the
-              way a blind visitor does.
+              way a screen reader reads it, as an approximation.
             </p>
             <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4">
               <a href="#hear" className="btn-press inline-flex items-center rounded-full bg-gate px-8 py-4 text-[18px] font-bold tracking-tight text-black hover:bg-cream">
