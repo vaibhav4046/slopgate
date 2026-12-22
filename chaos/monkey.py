@@ -43,6 +43,7 @@ import os
 import socket
 import socketserver
 import subprocess
+import sys
 import tempfile
 import threading
 import time
@@ -56,6 +57,8 @@ import httpx
 SLOP_ROOT = Path(__file__).resolve().parents[1]
 BACKEND_DIR = SLOP_ROOT / "backend"
 VENV_PY = BACKEND_DIR / ".venv" / "bin" / "python"
+if not VENV_PY.exists():  # Windows, or deps supplied by `uv run`: use the interpreter running us
+    VENV_PY = Path(sys.executable)
 
 
 def _client(**kwargs) -> httpx.Client:
