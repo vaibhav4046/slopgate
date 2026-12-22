@@ -210,8 +210,8 @@ def _causal_link(frames: list[tuple[str, str]],
         if func and func in cited_functions:
             return True, f"traceback reaches cited function {func}"
     if not repo_frames:
-        return False, ("no traceback frame inside the repository code: the crash happened "
-                       "in the PoC itself, so it says nothing about the cited code")
+        return False, ("PoC crashed before reaching the reported code: no traceback frame inside the "
+                       "repository code, so the crash happened in the PoC itself")
     innermost = repo_frames[-1]
     return False, (
         f"PoC crashed before reaching the reported code: innermost "
