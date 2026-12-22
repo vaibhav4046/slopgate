@@ -267,11 +267,17 @@ def _interpreter_prefixes(interpreter: str) -> list[str]:
 
     Only paths outside the system trees are returned, and never a broad root such as / or /home."""
     cands = {Path(interpreter).parent.parent}
+    link = Path(interpreter)
+    for _ in range(8):  # a venv's python is a chain of symlinks, and every hop must exist in the sandbox
+        if not link.is_symlink():
+            break
+        link = link.parent / os.readlink(link)
+        cands.add(link.parent.parent)
     if Path(interpreter).name.startswith("python"):
         cands |= {Path(sys.prefix), Path(sys.base_prefix)}
     out = []
-    for c in sorted(cands):
-        c = Path(os.path.realpath(c))
+    # Both names: a symlinked directory on the way (uv's cpython-3.13 -> cpython-3.13.x) must resolve inside too.
+    for c in sorted({Path(f(c)) for c in cands for f in (os.path.abspath, os.path.realpath)}):
         text = c.as_posix()
         # Under a broad top-level dir (/home, /var, ...) only a deeper path (a venv) is bound.
         shallow = len(c.parts) < (4 if len(c.parts) > 1 and "/" + c.parts[1] in _NEVER_BIND else 3)
