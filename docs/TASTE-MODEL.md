@@ -99,8 +99,8 @@ reduction runs at training time and at runtime. Then:
 | confusion (slop→slop, slop→crafted, crafted→slop, crafted→crafted) | 12, 6, 8, 21 | 1, 17, 1, 28 | 15, 3, 16, 13 |
 
 - **Baseline**: the existing rule-based `diagnose_html` slop score, computed on the same static HTML and the same
-  split. "Band rule" is its documented reading: band "reads as slop" or "heavy slop" means slop. "Score ≥ 10" is the
-  threshold with the best balanced accuracy on the training split (now 7, was 10 before the detector fix).
+  split. "Band rule" is its documented reading: band "reads as slop" or "heavy slop" means slop. "Score ≥ 7" is the
+  threshold with the best balanced accuracy on the training split (it was 10 before the detector fix).
 - **Did training help?** Probably, but this test set is too small to be sure. The paired bootstrap (2,000 resamples
   within each class) puts model AUC minus baseline AUC at **+0.22, 95% CI −0.01 to +0.42**, and the model is better
   in 97% of resamples. The interval still includes zero, only just.
@@ -148,6 +148,70 @@ Two results go against intuition, and both are real properties of this data:
   (training AUC 0.44), because enterprise copy uses "streamline", "seamless" and "empower" too. A page's
   `top_reasons` can therefore say that buzzwords pushed it toward crafted.
 - Weights of correlated features are conditional on each other, so read them as "what this fit used", not as causes.
+
+## Version 2: grown set and locked test (22 Dec 2026)
+
+Version 1 above is unchanged and is still the runtime model. A re-run of `scripts/taste_train.py` on `dataset.json`
+gave the same bias and weights (maximum difference 0.0), held-out AUC 0.8295 and baseline AUC 0.613. That re-run uses
+the committed features. It does not fetch the pages again.
+
+### The set
+
+The labelling rule is the same. `scripts/taste_expand.py` adds the roast-list sites that `dataset.json` did not have,
+and the home pages named in `backend/data/taste/crafted-names-v2.txt`. That list is committed before the crawl. An AI
+assistant picked the names from memory.
+
+| | labelled pages | slop | crafted |
+|---|---|---|---|
+| Version 1 | 196 | 75 | 121 |
+| Version 2 | 748 | 77 | 671 |
+| Version 2, training split | 541 | 59 | 482 |
+| Version 2, locked test | 207 | 18 | 189 |
+
+**The target of 1,000 pages is not reached.** The crawl had 721 candidates, added 552 pages and dropped 169 in
+33.3 minutes. The roast list has 87 entries. Only 8 were new: 2 were added, 5 had under 80 words of static text and
+1 had a `robots.txt` that returned HTTP 500. So almost all the growth is crafted pages.
+
+The locked test is the 47 held-out pages of version 1, plus each new page whose `sha1(host) % 10 < 3`. The training
+script fits, standardises and selects λ on training rows only. A test compares the stored means with the training rows.
+
+### Results on the locked test
+
+`python scripts/taste_eval.py` prints this table. It uses the standard library only.
+
+| | ROC-AUC (95% CI) | accuracy (95% CI) | balanced accuracy | slop caught | crafted called slop |
+|---|---|---|---|---|---|
+| v1 | 0.800 (0.671 to 0.909) | 0.744 (0.681 to 0.802) | 0.709 | 12/18 | 47/189 |
+| v2 | 0.875 (0.764 to 0.955) | 0.826 (0.768 to 0.874) | 0.779 | 13/18 | 31/189 |
+| baseline: band rule | 0.657 (0.540 to 0.762) | 0.884 (0.855 to 0.908) | 0.509 | 1/18 | 7/189 |
+| baseline: score ≥ 6 | 0.657 (0.540 to 0.762) | 0.517 (0.454 to 0.585) | 0.660 | 15/18 | 97/189 |
+
+- v2 AUC minus baseline AUC: +0.218 (95% CI 0.082 to 0.358).
+- v2 AUC minus v1 AUC: +0.075 (95% CI 0.034 to 0.123).
+- **Always answer "crafted" scores 0.913 accuracy.** v2 accuracy is lower than that. Of the 44 pages that v2 calls
+  slop, only 13 are slop.
+- On the 47 old pages only, v2 minus v1 is +0.059 (95% CI −0.010 to 0.146). That interval includes zero.
+- On the 160 new pages (all crafted), false alarms are 39 for v1 and 28 for v2.
+
+Read the v2 gain with care. The new locked pages come from the same name list and the same crawl as the new v2
+training pages, and v1 saw neither. The 18 slop pages are the same ones that version 1 was scored on four times.
+
+### 10 failure cases of v2, most confident first
+
+| label | p_slop | page | largest effects |
+|---|---|---|---|
+| crafted | 0.924 | hotjar.com | em-dash rate, bento grid, template phrases |
+| crafted | 0.892 | nhost.io | template phrases, bento grid, unique trigrams |
+| slop | 0.113 | tiun.io | unique trigrams, type/token ratio, logo cloud |
+| crafted | 0.811 | lattice.com | bento grid, testimonial marker, unique trigrams |
+| crafted | 0.796 | hasura.io | template phrases, type/token ratio, reading ease |
+| slop | 0.228 | eurotoolkit.eu | unique trigrams, bento grid, em-dash rate |
+| crafted | 0.745 | simpleanalytics.com | template phrases, bento grid, unique trigrams |
+| slop | 0.269 | openpanel.dev | bento grid, violet gradient, logo cloud |
+| crafted | 0.728 | affirm.com | bento grid, reading ease, text/markup ratio |
+| crafted | 0.726 | deno.com | "catch-all persona" marker, bento grid, unique trigrams |
+
+Most false alarms share one cause. Template phrases and bento grids are normal on large SaaS pages.
 
 ## Runtime
 
@@ -202,4 +266,10 @@ uv run --quiet --with httpx python -I scripts/taste_collect.py fetch <cache_dir>
 uv run --quiet python -I scripts/taste_collect.py features <cache_dir>          # -> backend/data/taste/dataset.json
 uv run --quiet --with numpy --with scikit-learn python -I scripts/taste_train.py   # -> backend/data/taste/model.json
 cd backend && uv run --quiet --python 3.12 --with pytest python -I -m pytest tests/test_taste.py -q
+
+# version 2
+uv run --quiet --with httpx python scripts/taste_expand.py fetch <cache_dir> 45
+uv run --quiet python scripts/taste_expand.py features <cache_dir>   # -> dataset-v2.json
+uv run --quiet --with numpy --with scikit-learn python scripts/taste_train.py backend/data/taste/dataset-v2.json backend/data/taste/model-v2.json
+python scripts/taste_eval.py                                         # -> locked-eval.json
 ```
