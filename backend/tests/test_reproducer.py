@@ -5,10 +5,14 @@ and a PoC that tries to write outside the temp dir must be blocked and
 reported, and the exact sandbox mechanism must be recorded on the result.
 """
 import os
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
 
 import pytest
 
-from slopgate.reproducer import ReproducerAgent
+from slopgate.reproducer import ReproducerAgent, _bwrap_command
 
 AGENT = ReproducerAgent()
 
@@ -332,3 +336,46 @@ def test_missing_dependency_is_import_failure_not_network(tmp_path):
                   cited_files=["mylib/utils.py"], cited_functions=["to_key_val_list"])
     assert r.ran and not r.reproduced and not r.crash
     assert "import" in (r.error or "").lower() and "network" not in (r.error or "").lower()
+
+
+@pytest.fixture
+def venv_via_dot_local(monkeypatch):
+    """venv python -> ~/.local/bin/python3 -> the real python, with a secret beside the middle hop."""
+    # Not under /tmp: the sandbox mounts its own /tmp over anything there.
+    with tempfile.TemporaryDirectory(dir=Path(__file__).parent) as root:
+        home = Path(root)
+        (home / ".local/bin").mkdir(parents=True)
+        (home / ".local/share/keyrings").mkdir(parents=True)
+        secret = home / ".local/share/keyrings/login.keyring"
+        secret.write_text("secret", encoding="utf-8")
+        (home / ".local/bin/python3").symlink_to(os.path.realpath(sys.executable))
+        (home / "app/.venv/bin").mkdir(parents=True)
+        python = home / "app/.venv/bin/python"
+        python.symlink_to(home / ".local/bin/python3")
+        monkeypatch.setenv("HOME", str(home))
+        yield home, python, secret
+
+
+def _mounted(argv):
+    return [Path(argv[i + 1]) for i, a in enumerate(argv) if a.startswith("--ro-bind")]
+
+
+@pytest.mark.skipif(sys.platform != "linux", reason="bwrap is Linux-only")
+def test_symlink_hops_never_mount_home_or_dot_local(venv_via_dot_local, monkeypatch):
+    home, python, secret = venv_via_dot_local
+    mounted = _mounted(_bwrap_command(Path("/tmp/x"), [str(python)]))
+    assert not [m for m in mounted if secret.is_relative_to(m)]
+
+    alias = home / "app/alias"  # a harmless-looking name whose target is the home directory
+    alias.symlink_to(home)
+    monkeypatch.setattr(sys, "prefix", str(alias))
+    assert alias not in _mounted(_bwrap_command(Path("/tmp/x"), [str(python)]))
+
+
+@pytest.mark.skipif(sys.platform != "linux" or not AGENT.bwrap_available, reason="bwrap not installed")
+def test_venv_python_runs_in_bwrap_without_seeing_dot_local(venv_via_dot_local, tmp_path):
+    _, python, secret = venv_via_dot_local
+    code = f"import os; print(os.path.exists({str(secret)!r}))"
+    proc = subprocess.run(_bwrap_command(tmp_path, [str(python), "-c", code]),
+                          capture_output=True, text=True, timeout=20)
+    assert proc.stdout.strip() == "False", proc.stderr
