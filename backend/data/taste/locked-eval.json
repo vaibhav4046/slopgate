@@ -1,0 +1,336 @@
+{
+ "locked": {
+  "n": 207,
+  "slop": 18,
+  "crafted": 189,
+  "always_crafted_accuracy": 0.913,
+  "v1": {
+   "auc": 0.8,
+   "auc_ci95": [
+    0.671,
+    0.909
+   ],
+   "accuracy": 0.744,
+   "accuracy_ci95": [
+    0.681,
+    0.802
+   ],
+   "balanced_accuracy": 0.709,
+   "balanced_accuracy_ci95": [
+    0.586,
+    0.82
+   ],
+   "confusion": {
+    "slop_as_slop": 12,
+    "slop_as_crafted": 6,
+    "crafted_as_slop": 47,
+    "crafted_as_crafted": 142
+   }
+  },
+  "v2": {
+   "auc": 0.875,
+   "auc_ci95": [
+    0.764,
+    0.955
+   ],
+   "accuracy": 0.826,
+   "accuracy_ci95": [
+    0.768,
+    0.874
+   ],
+   "balanced_accuracy": 0.779,
+   "balanced_accuracy_ci95": [
+    0.66,
+    0.878
+   ],
+   "confusion": {
+    "slop_as_slop": 13,
+    "slop_as_crafted": 5,
+    "crafted_as_slop": 31,
+    "crafted_as_crafted": 158
+   }
+  },
+  "baseline_band_rule": {
+   "auc": 0.657,
+   "auc_ci95": [
+    0.54,
+    0.762
+   ],
+   "accuracy": 0.884,
+   "accuracy_ci95": [
+    0.855,
+    0.908
+   ],
+   "balanced_accuracy": 0.509,
+   "balanced_accuracy_ci95": [
+    0.471,
+    0.573
+   ],
+   "confusion": {
+    "slop_as_slop": 1,
+    "slop_as_crafted": 17,
+    "crafted_as_slop": 7,
+    "crafted_as_crafted": 182
+   }
+  },
+  "baseline_score_ge_6": {
+   "auc": 0.657,
+   "auc_ci95": [
+    0.54,
+    0.762
+   ],
+   "accuracy": 0.517,
+   "accuracy_ci95": [
+    0.454,
+    0.585
+   ],
+   "balanced_accuracy": 0.66,
+   "balanced_accuracy_ci95": [
+    0.561,
+    0.746
+   ],
+   "confusion": {
+    "slop_as_slop": 15,
+    "slop_as_crafted": 3,
+    "crafted_as_slop": 97,
+    "crafted_as_crafted": 92
+   }
+  },
+  "auc_v2_minus_v1": {
+   "value": 0.075,
+   "ci95": [
+    0.034,
+    0.123
+   ]
+  },
+  "auc_v2_minus_baseline": {
+   "value": 0.218,
+   "ci95": [
+    0.082,
+    0.358
+   ]
+  }
+ },
+ "locked_old_47": {
+  "n": 47,
+  "slop": 18,
+  "crafted": 29,
+  "always_crafted_accuracy": 0.617,
+  "v1": {
+   "auc": 0.83,
+   "auc_ci95": [
+    0.688,
+    0.946
+   ],
+   "accuracy": 0.702,
+   "accuracy_ci95": [
+    0.574,
+    0.83
+   ],
+   "balanced_accuracy": 0.695,
+   "balanced_accuracy_ci95": [
+    0.56,
+    0.83
+   ],
+   "confusion": {
+    "slop_as_slop": 12,
+    "slop_as_crafted": 6,
+    "crafted_as_slop": 8,
+    "crafted_as_crafted": 21
+   }
+  },
+  "v2": {
+   "auc": 0.889,
+   "auc_ci95": [
+    0.764,
+    0.977
+   ],
+   "accuracy": 0.83,
+   "accuracy_ci95": [
+    0.723,
+    0.915
+   ],
+   "balanced_accuracy": 0.809,
+   "balanced_accuracy_ci95": [
+    0.688,
+    0.917
+   ],
+   "confusion": {
+    "slop_as_slop": 13,
+    "slop_as_crafted": 5,
+    "crafted_as_slop": 3,
+    "crafted_as_crafted": 26
+   }
+  },
+  "baseline_band_rule": {
+   "auc": 0.613,
+   "auc_ci95": [
+    0.454,
+    0.77
+   ],
+   "accuracy": 0.617,
+   "accuracy_ci95": [
+    0.553,
+    0.681
+   ],
+   "balanced_accuracy": 0.511,
+   "balanced_accuracy_ci95": [
+    0.448,
+    0.583
+   ],
+   "confusion": {
+    "slop_as_slop": 1,
+    "slop_as_crafted": 17,
+    "crafted_as_slop": 1,
+    "crafted_as_crafted": 28
+   }
+  },
+  "baseline_score_ge_6": {
+   "auc": 0.613,
+   "auc_ci95": [
+    0.454,
+    0.77
+   ],
+   "accuracy": 0.574,
+   "accuracy_ci95": [
+    0.447,
+    0.702
+   ],
+   "balanced_accuracy": 0.624,
+   "balanced_accuracy_ci95": [
+    0.492,
+    0.741
+   ],
+   "confusion": {
+    "slop_as_slop": 15,
+    "slop_as_crafted": 3,
+    "crafted_as_slop": 17,
+    "crafted_as_crafted": 12
+   }
+  },
+  "auc_v2_minus_v1": {
+   "value": 0.059,
+   "ci95": [
+    -0.01,
+    0.146
+   ]
+  },
+  "auc_v2_minus_baseline": {
+   "value": 0.276,
+   "ci95": [
+    0.089,
+    0.465
+   ]
+  }
+ },
+ "locked_new": {
+  "n": 160,
+  "slop": 0,
+  "v1_false_alarms": 39,
+  "v2_false_alarms": 28,
+  "baseline_band_rule_false_alarms": 6,
+  "baseline_score_ge_6_false_alarms": 80
+ },
+ "v2_failures": [
+  {
+   "url": "https://hotjar.com/",
+   "label": "crafted",
+   "p_slop": 0.924,
+   "top_reasons": [
+    "emdash_per100w +1.72",
+    "m:bento-grid +0.85",
+    "template_phrase_per100w +0.47"
+   ]
+  },
+  {
+   "url": "https://nhost.io/",
+   "label": "crafted",
+   "p_slop": 0.892,
+   "top_reasons": [
+    "template_phrase_per100w +2.65",
+    "m:bento-grid +0.85",
+    "unique_trigram_ratio +0.44"
+   ]
+  },
+  {
+   "url": "https://tiun.io",
+   "label": "slop",
+   "p_slop": 0.113,
+   "top_reasons": [
+    "unique_trigram_ratio -0.42",
+    "type_token_ratio_500 +0.41",
+    "m:logo-cloud -0.36"
+   ]
+  },
+  {
+   "url": "https://lattice.com/",
+   "label": "crafted",
+   "p_slop": 0.811,
+   "top_reasons": [
+    "m:bento-grid +0.85",
+    "m:fake-testimonials +0.61",
+    "unique_trigram_ratio +0.38"
+   ]
+  },
+  {
+   "url": "https://hasura.io/",
+   "label": "crafted",
+   "p_slop": 0.796,
+   "top_reasons": [
+    "template_phrase_per100w +2.15",
+    "type_token_ratio_500 -0.58",
+    "flesch +0.50"
+   ]
+  },
+  {
+   "url": "https://eurotoolkit.eu",
+   "label": "slop",
+   "p_slop": 0.228,
+   "top_reasons": [
+    "unique_trigram_ratio +0.35",
+    "m:bento-grid -0.27",
+    "emdash_per100w -0.25"
+   ]
+  },
+  {
+   "url": "https://simpleanalytics.com/",
+   "label": "crafted",
+   "p_slop": 0.745,
+   "top_reasons": [
+    "template_phrase_per100w +1.11",
+    "m:bento-grid +0.85",
+    "unique_trigram_ratio +0.37"
+   ]
+  },
+  {
+   "url": "https://openpanel.dev",
+   "label": "slop",
+   "p_slop": 0.269,
+   "top_reasons": [
+    "m:bento-grid +0.85",
+    "violet_gradient -0.48",
+    "m:logo-cloud -0.36"
+   ]
+  },
+  {
+   "url": "https://affirm.com/",
+   "label": "crafted",
+   "p_slop": 0.728,
+   "top_reasons": [
+    "m:bento-grid +0.85",
+    "flesch +0.53",
+    "text_markup_ratio -0.32"
+   ]
+  },
+  {
+   "url": "https://deno.com/",
+   "label": "crafted",
+   "p_slop": 0.726,
+   "top_reasons": [
+    "m:catch-all-persona +1.15",
+    "m:bento-grid +0.85",
+    "unique_trigram_ratio +0.24"
+   ]
+  }
+ ]
+}
