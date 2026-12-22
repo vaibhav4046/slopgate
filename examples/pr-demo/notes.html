@@ -19,26 +19,58 @@
   li { counter-increment: n; padding: 12px 0; border-bottom: 1px solid var(--rule); }
   li::before { content: counter(n, decimal-leading-zero) "  "; color: var(--accent); font-variant-numeric: tabular-nums; }
   .empty { color: var(--muted); }
+  .bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; width: 592px; max-width: 100%; margin: 8px 0 24px; }
+  .bar button { font: 600 14px/1 system-ui, sans-serif; padding: 11px 16px; border: 1px solid var(--ink); background: var(--ink); color: var(--paper); border-radius: 2px; cursor: pointer; }
+  .bar button:hover { background: var(--accent); border-color: var(--accent); }
+  .status { font: 13px/1.4 system-ui, sans-serif; color: var(--muted); }
+  pre.log { font: 12px/1.6 ui-monospace, Consolas, monospace; color: var(--muted); border-top: 1px solid var(--rule); padding-top: 12px; white-space: pre-wrap; }
 </style>
 </head>
 <body>
 <main>
   <h1>Ledger</h1>
-  <p class="lede">A plain notebook. Type a line, press Enter.</p>
+  <p class="lede">Your notes are saved. Reload the tab and they are still here.</p>
   <label for="note">New note</label>
   <input id="note" type="text" autocomplete="off">
+  <div class="bar">
+    <button id="send" type="button">Email me my notes</button>
+    <span class="status" id="msg">It sends every note to your inbox.</span>
+  </div>
   <ol id="list"><li class="empty">Nothing yet.</li></ol>
+  <p class="status">Live sync log. Real requests, not faked.</p>
+  <pre class="log" id="log"></pre>
 </main>
 <script>
+  const KEY = 'ledger-notes';
   const list = document.getElementById('list');
   const note = document.getElementById('note');
+  const logEl = document.getElementById('log');
+  const notes = JSON.parse(localStorage.getItem(KEY) || '[]');
+  const log = (line) => { logEl.textContent = line + '\n' + logEl.textContent; };
   const add = (t) => {
     list.querySelector('.empty')?.remove();
     const li = document.createElement('li'); li.textContent = t; list.append(li);
   };
+  notes.forEach(add);
   note.addEventListener('keydown', (e) => {
     if (e.key !== 'Enter' || !note.value.trim()) return;
+    const t0 = performance.now();
+    notes.push(note.value.trim());
+    localStorage.setItem(KEY, JSON.stringify(notes));
     add(note.value.trim()); note.value = '';
+    log(`saved · ${notes.length} notes · ${(performance.now() - t0).toFixed(1)}ms`);
+  });
+  document.getElementById('send').addEventListener('click', async () => {
+    const msg = document.getElementById('msg');
+    const t0 = performance.now();
+    try {
+      const r = await fetch('/api/send', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ notes }) });
+      const id = r.headers.get('x-request-id') || 'no id';
+      log(`POST /api/send · ${r.status} · ${id} · ${Math.round(performance.now() - t0)}ms`);
+      msg.textContent = r.ok ? 'Sent to your inbox.' : `Could not send (${r.status}).`;
+    } catch (err) {
+      msg.textContent = 'Could not send: offline.';
+    }
   });
 </script>
 </body>
