@@ -76,7 +76,7 @@ def robots_allows(p: Polite, url: str) -> bool | str:
         r = p.get(f"{s.scheme}://{s.netloc}/robots.txt")
     except Exception as e:  # noqa: BLE001 - no robots answer: be conservative and skip
         return f"robots unreachable: {type(e).__name__}"
-    if r.status_code in (401, 403):
+    if r.status_code in (401, 403, 429) or r.status_code >= 500:  # RFC 9309: unreachable robots.txt = disallow
         return f"robots {r.status_code}"
     if r.status_code >= 400:
         return True  # no robots.txt: allowed

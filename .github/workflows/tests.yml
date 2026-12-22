@@ -10,15 +10,25 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # some tests look up commits in this repository's history
       - uses: astral-sh/setup-uv@v5
-      - name: Backend tests (design, hear, MCP, guards)
+      - name: Browser for the gate and audit tests
+        run: uv run --python 3.13 --no-project --with playwright==1.* playwright install --with-deps chromium
+      - name: Backend tests (all of them)
         working-directory: backend
         run: >
-          uv run --python 3.13 --no-project --with-requirements requirements.txt --with pytest
-          python -m pytest -q tests/test_brief.py tests/test_hear.py tests/test_mcp_http.py
-          tests/test_a11y_rules.py tests/test_public_guards.py tests/test_api.py
+          uv run --python 3.13 --no-project --with-requirements requirements.txt --with playwright==1.*
+          python -m pytest -q -rs
+      - name: Chaos tool tests
+        working-directory: backend
+        run: >
+          uv run --python 3.13 --no-project --with-requirements requirements.txt
+          python -m pytest -q ../chaos/tests
       - name: Round-6 table rebuilds from the committed raw data
         run: uv run --python 3.13 --no-project python benchmarks/ab/rebuild_r6.py
+      - name: Taste model, locked test set
+        run: uv run --python 3.13 --no-project python scripts/taste_eval.py
   web:
     runs-on: ubuntu-latest
     steps:
@@ -31,3 +41,4 @@ jobs:
           npm ci
           npx tsc --noEmit
           npx eslint src
+          npm run build

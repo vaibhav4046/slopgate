@@ -10,7 +10,8 @@ Sandbox mechanism (exact, honest):
   <poc>``. That means: fresh user, network, pid, ipc, uts and cgroup
   namespaces (no network at all — socket calls fail), only the
   interpreter and library paths visible (read-only; the rest of the host
-  filesystem, /etc and /home included, does not exist inside), and only
+  filesystem and /etc included, does not exist inside; no home directory or
+  ~/.local is mounted, only the interpreter's own files under them), and only
   the fresh temp dir (containing the PoC and a copy of the repo under
   test) writable. On a public host (SLOPGATE_PUBLIC=1) bwrap is only
   used when SLOPGATE_ALLOW_BWRAP_PUBLIC=1 is set; otherwise the PoC is
@@ -61,6 +62,7 @@ import re
 import shutil
 import subprocess
 import sys
+import sysconfig
 import tempfile
 import time
 from pathlib import Path
@@ -210,8 +212,8 @@ def _causal_link(frames: list[tuple[str, str]],
         if func and func in cited_functions:
             return True, f"traceback reaches cited function {func}"
     if not repo_frames:
-        return False, ("no traceback frame inside the repository code: the crash happened "
-                       "in the PoC itself, so it says nothing about the cited code")
+        return False, ("PoC crashed before reaching the reported code: no traceback frame inside the "
+                       "repository code, so the crash happened in the PoC itself")
     innermost = repo_frames[-1]
     return False, (
         f"PoC crashed before reaching the reported code: innermost "
@@ -262,37 +264,88 @@ _BWRAP_SYSTEM_RO = ("/usr", "/lib", "/lib32", "/lib64", "/bin", "/sbin")
 _NEVER_BIND = {"/", "/etc", "/proc", "/dev", "/tmp", "/home", "/root", "/var", "/run", "/sys", "/mnt", "/srv"}
 
 
-def _interpreter_prefixes(interpreter: str) -> list[str]:
-    """Directories holding the interpreter and its standard library (venvs, /opt installs).
+def _in_system_tree(path: str) -> bool:
+    return any(path == r or path.startswith(r + "/") for r in _BWRAP_SYSTEM_RO)
 
-    Only paths outside the system trees are returned, and never a broad root such as / or /home."""
-    cands = {Path(interpreter).parent.parent}
-    if Path(interpreter).name.startswith("python"):
-        cands |= {Path(sys.prefix), Path(sys.base_prefix)}
-    out = []
-    for c in sorted(cands):
-        c = Path(os.path.realpath(c))
-        text = c.as_posix()
-        # Under a broad top-level dir (/home, /var, ...) only a deeper path (a venv) is bound.
-        shallow = len(c.parts) < (4 if len(c.parts) > 1 and "/" + c.parts[1] in _NEVER_BIND else 3)
-        if (text in _NEVER_BIND or shallow
-                or any(text == r or text.startswith(r + "/") for r in _BWRAP_SYSTEM_RO)):
-            continue
-        if c.is_dir():
-            out.append(text)
-    return out
+
+def _is_private(path: str) -> bool:
+    """A home directory or anything above one, or a home's .local, .local/share or .config."""
+    home = os.path.expanduser("~")
+    homes = {home, os.path.realpath(home), "/root", *re.findall(r"^/home/[^/]+", path)}
+    return any((h + "/").startswith(path + "/")
+               or path in (f"{h}/.local", f"{h}/.local/share", f"{h}/.config") for h in homes)
+
+
+def _mountable(directory: str) -> bool:
+    """May this directory be bound? The name and the symlink target must both pass."""
+    real = os.path.realpath(directory)
+    parts = Path(real).parts
+    # Under a broad top-level dir (/home, /var, ...) only a deeper path (a venv) is bound.
+    if len(parts) < (4 if len(parts) > 1 and "/" + parts[1] in _NEVER_BIND else 3):
+        return False
+    return os.path.isdir(real) and not any(
+        p in _NEVER_BIND or _is_private(p) for p in (directory, real))
+
+
+def _interpreter_mounts(interpreter: str) -> tuple[list[str], list[tuple[str, str]]]:
+    """What the sandbox needs to run the interpreter: (paths to bind read-only, symlinks to recreate).
+
+    A venv's python is a chain of symlinks. Each hop is recreated as a (target, link) symlink:
+    binding the directory around a hop would expose its neighbours (~/.local holds keyrings)."""
+    hops, hop = [], os.path.abspath(interpreter)
+    for _ in range(8):
+        if not os.path.islink(hop):
+            break
+        target = os.path.join(os.path.realpath(os.path.dirname(hop)), os.readlink(hop))
+        hops.append((os.path.normpath(target), hop))
+        hop = hops[-1][0]
+    real = os.path.realpath(interpreter)
+    if hop != real:  # a symlinked directory on the way (uv's cpython-3.13 -> cpython-3.13.x)
+        hops.append((real, hop))
+
+    python = Path(interpreter).name.startswith("python")
+    prefixes = [sys.prefix, sys.base_prefix] if python else []
+    if Path(real).parent.name == "bin":
+        prefixes.append(str(Path(real).parent.parent))
+    roots = {os.path.realpath(p) for p in prefixes if _mountable(p)}
+    # Another name for an install prefix is bound under that name too; no other hop parent is.
+    prefixes += [a for a in (str(Path(link).parent.parent) for _, link in hops)
+                 if os.path.realpath(a) in roots]
+    binds = sorted({name for p in prefixes if _mountable(p)
+                    for name in (os.path.abspath(p), os.path.realpath(p))
+                    if not _in_system_tree(name)})
+
+    def covered(path: str) -> bool:
+        return _in_system_tree(path) or any(path == b or path.startswith(b + "/") for b in binds)
+
+    # The exact files, for an install whose prefix is private (python built into ~/.local).
+    extra = [real]
+    if python:
+        extra.append(os.path.join(sys.prefix, "pyvenv.cfg"))
+        extra += [sysconfig.get_path(k) for k in ("stdlib", "platstdlib", "purelib", "platlib")]
+        if sysconfig.get_config_var("Py_ENABLE_SHARED"):
+            extra.append(os.path.join(sysconfig.get_config_var("LIBDIR"),
+                                      sysconfig.get_config_var("INSTSONAME")))
+    for path in extra:
+        if (not covered(path) and os.path.exists(path)
+                and not (os.path.isdir(path) and _is_private(os.path.realpath(path)))):
+            binds.append(path)
+    return binds, [(target, link) for target, link in hops if not covered(link)]
 
 
 def _bwrap_command(tmp: Path, cmd: list[str]) -> list[str]:
     """Wrap a command in the bubblewrap sandbox. tmp is the only writable dir.
 
-    Only the interpreter/library trees are mounted (read-only); the rest of the host filesystem,
-    /etc and home directories are absent. No `--ro-bind / /`."""
+    Only the interpreter/library trees are mounted (read-only); the rest of the host filesystem
+    and /etc are absent, and no home directory or ~/.local is mounted. No `--ro-bind / /`."""
     argv = ["bwrap", "--unshare-all", "--die-with-parent", "--new-session"]
     for path in _BWRAP_SYSTEM_RO:
         argv += ["--ro-bind-try", path, path]
-    for path in _interpreter_prefixes(cmd[0]):
+    binds, symlinks = _interpreter_mounts(cmd[0])
+    for path in binds:
         argv += ["--ro-bind-try", path, path]
+    for target, link in symlinks:
+        argv += ["--symlink", target, link]
     return argv + [
         "--tmpfs", "/tmp",
         "--dev", "/dev",
@@ -401,7 +454,7 @@ class ReproducerAgent:
                     "all namespaces unshared (--unshare-all)",
                     "only interpreter/library trees visible, read-only (/usr, /lib, /bin, ...)",
                     "only the temp dir is writable (--bind <tmp> <tmp>)",
-                    "no /etc, no home directories, fresh /tmp (tmpfs)",
+                    "no /etc; no home directory or ~/.local mounted; fresh /tmp (tmpfs)",
                 ]
                 full_cmd = _bwrap_command(tmp, cmd)
             else:

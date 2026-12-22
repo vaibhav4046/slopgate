@@ -2,40 +2,20 @@
 
 **An accessibility and design harness for AI coding agents. The agent's model builds the page; Polira checks it against WCAG 2.2 AA, hands back exact fixes, lets you hear it the way a screen-reader user does, and gives it a real design direction, over MCP.**
 
-Claude Haiku alone built 24 pages: 20 had serious or critical WCAG failures (axe-core). Asked to meet WCAG AA, 8 still did. With Polira, 1 did. That was on the requests Polira was tuned on. On 24 new requests (round 7), asking left 9 of 24 pages failing, and a plain axe-core loop and Polira each got to 0 to 2: **an axe-core loop did as well or slightly better on accessibility, at about half the cost** (`docs/AB-RESULTS.md`). What it adds is one hosted URL any MCP client can use with nothing to install, a screen-reader readout of the page, and a design direction whose benefit we have not shown in blind judging.
+## The problem
 
-Polira was formerly SlopGate. The repo, package, URLs and env vars still use the old name (`vaibhav4046/slopgate`, `slopgate-ten.vercel.app`, `slopgate-api.vercel.app`, the Python package `slopgate`, `SLOPGATE_*`).
+Small coding models build pages that people with disabilities cannot use. Claude Haiku alone built 24 pages: 20 had serious or critical WCAG failures (axe-core). Asked to meet WCAG AA, 8 still did. With Polira, 1 did.
 
-Built for the Zyrelyx Global AI Hackathon, December 2026.
+That was on the requests Polira was tuned on. On 24 new requests, asking left 9 of 24 pages failing, and a plain axe-core loop and Polira each got to 0 to 2. **The axe-core loop did as well or slightly better on accessibility, at about half the cost** ([docs/AB-RESULTS.md](docs/AB-RESULTS.md)). Polira adds one hosted MCP URL, a screen-reader readout and a design direction whose benefit we have not shown in blind judging.
 
-## Try it in 30 seconds
+Polira was formerly SlopGate. The repo, package, URLs and env vars keep the old name (`vaibhav4046/slopgate`, `slopgate-ten.vercel.app`, `slopgate-api.vercel.app`, the Python package `slopgate`, `SLOPGATE_*`). Built for the Zyrelyx Global AI Hackathon, December 2026.
 
-Open https://slopgate-ten.vercel.app and use **Hear your page**: switch between a page Claude Haiku built alone and the one it built with Polira, read what a screen reader says on each, and see it through simulated colour blindness. Or paste a public URL. Lower down, type what your page is for into the **Try a brief** box (for example "a neighbourhood bakery, art deco"). You get the brief an agent would get: a genome id, a palette with its contrast table, a fonts link, CSS tokens, a layout plan, motion code, SVG art and photo suggestions.
+## 60-second demo
 
-## Connect it to your agent
-
-Remote MCP endpoint: `https://slopgate-api.vercel.app/mcp` (stateless Streamable HTTP, no sign-in).
-
-**Claude Code**, one line:
-
-```
-claude mcp add --transport http polira https://slopgate-api.vercel.app/mcp
-```
-
-Or install the plugin, which also adds a skill that tells Claude when to call each tool:
-
-```
-/plugin marketplace add vaibhav4046/slopgate
-/plugin install slopgate-remote@slopgate
-```
-
-**Cursor**: add the server to `~/.cursor/mcp.json` (or `.cursor/mcp.json` in a project):
-
-```json
-{ "mcpServers": { "polira": { "url": "https://slopgate-api.vercel.app/mcp" } } }
-```
-
-Then ask for a page: "build a landing page for a dog walker". The agent should call `design_brief` first.
+1. Open https://slopgate-ten.vercel.app and find **Hear your page**. "Haiku alone" shows a bike-shop page with 82 spoken lines and 1 issue.
+2. Select **With Polira**. The same request now gives 85 spoken lines and 0 issues. The readout is an approximation from static HTML, not a real screen reader.
+3. Go to **Try a brief**, type `A sourdough bakery in Leeds` and press **Get a brief**. You get what an agent gets: a genome id, a palette with contrast checks and photo suggestions.
+4. Add it to Claude Code with one line: `claude mcp add --transport http polira https://slopgate-api.vercel.app/mcp`
 
 ## How it works
 
@@ -104,9 +84,21 @@ Round 6 (the version we ship), 24 requests, Claude Haiku 5.5. Accessibility meas
 Asking Haiku for accessibility fixes most of it; Polira's checks close the rest (mostly colour contrast, and buttons whose spoken name does not match their visible text, which breaks voice control), and blind judges rate the pages about the same or slightly better. It costs about 7 times as much as asking. A clean axe run is not full WCAG conformance. Every round, including the one Polira lost: [docs/AB-RESULTS.md](docs/AB-RESULTS.md).
 <!-- RESULTS:END -->
 
-## How this was built
+### Taste model (the ML part)
 
-Solo, with AI assistance: Claude Code wrote most of the code under the author's direction, and the benchmark pages are written by Claude Haiku 5.5. The git history in this repository starts on 3 Dec 2026, when it was squashed to one starting commit, so it does not show earlier work. Libraries, rulebooks and the colour and font data Polira stands on are listed in [docs/CREDITS.md](docs/CREDITS.md).
+A logistic regression over 60 numbers from static HTML. It scores how much a page resembles publicly roasted AI landing pages (slop) rather than pages of well-known product companies (crafted). `fix_site` uses version 1. Version 2 is trained and measured, but is not the runtime model.
+
+Locked test set: 207 pages (18 slop, 189 crafted) that neither version trained on. Command: `python scripts/taste_eval.py`.
+
+The set is not fully fresh. Its 18 slop pages and 29 of its crafted pages are the old held-out pages, which were scored four times before. On those 47 pages, the AUC gain of v2 over v1 is +0.059 (95% CI −0.010 to 0.146). That interval includes zero.
+
+| | ROC-AUC (95% CI) | Accuracy (95% CI) | Slop caught | Crafted called slop |
+|---|---|---|---|---|
+| Model v1 (149 training pages) | 0.800 (0.671 to 0.909) | 0.744 (0.681 to 0.802) | 12 of 18 | 47 of 189 |
+| Model v2 (541 training pages) | 0.875 (0.764 to 0.955) | 0.826 (0.768 to 0.874) | 13 of 18 | 31 of 189 |
+| Rule baseline (band rule) | 0.657 (0.540 to 0.762) | 0.884 (0.855 to 0.908) | 1 of 18 | 7 of 189 |
+
+"Always answer crafted" scores 0.913 accuracy on this set, so read AUC and the two counts, not accuracy. Method, failure cases and limits: [docs/TASTE-MODEL.md](docs/TASTE-MODEL.md).
 
 ## Honest limits
 
@@ -118,6 +110,33 @@ Solo, with AI assistance: Claude Code wrote most of the code under the author's 
 - **The check is static.** `check_site` reads HTML and CSS; it is not a browser. A clean result means the rules pass, not that the design is good. The stars are the only taste signal.
 - **The canon is hand-written,** our reading of each style, not learned.
 - **Shared, in-memory state.** The recent-genome history and rate limits live in process memory and reset on restart. Ratings are not authenticated; a per-IP rate limit is the only guard.
+- **The taste model sees only static HTML,** and its labels are proxies: a public roast list against a hand-picked list of well-known companies.
+- **Only 77 labelled slop pages exist under the labelling rule.** The roast list has 87 entries, so the set cannot reach 1,000 balanced pages.
+
+## Connect it to your agent
+
+Remote MCP endpoint: `https://slopgate-api.vercel.app/mcp` (stateless Streamable HTTP, no sign-in).
+
+**Claude Code**, one line:
+
+```
+claude mcp add --transport http polira https://slopgate-api.vercel.app/mcp
+```
+
+Or install the plugin, which also adds a skill that tells Claude when to call each tool:
+
+```
+/plugin marketplace add vaibhav4046/slopgate
+/plugin install slopgate-remote@slopgate
+```
+
+**Cursor**: add the server to `~/.cursor/mcp.json` (or `.cursor/mcp.json` in a project):
+
+```json
+{ "mcpServers": { "polira": { "url": "https://slopgate-api.vercel.app/mcp" } } }
+```
+
+Then ask for a page: "build a landing page for a dog walker". The agent should call `design_brief` first.
 
 ## Run it locally
 
@@ -138,11 +157,15 @@ npm install
 NEXT_PUBLIC_POLIRA_API=http://localhost:8000 npm run dev
 ```
 
-Tests (run from `backend/`):
+Tests (run from `backend/`; browser tests skip unless Playwright and Chromium are installed):
 
 ```
 uv run --python 3.13 --no-project --with-requirements requirements.txt --with pytest python -m pytest -q
 ```
+
+## How this was built
+
+Solo, with AI assistance: Claude Code wrote most of the code under the author's direction, and the benchmark pages are written by Claude Haiku 5.5. The git history in this repository starts on 3 Dec 2026, when it was squashed to one starting commit, so it does not show earlier work. Libraries, rulebooks and the colour and font data Polira stands on are listed in [docs/CREDITS.md](docs/CREDITS.md).
 
 ## Credits
 

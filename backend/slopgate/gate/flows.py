@@ -49,13 +49,13 @@ def _value(v: str) -> str:
 
 def run_flow(base_url: str, steps: list[dict], shots_dir: str | None = None, width: int = 1280,
              step_timeout_ms: int = 8000, continue_on_fail: bool = False) -> dict:
-    from playwright.sync_api import sync_playwright
-
     if not base_url.lower().startswith(("http://", "https://")):
         raise ValueError("base_url must be http(s)")
     bad = [s for s in steps if s.get("do") not in KINDS]
     if bad:
         raise ValueError(f"unknown step kind(s): {sorted({str(s.get('do')) for s in bad})}; allowed: {sorted(KINDS)}")
+    from playwright.sync_api import sync_playwright  # after validation: bad input fails without a browser
+
     dev = is_dev_host(base_url)
     results: list[dict] = []
     runtime = {"console_errors": [], "page_errors": [], "failed_requests": [], "dialogs": []}

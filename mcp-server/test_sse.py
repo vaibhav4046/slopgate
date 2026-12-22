@@ -22,6 +22,8 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 SERVER = HERE / "server.py"
 PYTHON = HERE / ".venv" / "bin" / "python"
+if not PYTHON.exists():  # Windows, or deps supplied by `uv run`: use the interpreter running us
+    PYTHON = Path(sys.executable)
 HOST = "127.0.0.1"
 PORT = 8123
 

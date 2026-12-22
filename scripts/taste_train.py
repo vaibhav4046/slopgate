@@ -8,7 +8,8 @@
 - Final fit on the whole training split, scored once on the held-out test split.
 - Baseline on the same split: the rule-based slop_score of slopgate.slop.diagnose_html.
 - Cross-check: if scikit-learn is importable, the same objective is fitted with it and the weights compared.
-Writes backend/data/taste/model.json. Usage: python scripts/taste_train.py
+Writes backend/data/taste/model.json. Usage: python scripts/taste_train.py [dataset.json model.json]
+Fitting, standardisation and lambda selection read only rows with split == "train".
 """
 from __future__ import annotations
 
@@ -149,8 +150,8 @@ def cv(X: np.ndarray, y: np.ndarray, fold: np.ndarray, lam: float) -> dict:
     return out
 
 
-def main() -> dict:
-    ds = json.loads((DATA / "dataset.json").read_text(encoding="utf8"))
+def main(dataset: Path = DATA / "dataset.json", out: Path = DATA / "model.json") -> dict:
+    ds = json.loads(Path(dataset).read_text(encoding="utf8"))
     train = [r for r in ds["rows"] if r["split"] == "train"]
     test = [r for r in ds["rows"] if r["split"] == "test"]
     sanity = [r for r in ds["rows"] if r["split"] == "sanity"]
@@ -224,12 +225,12 @@ def main() -> dict:
                     "sklearn_crosscheck": check},
         "top_features": top,
     }
-    (DATA / "model.json").write_text(json.dumps(model, indent=1), encoding="utf8")
+    Path(out).write_text(json.dumps(model, indent=1), encoding="utf8")
     return model
 
 
 if __name__ == "__main__":
-    m = main()
+    m = main(*map(Path, sys.argv[1:3]))
     print(json.dumps({k: m[k] for k in ("version", "n_train", "n_test", "class_counts", "lambda")}))
     print(json.dumps(m["metrics"], indent=1))
     print(json.dumps(m["top_features"], indent=1))
