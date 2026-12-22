@@ -172,6 +172,9 @@ assistant picked the names from memory.
 33.3 minutes. The roast list has 87 entries. Only 8 were new: 2 were added, 5 had under 80 words of static text and
 1 had a `robots.txt` that returned HTTP 500. So almost all the growth is crafted pages.
 
+`convertkit.com` and `kit.com` give identical rows, both in the training split. A retrain without either one moves
+the locked v2 AUC from 0.875 to 0.876. Both rows stay, so that the published results do not change.
+
 The locked test is the 47 held-out pages of version 1, plus each new page whose `sha1(host) % 10 < 3`. The training
 script fits, standardises and selects λ on training rows only. A test compares the stored means with the training rows.
 
@@ -194,7 +197,7 @@ script fits, standardises and selects λ on training rows only. A test compares 
 - On the 160 new pages (all crafted), false alarms are 39 for v1 and 28 for v2.
 
 Read the v2 gain with care. The new locked pages come from the same name list and the same crawl as the new v2
-training pages, and v1 saw neither. The 18 slop pages are the same ones that version 1 was scored on four times.
+training pages, and v1 saw neither. The 18 slop pages and the 29 old crafted pages were scored four times before (see Limits).
 
 ### 10 failure cases of v2, most confident first
 
@@ -211,7 +214,9 @@ training pages, and v1 saw neither. The 18 slop pages are the same ones that ver
 | crafted | 0.728 | affirm.com | bento grid, reading ease, text/markup ratio |
 | crafted | 0.726 | deno.com | "catch-all persona" marker, bento grid, unique trigrams |
 
-Most false alarms share one cause. Template phrases and bento grids are normal on large SaaS pages.
+The false alarms do not have one cause. Take the three largest effects toward slop on each of the 31 false alarms.
+Reading ease is one of them on 18 pages, and unique trigrams on 16. Template phrases or a bento grid are one of them
+on 16. Template phrases and bento grids are normal on large SaaS pages.
 
 ## Runtime
 

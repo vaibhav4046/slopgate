@@ -90,6 +90,8 @@ A logistic regression over 60 numbers from static HTML. It scores how much a pag
 
 Locked test set: 207 pages (18 slop, 189 crafted) that neither version trained on. Command: `python scripts/taste_eval.py`.
 
+The set is not fully fresh. Its 18 slop pages and 29 of its crafted pages are the old held-out pages, which were scored four times before. On those 47 pages, the AUC gain of v2 over v1 is +0.059 (95% CI −0.010 to 0.146). That interval includes zero.
+
 | | ROC-AUC (95% CI) | Accuracy (95% CI) | Slop caught | Crafted called slop |
 |---|---|---|---|---|
 | Model v1 (149 training pages) | 0.800 (0.671 to 0.909) | 0.744 (0.681 to 0.802) | 12 of 18 | 47 of 189 |
